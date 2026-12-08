@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage{xcolor,pagecolor}
+\definecolor{ivory}{HTML}{FBF7EF}
+\definecolor{ink}{HTML}{40332E}
+\definecolor{terra}{HTML}{A9503E}
+\definecolor{burgundy}{HTML}{6F3644}
+\definecolor{sand}{HTML}{EADBCB}
+\pagecolor{ivory}\color{ink}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{microtype,booktabs,longtable,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=burgundy,urlcolor=terra}
+\titleformat{\section}{\Large\bfseries\color{burgundy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{terra}}{\thesubsection}{.7em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small LANGUAGE LEARNING PROJECT}\fancyhead[R]{\small SPRINT 01 / S1 + S2}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.4pt}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{sand!32},frame=single,rulecolor=\color{sand},breaklines=true,columns=fullflexible,showstringspaces=false,keywordstyle=\color{burgundy}\bfseries,commentstyle=\color{terra}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\status}[1]{\textbf{#1}}
+\emergencystretch=3em
+
+\begin{document}
+\begin{titlepage}
+\vspace*{35mm}
+{\sffamily\color{terra}\large ENGINEERING FIELD GUIDE\par}
+\vspace{12mm}
+{\Huge\bfseries\color{burgundy}Language Learning\par}
+\vspace{4mm}
+{\Huge\bfseries\color{burgundy}Project\par}
+\vspace{10mm}
+{\Large Sprint 01: Engineering Foundation and Learner Authentication\par}
+\vspace{22mm}
+\rule{.75\textwidth}{1pt}\par\vspace{8mm}
+{\large An educational guide to the implemented S1 and S2 slice\par}
+\vfill
+{\sffamily 25 November 2026\par}
+\end{titlepage}
+\tableofcontents\clearpage
+
+\section{Executive summary}
+This document describes the implemented first two work packages of Sprint 01. S1 provides a Next.js web app, a FastAPI modular monolith, SQLAlchemy models, an Alembic migration, a PostgreSQL and Mailpit Compose definition, configuration, health checks, linting, type checks, tests, and CI. S2 lets a learner register, receive a verification link, verify once, sign in, use a protected dashboard, and sign out. The backend distinguishes learner and tutor roles, but public registration creates learners only. Tutor tools are outside this slice.
+
+The source use-case catalog makes an important trust distinction: human tutor opinions cannot change app-wide progression; that authority belongs to the AI evaluation process. This implementation has no progression or evaluation tables or endpoints, so it cannot award levels. Language profiles, preferences, assessment, AI tutoring, and full account recovery remain future work. Local automated tests passed; a complete PostgreSQL, SMTP, and browser demonstration depends on infrastructure availability and is reported honestly below.
+
+\section{Development environment}
+The inspected environment had Python 3.14.4 as its default, Python 3.12.3 separately, pip 25.1.1, Git 2.53.0, and Docker CLI 29.9.1 with Compose 5.6.0. PostgreSQL command-line tools and a LaTeX engine were initially absent. Docker daemon access required an unsandboxed command. Windows npm was visible but could not launch because this WSL environment lacked a working Linux Node executable. A temporary Node 22.15.0 binary and Tectonic 0.17.0 were downloaded for local checks; project dependencies live in a Python 3.12 virtual environment and \code{frontend/node\_modules}.
+
+Python 3.12 was selected because the pinned SQLAlchemy release did not initialize ORM optional annotations correctly under the inspected Python 3.14. An initial \code{psycopg-binary} 3.2.6 pin had no Python 3.14 wheel; it was changed to 3.2.13. Next.js 15.3.0 produced a security warning. A later production dependency audit of 15.5.29 reported high-severity PostCSS and Sharp advisories, so the final lockfile uses Next.js 16.4.6 and React 19.2.7; the final production audit found zero advisories. The frontend tree is captured by \code{package-lock.json}; Python direct pins are in the two requirements files. These choices keep the documented stack and avoid unrelated services.
+
+\section{Project structure}
+\begin{lstlisting}
+Language-Learning-App/
+  .env.example                 local configuration template
+  .github/workflows/ci.yml     automated checks
+  compose.yaml                 PostgreSQL and Mailpit
+  ER_Diagram.md                Mermaid source of implemented schema
+  README.md                    startup and API guide
+  backend/
+    alembic.ini; alembic/env.py; alembic/versions/0001_accounts.py
+    app/config.py; app/db.py; app/main.py
+    app/auth/models.py; schemas.py; security.py; email.py
+    app/auth/service.py; router.py
+    tests/test_auth.py
+    requirements.txt; requirements-dev.txt; pyproject.toml
+  frontend/
+    app/page.tsx; app/layout.tsx; app/styles.css
+    app/{register,login,verify,dashboard}/page.tsx
+    components/{AuthForm,VerifyForm,SignOut}.tsx
+    lib/api.ts
+    package.json; package-lock.json; tsconfig.json
+  docs/Technical_Documentation.tex; Technical_Documentation.pdf
+\end{lstlisting}
+The backend has one immediately useful domain module, \code{auth}. Routers translate HTTP into validated inputs and outputs; the service owns account and session rules; the models describe storage; \code{db.py} owns sessions; and \code{main.py} owns cross-cutting HTTP behavior. The frontend API helper centralizes credentialed fetches and error interpretation. Alembic, rather than application startup, changes the schema.
+
+\section{System architecture}
+The browser displays a Next.js page and calls FastAPI over REST. The API validates inputs, runs auth rules, and reads or writes PostgreSQL in explicit transactions. During development it sends email to Mailpit over SMTP; the learner opens the local inbox and follows the link. The dashboard is checked on the Next.js server and the learner API endpoint checks the role independently. A UI redirect alone is never the authorization boundary.
+
+\begin{center}\begin{tikzpicture}[node distance=13mm and 14mm, every node/.style={font=\small},box/.style={draw=terra,rounded corners=3pt,fill=sand!42,minimum width=34mm,minimum height=12mm,align=center},arr/.style={-{Stealth[length=2mm]},thick,draw=burgundy}]
+\node[box] (browser) {Browser\\Next.js};
+\node[box,right=of browser] (api) {FastAPI\\Auth module};
+\node[box,right=of api] (db) {PostgreSQL\\3 tables};
+\node[box,below=of api] (mail) {Mailpit\\development inbox};
+\draw[arr] (browser)--node[above]{REST + cookie}(api);
+\draw[arr] (api)--node[above]{SQLAlchemy}(db);
+\draw[arr] (api)--node[right]{SMTP}(mail);
+\draw[arr] (mail.west) -| node[below,pos=.15]{link} (browser.south);
+\end{tikzpicture}\end{center}
+
+For example, a sign-in form sends JSON to \code{POST /api/auth/login}. The service verifies the password hash and email state, inserts a session row, and returns a cookie. Later, the browser sends the cookie. The API hashes the token, finds a live session, loads the account, and checks its role. The raw session value never enters the database.
+
+\section{Backend modules}
+\subsection{Configuration and infrastructure}
+\code{app/config.py} uses Pydantic Settings to read the database URL, frontend origin, cookie policy, token lifetimes, and SMTP values from environment variables or \code{.env}. It returns a cached settings object. Its input is deployment configuration; its output is typed values for other modules. Secrets belong in the environment and are ignored by Git. \code{app/db.py} creates a SQLAlchemy engine with pre-ping, the declarative base, and short-lived sessions supplied by a FastAPI dependency. A request gets its own session; it is closed after the request. The module does not create tables at startup, which avoids hidden schema changes.
+
+\subsection{HTTP boundary}
+\code{app/main.py} constructs FastAPI, allows credentialed CORS only from the configured frontend origin, rejects unsafe requests from other or missing origins, requires JSON for state-changing body requests, adds a request ID and no-store response header, logs unexpected failures without bodies or tokens, and exposes liveness/readiness checks. The liveness endpoint tests the process; readiness runs \code{SELECT 1} through the database. A database outage can therefore make readiness fail while liveness stays healthy. \code{app/auth/router.py} declares nine REST routes and dependencies for a verified account and learner-only access. It translates service errors into HTTP statuses and sets/clears the cookie. It also has a local per-IP request throttle.
+
+\subsection{Authentication domain}
+\code{app/auth/schemas.py} validates email, password length, and token shape before service calls. Response schemas expose only an account ID, email, role, and verification time or a short message. \code{models.py} maps the three tables and their relationships. \code{security.py} delegates password hashing to \code{argon2-cffi} and uses Python's cryptographic random generator for opaque tokens. SHA-256 token digests serve as database lookup keys; they are not password hashes. \code{service.py} owns normalization, registration, token issuance/consumption, password verification, session creation, expiration, and revocation. \code{email.py} sends a plain-text link to the configured SMTP server. Its input is the recipient and raw verification token; the token only appears in the email link, not the API response or logs. The link uses a URL fragment, which the frontend server never receives. Browser code reads the fragment, removes it from the address bar, and submits the token in a JSON POST body.
+
+The service commits the account and token before SMTP delivery. If SMTP fails, it returns 503, leaves an unverified account, and the learner can request a fresh link through \code{/resend} once delivery works. A production system would normally use a durable outbox; it is intentionally not introduced for this small development slice. Database \code{IntegrityError} on duplicate email becomes 409 after rollback. Invalid credentials become one generic 401 response.
+
+\subsection{Module contracts in practice}
+The table below traces a concrete request through the relevant files. A ``module'' here is a small Python file with one responsibility, rather than a separate deployed service.
+{\small\setlength{\tabcolsep}{3.5pt}\begin{longtable}{>{\raggedright\arraybackslash}p{45mm}>{\raggedright\arraybackslash}p{110mm}}
+\toprule File / main functions & Input, output, dependencies, and practical behavior \\ \midrule\endhead
+\code{config.py}: \code{Settings}, \code{get\_settings} & Reads environment values through Pydantic Settings; returns typed configuration to DB, API, service, and email code. For example, changing \code{VERIFY\_HOURS} changes newly issued link lifetimes. A bad database URL fails connection rather than silently creating a new database.\\
+\code{db.py}: \code{Base}, \code{get\_db} & Supplies one SQLAlchemy session per request, then closes it. Auth service receives that session; a duplicate insert rolls back before the response. The engine's pre-ping helps discard stale pooled connections.\\
+\code{main.py}: \code{app}, middleware, health functions & Accepts HTTP requests, checks Origin and content type, then delegates to routers. Adds a request ID without logging a body. The readiness function executes a database probe and fails if PostgreSQL is unavailable.\\
+\code{auth/schemas.py}: request and response models & Pydantic turns JSON into validated email/password/token fields. For example, an eight-character registration password never reaches the service and returns 422. Response models exclude hashes and raw tokens.\\
+\code{auth/models.py}: three ORM classes & Defines rows and relationships used by the service and Alembic metadata. A deleted account cascades to token and session rows. Constraints still apply if another program writes directly to PostgreSQL.\\
+\code{auth/security.py}: hash and token helpers & Takes a plaintext password or opaque token and returns an Argon2id password hash or SHA-256 token digest. Password verification returns a boolean. Random token creation uses a cryptographic generator, not a predictable counter.\\
+\code{auth/email.py}: \code{send\_verification} & Takes an address and raw token, builds a fragment-based link, and sends plain-text SMTP to Mailpit. SMTP errors are translated by the service into a controlled 503. The token is never returned to the caller.\\
+\code{auth/service.py}: account and session rules & Takes validated values plus a DB session and commits state changes. \code{verify} locks a token row, checks expiry/use, and updates both token and account in one transaction. \code{account\_for\_session} rejects expired or revoked rows before returning an account.\\
+\code{auth/router.py}: endpoints and dependencies & Converts HTTP input into service calls and sets a cookie on login. \code{learner} checks role after \code{current\_account} checks session and verification state. A tutor cookie produces 403 at the learner endpoint.\\
+\code{tests/test\_auth.py}: five tests & Overrides the DB and mail sender, drives requests through FastAPI, and checks outcomes and constraints. It never relies on a real learner's address or password.\\
+\bottomrule\end{longtable}}
+
+\section{Database design and data dictionary}
+The design is normalized: one account holds identity and credential data; each verification token and login session is a separate child record. Multiple sessions can coexist without overwriting one another. UUID primary keys avoid exposing a sequential account count. PostgreSQL stores timestamp columns as timezone-aware values; the app writes UTC and compares against current UTC. Required columns are non-null. The migration, models, and ER diagram cover the same three tables.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\scriptsize,box/.style={draw=terra,rounded corners=2pt,fill=sand!38,align=left,inner sep=4pt},arr/.style={-{Stealth[length=2mm]},draw=burgundy,thick}]
+\node[box] (account) at (0,0) {\textbf{accounts}\\\rule{45mm}{.3pt}\\id: UUID (PK)\\email: varchar(320) (UK)\\password\_hash: varchar(255)\\role: varchar(16)\\verified\_at: timestamptz?\\created\_at: timestamptz};
+\node[box] (verify) at (8,2.5) {\textbf{verification\_tokens}\\\rule{52mm}{.3pt}\\id: UUID (PK)\\account\_id: UUID (FK)\\token\_hash: varchar(64) (UK)\\expires\_at: timestamptz\\consumed\_at: timestamptz?\\created\_at: timestamptz};
+\node[box] (sessions) at (8,-2.5) {\textbf{login\_sessions}\\\rule{52mm}{.3pt}\\id: UUID (PK)\\account\_id: UUID (FK)\\token\_hash: varchar(64) (UK)\\expires\_at: timestamptz\\revoked\_at: timestamptz?\\created\_at: timestamptz};
+\draw[arr] (account.east) -- node[above,sloped]{1 to 0..many} (verify.west);
+\draw[arr] (account.east) -- node[below,sloped]{1 to 0..many} (sessions.west);
+\end{tikzpicture}\caption{Implemented S1/S2 entity relationships; a question mark means nullable. The Mermaid source appears at the end of this document.}\end{figure}
+
+{\small\setlength{\tabcolsep}{3.5pt}\begin{longtable}{p{24mm}p{32mm}p{31mm}p{67mm}}
+\toprule Table & Column & Type / key & Purpose and constraint \\ \midrule\endhead
+accounts & id & UUID / PK & Stable account identity, generated in Python.\\
+ & email & VARCHAR(320) / UK & Normalized lowercase address; unique and check constrained.\\
+ & password\_hash & VARCHAR(255) & Argon2id encoded hash, never returned.\\
+ & role & VARCHAR(16) & Non-null; learner default; check limits values to learner/tutor.\\
+ & verified\_at & TIMESTAMPTZ, nullable & Null until valid email token is consumed.\\
+ & created\_at & TIMESTAMPTZ & Non-null, database default current time.\\ \midrule
+\shortstack[l]{verification\_\\tokens} & id & UUID / PK & Identity of one link record.\\
+ & account\_id & UUID / FK & Non-null account owner; indexed; cascade delete.\\
+ & token\_hash & VARCHAR(64) / UK & SHA-256 hex digest; unique, never raw token.\\
+ & expires\_at & TIMESTAMPTZ & Non-null deadline.\\
+ & consumed\_at & TIMESTAMPTZ, nullable & Set once when verification succeeds.\\
+ & created\_at & TIMESTAMPTZ & Non-null database creation time.\\ \midrule
+\shortstack[l]{login\_\\sessions} & id & UUID / PK & Identity of one device/browser session.\\
+ & account\_id & UUID / FK & Non-null owner; indexed; cascade delete.\\
+ & token\_hash & VARCHAR(64) / UK & SHA-256 digest of opaque cookie value.\\
+ & expires\_at & TIMESTAMPTZ & Non-null absolute expiration.\\
+ & revoked\_at & TIMESTAMPTZ, nullable & Set on sign-out.\\
+ & created\_at & TIMESTAMPTZ & Non-null database creation time.\\
+\bottomrule
+\end{longtable}}
+
+An account has zero to many verification tokens and zero to many sessions. Both foreign keys use \code{ON DELETE CASCADE}, so deleting an account also removes its authentication artifacts. A unique index on each hash supports direct lookup. The email unique constraint prevents concurrent duplicate registrations, even if application checks race. The role check guards accidental invalid role writes. There is no table for unimplemented course progression.
+
+\textbf{Synthetic example.} Account \code{3f7e...} has email \code{ada@example.com}, role \code{learner}, and a verification time after consuming a link. Its token record stores a 64-character digest, an expiry, and a consumption time. Two session rows may exist for a laptop and phone. Sign-out sets \code{revoked\_at} on only the current session. Authentication reads the session by digest and then its account. Data updates are committed at clear service boundaries: account creation, token creation, verification of account and token together, session creation, and revocation. No email is sent inside a database transaction.
+
+These complete illustrative rows show the shape of each record. Hash strings are deliberately non-authenticating examples; a real Argon2id value contains parameters and a salt, and a real token digest has 64 hexadecimal characters.
+\begin{lstlisting}
+accounts
+  id:            3f7e6c02-7e15-4fd8-9c6e-83d6019b4720
+  email:         ada@example.com
+  password_hash: <illustrative Argon2id encoded value>
+  role:          learner
+  verified_at:   2026-11-25T10:03:00Z
+  created_at:    2026-11-25T10:00:00Z
+
+verification_tokens
+  id:            c849b14d-7505-4cfa-a817-62fda9c32c52
+  account_id:    3f7e6c02-7e15-4fd8-9c6e-83d6019b4720
+  token_hash:    <illustrative 64-character SHA-256 digest>
+  expires_at:    2026-11-25T12:00:00Z
+  consumed_at:   2026-11-25T10:03:00Z
+  created_at:    2026-11-25T10:00:00Z
+
+login_sessions
+  id:            144619db-33ae-40dd-85d9-c449c667912f
+  account_id:    3f7e6c02-7e15-4fd8-9c6e-83d6019b4720
+  token_hash:    <another illustrative SHA-256 digest>
+  expires_at:    2026-11-26T10:05:00Z
+  revoked_at:    null
+  created_at:    2026-11-25T10:05:00Z
+\end{lstlisting}
+Registration creates the account and then a token row. Verification reads the token by digest and updates its consumption time and the account's verification time in one commit. Login creates a session row; each protected request reads it and its owner. Sign-out updates \code{revoked\_at}; account deletion would remove both child kinds through foreign-key cascades. The current application has no account deletion endpoint and no scheduled purge of expired rows. These rows illustrate database state, not an API response; hashes never appear in API responses.
+
+One alternative is a single account row with one token and one session. That is simpler initially but cannot represent several devices or token history and makes revocation awkward. Separate child rows add storage and a future cleanup need, but preserve auditability and session isolation. Mermaid cannot express the lowercase/role checks, nullability, timestamp defaults, or cascade rule; the table above and migration do.
+
+\section{Authentication workflows}
+\subsection{Registration and verification}
+The learner submits email and a 12--128 character password. Pydantic validates the input; the service lowercases the email, hashes the password with Argon2id, and inserts an account. It creates a cryptographically random link token, stores only its SHA-256 digest with a two-hour expiry, and emails the raw token via SMTP. An unverified account cannot sign in. The verification page reads the link fragment in the browser and sends the token to \code{/verify}; the service locks the matching row, checks expiry and prior use, and commits both \code{accounts.verified\_at} and \code{verification\_tokens.consumed\_at}. A second attempt returns 400. A resend request gives a generic response for unknown or already verified addresses; an eligible account gets a new link.
+
+\begin{center}\begin{tikzpicture}[x=2.2cm,y=.65cm,>=Stealth,font=\small]
+\foreach \x/\name in {0/Browser,1/API,2/Database,3/Inbox}{\node at (\x,0){\name};\draw[densely dotted,terra] (\x,-.3)--(\x,-6.8);}
+\draw[->,burgundy] (0,-1)--node[above]{register JSON}(1,-1);
+\draw[->,burgundy] (1,-2)--node[above]{account + digest}(2,-2);
+\draw[->,burgundy] (1,-3)--node[above]{email link}(3,-3);
+\draw[->,burgundy] (3,-4)--node[above]{open link}(0,-4);
+\draw[->,burgundy] (0,-5)--node[above]{verify token}(1,-5);
+\draw[->,burgundy] (1,-6)--node[above]{consume atomically}(2,-6);
+\end{tikzpicture}\end{center}
+
+\subsection{Sign-in, authorization, and sign-out}
+At sign-in, the service retrieves the normalized email and verifies the submitted password against Argon2id. It rejects wrong credentials with 401 and an unverified account with 403. A successful attempt inserts a session with a 24-hour deadline and sends an HttpOnly cookie. On each protected request, the service hashes the cookie, retrieves a non-revoked and non-expired session, loads the verified account, and checks the endpoint's role dependency. The learner endpoint rejects a valid tutor session with 403. The Next.js dashboard checks the account on the server as well; it redirects anonymous users before rendering learner content. Sign-out sets the current session's revocation time and clears the browser cookie. A copied old cookie remains invalid on the server.
+
+\begin{center}\begin{tikzpicture}[x=2.25cm,y=.62cm,>=Stealth,font=\small]
+\foreach \x/\name in {0/Browser,1/API,2/Database}{\node at (\x,0){\name};\draw[densely dotted,terra] (\x,-.3)--(\x,-7.8);}
+\draw[->,burgundy] (0,-1)--node[above]{login}(1,-1);
+\draw[->,burgundy] (1,-2)--node[above]{read account}(2,-2);
+\draw[->,burgundy] (1,-3)--node[above]{save digest}(2,-3);
+\draw[->,burgundy] (1,-4)--node[above]{HttpOnly cookie}(0,-4);
+\draw[->,burgundy] (0,-5)--node[above]{protected GET}(1,-5);
+\draw[->,burgundy] (1,-6)--node[above]{read live session}(2,-6);
+\draw[->,burgundy] (0,-7)--node[above]{logout}(1,-7);
+\draw[->,burgundy] (1,-7.7)--node[below]{revoke current row}(2,-7.7);
+\end{tikzpicture}\end{center}
+
+\section{REST API reference}
+All POST routes require \code{Origin: http://localhost:3000} (or the configured origin). Body routes require \code{Content-Type: application/json}. Errors use FastAPI's \code{detail} JSON field. Validation errors use 422. Rate limiting can return 429; unexpected errors return 500 with a request ID.
+
+\begin{longtable}{p{20mm}p{40mm}p{36mm}p{54mm}}
+\toprule Method & Path / authentication & Request & Success / expected errors \\ \midrule\endhead
+GET & /health / public & none & 200 \code{\{"status":"ok"\}}.\\
+GET & /health/ready / public & none & 200 ready; 500 if DB query fails.\\
+POST & /api/auth/register / public & email, password & 201 message; 409 duplicate, 422 invalid, 503 SMTP.\\
+POST & /api/auth/resend / public & email & 200 generic message; 422 invalid, 503 SMTP.\\
+POST & /api/auth/verify / public & token & 200 message; 400 invalid, used, or expired.\\
+POST & /api/auth/login / public & email, password & 200 account + cookie; 401 bad credentials, 403 unverified.\\
+POST & /api/auth/logout / optional cookie & no body & 200 message, clears cookie.\\
+GET & /api/auth/me / verified session & none & 200 account; 401 missing or invalid session.\\
+GET & /api/auth/learner / learner session & none & 200 message; 401 anonymous, 403 wrong role.\\
+\bottomrule\end{longtable}
+
+\begin{lstlisting}
+POST /api/auth/register
+{"email":"ada@example.com","password":"a-long-passphrase-123"}
+201 {"message":"Check your email for a verification link"}
+
+POST /api/auth/login
+{"email":"ada@example.com","password":"a-long-passphrase-123"}
+200 {"id":"3f7e...","email":"ada@example.com",
+     "role":"learner","verified_at":"2026-11-25T...Z"}
+Set-Cookie: session=<opaque>; HttpOnly; SameSite=lax; Path=/
+\end{lstlisting}
+The account ID example is shortened for readability; actual responses use a full UUID. The cookie value is intentionally not a real token. All account responses have the same four fields. The OpenAPI document at \code{/openapi.json} is the machine-readable contract.
+
+The remaining examples show the entire route surface. They omit the required Origin header on POST lines for space; it must be included in real requests. Protected GETs carry the cookie automatically in the browser.
+\begin{lstlisting}
+GET /health
+200 {"status":"ok"}
+GET /health/ready
+200 {"status":"ready"}
+
+POST /api/auth/resend
+{"email":"ada@example.com"}
+200 {"message":"If an unverified account exists, a link has been sent"}
+
+POST /api/auth/verify
+{"token":"<opaque value from email fragment>"}
+200 {"message":"Email verified. You can now sign in"}
+400 {"detail":"Verification link invalid or expired"}
+
+GET /api/auth/me   (Cookie: session=<opaque>)
+200 {"id":"<UUID>","email":"ada@example.com",
+     "role":"learner","verified_at":"2026-11-25T10:03:00Z"}
+GET /api/auth/learner   (Cookie: session=<opaque>)
+200 {"message":"Learner access granted"}
+403 {"detail":"Learner access required"}  # tutor session
+
+POST /api/auth/logout   (Cookie: session=<opaque>)
+200 {"message":"Signed out"}
+GET /api/auth/me   (old cookie)
+401 {"detail":"Session expired or invalid"}
+\end{lstlisting}
+
+\section{Frontend implementation}
+The landing page explains the first step and links to registration/sign-in. \code{AuthForm} manages typed email/password, pending, success, and error states. The verification page reads a link token from the URL fragment, shows missing, loading, success, and failure states, and offers an email form to request a fresh link. The protected dashboard renders account identity after a server request; \code{SignOut} calls the backend and navigates to sign-in. \code{lib/api.ts} makes credentialed REST calls and converts HTTP errors into readable messages. No authentication secret is stored in browser JavaScript storage. The design uses a cool blue-green palette, responsive layouts, visible focus styling, semantic labels, status announcements, and reduced-motion CSS. It is an English interface; the Persian RTL shell is an S4 task and is not claimed here.
+
+\section{Security and limitations}
+Argon2id slows offline password guessing. Random 32-byte tokens protect against guessing; database digests limit damage if token tables leak. Database expiry and revocation are checked on every authenticated request. HttpOnly prevents ordinary JavaScript from reading the cookie. SameSite=Lax, strict Origin matching, and JSON-only state-changing requests reduce CSRF risk. The exact CORS origin restricts browser cross-origin reads. Response schemas and logging avoid exposing passwords, token values, or session secrets. The database enforces unique emails and valid roles. Public registration cannot request tutor status.
+
+These are development safeguards, not a complete production security program. The current throttle is per process and resets on restart; distributed workers require a shared limiter. HTTPS and \code{COOKIE\_SECURE=true} are required in production. The code does not implement email change, password reset, all-session management, account deletion, email enumeration hardening for registration, session cleanup, monitoring, or an SMTP outbox. A compromised verification mailbox remains a trust risk. If the frontend and API move to different sites, revisit cookie and CSRF design explicitly. The model includes a tutor role only as a boundary; trusted tutor provisioning is not implemented.
+
+\section{Testing and verification}
+The automated auth suite uses an isolated in-memory SQLite database, dependency overrides, and a captured email sender. It exercises registration, duplicate accounts, verification reuse/expiry, unverified login, wrong password, session cookie flags, anonymous denial, tutor denial, expiry, sign-out, Origin and content-type guards, validation, and database checks. SQLite tests are useful for behavior but do not prove PostgreSQL migration compatibility. The following checks were executed in the inspected workspace:
+
+\begin{longtable}{p{48mm}p{22mm}p{80mm}}
+\toprule Command & Result & Evidence / limit \\ \midrule\endhead
+\code{ruff check .} & Passed & Backend source and tests.\\
+\code{mypy app} & Passed & Backend type checking.\\
+\code{pytest -q} & Passed & Five test functions, with one dependency deprecation warning. Required unsandboxed execution because this environment blocked test-client threads.\\
+\code{npm run typecheck} & Passed & TypeScript check.\\
+\code{npm run lint} & Passed & ESLint completed; an initial configuration warning was fixed.\\
+\code{npm run build} & Passed & Next.js 16.4.6 produced all six routes. This environment required unsandboxed execution for the TypeScript child process.\\
+\code{npm audit --omit=dev} & Passed & Final Next.js 16.4.6 production tree reported zero advisories.\\
+\code{alembic upgrade head; alembic check} & Passed & Fresh PostgreSQL 16 migration applied; no metadata drift detected.\\
+Live REST + Mailpit + dashboard & Passed & Registration 201, duplicate 409, unverified login 403, verify 200, reuse/expiry 400, bad password 401, login 200, learner 200, tutor 403, dashboard 200, logout 200, revoked session 401.\\
+PostgreSQL constraints & Passed & Uppercase email and invalid role were rejected; token/session expiration checks returned 400/401.\\
+\bottomrule\end{longtable}
+
+The first test run failed because \code{example.test} is intentionally rejected by the email validator; changing synthetic addresses to \code{example.com} fixed the fixture. The first package pin also failed under Python 3.14, prompting the Python 3.12 environment described earlier. Host-to-container SMTP stalled in this WSL setup, although Mailpit's internal SMTP endpoint worked. The API was therefore built and run on the Compose network for the live flow. Docker's buildx plugin was missing here; the legacy builder successfully built the same Dockerfile. These environment issues do not change the application contracts.
+
+\section{Installation and execution}
+Install Python 3.12, Node 22, npm, and Docker Compose. Copy \code{.env.example} to \code{.env}; keep it out of version control. From the repository root, run the following commands. They use local development credentials only.
+\begin{lstlisting}[language=bash]
+docker compose up -d --build api
+# The API container applies Alembic migrations on startup.
+# In another terminal:
+cd frontend
+npm ci
+npm run dev
+\end{lstlisting}
+Open \url{http://localhost:3000}; Mailpit is at \url{http://localhost:8025}. Register, open the email link, verify, sign in, visit \code{/dashboard}, and sign out. For host-based backend development, start only the database and inbox through Compose, create a Python 3.12 virtual environment, install backend requirements, apply the migration, and start Uvicorn from \code{backend/}; the README gives exact commands. For automated checks use the commands there. CI provisions a fresh PostgreSQL service, applies the migration, and runs backend and frontend gates. The local environment must be able to reach the database and SMTP ports for a full demonstration.
+
+\section{Architectural decisions and trade-offs}
+The backend is a modular monolith because the catalog explicitly calls for direct Python module calls and a shared release. This keeps transactions and development simple; separate services would add deployment and data consistency costs without benefit in S1/S2. PostgreSQL is the authoritative store, while SQLAlchemy supplies typed mappings and Alembic supplies repeatable changes. A separate migration step is more explicit than implicit table creation.
+
+Opaque database sessions were chosen over self-contained JWTs because sign-out can revoke a session immediately and role changes take effect on the next request. The cost is one indexed database lookup per protected request and eventual cleanup of old rows. Separate verification tokens allow expiration and single use without overloading the account row. SMTP plus Mailpit gives a realistic development inbox without requiring a production email provider. A small in-memory throttle limits casual local abuse but must be replaced before horizontal scaling.
+
+\section{Sprint acceptance criteria}
+{\small\setlength{\tabcolsep}{3.5pt}\begin{longtable}{>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{86mm}}
+\toprule Criterion & Status & Supporting evidence \\ \midrule\endhead
+S1: frontend/backend skeleton & Passed & Next.js pages and FastAPI routes implemented; frontend type check and backend checks passed.\\
+S1: PostgreSQL and migration & Passed & SQLAlchemy models, Alembic revision, fresh local PostgreSQL migration, and drift check all succeeded.\\
+S1: environment, health, CI, docs & Passed locally & Template, health routes, CI workflow, README, and this document exist; liveness and readiness returned 200. Hosted CI was not run.\\
+S2: register/verify/sign in/out & Passed locally & Five automated tests and a live Compose SMTP/REST flow covered expiry, reuse, invalid credentials, and revocation.\\
+S2: protected learner and role boundary & Passed locally & Anonymous, expired, and tutor sessions were rejected; the dashboard returned 200 for a verified learner.\\
+Full password recovery and session management & Deferred & Sprint charter explicitly defers these. Current-session sign-out is implemented.\\
+S3--S6 & Out of scope & No language profile, preference, assessment, AI, or progression code added.\\
+\bottomrule\end{longtable}}
+
+\section{Limits and future work}
+The next package can add language profiles with an owner foreign key to \code{accounts.id} and keep each learner's records isolated. S4 can add preferences and an RTL interface shell. S5 can add assessment attempts and evidence-linked evaluations without altering this authentication boundary. Any later course-progress write path must preserve the catalog's rule that human tutor judgments never award app-wide progression. Before a public release, add automated PostgreSQL integration tests and browser UI checks, account recovery, a shared rate limiter, session retention, operational monitoring, and deployment security configuration.
+
+\section{Complete Mermaid ER source}
+This is the complete source of \code{ER\_Diagram.md}, excluding its surrounding Markdown explanation. It depicts only implemented application tables.
+\begin{lstlisting}
+erDiagram
+    accounts ||--o{ verification_tokens : receives
+    accounts ||--o{ login_sessions : opens
+    accounts {
+        uuid id PK
+        varchar_320 email UK
+        varchar_255 password_hash
+        varchar_16 role
+        timestamptz verified_at
+        timestamptz created_at
+    }
+    verification_tokens {
+        uuid id PK
+        uuid account_id FK
+        varchar_64 token_hash UK
+        timestamptz expires_at
+        timestamptz consumed_at
+        timestamptz created_at
+    }
+    login_sessions {
+        uuid id PK
+        uuid account_id FK
+        varchar_64 token_hash UK
+        timestamptz expires_at
+        timestamptz revoked_at
+        timestamptz created_at
+    }
+\end{lstlisting}
+\end{document}
+

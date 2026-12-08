@@ -1,0 +1,13 @@
+stateDiagram-v2
+ [*] --> generating
+ generating --> awaiting_answer : validated task
+ generating --> generation_failed : provider error
+ generation_failed --> generating : retry
+ awaiting_answer --> evaluating : writing submitted
+ awaiting_answer --> generating : reading scored
+ awaiting_answer --> complete : fifth reading score
+ evaluating --> evaluation_failed : provider error
+ evaluation_failed --> evaluating : retry
+ evaluating --> generating : accepted evaluation
+ evaluating --> complete : fifth evaluation
+ complete --> [*]

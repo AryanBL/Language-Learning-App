@@ -1,0 +1,189 @@
+import uuid
+from datetime import timedelta
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from app.auth import service
+from app.auth.email import send_verification
+from app.auth.models import Account, LoginSession, VerificationToken
+from app.auth.router import _attempts
+from app.auth.security import hash_password, hash_token
+from app.db import Base, get_db
+from app.main import app
+
+ORIGIN = {"Origin": "http://localhost:3000"}
+EMAIL = "learner@example.com"
+PASSWORD = "a-long-test-password-123"
+
+
+@pytest.fixture
+def context(monkeypatch):
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    Base.metadata.create_all(
+        engine,
+        tables=[
+            Base.metadata.tables[name]
+            for name in ("accounts", "verification_tokens", "login_sessions")
+        ],
+    )
+    maker = sessionmaker(engine, expire_on_commit=False)
+    sent = []
+    monkeypatch.setattr(
+        "app.auth.service.send_verification", lambda email, token: sent.append((email, token))
+    )
+    _attempts.clear()
+
+    def override():
+        with maker() as db:
+            yield db
+
+    app.dependency_overrides[get_db] = override
+    with TestClient(app) as client:
+        yield client, maker, sent
+    app.dependency_overrides.clear()
+    engine.dispose()
+
+
+def post(client, path, data=None):
+    return client.post(path, json=data, headers=ORIGIN)
+
+
+def test_complete_auth_flow(context):
+    client, maker, sent = context
+    assert client.get("/health").json() == {"status": "ok"}
+    response = post(client, "/api/auth/register", {"email": EMAIL.upper(), "password": PASSWORD})
+    assert response.status_code == 201
+    assert "token" not in response.text
+    assert sent[0][0] == EMAIL
+    assert client.get("/api/auth/learner").status_code == 401
+    assert (
+        post(client, "/api/auth/login", {"email": EMAIL, "password": PASSWORD}).status_code == 403
+    )
+    assert post(client, "/api/auth/verify", {"token": sent[0][1]}).status_code == 200
+    assert post(client, "/api/auth/verify", {"token": sent[0][1]}).status_code == 400
+    assert post(client, "/api/auth/login", {"email": EMAIL, "password": "wrong"}).status_code == 401
+    login = post(client, "/api/auth/login", {"email": EMAIL, "password": PASSWORD})
+    assert login.status_code == 200
+    assert login.json()["role"] == "learner"
+    assert "HttpOnly" in login.headers["set-cookie"]
+    assert "SameSite=lax" in login.headers["set-cookie"]
+    assert client.get("/api/auth/me").status_code == 200
+    assert client.get("/api/auth/learner").status_code == 200
+    with maker() as db:
+        account = db.scalar(select(Account).where(Account.email == EMAIL))
+        assert account.password_hash != PASSWORD
+        assert sent[0][1] not in db.scalar(select(VerificationToken)).token_hash
+        assert len(db.scalar(select(LoginSession)).token_hash) == 64
+    assert post(client, "/api/auth/logout").status_code == 200
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_duplicate_expiry_and_role(context):
+    client, maker, sent = context
+    assert (
+        post(client, "/api/auth/register", {"email": EMAIL, "password": PASSWORD}).status_code
+        == 201
+    )
+    assert (
+        post(client, "/api/auth/register", {"email": EMAIL, "password": PASSWORD}).status_code
+        == 409
+    )
+    with maker() as db:
+        token = db.scalar(select(VerificationToken))
+        token.expires_at = service.now() - timedelta(seconds=1)
+        db.commit()
+    assert post(client, "/api/auth/verify", {"token": sent[0][1]}).status_code == 400
+    assert post(client, "/api/auth/resend", {"email": EMAIL}).status_code == 200
+    assert post(client, "/api/auth/verify", {"token": sent[1][1]}).status_code == 200
+    with maker() as db:
+        account = db.scalar(select(Account).where(Account.email == EMAIL))
+        account.role = "tutor"
+        db.commit()
+    assert (
+        post(client, "/api/auth/login", {"email": EMAIL, "password": PASSWORD}).status_code == 200
+    )
+    assert client.get("/api/auth/learner").status_code == 403
+    with maker() as db:
+        session = db.scalar(select(LoginSession))
+        session.expires_at = service.now() - timedelta(seconds=1)
+        db.commit()
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_browser_guards_and_validation(context):
+    client, _, _ = context
+    assert (
+        client.post("/api/auth/register", json={"email": EMAIL, "password": PASSWORD}).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/api/auth/register", content="{}", headers={**ORIGIN, "Content-Type": "text/plain"}
+        ).status_code
+        == 415
+    )
+    assert (
+        post(client, "/api/auth/register", {"email": "bad", "password": PASSWORD}).status_code
+        == 422
+    )
+    assert (
+        post(client, "/api/auth/register", {"email": EMAIL, "password": "short"}).status_code == 422
+    )
+
+
+def test_database_constraints(context):
+    _, maker, _ = context
+    with maker() as db:
+        db.add(
+            Account(
+                id=uuid.uuid4(),
+                email="UPPER@example.com",
+                password_hash=hash_password(PASSWORD),
+                role="learner",
+            )
+        )
+        with pytest.raises(IntegrityError):
+            db.commit()
+        db.rollback()
+        db.add(
+            Account(
+                id=uuid.uuid4(),
+                email="wrong@example.com",
+                password_hash=hash_password(PASSWORD),
+                role="admin",
+            )
+        )
+        with pytest.raises(IntegrityError):
+            db.commit()
+        db.rollback()
+        assert hash_token("sample") != "sample"
+
+
+def test_verification_link_keeps_token_out_of_frontend_request(monkeypatch):
+    sent = []
+
+    class FakeSMTP:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def send_message(self, message):
+            sent.append(message)
+
+    monkeypatch.setattr("app.auth.email.smtplib.SMTP", FakeSMTP)
+    send_verification("learner@example.com", "synthetic-token")
+    body = sent[0].get_content()
+    assert "/verify#token=synthetic-token" in body
+    assert "?token=" not in body

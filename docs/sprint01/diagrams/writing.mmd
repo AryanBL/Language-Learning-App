@@ -1,0 +1,11 @@
+flowchart TD
+ task["Generate writing prompt at selected band"] --> save["Persist prompt and show task"]
+ save --> submit["Commit original learner response"]
+ submit --> assess["Evaluate against seven criteria"]
+ assess --> valid{"Context, verdict and excerpts valid?"}
+ valid -->|No| retry["Keep response available for retry"]
+ retry --> assess
+ valid -->|Yes| record["Store accepted feedback and exact quotes"]
+ record --> count{"Five evaluations?"}
+ count -->|No| task
+ count -->|Yes| result["Store writing estimate with evidence"]

@@ -1,0 +1,13 @@
+-c constraints-linux-py312.txt
+fastapi==0.115.12
+pydantic-settings==2.8.1
+psycopg-pool==3.2.6
+httpx==0.28.1
+psycopg[binary]==3.2.13
+uvicorn[standard]==0.34.2
+argon2-cffi==23.1.0
+email-validator==2.2.0
+
+langdetect==1.0.9
+
+websockets==17.4

@@ -1,0 +1,9 @@
+flowchart TD
+ start["Open reading attempt at B1"] --> gen["Generate and validate passage, choices and key"]
+ gen --> show["Save item and show public fields"]
+ show --> answer["Save selected index"]
+ answer --> score["Compare index with private key and store evidence"]
+ score --> count{"Five scored items?"}
+ count -->|No| band["Move up or down one band"]
+ band --> gen
+ count -->|Yes| result["Store conservative reading estimate or insufficient evidence"]

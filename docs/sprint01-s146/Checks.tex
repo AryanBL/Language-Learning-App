@@ -1,0 +1,16 @@
+The PostgreSQL baseline passed 30 tests before implementation. The expanded suite passed 56 tests. It exercises English and French generation, waveform validation, adaptive scoring, technical retries, concurrent play grants, cross-account isolation, roadmap adjustments, practice persistence and schema upgrades. Browser checks passed both independent skill flows and the grouped diagnostic-to-practice workflow for English and French. Captures use English and Persian interfaces with fixture speech and a synthetic verified learner.
+
+\begin{lstlisting}[language=bash]
+# Backend, with PROFILE_TEST_DATABASE_URL set to a disposable database
+.venv/bin/python -m ruff check .
+.venv/bin/python -m mypy app
+.venv/bin/python -m pytest -q
+# Frontend
+npm run lint
+npm run typecheck
+npm run build
+# Browser checks from backend with Puppeteer, Chromium and eSpeak configured
+PYTHONPATH=. .venv/bin/python tests/browser/run.py
+\end{lstlisting}
+
+The repository’s verification report records final results and tooling. Hosted CI and live OpenAI text and speech were unavailable for this checkout. The fixture verifies the orchestration and playable media. Linguistic difficulty still needs calibration.

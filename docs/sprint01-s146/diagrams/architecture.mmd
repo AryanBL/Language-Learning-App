@@ -1,0 +1,13 @@
+flowchart LR
+  UI["Next.js learner workspace"] -->|"Session cookie + JSON"| API["FastAPI verified learner routes"]
+  API --> D["Assessment and placement"]
+  API --> L["Roadmaps and daily practice"]
+  D --> DB[("PostgreSQL / Psycopg 3")]
+  L --> DB
+  D --> V["Shared validation and AI adapter"]
+  L --> V
+  V --> TXT["OpenAI structured text API"]
+  V --> TTS["OpenAI Realtime speech"]
+  D --> MEDIA[("Private WAV volume")]
+  L --> MEDIA
+  API -->|"Owner-gated WAV"| UI

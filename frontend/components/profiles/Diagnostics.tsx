@@ -1,0 +1,162 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+import { api, ApiError } from "@/lib/api";
+import { skills, type Interface, type Language } from "@/lib/profiles";
+import ListeningPlayer from "./ListeningPlayer";
+
+type Skill = "reading" | "writing" | "listening";
+type Summary = { id: string; skill: Skill; state: string; result_level: string | null; created_at: string };
+type Task = { id: string; ordinal: number; band: string; prompt: string; passage: string | null;
+  choices: string[] | null; answer: string | null; plays_remaining: number | null };
+type Feedback = { selected?: string; anchor?: string; criterion?: string;
+  findings?: { criterion: string; excerpt: string; verdict: string; explanation: string }[];
+  strengths?: string[]; weaknesses?: string[]; limitation?: string };
+type Attempt = Summary & { language: Language; support_language: Language; rubric_version: string;
+  max_tasks: number; current: Task | null; history: (Task & { verdict: string; feedback: Feedback })[];
+  operations: { status: string; provider: string; model: string; error_code: string | null }[] };
+
+const post = (body: object) => ({ method: "POST", body: JSON.stringify(body) });
+
+export default function Diagnostics({ profile, locale, attemptId, onUpdate, readOnly }: {
+  profile: string; locale: Interface; attemptId?: string; readOnly?: boolean; onUpdate?: () => Promise<void>;
+}) {
+  const heading = useId();
+  const fa = locale === "fa";
+  const label = (english: string, persian: string) => fa ? persian : english;
+  const [list, setList] = useState<Summary[]>([]);
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState(false);
+  const [reload, setReload] = useState(0);
+  const [answer, setAnswer] = useState("");
+  const path = "/api/profiles/" + profile + "/attempts";
+
+  useEffect(() => {
+    let live = true;
+    async function restore() {
+      try {
+        const rows = attemptId ? [] : await api<Summary[]>(path);
+        const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete") ?? rows[0];
+        const saved = first ? await api<Attempt>("/api/attempts/" + first.id) : null;
+        if (live) { setList(rows); setAttempt(saved); setError(false); }
+      } catch { if (live) setError(true); }
+      finally { if (live) setBusy(false); }
+    }
+    void restore();
+    return () => { live = false; };
+  }, [attemptId, path, reload]);
+
+  async function act(request: () => Promise<Attempt>, advance = true) {
+    setBusy(true); setError(false);
+    try {
+      let value = await request();
+      setAttempt(value);
+      // A single answer can need one evaluation and one generation. Explicit retry after failure.
+      for (let n = 0; advance && n < 2 && ["generating", "evaluating"].includes(value.state); n++) {
+        const operation = value.state === "generating" ? "generate" : "evaluate";
+        const prior = value.state;
+        value = await api<Attempt>("/api/attempts/" + value.id + "/process",
+          post({ operation, ordinal: value.history.length + 1 }));
+        setAttempt(value);
+        if (value.state === prior) break;
+      }
+      setAnswer("");
+      if (onUpdate) await onUpdate();
+      else setList(await api<Summary[]>(path));
+    } catch (cause) {
+      setError(true);
+      if (cause instanceof ApiError && cause.status === 503) setReload(x => x + 1);
+    }
+    finally { setBusy(false); }
+  }
+
+  async function openSkill(skill: Skill) {
+    const resume = (rows: Summary[]) => rows.find(row => row.skill === skill && row.state !== "complete");
+    const saved = resume(list);
+    if (saved) return api<Attempt>("/api/attempts/" + saved.id);
+    try {
+      return await api<Attempt>(path, post({ skill, request_id: crypto.randomUUID() }));
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 409) {
+        const existing = resume(await api<Summary[]>(path));
+        if (existing) return api<Attempt>("/api/attempts/" + existing.id);
+      }
+      throw cause;
+    }
+  }
+
+  const name = (s: Skill) => skills[s][fa ? 1 : 0];
+  const task = attempt?.current;
+  const audioPath = attempt && task ? `/api/attempts/${attempt.id}/items/${task.id}` : "";
+  const remaining = task?.plays_remaining ?? 0;
+  const failed = attempt?.state.endsWith("_failed");
+  const complete = attempt?.state === "complete";
+  const needsWork = attempt && !complete && attempt.state !== "awaiting_answer";
+  const fixture = attempt?.operations.some(op => op.provider === "fixture");
+  const verdict = (v: string) => v === "meets" ? label("Demonstrated", "نشان داده شد") :
+    v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
+  return <section className={attemptId ? "diagnostic skill-step" : "workspace-card diagnostic"}
+    aria-labelledby={heading} aria-busy={busy}>
+    <h2 id={heading}>{label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
+    {!attemptId && <div className="profile-actions">
+      {(["reading", "writing"] as const).map(skill => <button key={skill} disabled={busy}
+        onClick={() => act(() => openSkill(skill))}>
+        {name(skill)}
+      </button>)}
+    </div>}
+    {!!list.length && <label className="profile-fields">{label("Saved attempts", "ارزیابی‌های ذخیره‌شده")}
+      <select value={attempt?.id ?? ""} disabled={busy} onChange={event => {
+        const id = event.target.value; void act(() => api<Attempt>("/api/attempts/" + id), false);
+      }}>{list.map(row => <option key={row.id} value={row.id}>
+        {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : label("In progress", "در حال انجام"))}
+      </option>)}</select></label>}
+    {busy && <p role="status">{label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")}</p>}
+    {error && <div role="alert">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
+      <button disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>{label("Reload saved state", "بارگیری دوباره")}</button></div>}
+    {attempt && <>
+      <h3>{name(attempt.skill)} · {attempt.history.length}/{attempt.max_tasks}</h3>
+      <progress aria-label={label("Completed tasks", "تکالیف انجام‌شده")} max={attempt.max_tasks} value={attempt.history.length}/>
+      {fixture && <p className="fixture">{label("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
+      {complete && <p role="status"><strong>{label("Provisional skill estimate", "برآورد اولیهٔ مهارت")} · {attempt.result_level ?? verdict("insufficient")}</strong><br/>
+        {label("Based on five tasks. This sample has limited coverage.", "بر پایهٔ پنج تکلیف با پوشش محدود.")}</p>}
+      {needsWork && !busy && !readOnly && <div role="status"><p>{failed ?
+        label("Processing failed. Your saved work is available for retry.", "پردازش ناموفق بود. پاسخ‌های ذخیره‌شده قابل پردازش دوباره‌اند.") :
+        label("Processing pending.", "در انتظار پردازش.")} {failed && <code>{attempt.operations.at(-1)?.error_code}</code>}</p>
+        <button onClick={() => act(() => api<Attempt>("/api/attempts/" + attempt.id + "/process",
+          post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}>
+          {failed ? label("Retry processing", "تلاش دوباره") : label("Continue", "ادامه")}
+        </button></div>}
+      {task && !readOnly && <div className="diagnostic-task" dir="ltr" lang={attempt.language}>
+        {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
+          <ListeningPlayer key={task.id} path={audioPath + "/audio"} remaining={remaining} locale={locale}
+            onPlayed={() => setAttempt(previous => previous?.current ? {
+              ...previous, current: { ...previous.current, plays_remaining: Math.max(0, remaining - 1) },
+            } : previous)}
+            onUnavailable={() => void act(() => api<Attempt>("/api/attempts/" + attempt.id), false)}
+            onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
+              post({ request_id: grant })), false)}/>}
+        <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · {task.band}</small>
+        {task.passage && <blockquote>{task.passage}</blockquote>}
+        <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
+          "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
+          <fieldset disabled={busy || attempt.state !== "awaiting_answer"}><legend>{task.prompt}</legend>
+            {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
+              <input required type="radio" name="answer" value={i} checked={answer === String(i)} onChange={e => setAnswer(e.target.value)}/>{choice}</label>) :
+              <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer} onChange={e => setAnswer(e.target.value)}/>}
+            {attempt.state === "awaiting_answer" && <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>{label("Submit answer", "ثبت پاسخ")}</button>}
+          </fieldset>
+        </form></div>}
+      {attempt.history.map(h => <details key={h.ordinal}><summary>{label("Evidence", "شواهد")} {h.ordinal} · {h.band} · {verdict(h.verdict)}</summary>
+        <div dir="ltr" lang={attempt.language}><p>{h.prompt}</p><blockquote>{h.feedback.selected ?? h.answer}</blockquote>
+          {h.feedback.criterion && <p>{h.feedback.criterion.replaceAll("_", " ")}
+            {h.feedback.anchor && <> · <q>{h.feedback.anchor}</q></>}</p>}</div>
+        <div dir="ltr" lang={attempt.support_language}>{h.feedback.findings?.map(f => <p key={f.criterion}>
+          <strong>{f.criterion}</strong> · {verdict(f.verdict)}<br/><q lang={attempt.language}>{f.excerpt}</q><br/>{f.explanation}</p>)}
+          {!!h.feedback.strengths?.length && <p>{label("Strengths", "نقاط قوت")} · {h.feedback.strengths.join(" ")}</p>}
+          {!!h.feedback.weaknesses?.length && <p>{label("Areas to develop", "زمینه‌های بهبود")} · {h.feedback.weaknesses.join(" ")}</p>}
+          {h.feedback.limitation && <p>{h.feedback.limitation}</p>}</div>
+      </details>)}
+    </>}
+  </section>;
+}

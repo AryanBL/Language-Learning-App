@@ -1,0 +1,12 @@
+flowchart TD
+ load["Restore saved attempt"] --> lease{"Running operation?"}
+ lease -->|Active| wait["Refresh saved state"]
+ lease -->|Expired| expire["Record lease expiration"]
+ lease -->|None| quota{"Under retry limit?"}
+ expire --> quota
+ quota -->|No| pause["Wait five minutes"]
+ quota -->|Yes| providerCall["Claim new lease and call provider"]
+ providerCall --> success{"Valid output?"}
+ success -->|Yes| commit["Commit once under current lease"]
+ success -->|No| failed["Record technical code and retain response"]
+ failed --> load

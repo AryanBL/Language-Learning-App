@@ -1,0 +1,65 @@
+"""Public response contracts for the REST API."""
+
+from datetime import datetime
+from typing import Any, Literal
+from uuid import UUID
+
+from pydantic import BaseModel
+
+from app.assessment.contracts import Band, Language, Skill, Verdict
+
+
+class Summary(BaseModel):
+    id: UUID
+    skill: Skill
+    state: Literal[
+        "generating",
+        "awaiting_answer",
+        "evaluating",
+        "generation_failed",
+        "evaluation_failed",
+        "complete",
+    ]
+    result_level: Band | None
+    created_at: datetime
+
+
+class Task(BaseModel):
+    id: UUID
+    ordinal: int
+    band: Band
+    prompt: str
+    passage: str | None
+    choices: list[str] | None
+    answer: str | None
+    plays_remaining: int | None = None
+
+
+class Evidence(Task):
+    verdict: Verdict
+    feedback: dict[str, Any]
+
+
+class Operation(BaseModel):
+    operation: Literal["generate", "evaluate"]
+    ordinal: int
+    status: Literal["running", "failed", "ok"]
+    error_code: str | None
+    provider: str
+    model: str
+    prompt_version: str
+    started_at: datetime
+    finished_at: datetime | None
+    usage: dict | None
+
+
+class Attempt(Summary):
+    profile_id: UUID
+    language: Language
+    support_language: Language
+    rubric_version: str
+    history: list[Evidence]
+    current: Task | None
+    operations: list[Operation]
+    max_tasks: int
+    unassessed_skills: list[Literal["listening", "speaking"]]

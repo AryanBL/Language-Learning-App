@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant API
+ participant Database
+ participant Adapter
+ participant Provider
+ API->>Database: Claim operation and commit
+ API->>Adapter: Context, descriptor and private input
+ Adapter->>Provider: System rules and structured schema
+ Provider-->>Adapter: JSON and usage
+ Adapter->>Adapter: Validate context, language and evidence
+ Adapter-->>API: Validated output or error code
+ API->>Database: Lock attempt and verify lease before commit

@@ -1,0 +1,7 @@
+flowchart TD
+  E["Skill evidence: five evaluated samples each"] --> A["Two distinct successes; cap below lowest failed band"]
+  A --> C{"All three have supported bands and no contradictory band outcomes?"}
+  C -->|No| W["Withhold overall; explain incomplete, insufficient or conflicting evidence"]
+  C -->|Yes| M["Use lowest supported band for conservative learning placement"]
+  W --> S["Speaking unassessed; preserve rubric, priorities and evidence references"]
+  M --> S

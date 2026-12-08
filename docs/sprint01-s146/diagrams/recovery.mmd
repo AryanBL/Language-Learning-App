@@ -1,0 +1,10 @@
+flowchart TD
+  A["Open saved diagnostic"] --> D{"Current state"}
+  D -->|Awaiting answer| R["Restore owned task and playback budget"]
+  D -->|Failed evaluation| E["Retry same response under a new bounded lease"]
+  D -->|Missing or failed audio| M["Generate replacement recording for the same unscored item"]
+  D -->|Processing| P["Finish or recover after lease expiry"]
+  D -->|Complete| H["Read persisted result"]
+  R --> X["Optional archive retains saved state"]
+  X --> F["Fresh request creates a new diagnostic"]
+  H --> F

@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_DB: language
+      POSTGRES_USER: language
+      POSTGRES_PASSWORD: language_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U language -d language"]
+      interval: 5s
+      retries: 10
+  mailpit:
+    image: axllent/mailpit:v1.24.0
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+  api:
+    build: ./backend
+    image: language-learning-app-api:local
+    environment:
+      DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_AUDIO_MODEL: ${OPENAI_AUDIO_MODEL:-gpt-realtime-2.1-mini}
+      OPENAI_AUDIO_VOICE: ${OPENAI_AUDIO_VOICE:-marin}
+      AUDIO_DIRECTORY: /srv/private-audio
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-production}
+      FRONTEND_ORIGIN: http://localhost:3000
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      EMAIL_FROM: verify@language.local
+      COOKIE_SECURE: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - assessment_audio:/srv/private-audio
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+volumes:
+  pgdata:
+  assessment_audio:
+

@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fontspec,microtype,booktabs,longtable,array,tabularx,graphicx,listings}
+\usepackage{tikz,fancyhdr,titlesec,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ivory}{HTML}{FBF7EF}
+\definecolor{ink}{HTML}{40332E}
+\definecolor{terra}{HTML}{9E4C3A}
+\definecolor{plum}{HTML}{6F3644}
+\definecolor{sand}{HTML}{EADBCB}
+\pagecolor{ivory}\color{ink}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\hypersetup{colorlinks=true,linkcolor=plum,urlcolor=terra}
+\titleformat{\section}{\Large\bfseries\color{plum}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{terra}}{\thesubsection}{.65em}{}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.25em}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small LANGUAGE LEARNING PROJECT}\fancyhead[R]{\small SPRINT 01 / S3 + S4}
+\fancyfoot[C]{\thepage}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{sand!32},frame=single,
+  rulecolor=\color{sand},breaklines=true,columns=fullflexible,showstringspaces=false,
+  keywordstyle=\color{plum}\bfseries,commentstyle=\color{terra},stringstyle=\color{terra}}
+\lstdefinelanguage{HTTPExamples}{
+  morekeywords={GET,POST,PATCH,PUT,ProfileResponse},
+  morecomment=[s]{/*}{*/},morestring=[b]"
+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{35mm}
+{\sffamily\large\color{terra} ENGINEERING FIELD GUIDE\par}
+\vspace{12mm}
+{\Huge\bfseries\color{plum} Language Profiles and\\[3mm] Study Preferences\par}
+\vspace{10mm}
+{\Large Language Learning Project \textperiodcentered\ Sprint 01\par}
+\vspace{22mm}
+\rule{.75\textwidth}{1pt}\par\vspace{8mm}
+{\large S3 and S4 implementation and verification\par}
+\vfill
+{\sffamily 26 November 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+
+\section{Executive summary}
+A verified learner can now create one profile for each language they study, choose a support language, and save a separate study plan for each profile. The learner space restores the selected profile after a reload or a new sign-in. It also offers an English or Persian interface independent of either profile language.
+
+S1 supplies the web app, API, PostgreSQL, and migration system. S2 supplies the verified learner session. S3 adds profile identity and ownership, and S4 adds preferences and an accessible onboarding interface. The next assessment package can use a profile ID as its ownership anchor. No diagnostic or progression record is assigned to a profile.
+
+\section{Review of S1 and S2}
+The Next.js App Router frontend talks to FastAPI through a credentialed JSON client. The API uses a request-scoped SQLAlchemy session. A cookie carries an opaque session token, and PostgreSQL holds a digest, expiration, and revocation time. The existing \code{learner} dependency requires a verified account and learner role. All seven routes added here reuse it. Existing login and verification endpoints retain their contracts.
+
+The original CORS policy allowed GET and POST. Profile and preference editing needed PATCH and PUT added to the same exact-origin policy. The dashboard previously treated all backend failures as login failures. The new page redirects on 401 and 403 and offers a retry view for service errors. Auth unit tests still use SQLite with just the original auth tables. The profile suite uses PostgreSQL to exercise arrays, constraints, conflicts, and migrations directly.
+
+\section{Development environment}
+\begin{tabularx}{\linewidth}{L{.29\linewidth}X}
+\toprule Tool & Version and use\\\midrule
+Python / pip & Python 3.12.3 and pip 25.1.1 in the existing virtual environment\\
+FastAPI / Pydantic & 0.115.12 / 2.14.4, inherited API and validation stack\\
+SQLAlchemy / Alembic & 2.0.40 / 1.15.2 with psycopg 3.2.13\\
+Auth / testing & Argon2-cffi 23.1.0, pytest 8.3.5, Ruff 0.11.5, mypy 1.15.0\\
+Git / Docker / Compose & 2.53.0 / 29.9.1 / 5.6.0 with PostgreSQL 16.8 and Mailpit 1.24.0\\
+Node / npm & Temporary Linux Node 22.15.0 and npm 10.9.2\\
+UI toolchain & Next.js 16.4.6, React 19.2.7, TypeScript 5.8.3, ESLint 9.39.5\\
+Artifacts & Tectonic 0.17.0, DejaVu fonts, PyMuPDF 1.26.5 and Mermaid CLI 11.12.0\\
+Browser & Playwright 1.56.1, using Chromium 131 supplied with the temporary Mermaid tooling\\
+\bottomrule
+\end{tabularx}
+
+The application dependency declarations and lockfile use the existing pins. Browser and document tools were restored outside the repository. The standalone Playwright browser installer did not recognize the host's Ubuntu 26.04 version, so tests used the Chromium binary supplied by the Mermaid renderer. The missing Docker Buildx plugin required the documented legacy image build.
+
+\section{Project layout}
+The legend uses \texttt{+} for added and \texttt{*} for modified files or groups.
+\begin{lstlisting}
+backend/
+  app/
+    auth/                   session, role and verification (inherited)
+    db.py, config.py        session factory and settings (inherited)
+    main.py                 * router registration and CORS
+    profiles/               + SQL models, schemas, service, routes
+  alembic/
+    env.py                  * register model metadata and check defaults
+    versions/
+      0001_accounts.py      inherited authentication migration
+      0002_profiles.py      + language profiles, preferences, settings
+  tests/
+    test_auth.py            * keep SQLite fixture scoped to auth tables
+    test_profiles.py        + PostgreSQL API, upgrade, constraint tests
+frontend/
+  app/dashboard/            * server page, + loader and workspace CSS
+  components/
+    SignOut.tsx             * workspace labels and pending state
+    profiles/               + workspace, reusable form, translated copy
+  lib/
+    api.ts                  * preserve HTTP status on client errors
+    profiles.ts             + shared UI types, choices and sample phrases
+  app/{login,register,verify}/   inherited authentication pages
+.github/workflows/ci.yml    * PostgreSQL profile test configuration
+README.md                   * runbook and endpoint contracts
+ER_Diagram.md/.mmd         * schema Markdown and + standalone source
+docs/
+  Technical_Documentation.* inherited S1/S2 guide
+  Sprint_01_S3_S4.*         + editable guide and compiled PDF
+  assets/                   + Mermaid render and browser screenshots
+S3_S4_IMPLEMENTATION_REPORT.md   + verification evidence
+\end{lstlisting}
+
+\section{Architecture and data flow}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 10mm,
+  card/.style={draw=terra,fill=sand!50,rounded corners=3pt,align=center,inner sep=6pt,font=\small},
+  flow/.style={-Stealth,thick,draw=plum}]
+\node[card] (browser) {Browser\\selector and forms};
+\node[card,right=of browser] (next) {Next.js\\protected dashboard};
+\node[card,right=of next] (api) {FastAPI\\auth and profiles};
+\node[card,below=of api] (store) {SQLAlchemy / psycopg\\PostgreSQL};
+\draw[flow] (browser) -- node[above,font=\scriptsize]{page} (next);
+\draw[flow] (next) -- node[above,font=\scriptsize]{cookie + GET} (api);
+\draw[flow] (api) -- node[right,font=\scriptsize]{queries and commits} (store);
+\draw[flow] (browser.south) |- node[pos=.75,below,font=\scriptsize]{credentialed profile and settings writes} (api.south west);
+\end{tikzpicture}
+\end{center}
+On navigation or refresh, the Next.js server forwards the cookie to \code{GET /api/profiles} and renders the returned workspace. It disables fetch caching for that request. For edits, the browser sends JSON directly to FastAPI over the existing credentialed CORS path. The API checks the session, validates the payload, scopes queries to the account, and returns the saved data. The UI applies the result after the server responds.
+
+\clearpage
+\section{Backend modules}
+\begin{longtable}{L{.23\linewidth}L{.70\linewidth}}
+\toprule File & Role and example\\\midrule\endhead
+\code{models.py} & Maps \code{LanguageProfile}, \code{StudyPreferences}, and \code{LearnerSettings} to PostgreSQL. Accessing a profile loads its optional preferences with a left join. The model declares the same keys, arrays and checks as revision 0002.\\
+\code{schemas.py} & Provides enumerated language codes and preference choices, a strict integer minute range, array cardinality and duplicate checks, and response types. \code{ProfileCreate} accepts a whole preference object or leaves it absent. For example, a string minute value \code{"30"} returns 422. Extra fields, including ownership and progression fields, are rejected.\\
+\code{service.py} & Centralizes persistence. \code{owned\_profile} filters by account ID and profile ID in one query. \code{workspace} returns owned profiles, the selected profile and the interface language. \code{create\_profile} inserts with conflict handling, stages preferences and selects the profile in one transaction. \code{save\_preferences} atomically replaces the preference row; settings upserts update one column at a time.\\
+\code{router.py} & Binds validated requests to the current learner and a database session. Uses the shared ownership helper for reads, support updates, preference updates, and profile selection. Maps duplicate creates to 409 and absent or foreign IDs to the same 404. Returns only the fields declared in its response types.\\
+\code{main.py} & Registers profile routes, extends allowed CORS methods, and keeps the origin, JSON, error and cache controls inherited from S1/S2.\\
+\code{alembic/env.py} & Loads model metadata and compares database defaults during drift detection. Revision 0002 creates three new tables after revision 0001 and does not alter authentication tables.\\
+\bottomrule
+\end{longtable}
+
+\section{Database and data dictionary}
+The figure covers the six application tables. Alembic's \code{alembic\_version} is migration bookkeeping.
+\begin{center}
+\includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{assets/ER_Diagram.png}
+\end{center}
+
+Unless marked nullable, columns require a value. UUID primary keys use Python generation in the ORM, with no SQL-generated UUID default. PostgreSQL stores timestamps as \code{timestamptz}. Auth code supplies UTC expiry and status times. Account, token, session, and profile creation timestamps default to database \code{now()}.
+
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{.24\linewidth}L{.24\linewidth}L{.45\linewidth}}
+\toprule Column & Type and key & Meaning / constraint\\\midrule\endhead
+\multicolumn{3}{l}{\textbf{accounts} (auth identity and capability)}\\
+id & uuid, PK & Stable owner identity.\\
+email & varchar(320), UK & Lowercase normalized address. Database enforces lowercase and uniqueness.\\
+password\_hash & varchar(255) & Encoded Argon2id hash. Never returned by the API.\\
+role & varchar(16) & Learner or tutor. SQL default learner.\\
+verified\_at & timestamptz, nullable & Timestamp set when email verification succeeds.\\
+created\_at & timestamptz & Creation time.\\\midrule
+\multicolumn{3}{l}{\textbf{verification\_tokens} (email confirmation)}\\
+id & uuid, PK & Verification record.\\
+account\_id & uuid, FK & Indexed reference to accounts. Cascades on account deletion.\\
+token\_hash & varchar(64), UK & SHA-256 digest of the emailed opaque token.\\
+expires\_at & timestamptz & Verification deadline.\\
+consumed\_at & timestamptz, nullable & Set as part of successful verification.\\
+created\_at & timestamptz & Issue time.\\\midrule
+\multicolumn{3}{l}{\textbf{login\_sessions} (revocable sign-in state)}\\
+id & uuid, PK & Session record.\\
+account\_id & uuid, FK & Indexed reference to accounts. Cascades on account deletion.\\
+token\_hash & varchar(64), UK & Digest of the opaque cookie value.\\
+expires\_at & timestamptz & Requests after this deadline fail authentication.\\
+revoked\_at & timestamptz, nullable & Set when the current session is signed out.\\
+created\_at & timestamptz & Session creation time.\\\midrule
+\multicolumn{3}{l}{\textbf{language\_profiles} (per-language ownership anchor)}\\
+id & uuid, PK & ID future profile-specific records can reference.\\
+owner\_id & uuid, FK & References accounts with cascade. Part of two unique pairs.\\
+learning\_language & varchar(2) & One of en, de, fr, it, fa. Immutable through the API. Unique with owner.\\
+support\_language & varchar(2) & Same set. Editable and may equal the learning language.\\
+created\_at & timestamptz & First-created fallback uses this and the UUID as tie breaker.\\\midrule
+\multicolumn{3}{l}{\textbf{study\_preferences} (optional one-to-one plan)}\\
+profile\_id & uuid, PK and FK & References language profiles with cascade. One plan maximum.\\
+purpose & varchar(16) & One of seven fixed purpose codes.\\
+interests & varchar(16)[] & Zero to nine allowed interest codes. Blank is an empty array.\\
+daily\_minutes & smallint & Integer 5--180, inclusive.\\
+target\_skills & varchar(9)[] & One to four allowed skill codes.\\
+correction & varchar(16) & Immediate, selective, or end-of-session code.\\\midrule
+\multicolumn{3}{l}{\textbf{learner\_settings} (account-level selection and interface)}\\
+owner\_id & uuid, PK and FK & References accounts with cascade. Also part of the composite FK.\\
+active\_profile\_id & uuid, nullable, composite FK & The pair with owner must exist in language profiles. Null permits selecting an interface before onboarding.\\
+interface\_language & varchar(2) & en or fa. SQL default en.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+An account can have many sessions, verification tokens and profiles. It can have at most one settings row. A profile can have at most one preferences row. The two composite unique indexes on \code{language\_profiles} start with \code{owner\_id}, which also supports the short owner listing. The redundant unique pair \code{(owner\_id, id)} is the target of the composite foreign key from settings. It prevents a selected profile from belonging to another account even for a direct SQL write. The settings primary key looks up the account's single row. Profile deletion would have to account for an active reference before deletion. The application offers no profile deletion endpoint.
+
+Study arrays are checked for shape, cardinality and allowed values in PostgreSQL. Pydantic additionally rejects duplicates. Keeping small bounded arrays on one row avoids association tables and supports structured use later. Relational columns let PostgreSQL enforce types and important checks without custom JSON rules.
+
+\subsection{Synthetic example records}
+Read IDs like \code{A}, \code{E}, and \code{G} as aliases for UUIDs. Hashes below are placeholders. Times are UTC.
+\begin{lstlisting}
+accounts:       A, ada@example.com, <argon2id>, learner, 10:02, 10:00
+verification:   V, A, <digest>, expires=12:00, used=10:02, created=10:00
+session:        S, A, <digest>, expires=next day 10:05,
+                revoked=null, created=10:05
+profiles:       E, A, en, fa, 10:10
+                G, A, de, en, 10:18
+preferences:    E, career, [technology, science], 30,
+                [writing, speaking], immediate
+                G, travel, [culture], 15, [listening], end_of_session
+settings:       A, G, fa
+\end{lstlisting}
+Changing the selected profile from G to E changes only the active reference. Changing G's minutes edits G's preferences row. Updating E's support language edits E's profile row, keeping E's stable ID and preferences. Login creates another session row for A and reads the same settings on dashboard load.
+
+\section{Profile workflows}
+\begin{center}
+\begin{tikzpicture}[x=2.28cm,y=.64cm,>=Stealth,font=\scriptsize]
+\foreach \x/\label in {0/Browser,1/Next.js,2/Router,3/Auth,4/Service,5/SQLAlchemy,6/PostgreSQL}{
+  \node at (\x,0){\label};
+  \draw[densely dotted,terra] (\x,-.25)--(\x,-9.4);
+}
+\draw[->,plum] (0,-1)--node[above]{dashboard}(1,-1);
+\draw[->,plum] (1,-2)--node[above]{GET profiles}(2,-2);
+\draw[->,plum] (2,-3)--node[above]{session}(3,-3);
+\draw[->,plum] (3,-4)--node[above]{digest lookup and verified account}(6,-4);
+\draw[->,plum] (2,-5)--node[above]{owner + payload}(4,-5);
+\draw[->,plum] (4,-6)--node[above]{owned query}(5,-6);
+\draw[->,plum] (5,-7)--node[above]{SQL}(6,-7);
+\draw[->,plum] (4,-8)--node[above]{workspace}(2,-8);
+\draw[->,plum] (2,-9)--node[above]{JSON for initial render}(1,-9);
+\end{tikzpicture}
+\end{center}
+First sign-in with an empty list renders the form. Submission posts both languages and the full plan. The API inserts the profile with \code{ON CONFLICT DO NOTHING} against the owner's language key. It then saves the new preferences and selection in one commit. If two creates target the same language, the database grants one unique key and the other request receives 409. An interrupted network response can be resolved by reloading the saved workspace.
+
+Adding another language uses the same form and selects the new profile. The UI disables already-owned learning language options. Switching posts the chosen UUID to the selection endpoint and the service first looks it up under the current account. Support editing accepts only a supported support code. A foreign or missing profile returns 404 in either case.
+
+\begin{center}
+\begin{tikzpicture}[x=2.28cm,y=.60cm,>=Stealth,font=\scriptsize]
+\foreach \x/\label in {0/Browser,1/Router,2/Auth,3/Service,4/SQLAlchemy,5/PostgreSQL}{
+  \node at (\x,0){\label};\draw[densely dotted,terra] (\x,-.25)--(\x,-7.45);
+}
+\draw[->,plum] (0,-1)--node[above]{PATCH or PUT}(1,-1);
+\draw[->,plum] (1,-2)--node[above]{learner}(2,-2);
+\draw[->,plum] (1,-3)--node[above]{owner + ID + validated input}(3,-3);
+\draw[->,plum] (3,-4)--node[above]{owned query}(4,-4);
+\draw[->,plum] (4,-5)--node[above]{SQL}(5,-5);
+\draw[->,plum] (4,-6)--node[above]{upsert / update and commit}(5,-6);
+\draw[->,plum] (1,-7)--node[above]{saved JSON}(0,-7);
+\end{tikzpicture}
+\end{center}
+A fresh GET restores the account's selection. An unset or unavailable selection falls back to the oldest owned profile, ordered by creation time and ID. An empty list leads to first-profile onboarding. Selection is shared across sessions and devices and the latest committed selection becomes visible on the next load.
+
+\section{Study preference workflow}
+The form collects fixed choices for purpose, interests, skills and corrections, plus a daily minute budget. It uses the same reusable fields at creation and during edits. A new plan requires a purpose, minute budget, one or more target skills, and one correction mode. Interests are optional. Native input checks help learners catch invalid values, and the API validates every write independently.
+
+Preferences are read as part of a profile or workspace response. An older or API-created profile may have \code{preferences: null} and offers the same editor to finish configuration. A complete PUT either creates the row or replaces all five values. Repeated identical writes produce the same plan. Concurrent edits of the whole plan use the last committed write. The UI keeps unsaved input in memory during request failures. Reloading a draft before its first save starts the form again.
+
+Ada can emphasize speaking and writing for her English work profile while focusing on listening for her German travel profile. Future personalization can read these structured choices using the owned profile ID. The skill list affects practice priorities. Formal assessments still require all four skills, and correction mode applies to practice.
+
+\section{REST API}
+All routes below require a verified learner cookie. Writes use JSON and the configured frontend Origin. A missing, invalid, expired or revoked session returns 401. An authenticated non-learner or disallowed write origin returns 403. Invalid bodies or UUIDs return 422, including unexpected fields. Unsupported write content type returns 415. The live OpenAPI contract is at \code{/openapi.json}, with interactive documentation at \code{/docs}.
+\begin{longtable}{L{.29\linewidth}L{.30\linewidth}L{.34\linewidth}}
+\toprule Route & Request & Response or specific error\\\midrule\endhead
+GET \code{/api/profiles} & No body. Reads current account's profiles and settings. & 200 workspace, including an empty list when new.\\
+POST \code{/api/profiles} & Learning and support codes, optional full preferences. & 201 profile, selected on successful create. 409 if that target already exists.\\
+GET \code{/api/profiles/\{id\}} & UUID in path. & 200 owned profile, 404 for missing or foreign UUID.\\
+PATCH \code{/api/profiles/\{id\}} & \code{support\_language}. & 200 updated owned profile, 404 if unavailable.\\
+PUT \code{/api/profiles/} \code{\{id\}/preferences} & Five required preference fields. & 200 saved preference object, 404 if profile unavailable.\\
+PATCH \code{/api/me/active-profile} & \code{profile\_id} UUID. & 200 settings, 404 for missing or foreign profile.\\
+PATCH \code{/api/me/settings} & \code{interface\_language}, en or fa. & 200 settings. Leaves active selection independent.\\
+\bottomrule
+\end{longtable}
+Examples use \code{<id>} as a UUID placeholder. Data returned by the API uses the longer field names shown below.
+\begin{lstlisting}[language=HTTPExamples]
+POST /api/profiles
+{"learning_language":"en","support_language":"fa",
+ "preferences":{"purpose":"career","interests":["technology"],
+ "daily_minutes":30,"target_skills":["writing","speaking"],
+ "correction":"immediate"}}
+
+201 ProfileResponse (also returned by GET /api/profiles/<id>)
+{"id":"<id>","learning_language":"en","support_language":"fa",
+ "created_at":"2026-11-26T12:00:00Z","preferences":{ /* plan above */ }}
+
+GET /api/profiles
+200 {"active_profile_id":"<id>","interface_language":"en",
+     "profiles":[ /* profile responses */ ]}
+
+PATCH /api/profiles/<id>
+{"support_language":"en"}
+200 ProfileResponse (support_language is now "en")
+404 {"detail":"Profile not found"}
+
+PUT /api/profiles/<id>/preferences
+{"purpose":"travel","interests":[],"daily_minutes":15,
+ "target_skills":["listening"],"correction":"end_of_session"}
+200 {"purpose":"travel","interests":[],"daily_minutes":15,
+     "target_skills":["listening"],"correction":"end_of_session"}
+
+PATCH /api/me/active-profile
+{"profile_id":"<id>"}
+200 {"active_profile_id":"<id>","interface_language":"en"}
+
+PATCH /api/me/settings
+{"interface_language":"fa"}
+200 {"active_profile_id":"<id>","interface_language":"fa"}
+\end{lstlisting}
+
+\section{Frontend and accessibility}
+The server dashboard is the single authenticated entry point. \code{LearnerWorkspace} renders either first setup or the saved profile summary. It owns the selected form mode, pending request status, and success or error announcement. \code{ProfileForm} reuses native selects, labeled checkboxes, and a numeric input. Forms mount with the selected profile's values. The summary shows both languages and all five saved categories. The client keeps a draft on a recoverable save error and closes the form after a successful save.
+
+The new workspace uses flexible grids, logical spacing, visible keyboard focus outlines and native form semantics. Controls disable during saves and dynamic feedback is announced with status or alert roles. The styling builds on the prior cool tones and reduced-motion behavior.
+
+\IfFileExists{assets/s34-english-dashboard.png}{
+  \begin{center}
+  \includegraphics[width=\linewidth,keepaspectratio]{assets/s34-english-dashboard.png}\par
+  \small Actual English learner workspace after saving two profiles.
+  \end{center}
+}{}
+
+\section{Internationalization and direction}
+Interface language translates the learner workspace controls. Support language describes the language that future learning help should use. Learning language is the profile's target language. All three are independent. The outer public navigation and authentication pages remain English.
+
+The workspace sets \code{lang=fa dir=rtl} for Persian and \code{lang=en dir=ltr} for English. Sample phrases have their own language and direction. For example, the English greeting remains left-to-right and left-aligned within a Persian workspace. The Persian sample is right-to-left even within an English workspace. Localized number formatting displays the saved minute count without changing its numeric value.
+\begin{figure}[p]
+  \centering
+  \begin{minipage}[t]{.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{assets/s34-onboarding.png}
+    \par\small English first-profile onboarding
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{assets/s34-persian-dashboard.png}
+    \par\small Persian workspace with an English LTR phrase
+  \end{minipage}
+  \caption{Actual browser screenshots at a 390 px viewport.}
+\end{figure}
+
+\section{Security, privacy and isolation}
+The session identifies the account. Every object lookup includes that account as the owner, even when the client supplies a valid UUID. Missing and foreign IDs return the same 404, limiting disclosure of another learner's profile. Both settings and preferences are scoped by database keys. Updates accept only the properties allowed by their request schema. A client cannot change owner identity, role, diagnostic status, or completed levels in these contracts.
+
+Preference categories use fixed choices. This limits privacy exposure and validation complexity. There are no journal, message, or optional context fields. Before production, the established requirements for TLS, secure cookies, shared rate limiting, mail delivery and retention still apply. There is no new production deployment in this package.
+
+\section{Verification}
+\begin{longtable}{L{.33\linewidth}L{.60\linewidth}}
+\toprule Gate & Evidence\\\midrule\endhead
+Backend regression and API tests & 15 tests passed, including five inherited auth tests. The ten PostgreSQL cases cover all 25 language pairs, edited support language, isolated preferences, session restoration, concurrent creates, rejected users and invalid payloads. An existing dependency warns about Starlette's AnyIO alias.\\
+Migration and integrity & Isolated PostgreSQL schemas ran both fresh migration history and a seeded S1/S2 upgrade. The account, verification token and live session were preserved. Direct writes exercised forbidden owners, languages, duplicate keys, minutes and skills. Alembic reported no drift against the upgraded Compose database.\\
+Static checks and build & Ruff and mypy passed. Next.js lint, TypeScript and the production build passed.\\
+Browser & Chromium passed registration and Mailpit verification, protected navigation, first and second profile setup, keyboard focus and form validation at 390 px, save error and retry, settings edits, profile switching, reload, sign-out and re-login. The English sample computed LTR under the Persian RTL workspace.\\
+Restart & Restarting PostgreSQL and FastAPI preserved both profiles, their separate minute budgets, and the active selection. Health, readiness and live OpenAPI checks returned 200.\\
+PDF and Mermaid & Mermaid CLI rendered the schema source. Tectonic compiled this guide with the rendered diagram and complete source appendix.\\
+\bottomrule
+\end{longtable}
+The first baseline command was run from the wrong working directory and could not import the backend package. Running from \code{backend/} resolved it. The sandbox restricts local Docker and some child processes, so the tested build, container commands and browser ran with approved local access. Hosted CI is configured to run the PostgreSQL suite and existing frontend gates.
+
+\section{Installation and execution}
+Use Python 3.12, Node 22, Docker and Docker Compose. The README lists the development environment variables. Start the API container, which applies migrations before serving traffic, then start Next.js in a separate terminal.
+\begin{lstlisting}[language=bash]
+cp .env.example .env
+docker compose up -d --build api
+cd frontend
+npm ci
+npm run dev
+\end{lstlisting}
+Use \url{http://localhost:3000} for the web app, \url{http://localhost:8025} for the verification inbox, and \url{http://localhost:8000/docs} for API documentation. In a separate backend terminal with dependencies installed:
+\begin{lstlisting}[language=bash]
+cd backend
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/ruff check .
+.venv/bin/mypy app
+export PROFILE_TEST_DATABASE_URL=postgresql+psycopg://language:language_dev_only@localhost:5432/language
+.venv/bin/pytest -q
+.venv/bin/alembic check
+\end{lstlisting}
+The test role must be able to create schemas in its test database. The suite creates and drops only its own random schemas. The README lists the legacy Docker build command for hosts without Buildx. The deployed API uses the internal Compose network to reach PostgreSQL and Mailpit.
+
+\section{Architectural choices and trade-offs}
+Short language codes are stable in the database and UI, while labels and sample text are presentation data. A profile is unique by owner and target because changing explanations should not split that learning history. Preferences use an optional one-to-one table. That avoids partial nullable states while keeping creation with a complete plan atomic. An embedded JSON object could accommodate arbitrary future choices, but would make allowed values and numeric constraints harder to inspect and enforce.
+
+Active profile and interface are stored once per account instead of in browser storage. This makes re-login and another browser consistent at the cost of last-write behavior across devices. A composite foreign key strengthens the ownership invariant. Modifying an interface and switching profiles touch independent columns. A resource-specific preference PUT ensures that a complete plan is the unit of saving.
+
+The backend keeps profile workflows in one module with routes, types, mapping and service files. The frontend receives a single workspace response for the small profile list. Local state is appropriate for immediate edits on one page. A fresh request on reload avoids duplicating backend authority in browser storage. The shared layout uses semantic direction attributes instead of separate RTL pages.
+
+\section{Sprint acceptance}
+\begin{longtable}{L{.37\linewidth}L{.15\linewidth}L{.41\linewidth}}
+\toprule Criterion & Status & Evidence\\\midrule\endhead
+S3 all language pairs and validation & Passed & PostgreSQL API matrix accepted all 25, including same-language pairs. Bad codes rejected.\\
+S3 ownership and one profile per target & Passed & Foreign reads, writes, and selection return 404. A concurrent duplicate returns 409.\\
+S3 switch, restore and edit support & Passed & API exercised switching and new-session restore. Support edit preserves preferences.\\
+S4 all preference values and isolation & Passed & Two profiles with distinct plans retained values through both API and database reads.\\
+S4 responsive keyboard onboarding and Persian proof & Passed & Chromium verified keyboard focus, validation, no overflow at 390 px, and nested LTR content. Screenshots show the actual workspace.\\
+No unsupported progression or diagnosis & Passed & No corresponding fields, records or routes. Extra fields rejected.\\
+Migration and auth regression & Passed & Fresh and seeded upgrade suites, five auth tests and no schema drift.\\
+Full localization / accessibility settings & Deferred & UC 07 is a partial sprint slice.\\
+\bottomrule
+\end{longtable}
+
+\section{Preparation for S5}
+A future writing attempt can reference \code{language\_profiles.id} and scope its reads by joining through the current account and selected profile. A request for a specific assessment should carry an explicit profile ID. That avoids mixing history when the learner switches profile in another tab. A future service can use the owned profile lookup for target and support language, then read the optional preferences record for practice context. Diagnostic estimates, active course levels, validated completions and class levels belong to separate records with their own rules.
+
+\section{Limitations and future work}
+This slice implements the English and Persian learner workspace, including direction markup and native controls. Public authentication and account recovery pages remain English, and broader display settings and accessibility auditing are deferred. Unsaved drafts are in memory only. Cross-device changes appear on reload and are not pushed live. The preference catalog uses fixed choices, and a complete preference replacement uses the last committed write. Profile deletion requires a retention policy and handling for active selections and future learning records. Assessments, AI personalization, and progression stay in later packages.
+
+\clearpage
+\section{Mermaid source}
+\lstinputlisting{../ER_Diagram.mmd}
+\end{document}

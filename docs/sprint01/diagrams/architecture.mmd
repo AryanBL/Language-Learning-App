@@ -1,0 +1,11 @@
+flowchart LR
+ browser["Next.js workspace"] -->|"Cookie and JSON"| routes["FastAPI learner routes"]
+ routes --> accounts["Auth and profiles"]
+ routes --> attempts["Diagnostic service"]
+ accounts --> pool["Psycopg pool"]
+ attempts --> pool
+ pool --> db[("PostgreSQL")]
+ accounts --> smtp["Verification inbox"]
+ attempts --> adapter["Structured provider adapter"]
+ adapter --> live["Configured OpenAI model"]
+ adapter --> fixture["Explicit test fixture"]

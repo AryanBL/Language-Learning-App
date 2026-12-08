@@ -1,0 +1,8 @@
+flowchart TD
+  A["Current version and saved practice"] --> D["Fresh diagnostic or changed preferences"]
+  D --> G["Learner checks for adjustment"]
+  G --> C{"Same source and preferences?"}
+  C -->|Yes| A
+  C -->|No| S["Store suggested version and changed skill findings"]
+  S -->|"Explicit acceptance with current inputs"| R["Retire old version and activate suggestion atomically"]
+  R --> H["Previous versions and their practice remain available"]

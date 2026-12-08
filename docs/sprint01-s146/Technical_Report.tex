@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fontspec,microtype,booktabs,tabularx,array,graphicx,listings,fancyhdr,titlesec,hyperref}
+\definecolor{ivory}{HTML}{FAF6EE}
+\definecolor{plum}{HTML}{614257}
+\definecolor{terra}{HTML}{984F37}
+\definecolor{ink}{HTML}{392F33}
+\definecolor{sand}{HTML}{F1E8DA}
+\pagecolor{ivory}\color{ink}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.86]
+\hypersetup{colorlinks=true,linkcolor=plum,urlcolor=terra,pdftitle={Listening, CEFR placement and personalized practice}}
+\titleformat{\section}{\Large\bfseries\color{plum}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{terra}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Lingo Current}
+\fancyhead[R]{\small\sffamily Sprint 01 · Engineering guide}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\setlength{\emergencystretch}{3em}
+\renewcommand\tabularxcolumn[1]{>{\raggedright\arraybackslash}p{#1}}
+\setcounter{tocdepth}{1}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{sand},breaklines=true,
+ columns=fullflexible,showstringspaces=false,keepspaces=true,
+ keywordstyle=\color{plum}\bfseries,commentstyle=\color{terra},stringstyle=\color{terra}}
+\newcommand{\diagram}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/#1.pdf}\end{center}}
+\newcommand{\screen}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/#1.png}\end{center}}
+\newcommand{\module}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{29mm}
+{\sffamily\color{terra} SPRINT 01 \quad / \quad S1.4–S1.6}\par\vspace{10mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{plum} Listening, placement\\and personalized practice}\par\vspace{8mm}
+{\Large A developer’s guide to the three-skill learner workflow}\par\vspace{18mm}
+\rule{.72\linewidth}{.6pt}\par\vspace{7mm}
+Trace a French or English language profile through audio generation, provisional placement and a daily practice session. The guide covers the data model, learner-facing routes, provider calls, failure recovery and verification.
+\vfill{\sffamily 8 December 2026 \quad · \quad PostgreSQL and Next.js}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\clearpage
+
+\section{Repository diagnosis}
+The revised product and delivery backlogs were beside the checkout. The diagnostic-first backlog and the prior technical reports were inside it. The working tree was on an unborn branch with all original files present as untracked inputs. The running PostgreSQL 16.8 catalog showed the migration history through 005 and the legacy migration marker. Read-only counts found one account and no profiles or attempts. All tests and migration experiments used a disposable instance.
+\begin{tabularx}{\linewidth}{p{.20\linewidth}XX}
+\toprule Area & Starting point & Change in this increment\\\midrule
+Identity and profiles & Verified cookie sessions, learner role, independent interface locale and profile preferences. & Reused ownership checks. Preference writes now lock the same profile row as roadmap generation.\\
+Direct SQL & Psycopg 3 pool, explicit SQL, checksummed migrations and evidence guards. & Appended two migrations. The independent skill path still opens older work.\\
+Reading and writing & Five sampled tasks per skill. Reading keys stay server-side. Writing saves the answer before grading. & Grouped attempts reuse those functions, leases and evidence. Short writing can resolve locally.\\
+Listening & Rubric descriptors existed. No media or attempts. & New versioned rubric, private WAV and server-enforced play accounting.\\
+Placement and study & Separate skill result only. No current roadmap or practice history. & Added immutable three-skill placement, versioned plans and saved daily activity.\\
+\bottomrule
+\end{tabularx}
+
+An existing reading diagnostic called \module{service.claim} under an attempt lock, used the last verdict to choose the next band, then called \module{provider.request} after releasing the connection. The text provider received the rubric, languages, criterion set and a bounded list of prior material. Reading stored the key with the item and compared the selected index on the server. Writing committed the original learner text then sent the task and answer for criterion grading. \module{finish_item} saved the accepted feedback and advanced or completed the attempt. The public snapshot omitted private task fields. Failure wrote a safe operation code and made the same ordinal retryable. The expanded baseline passed 30 tests on PostgreSQL.
+
+\section{Development environment}
+The project uses Python 3.12.3, FastAPI 0.115.12, Psycopg 3.2.13, \module{psycopg-pool} 3.2.6, Pydantic 2.14.4, HTTPX 0.28.1 and PostgreSQL 16.8. The local frontend ran with Node 24.22.3, Next.js 16.4.6, React 19.2.7 and TypeScript 5.8.3. CI specifies Node 22. WebSockets 17.4 was already pinned through the server stack and is now an explicit dependency. The server image and CI install eSpeak NG for fixtures. The isolated run used eSpeak NG 1.52.0 extracted under a temporary directory. The report uses Tectonic 0.17.0, installed DejaVu fonts, Mermaid CLI 11.12.0 and Puppeteer-managed Chromium. The backend uses the OpenAI HTTP and WebSocket protocols directly.
+
+\begin{lstlisting}[language=bash]
+cp .env.example .env
+docker compose up -d --build api
+cd frontend
+npm ci
+npm run dev
+\end{lstlisting}
+
+For fixtures, set \module{APP_ENVIRONMENT=development} and \module{AI_PROVIDER=fixture} in the server configuration. Configure \module{OPENAI_MODEL} and \module{OPENAI_API_KEY} for text.
+Use \module{OPENAI_AUDIO_MODEL} and \module{OPENAI_AUDIO_VOICE} for speech. Host installations can point \module{FIXTURE_SPEECH_COMMAND} to an eSpeak executable. The API and browser use the same host name with configured origins. Browser builds embed the public API origin. The production database and media are independent from the disposable checks.
+
+\section{Updated architecture}
+Next.js renders the dashboard after reading the viewer’s owned profile with the session cookie. Client components issue account-scoped commands. The backend passes UUIDs only as bound SQL parameters, records decisions in PostgreSQL, and calls the text and audio providers beyond the transaction boundary. WAV files live in a private filesystem volume.
+\diagram{architecture}{.25\textheight}
+
+\section{Modules and execution paths}
+{\small
+\begin{tabularx}{\linewidth}{p{.32\linewidth}X}
+\toprule Module & Responsibility and entry points\\\midrule
+\module{assessment.contracts} & Defines provider envelopes, objective tasks, writing findings and independent listening review. Verifies language, context, exact evidence, shape and contradictory grading values.\\
+\module{assessment.provider} & \module{request}, \module{completion} and \module{review_listening} bound the text requests. A very short writing answer uses local criterion feedback. Provider errors map to safe codes.\\
+\module{assessment.service} & \module{start}, \module{submit}, \module{claim}, \module{process} and \module{finish_item} lock an owned attempt, preserve responses, claim operations and commit evidence.\\
+\module{assessment.repository} & \module{owned}, \module{evidence} and \module{snapshot} enforce ownership and project public fields. The listening script and supporting anchor are removed in SQL.\\
+\module{assessment.listening} & Owns play grants and recording revisions. \module{play} checks the asset and charges a grant while the attempt is locked. \module{playback_failed} validates the grant before opening repair.\\
+\module{assessment.audio} & \module{synthesize} emits byte data and metadata. \module{store} and \module{load} use UUID-derived names and validate content. Fixture speech executes eSpeak with a bounded subprocess and no shell interpolation.\\
+\module{assessment.diagnostics} & \module{start} creates the group and three child attempts, \module{placement} computes the versioned report, \module{finalize} writes it, and \module{detail} restores the history.\\
+\module{learning.roadmaps} & \module{plan_context} reads scoped evidence and preferences. \module{draft_plan} fixes priorities and durations. \module{plan_copy} validates the copy. \module{generate} and \module{accept} serialize versions and activation.\\
+\module{learning.practice} & \module{start}, \module{process}, \module{submit} and \module{media} provide the daily workflow. Practice uses its own stored task, answer and feedback.\\
+\module{learning.operations} & \module{claim}, \module{running} and \module{finish} supply shared leases, retry windows and provider metadata for learning work.\\
+\module{assessment.router}, \module{learning.router} & Pydantic API payloads, learner dependencies and safe projections. Existing authentication middleware checks Origin and JSON for mutations.\\
+\bottomrule
+\end{tabularx}
+}
+
+\section{PostgreSQL schema}
+Migrations 006 and 007 extend the verified 005 schema. Prior rows retain identifiers, data and independent attempt histories. Migration 006 adds groups, reports, listening recordings and play grants. Migration 007 adds roadmaps, practice and provider operations. There are 20 tables in a fresh installation. An adopted installation can also retain the legacy migration marker. The database catalog defines every column, default, unique constraint, index, deletion rule and trigger listed in the appendix.
+
+\clearpage
+\subsection{Entity relationships}
+The standalone diagram can be enlarged for individual fields. Composite relationships and partial unique indexes use the exact SQL definitions in the data dictionary.
+\begin{center}
+\includegraphics[width=.94\linewidth,height=.82\textheight,keepaspectratio]{assets/ER_Diagram.pdf}
+\end{center}
+\clearpage
+
+\section{Listening diagnostic}
+\module{cefr-listening-2} retains the A1–C2 descriptor progression and adds explicit listening criteria for instructions and vocabulary. Lower-band scripts use shorter, predictable situations. High-band scripts use sustained reasoning, qualifications and unstated implications. The prompt specifies natural pace, spelling out numbers and speakable prose. Script word bounds run from 10–35 at A1 through 55–170 at C2.
+
+For example, a short announcement can give the departure time and a platform. The text provider builds a four-choice question and cites the matching script fragment. The review call sees the script and question but receives neither the original key nor its anchor. It must choose the same index and independently quote the audio script. The audio adapter sends the validated script for one speech response. The database retains the task and private evidence. The browser receives the question, choices and authorized audio bytes.
+
+\diagram{listening}{.43\textheight}
+\diagram{audio}{.40\textheight}
+
+One initial play and one replay are available for each recording. Pause and resume use the bytes already in the current tab. The server checks ownership, item state, the request identifier, the play count and the file digest. A missing file or reported decoding failure makes the item recoverable. Up to two replacement recordings can be made for the same unscored task. Playback grants survive page refresh and cannot establish how much was actually heard. Already-delivered bytes are recoverable from a client that controls its own browser.
+
+Each file is PCM16 mono WAV, validated for header, duration, frame count and size. A UUID points to a file in \module{AUDIO_DIRECTORY}. Diagnostic metadata includes revision, provider, model, voice, duration, byte count and SHA-256. Diagnostic scoring checks that a grant exists and the expected WAV is still available. A technical failure pauses the attempt without adding a score. A successful response closes access to that item’s diagnostic audio. Diagnostic scripts and keys remain private. Listening practice can show its transcript after feedback.
+
+\section{Evidence and provisional CEFR placement}
+All three skills start at B1 and use a five-item budget. A demonstrated verdict raises difficulty by one band. A below-band verdict lowers it by one, and insufficient evidence repeats the band. The range is bounded to A1–C2. Two distinct successes at or above the band are necessary to support a skill estimate. The lowest failed band caps the level one band below it. An A1 failure can yield a below-A1 evidence status with a null level. A successful and failed outcome at overlapping bands triggers the conflicting-evidence rule.
+
+\begin{tabularx}{\linewidth}{lllX}
+\toprule Reading & Writing & Listening & Outcome and reason\\\midrule
+B2 & B1 & A2 & A2. A2 is supported across the three sampled skills.\\
+C1 & C1 & C1 & C1. All three evidence gates support C1.\\
+B2 & Insufficient & A2 & Withheld. Another supported writing sample is needed.\\
+B2 & B1 & Conflicting & Withheld. The scored listening evidence is inconsistent.\\
+\bottomrule
+\end{tabularx}
+
+Policy \module{weakest-demonstrated-band-1} only applies to supported skills. It takes the lowest supported band when all three pass the evidence gate. This conservative policy favors a starting point where a learner can work across all assessed skills and preserve higher-skill objectives. The report includes diversity, technical states and evidence references. Test items provide limited coverage, particularly for C1 and C2. The policy has no calibrated probabilities.
+
+\textbf{This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.} No course advancement, completed level, certificate or final-exam eligibility is issued.
+
+\diagram{aggregation}{.29\textheight}
+\diagram{diagnostic}{.22\textheight}
+
+\section{History, resume, retry and reassessment}
+Open the saved group to resume it. A technical retry takes the same stored response or the same unscored task. A separate attempt starts with a new UUID, keeps earlier results and supplies recent prompts to the generator to discourage repeats. An open group can be explicitly archived with its partial evidence retained. Concurrent submissions and retroactive changes cannot overwrite the accepted decision. A completed report carries its revision, policy version, timestamp and rubric references. The schema allows justified report revisions without modifying prior snapshots. Learner routes support technical retries and fresh diagnostics. There is no accepted-result regrading endpoint.
+\diagram{recovery}{.35\textheight}
+
+\section{Personalized roadmap and versioning}
+The source is the latest completed diagnostic with supported skill evidence. The planner reads the language pair, purpose, interests, time budget, target skills, correction preference, existing roadmap and a count by skill from the twelve most recent completed activities. It sorts unsupported skills first, then assessed levels, selected priorities and recent practice. It schedules up to 45 minutes of the published daily budget. The provider writes a title, objective, rationale, activity description and observable completion criterion for each milestone. The backend supplies evidence IDs, priorities, minutes, bands, limitations and the speaking status. The provider receives pedagogical summaries without raw submissions, script or identifiers.
+
+Consider a French traveler with B2 reading, B1 writing, A2 listening and 20 minutes. The planner ranks listening first and assigns about nine minutes to it, six to writing and five to reading. A theme such as travel gives the generator a basis for a station announcement and a practical message. For an English learner preparing for work with A2 writing and B1 comprehension, a 12-minute plan puts writing first, can emphasize the business interest, and starts with shorter activities. In both cases each milestone links to actual sampled evidence. Speaking is deferred.
+
+A version’s basis fingerprints the report revision and profile preferences. The operation key also includes its active predecessor. The first roadmap activates when created. Later revisions are generated on request and need explicit acceptance. The API reports changed skills, current priority order and the prior version. Acceptance retires the previous version and leaves its activities queryable.
+\diagram{roadmap}{.23\textheight}
+\diagram{versions}{.29\textheight}
+
+\section{Targeted practice and feedback}
+A daily activity is keyed by the roadmap, skill and UTC date. The learner can open the suggested next activity or choose a skill. Reading, writing and listening use the shared typed task contracts. Practice feeds the theme, purpose and target criterion to the generator. It stores the answer and returns the expected choice with its evidence for objective practice. Writing uses structured findings with exact excerpts and retains the original response through technical retries. Links to the saved practice survive a new sign-in and roadmap changes. Scheduling and completion remain independent of diagnostic or formal progress.
+\diagram{practice}{.40\textheight}
+
+\section{Provider requests and limits}
+\begin{tabularx}{\linewidth}{p{.23\linewidth}XX}
+\toprule Operation & Minimum input & Validated output and persistence\\\midrule
+Generate diagnostic or practice & Skill, languages, rubric, band, criterion, ordinal and recent material. Practice adds theme and purpose. & Writing prompt or objective task. Store private keys and anchors.\\
+Review listening & Candidate script, prompt, choices, band, descriptor and criterion. & Independent key and exact evidence. Confirm it agrees before synthesis.\\
+Synthesize audio & Validated script, spoken language, configured model and voice. & Realtime PCM events plus a transcript that matches the script after normalization. Persist validated WAV and provenance.\\
+Evaluate writing & Exact answer, task, rubric and support language. Very short answers use the local insufficient-evidence rule. & Pydantic findings for every criterion, each with a matching excerpt. Store accepted feedback.\\
+Generate roadmap or adjustment & Bounded profile preference summary, durations, skill evidence statuses, suggested conditions, prior priorities and recent completion counts. & Distinct milestone copy in the support language. Store with backend-assigned evidence and policy.\\
+\bottomrule
+\end{tabularx}
+
+Placement and objective scoring need no provider. This sanitized example shows the server’s decision inputs.
+
+\begin{lstlisting}[language=Python]
+# Diagnostic objective evaluation, from assessment/service.py
+passed = int(answer) == item["answer_index"]
+verdict = "meets" if passed else "below"
+
+# Sample listening review payload and response
+review_input = {"skill": "listening", "language": "en", "band": "A2",
+                "passage": "Please board the train at platform four.",
+                "prompt": "Where does the train leave from?",
+                "choices": ["Platform four", "Platform one",
+                            "The bus stop", "The main entrance"]}
+review_result = {"valid": True, "answer_index": 0, "anchor": "platform four"}
+\end{lstlisting}
+
+\module{diagnostic-2}, \module{listening-review-1}, \module{verbatim-speech-1} and \module{roadmap-1} identify the prompts. Text calls use a 35-second wall-clock budget, 2,600 completion tokens and a 96,000-byte response ceiling. Speech uses a 42-second receive deadline. The 135-second lease covers serial listening generation, review and synthesis. PostgreSQL records operation start, finish, status, model and allowed usage fields. Review and audio have nested timing and token metadata when available on accepted operations. Cost is retained only when supplied in the filtered adapter response. Retries reuse persisted state and stop after three requests in five minutes. Provider response errors and credentials stay outside logs.
+\diagram{provider}{.42\textheight}
+
+\section{REST API and frontend}
+\begin{tabularx}{\linewidth}{p{.27\linewidth}X}
+\toprule Route family & Inputs and response\\\midrule
+Profile diagnostics & POST with a UUID request key to start. GET dated group history and placement. Archive uses empty JSON.\\
+Skill attempts & GET for saved state. Process takes operation and expected ordinal. Submit takes the learner’s original answer or string choice index.\\
+Diagnostic audio & POST with a playback UUID. Returns WAV only for an authorized grant. Report a decoding error against the same grant.\\
+Roadmaps & GET saved versions and activities. POST with empty JSON generates. Accept explicitly confirms a suggested version.\\
+Practice & Start a skill from a roadmap. Prepare, restore and submit through the activity UUID. The audio route delivers private practice WAV.\\
+\bottomrule
+\end{tabularx}
+
+FastAPI’s \module{/docs} exposes the typed models. Expired sessions return 401, a forbidden Origin 403, foreign objects 404, stale state 409, invalid field values 422, bounded retries 429 and unavailable service 503. The workspace links its profile switcher to a diagnostic stepper, private audio player, result panel, roadmap milestones and current or historical practices. Persian interface text is RTL. English or French task and feedback content is LTR. The player supplies keyboard-operable controls, a loading state and progress. Layout respects reduced motion.
+\screen{listening-persian}{.40\textheight}
+\screen{placement-english}{.39\textheight}
+\screen{practice-english}{.39\textheight}
+
+\section{Security and privacy}
+A verified learner’s cookie resolves the owner. Foreign IDs never grant access to data or media. SQL uses bound values, row locks and constrained foreign keys. Playback responses use private, non-cacheable delivery and UUID file names. Files are created with owner-only permissions on a Linux filesystem. Access errors use generic messages. Installation operators should back up both PostgreSQL and the private media volume. Files can be orphaned if a process crashes before its database commit. No automatic cleanup runs. Paused systems can reconcile UUID files against both reference tables before removal. Learner text and provider output are untrusted data. Structured schema, language and evidence checks limit them, while linguistic correctness and rubric calibration require human review.
+
+\section{Testing and verification}
+\input{Checks.tex}
+
+\section{Architectural decisions}
+Private file storage keeps large binary data out of PostgreSQL. Replacing the media store means changing the adapter’s write, load and cleanup functions. The weakest supported CEFR band is transparent and conservative for a multi-skill study plan. It can understate apparent ability when a learner has an uneven profile. Reassessment should therefore preserve skill estimates and individualized goals. The planner uses deterministic placement, priority and time rules and delegates only bounded pedagogical text. Objective questions use deterministic scoring. JSONB holds flexible rubric, plan and feedback shapes. Foreign keys, unique indexes and transactions enforce stable relationships.
+
+\section{Preparation for S1.7 and S1.8}
+Later work includes a more polished responsive journey, broader keyboard and assistive-technology checks, broader browser compatibility, provider smoke tests with approved credentials and budget, pedagogical calibration, exercised backup and retention procedures, and hosted CI checks. The current report covers S1.4–S1.6.
+
+\appendix
+\clearpage\section{Database data dictionary}
+\input{DataDictionary.tex}
+\clearpage\section{Complete Mermaid ER source}
+\lstinputlisting[basicstyle=\ttfamily\scriptsize]{../../ER_Diagram.mmd}
+\end{document}

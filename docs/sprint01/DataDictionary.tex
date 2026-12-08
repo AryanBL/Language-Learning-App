@@ -1,0 +1,339 @@
+\clearpage\subsection{schema\_migrations}
+Serialises the applied history, including adopted legacy revisions. The access module is app.migrate.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+name & text & No & --- \\
+checksum & text & No & --- \\
+applied\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} 001\_accounts.sql, SHA-256 digest, time applied
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+PRIMARY KEY (name)
+CREATE UNIQUE INDEX schema_migrations_pkey ON schema_migrations USING btree (name)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT name,checksum FROM schema_migrations ORDER BY name
+\end{lstlisting}
+\clearpage\subsection{accounts}
+Identifies a learner and records verification. Email and password digests are private. The access module is auth.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+email & character varying(320) & No & --- \\
+password\_hash & character varying(255) & No & --- \\
+role & character varying(16) & No & 'learner'::character varying \\
+verified\_at & timestamp with time zone & Yes & --- \\
+created\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID U, learner@example.org, Argon2id digest, learner, verified timestamp
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+PRIMARY KEY (id)
+CHECK (((email)::text = lower((email)::text)))
+CHECK (((role)::text = ANY ((ARRAY['learner'::character varying, 'tutor'::character varying])::text[])))
+CHECK (((role)::text = 'learner'::text)) NOT VALID
+UNIQUE (email)
+CREATE UNIQUE INDEX accounts_pkey ON accounts USING btree (id)
+CREATE UNIQUE INDEX uq_accounts_email ON accounts USING btree (email)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT id,email,role,verified_at FROM accounts WHERE id=%s
+\end{lstlisting}
+\clearpage\subsection{verification\_tokens}
+Stores one-use email challenges. Only digests are persisted. The access module is auth.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+account\_id & uuid & No & --- \\
+token\_hash & character varying(64) & No & --- \\
+expires\_at & timestamp with time zone & No & --- \\
+consumed\_at & timestamp with time zone & Yes & --- \\
+created\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID T, account U, digest, expiry in two hours, consumed time
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+PRIMARY KEY (id)
+UNIQUE (token_hash)
+CREATE INDEX ix_verification_tokens_account ON verification_tokens USING btree (account_id)
+CREATE UNIQUE INDEX verification_tokens_pkey ON verification_tokens USING btree (id)
+CREATE UNIQUE INDEX verification_tokens_token_hash_key ON verification_tokens USING btree (token_hash)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+UPDATE verification_tokens SET consumed_at=now() WHERE token_hash=%s AND consumed_at IS NULL AND expires_at>now() RETURNING account_id
+\end{lstlisting}
+\clearpage\subsection{login\_sessions}
+Tracks expiring browser credentials and revocation. Keep digests private. The access module is auth.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+account\_id & uuid & No & --- \\
+token\_hash & character varying(64) & No & --- \\
+expires\_at & timestamp with time zone & No & --- \\
+revoked\_at & timestamp with time zone & Yes & --- \\
+created\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID S, account U, digest, expiry in 24 hours, revoked time
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+PRIMARY KEY (id)
+UNIQUE (token_hash)
+CREATE INDEX ix_login_sessions_account ON login_sessions USING btree (account_id)
+CREATE UNIQUE INDEX login_sessions_pkey ON login_sessions USING btree (id)
+CREATE UNIQUE INDEX login_sessions_token_hash_key ON login_sessions USING btree (token_hash)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+UPDATE login_sessions SET revoked_at=now() WHERE token_hash=%s AND revoked_at IS NULL
+\end{lstlisting}
+\clearpage\subsection{language\_profiles}
+Owns each learning context. Legacy identities and plans stay in place during archival. The access module is profiles.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+owner\_id & uuid & No & --- \\
+learning\_language & character varying(2) & No & --- \\
+support\_language & character varying(2) & No & --- \\
+created\_at & timestamp with time zone & No & now() \\
+archived\_at & timestamp with time zone & Yes & --- \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID P, owner U, learning fr, support en, archived\_at NULL
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+CHECK (((archived_at IS NOT NULL) OR (((learning_language)::text = ANY ((ARRAY['en'::character varying, 'fr'::character varying])::text[])) AND ((support_language)::text = ANY ((ARRAY['en'::character varying, 'fr'::character varying])::text[])))))
+CHECK (((learning_language)::text = ANY ((ARRAY['en'::character varying, 'de'::character varying, 'fr'::character varying, 'it'::character varying, 'fa'::character varying])::text[])))
+CHECK (((support_language)::text = ANY ((ARRAY['en'::character varying, 'de'::character varying, 'fr'::character varying, 'it'::character varying, 'fa'::character varying])::text[])))
+FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE
+PRIMARY KEY (id)
+UNIQUE (owner_id, id)
+CREATE UNIQUE INDEX language_profiles_pkey ON language_profiles USING btree (id)
+CREATE UNIQUE INDEX uq_live_profile ON language_profiles USING btree (owner_id, learning_language) WHERE (archived_at IS NULL)
+CREATE UNIQUE INDEX uq_profiles_owner_id ON language_profiles USING btree (owner_id, id)
+TRIGGER immutable_profile_archive
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT id FROM language_profiles WHERE owner_id=%s AND archived_at IS NULL
+\end{lstlisting}
+\clearpage\subsection{study\_preferences}
+Stores the optional study plan. Interests and time commitments belong to the owner. The access module is profiles.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+profile\_id & uuid & No & --- \\
+purpose & character varying(16) & No & --- \\
+interests & character varying(16)[] & No & --- \\
+daily\_minutes & smallint & No & --- \\
+target\_skills & character varying(9)[] & No & --- \\
+correction & character varying(16) & No & --- \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} profile P, career, \{technology\}, 25, \{writing\}, selective
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+CHECK (((correction)::text = ANY ((ARRAY['immediate'::character varying, 'selective'::character varying, 'end_of_session'::character varying])::text[])))
+CHECK (((daily_minutes >= 5) AND (daily_minutes <= 180)))
+CHECK (((cardinality(interests) <= 9) AND (COALESCE(array_ndims(interests), 1) = 1) AND (interests <@ ARRAY['technology'::character varying, 'science'::character varying, 'music'::character varying, 'film'::character varying, 'literature'::character varying, 'sports'::character varying, 'travel'::character varying, 'business'::character varying, 'culture'::character varying])))
+CHECK (((purpose)::text = ANY ((ARRAY['travel'::character varying, 'academic'::character varying, 'career'::character varying, 'immigration'::character varying, 'everyday'::character varying, 'personal'::character varying, 'exam'::character varying])::text[])))
+CHECK ((((cardinality(target_skills) >= 1) AND (cardinality(target_skills) <= 4)) AND (array_ndims(target_skills) = 1) AND (target_skills <@ ARRAY['reading'::character varying, 'writing'::character varying, 'listening'::character varying, 'speaking'::character varying])))
+PRIMARY KEY (profile_id)
+FOREIGN KEY (profile_id) REFERENCES language_profiles(id) ON DELETE CASCADE
+CREATE UNIQUE INDEX study_preferences_pkey ON study_preferences USING btree (profile_id)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT daily_minutes FROM study_preferences WHERE profile_id=%s
+\end{lstlisting}
+\clearpage\subsection{learner\_settings}
+Stores interface locale and selection with an ownership-preserving composite FK. The access module is profiles.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+owner\_id & uuid & No & --- \\
+active\_profile\_id & uuid & Yes & --- \\
+interface\_language & character varying(2) & No & 'en'::character varying \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} owner U, active P, interface fa
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+CHECK (((interface_language)::text = ANY ((ARRAY['en'::character varying, 'fa'::character varying])::text[])))
+FOREIGN KEY (owner_id, active_profile_id) REFERENCES language_profiles(owner_id, id)
+FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE
+PRIMARY KEY (owner_id)
+CREATE UNIQUE INDEX learner_settings_pkey ON learner_settings USING btree (owner_id)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT active_profile_id,interface_language FROM learner_settings WHERE owner_id=%s
+\end{lstlisting}
+\clearpage\subsection{rubrics}
+Stores immutable, language-neutral descriptors shared by English and French. The composite key pins each skill to a version. The access module is assessment.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+version & text & No & --- \\
+skill & text & No & --- \\
+criteria & jsonb & No & --- \\
+bands & jsonb & No & --- \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} cefr-1, writing, criterion definitions, six band descriptors
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+PRIMARY KEY (version, skill)
+CHECK ((skill = ANY (ARRAY['reading'::text, 'writing'::text, 'listening'::text])))
+CREATE UNIQUE INDEX rubrics_pkey ON rubrics USING btree (version, skill)
+TRIGGER immutable_rubric
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT criteria,bands FROM rubrics WHERE version=%s AND skill=%s
+\end{lstlisting}
+\clearpage\subsection{assessment\_attempts}
+One diagnostic for a single skill. A nullable final level and evidence pointer store the skill result. Historical locale and rubric are snapshots. The access module is assessment.repository / service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+profile\_id & uuid & No & --- \\
+request\_id & uuid & No & --- \\
+skill & text & No & --- \\
+language & text & No & --- \\
+support\_language & text & No & --- \\
+rubric\_version & text & No & --- \\
+state & text & No & --- \\
+result\_level & text & Yes & --- \\
+final\_evidence\_id & uuid & Yes & --- \\
+created\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID A, profile P, writing, fr/en, cefr-1, complete, B1, evidence E
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+CHECK (((state = 'complete'::text) = (final_evidence_id IS NOT NULL)))
+CHECK (((state = 'complete'::text) OR (result_level IS NULL)))
+FOREIGN KEY (id, final_evidence_id) REFERENCES assessment_evaluations(attempt_id, id)
+CHECK ((language = ANY (ARRAY['en'::text, 'fr'::text])))
+PRIMARY KEY (id)
+FOREIGN KEY (profile_id) REFERENCES language_profiles(id)
+UNIQUE (profile_id, request_id)
+CHECK ((result_level = ANY (ARRAY['A1'::text, 'A2'::text, 'B1'::text, 'B2'::text, 'C1'::text, 'C2'::text])))
+FOREIGN KEY (rubric_version, skill) REFERENCES rubrics(version, skill)
+CHECK ((skill = ANY (ARRAY['reading'::text, 'writing'::text])))
+CHECK ((state = ANY (ARRAY['generating'::text, 'awaiting_answer'::text, 'evaluating'::text, 'generation_failed'::text, 'evaluation_failed'::text, 'complete'::text])))
+CHECK ((support_language = ANY (ARRAY['en'::text, 'fr'::text])))
+CREATE UNIQUE INDEX assessment_attempts_pkey ON assessment_attempts USING btree (id)
+CREATE UNIQUE INDEX assessment_attempts_profile_id_request_id_key ON assessment_attempts USING btree (profile_id, request_id)
+CREATE INDEX attempts_profile_time ON assessment_attempts USING btree (profile_id, created_at DESC)
+CREATE UNIQUE INDEX one_open_diagnostic ON assessment_attempts USING btree (profile_id, skill) WHERE (state <> 'complete'::text)
+TRIGGER attempt_transition
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT id,skill,state,result_level FROM assessment_attempts WHERE profile_id=%s
+\end{lstlisting}
+\clearpage\subsection{assessment\_items}
+Stores immutable tasks and private reading keys. The response projection explicitly selects public fields. The access module is assessment.service / repository.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+attempt\_id & uuid & No & --- \\
+ordinal & smallint & No & --- \\
+band & text & No & --- \\
+prompt & text & No & --- \\
+passage & text & Yes & --- \\
+choices & text[] & Yes & --- \\
+answer\_index & smallint & Yes & --- \\
+anchor & text & Yes & --- \\
+criterion & text & Yes & --- \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID I, attempt A, ordinal 1, B1, email-writing task, reading fields NULL
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)
+UNIQUE (attempt_id, id)
+UNIQUE (attempt_id, ordinal)
+CHECK ((band = ANY (ARRAY['A1'::text, 'A2'::text, 'B1'::text, 'B2'::text, 'C1'::text, 'C2'::text])))
+CHECK ((((passage IS NULL) AND (choices IS NULL) AND (answer_index IS NULL) AND (anchor IS NULL) AND (criterion IS NULL)) OR ((passage IS NOT NULL) AND (choices IS NOT NULL) AND (cardinality(choices) = 4) AND (answer_index IS NOT NULL) AND ((answer_index >= 0) AND (answer_index <= 3)) AND (anchor IS NOT NULL) AND (criterion IS NOT NULL))))
+CHECK (((ordinal >= 1) AND (ordinal <= 5)))
+PRIMARY KEY (id)
+CREATE UNIQUE INDEX assessment_items_attempt_id_id_key ON assessment_items USING btree (attempt_id, id)
+CREATE UNIQUE INDEX assessment_items_attempt_id_ordinal_key ON assessment_items USING btree (attempt_id, ordinal)
+CREATE UNIQUE INDEX assessment_items_pkey ON assessment_items USING btree (id)
+TRIGGER immutable_item
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT id,ordinal,band,prompt,passage,choices FROM assessment_items WHERE attempt_id=%s
+\end{lstlisting}
+\clearpage\subsection{assessment\_responses}
+One immutable original answer per item. Reading stores a zero-based choice index as text. Writing preserves the exact submitted text. The access module is assessment.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+item\_id & uuid & No & --- \\
+answer & text & No & --- \\
+submitted\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} item I, “Je voudrais proposer un autre horaire.”, submission time
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+CHECK (((length(answer) >= 1) AND (length(answer) <= 6000)))
+FOREIGN KEY (item_id) REFERENCES assessment_items(id)
+PRIMARY KEY (item_id)
+CREATE UNIQUE INDEX assessment_responses_pkey ON assessment_responses USING btree (item_id)
+TRIGGER immutable_response
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+INSERT INTO assessment_responses(item_id,answer) VALUES (%s,%s)
+\end{lstlisting}
+\clearpage\subsection{assessment\_evaluations}
+One accepted decision per answer. A composite FK anchors it to the same attempt. Evidence excerpts and criterion explanations are private learner data. The access module is assessment.service / repository.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+attempt\_id & uuid & No & --- \\
+item\_id & uuid & No & --- \\
+verdict & text & No & --- \\
+feedback & jsonb & No & --- \\
+created\_at & timestamp with time zone & No & now() \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID E, attempt A, item I, insufficient, criterion feedback, timestamp
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+UNIQUE (attempt_id, id)
+FOREIGN KEY (attempt_id, item_id) REFERENCES assessment_items(attempt_id, id)
+FOREIGN KEY (item_id) REFERENCES assessment_responses(item_id)
+UNIQUE (item_id)
+PRIMARY KEY (id)
+CHECK ((verdict = ANY (ARRAY['meets'::text, 'below'::text, 'insufficient'::text])))
+CREATE UNIQUE INDEX assessment_evaluations_attempt_id_id_key ON assessment_evaluations USING btree (attempt_id, id)
+CREATE UNIQUE INDEX assessment_evaluations_item_id_key ON assessment_evaluations USING btree (item_id)
+CREATE UNIQUE INDEX assessment_evaluations_pkey ON assessment_evaluations USING btree (id)
+TRIGGER immutable_evaluation
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT verdict,feedback FROM assessment_evaluations WHERE item_id=%s
+\end{lstlisting}
+\clearpage\subsection{assessment\_operations}
+Records each provider call, including failed and abandoned calls. Structured usage omits provider bodies, keys and learner text. The access module is assessment.service.
+\par\noindent\begin{tabularx}{\linewidth}{l X l X}\toprule Column & PostgreSQL type & Nullable & Default \\\midrule
+id & uuid & No & --- \\
+attempt\_id & uuid & No & --- \\
+ordinal & smallint & No & --- \\
+operation & text & No & --- \\
+provider & text & No & --- \\
+model & text & No & --- \\
+prompt\_version & text & No & --- \\
+started\_at & timestamp with time zone & No & now() \\
+finished\_at & timestamp with time zone & Yes & --- \\
+status & text & No & --- \\
+error\_code & text & Yes & --- \\
+usage & jsonb & Yes & --- \\
+\bottomrule\end{tabularx}\par
+\paragraph{Synthetic record} UUID J, attempt A, 1, evaluate, fixture, synthetic-v1, diagnostic-1, failed, timeout
+\paragraph{Constraints, indexes and triggers} The catalog lists implicit and explicit indexes. Foreign keys without an ON DELETE clause use PostgreSQL NO ACTION.
+\begin{lstlisting}
+FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)
+CHECK (((status = 'running'::text) = (finished_at IS NULL)))
+CHECK (((status = 'failed'::text) = (error_code IS NOT NULL)))
+CHECK ((operation = ANY (ARRAY['generate'::text, 'evaluate'::text])))
+CHECK (((ordinal >= 1) AND (ordinal <= 5)))
+PRIMARY KEY (id)
+CHECK ((status = ANY (ARRAY['running'::text, 'ok'::text, 'failed'::text])))
+CREATE UNIQUE INDEX assessment_operations_pkey ON assessment_operations USING btree (id)
+CREATE UNIQUE INDEX one_running_operation ON assessment_operations USING btree (attempt_id) WHERE (status = 'running'::text)
+CREATE INDEX operations_attempt ON assessment_operations USING btree (attempt_id, started_at)
+\end{lstlisting}
+\smallskip\textbf{Query example}\par
+\begin{lstlisting}
+SELECT ordinal,operation,status,error_code FROM assessment_operations WHERE attempt_id=%s
+\end{lstlisting}

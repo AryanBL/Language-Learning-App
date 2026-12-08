@@ -1,0 +1,318 @@
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import sessionmaker
+
+from app.auth.models import Account, LoginSession, VerificationToken
+from app.auth.security import hash_password, hash_token
+from app.db import get_db
+from app.main import app
+from app.profiles.models import LanguageProfile, LearnerSettings, StudyPreferences
+
+ORIGIN = {"Origin": "http://localhost:3000"}
+LANGUAGES = ("en", "de", "fr", "it", "fa")
+PREFERENCES = {
+    "purpose": "career",
+    "interests": ["technology", "science"],
+    "daily_minutes": 30,
+    "target_skills": ["writing", "speaking"],
+    "correction": "immediate",
+}
+PASSWORD = "synthetic-project-password"
+
+
+@pytest.fixture
+def database():
+    url = os.environ.get("PROFILE_TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("Set PROFILE_TEST_DATABASE_URL to run the PostgreSQL profile tests")
+    administrator = create_engine(url)
+    schema = f"profile_test_{uuid4().hex}"
+    with administrator.begin() as db:
+        db.execute(text(f'CREATE SCHEMA "{schema}"'))
+    scoped = make_url(url).update_query_dict({"options": f"-csearch_path={schema}"})
+    engine = create_engine(scoped)
+    sessions = sessionmaker(engine, expire_on_commit=False)
+
+    def alembic(*args):
+        subprocess.run(
+            [sys.executable, "-m", "alembic", *args],
+            env={**os.environ, "DATABASE_URL": scoped.render_as_string(hide_password=False)},
+            check=True,
+        )
+
+    def override():
+        with sessions() as db:
+            yield db
+
+    app.dependency_overrides[get_db] = override
+    try:
+        yield sessions, alembic
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+        engine.dispose()
+        with administrator.begin() as db:
+            db.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+        administrator.dispose()
+
+
+@pytest.fixture
+def sessions(database):
+    maker, alembic = database
+    alembic("upgrade", "head")
+    return maker
+
+
+def account(maker, *, verified=True, role="learner", password_hash="unused-fixture"):
+    email = f"{uuid4().hex}@example.com"
+    token = uuid4().hex
+    now = datetime.now(UTC)
+    with maker.begin() as db:
+        user = Account(
+            email=email,
+            password_hash=password_hash,
+            role=role,
+            verified_at=now if verified else None,
+        )
+        db.add(user)
+        db.flush()
+        db.add(
+            LoginSession(
+                account_id=user.id,
+                token_hash=hash_token(token),
+                expires_at=now + timedelta(hours=1),
+            )
+        )
+    return user.id, email, token
+
+
+def client_for(token):
+    client = TestClient(app, headers=ORIGIN)
+    client.cookies.set("session", token)
+    return client
+
+
+@pytest.mark.parametrize("support", LANGUAGES)
+def test_all_language_pairs(sessions, support):
+    _, _, token = account(sessions)
+    with client_for(token) as client:
+        for learning in LANGUAGES:
+            result = client.post(
+                "/api/profiles",
+                json={
+                    "learning_language": learning,
+                    "support_language": support,
+                },
+            )
+            assert result.status_code == 201
+            profile = result.json()
+            assert profile["learning_language"] == learning
+            assert profile["support_language"] == support
+            assert profile["preferences"] is None
+            assert set(profile) == {
+                "id",
+                "learning_language",
+                "support_language",
+                "preferences",
+                "created_at",
+            }
+        assert len(client.get("/api/profiles").json()["profiles"]) == 5
+
+
+def test_preferences_and_active_profile_survive_new_session(sessions):
+    _, email, token = account(sessions, password_hash=hash_password(PASSWORD))
+    with client_for(token) as client:
+        assert client.get("/api/profiles").json() == {
+            "profiles": [],
+            "active_profile_id": None,
+            "interface_language": "en",
+        }
+        first = client.post(
+            "/api/profiles",
+            json={
+                "learning_language": "en",
+                "support_language": "fa",
+                "preferences": PREFERENCES,
+            },
+        ).json()
+        second = client.post(
+            "/api/profiles",
+            json={
+                "learning_language": "de",
+                "support_language": "en",
+            },
+        ).json()
+        travel = {
+            **PREFERENCES,
+            "purpose": "travel",
+            "interests": ["culture"],
+            "target_skills": ["listening"],
+            "daily_minutes": 15,
+            "correction": "end_of_session",
+        }
+        for _ in range(2):
+            update = client.put(f"/api/profiles/{second['id']}/preferences", json=travel)
+            assert update.status_code == 200
+        selected = client.patch("/api/me/active-profile", json={"profile_id": first["id"]})
+        assert selected.json()["active_profile_id"] == first["id"]
+        assert (
+            client.patch("/api/me/settings", json={"interface_language": "fa"}).status_code == 200
+        )
+        updated = client.patch(f"/api/profiles/{first['id']}", json={"support_language": "en"})
+        assert updated.json()["preferences"] == PREFERENCES
+        assert client.get(f"/api/profiles/{second['id']}").json()["preferences"] == travel
+        assert client.post("/api/auth/logout").status_code == 200
+        assert client.get("/api/profiles").status_code == 401
+
+    with TestClient(app, headers=ORIGIN) as client:
+        assert client.post(
+            "/api/auth/login", json={"email": email, "password": PASSWORD}
+        ).is_success
+        state = client.get("/api/profiles").json()
+        assert state["active_profile_id"] == first["id"]
+        assert state["interface_language"] == "fa"
+        assert state["profiles"][0]["support_language"] == "en"
+        assert [p["preferences"] for p in state["profiles"]] == [PREFERENCES, travel]
+
+
+def test_authorization_validation_and_cors(sessions):
+    owner, _, owner_token = account(sessions)
+    _, _, other_token = account(sessions)
+    _, _, tutor_token = account(sessions, role="tutor")
+    _, _, unverified_token = account(sessions, verified=False)
+    body = {"learning_language": "en", "support_language": "fa"}
+    with client_for(owner_token) as client:
+        profile_id = client.post("/api/profiles", json=body).json()["id"]
+        path = f"/api/profiles/{profile_id}"
+        assert client.get(f"/api/profiles/{uuid4()}").status_code == 404
+        assert client.get("/api/profiles/invalid").status_code == 422
+        for changes in (
+            {"learning_language": "es"},
+            {"support_language": "xx"},
+            {"owner_id": str(owner)},
+            {"completed_level": "C2"},
+        ):
+            assert client.post("/api/profiles", json={**body, **changes}).status_code == 422
+        for changes in (
+            {"daily_minutes": 4},
+            {"daily_minutes": 181},
+            {"daily_minutes": "30"},
+            {"target_skills": []},
+            {"interests": ["music", "music"]},
+            {"correction": "unknown"},
+            {"diagnostic_level": "C1"},
+        ):
+            assert (
+                client.put(f"{path}/preferences", json={**PREFERENCES, **changes}).status_code
+                == 422
+            )
+        assert client.put(f"{path}/preferences", json={"purpose": "career"}).status_code == 422
+        assert (
+            client.patch("/api/me/settings", json={"interface_language": "de"}).status_code == 422
+        )
+        for method in ("PUT", "PATCH"):
+            preflight = client.options(
+                path,
+                headers={
+                    **ORIGIN,
+                    "Access-Control-Request-Method": method,
+                    "Access-Control-Request-Headers": "content-type",
+                },
+            )
+            assert preflight.status_code == 200
+        assert (
+            client.patch(
+                path, headers={"Origin": "https://example.com"}, json={"support_language": "fr"}
+            ).status_code
+            == 403
+        )
+
+    with client_for(other_token) as client:
+        assert client.get("/api/profiles").json()["profiles"] == []
+        assert client.get(path).status_code == 404
+        assert client.patch(path, json={"support_language": "en"}).status_code == 404
+        assert client.put(f"{path}/preferences", json=PREFERENCES).status_code == 404
+        assert (
+            client.patch("/api/me/active-profile", json={"profile_id": profile_id}).status_code
+            == 404
+        )
+    with TestClient(app) as client:
+        assert client.get("/api/profiles").status_code == 401
+    for token, status in ((tutor_token, 403), (unverified_token, 401), ("invalid", 401)):
+        with client_for(token) as client:
+            assert client.get("/api/profiles").status_code == status
+            assert client.post("/api/profiles", json=body).status_code == status
+
+
+def test_concurrent_duplicate_creation(sessions):
+    _, _, token = account(sessions)
+
+    def create():
+        with client_for(token) as client:
+            return client.post(
+                "/api/profiles",
+                json={
+                    "learning_language": "it",
+                    "support_language": "it",
+                    "preferences": PREFERENCES,
+                },
+            ).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(lambda _: create(), range(2))) == [201, 409]
+    with client_for(token) as client:
+        state = client.get("/api/profiles").json()
+        assert [p["id"] for p in state["profiles"]] == [state["active_profile_id"]]
+
+
+def test_database_integrity_and_fallback(sessions):
+    owner, _, token = account(sessions)
+    other, _, _ = account(sessions)
+    with sessions.begin() as db:
+        profile = LanguageProfile(owner_id=owner, learning_language="fa", support_language="en")
+        db.add(profile)
+    with client_for(token) as client:
+        assert client.get("/api/profiles").json()["active_profile_id"] == str(profile.id)
+    for invalid in (
+        LearnerSettings(owner_id=other, active_profile_id=profile.id),
+        LanguageProfile(owner_id=uuid4(), learning_language="fa", support_language="en"),
+        LanguageProfile(owner_id=owner, learning_language="fa", support_language="en"),
+        LanguageProfile(owner_id=owner, learning_language="es", support_language="en"),
+        StudyPreferences(profile_id=profile.id, **{**PREFERENCES, "daily_minutes": 181}),
+        StudyPreferences(profile_id=profile.id, **{**PREFERENCES, "target_skills": ["unknown"]}),
+    ):
+        with pytest.raises(IntegrityError), sessions.begin() as db:
+            db.add(invalid)
+
+
+def test_upgrade_preserves_auth_records(database):
+    maker, alembic = database
+    alembic("upgrade", "0001_accounts")
+    owner, email, token = account(maker, password_hash=hash_password(PASSWORD))
+    with maker.begin() as db:
+        db.add(
+            VerificationToken(
+                account_id=owner,
+                token_hash="0" * 64,
+                expires_at=datetime.now(UTC) + timedelta(hours=1),
+            )
+        )
+    alembic("upgrade", "head")
+    alembic("check")
+    with maker() as db:
+        assert db.query(VerificationToken).filter_by(account_id=owner).count() == 1
+    with client_for(token) as client:
+        assert client.get("/api/auth/me").json()["email"] == email
+        assert client.get("/api/profiles").json()["profiles"] == []
+        assert client.post(
+            "/api/auth/login", json={"email": email, "password": PASSWORD}
+        ).is_success

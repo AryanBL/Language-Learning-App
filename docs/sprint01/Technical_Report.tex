@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fontspec,microtype,booktabs,tabularx,array,graphicx,listings,fancyhdr,titlesec,hyperref}
+\definecolor{ivory}{HTML}{FAF6EE}\definecolor{plum}{HTML}{614257}
+\definecolor{terra}{HTML}{984F37}\definecolor{ink}{HTML}{392F33}\definecolor{sand}{HTML}{F1E8DA}
+\pagecolor{ivory}\color{ink}\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont{DejaVu Sans Mono}[Scale=.86]
+\hypersetup{colorlinks=true,linkcolor=plum,urlcolor=terra,pdftitle={Reading and writing diagnostics}}
+\titleformat{\section}{\Large\bfseries\color{plum}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{terra}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Lingo Current}\fancyhead[R]{\small\sffamily Engineering report · Sprint 01}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.55em}\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{sand},breaklines=true,columns=fullflexible,showstringspaces=false,keepspaces=true}
+\newcommand{\diagram}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/#1.pdf}\end{center}}
+\newcommand{\screen}[2]{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/#1.png}\end{center}}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\vspace*{25mm}{\color{terra}\sffamily SPRINT 01\quad /\quad S1.1–S1.3}\par\vspace{9mm}
+{\fontsize{36}{43}\selectfont\bfseries\color{plum} Reading and writing\\diagnostics}\par\vspace{7mm}
+{\Large A developer’s guide to the PostgreSQL workflow}\par\vspace{16mm}
+\rule{.72\linewidth}{.6pt}\par\vspace{5mm}
+This increment connects a verified learner’s language profile to five adaptive tasks per skill. A reader can follow a submission from the browser to the database, through evaluation and back to the saved evidence.\par
+\vfill{\sffamily 8 December 2026\quad ·\quad English and French}\end{titlepage}
+\hypersetup{pageanchor=true}\tableofcontents\clearpage
+\section{Starting point and decisions}
+The revised product and delivery backlogs were beside the repository. The diagnostic-first sprint backlog was inside it. The working tree contained the original project on an unborn branch with no remote. All files were uncommitted inputs. Earlier design reports describe a different sprint.
+\par\noindent\begin{tabularx}{\linewidth}{p{.21\linewidth}XX}\toprule Area & At intake & Delivered here\\\midrule
+Authentication & Five baseline auth tests used SQLite. Argon2id, verification links, session digests and learner gates worked. & PostgreSQL-backed routes and regression cases preserve the cookie and response contracts. Registration saves account and challenge atomically.\\
+Profiles & PostgreSQL supported five languages on both sides. User settings selected an owned profile. & Active profiles accept English or French on each side. Archival retains historical identities and preferences.\\
+Persistence & Six mapped classes, sessions and two migration revisions. & Explicit Psycopg queries, five SQL files, locked migration replay and catalog-verified adoption.\\
+Assessment & No attempt, item, response, evaluator or provider configuration. & Independent reading and writing attempts, private objective keys and immutable evidence.\\
+Interface & Existing sign-in, onboarding and Persian RTL workspace. & Profile-scoped tasks, progress, evidence, historical results and recovery controls.\\\bottomrule
+\end{tabularx}\par
+The obsolete classroom and human-tutor concepts had no implemented tables or workflows. The old account constraint allowed a tutor role. A new constraint prevents its creation while preserving historical accounts. A verified learner role is required for every assessment operation.
+
+The stopped project volume used PostgreSQL 16. A read-only mount was copied to temporary storage and started in isolation. Aggregate catalog and data queries found the six application tables, the historical revision marker, zero accounts and zero profiles. The original volume received no writes. The populated upgrade test signs in with the previous password, reuses an existing session and starts a diagnostic only on the supported profile.
+\section{Environment and reproducibility}
+The existing project virtual environment provided Python 3.12.3, FastAPI 0.115.12, Pydantic 2.14.4, Psycopg 3.2.13, HTTPX 0.28.1, pytest 8.3.5, Ruff 0.11.5 and mypy 1.15.0. The host default Python was 3.14.4. The project already had Next.js 16.4.6, React 19.2.7 and TypeScript 5.8.3. Verification used Node 22.23.2. An alternate npm CLI ran the existing scripts because the first npm launcher failed in WSL.
+
+Git 2.53.0, Docker 29.9.1 and Compose 5.6.0 were present. The original PostgreSQL image pull returned HTTP 403. The public ECR mirror supplied a compatible PostgreSQL 16 image. The test service used a random loopback port and disposable storage. Mail was captured in memory during tests. Production SMTP delivery was outside those checks.
+
+Psycopg-pool 3.2.6 supplies bounded connection pooling. Langdetect 1.0.9 and six 1.17.0 support language checks. HTTPX moved from test-only to runtime. The live adapter uses HTTPS directly. SQLAlchemy 2.0.40 and Alembic 1.15.2 were removed from the runtime, dependency files, Docker entry point, CI and mypy configuration. Historical migrations, ORM models and baseline tests are preserved in the archive. Linux/Python 3.12 constraints and the npm lock capture the tested dependency versions.
+\begin{lstlisting}
+cd backend
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m app.migrate
+.venv/bin/python -m uvicorn app.main:app
+# Separate terminal, frontend directory
+npm ci
+npm run dev
+\end{lstlisting}
+Documentation tools used a temporary installation of Tectonic 0.17.0, Mermaid CLI 11.4.2, Puppeteer 23.11.1 and PyMuPDF 1.26.5. Chromium 131 was already cached. No provider key, configured model or authorised budget was available for a live request.
+\section{System and database transition}
+\diagram{architecture}{60mm}
+The former data layer created a SQLAlchemy engine on import, opened sessions per request, mapped rows to Python objects and persisted mutations by committing the session. Alembic built tables from Python migration scripts. Direct SQL makes the complex ownership predicates, conflict targets and transaction boundaries visible in the reviewed code. The trade-off is that developers must keep SELECT projections, schema validation and SQL migrations consistent.
+
+Psycopg is a PostgreSQL driver. The SQL string and parameter tuple travel separately, so a learner’s quotation marks and punctuation remain values. The code only composes identifiers for controlled temporary schema names using the driver’s identifier quoting facility.
+\begin{lstlisting}
+db.execute(
+    "INSERT INTO assessment_responses(item_id,answer) VALUES (%s,%s)",
+    (item_id, answer),
+)
+\end{lstlisting}
+\subsection{Install and upgrade}
+Files 001 and 002 reproduce the original PostgreSQL DDL exported from the archived revisions. File 003 timestamps unsupported profiles, releases invalid active selections and creates the partial unique index for active profiles. File 004 creates rubrics and diagnostic tables. File 005 enforces attempt identity and transitions.
+
+The migration command opens a transaction and takes a PostgreSQL advisory lock. It requires the applied names to be an ordered prefix of the local files and checks each stored SHA-256 digest. The runner normalises line endings before hashing. On failure PostgreSQL rolls back both the DDL and history records. Rerunning after a successful upgrade is safe.
+
+For a recognised historical marker, the runner creates a private reference schema, applies just the old DDL there and compares columns, types, nullability, defaults, constraints and index properties with the existing schema. A disagreement aborts adoption. The old tables are never recreated in place. The reference schema is discarded inside the transaction. An operator can back up a deployment, rehearse on a copy, run the migrator, then check readiness before sending traffic.
+\subsection{Request and transaction boundaries}
+\diagram{transactions}{64mm}
+Synchronous routes use FastAPI’s worker threads. A pool has up to eight connections, with a four-second checkout timeout, three-second connection timeout and ten-second statement timeout. Single statements use autocommit. Multi-step writes use explicit transactions. Each provider operation commits its lease and returns the connection before making the external request. The final transaction locks the attempt and verifies that the ticket is still current.
+\section{Backend and frontend module map}
+{\small\par\noindent\begin{tabularx}{\linewidth}{p{.31\linewidth}X}\toprule Module & Responsibility and boundaries\\\midrule
+app/config.py, db.py & Read backend configuration. Reject a production fixture setting. Create the pool at application startup, check connections and return them at request completion.\\
+app/main.py & Installs routes, exact-origin checks, CORS and error handling. Readiness probes the pool. Validation errors omit submitted inputs.\\
+app/auth & The router handles cookies, throttling and dependencies. The service hashes passwords and tokens, binds SQL values, verifies expiry and revokes sessions. Security and email helpers provide Argon2id and fragment-based links. SMTP failure leaves the account eligible for resend.\\
+app/profiles & Schemas validate supported languages, study-time bounds and choice sets. The service joins profiles to optional plans, upserts settings, selects an active owner-scoped profile and handles duplicate languages.\\
+app/migrate.py & Applies versioned DDL and verifies the legacy signature with a controlled search path. A changed file or unknown revision aborts the transaction.\\
+assessment/contracts.py, views.py & Private generation and evaluation contracts validate type, language, rubric and evidence. Separate response models expose only allowed task fields.\\
+assessment/policy.py & Maps each verdict to one bounded step and computes a conservative estimate from supporting evidence.\\
+assessment/provider.py, fixtures.py & Formats the system prompt and untrusted data, bounds the request, checks structured output, classifies errors and collects usage. The optional simulator produces labelled engineering samples.\\
+assessment/repository.py & Loads an owned attempt, projects the current task and joins evaluated responses in task order. The snapshot also includes provider provenance.\\
+assessment/service.py, router.py & Start, submit, claim, process and finish operations. Verify the owner, lock the parent row, enforce idempotency, store evidence and expose the five REST entry points.\\
+frontend/lib, dashboard page & The API helper sends cookies and JSON. The server component restores a verified workspace or redirects to sign-in. Language choice sets drive onboarding.\\
+LearnerWorkspace, Diagnostics & Switch profiles, restore attempts, render LTR material inside either workspace direction, post submissions, show pending work, retry errors and list historical evidence.\\\bottomrule
+\end{tabularx}\par}
+\section{Rubrics, state and evidence}
+The cefr-1 definitions are language-neutral operational summaries for English and French. Each skill has a criterion map and six descriptors. Reading examines vocabulary in context, explicit details, main ideas, argument and inference. Writing examines grammar, vocabulary, cohesion, clarity, task coverage, register and complexity. Listening descriptors cover gist, detail and inference for later use.
+\par\noindent\begin{tabularx}{\linewidth}{lXXX}\toprule Band & Reading target & Writing target & Listening design\\\midrule
+A1 & Recognise a familiar word or fact. & Give personal information in phrases. & Recognise familiar information in clear slow speech.\\
+A2 & Find practical information. & Link simple sentences about routine events. & Follow predictable announcements.\\
+B1 & Follow a connected factual account. & Give reasons in a connected account. & Identify main points of clear speech.\\
+B2 & Interpret an argument and viewpoint. & Support a position in an appropriate register. & Follow extended arguments.\\
+C1 & Interpret implicit stance and qualifications. & Adapt complex argument to an audience. & Infer attitudes and unstated links.\\
+C2 & Infer nuance and competing interpretations. & Convey fine distinctions and organise nuanced ideas. & Interpret subtle meaning across registers.\\\bottomrule
+\end{tabularx}\par
+The criterion definitions in migration 004 specify what evidence can support a judgment. A reading decision stores the selected interpretation and the passage supporting the key. Each writing criterion requires an exact excerpt of the submitted response and an explanation. An insufficient writing sample can still receive a documented limitation. The system never infers an accredited level or course completion from these records.
+
+The backend starts at B1 and presents five tasks per skill. A success moves difficulty up one band, a below-band response moves down one and insufficient evidence holds the current band. Bounds are A1 and C2. A supported estimate requires two successes at or above the band. The lowest observed failure caps the estimate one step below that failure. A failure at A1 or fewer than two successes yields insufficient evidence. For example, B1 and B2 successes, a C1 failure and another B2 success support B2. This is an experimental evidence rule. Small samples and guessing limit reliability. Calibration against representative learners remains outstanding.
+
+\diagram{states}{80mm}
+\section{Reading and writing in practice}
+\subsection{Reading}
+The generator receives the target language, intended band, descriptor, criterion set and prior material. It returns a passage, question, four choices, a private answer index and a verbatim anchor. The server checks the contract, duplicate choices, past material and language before storing the item. The learner sees the public projection. On submission the server compares the index, commits the original selection and the objective decision together, then chooses the following band.
+
+In one English B1 fixture, evening visits decline after a bus schedule change and recover when a later bus is added. Selecting “Access depended on the bus timetable” demonstrates the main idea. The saved anchor is “A later bus brought many of them back”. The next item is B2. This example comes from the test simulator.
+\diagram{reading}{122mm}
+\subsection{Writing}
+The prompt asks for a real communicative action, such as a French email explaining a change of plans. The learner’s exact text is committed before evaluation. The evaluation contract requires all seven criterion names and exact quotes from that response. A missing criterion, invented quote, conflicting verdict or wrong feedback language leaves a retryable failure.
+
+For example, the browser test submits “Je voudrais expliquer le nouveau projet et donner les raisons de ce changement important.” It checks the stored answer and shows the fixture’s criterion-level excerpts and explicit simulation limitation. A live evaluation should explain a specific feature of the quotation. The fixture’s length rule only checks workflow mechanics. The app preserves a failed call separately from the subsequently accepted evaluation.
+\diagram{writing}{127mm}
+\section{Provider requests and recovery}
+\diagram{provider}{70mm}
+The versioned system instruction assigns a narrow generation or evaluation role. The user-role message is structured JSON containing the relevant rubric, task and untrusted learner text. The adapter sends neither account identifiers nor session credentials. The model has no database tools. The backend alone authorises requests, advances the state and computes the skill result.
+
+The requested schema rejects extra fields. After parsing, the service checks the skill, language, band and rubric version against the attempt. It also checks excerpts, criterion coverage, duplicate tasks and consistency between individual verdicts and the combined verdict. Feedback and generated task language undergo a deterministic language-identification heuristic. A quote’s presence can be checked exactly, while the validity of the interpretation still needs pedagogical review.
+
+Timeouts and provider errors become short technical codes. Responses are limited to 96,000 bytes and 2,600 completion tokens. Each call records the model, prompt version, start and finish times, source and outcome. Success records numeric token counts and any returned cost. If the provider supplies no cost, the field is absent. A claim expires after 90 seconds. A late result must match the current claim. Three calls for one item and operation within five minutes trigger a retry delay.
+\diagram{recovery}{105mm}
+\section{REST and learner interface}
+Registration, resend, verification, login, logout and session inspection are under /api/auth. GET and POST /api/profiles list or create a profile. Its detail route supports GET and PATCH. PUT preferences stores a complete plan. PATCH /api/me/active-profile and /api/me/settings change selection and locale.
+\begin{lstlisting}
+POST /api/profiles/{profile}/attempts
+{"skill":"reading","request_id":"5968e438-37f6-4f5c-b678-f627f9ada92c"}
+GET  /api/profiles/{profile}/attempts
+GET  /api/attempts/{attempt}
+POST /api/attempts/{attempt}/process
+{"operation":"generate","ordinal":1}
+POST /api/attempts/{attempt}/items/{item}/response
+{"answer":"1"}
+\end{lstlisting}
+A new key creates a new attempt when the previous one is complete. Resubmitting an identical answer restores the snapshot. A different answer for the same item returns 409. An unknown or foreign resource returns 404. Unsafe requests require the configured Origin and JSON. Invalid fields return 422. The web client can display failure states from a successful HTTP response because a failed provider call is itself a saved domain event. Full request and response schemas are available at /docs and /openapi.json.
+\subsection{Browser evidence}
+\screen{reading-rtl}{90mm}
+French reading in the Persian workspace. The simulated-provider label is visible and the learning material is left to right.
+\clearpage
+\screen{retry}{83mm}
+The test injects one failed writing evaluation and reloads the page. The answer remains in the editor and can be evaluated again.
+\screen{writing-result}{110mm}
+A persisted writing result with its first evidence panel expanded. The screenshots use a synthetic account and fixture provider.
+\section{Verification and remaining gates}
+\par\noindent\begin{tabularx}{\linewidth}{p{.30\linewidth}X}\toprule Check & Executed result\\\midrule
+Original backend & 15 tests passed before implementation using the previous SQLite and PostgreSQL test suites.\\
+Foundation gate & Five direct-SQL tests passed before assessment development, covering auth, language pairs, ownership, populated upgrade and rollback.\\
+Final backend & 30 pytest cases passed on PostgreSQL 16. Cases include both historical revisions, checksum drift, concurrency during migration, transaction rollback, pool readiness/failure, auth/session invalidation, private keys, duplicate responses, evidence and language validation, insufficient results, timeouts and retry limits. Starlette issued one deprecation warning.\\
+Static checks & Ruff and mypy passed. Frontend ESLint and TypeScript passed. Next.js completed its production build. An initial sandboxed build failed while reading a worker’s TypeScript output. Verification succeeded with worker processes permitted.\\
+Browser & Chromium signed in, switched profiles, completed five reading and five writing tasks in each language, refreshed to restore results, inspected feedback and retried a saved answer after an injected timeout.\\
+Provider & Mocked HTTP exercised the real adapter’s structured request and parsing. End-to-end runs used the labelled simulator. No authorised live model or key was available.\\
+Schema & A disposable migrated schema supplied the column, key and index catalog. The documentation generator asserts complete table and foreign-key coverage. All eight Mermaid sources were rendered.\\\bottomrule
+\end{tabularx}\par
+\begin{lstlisting}
+# backend (set PROFILE_TEST_DATABASE_URL for a disposable database)
+python -m ruff check .
+python -m mypy app
+python -m pytest -q
+PYTHONPATH=. python tests/browser/run.py
+PYTHONPATH=. python ../docs/sprint01/schema_docs.py
+# frontend
+npm run lint
+npm run typecheck
+npm run build
+\end{lstlisting}
+The local CI-equivalent commands ran. The working tree had no remote or commit, so there is no hosted CI run. A real mailbox and production deployment still require operational verification. Secure cookies, a shared production rate limiter, retention policy and provider monitoring remain deployment concerns.
+
+S1.4 can use the listening descriptors and add an audio evidence contract. S1.5 can consume separate skill results when an aggregation policy is validated. S1.6 can read scoped evidence and study preferences for practice planning. S1.7 can refine the verified browser flow. S1.8 can add calibration, live-provider evaluation and release checks. These are future increments.
+\clearpage
+\section{Database reference}
+The active schema has thirteen tables, including the migration history. Historical upgrades also retain the old revision marker. The chart includes all active entities. The vector asset assets/ER\_Diagram.pdf supports zooming; the following pages give the types, defaults, constraints, indexes and sample records in text. Composite foreign keys enforce selection ownership, rubric membership and evidence identity. Partial unique indexes limit active profiles, open diagnostics and running operations.
+\diagram{ER_Diagram}{182mm}
+\clearpage
+\input{DataDictionary.tex}
+\clearpage
+\section{Sources and editable diagram}
+The operational rubric summaries draw on the \href{https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors}{Council of Europe descriptor framework}. Provider request design uses the \href{https://developers.openai.com/api/docs/guides/structured-outputs}{OpenAI structured outputs guide}. Source files for the seven workflows are in the diagrams directory. The complete ER diagram follows.
+\lstinputlisting{../../ER_Diagram.mmd}
+\end{document}

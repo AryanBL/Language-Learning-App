@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant Route
+ participant Pool
+ participant DB
+ Route->>Pool: Borrow autocommit connection
+ Pool->>DB: Verify session and ownership
+ Route->>DB: Begin and lock attempt
+ Route->>DB: Insert response and change state
+ Route->>DB: Commit together or roll back
+ Route->>Pool: Return connection
