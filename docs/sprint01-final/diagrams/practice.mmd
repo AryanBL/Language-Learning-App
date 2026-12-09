@@ -1,0 +1,10 @@
+flowchart TD
+  A["Choose a milestone in active roadmap"] --> D["Create or reopen skill activity for UTC day"]
+  D --> G["Generate and validate fresh learning task"]
+  G --> S["Store original answer"]
+  S --> C{"Objective question?"}
+  C -->|Yes| O["Match key and add supporting clue"]
+  C -->|No| W["Validate criterion feedback and exact excerpts"]
+  W --> P["Persist practice completion and feedback"]
+  O --> P
+  P --> V["Show saved activity and version progress"]

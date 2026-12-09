@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant L as Learner
+  participant N as Next.js
+  participant A as FastAPI Auth
+  participant P as PostgreSQL
+  participant M as SMTP
+  L->>N: Enter email and password
+  N->>A: Register with exact Origin
+  A->>P: Commit Argon2id digest and verification-token digest
+  A->>M: Deliver fragment link
+  L->>N: Open link and confirm
+  N->>A: Verify token over JSON
+  A->>P: Consume unexpired token and verify account atomically
+  L->>N: Sign in
+  N->>A: Submit credentials
+  A->>P: Verify account and create expiring session digest
+  A-->>N: HttpOnly SameSite=Lax cookie
+  N->>A: Read owned workspace with session
+  N->>A: Sign out and revoke session

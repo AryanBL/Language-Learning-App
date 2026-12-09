@@ -1,0 +1,17 @@
+flowchart LR
+  Browser["Browser / Next.js pages"] -->|"session cookie, JSON"| API["FastAPI API"]
+  Next["Next.js dashboard server render"] -->|"owned workspace query"| API
+  API --> Auth["Auth and profiles"]
+  Auth -->|"verification email"| Mail["SMTP / Mailpit in local demo"]
+  API --> D["Diagnostics and placement"]
+  API --> L["Roadmaps and daily practice"]
+  Auth --> DB[("PostgreSQL / Psycopg 3")]
+  D --> DB
+  L --> DB
+  D --> V["Validation and shared provider adapters"]
+  L --> V
+  V --> TXT["OpenAI structured text API"]
+  V --> TTS["OpenAI Realtime speech"]
+  D --> MEDIA[("Private WAV volume")]
+  L --> MEDIA
+  API -->|"Owner-gated WAV"| Browser

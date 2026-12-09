@@ -1,5 +1,7 @@
 # PostgreSQL entity relationships
 
+The fresh migrated catalog contains 20 tables. The crow’s feet show relationships per row. A nullable child foreign key is optional. The runtime creates three skill attempts per grouped diagnostic and permits up to two grants per recording version.
+
 ```mermaid
 erDiagram
     schema_migrations {
@@ -215,6 +217,153 @@ erDiagram
     roadmaps o|--o{ learning_operations : "linked on success"
     practice_attempts o|--o{ learning_operations : "audits"
     learning_operations o|--o| practice_attempts : "produces recording"
+    %% accounts: PRIMARY KEY (id)
+    %% accounts: UNIQUE (email)
+    %% assessment_attempts: UNIQUE (diagnostic_id, skill)
+    %% assessment_attempts: FOREIGN KEY (id, final_evidence_id) REFERENCES assessment_evaluations(attempt_id, id)
+    %% assessment_attempts: PRIMARY KEY (id)
+    %% assessment_attempts: FOREIGN KEY (profile_id, diagnostic_id) REFERENCES diagnostics(profile_id, id)
+    %% assessment_attempts: FOREIGN KEY (profile_id) REFERENCES language_profiles(id)
+    %% assessment_attempts: UNIQUE (profile_id, request_id)
+    %% assessment_attempts: FOREIGN KEY (rubric_version, skill) REFERENCES rubrics(version, skill)
+    %% assessment_evaluations: UNIQUE (attempt_id, id)
+    %% assessment_evaluations: FOREIGN KEY (attempt_id, item_id) REFERENCES assessment_items(attempt_id, id)
+    %% assessment_evaluations: FOREIGN KEY (item_id) REFERENCES assessment_responses(item_id)
+    %% assessment_evaluations: UNIQUE (item_id)
+    %% assessment_evaluations: PRIMARY KEY (id)
+    %% assessment_items: FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)
+    %% assessment_items: UNIQUE (attempt_id, id)
+    %% assessment_items: UNIQUE (attempt_id, ordinal)
+    %% assessment_items: PRIMARY KEY (id)
+    %% assessment_operations: FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)
+    %% assessment_operations: PRIMARY KEY (id)
+    %% assessment_responses: FOREIGN KEY (item_id) REFERENCES assessment_items(id)
+    %% assessment_responses: PRIMARY KEY (item_id)
+    %% diagnostic_reports: FOREIGN KEY (diagnostic_id) REFERENCES diagnostics(id)
+    %% diagnostic_reports: PRIMARY KEY (diagnostic_id, revision)
+    %% diagnostics: PRIMARY KEY (id)
+    %% diagnostics: FOREIGN KEY (profile_id) REFERENCES language_profiles(id)
+    %% diagnostics: UNIQUE (profile_id, id)
+    %% diagnostics: UNIQUE (profile_id, request_id)
+    %% language_profiles: FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE
+    %% language_profiles: PRIMARY KEY (id)
+    %% language_profiles: UNIQUE (owner_id, id)
+    %% learner_settings: FOREIGN KEY (owner_id, active_profile_id) REFERENCES language_profiles(owner_id, id)
+    %% learner_settings: FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE
+    %% learner_settings: PRIMARY KEY (owner_id)
+    %% learning_operations: PRIMARY KEY (id)
+    %% learning_operations: FOREIGN KEY (practice_id) REFERENCES practice_attempts(id)
+    %% learning_operations: UNIQUE (practice_id, id)
+    %% learning_operations: FOREIGN KEY (roadmap_id) REFERENCES roadmaps(id)
+    %% listening_plays: PRIMARY KEY (recording_id, request_id)
+    %% listening_plays: FOREIGN KEY (recording_id) REFERENCES listening_recordings(id)
+    %% listening_recordings: FOREIGN KEY (id) REFERENCES assessment_operations(id)
+    %% listening_recordings: FOREIGN KEY (item_id) REFERENCES assessment_items(id)
+    %% listening_recordings: UNIQUE (item_id, revision)
+    %% listening_recordings: PRIMARY KEY (id)
+    %% login_sessions: FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+    %% login_sessions: PRIMARY KEY (id)
+    %% login_sessions: UNIQUE (token_hash)
+    %% practice_attempts: FOREIGN KEY (id, recording_id) REFERENCES learning_operations(practice_id, id)
+    %% practice_attempts: PRIMARY KEY (id)
+    %% practice_attempts: FOREIGN KEY (roadmap_id) REFERENCES roadmaps(id)
+    %% practice_attempts: UNIQUE (roadmap_id, skill, study_day)
+    %% roadmaps: FOREIGN KEY (diagnostic_id, diagnostic_revision) REFERENCES diagnostic_reports(diagnostic_id, revision)
+    %% roadmaps: PRIMARY KEY (id)
+    %% roadmaps: UNIQUE (profile_id, context_key)
+    %% roadmaps: FOREIGN KEY (profile_id, diagnostic_id) REFERENCES diagnostics(profile_id, id)
+    %% roadmaps: FOREIGN KEY (profile_id) REFERENCES language_profiles(id)
+    %% roadmaps: UNIQUE (profile_id, version)
+    %% rubrics: PRIMARY KEY (version, skill)
+    %% schema_migrations: PRIMARY KEY (name)
+    %% study_preferences: PRIMARY KEY (profile_id)
+    %% study_preferences: FOREIGN KEY (profile_id) REFERENCES language_profiles(id) ON DELETE CASCADE
+    %% verification_tokens: FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+    %% verification_tokens: PRIMARY KEY (id)
+    %% verification_tokens: UNIQUE (token_hash)
+    %% assessment_attempts: CREATE UNIQUE INDEX one_open_diagnostic ON assessment_attempts USING btree (profile_id, skill) WHERE ((state <> 'complete'::text) AND (diagnostic_id IS NULL))
+    %% assessment_operations: CREATE UNIQUE INDEX one_running_operation ON assessment_operations USING btree (attempt_id) WHERE (status = 'running'::text)
+    %% diagnostics: CREATE UNIQUE INDEX one_open_three_skill_diagnostic ON diagnostics USING btree (profile_id) WHERE ((completed_at IS NULL) AND (abandoned_at IS NULL))
+    %% language_profiles: CREATE UNIQUE INDEX uq_live_profile ON language_profiles USING btree (owner_id, learning_language) WHERE (archived_at IS NULL)
+    %% learning_operations: CREATE UNIQUE INDEX one_running_learning_operation ON learning_operations USING btree (context_key) WHERE (status = 'running'::text)
+    %% roadmaps: CREATE UNIQUE INDEX one_active_roadmap ON roadmaps USING btree (profile_id) WHERE ((accepted_at IS NOT NULL) AND (retired_at IS NULL))
 ```
 
-The fresh migrated schema has 20 tables. Adopted installations may also retain the infrastructure-only `alembic_version(version_num varchar(32) PRIMARY KEY)` marker. The database enforces composite ownership, evidence membership, report revision references, one current roadmap, one open grouped diagnostic per profile and one active provider operation per scope. Mermaid marks single-column unique constraints with UK. The [data dictionary](docs/sprint01-s146/DataDictionary.tex) records composite key groups, partial indexes, checks, triggers, defaults, nullability and deletion behavior.
+## Keys and deletion rules
+
+The catalog groups composite keys exactly as PostgreSQL enforces them. An omitted `ON DELETE` clause uses `NO ACTION`. A historical installation may retain the migration-adoption marker `alembic_version(version_num varchar(32) PRIMARY KEY)`. Application routes do not query that marker. The compiled report data dictionary details defaults, nullability, checks, triggers, and indexes.
+
+| Table | SQL key or partial unique index |
+|---|---|
+| `accounts` | `PRIMARY KEY (id)` |
+| `accounts` | `UNIQUE (email)` |
+| `assessment_attempts` | `UNIQUE (diagnostic_id, skill)` |
+| `assessment_attempts` | `FOREIGN KEY (id, final_evidence_id) REFERENCES assessment_evaluations(attempt_id, id)` |
+| `assessment_attempts` | `PRIMARY KEY (id)` |
+| `assessment_attempts` | `FOREIGN KEY (profile_id, diagnostic_id) REFERENCES diagnostics(profile_id, id)` |
+| `assessment_attempts` | `FOREIGN KEY (profile_id) REFERENCES language_profiles(id)` |
+| `assessment_attempts` | `UNIQUE (profile_id, request_id)` |
+| `assessment_attempts` | `FOREIGN KEY (rubric_version, skill) REFERENCES rubrics(version, skill)` |
+| `assessment_evaluations` | `UNIQUE (attempt_id, id)` |
+| `assessment_evaluations` | `FOREIGN KEY (attempt_id, item_id) REFERENCES assessment_items(attempt_id, id)` |
+| `assessment_evaluations` | `FOREIGN KEY (item_id) REFERENCES assessment_responses(item_id)` |
+| `assessment_evaluations` | `UNIQUE (item_id)` |
+| `assessment_evaluations` | `PRIMARY KEY (id)` |
+| `assessment_items` | `FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)` |
+| `assessment_items` | `UNIQUE (attempt_id, id)` |
+| `assessment_items` | `UNIQUE (attempt_id, ordinal)` |
+| `assessment_items` | `PRIMARY KEY (id)` |
+| `assessment_operations` | `FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)` |
+| `assessment_operations` | `PRIMARY KEY (id)` |
+| `assessment_responses` | `FOREIGN KEY (item_id) REFERENCES assessment_items(id)` |
+| `assessment_responses` | `PRIMARY KEY (item_id)` |
+| `diagnostic_reports` | `FOREIGN KEY (diagnostic_id) REFERENCES diagnostics(id)` |
+| `diagnostic_reports` | `PRIMARY KEY (diagnostic_id, revision)` |
+| `diagnostics` | `PRIMARY KEY (id)` |
+| `diagnostics` | `FOREIGN KEY (profile_id) REFERENCES language_profiles(id)` |
+| `diagnostics` | `UNIQUE (profile_id, id)` |
+| `diagnostics` | `UNIQUE (profile_id, request_id)` |
+| `language_profiles` | `FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE` |
+| `language_profiles` | `PRIMARY KEY (id)` |
+| `language_profiles` | `UNIQUE (owner_id, id)` |
+| `learner_settings` | `FOREIGN KEY (owner_id, active_profile_id) REFERENCES language_profiles(owner_id, id)` |
+| `learner_settings` | `FOREIGN KEY (owner_id) REFERENCES accounts(id) ON DELETE CASCADE` |
+| `learner_settings` | `PRIMARY KEY (owner_id)` |
+| `learning_operations` | `PRIMARY KEY (id)` |
+| `learning_operations` | `FOREIGN KEY (practice_id) REFERENCES practice_attempts(id)` |
+| `learning_operations` | `UNIQUE (practice_id, id)` |
+| `learning_operations` | `FOREIGN KEY (roadmap_id) REFERENCES roadmaps(id)` |
+| `listening_plays` | `PRIMARY KEY (recording_id, request_id)` |
+| `listening_plays` | `FOREIGN KEY (recording_id) REFERENCES listening_recordings(id)` |
+| `listening_recordings` | `FOREIGN KEY (id) REFERENCES assessment_operations(id)` |
+| `listening_recordings` | `FOREIGN KEY (item_id) REFERENCES assessment_items(id)` |
+| `listening_recordings` | `UNIQUE (item_id, revision)` |
+| `listening_recordings` | `PRIMARY KEY (id)` |
+| `login_sessions` | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` |
+| `login_sessions` | `PRIMARY KEY (id)` |
+| `login_sessions` | `UNIQUE (token_hash)` |
+| `practice_attempts` | `FOREIGN KEY (id, recording_id) REFERENCES learning_operations(practice_id, id)` |
+| `practice_attempts` | `PRIMARY KEY (id)` |
+| `practice_attempts` | `FOREIGN KEY (roadmap_id) REFERENCES roadmaps(id)` |
+| `practice_attempts` | `UNIQUE (roadmap_id, skill, study_day)` |
+| `roadmaps` | `FOREIGN KEY (diagnostic_id, diagnostic_revision) REFERENCES diagnostic_reports(diagnostic_id, revision)` |
+| `roadmaps` | `PRIMARY KEY (id)` |
+| `roadmaps` | `UNIQUE (profile_id, context_key)` |
+| `roadmaps` | `FOREIGN KEY (profile_id, diagnostic_id) REFERENCES diagnostics(profile_id, id)` |
+| `roadmaps` | `FOREIGN KEY (profile_id) REFERENCES language_profiles(id)` |
+| `roadmaps` | `UNIQUE (profile_id, version)` |
+| `rubrics` | `PRIMARY KEY (version, skill)` |
+| `schema_migrations` | `PRIMARY KEY (name)` |
+| `study_preferences` | `PRIMARY KEY (profile_id)` |
+| `study_preferences` | `FOREIGN KEY (profile_id) REFERENCES language_profiles(id) ON DELETE CASCADE` |
+| `verification_tokens` | `FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE` |
+| `verification_tokens` | `PRIMARY KEY (id)` |
+| `verification_tokens` | `UNIQUE (token_hash)` |
+| `assessment_attempts` | `CREATE UNIQUE INDEX one_open_diagnostic ON assessment_attempts USING btree (profile_id, skill) WHERE ((state <> 'complete'::text) AND (diagnostic_id IS NULL))` |
+| `assessment_operations` | `CREATE UNIQUE INDEX one_running_operation ON assessment_operations USING btree (attempt_id) WHERE (status = 'running'::text)` |
+| `diagnostics` | `CREATE UNIQUE INDEX one_open_three_skill_diagnostic ON diagnostics USING btree (profile_id) WHERE ((completed_at IS NULL) AND (abandoned_at IS NULL))` |
+| `language_profiles` | `CREATE UNIQUE INDEX uq_live_profile ON language_profiles USING btree (owner_id, learning_language) WHERE (archived_at IS NULL)` |
+| `learning_operations` | `CREATE UNIQUE INDEX one_running_learning_operation ON learning_operations USING btree (context_key) WHERE (status = 'running'::text)` |
+| `roadmaps` | `CREATE UNIQUE INDEX one_active_roadmap ON roadmaps USING btree (profile_id) WHERE ((accepted_at IS NOT NULL) AND (retired_at IS NULL))` |
+
+[Data dictionary](docs/sprint01-final/DataDictionary.tex) · [Rendered ER](docs/sprint01-final/assets/ER_Diagram.pdf)

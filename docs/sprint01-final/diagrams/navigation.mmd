@@ -1,0 +1,14 @@
+flowchart LR
+  Home["Landing page"] --> Register["Register"]
+  Register --> Verify["Confirm verification email"]
+  Home --> Login["Sign in"]
+  Verify --> Login
+  Login --> Dashboard{"Dashboard: verify learner session"}
+  Dashboard -->|Expired or absent| Login
+  Dashboard -->|First profile| Onboard["Language setup and study preferences"]
+  Dashboard -->|Existing profile| Overview["Overview and profile selector"]
+  Onboard --> Overview
+  Overview --> Assessment["Diagnostic, results and history"]
+  Overview --> Roadmap["Roadmap versions and milestones"]
+  Overview --> Practice["Daily practice and saved feedback"]
+  Overview --> Settings["Profile settings"]

@@ -1,0 +1,10 @@
+flowchart LR
+  A["Read saved evidence"] --> B["Choose next bounded CEFR band"]
+  B --> C["Generate passage, four choices and cited key"]
+  C --> D["Validate language, uniqueness and evidence"]
+  D --> E["Store private key and show public question"]
+  E --> F["Save submitted option"]
+  F --> G["Score deterministically on the server"]
+  G --> H{"Five scored tasks?"}
+  H -->|No| A
+  H -->|Yes| I["Store skill estimate and unlock review when assessment closes"]

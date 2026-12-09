@@ -1,7 +1,8 @@
 const puppeteer = require(process.env.PUPPETEER_MODULE || 'puppeteer');
 const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
 const path = require('node:path');
-const assets = process.env.BROWSER_ASSETS || path.resolve(__dirname, '../../../docs/sprint01-s146/assets');
+const assets = process.env.BROWSER_ASSETS;
 const diagnostic = '#three-skill-title';
 const skillStep = '.skill-step';
 const answers = {
@@ -17,6 +18,7 @@ const answers = {
   });
   const page = await browser.newPage();
   const origin = process.env.BROWSER_ORIGIN || 'http://localhost:3000';
+  const email = 'journey@example.org';
   async function button(selector, text) {
     const btn = await page.waitForFunction((selector, text) =>
       [...document.querySelectorAll(selector + ' button')]
@@ -25,28 +27,112 @@ const answers = {
   }
   const ready = () => page.waitForSelector(skillStep + '[aria-busy="false"]');
   const screenshot = async file => page.screenshot({path: path.join(assets, file)});
-  try {
-    await page.setViewport({width: 1100, height: 900});
+  async function noOverflow() {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      'document should fit the viewport');
+  }
+  async function audit(label) {
+    if (!process.env.AXE_SCRIPT) return;
+    await page.addScriptTag({path: process.env.AXE_SCRIPT});
+    const findings = await page.evaluate(async () => (await window.axe.run({
+      runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']},
+    })).violations.map(({id, nodes}) => ({id, targets: nodes.map(node => node.target)})));
+    assert.deepEqual(findings, [], label);
+    console.log(label, 'axe WCAG checks: no violations');
+  }
+  async function createProfile(language, support, fa) {
+    await page.click(`input[name="learning"][value="${language}"]`);
+    await page.click(`input[name="support"][value="${support}"]`);
+    await button('.profile-form', fa ? 'ادامه به ترجیحات' : 'Continue to preferences');
+    await page.select('#purpose', fa ? 'academic' : 'travel');
+    await page.click(fa ? '#skill-listening' : '#skill-reading');
+    await page.select('#correction', 'selective');
+    await page.click('.profile-form button[type="submit"]');
+    await page.waitForSelector(`#overview[data-learning-language="${language}"]`);
+    await page.waitForSelector('#diagnostic[aria-busy="false"]');
+  }
+  async function login() {
     await page.goto(origin + '/login');
-    await page.type('#email', 'browser@example.org');
+    await page.type('#email', email);
     await page.type('#password', process.env.BROWSER_PASSWORD);
-    await page.click('form button');
+    await page.click('form button[type="submit"]');
+    await page.waitForSelector('.learner-workspace');
+  }
+  try {
+    await page.setViewport({width: 1440, height: 900});
+    await page.goto(origin, {waitUntil: 'networkidle0'});
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Skip to content');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content');
+    await noOverflow();
+    await audit('Landing desktop');
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.screenshot({path: path.join(assets, 'landing-desktop.png'), fullPage: true});
+    console.log('Landing navigation', await page.evaluate(() => {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      return {domContentLoadedMs: Math.round(navigation.domContentLoadedEventEnd),
+        documentTransferBytes: navigation.transferSize,
+        resources: performance.getEntriesByType('resource').length};
+    }));
+    await page.setViewport({width: 390, height: 844});
+    await noOverflow();
+    await page.goto(origin + '/dashboard');
+    await page.waitForFunction(() => location.pathname === '/login');
+    await page.goto(origin + '/register');
+    await page.type('#email', email);
+    await page.type('#password', process.env.BROWSER_PASSWORD);
+    await page.click('button[aria-label="Show password"]');
+    assert.equal(await page.$eval('#password', el => el.type), 'text');
+    await page.click('button[aria-label="Show password"]');
+    assert.equal(await page.$eval('#password', el => el.type), 'password');
+    await page.click('form button[type="submit"]');
+    await page.waitForFunction(() => document.body.textContent.includes('Check your inbox'));
+    const token = await fs.readFile(process.env.BROWSER_MAILBOX, 'utf8');
+    await page.goto(origin + '/verify#token=' + encodeURIComponent(token));
+    await button('.center-card', 'Verify email');
+    await page.waitForFunction(() => document.querySelector('.notice.success')?.textContent.includes('Email verified'));
+    assert.equal(await page.evaluate(() => location.hash), '');
+    await login();
+    await page.waitForSelector('input[name="learning"]');
+    await page.evaluate(() => Promise.all(document.querySelector('.workspace-intro').getAnimations().map(animation => animation.finished)));
+    await noOverflow();
+    await page.screenshot({path: path.join(assets, 'onboarding-mobile.png'), fullPage: true});
+    await audit('Onboarding mobile');
+    await createProfile('en', 'fr', false);
     await page.waitForSelector(diagnostic);
-    await page.select('#interface-language', 'en');
-    await page.waitForSelector('.learner-workspace[dir="ltr"]');
-    const english = await page.$eval('#active-profile', s =>
-      [...s.options].find(o => o.textContent.includes('English')).value);
-    await page.select('#active-profile', english);
-    await page.waitForFunction(() => document.querySelector('.profile-sample p')?.lang === 'en');
+    await page.setViewport({width: 820, height: 900});
+    await noOverflow();
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
+    assert.equal(await page.$eval('.workspace-intro', el => getComputedStyle(el).animationName), 'none');
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'no-preference'}]);
+    await page.setRequestInterception(true);
+    let blocked = true;
+    const network = request => {
+      if (blocked && request.method() === 'POST' && request.url().endsWith('/diagnostics')) {
+        return request.abort('internetdisconnected');
+      }
+      return request.continue();
+    };
+    page.on('request', network);
+    await button('#diagnostic', 'Start diagnostic');
+    await page.waitForSelector('#diagnostic .notice.error');
+    blocked = false;
+    await button('#diagnostic', 'Reload');
+    await page.waitForSelector('#diagnostic[aria-busy="false"]');
     for (const language of ['en', 'fr']) {
       const fa = language === 'fr';
       if (fa) {
-        const profile = await page.$eval('#active-profile', s =>
-          [...s.options].find(o => o.textContent.includes('French')).value);
-        await page.select('#active-profile', profile);
-        await page.waitForFunction(() => document.querySelector('.profile-sample p')?.lang === 'fr');
+        await page.setViewport({width: 390, height: 844});
         await page.select('#interface-language', 'fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
+        await button('.profile-selector', 'افزودن نمایه');
+        await page.waitForSelector('input[name="learning"][value="fr"]');
+        await createProfile('fr', 'en', true);
+        assert.equal(await page.$('#diagnostic .banner-result'), null);
+        await noOverflow();
+      } else {
+        await page.setViewport({width: 1440, height: 900});
       }
       await button('section[aria-labelledby="three-skill-title"]', fa ? 'شروع ارزیابی' : 'Start diagnostic');
       for (const skill of ['reading', 'writing', 'listening']) {
@@ -57,7 +143,8 @@ const answers = {
             document.querySelector(sel + ' .diagnostic-task small')?.textContent.includes(' ' + n + ' ·'),
           {}, skillStep, n);
           await ready();
-          assert.equal(await page.$eval(skillStep + ' .diagnostic-task', el => el.dir), 'ltr');
+          assert.equal(await page.$eval(skillStep + ' .answer-field', el => el.dir), 'ltr');
+          assert.equal(await page.$(skillStep + ' details.evidence'), null);
           if (skill === 'listening') {
             assert.equal(await page.$(skillStep + ' .diagnostic-task blockquote'), null);
             await button(skillStep, fa ? 'پخش صدا' : 'Play recording');
@@ -65,7 +152,12 @@ const answers = {
               {}, skillStep);
             if (n === 1) {
               await button(skillStep, fa ? 'مکث' : 'Pause');
-              if (fa) await screenshot('listening-persian.png');
+              if (fa) {
+                await noOverflow();
+                await audit('Persian listening mobile');
+                const player = await page.$(skillStep);
+                await player.screenshot({path: path.join(assets, 'listening-persian.png')});
+              }
               await button(skillStep, fa ? 'ادامهٔ صدا' : 'Resume audio');
             }
           }
@@ -90,20 +182,53 @@ const answers = {
         skill === 'reading' ? (fa ? 'نوشتن' : 'Writing') :
           skill === 'writing' ? (fa ? 'شنیدن' : 'Listening') : '');
       }
-      await page.waitForFunction(() => document.querySelector('.placement-panel h3')?.textContent.includes('C2'));
+      await page.waitForFunction(() => document.querySelector('.result-panel [aria-current]')?.textContent === 'C2');
+      await page.click('.diagnostic-stepper li:first-child button');
+      await ready();
+      assert.equal(await page.$$eval(skillStep + ' details.evidence', rows => rows.length), 5);
+      await page.click(skillStep + ' details.evidence summary');
+      assert.equal(await page.$eval(skillStep + ' details.evidence', el => el.open), true);
+      await page.evaluate(() => document.querySelector('#diagnostic').scrollIntoView());
       if (!fa) await screenshot('placement-english.png');
       await page.locator('#generate-roadmap').click();
       await page.waitForSelector('.milestones');
+      if (!fa) {
+        const timeline = await page.$('.milestones');
+        await timeline.screenshot({path: path.join(assets, 'roadmap-english.png')});
+      }
       await button('.milestones', fa ? 'شروع تمرین روزانه · خواندن' : 'Start daily practice · Reading');
       await page.waitForSelector('input[name="practice-answer"]');
       await page.click('input[name="practice-answer"]');
       await button('section[aria-labelledby="plan-title"]', fa ? 'ثبت تمرین' : 'Submit practice');
       await page.waitForSelector('section[aria-labelledby="plan-title"] [role="status"] h4');
-      if (!fa) await screenshot('practice-english.png');
+      if (!fa) {
+        const feedback = await page.$('#practice');
+        await feedback.screenshot({path: path.join(assets, 'practice-english.png')});
+      }
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll('section[aria-labelledby="plan-title"] select option').length >= 2);
       assert.equal(await page.$$eval('.milestones li', els => els.length), 3);
       console.log(language, 'diagnostic, audible playback, roadmap, persisted practice');
     }
+    await button('.account-controls', 'خروج');
+    await page.waitForFunction(() => location.pathname === '/login');
+    await login();
+    await page.waitForSelector('.milestones');
+    assert.equal(await page.$eval('.learner-workspace', el => el.dir), 'rtl');
+    const history = '#diagnostic select';
+    await page.waitForSelector(history);
+    const previous = await page.$eval(history, el => el.value);
+    await button('#diagnostic', 'شروع ارزیابی تازه');
+    await page.waitForFunction((selector, old) => document.querySelector(selector)?.value !== old, {}, history, previous);
+    await page.select(history, previous);
+    await page.waitForSelector('.result-panel .cefr-scale [aria-current]');
+    assert.equal(await page.$eval('.result-panel .cefr-scale [aria-current]', el => el.textContent), 'C2');
+    await button('#diagnostic', 'ادامهٔ ارزیابی');
+    await button('#diagnostic', 'بایگانی این ارزیابی');
+    await page.waitForSelector('dialog[open]');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent.trim()), 'لغو');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('dialog', {hidden: true});
+    console.log('Registration, email verification, profile isolation, offline recovery, sign-in restoration and reassessment passed');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

@@ -2,6 +2,8 @@
 
 from fastapi import HTTPException
 
+from app.assessment.policy import MAX_TASKS
+
 
 def owned(db, owner, attempt, *, lock=False, writable=False):
     query = """SELECT a.* FROM assessment_attempts a JOIN language_profiles p ON a.profile_id=p.id
@@ -9,10 +11,14 @@ def owned(db, owner, attempt, *, lock=False, writable=False):
     row = db.execute(query + (" FOR UPDATE OF a" if lock else ""), (attempt, owner)).fetchone()
     if not row:
         raise HTTPException(404, "Attempt not found")
-    if writable and row["diagnostic_id"] and db.execute(
-        "SELECT abandoned_at FROM diagnostics WHERE id=%s", (row["diagnostic_id"],),
-    ).fetchone()["abandoned_at"]:
-        raise HTTPException(409, "Diagnostic is archived")
+    if writable and row["diagnostic_id"]:
+        # Serialize scored writes with archive and report finalization.
+        group = db.execute(
+            "SELECT abandoned_at FROM diagnostics WHERE id=%s FOR UPDATE",
+            (row["diagnostic_id"],),
+        ).fetchone()
+        if group["abandoned_at"]:
+            raise HTTPException(409, "Diagnostic is archived")
     return row
 
 
@@ -34,6 +40,17 @@ def snapshot(db, owner, attempt):
         a.pop("request_id")
         a.pop("final_evidence_id")
         history = evidence(db, attempt)
+        if a["diagnostic_id"]:
+            group = db.execute(
+                "SELECT completed_at,abandoned_at FROM diagnostics WHERE id=%s",
+                (a["diagnostic_id"],),
+            ).fetchone()
+            review_available = bool(group["completed_at"] or group["abandoned_at"])
+        else:
+            review_available = a["state"] == "complete"
+        if not review_available:
+            a["result_level"] = None
+            history = [{**item, "verdict": None, "feedback": {}} for item in history]
         current = db.execute(
             """SELECT i.id,i.ordinal,i.band,i.prompt,
              CASE WHEN %s <> 'listening' THEN i.passage END AS passage,
@@ -58,7 +75,7 @@ def snapshot(db, owner, attempt):
             "history": history,
             "current": current,
             "operations": ops,
-            "max_tasks": 5,
+            "max_tasks": MAX_TASKS,
             "unassessed_skills": ["speaking"] if a["skill"] == "listening"
             or a["diagnostic_id"] else ["listening", "speaking"],
         }

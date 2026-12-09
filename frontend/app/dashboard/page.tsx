@@ -7,11 +7,11 @@ import type { Workspace } from "@/lib/profiles";
 import "./workspace.css";
 
 function WorkspaceUnavailable() {
-  return <section className="center-card">
+  return <main className="center-card">
     <h1>Could not load your profiles</h1>
     <p>Check your connection and try loading your learner space again.</p>
     <Link className="button" href="/dashboard">Try again</Link>
-  </section>;
+  </main>;
 }
 
 export default async function Dashboard() {
@@ -22,6 +22,7 @@ export default async function Dashboard() {
     response = await fetch(`${API}/api/profiles`, {
       headers: { Cookie: `session=${token}` },
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
   } catch {
     return <WorkspaceUnavailable />;

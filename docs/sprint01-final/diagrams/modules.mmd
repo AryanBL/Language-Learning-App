@@ -1,0 +1,21 @@
+flowchart TD
+  API["main / origin checks and routers"] --> Auth["auth.security / auth.service / auth.email"]
+  Auth --> DB["db / Psycopg pool"]
+  API --> Profiles["profiles.service"]
+  API --> Attempt["assessment.service"]
+  API --> Group["assessment.diagnostics"]
+  API --> Learning["learning.roadmaps / learning.practice"]
+  Attempt --> Repo["assessment.repository / public projection"]
+  Attempt --> Group
+  Attempt --> Rubric["assessment.contracts / assessment.policy"]
+  Attempt --> Provider["assessment.provider"]
+  Attempt --> Listening["assessment.listening"]
+  Learning --> Rubric
+  Learning --> Provider
+  Learning --> Ops["learning.operations"]
+  Listening --> Audio["assessment.audio"]
+  Learning --> Audio
+  Profiles --> DB
+  Repo --> DB
+  Group --> DB
+  Ops --> DB

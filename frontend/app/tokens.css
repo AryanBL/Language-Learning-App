@@ -1,0 +1,60 @@
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url("/fonts/vazirmatn-arabic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;
+}
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f8f9f4,#101b18);
+  --surface: light-dark(#ffffff,#182721);
+  --soft: light-dark(#eef2e9,#22332b);
+  --ink: light-dark(#162e28,#e8eee7);
+  --muted: light-dark(#53655d,#afbeb4);
+  --line: light-dark(#d5ded2,#3a4b41);
+  --control: light-dark(#819087,#7d9183);
+  --primary: light-dark(#146454,#aae4be);
+  --primary-hover: light-dark(#0d4c40,#c5efcf);
+  --on-primary: light-dark(#fff,#102e25);
+  --accent: light-dark(#526d24,#c7e38e);
+  --accent-soft: light-dark(#e2edca,#33472c);
+  --teal: var(--primary);
+  --teal-soft: light-dark(#e3f2e7,#234233);
+  --danger: light-dark(#922f29,#ffb5a8);
+  --danger-soft: light-dark(#faeae5,#402d29);
+  --warning: light-dark(#805118,#edc887);
+  --report: #123d34;
+  --report-text: #f0f7e9;
+  --report-muted: #c1d5c6;
+  --report-line: #426459;
+  --report-bar: #547768;
+  --highlight: #dcf49a;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --shadow: 0 16px 48px rgb(7 28 20 / 18%);
+  --frame: 76rem;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --display: clamp(3.2rem, 5.35vw, 5rem);
+  --title: clamp(1.85rem, 3vw, 2.85rem);
+  --small: .875rem;
+  --font: Geist, Vazirmatn, system-ui, sans-serif;
+  --fa-font: Vazirmatn, Geist, Tahoma, sans-serif;
+  --fast: 150ms;
+  --enter: 220ms;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

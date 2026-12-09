@@ -36,7 +36,7 @@ class Task(BaseModel):
 
 
 class Evidence(Task):
-    verdict: Verdict
+    verdict: Verdict | None
     feedback: dict[str, Any]
 
 

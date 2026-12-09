@@ -7,7 +7,7 @@ import pytest
 from conftest import signin
 from psycopg.rows import dict_row
 
-from app.assessment import audio, diagnostics, provider
+from app.assessment import audio, diagnostics, provider, repository, service
 from app.assessment.contracts import BANDS, Listening, validate
 from app.assessment.fixtures import simulate
 from app.config import get_settings
@@ -112,15 +112,27 @@ def run_group(c, group, lang, *, errors=False):
             assert saved.status_code == 200, saved.text
             assert c.post(item_path + "/response", json=body).status_code == 200
             value = process(c, path, "evaluate", ordinal) if skill == "writing" else saved.json()
+            if skill != "listening" or ordinal < 5:
+                assert value["history"][-1]["verdict"] is None
+                assert value["history"][-1]["feedback"] == {}
             if skill == "listening":
                 assert value["history"][-1]["passage"] is None
                 assert "anchor" not in value["history"][-1]["feedback"]
                 assert c.post(item_path + "/audio", json=request_id()).status_code == 404
-        assert value["result_level"] == "C2"
+        assert value["result_level"] == ("C2" if skill == "listening" else None)
+        if skill != "listening":
+            live = c.get("/api/diagnostics/" + group["id"]).json()
+            assert live["result"]["overall"] is None
+            assert all(not result["evidence"] for result in live["result"]["skills"].values())
+            assert all(attempt["result_level"] is None for attempt in live["attempts"])
     report = c.get("/api/diagnostics/" + group["id"]).json()
     assert report["completed_at"]
     assert report["result"]["overall"] == "C2" and report["result"]["speaking"] == "unassessed"
     assert report["result"]["fixture"] and len(report["revisions"]) == 1
+    for sub in report["attempts"]:
+        review = c.get("/api/attempts/" + sub["id"]).json()
+        assert review["result_level"] == "C2"
+        assert all(item["verdict"] == "meets" for item in review["history"])
     return report
 
 
@@ -211,6 +223,8 @@ def test_bilingual_diagnostic_to_roadmap_to_practice(
     c.post("/api/auth/logout")
     assert c.get(activity_path).status_code == 401
     signin(c, site[1], "observer@example.org")
+    assert c.get(activity_path).status_code == 404
+    assert c.post(activity_path + "/response", json={"answer": "0"}).status_code == 404
     assert c.get(activity_path + "/audio").status_code == 404
     assert c.get(collection).status_code == 404
 
@@ -251,6 +265,33 @@ def test_audio_missing_provider_error_concurrent_replays_and_archive(
     signin(c, site[1], "other@example.org")
     assert c.post(item + "/audio", json=request_id()).status_code == 404
     assert c.get("/api/diagnostics/" + group["id"]).status_code == 404
+
+
+def test_archive_closes_pending_operations_and_serializes_with_group_writes(learner, database):
+    profile_id = profile(learner, "en", 15, "travel")
+    group = start(learner, profile_id)
+    attempt = group["attempts"][0]["id"]
+    owner = learner.get("/api/auth/me").json()["id"]
+    with (
+        psycopg.connect(database, autocommit=True, row_factory=dict_row) as writer,
+        psycopg.connect(database, autocommit=True, row_factory=dict_row) as archiver,
+    ):
+        assert service.claim(writer, owner, attempt, "generate", 1)
+        with writer.transaction():
+            repository.owned(writer, owner, attempt, lock=True, writable=True)
+            with pytest.raises(psycopg.errors.LockNotAvailable), archiver.transaction():
+                archiver.execute("SET LOCAL lock_timeout='100ms'")
+                diagnostics.abandon(archiver, owner, group["id"])
+        assert diagnostics.abandon(archiver, owner, group["id"])["abandoned_at"]
+    state = learner.get(f"/api/attempts/{attempt}").json()
+    assert state["operations"][0]["status"] == "failed"
+    assert state["operations"][0]["error_code"] == "archived"
+    assert (
+        learner.post(
+            f"/api/attempts/{attempt}/process", json={"operation": "generate", "ordinal": 1}
+        ).status_code
+        == 409
+    )
 
 
 @pytest.mark.parametrize("language", ["en", "fr"])

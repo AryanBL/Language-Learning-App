@@ -1,5 +1,6 @@
 "use client";
 
+import { Headphones, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { API } from "@/lib/api";
 import type { Interface } from "@/lib/profiles";
@@ -19,6 +20,7 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState(false);
+  const [buffering, setBuffering] = useState(false);
 
   useEffect(() => () => {
     request.current?.abort();
@@ -27,7 +29,7 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
 
   async function toggle() {
     const player = audio.current;
-    if (!player) return;
+    if (!player || request.current) return;
     if (!player.paused) { player.pause(); return; }
     setError(false);
     if (!objectUrl.current) {
@@ -55,33 +57,62 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
         if (!current.signal.aborted) setError(true);
         return;
       } finally {
-        if (!current.signal.aborted) setBusy(false);
+        if (!current.signal.aborted) {
+          request.current = null;
+          setBusy(false);
+        }
       }
     }
     try { await player.play(); }
-    catch { setError(true); }
+    catch { setBuffering(false); setError(true); }
   }
 
+  function freeRecording(player: HTMLAudioElement) {
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+    objectUrl.current = "";
+    setLoaded(false);
+    setPlaying(false);
+    setBuffering(false);
+    player.removeAttribute("src");
+    player.load();
+  }
+
+  const format = (seconds: number) => {
+    const whole = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
+    const minute = new Intl.NumberFormat(locale, { useGrouping: false });
+    const second = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
+    return `${minute.format(Math.floor(whole / 60))}:${second.format(whole % 60)}`;
+  };
   return <div className="listening-player" lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
-    <audio ref={audio} preload="none" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+    <audio ref={audio} preload="none" onPlaying={() => { setPlaying(true); setBuffering(false); }}
+      onPause={() => { setPlaying(false); setBuffering(false); }}
+      onWaiting={() => { if (objectUrl.current) setBuffering(true); }}
       onTimeUpdate={e => setTime(e.currentTarget.currentTime)}
       onLoadedMetadata={e => setDuration(e.currentTarget.duration)}
-      onEnded={e => {
-        setPlaying(false);
-        URL.revokeObjectURL(objectUrl.current);
-        objectUrl.current = "";
-        setLoaded(false);
-        e.currentTarget.removeAttribute("src");
-        e.currentTarget.load();
+      onEnded={e => freeRecording(e.currentTarget)}
+      onError={e => {
+        if (grant.current && objectUrl.current) {
+          freeRecording(e.currentTarget);
+          setError(true);
+          onError(grant.current);
+        }
       }}
-      onError={() => { if (grant.current && objectUrl.current) onError(grant.current); }} />
-    <button type="button" disabled={busy || (!loaded && !remaining)} onClick={() => void toggle()}>
-      {playing ? local("Pause", "مکث") : loaded ? local("Resume audio", "ادامهٔ صدا") :
-        local("Play recording", "پخش صدا")}
-    </button>
-    <progress max={Math.max(1, duration || 0)} value={time} aria-label={local("Playback progress", "پیشرفت پخش")}/>
-    <span>{local("Plays remaining", "دفعات پخش باقی‌مانده")} · {remaining}</span>
-    {busy && <span role="status">{local("Loading audio…", "در حال بارگیری صدا…")}</span>}
+    />
+    <div className="audio-intro"><Headphones size={20} aria-hidden="true" />
+      <p>{local("Listen before answering. You can pause and resume the current play.", "پیش از پاسخ دادن گوش کنید. می‌توانید پخش را متوقف کنید و از همان‌جا ادامه دهید.")}</p>
+    </div>
+    <div className="audio-controls">
+      <button type="button" disabled={busy || (!loaded && !remaining)} onClick={() => void toggle()}>
+        {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+        {playing ? local("Pause", "مکث") : loaded ? local("Resume audio", "ادامهٔ صدا") :
+          local("Play recording", "پخش صدا")}
+      </button>
+      <progress dir="ltr" max={Math.max(1, duration || 0)} value={time} aria-label={local("Playback progress", "پیشرفت پخش")}/>
+      <span className="audio-time" dir="ltr">{format(time)} / {format(duration)}</span>
+    </div>
+    <span>{local("Plays remaining", "دفعات پخش باقی‌مانده")} · {new Intl.NumberFormat(locale).format(remaining)}</span>
+    {(busy || buffering) && <span role="status">{busy ? local("Loading audio…", "در حال بارگیری صدا…") :
+      local("Buffering audio…", "در حال آماده‌سازی پخش…")}</span>}
     {error && <span role="alert">{local("Audio playback failed. Try the play control again or reload saved state.",
       "پخش ناموفق بود. دوباره تلاش کنید یا وضعیت ذخیره‌شده را بارگیری کنید.")}</span>}
   </div>;

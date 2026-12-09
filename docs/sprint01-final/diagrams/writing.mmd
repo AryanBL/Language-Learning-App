@@ -1,0 +1,11 @@
+flowchart LR
+  A["Generate validated writing prompt"] --> B["Commit original learner response"]
+  B --> C{"Enough words for provider evaluation?"}
+  C -->|No| D["Record local insufficient evidence"]
+  C -->|Yes| E["Request structured criterion evaluation"]
+  E --> F{"Evidence and verdict valid?"}
+  F -->|No| G["Retain answer and allow bounded retry"]
+  G --> E
+  F -->|Yes| H["Commit evaluation"]
+  D --> I["Advance or finalize estimate"]
+  H --> I

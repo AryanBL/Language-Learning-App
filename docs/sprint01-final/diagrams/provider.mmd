@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant UI as Learner
+  participant S as FastAPI service
+  participant DB as PostgreSQL
+  participant AI as OpenAI text / audio
+  UI->>S: Request generation or evaluation
+  S->>DB: Verify ownership, save inputs, claim lease
+  DB-->>S: Commit and release connection
+  S->>AI: Send bounded authorized context
+  AI-->>S: Structured text or audio events
+  S->>S: Validate result and persist private WAV when needed
+  S->>DB: Recheck lease and commit result or safe failure
+  S-->>UI: Return public projection

@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { ChevronDown, ClipboardCheck, LayoutGrid, Map, Settings2, Target } from "lucide-react";
+import { useRef, useState } from "react";
+import Appearance, { useDocumentLocale } from "@/components/Appearance";
+import Brand from "@/components/Brand";
 import SignOut from "@/components/SignOut";
+import { Notice } from "@/components/Status";
 import { ApiError, api } from "@/lib/api";
 import { corrections, interests, languages, purposes, skills } from "@/lib/profiles";
 import type { Interface, Preferences, Profile, Settings, Workspace } from "@/lib/profiles";
@@ -17,14 +21,26 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
   const [state, setState] = useState(initial);
   const [mode, setMode] = useState<FormValues["mode"] | null>(null);
   const [pending, setPending] = useState(false);
+  const saving = useRef(false);
   const [notice, setNotice] = useState<"saved" | "error" | "duplicate" | "invalid" | "session" | null>(null);
+  const [sectionsOpen, setSectionsOpen] = useState(false);
   const locale = state.interface_language;
+  useDocumentLocale(locale);
   const t = strings(locale);
   const display = locale === "fa" ? 1 : 0;
   const active = state.profiles.find((item) => item.id === state.active_profile_id) ?? state.profiles[0];
   const view = active ? mode : "create";
+  const nav = [
+    { href: "#overview", label: t("overview"), icon: LayoutGrid },
+    { href: "#diagnostic", label: t("diagnostic"), icon: ClipboardCheck },
+    { href: "#roadmap", label: t("roadmap"), icon: Map },
+    { href: "#practice", label: t("practice"), icon: Target },
+    { href: "#settings", label: t("settings"), icon: Settings2 },
+  ];
 
   async function change(operation: () => Promise<void>) {
+    if (saving.current) return;
+    saving.current = true;
     setNotice(null);
     setPending(true);
     try {
@@ -37,6 +53,7 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
       else if (status === 401 || status === 403) setNotice("session");
       else setNotice("error");
     } finally {
+      saving.current = false;
       setPending(false);
     }
   }
@@ -87,69 +104,93 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
     setMode(next);
   }
 
-  return <section className="learner-workspace" lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}
-    aria-labelledby="workspace-heading">
+  return <div className="learner-workspace" lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+    <a className="skip-link" href="#overview">{t("skip")}</a>
     <header className="workspace-header">
-      <h1 id="workspace-heading">{t("workspace")}</h1>
-      <nav className="profile-actions" aria-label={t("nav")}>
-        <div className="profile-fields">
-          <label htmlFor="interface-language">{t("interface")}</label>
-          <select id="interface-language" value={locale} disabled={pending || !!mode}
-            onChange={(event) => updateSettings("/api/me/settings", {
-              interface_language: event.target.value as Interface,
-            })}>
-            <option value="en" lang="en">English</option>
-            <option value="fa" lang="fa" dir="rtl">فارسی</option>
-          </select>
+      <div className="workspace-frame workspace-bar">
+        <Brand href="/dashboard" />
+        <div className="profile-actions account-controls" role="group" aria-label={t("nav")}>
+          <div className="profile-fields">
+            <label htmlFor="interface-language">{t("interface")}</label>
+            <select id="interface-language" value={locale} disabled={pending || !!mode}
+              onChange={(event) => updateSettings("/api/me/settings", {
+                interface_language: event.target.value as Interface,
+              })}>
+              <option value="en" lang="en">English</option>
+              <option value="fa" lang="fa" dir="rtl">فارسی</option>
+            </select>
+          </div>
+          <Appearance locale={locale} />
+          <SignOut label={t("signOut")} pendingLabel={t("signingOut")} errorLabel={t("error")} disabled={pending} />
         </div>
-        <SignOut label={t("signOut")} pendingLabel={t("signingOut")} errorLabel={t("error")} disabled={pending} />
-      </nav>
+      </div>
     </header>
-    <div className="workspace-notice">
-      {pending && <p role="status">{t("saving")}</p>}
-      {notice && <p role={notice === "saved" ? "status" : "alert"}
-        className={notice === "saved" ? "success" : "error"}>
-        {t(notice)} {notice === "session" && <Link href="/login">{t("login")}</Link>}
-      </p>}
-    </div>
-    <div className="workspace-grid">
-      {active && <aside className="workspace-card profile-selector">
-        <h2>{t("profiles")}</h2>
-        <div className="profile-fields">
-          <label htmlFor="active-profile">{t("active")}</label>
-          <select id="active-profile" value={active.id} disabled={pending || !!mode}
-            onChange={(event) => updateSettings("/api/me/active-profile", { profile_id: event.target.value })}>
-            {state.profiles.map((profile) => <option key={profile.id} value={profile.id}>
-              {languages[profile.learning_language][display]}
-            </option>)}
-          </select>
+    <div className={`workspace-frame workspace-grid ${active ? "" : "onboarding-grid"}`}>
+      {active && <aside className="workspace-sidebar">
+        <div className="workspace-card profile-selector">
+          <div className="profile-fields">
+            <label htmlFor="active-profile">{t("active")}</label>
+            <select id="active-profile" value={active.id} disabled={pending || !!mode}
+              onChange={(event) => updateSettings("/api/me/active-profile", { profile_id: event.target.value })}>
+              {state.profiles.map((profile) => <option key={profile.id} value={profile.id}>
+                {languages[profile.learning_language][display]}
+              </option>)}
+            </select>
+          </div>
+          {state.profiles.length < Object.keys(languages).length && <button type="button" className="secondary"
+            disabled={pending || !!mode} onClick={() => {
+              open("create");
+              document.getElementById("settings")?.scrollIntoView();
+            }}>{t("add")}</button>}
         </div>
-        {state.profiles.length < Object.keys(languages).length && <button type="button" className="secondary"
-          disabled={pending || !!mode} onClick={() => open("create")}>{t("add")}</button>}
+        <button type="button" className="sections-toggle secondary" aria-expanded={sectionsOpen}
+          aria-controls="workspace-nav" onClick={() => setSectionsOpen(open => !open)}>
+          {t("sections")}<ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <nav id="workspace-nav" data-open={sectionsOpen} className="workspace-nav" aria-label={t("sections")}>
+          {nav.map(({ href, label, icon: Icon }) => <a key={href} href={href} onClick={() => setSectionsOpen(false)}>
+            <Icon size={19} aria-hidden="true" />{label}
+          </a>)}
+        </nav>
       </aside>}
-      <div className="workspace-card">
-        {view ? <>
-          <h2>{view === "create" ? t(active ? "add" : "first") : t(view === "support" ? "editSupport" : "editStudy")}</h2>
-          {view === "create" && <p>{t("choose")}</p>}
-          <ProfileForm key={`${view}:${active?.id ?? ""}`} locale={locale} mode={view}
+      <main id="overview" tabIndex={-1} data-learning-language={active?.learning_language} className="workspace-content">
+        <div className="workspace-intro">
+          {active && <p className="eyebrow"><span /> {languages[active.learning_language][display]}</p>}
+          <h1>{active ? t("workspace") : t("first")}</h1>
+          <p>{active ? t("workspaceIntro") : t("choose")}</p>
+        </div>
+        <div className="workspace-notice">
+          {pending && <Notice>{t("saving")}</Notice>}
+          {notice && <Notice tone={notice === "saved" ? "success" : "error"}>
+            {t(notice)} {notice === "session" && <Link href="/login">{t("login")}</Link>}
+          </Notice>}
+        </div>
+        {active && <LearningWorkspace key={active.id} profile={active.id} locale={locale} />}
+        <section className="workspace-card settings-card" id="settings" tabIndex={-1} aria-labelledby="settings-title">
+          <h2 id="settings-title">{view === "create" ? t(active ? "add" : "onboarding") :
+            view ? t(view === "support" ? "editSupport" : "editStudy") : t("settings")}</h2>
+          {view ? <ProfileForm key={`${view}:${active?.id ?? ""}`} locale={locale} mode={view}
             profile={view === "create" ? undefined : active}
             used={state.profiles.map((profile) => profile.learning_language)}
-            pending={pending} onCancel={active ? () => open(null) : undefined} onSave={save} />
-        </> : <ProfileSummary profile={active} locale={locale} pending={pending} onEdit={open} />}
-      </div>
+            pending={pending} onCancel={active ? () => open(null) : undefined} onSave={save} /> :
+            active && <ProfileSummary profile={active} locale={locale} pending={pending} onEdit={open} />}
+        </section>
+      </main>
     </div>
-    {active && !view && <LearningWorkspace key={active.id} profile={active.id} locale={locale} />}
-  </section>;
+  </div>;
 }
 
 function LearningWorkspace({ profile, locale }: { profile: string; locale: Interface }) {
   const [refresh, setRefresh] = useState(0);
+  const [opened, setOpened] = useState(false);
   return <>
     <ThreeSkill profile={profile} locale={locale} onReport={() => setRefresh(count => count + 1)} />
     <LearningPlan profile={profile} locale={locale} refresh={refresh} />
-    <details className="workspace-card previous-diagnostics" open>
+    <details className="workspace-card previous-diagnostics" onToggle={event => {
+      if (event.currentTarget.open) setOpened(true);
+    }}>
       <summary>{locale === "fa" ? "ارزیابی‌های مستقل" : "Individual skill diagnostics"}</summary>
-      <Diagnostics profile={profile} locale={locale} />
+      {opened && <Diagnostics profile={profile} locale={locale} />}
     </details>
   </>;
 }
@@ -172,7 +213,6 @@ function ProfileSummary({ profile, locale, pending, onEdit }: {
     [t("corrections"), corrections[preferences.correction][display]],
   ] : [];
   return <>
-    <h2>{languages[target][display]}</h2>
     <dl className="profile-details">
       <div><dt>{t("learning")}</dt><dd>{languages[target][display]}</dd></div>
       <div><dt>{t("support")}</dt><dd>{languages[profile.support_language][display]}</dd></div>
@@ -181,10 +221,6 @@ function ProfileSummary({ profile, locale, pending, onEdit }: {
     {preferences ? <dl className="profile-details">
       {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl> : <p>{t("noPreferences")}</p>}
-    <div className="profile-sample">
-      <h3>{t("sample")}</h3>
-      <p lang={target} dir="ltr">{languages[target][2]}</p>
-    </div>
     <div className="profile-actions">
       <button type="button" disabled={pending} onClick={() => onEdit("preferences")}>{t("editStudy")}</button>
       <button type="button" className="secondary" disabled={pending} onClick={() => onEdit("support")}>

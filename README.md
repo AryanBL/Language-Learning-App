@@ -2,6 +2,8 @@
 
 Verified learners can complete English or French reading, writing and listening diagnostics, view a provisional CEFR placement, and follow a saved roadmap with daily practice. English and French are available as both learning and support languages. English and Persian interface settings remain independent of the selected pair.
 
+The Sprint 01 local candidate passed fixture-based verification. The live private release remains blocked on authorized English and French provider checks and representative rubric calibration.
+
 ## Run locally
 
 Use Python 3.12, Node 22, PostgreSQL 16 and an SMTP inbox. Compose provides PostgreSQL, Mailpit and the API. Copy the settings file and choose a provider before starting the stack.
@@ -9,12 +11,13 @@ Use Python 3.12, Node 22, PostgreSQL 16 and an SMTP inbox. Compose provides Post
 ```bash
 cp .env.example .env
 docker compose up -d --build api
+curl --fail --retry 8 --retry-connrefused http://localhost:8000/health/ready
 cd frontend
 npm ci
-npm run dev
+npm run dev -- -H 127.0.0.1
 ```
 
-Open the dashboard at http://localhost:3000. Register and open the verification email at http://localhost:8025. Sign in, create or select a profile, then start the three-skill diagnostic. After completing it, generate a learning roadmap and choose the next recommended activity. Saved diagnostics and practice can be reopened after refresh or sign-in. Retry keeps the saved response. The individual skill diagnostics remain available for earlier attempts.
+Open the landing page at http://localhost:3000. Register and open the verification email at http://localhost:8025. Sign in and choose separate interface, learning and support languages, then save study preferences. Start or resume the three-skill diagnostic. Scored evidence becomes available when the diagnostic closes or is archived. Generate a learning roadmap from a completed diagnostic and choose a milestone or its next recommended activity. Saved diagnostics and practice can be reopened after refresh or sign-in. Retry keeps the submitted response. Standalone skill diagnostics are available from the dashboard.
 
 For live generation, set backend-only `OPENAI_API_KEY` and `OPENAI_MODEL` to an approved model that supports Chat Completions structured outputs. An unconfigured provider leaves a recoverable failure. Set `OPENAI_AUDIO_MODEL` and `OPENAI_AUDIO_VOICE` for the server-only Realtime speech adapter. Compose persists WAV files in the private `assessment_audio` volume. For a fixture-based local demonstration, set `APP_ENVIRONMENT=development` and `AI_PROVIDER=fixture` before starting the API. Fixture mode uses synthetic tasks and audible English and French eSpeak NG recordings. Compose installs eSpeak NG. For a host-run backend, install eSpeak NG or point `FIXTURE_SPEECH_COMMAND` to an existing executable. Every fixture attempt identifies its source. Production settings reject fixture mode. The live provider and the educational accuracy of the estimates still require verification.
 
@@ -25,8 +28,10 @@ cd backend
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m app.migrate
-.venv/bin/python -m uvicorn app.main:app --reload
+SMTP_PORT=11025 .venv/bin/python -m uvicorn app.main:app --reload
 ```
+
+For a local production frontend build, run `npm run build` then `npm run start -- -H 127.0.0.1` from `frontend`. The build embeds `NEXT_PUBLIC_API_URL`. Compose publishes the development ports on loopback. A remote private environment needs its own HTTPS, authenticated SMTP and storage configuration. Check `GET /health` for process liveness and `GET /health/ready` for database readiness.
 
 ## Persistence and migrations
 
@@ -43,6 +48,7 @@ Run the following checks from their respective directories. Supply `PROFILE_TEST
 ```bash
 # backend
 .venv/bin/python -m ruff check .
+.venv/bin/python -m ruff format --check app tests
 .venv/bin/python -m mypy app
 .venv/bin/python -m pytest -q
 # frontend
@@ -51,14 +57,21 @@ npm run typecheck
 npm run build
 ```
 
-For the browser smoke test, build the frontend, install Puppeteer 23.11.1 in a tooling environment and provide Chromium. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM` and, for an external installation, `PUPPETEER_MODULE`. Ports 3000 and 8000 must be free. The runner creates a private schema, registers and verifies a synthetic account with an in-memory mailbox, starts both applications, exercises independent reading and writing and the full diagnostic-to-practice workflow, captures screenshots and cleans up. Set `BROWSER_ASSETS` to route captures to a scratch directory. Alternate ports require `BROWSER_API_PORT` and `BROWSER_FRONTEND_PORT` plus a build that sets `NEXT_PUBLIC_API_URL` to the alternate API. An injected timeout is confined to the browser test process.
+For browser verification, build the frontend, provide Chromium and install `puppeteer-core@23.11.1` and `axe-core@4.14.1` in a tooling directory. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` pointing to the installed package and `AXE_SCRIPT` pointing to axe’s `axe.min.js`. Ports 3000 and 8000 must be free. The runner uses a private schema, a synthetic verification mailbox and temporary audio. It exercises both learning languages, English/Persian layout, practice, refresh, re-login and reassessment. For retained screenshots, set `BROWSER_ASSETS` to an output directory. Alternate ports require `BROWSER_API_PORT`, `BROWSER_FRONTEND_PORT` and a matching build-time API URL.
+
+If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose up -d api` from the repository root. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
+
+The Mailpit inbox is at `http://localhost:8025`. For a host-run backend, Compose publishes SMTP on port `11025`. Set `MAILPIT_SMTP_HOST_PORT` to a free port if it is occupied and use that value for the host API's `SMTP_PORT`. The Compose API reaches Mailpit on its internal port `1025`. If signup saves your account but email delivery fails, request a new link after Mailpit is available.
+
+If sign-in succeeds but the dashboard redirects, check the exact browser and API hostname, origin, and secure-cookie policy. If a practice or diagnostic operation fails, reopen the saved state and use the offered retry. Audio failures can indicate an unavailable provider, missing fixture engine or inaccessible media directory. Use the private volume and operation error code to diagnose them.
 
 ## Documentation
 
-- [REST API, architecture and policy](docs/sprint01-s146/Architecture.md)
-- [Repository diagnosis and implementation log](docs/sprint01-s146/Diagnosis.md) and [verification report](docs/sprint01-s146/Verification.md)
-- [Database diagram and constraints](ER_Diagram.md) and [editable Mermaid source](ER_Diagram.mmd)
-- [Technical report](docs/sprint01-s146/Technical_Report.pdf), [editable LaTeX](docs/sprint01-s146/Technical_Report.tex), [data dictionary](docs/sprint01-s146/DataDictionary.tex), [workflow diagram sources](docs/sprint01-s146/diagrams) and [rendered diagrams and browser screenshots](docs/sprint01-s146/assets)
-- [Current sprint backlog](First%20Sprint%20Docs/Sprint_01_Diagnostic_First_Backlog.md) and [S1.1–S1.3 technical report](docs/sprint01/Technical_Report.pdf)
+- [Sprint 01 technical report](docs/sprint01-final/Technical_Report.pdf), [editable LaTeX](docs/sprint01-final/Technical_Report.tex), [data dictionary](docs/sprint01-final/DataDictionary.tex), [diagram sources](docs/sprint01-final/diagrams) and [rendered diagrams and screenshots](docs/sprint01-final/assets)
+- [REST API](docs/sprint01-final/API.md) and [OpenAPI snapshot](docs/sprint01-final/OpenAPI.json) and [provider contracts and examples](docs/sprint01-final/Provider.md)
+- [Initial diagnosis and plan](docs/sprint01-final/Diagnosis.md), [implementation log and verification](docs/sprint01-final/Verification.md) and [full acceptance matrix](docs/sprint01-final/Acceptance.md)
+- [Release checklist and release notes](docs/sprint01-final/Release.md) and [security and privacy review](docs/sprint01-final/Security.md)
+- [Database diagram and keys](ER_Diagram.md) and [editable ER source](ER_Diagram.mmd)
+- [Current sprint backlog](First%20Sprint%20Docs/Sprint_01_Diagnostic_First_Backlog.md) and historical reports for [S1.1–S1.3](docs/sprint01/Technical_Report.pdf) and [S1.4–S1.6](docs/sprint01-s146/Technical_Report.pdf)
 
-Run `tectonic -X compile Technical_Report.tex` from `docs/sprint01-s146` to rebuild from the saved assets. The source uses DejaVu Serif, Sans and Sans Mono. To refresh the data dictionary and ER source after a schema change, run `PYTHONPATH=. .venv/bin/python ../docs/sprint01-s146/schema_docs.py` from `backend` with the test database URL set. Render Mermaid sources with Mermaid CLI, for example `mmdc -i ER_Diagram.mmd -c docs/sprint01-s146/diagrams/theme.json -o docs/sprint01-s146/assets/ER_Diagram.pdf -f`.
+Rebuild with `tectonic Technical_Report.tex` from `docs/sprint01-final`. The source uses DejaVu Serif, Sans and Sans Mono. Run `python3 report_tables.py` after changing the Markdown tables. To refresh the data dictionary and ER sources, run `PYTHONPATH=. .venv/bin/python ../docs/sprint01-final/schema_docs.py` from `backend` with the disposable test database URL set. Render updated Mermaid with `mmdc -i ER_Diagram.mmd -c docs/sprint01-final/diagrams/theme.json -o docs/sprint01-final/assets/ER_Diagram.pdf -f`.

@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { BookmarkCheck, Check, Clock3, Map, Target } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Notice, Skeleton } from "@/components/Status";
 import { api, API, ApiError } from "@/lib/api";
 import { interests, purposes, skills, type Interface, type Language } from "@/lib/profiles";
+import { evidenceLabel } from "./copy";
+import { skillIcons } from "./skillIcons";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
 type PublicPractice = { id: string; skill: Skill; state: string; study_day: string; roadmap_id: string };
@@ -36,6 +40,7 @@ export default function LearningPlan({ profile, locale, refresh }: {
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const working = useRef(false);
   const path = `/api/profiles/${profile}/roadmaps`;
 
   useEffect(() => {
@@ -48,10 +53,12 @@ export default function LearningPlan({ profile, locale, refresh }: {
   }, [path, refresh]);
 
   async function run(action: () => Promise<void>, errorCode = "action") {
+    if (working.current) return;
+    working.current = true;
     setBusy(true); setError(null);
     try { await action(); }
     catch { setError(errorCode); }
-    finally { setBusy(false); }
+    finally { working.current = false; setBusy(false); }
   }
 
   async function advance(value: Activity) {
@@ -64,6 +71,7 @@ export default function LearningPlan({ profile, locale, refresh }: {
   async function begin(version: Version, skill: Skill) {
     setAnswer("");
     await advance(await api<Activity>(`${path}/${version.id}/practice`, post({ skill })));
+    document.getElementById("practice")?.focus();
   }
 
   const active = workspace.versions.find(v => v.accepted_at && !v.retired_at);
@@ -71,18 +79,22 @@ export default function LearningPlan({ profile, locale, refresh }: {
   const view = workspace.versions.find(v => v.id === selected) ?? active;
   const plan = view?.plan;
   const utcDay = new Date().toISOString().slice(0, 10);
-  const next = active?.plan.priorities.find(skill => !workspace.practice.some(
-    attempt => attempt.roadmap_id === active.id && attempt.skill === skill &&
-      attempt.study_day === utcDay && attempt.state === "complete",
-  ));
+  const completedToday = (version: Version, skill: Skill) => workspace.practice.some(
+    attempt => attempt.roadmap_id === version.id && attempt.skill === skill &&
+      attempt.study_day === utcDay && attempt.state === "complete");
+  const next = active?.plan.priorities.find(skill => !completedToday(active, skill));
   const activityPath = activity ? `/api/practice/${activity.id}` : "";
   const available = activity?.state === "awaiting_answer";
   const processing = activity && (activity.state.endsWith("_failed") ||
     ["generating", "evaluating"].includes(activity.state));
   const startLabel = local("Start daily practice", "شروع تمرین روزانه");
-  return <section className="workspace-card diagnostic" aria-labelledby="plan-title" aria-busy={busy}>
-    <h2 id="plan-title">{local("Learning roadmap", "نقشهٔ یادگیری")}</h2>
-    {!active && <p>{local("Complete a diagnostic with supported skill evidence to build a roadmap.",
+  return <section className="workspace-card diagnostic learning-plan" id="roadmap"
+    tabIndex={-1} aria-labelledby="plan-title" aria-busy={busy}>
+    <div className="section-heading">
+      <span className="icon-tile"><Map size={21} aria-hidden="true" /></span>
+      <h2 id="plan-title">{local("Learning roadmap", "نقشهٔ یادگیری")}</h2>
+    </div>
+    {!active && !busy && <p>{local("Complete a diagnostic with supported skill evidence to build a roadmap.",
       "برای ساخت نقشهٔ یادگیری، یک ارزیابی با شواهد کافی کامل کنید.")}</p>}
     <div className="profile-actions">
       <button id="generate-roadmap" disabled={busy} onClick={() => void run(async () => {
@@ -101,18 +113,18 @@ export default function LearningPlan({ profile, locale, refresh }: {
         </select>
       </label>}
     </div>
-    {busy && <p role="status">{local("Loading your learning plan…", "در حال بارگیری نقشهٔ یادگیری…")}</p>}
-    {error && <p role="alert">{error === "roadmap" ?
+    {busy && <Skeleton label={local("Loading your learning plan…", "در حال بارگیری نقشهٔ یادگیری…")} />}
+    {error && <Notice tone="error">{error === "roadmap" ?
       local("Roadmap unavailable. Finish a diagnostic or retry shortly.", "نقشه آماده نیست. ارزیابی را کامل کنید یا دوباره تلاش کنید.") :
       local("The request failed. Retry or reopen your saved activity.", "درخواست ناموفق بود. دوباره تلاش کنید یا تمرین ذخیره‌شده را باز کنید.")}
       {" "}<button className="secondary" disabled={busy}
         onClick={() => void run(async () => setWorkspace(await api<Workspace>(path)))}>
         {local("Reload saved plan", "بارگیری نقشهٔ ذخیره‌شده")}
-      </button></p>}
+      </button></Notice>}
     {suggestion && <div className="placement-panel">
       <h3>{local("Suggested roadmap adjustment", "پیشنهاد تغییر نقشه")}</h3>
       <p dir="ltr" lang={suggestion.plan.support_language}>{suggestion.plan.summary}</p>
-      <p>{local("New priority order", "ترتیب تازهٔ اولویت‌ها")} · {suggestion.plan.priorities.map(name).join(" → ")}</p>
+      <p>{local("New priority order", "ترتیب تازهٔ اولویت‌ها")} · {suggestion.plan.priorities.map(name).join(fa ? " ← " : " → ")}</p>
       {suggestion.plan.changes.length > 0 && <p>{local("New skill findings", "یافته‌های تازهٔ مهارتی")} ·
         {" "}{suggestion.plan.changes.map(name).join(" · ")}</p>}
       <button disabled={busy} onClick={() => void run(async () => {
@@ -122,71 +134,86 @@ export default function LearningPlan({ profile, locale, refresh }: {
     </div>}
     {view && plan && <>
       <div className="placement-panel">
-        <h3>{local("Daily study plan", "برنامهٔ مطالعهٔ روزانه")} · {plan.scheduled_minutes} {local("min", "دقیقه")}</h3>
+        <h3>{local("Daily study plan", "برنامهٔ مطالعهٔ روزانه")} · {new Intl.NumberFormat(locale).format(plan.scheduled_minutes)} {local("min", "دقیقه")}</h3>
         <p dir="ltr" lang={plan.support_language}>{plan.summary}</p>
         <p>{local("Provisional placement", "سطح پیشنهادی")} · {plan.placement ?? local("Withheld", "تعیین نشده")}
           {" · "}{purposes[plan.purpose][fa ? 1 : 0]}</p>
-        <p>{local("Completed practice in this version", "تمرین‌های انجام‌شده در این نسخه")} · {view.completed}</p>
+        <p>{local("Completed practice in this version", "تمرین‌های انجام‌شده در این نسخه")} · {new Intl.NumberFormat(locale).format(view.completed)}</p>
         <p>{local("Speaking is pending.", "مهارت گفتن در انتظار ارزیابی است.")}</p>
         {plan.limitations.map(note => <p key={note} dir="ltr" lang={plan.support_language}>{note}</p>)}
-        {view.id === active?.id && next && <button disabled={busy}
-          onClick={() => void run(() => begin(active, next))}>
-          {local("Start next recommended practice", "شروع تمرین پیشنهادی بعدی")} · {name(next)}
-        </button>}
-        {view.id === active?.id && !next && <p>{local("Today's planned practice is complete.",
-          "تمرین‌های برنامه‌ریزی‌شدهٔ امروز انجام شد.")}</p>}
         {plan.fixture && <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
       </div>
-      <ol className="milestones">
+      <ol className="milestones" aria-label={local("Roadmap milestones", "گام‌های نقشهٔ یادگیری")}>
         {plan.milestones.map(m => {
           const theme = interests[m.theme as keyof typeof interests] ?? purposes[m.theme as keyof typeof purposes];
-          return <li key={m.skill}>
-            <p><strong>{name(m.skill)}</strong> · {m.minutes} {local("min", "دقیقه")} · {theme?.[fa ? 1 : 0]}</p>
+          const Icon = skillIcons[m.skill];
+          return <li key={m.skill} data-completed={completedToday(view, m.skill)}>
+            <span className="milestone-icon icon-tile"><Icon size={20} aria-hidden="true" /></span>
+            <p className="milestone-meta"><strong>{name(m.skill)}</strong><span><Clock3 size={15} aria-hidden="true" />
+              {new Intl.NumberFormat(locale).format(m.minutes)} {local("min", "دقیقه")}</span>{theme?.[fa ? 1 : 0]}</p>
             <h4 lang={plan.support_language} dir="ltr">{m.title}</h4>
             <p lang={plan.support_language} dir="ltr">{m.objective}</p>
-            <p lang={plan.support_language} dir="ltr">{m.reason}</p>
-            <p>{local("Diagnostic evidence", "شواهد ارزیابی")} · {m.source_level ?? local("Insufficient", "ناکافی")}
-              {m.criterion && <> · <bdi>{m.criterion.replaceAll("_", " ")}</bdi></>}</p>
-            <p dir="ltr" lang={plan.support_language}>{m.activity} · {m.completion}</p>
-            {active?.id === view.id && <button className="secondary" disabled={busy}
-              onClick={() => void run(() => begin(view, m.skill))}>{startLabel} · {name(m.skill)}</button>}
+            <details className="evidence">
+              <summary>{local("Why this milestone?", "چرا این گام پیشنهاد شده؟")}</summary>
+              <p lang={plan.support_language} dir="ltr">{m.reason}</p>
+              <p>{local("Diagnostic evidence", "شواهد ارزیابی")} · {evidenceLabel(m.source_status, m.source_level, locale)}
+                {m.criterion && <> · <bdi>{m.criterion.replaceAll("_", " ")}</bdi></>}</p>
+              <p dir="ltr" lang={plan.support_language}>{m.activity} · {m.completion}</p>
+            </details>
+            {active?.id === view.id && (completedToday(view, m.skill) ?
+              <span className="status-pill"><Check size={16} aria-hidden="true" />{local("Completed today", "امروز انجام شد")}</span> :
+              <button className="secondary" disabled={busy}
+                onClick={() => void run(() => begin(view, m.skill))}>{startLabel} · {name(m.skill)}</button>)}
           </li>;
         })}
       </ol>
     </>}
-    {workspace.practice.length > 0 && <label className="profile-fields">
-      {local("Saved practice", "تمرین‌های ذخیره‌شده")}
-      <select value={activity?.id ?? ""} disabled={busy} onChange={e => {
-        const id = e.target.value;
-        setAnswer("");
-        if (id) void run(async () => setActivity(await api<Activity>(`/api/practice/${id}`)));
-        else setActivity(null);
-      }}>
-        <option value="">{local("Choose an activity", "انتخاب تمرین")}</option>
-        {workspace.practice.map(row => <option key={row.id} value={row.id}>
-          {new Date(row.study_day + "T12:00:00").toLocaleDateString(locale)} · {name(row.skill)} ·
-          {" "}{row.state === "complete" ? local("Completed", "انجام شده") : local("In progress", "در حال انجام")}
-        </option>)}
-      </select>
-    </label>}
-    {activity && <div className="diagnostic-task">
-      <h3>{local("Practice", "تمرین")} · {name(activity.skill)}</h3>
-      {activity.operations.some(op => op.provider === "fixture") &&
-        <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
-      {processing && <div role="status">
-        <p>{activity.state.endsWith("_failed") && local("Processing failed. Saved work can be retried.",
-          "پردازش ناموفق بود. می‌توانید دوباره تلاش کنید.")}</p>
-        <button disabled={busy} onClick={() => void run(async () => {
-          setActivity(await api<Activity>(activityPath + "/process", post()));
-          setWorkspace(await api<Workspace>(path));
-        })}>{local("Continue or retry practice", "ادامه یا تلاش دوباره")}</button>
-      </div>}
-      {activity.task && <div dir="ltr" lang={activity.language}>
-        {activity.task.passage && <blockquote>{activity.task.passage}</blockquote>}
-        {activity.has_audio && <audio key={activity.id} controls preload="none" src={API + activityPath + "/audio"}
-          onError={() => void run(async () => setActivity(await api<Activity>(activityPath)), "audio")}
-          aria-label={local("Practice recording", "صدای تمرین")}/>}
-        <form onSubmit={event => {
+    <section className="daily-practice" id="practice" tabIndex={-1} aria-labelledby="practice-title">
+      <div className="section-heading">
+        <span className="icon-tile"><Target size={21} aria-hidden="true" /></span>
+        <h3 id="practice-title">{local("Daily practice", "تمرین روزانه")}</h3>
+      </div>
+      {!active && !busy && <p>{local("Your recommended activities will appear here after you generate a roadmap.",
+        "پس از ساخت نقشهٔ یادگیری، تمرین‌های پیشنهادی اینجا نمایش داده می‌شوند.")}</p>}
+      {active && next && <button disabled={busy} onClick={() => void run(() => begin(active, next))}>
+        {local("Start next recommended practice", "شروع تمرین پیشنهادی بعدی")} · {name(next)}
+      </button>}
+      {active && !next && <Notice tone="success">{local("Today's planned practice is complete.",
+        "تمرین‌های برنامه‌ریزی‌شدهٔ امروز انجام شد.")}</Notice>}
+      {workspace.practice.length > 0 && <label className="profile-fields">
+        {local("Saved practice", "تمرین‌های ذخیره‌شده")}
+        <select value={activity?.id ?? ""} disabled={busy} onChange={e => {
+          const id = e.target.value;
+          setAnswer("");
+          if (id) void run(async () => setActivity(await api<Activity>(`/api/practice/${id}`)));
+          else setActivity(null);
+        }}>
+          <option value="">{local("Choose an activity", "انتخاب تمرین")}</option>
+          {workspace.practice.map(row => <option key={row.id} value={row.id}>
+            {new Date(row.study_day + "T12:00:00").toLocaleDateString(locale)} · {name(row.skill)} ·
+            {" "}{row.state === "complete" ? local("Completed", "انجام شده") : local("In progress", "در حال انجام")}
+          </option>)}
+        </select>
+      </label>}
+      {activity && <div className="diagnostic-task practice-task" key={activity.id}>
+        <h3>{local("Practice", "تمرین")} · {name(activity.skill)}</h3>
+        {activity.operations.some(op => op.provider === "fixture") &&
+          <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
+        {processing && <div role="status">
+          <p>{activity.state.endsWith("_failed") && local("Processing failed. Saved work can be retried.",
+            "پردازش ناموفق بود. می‌توانید دوباره تلاش کنید.")}</p>
+          <button disabled={busy} onClick={() => void run(async () => {
+            setActivity(await api<Activity>(activityPath + "/process", post()));
+            setWorkspace(await api<Workspace>(path));
+          })}>{local("Continue or retry practice", "ادامه یا تلاش دوباره")}</button>
+        </div>}
+        {activity.task && <div dir="ltr" lang={activity.language}>
+          {activity.task.passage && <blockquote>{activity.task.passage}</blockquote>}
+          {activity.has_audio && <audio key={activity.id} controls preload="none" src={API + activityPath + "/audio"}
+            onError={() => void run(async () => setActivity(await api<Activity>(activityPath)), "audio")}
+            aria-label={local("Practice recording", "صدای تمرین")}/>}
+        </div>}
+        {activity.task && <form onSubmit={event => {
           event.preventDefault();
           void run(async () => {
             try {
@@ -201,28 +228,31 @@ export default function LearningPlan({ profile, locale, refresh }: {
           });
         }}>
           <fieldset disabled={busy || !available}>
-            <legend>{activity.task.prompt}</legend>
+            <legend dir="ltr" lang={activity.language}>{activity.task.prompt}</legend>
+            <div className="answer-field" dir="ltr" lang={activity.language}>
             {activity.task.choices ? activity.task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
               <input type="radio" name="practice-answer" required checked={(activity.answer ?? answer) === String(i)}
                 onChange={() => setAnswer(String(i))}/>{choice}</label>) :
               <textarea aria-label={activity.task.prompt} required rows={5} maxLength={6000}
                 value={activity.answer ?? answer} onChange={e => setAnswer(e.target.value)}/>}
+            </div>
             {available && <button disabled={!answer.trim()}>{local("Submit practice", "ثبت تمرین")}</button>}
           </fieldset>
-        </form>
+        </form>}
+        {activity.feedback && <div className="placement-panel practice-feedback" role="status">
+          <p className="saved-answer"><BookmarkCheck size={17} aria-hidden="true" />{local("Practice saved", "تمرین ذخیره شد")}</p>
+          <h4>{local("Practice feedback", "بازخورد تمرین")}</h4>
+          <p dir="ltr" lang={activity.support_language}>{activity.feedback.explanation ?? activity.feedback.limitation}</p>
+          {activity.feedback.expected && <p dir="ltr" lang={activity.language}>{activity.feedback.expected} ·
+            {" "}<q>{activity.feedback.anchor}</q></p>}
+          {activity.feedback.findings?.map(f => <p key={f.criterion} dir="ltr" lang={activity.support_language}>
+            <strong>{f.criterion}</strong> · <q lang={activity.language}>{f.excerpt}</q> · {f.explanation}</p>)}
+          {activity.feedback.transcript && <details>
+            <summary>{local("Practice transcript", "متن صدای تمرین")}</summary>
+            <p dir="ltr" lang={activity.language}>{activity.feedback.transcript}</p>
+          </details>}
+        </div>}
       </div>}
-      {activity.feedback && <div className="placement-panel" role="status">
-        <h4>{local("Practice feedback", "بازخورد تمرین")}</h4>
-        <p dir="ltr" lang={activity.support_language}>{activity.feedback.explanation ?? activity.feedback.limitation}</p>
-        {activity.feedback.expected && <p dir="ltr" lang={activity.language}>{activity.feedback.expected} ·
-          {" "}<q>{activity.feedback.anchor}</q></p>}
-        {activity.feedback.findings?.map(f => <p key={f.criterion} dir="ltr" lang={activity.support_language}>
-          <strong>{f.criterion}</strong> · <q lang={activity.language}>{f.excerpt}</q> · {f.explanation}</p>)}
-        {activity.feedback.transcript && <details>
-          <summary>{local("Practice transcript", "متن صدای تمرین")}</summary>
-          <p dir="ltr" lang={activity.language}>{activity.feedback.transcript}</p>
-        </details>}
-      </div>}
-    </div>}
+    </section>
   </section>;
 }

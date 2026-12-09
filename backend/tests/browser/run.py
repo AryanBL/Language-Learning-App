@@ -4,6 +4,7 @@ import os
 import secrets
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from unittest.mock import patch
@@ -38,7 +39,18 @@ def server():
             raise provider.ProviderError("timeout")
         return original(op, ctx)
 
-    with patch.object(provider, "request", request):
+    mailbox = Path(os.environ["BROWSER_MAILBOX"])
+
+    def deliver(email, token):
+        if email == "journey@example.org":
+            draft = mailbox.with_suffix(".tmp")
+            draft.write_text(token, encoding="utf-8")
+            draft.replace(mailbox)
+
+    with (
+        patch.object(provider, "request", request),
+        patch.object(auth, "send_verification", deliver),
+    ):
         uvicorn.run(
             app,
             host="127.0.0.1",
@@ -49,12 +61,19 @@ def server():
 
 
 def main():
+    with tempfile.TemporaryDirectory(prefix="lingo-browser-") as workdir:
+        run(Path(workdir))
+
+
+def run(workdir):
     schema = "browser_test_" + uuid4().hex
     test_url = os.environ["PROFILE_TEST_DATABASE_URL"]
     url = make_conninfo(test_url, options="-c search_path=" + schema)
     api_port = os.getenv("BROWSER_API_PORT", "8000")
     frontend_port = os.getenv("BROWSER_FRONTEND_PORT", "3000")
     origin = f"http://localhost:{frontend_port}"
+    captures = Path(os.getenv("BROWSER_ASSETS", str(workdir / "screenshots"))).resolve()
+    captures.mkdir(parents=True, exist_ok=True)
     env = {
         **os.environ,
         "BROWSER_ORIGIN": origin,
@@ -64,6 +83,9 @@ def main():
         "AI_PROVIDER": "fixture",
         "APP_ENVIRONMENT": "test",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
+        "BROWSER_MAILBOX": str(workdir / "mailbox"),
+        "BROWSER_ASSETS": str(captures),
+        "AUDIO_DIRECTORY": str(workdir / "audio"),
     }
     with psycopg.connect(test_url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
@@ -86,7 +108,7 @@ def main():
                     [sys.executable, __file__, "serve"], env=env, start_new_session=True
                 )
             )
-            frontend = ROOT / "frontend"
+            frontend = Path(os.getenv("BROWSER_FRONTEND_DIR", str(ROOT / "frontend")))
             processes.append(
                 subprocess.Popen(
                     [

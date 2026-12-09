@@ -2,6 +2,21 @@ import type { Interface } from "@/lib/profiles";
 
 export const copy = {
   workspace: ["Your learner space", "فضای یادگیری شما"],
+  overview: ["Overview", "نمای کلی"],
+  diagnostic: ["Diagnostic & history", "ارزیابی و تاریخچه"],
+  roadmap: ["Roadmap", "نقشهٔ یادگیری"],
+  practice: ["Daily practice", "تمرین روزانه"],
+  settings: ["Profile settings", "تنظیمات نمایه"],
+  sections: ["Learning sections", "بخش‌های یادگیری"],
+  skip: ["Skip to learning content", "رفتن به محتوای یادگیری"],
+  workspaceIntro: ["Review your placement and find the next step in your study plan.", "سطح پیشنهادی خود را مرور کنید و گام بعدی برنامهٔ مطالعه را پیدا کنید."],
+  onboarding: ["Learning setup", "تنظیم یادگیری"],
+  languageStep: ["Languages", "زبان‌ها"],
+  goalsStep: ["Goals & preferences", "هدف‌ها و ترجیحات"],
+  learningHelp: ["The language you’ll study and use in tasks.", "زبانی که آن را می‌آموزید و در تکلیف‌ها به کار می‌برید."],
+  supportHelp: ["The language used for AI explanations and feedback.", "زبان توضیحات و بازخورد هوش مصنوعی."],
+  continue: ["Continue to preferences", "ادامه به ترجیحات"],
+  back: ["Back to languages", "بازگشت به زبان‌ها"],
   interface: ["Interface language", "زبان رابط کاربری"],
   nav: ["Learner controls", "کنترل‌های یادگیرنده"],
   profiles: ["Your profiles", "نمایه‌های شما"],
@@ -31,7 +46,6 @@ export const copy = {
   editSupport: ["Change support language", "تغییر زبان توضیحات"],
   noPreferences: ["Set your study preferences when you’re ready.", "هر زمان آماده بودید، ترجیحات مطالعه را تنظیم کنید."],
   none: ["None selected", "انتخاب نشده"],
-  sample: ["Sample phrase", "عبارت نمونه"],
   saving: ["Saving…", "در حال ذخیره…"],
   saved: ["Changes saved.", "تغییرات ذخیره شد."],
   error: ["Could not save your changes. Please try again.", "ذخیره انجام نشد. دوباره تلاش کنید."],
@@ -46,4 +60,16 @@ export const copy = {
 export function strings(locale: Interface) {
   const index = locale === "fa" ? 1 : 0;
   return (key: keyof typeof copy) => copy[key][index];
+}
+
+const evidenceStatuses: Record<string, readonly [string, string]> = {
+  technical_failure: ["Technical retry needed", "نیازمند تلاش دوباره"],
+  conflicting_evidence: ["Conflicting evidence", "شواهد ناسازگار"],
+  below_a1: ["A1 evidence not demonstrated", "شواهد سطح A1 کافی نبود"],
+  insufficient_evidence: ["Insufficient evidence", "شواهد ناکافی"],
+};
+
+export function evidenceLabel(status: string, level: string | null, locale: Interface) {
+  if (status === "supported" && level) return level;
+  return (evidenceStatuses[status] ?? ["Incomplete evidence", "شواهد ناقص"])[locale === "fa" ? 1 : 0];
 }

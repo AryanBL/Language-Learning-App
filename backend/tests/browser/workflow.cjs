@@ -1,7 +1,7 @@
 const puppeteer = require(process.env.PUPPETEER_MODULE || 'puppeteer');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const assets = process.env.BROWSER_ASSETS || path.resolve(__dirname, '../../../docs/sprint01-s146/assets');
+const assets = process.env.BROWSER_ASSETS;
 
 (async () => {
   const browser = await puppeteer.launch({executablePath: process.env.CHROMIUM,
@@ -12,7 +12,12 @@ const assets = process.env.BROWSER_ASSETS || path.resolve(__dirname, '../../../d
     await page.goto((process.env.BROWSER_ORIGIN || 'http://localhost:3000') + '/login');
     await page.type('#email','browser@example.org');
     await page.type('#password',process.env.BROWSER_PASSWORD);
-    await page.click('form button');
+    await page.click('form button[type="submit"]');
+    async function openStandalone() {
+      await page.waitForSelector('.previous-diagnostics summary', {visible: true});
+      await page.click('.previous-diagnostics summary');
+      await ready();
+    }
     const ready = () => page.waitForSelector('.previous-diagnostics .diagnostic[aria-busy="false"]');
     async function button(text) {
       const btn = await page.waitForFunction(text =>
@@ -21,22 +26,22 @@ const assets = process.env.BROWSER_ASSETS || path.resolve(__dirname, '../../../d
       await btn.asElement().click();
     }
     const screenshot = async file => (await page.$('.previous-diagnostics .diagnostic')).screenshot({path:path.join(assets,file)});
-    await ready();
+    await openStandalone();
     for (const language of ['en','fr']) {
       if (language === 'fr') {
         const profile = await page.$eval('#active-profile', s => [...s.options].find(o => o.textContent.includes('French')).value);
         await page.select('#active-profile',profile);
-        await page.waitForFunction(() => document.querySelector('.profile-sample p')?.lang === 'fr');
+        await page.waitForSelector('#overview[data-learning-language="fr"]');
         await page.select('#interface-language','fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
-        await ready();
+        await openStandalone();
       }
       for (const skill of ['reading','writing']) {
         await button(language==='en' ? (skill==='reading'?'Reading':'Writing') : (skill==='reading'?'خواندن':'نوشتن'));
         for (let n=1;n<=5;n++) {
           await page.waitForFunction(n => document.querySelector('.previous-diagnostics .diagnostic-task small')?.textContent.includes(' '+n+' ·'),{},n);
           await ready();
-          assert.equal(await page.$eval('.previous-diagnostics .diagnostic-task',el=>el.dir),'ltr');
+          assert.equal(await page.$eval('.previous-diagnostics .answer-field',el=>el.dir),'ltr');
           if (skill === 'reading') {
             if (n===1 && language==='fr') await screenshot('reading-rtl.png');
             await page.click('.previous-diagnostics .diagnostic input[value="'+((n-1)%4)+'"]');
@@ -48,14 +53,14 @@ const assets = process.env.BROWSER_ASSETS || path.resolve(__dirname, '../../../d
           await page.click('.previous-diagnostics .diagnostic form button');
           if (n===1 && skill==='writing' && language==='en') {
             await page.waitForFunction(()=>document.querySelector('.previous-diagnostics .diagnostic')?.textContent.includes('Retry processing'));
-            await page.reload(); await ready();
+            await page.reload(); await openStandalone();
             assert.match(await page.$eval('.previous-diagnostics .diagnostic textarea',e=>e.value),/new plan/);
             await screenshot('retry.png');
             await button('Retry processing');
           }
         }
         await page.waitForFunction(()=>document.querySelector('.previous-diagnostics .diagnostic progress')?.value===5);
-        await page.reload(); await ready();
+        await page.reload(); await openStandalone();
         assert.equal(await page.$eval('.previous-diagnostics .diagnostic progress',p=>p.value),5);
         assert.equal(await page.$$eval('.previous-diagnostics .diagnostic details',els=>els.length),5);
         await page.click('.previous-diagnostics .diagnostic details summary');

@@ -74,6 +74,8 @@ def test_whole_attempt(fixture_site, site, database, lang, skill, monkeypatch):
                     assert failed["history"] == []
             a = c.post(path + "/process", json=cmd).json()
         assert len(a["history"]) == n
+        if n < 5:
+            assert all(row["verdict"] is None and row["feedback"] == {} for row in a["history"])
     assert a["state"] == "complete" and a["result_level"] == "C2"
     assert a["unassessed_skills"] == ["listening", "speaking"]
     assert "overall" not in a

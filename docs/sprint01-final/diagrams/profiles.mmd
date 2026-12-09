@@ -1,0 +1,12 @@
+flowchart TD
+  Login["Verified learner opens workspace"] --> Owned["Load owned, unarchived profiles"]
+  Owned --> Existing{"Profiles exist?"}
+  Existing -->|Yes| Restored["Restore active profile and interface locale"]
+  Existing -->|No| Locale["Choose interface language"]
+  Locale --> Pair["Choose learning language and AI support language"]
+  Pair --> Preferences["Record study goals, skills, time and feedback preference"]
+  Preferences --> Commit["Create profile, preferences and selection in one transaction"]
+  Commit --> Restored
+  Restored --> Switch["Switch profile or edit preferences"]
+  Switch --> Validate["Validate ownership and supported language codes"]
+  Validate --> Restored

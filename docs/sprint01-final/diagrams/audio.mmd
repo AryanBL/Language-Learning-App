@@ -1,0 +1,12 @@
+flowchart TD
+  S["Validated private script"] --> P["Synthesize speech; check transcript and WAV"]
+  P --> F[("Private WAV named by UUID")]
+  P --> DB[("Recording metadata and integrity digest")]
+  U["Authenticated playback POST"] --> O{"Owned, available and replay budget?"}
+  O -->|No| X["Return safe error"]
+  O -->|Yes| F
+  F --> C{"Readable WAV and matching digest?"}
+  C -->|Yes| R["Commit play grant and return WAV"]
+  C -->|No| M["Mark missing and allow bounded repair"]
+  R --> B["Browser play, pause and progress"]
+  B -->|"Decode error"| M

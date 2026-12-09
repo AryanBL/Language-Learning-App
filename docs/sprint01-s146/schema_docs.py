@@ -76,7 +76,7 @@ def esc(s):
     return str(s).replace('_',r'\_').replace('%',r'\%').replace('&',r'\&').replace('{',r'\{').replace('}',r'\}')
 
 
-def generate(db):
+def generate(db, out=OUT, root=ROOT):
     catalog = db.execute("""SELECT tablename FROM pg_tables WHERE schemaname=current_schema()""").fetchall()
     assert {r[0] for r in catalog}==set(TABLES)
     fks = db.execute("""SELECT confrelid::regclass::text,conrelid::regclass::text FROM pg_constraint
@@ -115,11 +115,11 @@ def generate(db):
         dictionary.extend([r'\end{lstlisting}',r'\smallskip\textbf{Query example}\par',r'\begin{lstlisting}',query,r'\end{lstlisting}'])
     diagram='erDiagram\n'+'\n'.join(blocks.values())+'\n'+'\n'.join(
         f'    {p} {card} {c} : "{label}"' for p,card,c,label in EDGES)+'\n'
-    (ROOT/'ER_Diagram.mmd').write_text(diagram)
-    (ROOT/'ER_Diagram.md').write_text('# PostgreSQL entity relationships\n\n```mermaid\n'+diagram+
+    (root/'ER_Diagram.mmd').write_text(diagram)
+    (root/'ER_Diagram.md').write_text('# PostgreSQL entity relationships\n\n```mermaid\n'+diagram+
         '```\n\nThe fresh migrated schema has 20 tables. Adopted installations may also retain the infrastructure-only `alembic_version(version_num varchar(32) PRIMARY KEY)` marker. The database enforces composite ownership, evidence membership, report revision references, one current roadmap, one open grouped diagnostic per profile and one active provider operation per scope. Mermaid marks single-column unique constraints with UK. The [data dictionary](docs/sprint01-s146/DataDictionary.tex) records composite key groups, partial indexes, checks, triggers, defaults, nullability and deletion behavior.\n')
     dictionary[0] = dictionary[0].removeprefix(r'\clearpage')
-    (OUT/'DataDictionary.tex').write_text('\n'.join(dictionary)+'\n')
+    (out/'DataDictionary.tex').write_text('\n'.join(dictionary)+'\n')
 
 
 if __name__=='__main__':

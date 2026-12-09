@@ -1,3 +1,5 @@
+import { Skeleton } from "@/components/Status";
+
 export default function Loading() {
-  return <section className="dashboard"><p role="status">Loading your profiles…</p></section>;
+  return <main className="center-card"><Skeleton label="Loading your learner space…" /></main>;
 }

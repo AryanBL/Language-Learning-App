@@ -1,0 +1,74 @@
+\medskip{\small
+\begin{tabularx}{\linewidth}{p{.40\linewidth}YY}
+\toprule
+Method and route & Inputs & Successful response \\
+\midrule
+GET \texttt{/}\allowbreak \texttt{health} & None & \texttt{\{"status":}\allowbreak \texttt{"ok"\}} \\[.35em]
+GET \texttt{/}\allowbreak \texttt{health/}\allowbreak \texttt{ready} & None & \texttt{\{"status":}\allowbreak \texttt{"ready"\}} after pool query \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{register} & Email and password 12–128 characters & 201 message after the SMTP submission succeeds \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{resend} & \texttt{\{"email":}\allowbreak \texttt{"learner@example.}\allowbreak \texttt{org"\}} & Generic message \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{verify} & \texttt{\{"token":}\allowbreak \texttt{"<token from email fragment>"\}} & Verified message \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{login} & Email and password & Account UUID, email, role, verification time and session cookie \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{logout} & Session cookie if present & Signed-out message, expired cookie \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{me} & Verified session & Session’s account \\[.35em]
+\bottomrule
+\end{tabularx}}\par
+
+\medskip{\small
+\begin{tabularx}{\linewidth}{p{.40\linewidth}YY}
+\toprule
+Method and route & Inputs & Successful response \\
+\midrule
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{auth/}\allowbreak \texttt{learner} & Verified learner session & Learner access message \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles} & Learner session & Owned profiles, interface locale and active profile ID \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles} & Learning language, support language, optional Preferences & 201 profile with persisted preferences \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\_}\allowbreak \texttt{id\}} & Owned active profile & Profile \\[.35em]
+PATCH \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\_}\allowbreak \texttt{id\}} & \texttt{\{"support\_}\allowbreak \texttt{language":}\allowbreak \texttt{"en"\}} or \texttt{fr} & Updated profile \\[.35em]
+PUT \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\_}\allowbreak \texttt{id\}/}\allowbreak \texttt{preferences} & Purpose, interests, daily minutes, target skills, correction & Saved Preferences \\[.35em]
+PATCH \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{me/}\allowbreak \texttt{active-}\allowbreak \texttt{profile} & \texttt{\{"profile\_}\allowbreak \texttt{id":}\allowbreak \texttt{"<uuid>"\}} & Active profile and interface locale \\[.35em]
+PATCH \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{me/}\allowbreak \texttt{settings} & \texttt{\{"interface\_}\allowbreak \texttt{language":}\allowbreak \texttt{"fa"\}} or \texttt{en} & Active profile and interface locale \\[.35em]
+\bottomrule
+\end{tabularx}}\par
+
+\medskip{\small
+\begin{tabularx}{\linewidth}{p{.40\linewidth}YY}
+\toprule
+Method and route & Inputs & Successful response \\
+\midrule
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{attempts} & Owned profile & Standalone skill attempt summaries \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{attempts} & Skill and request UUID & Started or resumed-by-request standalone Attempt \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{attempts/}\allowbreak \texttt{\{attempt\}} & Owned attempt & Attempt, public task, history and operation state \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{attempts/}\allowbreak \texttt{\{attempt\}/}\allowbreak \texttt{process} & \texttt{\{"operation":}\allowbreak \texttt{"generate",}\allowbreak \texttt{"ordinal":}\allowbreak \texttt{1\}} or \texttt{evaluate} & Attempt after claim, work and state projection \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{attempts/}\allowbreak \texttt{\{attempt\}/}\allowbreak \texttt{items/}\allowbreak \texttt{\{item\}/}\allowbreak \texttt{response} & \texttt{\{"answer":}\allowbreak \texttt{"0"\}} or original text & Attempt with saved response or accepted evaluation \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{attempts/}\allowbreak \texttt{\{attempt\}/}\allowbreak \texttt{items/}\allowbreak \texttt{\{item\}/}\allowbreak \texttt{audio} & \texttt{\{"request\_}\allowbreak \texttt{id":}\allowbreak \texttt{"<fresh uuid>"\}} & Private \texttt{audio/}\allowbreak \texttt{wav} for one authorized play \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{attempts/}\allowbreak \texttt{\{attempt\}/}\allowbreak \texttt{items/}\allowbreak \texttt{\{item\}/}\allowbreak \texttt{audio-}\allowbreak \texttt{error} & Same grant UUID & Attempt moved to recoverable state \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{diagnostics} & Owned profile & Diagnostic history with dated status and overall placement \\[.35em]
+\bottomrule
+\end{tabularx}}\par
+
+\medskip{\small
+\begin{tabularx}{\linewidth}{p{.40\linewidth}YY}
+\toprule
+Method and route & Inputs & Successful response \\
+\midrule
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{diagnostics} & \texttt{\{"request\_}\allowbreak \texttt{id":}\allowbreak \texttt{"<fresh uuid>"\}} & DiagnosticDetail containing three owned child attempts \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{diagnostics/}\allowbreak \texttt{\{diagnostic\}} & Owned diagnostic & Group, status, result and report revisions \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{diagnostics/}\allowbreak \texttt{\{diagnostic\}/}\allowbreak \texttt{archive} & \texttt{\{\}} & Read-only diagnostic with retained saved state \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{roadmaps} & Owned profile & RoadmapWorkspace with versions and saved practice \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{roadmaps} & \texttt{\{\}} & Current or suggested roadmap workspace \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{roadmaps/}\allowbreak \texttt{\{roadmap\}/}\allowbreak \texttt{accept} & \texttt{\{\}} & Workspace with accepted version active \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{profiles/}\allowbreak \texttt{\{profile\}/}\allowbreak \texttt{roadmaps/}\allowbreak \texttt{\{roadmap\}/}\allowbreak \texttt{practice} & \texttt{\{"skill":}\allowbreak \texttt{"reading"\}} & Active plan’s UTC daily PracticeDetail \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{practice/}\allowbreak \texttt{\{activity\}} & Owned activity & PracticeDetail with safe task, original answer and feedback when available \\[.35em]
+\bottomrule
+\end{tabularx}}\par
+
+\medskip{\small
+\begin{tabularx}{\linewidth}{p{.40\linewidth}YY}
+\toprule
+Method and route & Inputs & Successful response \\
+\midrule
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{practice/}\allowbreak \texttt{\{activity\}/}\allowbreak \texttt{process} & \texttt{\{\}} & Prepared or evaluated PracticeDetail \\[.35em]
+POST \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{practice/}\allowbreak \texttt{\{activity\}/}\allowbreak \texttt{response} & Choice index as text or original written answer & PracticeDetail after response \\[.35em]
+GET \texttt{/}\allowbreak \texttt{api/}\allowbreak \texttt{practice/}\allowbreak \texttt{\{activity\}/}\allowbreak \texttt{audio} & Owned activity with audio & Private \texttt{audio/}\allowbreak \texttt{wav} \\[.35em]
+\bottomrule
+\end{tabularx}}\par

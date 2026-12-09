@@ -1,0 +1,11 @@
+flowchart TD
+  A["Read rubric and recent task context"] --> B["Lease generation operation"]
+  B --> C["Generate script, question, choices and key"]
+  C --> D{"Shape, language, exact anchor and independent answer-key review pass?"}
+  D -->|No| F["Record recoverable generation failure"]
+  D -->|Yes| E{"Speech and WAV valid?"}
+  E -->|No| F
+  E -->|Yes| G["Commit task and recording reference"]
+  G --> H["Publish question and choices"]
+  H --> I["Match answer with server-side key"]
+  I --> J["Append evidence and adjust next band"]

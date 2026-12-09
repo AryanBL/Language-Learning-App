@@ -1,0 +1,19 @@
+# Sprint 01 private release checklist
+
+**Status.** The repository contains a fixture-verified local candidate. The live private release remains blocked on authorized English and French text and audio provider verification and review of assessment calibration.
+
+1. Use Python 3.12, Node 22, PostgreSQL 16 and the checked-in Python and npm dependency pins. Build with `npm ci` and `npm run build` in `frontend`. Set `NEXT_PUBLIC_API_URL` before building. Run `npm run start -- -H 127.0.0.1` for the local frontend.
+2. Copy the environment template. Keep the frontend and API on the same hostname with the exact `FRONTEND_ORIGIN`. The supplied Compose stack binds local services to loopback. For a fixture demo use `APP_ENVIRONMENT=development` and `AI_PROVIDER=fixture`. The local inbox is Mailpit at `http://localhost:8025`. For live use, set an approved structured-output model and key, an approved speech model and voice, and a private media directory with write access.
+3. Before migrating an existing environment, take a PostgreSQL backup and matching private WAV snapshot. Stop learner writes during a coordinated backup or restore. Rehearse restoring both into a separate database and media path. Keep your prior image or tagged checkout with the backup and record its schema revision.
+4. Run `python -m app.migrate` from `backend` or start the API container, which calls it before Uvicorn. Check applied migration names and digests in `schema_migrations`. A changed checksum or unsupported catalog stops the transaction. Maintain the seven migration files as immutable inputs.
+5. Check `GET /health` and `GET /health/ready` before opening the workspace. Verify email delivery, cookie expiry/revocation, foreign object rejection, both target languages and an independent interface/support pair. Confirm that audio is audible, the answer key and transcript are private, and saved results and practice survive refresh.
+6. Run the tests and browser journey in the README. Inspect real outputs in both languages before accepting a live stakeholder demo. Record model/voice, request times, retries, usage, actual billable cost, audio/script agreement and a rubric spot-check. Fixture tests have no provider charges and cannot establish live cost or quality.
+7. For application-only rollback, restart the previous known-compatible build against the current schema if rehearsal confirmed compatibility. The SQL migrator does not apply reverse migrations. For a database-level recovery, restore the matching database and WAV snapshot in isolation, verify health and evidence, and then cut over with approved downtime. Preserve the failed state for diagnosis.
+8. For remote operation, provision HTTPS, secure cookies, a secret store, authenticated SMTP, shared abuse limits, private storage, retention rules, backups and observability. Review ingress and provider agreements. Release sign-off requires a hosted CI run and an approved live-provider smoke test.
+
+## Sprint 01 release notes
+
+- Verified accounts, expiring sessions and independent interface, support and learning preferences use Psycopg 3 and checksummed SQL migrations. Unsupported legacy profiles retain their original identities.
+- English and French adaptive reading, writing and listening use versioned rubrics, saved original answers, validated evidence and a provisional CEFR placement. Diagnostic history, archival and retries preserve prior work. Speaking is visibly unassessed.
+- Roadmaps combine saved evidence and study preferences. Learners can compare plan versions, accept an adjustment and complete or revisit daily practice with saved feedback.
+- The redesign adds a public landing page, two-step profile setup, responsive learner navigation, accessible audio and result controls, a milestone timeline and Persian RTL. Scored feedback opens when the diagnostic closes or is archived.

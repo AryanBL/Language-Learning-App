@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { BookmarkCheck } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import { skills, type Interface, type Language } from "@/lib/profiles";
+import { evidenceLabel } from "./copy";
 import ListeningPlayer from "./ListeningPlayer";
 
 type Skill = "reading" | "writing" | "listening";
@@ -13,13 +16,14 @@ type Feedback = { selected?: string; anchor?: string; criterion?: string;
   findings?: { criterion: string; excerpt: string; verdict: string; explanation: string }[];
   strengths?: string[]; weaknesses?: string[]; limitation?: string };
 type Attempt = Summary & { language: Language; support_language: Language; rubric_version: string;
-  max_tasks: number; current: Task | null; history: (Task & { verdict: string; feedback: Feedback })[];
+  max_tasks: number; current: Task | null; history: (Task & { verdict: string | null; feedback: Feedback })[];
   operations: { status: string; provider: string; model: string; error_code: string | null }[] };
 
 const post = (body: object) => ({ method: "POST", body: JSON.stringify(body) });
 
-export default function Diagnostics({ profile, locale, attemptId, onUpdate, readOnly }: {
+export default function Diagnostics({ profile, locale, attemptId, onUpdate, readOnly, outcome }: {
   profile: string; locale: Interface; attemptId?: string; readOnly?: boolean; onUpdate?: () => Promise<void>;
+  outcome?: { status: string; level: string | null };
 }) {
   const heading = useId();
   const fa = locale === "fa";
@@ -30,6 +34,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const [error, setError] = useState(false);
   const [reload, setReload] = useState(0);
   const [answer, setAnswer] = useState("");
+  const acting = useRef(false);
   const path = "/api/profiles/" + profile + "/attempts";
 
   useEffect(() => {
@@ -48,6 +53,8 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   }, [attemptId, path, reload]);
 
   async function act(request: () => Promise<Attempt>, advance = true) {
+    if (acting.current) return;
+    acting.current = true;
     setBusy(true); setError(false);
     try {
       let value = await request();
@@ -68,7 +75,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       setError(true);
       if (cause instanceof ApiError && cause.status === 503) setReload(x => x + 1);
     }
-    finally { setBusy(false); }
+    finally { acting.current = false; setBusy(false); }
   }
 
   async function openSkill(skill: Skill) {
@@ -96,9 +103,10 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const fixture = attempt?.operations.some(op => op.provider === "fixture");
   const verdict = (v: string) => v === "meets" ? label("Demonstrated", "نشان داده شد") :
     v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
+  const review = attempt?.history.filter(h => h.verdict !== null) ?? [];
   return <section className={attemptId ? "diagnostic skill-step" : "workspace-card diagnostic"}
     aria-labelledby={heading} aria-busy={busy}>
-    <h2 id={heading}>{label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
+    <h2 id={heading}>{attemptId && attempt ? name(attempt.skill) : label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
     {!attemptId && <div className="profile-actions">
       {(["reading", "writing"] as const).map(skill => <button key={skill} disabled={busy}
         onClick={() => act(() => openSkill(skill))}>
@@ -111,50 +119,70 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       }}>{list.map(row => <option key={row.id} value={row.id}>
         {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : label("In progress", "در حال انجام"))}
       </option>)}</select></label>}
-    {busy && <p role="status">{label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")}</p>}
-    {error && <div role="alert">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
-      <button disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>{label("Reload saved state", "بارگیری دوباره")}</button></div>}
+    {busy && <Skeleton label={label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")} />}
+    {error && <Notice tone="error">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
+      <button className="secondary" disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>
+        {label("Reload saved state", "بارگیری دوباره")}</button></Notice>}
     {attempt && <>
-      <h3>{name(attempt.skill)} · {attempt.history.length}/{attempt.max_tasks}</h3>
-      <progress aria-label={label("Completed tasks", "تکالیف انجام‌شده")} max={attempt.max_tasks} value={attempt.history.length}/>
+      <div className="task-progress">
+        <span>{label("Tasks completed", "تکالیف انجام‌شده")}{" "}
+          <bdi>{new Intl.NumberFormat(locale).format(attempt.history.length)}</bdi></span>
+        <progress aria-label={label("Completed tasks", "تکالیف انجام‌شده")} max={attempt.max_tasks} value={attempt.history.length}/>
+      </div>
       {fixture && <p className="fixture">{label("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
-      {complete && <p role="status"><strong>{label("Provisional skill estimate", "برآورد اولیهٔ مهارت")} · {attempt.result_level ?? verdict("insufficient")}</strong><br/>
-        {label("Based on five tasks. This sample has limited coverage.", "بر پایهٔ پنج تکلیف با پوشش محدود.")}</p>}
+      {complete && <Notice tone={outcome && outcome.status !== "supported" ? "info" : "success"}>{review.length ?
+        <strong>{outcome && outcome.status !== "supported" ? label("Skill result", "نتیجهٔ مهارت") :
+          label("Provisional skill estimate", "برآورد اولیهٔ مهارت")} · {outcome ?
+          evidenceLabel(outcome.status, outcome.level, locale) : attempt.result_level ?? verdict("insufficient")}</strong> :
+        label("Section completed. You can review your evidence when the diagnostic is complete.",
+          "این بخش کامل شد. پس از پایان ارزیابی می‌توانید شواهد خود را مرور کنید.")}</Notice>}
       {needsWork && !busy && !readOnly && <div role="status"><p>{failed ?
         label("Processing failed. Your saved work is available for retry.", "پردازش ناموفق بود. پاسخ‌های ذخیره‌شده قابل پردازش دوباره‌اند.") :
-        label("Processing pending.", "در انتظار پردازش.")} {failed && <code>{attempt.operations.at(-1)?.error_code}</code>}</p>
+        label("Processing pending.", "در انتظار پردازش.")} {failed && <code dir="ltr">{attempt.operations.at(-1)?.error_code}</code>}</p>
         <button onClick={() => act(() => api<Attempt>("/api/attempts/" + attempt.id + "/process",
           post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}>
           {failed ? label("Retry processing", "تلاش دوباره") : label("Continue", "ادامه")}
         </button></div>}
-      {task && !readOnly && <div className="diagnostic-task" dir="ltr" lang={attempt.language}>
+      {task && !readOnly && <div className="diagnostic-task" key={task.id}>
         {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
           <ListeningPlayer key={task.id} path={audioPath + "/audio"} remaining={remaining} locale={locale}
             onPlayed={() => setAttempt(previous => previous?.current ? {
-              ...previous, current: { ...previous.current, plays_remaining: Math.max(0, remaining - 1) },
+              ...previous, current: { ...previous.current, plays_remaining: Math.max(0, (previous.current.plays_remaining ?? 0) - 1) },
             } : previous)}
             onUnavailable={() => void act(() => api<Attempt>("/api/attempts/" + attempt.id), false)}
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
-        <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · {task.band}</small>
-        {task.passage && <blockquote>{task.passage}</blockquote>}
+        <div dir="ltr" lang={attempt.language}>
+          <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · {task.band}</small>
+          {task.passage && <blockquote>{task.passage}</blockquote>}
+        </div>
+        {task.answer !== null && <p className="saved-answer" role="status">
+          <BookmarkCheck size={17} aria-hidden="true" />{label("Response saved", "پاسخ ذخیره شد")}</p>}
         <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
           "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
-          <fieldset disabled={busy || attempt.state !== "awaiting_answer"}><legend>{task.prompt}</legend>
-            {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
-              <input required type="radio" name="answer" value={i} checked={answer === String(i)} onChange={e => setAnswer(e.target.value)}/>{choice}</label>) :
-              <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer} onChange={e => setAnswer(e.target.value)}/>}
-            {attempt.state === "awaiting_answer" && <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>{label("Submit answer", "ثبت پاسخ")}</button>}
+          <fieldset disabled={busy || attempt.state !== "awaiting_answer"}>
+            <legend dir="ltr" lang={attempt.language}>{task.prompt}</legend>
+            <div className="answer-field" dir="ltr" lang={attempt.language}>
+              {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
+                <input required type="radio" name="answer" value={i} checked={answer === String(i)}
+                  onChange={e => setAnswer(e.target.value)} />{choice}</label>) :
+                <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer}
+                  onChange={e => setAnswer(e.target.value)} />}
+            </div>
+            {attempt.state === "awaiting_answer" &&
+              <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>
+                {label("Submit answer", "ثبت پاسخ")}
+              </button>}
           </fieldset>
         </form></div>}
-      {attempt.history.map(h => <details key={h.ordinal}><summary>{label("Evidence", "شواهد")} {h.ordinal} · {h.band} · {verdict(h.verdict)}</summary>
+      {review.map(h => <details className="evidence" key={h.ordinal}><summary>{label("Evidence", "شواهد")} {new Intl.NumberFormat(locale).format(h.ordinal)} · <bdi>{h.band}</bdi> · {verdict(h.verdict!)}</summary>
         <div dir="ltr" lang={attempt.language}><p>{h.prompt}</p><blockquote>{h.feedback.selected ?? h.answer}</blockquote>
           {h.feedback.criterion && <p>{h.feedback.criterion.replaceAll("_", " ")}
             {h.feedback.anchor && <> · <q>{h.feedback.anchor}</q></>}</p>}</div>
         <div dir="ltr" lang={attempt.support_language}>{h.feedback.findings?.map(f => <p key={f.criterion}>
-          <strong>{f.criterion}</strong> · {verdict(f.verdict)}<br/><q lang={attempt.language}>{f.excerpt}</q><br/>{f.explanation}</p>)}
-          {!!h.feedback.strengths?.length && <p>{label("Strengths", "نقاط قوت")} · {h.feedback.strengths.join(" ")}</p>}
-          {!!h.feedback.weaknesses?.length && <p>{label("Areas to develop", "زمینه‌های بهبود")} · {h.feedback.weaknesses.join(" ")}</p>}
+          <strong>{f.criterion}</strong> · <bdi lang={locale}>{verdict(f.verdict)}</bdi><br/><q lang={attempt.language}>{f.excerpt}</q><br/>{f.explanation}</p>)}
+          {!!h.feedback.strengths?.length && <p><bdi lang={locale}>{label("Strengths", "نقاط قوت")}</bdi> · {h.feedback.strengths.join(" ")}</p>}
+          {!!h.feedback.weaknesses?.length && <p><bdi lang={locale}>{label("Areas to develop", "زمینه‌های بهبود")}</bdi> · {h.feedback.weaknesses.join(" ")}</p>}
           {h.feedback.limitation && <p>{h.feedback.limitation}</p>}</div>
       </details>)}
     </>}

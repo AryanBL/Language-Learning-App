@@ -1,0 +1,6 @@
+flowchart LR
+  S["Owned report and current profile preferences"] --> P["Rank gaps and allocate daily time"]
+  C["Current version and recent counts by skill"] --> P
+  P --> A["Generate bounded copy in support language"]
+  A --> V["Validate copy and recheck source and active version"]
+  V --> R[("Persist version and evidence links")]

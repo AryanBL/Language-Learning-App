@@ -1,0 +1,10 @@
+flowchart LR
+  S["Create profile-scoped diagnostic"] --> RS["Reading skill attempt"]
+  S --> WS["Writing skill attempt"]
+  S --> LS["Listening skill attempt"]
+  RS --> E["Persist five evaluations per skill"]
+  WS --> E
+  LS --> E
+  E --> C{"All three complete?"}
+  C -->|No| P["Return progress and saved responses"]
+  C -->|Yes| R["Persist original versioned placement snapshot"]

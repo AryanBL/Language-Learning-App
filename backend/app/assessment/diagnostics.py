@@ -51,20 +51,20 @@ class Placement(Contract):
     fixture: bool
 
 
-def placement(db, attempts) -> Placement:
+def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
     for attempt in attempts:
-        history = evidence(db, attempt["id"])
+        history = evidence(db, attempt["id"]) if review_available else []
         passes = [BANDS.index(item["band"]) for item in history if item["verdict"] == "meets"]
         fails = [BANDS.index(item["band"]) for item in history if item["verdict"] == "below"]
         conflict = bool(passes and fails and max(passes) >= min(fails))
-        level = attempt["result_level"]
+        level = attempt["result_level"] if review_available else None
         status = (
             "technical_failure"
             if attempt["state"].endswith("_failed")
             else "incomplete"
-            if attempt["state"] != "complete"
+            if attempt["state"] != "complete" or not review_available
             else "conflicting_evidence"
             if conflict
             else "below_a1"
@@ -120,7 +120,7 @@ def placement(db, attempts) -> Placement:
         overall=BANDS[lowest] if covered else None,
         status=("provisional" if covered else "withheld"),
         skills=skills,
-        priorities=order,
+        priorities=order if review_available else [],
         strengths=[s for s in order if priority(s) == highest and highest >= 0],
         weaknesses=[s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)],
         limitations=LIMITATIONS,
@@ -230,7 +230,15 @@ def detail(db, owner, diagnostic):
                FROM diagnostic_reports WHERE diagnostic_id=%s ORDER BY revision DESC""",
             (diagnostic,),
         ).fetchall()
-        current = reports[0]["report"] if reports else placement(db, attempts).model_dump()
+        review_available = bool(session["completed_at"] or session["abandoned_at"])
+        if not review_available:
+            for attempt in attempts:
+                attempt["result_level"] = None
+        current = (
+            reports[0]["report"]
+            if reports
+            else placement(db, attempts, review_available=review_available).model_dump()
+        )
         return {**session, "attempts": attempts, "result": current, "revisions": reports}
 
 
@@ -245,4 +253,11 @@ def abandon(db, owner, diagnostic):
         ).fetchone()
         if not updated:
             raise HTTPException(404, "Open diagnostic not found")
+        db.execute(
+            """UPDATE assessment_operations op
+               SET status='failed',finished_at=now(),error_code='archived'
+               FROM assessment_attempts a WHERE op.attempt_id=a.id
+               AND a.diagnostic_id=%s AND op.status='running'""",
+            (diagnostic,),
+        )
     return detail(db, owner, diagnostic)
