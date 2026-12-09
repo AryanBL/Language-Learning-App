@@ -8,6 +8,7 @@ const assets = process.env.BROWSER_ASSETS;
     headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage']});
   try {
     const page = await browser.newPage();
+    await page.emulateMediaFeatures([{name:'prefers-color-scheme', value:'light'}]);
     await page.setViewport({width: 1100, height: 900});
     await page.goto((process.env.BROWSER_ORIGIN || 'http://localhost:3000') + '/login');
     await page.type('#email','browser@example.org');
@@ -43,7 +44,38 @@ const assets = process.env.BROWSER_ASSETS;
           await ready();
           assert.equal(await page.$eval('.previous-diagnostics .answer-field',el=>el.dir),'ltr');
           if (skill === 'reading') {
-            if (n===1 && language==='fr') await screenshot('reading-rtl.png');
+            if (n===1 && language==='fr') {
+              for (const width of [360, 390, 768, 1024, 1440]) {
+                await page.setViewport({width, height:844});
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                  'French reading should fit at ' + width);
+              }
+              await page.setViewport({width:390,height:844});
+              assert.equal(await page.$eval('html', el => el.lang), 'fa');
+              assert.equal(await page.$eval('html', el => getComputedStyle(el).direction), 'rtl');
+              for (const selector of ['blockquote', 'legend', '.answer-field']) {
+                const languageAndDirection = await page.$eval('.previous-diagnostics .diagnostic-task ' + selector, el =>
+                  [el.closest('[lang]').lang, getComputedStyle(el).direction]);
+                assert.deepEqual(languageAndDirection, ['fr', 'ltr']);
+              }
+              assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+              await page.evaluate(() => document.fonts.ready);
+              await screenshot('reading-rtl.png');
+              await page.click('.previous-diagnostics .diagnostic input[value="0"]');
+              await page.click('.theme-control');
+              await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+              await page.waitForFunction(() => document.getAnimations().every(animation =>
+                animation.playState !== 'running' || animation.effect?.getTiming().iterations === Infinity));
+              if (process.env.AXE_SCRIPT) {
+                await page.addScriptTag({path: process.env.AXE_SCRIPT});
+                const violations = await page.evaluate(async () => (await window.axe.run('.previous-diagnostics', {
+                  runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']},
+                })).violations.map(issue => issue.id));
+                assert.deepEqual(violations, [], 'French reading in Persian dark mode');
+              }
+              await screenshot('reading-fa-fr-mobile-dark.png');
+              await page.click('.theme-control');
+            }
             await page.click('.previous-diagnostics .diagnostic input[value="'+((n-1)%4)+'"]');
           } else {
             const answer = language==='en' ? 'I would like to explain the new plan and give my reasons for making this change.' :

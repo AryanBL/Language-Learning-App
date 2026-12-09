@@ -143,6 +143,21 @@ dialog::backdrop { background: rgb(8 28 20 / 58%); }
 .language-options label:has(:checked), .diagnostic-choice:has(:checked) { background: var(--teal-soft); }
 .diagnostic-task { max-inline-size: 48rem; }
 .diagnostic-task legend { font-size: 1.07rem; }
+.diagnostic-task[data-skill="reading"] { border-block-start: 1px solid var(--line); padding-block-start: var(--space-2); }
+.reading-instruction { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--small); }
+.diagnostic-task[data-skill="reading"] .task-passage {
+  background: var(--soft); border-inline-start: 3px solid var(--primary);
+  padding: clamp(1rem, 2.4vw, 1.7rem); border-radius: var(--radius-sm);
+}
+.task-passage small { font-size: .79rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.diagnostic-task[data-skill="reading"] blockquote {
+  background: transparent; padding: 0; border: 0; border-radius: 0;
+  margin: .55rem 0 0; color: var(--ink); font-size: 1.075rem;
+}
+.diagnostic-task[data-skill="reading"] fieldset { margin-block-start: var(--space-3); }
+.diagnostic-task[data-skill="reading"] .answer-field { gap: var(--space-1); }
+.diagnostic-task[data-skill="reading"] .diagnostic-choice { padding-block: .72rem; }
+.diagnostic-task[data-skill="reading"] form button { margin-block-start: .45rem; }
 .diagnostic blockquote { max-inline-size: 70ch; }
 .diagnostic-overview:has(.skill-step) .diagnostic-banner { background: transparent; color: var(--ink); border-radius: 0; border-block-end: 1px solid var(--line); padding: 0 0 1rem; }
 .diagnostic-overview:has(.skill-step) .diagnostic-banner p { color: var(--muted); }

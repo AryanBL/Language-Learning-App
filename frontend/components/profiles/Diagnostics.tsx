@@ -143,7 +143,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
           post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}>
           {failed ? label("Retry processing", "تلاش دوباره") : label("Continue", "ادامه")}
         </button></div>}
-      {task && !readOnly && <div className="diagnostic-task" key={task.id}>
+      {task && !readOnly && <div className="diagnostic-task" data-skill={attempt.skill} key={task.id}>
         {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
           <ListeningPlayer key={task.id} path={audioPath + "/audio"} remaining={remaining} locale={locale}
             onPlayed={() => setAttempt(previous => previous?.current ? {
@@ -152,8 +152,11 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
             onUnavailable={() => void act(() => api<Attempt>("/api/attempts/" + attempt.id), false)}
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
-        <div dir="ltr" lang={attempt.language}>
-          <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · {task.band}</small>
+        {attempt.skill === "reading" && <p className="reading-instruction">
+          {label("Read the passage, then choose one answer.", "متن را بخوانید، سپس یک پاسخ انتخاب کنید.")}
+        </p>}
+        <div className="task-passage" dir="ltr" lang={attempt.language}>
+          <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
           {task.passage && <blockquote>{task.passage}</blockquote>}
         </div>
         {task.answer !== null && <p className="saved-answer" role="status">

@@ -17,6 +17,7 @@ const answers = {
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--mute-audio'],
   });
   const page = await browser.newPage();
+  await page.emulateMediaFeatures([{name:'prefers-color-scheme', value:'light'}]);
   const origin = process.env.BROWSER_ORIGIN || 'http://localhost:3000';
   const email = 'journey@example.org';
   async function button(selector, text) {
@@ -75,6 +76,37 @@ const answers = {
         documentTransferBytes: navigation.transferSize,
         resources: performance.getEntriesByType('resource').length};
     }));
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      await page.setViewport({width, height: 844});
+      await noOverflow();
+    }
+    await page.setViewport({width: 390, height: 844});
+    await page.screenshot({path: path.join(assets, 'landing-mobile.png'), fullPage: true});
+    await page.click('.locale-control');
+    await page.waitForSelector('html[lang="fa"][dir="rtl"]');
+    await page.click('.theme-control');
+    await page.waitForSelector('html[data-theme="dark"]');
+    await page.click('.report-skills button:nth-child(2)');
+    await page.waitForFunction(() => document.querySelector('.report-score strong').textContent === 'A2');
+    await page.click('.reading-sample summary');
+    await page.waitForSelector('.sample-question > div[lang="fr"][dir="ltr"]', {visible: true});
+    await page.click('.sample-choice:last-child input');
+    await page.waitForFunction(() => document.querySelector('.sample-feedback').textContent.includes('درست است'));
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.evaluate(() => document.fonts.check('16px Geist', 'À bientôt, cœur et français !')
+      && document.fonts.check('16px Vazirmatn', 'تمرین‌های امروز، ۱۲۳')));
+    await noOverflow();
+    await (await page.$('.reading-sample')).screenshot({path: path.join(assets, 'sample-fr-fa-dark.png')});
+    await page.select('.sample-question select','en');
+    await page.waitForSelector('.sample-question > div[lang="en"][dir="ltr"]');
+    await audit('Persian sample, dark');
+    await page.click('.reading-sample summary');
+    await page.evaluate(() => window.scrollTo(0,0));
+    await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running'));
+    await page.screenshot({path: path.join(assets, 'landing-persian-dark.png'), fullPage: true});
+    await page.click('.theme-control');
+    await page.click('.locale-control');
+    await page.waitForSelector('html[lang="en"][dir="ltr"]');
     await page.setViewport({width: 390, height: 844});
     await noOverflow();
     await page.goto(origin + '/dashboard');

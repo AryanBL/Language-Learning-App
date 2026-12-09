@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { usePublicCopy } from "@/components/PublicShell";
+import ReadingSample from "@/components/ReadingSample";
 import SampleReport from "@/components/SampleReport";
 
 export default function Home() {
@@ -16,7 +17,9 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow"><span aria-hidden="true" />{t("English & French assessment", "تعیین سطح انگلیسی و فرانسوی")}</p>
-        <h1>{t("Find your level.", "سطحت را بشناس.")}<br/><em>{t("Know what to ", "قدم بعدی را ")}<br/>{t("practice next.", "پیدا کن.")}</em></h1>
+        <h1>{t("Find your level.", "سطحت را بشناس.")}<br/>
+          <em>{t("Know what to ", "قدم بعدی را ")}<br/><span>{t("practice next.", "پیدا کن.")}</span></em>
+        </h1>
         <p>{t("Assess your reading, writing and listening. Get a provisional CEFR placement and a study plan shaped by your results.", "خواندن، نوشتن و شنیدن را بسنجید. برآورد اولیهٔ سطح CEFR و برنامهٔ مطالعهٔ متناسب با نتیجهٔ خود را دریافت کنید.")}</p>
         <div className="actions">
           <Link className="button" href="/register">{t("Start your assessment", "شروع تعیین سطح")} <ArrowRight size={17} className="direction-arrow" /></Link>
@@ -31,6 +34,7 @@ export default function Home() {
         <span className="step-number" aria-hidden="true">{new Intl.NumberFormat(locale,{minimumIntegerDigits:2}).format(i+1)}</span>
         <h3>{title}</h3><p>{copy}</p>
       </li>)}</ol>
+      <ReadingSample />
     </section>
   </div>;
 }

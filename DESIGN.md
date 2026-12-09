@@ -32,7 +32,7 @@ Paper, charcoal-green text and white writing surfaces support long reading sessi
 
 ## Typography
 
-Use local variable Geist for Latin text, tabular numerals for measurements and Vazirmatn for Persian. Latin display headings use a tight line height and slightly closed tracking. Persian uses normal tracking, taller headings and 1.85 body leading. Exercise passages keep their own language and direction inside the surrounding interface. Set long passages in a moderate reading measure.
+Use local variable Geist for English and French, tabular numerals for measurements and Vazirmatn for Persian. Check French diacritics, ligatures, guillemets and punctuation with « Écoutez le cœur de cette phrase. » Check Persian joining, half-spaces and digits with «تمرین‌های امروز، ۱۲۳». Latin display headings use a tight line height and slightly closed tracking. Persian uses normal tracking, taller headings and 1.85 body leading. English and French exercises explicitly carry their language and LTR direction inside the Persian RTL interface. Both languages can be selected independently for learning and feedback, including identical pairs. Set long passages in a moderate reading measure.
 
 ## Layout
 
