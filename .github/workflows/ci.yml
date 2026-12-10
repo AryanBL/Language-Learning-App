@@ -75,4 +75,5 @@ jobs:
           export BROWSER_ASSETS="$RUNNER_TEMP/lingo-screenshots"
           mkdir -p "$BROWSER_ASSETS"
           PYTHONPATH=. python tests/browser/run.py
+          BROWSER_READING_V2=1 PYTHONPATH=. python tests/browser/run.py
 

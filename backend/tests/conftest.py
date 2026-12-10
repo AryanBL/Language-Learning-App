@@ -35,6 +35,7 @@ def database():
 def site(database, monkeypatch):
     migrate(database)
     monkeypatch.setenv("DATABASE_URL", database)
+    monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", "false")
     get_settings.cache_clear()
     get_pool.cache_clear()
     _attempts.clear()

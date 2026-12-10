@@ -1,12 +1,14 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Path, Response
 from pydantic import BaseModel, Field
 
 from app.assessment import diagnostics, listening, repository, service
 from app.assessment.contracts import Band, Contract, Start, Submission
+from app.assessment.reading import stages
+from app.assessment.reading.contracts import StageRequest, StageSubmission
 from app.assessment.views import Attempt, Summary
 from app.db import get_pool
 from app.profiles.router import DB, Learner
@@ -114,3 +116,24 @@ def audio_error(attempt: UUID, item: UUID, body: RequestKey, account: Learner, d
 @router.post("/diagnostics/{diagnostic}/archive", response_model=DiagnosticDetail)
 def archive_session(diagnostic: UUID, body: Contract, account: Learner, db: DB):
     return diagnostics.abandon(db, account.id, diagnostic)
+
+
+@router.post("/attempts/{attempt}/reading/stage", response_model=Attempt)
+def assign_reading_stage(attempt: UUID, body: StageRequest, account: Learner, db: DB):
+    stages.assign(db, account.id, attempt, body.stage)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/stages/{stage}/submit", response_model=Attempt)
+def submit_reading_stage(
+    attempt: UUID, stage: Annotated[int, Path(ge=1, le=4)],
+    body: StageSubmission, account: Learner, db: DB,
+):
+    stages.submit(db, account.id, attempt, stage, body)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/archive", response_model=Attempt)
+def archive_reading(attempt: UUID, body: Contract, account: Learner, db: DB):
+    stages.archived(db, account.id, attempt)
+    return repository.snapshot(db, account.id, attempt)

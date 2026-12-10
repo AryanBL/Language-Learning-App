@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel
 
 from app.assessment.contracts import Band, Language, Skill, Verdict
+from app.assessment.reading.contracts import ReadingView
 
 
 class Summary(BaseModel):
@@ -22,6 +23,7 @@ class Summary(BaseModel):
     ]
     result_level: Band | None
     created_at: datetime
+    archived_at: datetime | None = None
 
 
 class Task(BaseModel):
@@ -54,6 +56,7 @@ class Operation(BaseModel):
 
 
 class Attempt(Summary):
+    reading: ReadingView | None = None
     profile_id: UUID
     language: Language
     support_language: Language

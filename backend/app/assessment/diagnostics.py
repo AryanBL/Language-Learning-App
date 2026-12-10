@@ -6,7 +6,9 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment.contracts import BANDS, LISTENING_RUBRIC, Band, Contract
+from app.assessment.reading.contracts import RUBRIC, ReadingResult
 from app.assessment.repository import evidence
+from app.config import get_settings
 from app.profiles.service import owned_profile
 
 SKILLS = ("reading", "writing", "listening")
@@ -35,6 +37,7 @@ class SkillReport(Contract):
     rubric_version: str
     diverse_evidence: bool
     evidence: list[VerdictSummary]
+    reading: ReadingResult | None = None
 
 
 class Placement(Contract):
@@ -55,6 +58,22 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
     for attempt in attempts:
+        if attempt["rubric_version"] == RUBRIC:
+            reading = (
+                ReadingResult.model_validate(attempt["reading_result"])
+                if review_available and attempt.get("reading_result") else None
+            )
+            skills["reading"] = SkillReport(
+                attempt_id=str(attempt["id"]),
+                level=reading.level if reading else None,
+                status=reading.status if reading else "incomplete",
+                rubric_version=RUBRIC,
+                diverse_evidence=bool(reading and reading.level),
+                evidence=[],
+                reading=reading,
+            )
+            fixture |= bool(reading and reading.fixture)
+            continue
         history = evidence(db, attempt["id"]) if review_available else []
         passes = [BANDS.index(item["band"]) for item in history if item["verdict"] == "meets"]
         fails = [BANDS.index(item["band"]) for item in history if item["verdict"] == "below"]
@@ -123,14 +142,18 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         priorities=order if review_available else [],
         strengths=[s for s in order if priority(s) == highest and highest >= 0],
         weaknesses=[s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)],
-        limitations=LIMITATIONS,
+        limitations=(
+            [NOTICE, "Reading uses staged passage modules. Writing and listening use five tasks "
+             "each. The samples and cutoffs require calibration with representative learners."]
+            if skills["reading"].rubric_version == RUBRIC else LIMITATIONS
+        ),
         fixture=fixture,
     )
 
 
 def children(db, diagnostic):
     return db.execute(
-        """SELECT id,skill,state,language,rubric_version,result_level,created_at
+        """SELECT id,skill,state,language,rubric_version,result_level,created_at,reading_result
         FROM assessment_attempts WHERE diagnostic_id=%s ORDER BY array_position(
           ARRAY['reading','writing','listening'],skill)""",
         (diagnostic,),
@@ -155,6 +178,12 @@ def finalize(db, diagnostic):
         (diagnostic, POLICY, Jsonb(report.model_dump())),
     )
     db.execute("UPDATE diagnostics SET completed_at=now() WHERE id=%s", (diagnostic,))
+
+
+def attempt_rubric(skill):
+    if skill == "reading" and get_settings().reading_diagnostic_v2_enabled:
+        return RUBRIC
+    return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
 
 
 def start(db, owner, profile, request_id):
@@ -194,7 +223,7 @@ def start(db, owner, profile, request_id):
                     skill,
                     p.learning_language,
                     p.support_language,
-                    LISTENING_RUBRIC if skill == "listening" else "cefr-1",
+                    attempt_rubric(skill),
                     diagnostic,
                 ),
             )
@@ -231,9 +260,12 @@ def detail(db, owner, diagnostic):
             (diagnostic,),
         ).fetchall()
         review_available = bool(session["completed_at"] or session["abandoned_at"])
-        if not review_available:
-            for attempt in attempts:
+        for attempt in attempts:
+            if not review_available or (attempt["rubric_version"] == RUBRIC
+                                        and not session["completed_at"]):
                 attempt["result_level"] = None
+                if attempt["rubric_version"] == RUBRIC:
+                    attempt["reading_result"] = None
         current = (
             reports[0]["report"]
             if reports

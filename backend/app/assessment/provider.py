@@ -151,14 +151,17 @@ def review_listening(task, ctx, model):
     }
 
 
-def completion(schema, op, ctx, model, system=SYSTEM):
+def completion(
+    schema, op, ctx, model, system=SYSTEM, *, output_schema=None,
+    max_completion_tokens=2600, timeout=20, deadline=35,
+):
     key = get_settings().openai_api_key
     if not key or model == "unconfigured":
         raise ProviderError("configuration")
     body = {
         "model": model,
         "store": False,
-        "max_completion_tokens": 2600,
+        "max_completion_tokens": max_completion_tokens,
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": json.dumps({"operation": op, **ctx}, ensure_ascii=False)},
@@ -168,7 +171,9 @@ def completion(schema, op, ctx, model, system=SYSTEM):
             "json_schema": {
                 "name": schema.__name__,
                 "strict": True,
-                "schema": schema.model_json_schema(),
+                "schema": (
+                    output_schema if output_schema is not None else schema.model_json_schema()
+                ),
             },
         },
     }
@@ -178,7 +183,7 @@ def completion(schema, op, ctx, model, system=SYSTEM):
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": "Bearer " + key.get_secret_value()},
         json=body,
-        timeout=httpx.Timeout(20, connect=5),
+        timeout=httpx.Timeout(timeout, connect=min(5, timeout)),
     ) as res:
         if res.status_code != 200:
             raise ProviderError(
@@ -187,9 +192,9 @@ def completion(schema, op, ctx, model, system=SYSTEM):
                 )
             )
         raw = bytearray()
-        for chunk in res.iter_bytes(chunk_size=8192):
+        for chunk in res.iter_bytes(chunk_size=8192 if output_schema is None else None):
             raw.extend(chunk)
-            if monotonic() - started > 35:
+            if monotonic() - started > deadline:
                 raise ProviderError("timeout")
             if len(raw) > 96000:
                 raise ProviderError("oversize")

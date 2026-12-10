@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +19,13 @@ class Settings(BaseSettings):
     ai_provider: Literal["openai", "fixture"] = "openai"
     openai_model: str = ""
     openai_api_key: SecretStr | None = None
+    reading_diagnostic_v2_enabled: bool = False
+    reading_generation_model: str = ""
+    reading_review_model: str = ""
+    reading_call_timeout_seconds: int = Field(default=30, ge=1, le=120)
+    reading_generation_attempts: int = Field(default=3, ge=1, le=3)
+    reading_max_calls_per_module: int = Field(default=6, ge=2, le=6)
+    reading_max_completion_tokens: int = Field(default=9000, ge=1000, le=20000)
     openai_audio_model: str = "gpt-realtime-2.1-mini"
     openai_audio_voice: str = "marin"
     audio_directory: Path = Path("private-audio")

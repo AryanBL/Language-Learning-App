@@ -66,6 +66,7 @@ const evidenceStatuses: Record<string, readonly [string, string]> = {
   technical_failure: ["Technical retry needed", "نیازمند تلاش دوباره"],
   conflicting_evidence: ["Conflicting evidence", "شواهد ناسازگار"],
   below_a1: ["A1 evidence not demonstrated", "شواهد سطح A1 کافی نبود"],
+  inconclusive: ["Inconclusive", "نتیجه نامشخص"],
   insufficient_evidence: ["Insufficient evidence", "شواهد ناکافی"],
 };
 

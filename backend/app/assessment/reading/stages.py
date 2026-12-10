@@ -1,0 +1,304 @@
+"""Transactional delivery, exposure and objective stage scoring."""
+
+from uuid import uuid4
+
+from fastapi import HTTPException
+from psycopg.types.json import Jsonb
+from pydantic import TypeAdapter
+
+from app.assessment.reading import policy
+from app.assessment.reading.contracts import (
+    BLUEPRINT_VERSION,
+    RUBRIC,
+    Answered,
+    Missing,
+    ModuleEvidence,
+    PrivateAnswer,
+    PublicModule,
+    ReadingResult,
+    ReadingView,
+    StageSubmission,
+)
+from app.assessment.reading.skill import load_reading_skill
+from app.assessment.reading.text import ReadingError, matches, response_valid
+
+KEYS: TypeAdapter[list[PrivateAnswer]] = TypeAdapter(list[PrivateAnswer])
+BANK_UNAVAILABLE = "Reading content unavailable"
+TECHNICALLY_MISSING = "Reading responses technically missing"
+
+
+def _owned(db, owner, attempt, *, writable=False):
+    from app.assessment.repository import owned
+
+    row = owned(db, owner, attempt, lock=True, writable=writable)
+    if row["rubric_version"] != RUBRIC:
+        raise HTTPException(404, "Reading module attempt not found")
+    if writable and row["reading_abandoned_at"]:
+        raise HTTPException(409, "Reading attempt is archived")
+    return row
+
+
+def _active(db, attempt, *, lock_modules=False):
+    return db.execute(
+        """SELECT d.*, m.invalidated_at, m.public_module, m.provenance
+           FROM reading_deliveries d JOIN reading_modules m ON m.id=d.module_id
+           WHERE d.attempt_id=%s AND d.voided_at IS NULL ORDER BY d.stage"""
+        + (" FOR SHARE OF m" if lock_modules else ""),
+        (attempt,),
+    ).fetchall()
+
+
+def _route(rows):
+    if not rows:
+        return 1, "screening", "initial_screening"
+    last = rows[-1]
+    if last["submitted_at"] is None:
+        return last["stage"], last["blueprint_id"], last["routing_reason"]
+    return last["stage"] + 1, last["next_blueprint"], last["next_reason"]
+
+
+def _previous_invalid(rows):
+    return next((row["stage"] for row in rows if row["invalidated_at"]), None)
+
+
+def view(db, a, *, review_available, group_archived=False):
+    if a["state"] == "complete":
+        result = ReadingResult.model_validate(a["reading_result"])
+        return ReadingView(
+            stage=len(result.modules),
+            state="archived" if group_archived else "complete",
+            completed_units=len(result.modules) * policy.STAGE_UNITS,
+            result=result if review_available else None,
+        )
+    rows = _active(db, a["id"])
+    invalid = _previous_invalid(rows)
+    current = rows[-1] if rows and rows[-1]["submitted_at"] is None else None
+    stage, _, _ = _route(rows)
+    scored = (
+        sum(
+            r["submitted_at"] is not None and (invalid is None or r["stage"] < invalid)
+            for r in rows
+        )
+        * policy.STAGE_UNITS
+    )
+    if group_archived or a["reading_abandoned_at"]:
+        return ReadingView(stage=min(stage, 4), state="archived", completed_units=scored)
+    if invalid is not None:
+        return ReadingView(stage=invalid, state="technically_missing", completed_units=scored)
+    if current:
+        return ReadingView(
+            stage=stage,
+            state="in_progress",
+            completed_units=scored,
+            delivery_id=current["id"],
+            module=PublicModule.model_validate(current["public_module"]),
+        )
+    return ReadingView(stage=stage, state="ready_to_assign", completed_units=scored)
+
+
+def archived(db, owner, attempt):
+    with db.transaction():
+        a = _owned(db, owner, attempt)
+        if a["state"] == "complete" or a["diagnostic_id"] is not None:
+            raise HTTPException(409, "Only unfinished individual reading attempts can be archived")
+        if not a["reading_abandoned_at"]:
+            db.execute(
+                "UPDATE assessment_attempts SET reading_abandoned_at=now() WHERE id=%s", (attempt,)
+            )
+
+
+def _pick(db, a, blueprint_id, previous):
+    try:
+        ctx = load_reading_skill("generate", a["language"], blueprint_id, BLUEPRINT_VERSION)
+    except ReadingError:
+        raise HTTPException(503, BANK_UNAVAILABLE) from None
+    prior_genres = [p["genre"] for row in previous for p in row["public_module"]["passages"]]
+    prior_topics = [p["topic"] for row in previous for p in row["public_module"]["passages"]]
+    return db.execute(
+        """SELECT m.id,m.passage_hashes,m.semantic_clusters,m.public_module
+           FROM reading_modules m
+           WHERE m.language=%s AND m.blueprint_id=%s AND m.blueprint_version=%s
+             AND m.blueprint_hash=%s AND m.skill_version=%s AND m.status='accepted'
+             AND NOT EXISTS (
+                 SELECT 1 FROM reading_deliveries e WHERE e.profile_id=%s AND e.language=m.language
+                 AND (e.module_id=m.id OR e.passage_hashes && m.passage_hashes
+                      OR e.semantic_clusters && m.semantic_clusters)
+             )
+           ORDER BY (SELECT count(*) FROM jsonb_array_elements(m.public_module->'passages') p
+               WHERE p->>'genre'=ANY(%s::text[]) OR p->>'topic'=ANY(%s::text[])), random()
+           LIMIT 1 FOR SHARE OF m""",
+        (
+            a["language"],
+            blueprint_id,
+            BLUEPRINT_VERSION,
+            ctx.source_manifest[f"blueprints/{blueprint_id}.yaml"],
+            ctx.skill_version,
+            a["profile_id"],
+            prior_genres,
+            prior_topics,
+        ),
+    ).fetchone()
+
+
+def assign(db, owner, attempt, stage):
+    unavailable = False
+    with db.transaction():
+        a = _owned(db, owner, attempt, writable=True)
+        if a["state"] == "complete":
+            return
+        rows = _active(db, attempt, lock_modules=True)
+        invalid = _previous_invalid(rows)
+        if invalid is not None:
+            # Keep all old exposures and answers. A replacement gets a new immutable delivery.
+            db.execute(
+                """UPDATE reading_deliveries SET voided_at=now(),void_reason=%s
+                   WHERE attempt_id=%s AND stage>=%s AND voided_at IS NULL""",
+                (TECHNICALLY_MISSING, attempt, invalid),
+            )
+            db.execute("UPDATE assessment_attempts SET state='generating' WHERE id=%s", (attempt,))
+            rows = [r for r in rows if r["stage"] < invalid]
+        expected, blueprint, reason = _route(rows)
+        if stage != expected or any(r["stage"] == stage for r in rows):
+            return
+        # A combined and standalone reading can coexist. Serialize their exposure selection.
+        db.execute(
+            "SELECT id FROM language_profiles WHERE id=%s FOR NO KEY UPDATE", (a["profile_id"],)
+        )
+        chosen = _pick(db, a, blueprint, rows)
+        if chosen is None:
+            unavailable = True
+        else:
+            public = PublicModule.model_validate(chosen["public_module"])
+            db.execute(
+                """INSERT INTO reading_deliveries(
+                   id,attempt_id,profile_id,language,stage,module_id,blueprint_id,
+                   passage_ids,unit_ids,passage_hashes,semantic_clusters,routing_reason,prior_evidence)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (
+                    uuid4(),
+                    attempt,
+                    a["profile_id"],
+                    a["language"],
+                    stage,
+                    chosen["id"],
+                    blueprint,
+                    [p.id for p in public.passages],
+                    [u.id for u in public.scoring_units],
+                    chosen["passage_hashes"],
+                    chosen["semantic_clusters"],
+                    reason,
+                    Jsonb([r["evidence"] for r in rows]),
+                ),
+            )
+            db.execute(
+                "UPDATE assessment_attempts SET state='awaiting_answer' WHERE id=%s", (attempt,)
+            )
+    if unavailable:
+        raise HTTPException(503, BANK_UNAVAILABLE)
+
+
+def _score(public, keys, responses):
+    groups = {g.id: g for g in public.groups}
+    scores = {}
+    for unit in public.scoring_units:
+        response = responses[unit.id]
+        if isinstance(response, Answered):
+            if not response_valid(unit, response, groups):
+                raise HTTPException(422, "Invalid reading response")
+            scores[unit.id] = (
+                "answered_correctly"
+                if matches(keys[unit.id], response.answer)
+                else "answered_incorrectly"
+            )
+        else:
+            scores[unit.id] = "learner_skipped"
+    return scores
+
+
+def _changed_boundary(db, attempt, modules):
+    current = {module.stage: module for module in modules}
+    replaced = set()
+    for row in db.execute(
+        """SELECT stage,evidence FROM reading_deliveries
+           WHERE attempt_id=%s AND voided_at IS NOT NULL AND submitted_at IS NOT NULL""",
+        (attempt,),
+    ).fetchall():
+        old = ModuleEvidence.model_validate(row["evidence"])
+        new = current.get(old.stage)
+        if new and old.stage == 1:
+            original_route = policy.screening(*old.passage_scores)
+            replacement_route = policy.screening(*new.passage_scores)
+            if original_route != replacement_route:
+                replaced.add(replacement_route[0])
+        if (
+            new
+            and old.band
+            and (new.band, new.classification, new.supported)
+            != (old.band, old.classification, old.supported)
+        ):
+            replaced.add(old.band)
+    return replaced
+
+
+def submit(db, owner, attempt, stage, body: StageSubmission):
+    from app.assessment.diagnostics import finalize
+
+    with db.transaction():
+        a = _owned(db, owner, attempt, writable=True)
+        rows = _active(db, attempt, lock_modules=True)
+        if _previous_invalid(rows) is not None and a["state"] != "complete":
+            raise HTTPException(409, TECHNICALLY_MISSING)
+        row = next((r for r in rows if r["stage"] == stage and r["id"] == body.delivery_id), None)
+        if row is None:
+            raise HTTPException(409, "Reading assignment changed. Reload the attempt")
+        responses = body.model_dump(mode="json")["responses"]
+        if row["submitted_at"] is not None:
+            if row["responses"] != responses:
+                raise HTTPException(409, "Submitted answers are immutable")
+            return
+        if row != rows[-1] or a["state"] != "awaiting_answer":
+            raise HTTPException(409, "Reading stage is not accepting responses")
+        unit_ids = set(row["unit_ids"])
+        if set(responses) - unit_ids:
+            raise HTTPException(422, "Unknown reading scoring unit")
+        if unit_ids - set(responses) or any(
+            isinstance(v, Missing) for v in body.responses.values()
+        ):
+            raise HTTPException(409, TECHNICALLY_MISSING)
+        public = PublicModule.model_validate(row["public_module"])
+        key_row = db.execute(
+            "SELECT frozen_keys FROM reading_modules WHERE id=%s", (row["module_id"],)
+        ).fetchone()
+        keys = {key.unit_id: key for key in KEYS.validate_python(key_row["frozen_keys"])}
+        scores = _score(public, keys, body.responses)
+        correct = {unit for unit, status in scores.items() if status == "answered_correctly"}
+        current = policy.evidence(public, stage, correct, row["provenance"]["competency_groups"])
+        modules = [ModuleEvidence.model_validate(r["evidence"]) for r in rows[:-1]] + [current]
+        replaced = _changed_boundary(db, attempt, modules)
+        next_step = policy.next_stage(modules, replaced)
+        db.execute(
+            """UPDATE reading_deliveries SET responses=%s,scores=%s,evidence=%s,submitted_at=now(),
+               next_blueprint=%s,next_reason=%s WHERE id=%s""",
+            (
+                Jsonb(responses),
+                Jsonb(scores),
+                Jsonb(current.model_dump()),
+                next_step.band if next_step else None,
+                next_step.reason if next_step else None,
+                body.delivery_id,
+            ),
+        )
+        if next_step:
+            db.execute("UPDATE assessment_attempts SET state='generating' WHERE id=%s", (attempt,))
+        else:
+            result = policy.report(
+                modules,
+                replaced,
+                fixture=any(r["provenance"].get("fixture") for r in rows),
+            )
+            db.execute(
+                """UPDATE assessment_attempts SET state='complete',result_level=%s,reading_result=%s
+                   WHERE id=%s""",
+                (result.level, Jsonb(result.model_dump()), attempt),
+            )
+            finalize(db, a["diagnostic_id"])

@@ -60,6 +60,36 @@ def server():
         )
 
 
+def seed_reading(db):
+    sys.path.insert(0, str(ROOT / "backend" / "tests"))
+    from reading_fixtures import stock
+
+    from app.assessment.reading import bank
+    from app.assessment.reading.skill import select_allocations
+
+    def choose(blueprint, **_):
+        allocation = select_allocations(blueprint)
+        if blueprint.id == "screening":
+            allocation[1].families = [
+                "MATCHING_HEADINGS",
+                "TRUE_FALSE_NOT_GIVEN",
+                "SHORT_ANSWER",
+                "MULTIPLE_CHOICE",
+            ]
+            allocation[0].families = [
+                "MULTIPLE_CHOICE",
+                "TRUE_FALSE_NOT_GIVEN",
+                "SHORT_ANSWER",
+                "REFERENCE_IDENTIFICATION",
+            ]
+        return allocation
+
+    with patch.object(bank, "select_allocations", choose):
+        stock(db, "fr", "screening", 71)
+    for seed in (30, 42, 91):
+        stock(db, "fr", "A1", seed)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="lingo-browser-") as workdir:
         run(Path(workdir))
@@ -81,6 +111,9 @@ def run(workdir):
         "NEXT_PUBLIC_API_URL": f"http://localhost:{api_port}",
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
+        "READING_DIAGNOSTIC_V2_ENABLED": "true"
+        if os.getenv("BROWSER_READING_V2") == "1"
+        else "false",
         "APP_ENVIRONMENT": "test",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
@@ -103,6 +136,8 @@ def run(workdir):
                         owner,
                         ProfileCreate(learning_language=language, support_language=support),
                     )
+                if os.getenv("BROWSER_READING_V2") == "1":
+                    seed_reading(db)
             processes.append(
                 subprocess.Popen(
                     [sys.executable, __file__, "serve"], env=env, start_new_session=True
@@ -137,7 +172,12 @@ def run(workdir):
                     time.sleep(0.25)
                 else:
                     raise RuntimeError("Test service unavailable")
-            scripts = os.getenv("BROWSER_WORKFLOWS", "workflow.cjs,three_skill.cjs")
+            scripts = os.getenv(
+                "BROWSER_WORKFLOWS",
+                "reading.cjs"
+                if os.getenv("BROWSER_READING_V2") == "1"
+                else "workflow.cjs,three_skill.cjs",
+            )
             for script in scripts.split(","):
                 subprocess.run(["node", str(Path(__file__).with_name(script))], env=env, check=True)
         finally:
