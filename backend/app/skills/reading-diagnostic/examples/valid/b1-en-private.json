@@ -1,0 +1,182 @@
+{
+  "candidate_id": "b1-en",
+  "skill_version": "1.0.0",
+  "contract_id": "reading-module-candidate",
+  "contract_version": "1.0.0",
+  "generation_metadata": {
+    "fixture": true
+  },
+  "private_answers": [
+    {
+      "unit_id": "shed-u1",
+      "answer": "a",
+      "justification": "The request for different hours leads to a trial with new ways of collecting tools.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "shed-p1-s177-222",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p1",
+            "start": 177,
+            "end": 222,
+            "text": "several people asked for longer opening hours"
+          },
+          {
+            "id": "shed-p2-s39-80",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p2",
+            "start": 39,
+            "end": 80,
+            "text": "collect it from a locker outside the shed"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "shed-u2",
+      "answer": "d",
+      "justification": "Collections now occur throughout the week and include times when the shed previously would have been closed.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "shed-p3-s167-216",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p3",
+            "start": 167,
+            "end": 216,
+            "text": "the log shows visits spread across all seven days"
+          },
+          {
+            "id": "shed-p3-s218-278",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p3",
+            "start": 218,
+            "end": 278,
+            "text": "It also shows collections after the last local bus has left."
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "shed-u3",
+      "answer": [
+        "return shelf"
+      ],
+      "justification": "The passage names the place where tools are returned.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "shed-p2-s82-121",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p2",
+            "start": 82,
+            "end": 121,
+            "text": "The return shelf is beside the lockers."
+          }
+        ]
+      },
+      "normalization": {
+        "ignore_case": true
+      }
+    },
+    {
+      "unit_id": "shed-u4",
+      "answer": "shed-p2-s149-159",
+      "justification": "The subject of the preceding sentence is the group checking tools.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "shed-p2-s149-159",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p2",
+            "start": 149,
+            "end": 159,
+            "text": "volunteers"
+          },
+          {
+            "id": "shed-p2-s198-202",
+            "passage_id": "shed",
+            "paragraph_id": "shed-p2",
+            "start": 198,
+            "end": 202,
+            "text": "They"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "garden-u1",
+      "answer": "b",
+      "justification": "The paragraph explains the changing conditions and asks readers to observe before relocating a pot.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "garden-p1-s292-364",
+            "passage_id": "garden",
+            "paragraph_id": "garden-p1",
+            "start": 292,
+            "end": 364,
+            "text": "leave them where they are until you know how much sun each spot receives"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "garden-u2",
+      "answer": "c",
+      "justification": "The paragraph gives the procedure for recording what happens during visits.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "garden-p2-s151-246",
+            "passage_id": "garden",
+            "paragraph_id": "garden-p2",
+            "start": 151,
+            "end": 246,
+            "text": "Mark your first visit with a dot. Add a second mark each time you see direct sunlight on a pot."
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "garden-u3",
+      "answer": "c",
+      "justification": "The team compares how much sun different places receive before moving a plant.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "garden-p3-s169-246",
+            "passage_id": "garden",
+            "paragraph_id": "garden-p3",
+            "start": 169,
+            "end": 246,
+            "text": "which spots are sunny only for a short time and which stay bright for longer."
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "garden-u4",
+      "answer": [
+        "noticeboard",
+        "the noticeboard"
+      ],
+      "justification": "This is the object on which the notes should be pinned.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "garden-p3-s24-57",
+            "passage_id": "garden",
+            "paragraph_id": "garden-p3",
+            "start": 24,
+            "end": 57,
+            "text": "pin your notes to the noticeboard"
+          }
+        ]
+      },
+      "normalization": {
+        "ignore_case": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "language": "en",
+  "target_band": "B1",
+  "blueprint_id": "B1",
+  "blueprint_version": "1.0.0",
+  "passages": [
+    {
+      "id": "shed",
+      "ordinal": 1,
+      "target_band": "B1",
+      "genre": "community_news",
+      "topic": "shared spaces",
+      "reading_purpose": "information_and_argument",
+      "title": "A different way to borrow",
+      "word_count": 207,
+      "paragraphs": [
+        {
+          "id": "shed-p1",
+          "text": "The tool shed on Alder Street used to open on Saturday mornings. Neighbours borrowed things they needed for small repairs and brought them back the following week. Last spring, several people asked for longer opening hours. The volunteers liked that idea, but none of them could spend another morning at the shed. They decided to try a different approach instead."
+        },
+        {
+          "id": "shed-p2",
+          "text": "Now borrowers choose a tool online and collect it from a locker outside the shed. The return shelf is beside the lockers. Under the new arrangement, volunteers still check the tools every Saturday. They put a note on anything that needs repair. To make sure nobody has to use a phone to borrow a tool, the shed also takes requests by post. The address and a picture of each available tool appear in the monthly newsletter."
+        },
+        {
+          "id": "shed-p3",
+          "text": "In the first month nobody took out more tools than before. However, the collection log looked different. Most people used to arrive in the first hour on Saturday. Now the log shows visits spread across all seven days. It also shows collections after the last local bus has left. The volunteers will keep recording collection times until the end of summer, when they can decide whether to keep the new system."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "ordinal": 2,
+      "target_band": "B1",
+      "genre": "public_guide",
+      "topic": "community projects",
+      "reading_purpose": "instructions",
+      "title": "Keep a record of the shade",
+      "word_count": 207,
+      "paragraphs": [
+        {
+          "id": "garden-p1",
+          "text": "In early spring the plants by the meeting room get sun most of the day. Things change once the trees have their leaves. In July, the same pots stand in shade until late afternoon. If you help water the plants, you might be tempted to move pots as soon as one looks weak. Our team asks you to leave them where they are until you know how much sun each spot receives."
+        },
+        {
+          "id": "garden-p2",
+          "text": "Bring a notebook when you visit the garden. Draw the wall, the gate and the row of pots. Use those lines to keep track of where you write things down. Mark your first visit with a dot. Add a second mark each time you see direct sunlight on a pot. Use the same page throughout the week. If a cloud hides the sun briefly, wait a few minutes before making the mark."
+        },
+        {
+          "id": "garden-p3",
+          "text": "At the end of the week, pin your notes to the noticeboard in the meeting room. A volunteer will put your notes next to those from other days. That way, the team can see which spots are sunny only for a short time and which stay bright for longer. We can then choose a better place for a plant that needs more light."
+        }
+      ]
+    }
+  ],
+  "scoring_units": [
+    {
+      "id": "shed-u1",
+      "passage_id": "shed",
+      "target_band": "B1",
+      "family": "MULTIPLE_CHOICE",
+      "competency": "R01",
+      "prompt": "What is this article mainly about?",
+      "response": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A trial that changes access to tools"
+          },
+          {
+            "id": "b",
+            "text": "A plan to buy more tools for the shed"
+          },
+          {
+            "id": "c",
+            "text": "A request to recruit more volunteers"
+          },
+          {
+            "id": "d",
+            "text": "A project to teach home repairs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shed-u2",
+      "passage_id": "shed",
+      "target_band": "B1",
+      "family": "MULTIPLE_CHOICE",
+      "competency": "R04",
+      "prompt": "What does the pattern of visits in the last paragraph suggest about the new arrangement?",
+      "response": {
+        "options": [
+          {
+            "id": "a",
+            "text": "It has made individual collections faster"
+          },
+          {
+            "id": "b",
+            "text": "It has made the checks less frequent"
+          },
+          {
+            "id": "c",
+            "text": "It has reduced demand during the week"
+          },
+          {
+            "id": "d",
+            "text": "It has made more collection times practical"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shed-u3",
+      "passage_id": "shed",
+      "target_band": "B1",
+      "family": "SENTENCE_COMPLETION",
+      "competency": "R02",
+      "prompt": "Complete with words from the passage. Borrowers leave used tools on the ___.",
+      "response": {
+        "max_words": 3
+      }
+    },
+    {
+      "id": "shed-u4",
+      "passage_id": "shed",
+      "target_band": "B1",
+      "family": "REFERENCE_IDENTIFICATION",
+      "competency": "R06",
+      "prompt": "Who does “They” refer to in the sentence about attaching a note?",
+      "response": {
+        "expression": {
+          "id": "shed-p2-s198-202",
+          "passage_id": "shed",
+          "paragraph_id": "shed-p2",
+          "start": 198,
+          "end": 202,
+          "text": "They"
+        },
+        "options": [
+          {
+            "id": "shed-p2-s149-159",
+            "text": "volunteers"
+          },
+          {
+            "id": "shed-p2-s176-181",
+            "text": "tools"
+          },
+          {
+            "id": "shed-p2-s113-120",
+            "text": "lockers"
+          },
+          {
+            "id": "shed-p2-s4-13",
+            "text": "borrowers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "garden-u1",
+      "passage_id": "garden",
+      "target_band": "B1",
+      "family": "MATCHING_HEADINGS",
+      "competency": "R05",
+      "prompt": "Choose the best heading for the first paragraph. You may reuse a heading.",
+      "response": {
+        "group_id": "garden-headings",
+        "paragraph_id": "garden-p1"
+      }
+    },
+    {
+      "id": "garden-u2",
+      "passage_id": "garden",
+      "target_band": "B1",
+      "family": "MATCHING_HEADINGS",
+      "competency": "R05",
+      "prompt": "Choose the best heading for the second paragraph. You may reuse a heading.",
+      "response": {
+        "group_id": "garden-headings",
+        "paragraph_id": "garden-p2"
+      }
+    },
+    {
+      "id": "garden-u3",
+      "passage_id": "garden",
+      "target_band": "B1",
+      "family": "MULTIPLE_CHOICE",
+      "competency": "R03",
+      "prompt": "What does “spots” mean in the last paragraph?",
+      "response": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Marks on a sheet"
+          },
+          {
+            "id": "b",
+            "text": "Patches on a leaf"
+          },
+          {
+            "id": "c",
+            "text": "Places in the garden"
+          },
+          {
+            "id": "d",
+            "text": "Openings in a work schedule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "garden-u4",
+      "passage_id": "garden",
+      "target_band": "B1",
+      "family": "SHORT_ANSWER",
+      "competency": "R02",
+      "prompt": "What object in the meeting room should you pin your notes to? Use words from the passage.",
+      "response": {
+        "max_words": 3
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "garden-headings",
+      "passage_id": "garden",
+      "reuse_headings": true,
+      "options": [
+        {
+          "id": "a",
+          "text": "How to label different pots"
+        },
+        {
+          "id": "b",
+          "text": "Why to observe before moving pots"
+        },
+        {
+          "id": "c",
+          "text": "What to mark on each visit"
+        },
+        {
+          "id": "d",
+          "text": "When to plant new trees"
+        }
+      ]
+    }
+  ]
+}

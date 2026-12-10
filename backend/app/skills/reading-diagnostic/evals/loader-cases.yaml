@@ -1,0 +1,49 @@
+- {id: en-generate, operation: generate, language: en, blueprint_id: B1, version: "1.0.0", example: b1-en, expected: valid}
+- {id: fr-review, operation: review, language: fr, blueprint_id: A2, version: "1.0.0", example: a2-fr, expected: valid}
+- {id: screening-refine, operation: refine, language: fr, blueprint_id: screening, version: "1.0.0", expected: valid}
+- {id: unsupported-language, operation: generate, language: es, blueprint_id: B1, version: "1.0.0", expected: language}
+- {id: unsupported-operation, operation: accept, language: en, blueprint_id: B1, version: "1.0.0", expected: operation}
+- {id: unsupported-blueprint, operation: generate, language: en, blueprint_id: ../SKILL, version: "1.0.0", expected: blueprint}
+- {id: wrong-version, operation: generate, language: en, blueprint_id: B1, version: "2.0.0", expected: version}
+- id: missing-reference
+  operation: generate
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  omit: references/french-guidelines.md
+  expected: valid
+- id: missing-selected-language
+  operation: generate
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  omit: references/english-guidelines.md
+  expected: missing_file
+- id: malformed-yaml
+  operation: review
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  override: {path: blueprints/B1.yaml, text: "passage_count: ["}
+  expected: malformed_yaml
+- id: duplicate-yaml-definition
+  operation: generate
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  append: {path: blueprints/B1.yaml, text: "passage_count: 3\n"}
+  expected: conflicting_definition
+- id: duplicate-competency
+  operation: generate
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  append: {path: references/competencies.yaml, text: "  - {id: R01, name: Duplicate, operation: Duplicate}\n"}
+  expected: duplicate_competency
+- id: invalid-blueprint
+  operation: generate
+  language: en
+  blueprint_id: B1
+  version: "1.0.0"
+  replace: {path: blueprints/B1.yaml, key: max_multiple_choice_units, value: -1}
+  expected: invalid_blueprint

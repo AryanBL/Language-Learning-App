@@ -1,0 +1,55 @@
+id: A2
+version: 1.0.0
+competency_version: 1.0.0
+intended_use: full module
+target_band: A2
+passage_count: 2
+scoring_unit_count: 8
+require_independent_passages: true
+passage_specs:
+- band: A2
+  count: 2
+  scoring_units_per_passage: 4
+  words:
+    min: 100
+    target: 140
+    max: 180
+  genre_purposes:
+    service_notice: orientation
+    personal_message: correspondence
+    practical_guide: instructions
+    short_narrative: leisure
+  allowed_topics: [community facilities, everyday activities, appointments and plans]
+  complexity: Familiar concrete settings, common time and cause markers, short connected paragraphs
+    and simple cohesion.
+  allowed_competencies: [R01, R02, R03, R05, R06]
+  family_max_units_per_passage:
+    MULTIPLE_CHOICE: 2
+    TRUE_FALSE_NOT_GIVEN: 2
+    SENTENCE_COMPLETION: 2
+    SHORT_ANSWER: 2
+    REFERENCE_IDENTIFICATION: 1
+  extractive_units_per_passage:
+    min: 1
+    max: 2
+  extractive_max_words:
+    SENTENCE_COMPLETION: 3
+    SHORT_ANSWER: 3
+module_competency_groups:
+- [R01]
+- [R02]
+- [R03]
+- [R05, R06]
+min_distinct_families: 3
+max_multiple_choice_units: 3
+selected_units:
+  min: 4
+  max: 6
+extractive_units:
+  min: 2
+  max: 4
+evidence_minimum:
+  anchored_spans_per_answer: 1
+  separated_spans_for_R09: 2
+  not_given_scope: all_paragraphs
+allow_surrounding_punctuation_normalization: false

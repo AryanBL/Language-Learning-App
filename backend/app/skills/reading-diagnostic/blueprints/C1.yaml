@@ -1,0 +1,57 @@
+id: C1
+version: 1.0.0
+competency_version: 1.0.0
+intended_use: full module
+target_band: C1
+passage_count: 2
+scoring_unit_count: 8
+require_independent_passages: true
+passage_specs:
+- band: C1
+  count: 2
+  scoring_units_per_passage: 4
+  words:
+    min: 320
+    target: 410
+    max: 520
+  genre_purposes:
+    analytical_essay: information_and_argument
+    criticism: information_and_argument
+    formal_correspondence: correspondence
+    literary_sketch: leisure
+  allowed_topics: [public communication, collective memory, work and social change]
+  complexity: Sustained discourse with implicit relations, shifts in stance, qualified generalizations
+    and separated evidence. Demand interpretation of textual functions and positions.
+  allowed_competencies: [R01, R02, R03, R04, R05, R06, R07, R08, R09]
+  family_max_units_per_passage:
+    MULTIPLE_CHOICE: 2
+    TRUE_FALSE_NOT_GIVEN: 2
+    MATCHING_HEADINGS: 2
+    SENTENCE_COMPLETION: 2
+    SHORT_ANSWER: 2
+    REFERENCE_IDENTIFICATION: 2
+  extractive_units_per_passage:
+    min: 1
+    max: 2
+  extractive_max_words:
+    SENTENCE_COMPLETION: 4
+    SHORT_ANSWER: 4
+module_competency_groups:
+- [R04]
+- [R05]
+- [R07]
+- [R08]
+- [R09]
+min_distinct_families: 3
+max_multiple_choice_units: 3
+selected_units:
+  min: 4
+  max: 6
+extractive_units:
+  min: 2
+  max: 4
+evidence_minimum:
+  anchored_spans_per_answer: 1
+  separated_spans_for_R09: 2
+  not_given_scope: all_paragraphs
+allow_surrounding_punctuation_normalization: false

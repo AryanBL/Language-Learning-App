@@ -1,0 +1,42 @@
+- {id: valid-en, example: b1-en, expected: valid}
+- {id: valid-fr, example: a2-fr, expected: valid}
+- id: wrong-unit-count
+  example: b1-en
+  remove: [public, scoring_units, 7]
+  expected: scoring_unit_count
+- id: missing-passage
+  example: b1-en
+  remove: [public, passages, 1]
+  expected: passage_count
+- id: incorrect-language
+  example: b1-en
+  replace: {path: [public, language], value: fr}
+  expected: language_mismatch
+- id: wrong-passage-language
+  example: b1-en
+  replace:
+    path: [public, passages, 0, paragraphs]
+    value:
+      - id: shed-p1
+        text: Le centre du quartier ouvre le samedi matin. Les voisins viennent pour emprunter des outils. Pendant la semaine, ils peuvent déposer les outils qu’ils ont utilisés dans une boîte près de la porte. Une équipe de bénévoles vérifie les outils et met de côté ceux qui sont abîmés.
+  expected: language_mismatch
+- id: duplicate-ids
+  example: b1-en
+  replace: {path: [public, scoring_units, 1, id], value: shed-u1}
+  expected: duplicate_id
+- id: missing-evidence
+  example: b1-en
+  remove: [private_answers, 0, evidence]
+  expected: missing_evidence
+- id: invalid-family
+  example: b1-en
+  replace: {path: [public, scoring_units, 1, family], value: ESSAY}
+  expected: invalid_family
+- id: invalid-competency
+  example: b1-en
+  replace: {path: [public, scoring_units, 1, competency], value: R99}
+  expected: invalid_competency
+- id: invalid-blueprint-version
+  example: b1-en
+  replace: {path: [public, blueprint_version], value: "9.0.0"}
+  expected: blueprint_version

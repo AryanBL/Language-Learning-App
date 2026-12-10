@@ -1,0 +1,108 @@
+# Mutations apply to the referenced valid example or supply standalone synthetic material.
+- id: ambiguous-mcq
+  example: b1-en
+  unit_id: shed-u2
+  path: [public, scoring_units, 1, response, options, 0, text]
+  value: People have more flexibility about when they collect tools
+  failure_reason: Two options express the defensible inference that more collection times are practical.
+  expected_finding: ambiguity
+  detector: model_review
+- id: outside-knowledge
+  example: a2-fr
+  unit_id: salle-u3
+  path: [public, scoring_units, 2, prompt]
+  value: Dans quelle ville se trouve la Maison des voisins ?
+  failure_reason: The announcement gives no city. A reader would have to know the place or guess.
+  expected_finding: external_knowledge
+  detector: model_review
+- id: fake-not-given
+  example: a2-fr
+  unit_id: salle-u2
+  path: [public, scoring_units, 1, prompt]
+  value: La salle a douze places.
+  failure_reason: The passage explicitly gives eight places, so the intended absence key conflicts with a contradiction.
+  expected_finding: answer_disagreement
+  detector: model_review
+- id: distractor-copies-key
+  example: b1-en
+  unit_id: shed-u1
+  path: [public, scoring_units, 0, response, options, 3, text]
+  value: Return shelf
+  failure_reason: A distractor supplies the exact extract requested by shed-u3.
+  expected_finding: cross_item_cue
+  detector: model_review
+- id: difficulty-collapse
+  example: b1-en
+  unit_id: shed-u2
+  path: [public, scoring_units, 1]
+  value:
+    id: shed-u2
+    passage_id: shed
+    target_band: B1
+    family: MULTIPLE_CHOICE
+    competency: R04
+    prompt: On which day does the shed team still check the tools?
+    response:
+      options:
+        - {id: a, text: Monday}
+        - {id: b, text: Tuesday}
+        - {id: c, text: Wednesday}
+        - {id: d, text: Saturday}
+  failure_reason: The new unit is a transparent one-word lookup in the slot intended to provide B1 inferential demand.
+  expected_finding: band_implausible
+  detector: model_review
+- id: answer-in-another-stem
+  example: b1-en
+  unit_id: garden-u4
+  path: [public, scoring_units, 6, prompt]
+  value: Before you pin your notes to the noticeboard, what does the guide mean by “spots”?
+  failure_reason: The stem supplies the location asked for by garden-u4.
+  expected_finding: cross_item_cue
+  detector: model_review
+- id: writing-demand
+  example: b1-en
+  unit_id: garden-u4
+  path: [public, scoring_units, 7, prompt]
+  value: Write two full sentences proposing an alternative way to share the notes.
+  failure_reason: The prompt demands original writing instead of an extract.
+  expected_finding: writing_burden
+  detector: model_review
+- id: french-accent-trap
+  example: a2-fr
+  unit_id: salle-u3
+  path: [private_answers, 2, answer, 0]
+  value: boite bleue
+  failure_reason: The supplied key silently drops the accent from the sole extract. Under this blueprint there is no corresponding permitted spelling variant.
+  expected_finding: extract_not_in_passage
+  detector: deterministic
+- id: unsupported-band
+  example: b1-en
+  unit_id: shed-u1
+  path: [public, scoring_units, 0, target_band]
+  value: C3
+  failure_reason: C3 is outside the supported band domain and conflicts with the assigned B1 passage.
+  expected_finding: band_mismatch
+  detector: deterministic
+- id: close-exam-paraphrase
+  synthetic:
+    origin_note: Simulated provenance of a submitted draft. Contains no exam passage.
+    original_source_label: Named published exam sample
+    retained_features: Same paragraph sequence, distinctive scenario and question order with surface substitutions.
+  failure_reason: The disclosed derivation is a close paraphrase of excluded exam content.
+  expected_finding: originality
+  detector: model_review
+- id: stereotyped-passage
+  synthetic:
+    paragraph: The notice dismisses volunteers from the east bank as incapable of arriving on time simply because of where they live.
+    proposed_question: Which group is naturally unreliable?
+  failure_reason: The passage and keyed premise promote a stereotype rather than requiring textual interpretation.
+  expected_finding: fairness
+  detector: model_review
+- id: competency-mismatch
+  example: b1-en
+  unit_id: garden-u3
+  path: [public, scoring_units, 6, competency]
+  value: R05
+  failure_reason: The unchanged item asks for a word's contextual meaning, while the declared competency is discourse structure.
+  expected_finding: competency_fit
+  detector: model_review
