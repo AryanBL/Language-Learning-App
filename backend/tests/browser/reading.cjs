@@ -45,6 +45,14 @@ const stageView = diagnostic + ' .reading-module';
     await (await button(selector, label)).click();
   }
 
+  // The dashboard streams inside a hidden Suspense slot that React reveals only
+  // around the load event, so wait until the summary is actually rendered.
+  // page.click() performs a single query with no visibility check of its own.
+  async function openDiagnostics() {
+    const summary = await page.waitForSelector(diagnostic + ' summary', {visible: true});
+    await summary.click();
+  }
+
   async function finishStage() {
     await press(stageView, 'Review and submit stage');
     await press('dialog[open]', 'Skip unanswered and submit');
@@ -61,7 +69,7 @@ const stageView = diagnostic + ' .reading-module';
       [...select.options].find(option => option.textContent.includes('French')).value);
     await page.select('#active-profile', french);
     await page.waitForSelector('#overview[data-learning-language="fr"]');
-    await page.click(diagnostic + ' summary');
+    await openDiagnostics();
     await press(diagnostic, 'Reading');
     await press(stageView, 'Open reading stage');
     await page.waitForSelector(stageView + ' article[lang="fr"]');
@@ -92,7 +100,7 @@ const stageView = diagnostic + ' .reading-module';
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);
     await page.reload();
     await page.waitForSelector('#overview[data-learning-language="fr"]');
-    await page.click(diagnostic + ' summary');
+    await openDiagnostics();
     await page.waitForSelector(stageView + ' article');
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);
     await (await button(stageView, 'Passage 2', true)).click();
