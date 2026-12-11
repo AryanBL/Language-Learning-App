@@ -5,6 +5,7 @@ from psycopg.types.json import Jsonb
 
 from app.assessment import audio, diagnostics, listening, policy, provider
 from app.assessment.contracts import ChoiceTask, Evaluation
+from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC
 from app.assessment.repository import evidence, owned
 from app.db import get_pool
@@ -37,10 +38,12 @@ def start(db, owner, profile, body):
         if active:
             raise HTTPException(409, "An open attempt already exists for this skill")
         attempt = uuid4()
+        rubric = diagnostics.attempt_rubric(body.skill)
         db.execute(
             """INSERT INTO assessment_attempts
-            (id,profile_id,request_id,skill,language,support_language,rubric_version,state)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,'generating')""",
+            (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
+             reading_config)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s)""",
             (
                 attempt,
                 profile,
@@ -48,7 +51,8 @@ def start(db, owner, profile, body):
                 body.skill,
                 p.learning_language,
                 p.support_language,
-                diagnostics.attempt_rubric(body.skill),
+                rubric,
+                snapshot_for_start(rubric, p.learning_language),
             ),
         )
         return attempt

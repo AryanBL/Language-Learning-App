@@ -41,6 +41,7 @@ def snapshot(db, owner, attempt):
         a = owned(db, owner, attempt, lock=True)
         a.pop("request_id")
         a.pop("final_evidence_id")
+        reading_config = a.pop("reading_config")
         a["archived_at"] = a.pop("reading_abandoned_at")
         if a["rubric_version"] == RUBRIC:
             group = (
@@ -50,7 +51,8 @@ def snapshot(db, owner, attempt):
             )
             reviewed = bool(group["completed_at"]) if group else a["state"] == "complete"
             reading = stages.view(
-                db, a | {"reading_abandoned_at": a["archived_at"]},
+                db,
+                a | {"reading_abandoned_at": a["archived_at"], "reading_config": reading_config},
                 review_available=reviewed, group_archived=bool(group and group["abandoned_at"]),
             )
             a.pop("reading_result")

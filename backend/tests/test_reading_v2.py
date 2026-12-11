@@ -1,13 +1,16 @@
 import copy
 import shutil
 from concurrent.futures import ThreadPoolExecutor
-from itertools import product
+from itertools import combinations, product
+from types import ModuleType
 from uuid import uuid4
 
 import psycopg
 import pytest
 from conftest import signin
+from fastapi import HTTPException
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from reading_fixtures import (
     FakeProvider,
     authored,
@@ -18,11 +21,11 @@ from reading_fixtures import (
 )
 
 from app.assessment.contracts import BANDS
-from app.assessment.reading import bank, policy, stages
-from app.assessment.reading.contracts import ModuleEvidence, Normalization, Review
+from app.assessment.reading import bank, configuration, policy, stages
+from app.assessment.reading.contracts import RUBRIC, ModuleEvidence, Normalization, Review
 from app.assessment.reading.duplicates import SemanticResult, SemanticUnavailable, check_duplicates
-from app.assessment.reading.skill import ROOT, load_reading_skill, parse
-from app.assessment.reading.text import ReadingError, normalization
+from app.assessment.reading.skill import ROOT, load_reading_skill, parse, select_allocations
+from app.assessment.reading.text import ReadingError, normalization, options_for
 from app.assessment.reading.validation import validate_candidate, validate_review
 from app.config import get_settings
 from app.migrate import FILES, migrate
@@ -65,19 +68,20 @@ def test_screening(a2, b1):
     assert policy.screening(a2, b1) == (expected, a2 <= 1 and b1 >= 3)
 
 
-def module(stage, band, scores, classification, supported=False):
+def module(stage, band, scores, classification, supported=False, *, answered=(4, 4), missing=()):
     return ModuleEvidence(
         stage=stage,
         band=band,
         passage_bands=[band, band] if band else ["A2", "B1"],
         passage_scores=list(scores),
+        passage_answered=list(answered),
         total_correct=sum(scores),
         classification=classification,
         supported=supported,
         competencies_sampled=[],
         competencies_correct=[],
         competency_groups_supported=[],
-        competency_groups_not_supported=[],
+        competency_groups_not_supported=[list(group) for group in missing],
     )
 
 
@@ -101,10 +105,14 @@ def test_module_classification(scores, expected):
             : scores[i]
         ]
     }
-    ev = policy.evidence(candidate.public, 2, correct, [["R01", "R02"]])
+    answered = {unit.id for unit in candidate.public.scoring_units}
+    ev = policy.evidence(candidate.public, 2, correct, [["R01", "R02"]], answered)
     assert (ev.classification, ev.supported) == expected
-    assert policy.evidence(candidate.public, 2, correct, [["R08"]]).supported is False
-    assert policy.evidence(candidate.public, 1, correct, []).supported is False
+    missing = policy.evidence(candidate.public, 2, correct, [["R08"]], answered)
+    assert missing.supported is False
+    if expected[0] == "strong":
+        assert missing.classification == "strong_unsupported"
+    assert policy.evidence(candidate.public, 1, correct, [], answered).supported is False
 
 
 def test_stopping_and_reports():
@@ -147,6 +155,161 @@ def test_stopping_and_reports():
             {"B2"},
         ).reasons
     )
+
+
+@pytest.mark.parametrize("support_first", [True, False])
+@pytest.mark.parametrize(
+    "scores,classification,supported,expected",
+    [
+        ((3, 3), "supported", True, ("supported", "B2", [])),
+        ((3, 2), "indeterminate", False, ("inconclusive", None, ["same_band_conflict"])),
+        ((3, 4), "strong_unsupported", False, ("inconclusive", None, ["same_band_conflict"])),
+        ((2, 2), "weak", False, ("inconclusive", None, ["no_supported_full_module"])),
+    ],
+)
+def test_same_band_confirmation(support_first, scores, classification, supported, expected):
+    support_stage, weak_stage = (2, 3) if support_first else (3, 2)
+    evidence = [
+        module(1, None, (2, 3), "screening"),
+        *sorted(
+            [
+                module(support_stage, "B2", (3, 4), "strong", True),
+                module(weak_stage, "B2", (2, 2), "weak"),
+            ],
+            key=lambda m: m.stage,
+        ),
+    ]
+    assert policy.next_stage(evidence, set()) == policy.Decision("B2", "same_band_conflict")
+    assert policy.report(evidence, set()).reasons == ["same_band_conflict"]
+    evidence.append(module(4, "B2", scores, classification, supported))
+    assert policy.next_stage(evidence, set()) is None
+    result = policy.report(evidence, set())
+    assert (result.status, result.level, result.reasons) == expected
+
+
+def test_multiple_contradictions_require_independent_resolution():
+    evidence = [
+        module(1, None, (1, 3), "screening"),
+        module(2, "B2", (3, 3), "supported", True),
+        module(3, "B2", (1, 4), "weak"),
+    ]
+    assert policy.next_stage(evidence, {"C1"}) == policy.Decision("B2", "same_band_conflict")
+    assert policy.report(evidence, {"C1"}).reasons == [
+        "same_band_conflict",
+        "screening_conflict",
+        "passages_inconsistent",
+        "boundary_changed_after_replacement",
+    ]
+    result = policy.report([*evidence, module(4, "B2", (3, 3), "supported", True)], {"C1"})
+    assert result.level is None
+    assert result.reasons == ["screening_conflict", "boundary_changed_after_replacement"]
+
+
+@pytest.mark.parametrize("band,higher", [("B1", "B2"), ("C2", None)])
+def test_strong_unsupported_routes_to_same_band(band, higher):
+    screen = module(1, None, (2, 3), "screening")
+    strong_raw = module(2, band, (4, 3), "strong_unsupported", missing=(("R06",),))
+    decision = policy.Decision(band, "confirm_missing_competencies")
+    assert policy.next_stage([screen, strong_raw], set()) == decision
+    prior = module(2, higher or "C1", (2, 2), "weak")
+    third = strong_raw.model_copy(update={"stage": 3})
+    assert policy.next_stage([screen, prior, third], set()) == decision
+    exhausted = [screen, prior, third, third.model_copy(update={"stage": 4})]
+    assert policy.next_stage(exhausted, set()) is None
+    result = policy.report(exhausted, set())
+    assert (result.status, result.level, result.reasons) == (
+        "inconclusive",
+        None,
+        ["insufficient_competency_evidence"],
+    )
+
+
+@pytest.mark.parametrize(
+    "scores,answered,classification,expected",
+    [
+        ((2, 3), (4, 4), "indeterminate", "inconclusive"),
+        ((2, 2), (4, 4), "weak", "below_a1"),
+        ((2, 2), (4, 3), "weak", "inconclusive"),
+        ((0, 0), (0, 0), "indeterminate", "inconclusive"),
+        ((3, 3), (4, 4), "supported", "supported"),
+        ((3, 4), (4, 4), "strong_unsupported", "inconclusive"),
+    ],
+)
+def test_provisional_a1_floor(scores, answered, classification, expected):
+    screen = module(1, None, (0, 1), "screening")
+    full = module(2, "A1", scores, classification, classification == "supported", answered=answered)
+    modules = [screen, full, full.model_copy(update={"stage": 3})]
+    if expected == "inconclusive":
+        assert policy.next_stage(modules, set()).band == "A1"
+        modules.append(full.model_copy(update={"stage": 4}))
+    else:
+        assert policy.next_stage(modules, set()) is None
+    result = policy.report(modules, set())
+    assert result.status == expected
+    assert result.level == ("A1" if expected == "supported" else None)
+
+
+def test_enumerated_routing_paths():
+    # These feasible outcomes span every distinction the router uses for a full module.
+    cases = [
+        ((0, 0), (0, 0), "indeterminate", False),
+        ((2, 3), (4, 4), "indeterminate", False),
+        ((2, 2), (4, 4), "weak", False),
+        ((2, 2), (3, 3), "weak", False),
+        ((0, 2), (4, 4), "weak", False),
+        ((1, 4), (4, 4), "weak", False),
+        ((3, 3), (4, 4), "supported", True),
+        ((2, 4), (4, 4), "supported", True),
+        ((3, 4), (4, 4), "strong", True),
+        ((3, 4), (4, 4), "strong_unsupported", False),
+    ]
+    completed = set()
+
+    def walk(evidence, replaced):
+        stage = len(evidence)
+        decision = policy.next_stage(evidence, replaced)
+        assert decision == policy.next_stage(evidence, replaced)
+        assert stage >= 3 or decision is not None
+        assert stage <= 4 and (stage < 4 or decision is None)
+        if decision:
+            latest = evidence[-1]
+            if latest.classification == "strong_unsupported" and decision.reason not in {
+                "same_band_conflict",
+                "higher_supported_lower_weak",
+                "screening_conflict",
+                "passages_inconsistent",
+                "boundary_changed_after_replacement",
+            }:
+                assert decision.band == latest.band
+            for scores, answered, classification, supported in cases:
+                next_module = module(
+                    stage + 1, decision.band, scores, classification, supported, answered=answered
+                )
+                walk([*evidence, next_module], replaced)
+            return
+        result = policy.report(evidence, replaced)
+        completed.add((stage, result.status))
+        if result.level is not None:
+            assert any(m.supported and m.band == result.level for m in evidence)
+        for band in BANDS:
+            positive = [m for m in evidence if m.band == band and m.supported]
+            negative = [m for m in evidence if m.band == band and m.classification == "weak"]
+            if positive and negative and len(positive) == len(negative) == 1:
+                assert result.status == "inconclusive" and "same_band_conflict" in result.reasons
+        if result.status == "below_a1":
+            assert (
+                sum(
+                    m.band == "A1" and m.passage_answered == [4, 4] and m.classification == "weak"
+                    for m in evidence
+                )
+                >= 2
+            )
+
+    for (a2, b1), a2_answered in product(product(range(5), repeat=2), (2, 4)):
+        if a2 <= a2_answered:
+            walk([module(1, None, (a2, b1), "screening", answered=(a2_answered, 4))], set())
+    assert {stage for stage, _ in completed} == {3, 4}
+    assert {status for _, status in completed} == {"supported", "below_a1", "inconclusive"}
 
 
 @pytest.mark.parametrize("language,blueprint", product(("en", "fr"), (*BANDS, "screening")))
@@ -379,6 +542,158 @@ def submit(client, attempt, stage, delivery, responses):
     )
 
 
+def responses_except(candidate, incorrect):
+    correct = correct_responses(candidate)
+    groups = {g.id: g for g in candidate.public.groups}
+    for unit in candidate.public.scoring_units:
+        if unit.id in incorrect:
+            options = options_for(unit, groups)
+            answer = (
+                next(o.id for o in options if o.id != correct[unit.id]["answer"])
+                if options
+                else "unrelated"
+            )
+            correct[unit.id] = {"status": "answered", "answer": answer}
+    return correct
+
+
+def responses_for_passage_scores(candidate, scores, *, preserve_groups=False):
+    public = candidate.public
+    by_passage = [
+        [u.id for u in public.scoring_units if u.passage_id == p.id] for p in public.passages
+    ]
+    groups = load_reading_skill(
+        "generate", public.language, public.blueprint_id, public.blueprint_version
+    ).blueprint.module_competency_groups
+    for first, second in product(*(combinations(ids, n) for ids, n in zip(by_passage, scores))):
+        correct = set(first + second)
+        all_ids = set(by_passage[0] + by_passage[1])
+        if not preserve_groups or policy.evidence(public, 2, correct, groups, all_ids).supported:
+            return responses_except(candidate, all_ids - correct)
+    pytest.fail("No fixture response combination meets the requested coverage")
+
+
+@pytest.mark.parametrize("confirmation_succeeds", [True, False])
+def test_same_band_conflict_is_persisted_until_stage_four(
+    reading_site, database, confirmation_succeeds
+):
+    client, _, _ = reading_site
+    attempt = start(client, make_profile(client))
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        _, screening = stock(db, "en", "screening", 11)
+        for stage, seed, scores in ((1, 0, (2, 3)), (2, 17, (3, 3)), (3, 22, (2, 2))):
+            candidate = screening if stage == 1 else stock(db, "en", "B2", seed)[1]
+            assigned = assign(client, attempt, stage).json()["reading"]
+            answers = responses_for_passage_scores(candidate, scores, preserve_groups=stage == 2)
+            response = submit(client, attempt, stage, assigned["delivery_id"], answers)
+            assert response.status_code == 200, response.text
+            assert response.json()["reading"]["result"] is None
+        assert db.execute(
+            "SELECT next_blueprint,next_reason FROM reading_deliveries WHERE stage=3"
+        ).fetchone() == {"next_blueprint": "B2", "next_reason": "same_band_conflict"}
+        assert assign(client, attempt, 4).status_code == 503
+        pending = client.get(f"/api/attempts/{attempt}").json()["reading"]
+        assert pending["state"] == "ready_to_assign" and pending["completed_units"] == 24
+        _, confirmation = stock(db, "en", "B2", 99)
+        assigned = assign(client, attempt, 4).json()["reading"]
+        answers = responses_for_passage_scores(
+            confirmation, (4, 4) if confirmation_succeeds else (2, 3)
+        )
+        response = submit(client, attempt, 4, assigned["delivery_id"], answers)
+        assert response.status_code == 200, response.text
+        result = response.json()["reading"]["result"]
+        assert result["level"] == ("B2" if confirmation_succeeds else None)
+        assert result["reasons"] == ([] if confirmation_succeeds else ["same_band_conflict"])
+        assert len(result["modules"]) == 4
+        assert_public(response.json())
+
+
+def test_missing_competency_prefers_eligible_same_band_content(reading_site, database, monkeypatch):
+    client, _, _ = reading_site
+    attempt = start(client, make_profile(client))
+
+    def choose(blueprint, **_):
+        allocations = select_allocations(blueprint)
+        if blueprint.id == "B1":
+            allocations[0].competencies = ["R01", "R02", "R04", "R05"]
+            allocations[1].competencies = ["R01", "R02", "R03", "R06"]
+        return allocations
+
+    monkeypatch.setattr(bank, "select_allocations", choose)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        _, screening = stock(db, "en", "screening", 32)
+        _, b2 = stock(db, "en", "B2", 37)
+        _, b1 = stock(db, "en", "B1", 49)
+        for stage, candidate in enumerate((screening, b2, b1), 1):
+            assigned = assign(client, attempt, stage).json()["reading"]
+            assert assigned["module"]["blueprint_id"] == candidate.public.blueprint_id
+            if stage == 3:
+                answers = responses_except(
+                    b1, {u.id for u in b1.public.scoring_units if u.competency == "R06"}
+                )
+            else:
+                answers = responses_for_passage_scores(candidate, (2, 3) if stage == 1 else (2, 2))
+            response = submit(client, attempt, stage, assigned["delivery_id"], answers)
+            assert response.status_code == 200, response.text
+        third = db.execute(
+            "SELECT evidence,next_blueprint,next_reason FROM reading_deliveries WHERE stage=3"
+        ).fetchone()
+        assert third["evidence"]["classification"] == "strong_unsupported"
+        assert third["evidence"]["total_correct"] == 7
+        assert third["evidence"]["competency_groups_not_supported"] == [["R06"]]
+        assert (third["next_blueprint"], third["next_reason"]) == (
+            "B1",
+            "confirm_missing_competencies",
+        )
+        assert assign(client, attempt, 4).status_code == 503
+        stock(db, "en", "B1", 52)
+
+        def targeted(blueprint, **kwargs):
+            allocations = choose(blueprint, **kwargs)
+            allocations[1].competencies = ["R06", "R06", "R06", "R06"]
+            return allocations
+
+        monkeypatch.setattr(bank, "select_allocations", targeted)
+        chosen_id, chosen = stock(db, "en", "B1", 81)
+        assigned = assign(client, attempt, 4).json()["reading"]
+        actual_id = db.execute("SELECT module_id FROM reading_deliveries WHERE stage=4").fetchone()[
+            "module_id"
+        ]
+        assert str(actual_id) == chosen_id
+        response = submit(client, attempt, 4, assigned["delivery_id"], correct_responses(chosen))
+        assert response.status_code == 200, response.text
+        assert response.json()["reading"]["result"]["level"] == "B1"
+
+
+def test_all_questions_skipped_leave_an_inconclusive_floor(reading_site, database):
+    client, _, _ = reading_site
+    attempt = start(client, make_profile(client))
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        stock(db, "en", "screening", 35)
+        for seed in (17, 28, 99):
+            stock(db, "en", "A1", seed)
+        for stage in range(1, 5):
+            assigned = assign(client, attempt, stage).json()["reading"]
+            skipped = {
+                u["id"]: {"status": "learner_skipped"} for u in assigned["module"]["scoring_units"]
+            }
+            response = submit(client, attempt, stage, assigned["delivery_id"], skipped)
+            assert response.status_code == 200, response.text
+        result = response.json()["reading"]["result"]
+        assert (result["status"], result["level"]) == ("inconclusive", None)
+        assert [m["classification"] for m in result["modules"]] == [
+            "screening",
+            "indeterminate",
+            "indeterminate",
+            "indeterminate",
+        ]
+        assert all(m["passage_answered"] == [0, 0] for m in result["modules"])
+        assert all(
+            set(r["scores"].values()) == {"learner_skipped"}
+            for r in db.execute("SELECT scores FROM reading_deliveries")
+        )
+
+
 @pytest.mark.parametrize(
     "defects,retries",
     [
@@ -458,6 +773,9 @@ def test_assignment_scoring_resume_and_reporting(reading_site, database):
                 assert submit(client, attempt, number, delivery, missing).status_code == 409
                 assert client.get(f"/api/attempts/{attempt}").json() == saved
                 assert submit(client, attempt, number, delivery, {}).status_code == 409
+                assert db.execute(
+                    "SELECT scores,submitted_at FROM reading_deliveries WHERE id=%s", (delivery,)
+                ).fetchone() == {"scores": None, "submitted_at": None}
                 responses[candidate.public.scoring_units[0].id] = {"status": "learner_skipped"}
             if number == 4:
                 responses = {unit: {"status": "learner_skipped"} for unit in responses}
@@ -536,6 +854,293 @@ def test_exposure_archive_authorization_and_recovery(reading_site, database):
         assert submit(client, attempt, 1, original["delivery_id"], {}).status_code == 404
 
 
+def test_pinned_attempt_resumes_after_deployment(reading_site, database, monkeypatch, tmp_path):
+    client, _, _ = reading_site
+    profile = make_profile(client)
+    attempt = start(client, profile)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        original_config = db.execute(
+            "SELECT reading_config FROM assessment_attempts WHERE id=%s", (attempt,)
+        ).fetchone()["reading_config"]
+        _, screening = stock(db, "en", "screening", 13)
+        b2_id, b2 = stock(db, "en", "B2", 27)
+        backup_id, backup = stock(db, "en", "B2", 71)
+        _, c1 = stock(db, "en", "C1", 51)
+        active = assign(client, attempt, 1).json()["reading"]
+        with pytest.raises(psycopg.errors.RaiseException, match="compatible assessment"):
+            db.execute(
+                """UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+                   submitted_at=now() WHERE id=%s""",
+                (active["delivery_id"],),
+            )
+        assert (
+            submit(
+                client, attempt, 1, active["delivery_id"], correct_responses(screening)
+            ).status_code
+            == 200
+        )
+
+        with pytest.raises(psycopg.errors.RaiseException, match="configuration is immutable"):
+            db.execute("UPDATE assessment_attempts SET reading_config='{}' WHERE id=%s", (attempt,))
+
+        skill_root = tmp_path / "deployed-skill"
+        shutil.copytree(ROOT, skill_root)
+        monkeypatch.setattr("app.assessment.reading.skill.ROOT", skill_root)
+        for path in (skill_root / "SKILL.md", skill_root / "blueprints/B2.yaml"):
+            path.write_text(path.read_text() + "\n# Revised deployment\n")
+
+        def unexpected(*args, **kwargs):
+            pytest.fail("A pinned attempt used the new deployment's implementation")
+
+        future_routing = ModuleType("test-routing")
+        future_routing.next_stage = unexpected
+        future_scoring = ModuleType("test-scoring")
+        future_scoring.score = unexpected
+        monkeypatch.setitem(configuration.ROUTING_POLICIES, "test-routing", future_routing)
+        monkeypatch.setitem(configuration.SCORING_POLICIES, "test-scoring", future_scoring)
+        monkeypatch.setattr(configuration, "CURRENT_ROUTING", "test-routing")
+        monkeypatch.setattr(configuration, "CURRENT_SCORING", "test-scoring")
+        new_screening_id, _ = stock(db, "en", "screening", 64)
+        new_b2_id, _ = stock(db, "en", "B2", 85)
+        compatibility = db.execute(
+            "SELECT id,reading_module_compatible(m, %s) AS compatible"
+            " FROM reading_modules m WHERE id IN (%s,%s,%s)",
+            (Jsonb(original_config), b2_id, new_screening_id, new_b2_id),
+        ).fetchall()
+        assert {str(row["id"]): row["compatible"] for row in compatibility} == {
+            b2_id: True,
+            new_screening_id: False,
+            new_b2_id: False,
+        }
+        # A match on scoring version alone cannot make changed skill assets compatible.
+        assert (
+            db.execute(
+                "SELECT reading_module_compatible(m, %s) AS compatible FROM reading_modules m"
+                " WHERE id=%s",
+                (Jsonb(original_config | {"scoring_policy": "test-scoring"}), new_screening_id),
+            ).fetchone()["compatible"]
+            is False
+        )
+
+        combined = client.post(
+            f"/api/profiles/{profile}/diagnostics", json={"request_id": str(uuid4())}
+        )
+        assert combined.status_code == 200, combined.text
+        reading, writing, listening = combined.json()["attempts"]
+        snapshots = {
+            row["skill"]: row["reading_config"]
+            for row in db.execute(
+                "SELECT skill,reading_config FROM assessment_attempts WHERE diagnostic_id=%s",
+                (combined.json()["id"],),
+            )
+        }
+        assert snapshots["reading"]["routing_policy"] == "test-routing"
+        assert snapshots["reading"]["scoring_policy"] == "test-scoring"
+        assert (
+            snapshots["reading"]["blueprint_hashes"]["B2"]
+            != (original_config["blueprint_hashes"]["B2"])
+        )
+        assert snapshots["reading"]["skill_hash"] != original_config["skill_hash"]
+        assert snapshots["writing"] is snapshots["listening"] is None
+        assert assign(client, reading["id"], 1).status_code == 200
+        assert (
+            str(
+                db.execute(
+                    "SELECT module_id FROM reading_deliveries WHERE attempt_id=%s", (reading["id"],)
+                ).fetchone()["module_id"]
+            )
+            == new_screening_id
+        )
+        assert client.get(f"/api/attempts/{writing['id']}").json()["rubric_version"] == "cefr-1"
+        assert client.get(f"/api/attempts/{listening['id']}").json()["rubric_version"] == (
+            "cefr-listening-2"
+        )
+
+        # A deployment missing the old code fails explicitly even with suitable bank content.
+        with monkeypatch.context() as missing:
+            missing.delitem(configuration.ROUTING_POLICIES, policy.VERSION)
+            assert client.get(f"/api/attempts/{attempt}").json()["reading"]["state"] == (
+                "configuration_unavailable"
+            )
+            blocked = assign(client, attempt, 2)
+            assert blocked.status_code == 409
+            assert blocked.json()["detail"] == configuration.CONFIGURATION_UNAVAILABLE
+        # Once the old implementation is available the pinned manifest is sufficient.
+        monkeypatch.setattr("app.assessment.reading.skill.ROOT", tmp_path / "missing")
+        active = assign(client, attempt, 2).json()["reading"]
+        selected_id = str(
+            db.execute(
+                "SELECT module_id FROM reading_deliveries WHERE id=%s", (active["delivery_id"],)
+            ).fetchone()["module_id"]
+        )
+        alternatives = {b2_id: b2, backup_id: backup}
+        assert selected_id in alternatives
+        db.execute(
+            "UPDATE reading_modules SET status='retired',invalidated_at=now() WHERE id=%s",
+            (selected_id,),
+        )
+        assert client.get(f"/api/attempts/{attempt}").json()["reading"]["state"] == (
+            "technically_missing"
+        )
+        reassigned = assign(client, attempt, 2).json()["reading"]
+        assert reassigned["delivery_id"] != active["delivery_id"]
+        replacement_id = db.execute(
+            "SELECT module_id FROM reading_deliveries WHERE id=%s", (reassigned["delivery_id"],)
+        ).fetchone()["module_id"]
+        replacement = alternatives[str(replacement_id)]
+        assert str(replacement_id) != selected_id
+        assert (
+            submit(
+                client, attempt, 2, reassigned["delivery_id"], correct_responses(replacement)
+            ).status_code
+            == 200
+        )
+        active = assign(client, attempt, 3).json()["reading"]
+        skipped = dict.fromkeys(correct_responses(c1), {"status": "learner_skipped"})
+        final = submit(client, attempt, 3, active["delivery_id"], skipped)
+        assert final.status_code == 200, final.text
+        report = final.json()["reading"]["result"]
+        assert report["level"] == "B2"
+        versions = report["assessment_versions"]
+        assert versions == {k: original_config[k] for k in versions}
+        assert (report["routing_policy"], report["scoring_policy"]) == (
+            policy.VERSION,
+            "reading-objective-1",
+        )
+        assert "reading_config" not in final.json()
+        assert_public(final.json())
+        scored_versions = db.execute(
+            """SELECT DISTINCT routing_policy,scoring_policy FROM reading_deliveries
+               WHERE attempt_id=%s AND submitted_at IS NOT NULL""",
+            (attempt,),
+        ).fetchall()
+        assert scored_versions == [
+            {"routing_policy": policy.VERSION, "scoring_policy": "reading-objective-1"}
+        ]
+        with monkeypatch.context() as missing:
+            missing.delitem(configuration.ROUTING_POLICIES, policy.VERSION)
+            assert client.get(f"/api/attempts/{attempt}").json()["reading"]["result"] == report
+
+
+def test_upgrade_preserves_unpinned_v2_history(database, tmp_path):
+    for migration in sorted(FILES.glob("*.sql")):
+        if migration.name < "009":
+            shutil.copyfile(migration, tmp_path / migration.name)
+    migrate(database, tmp_path)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        account, profile, completed, unfinished = [uuid4() for _ in range(4)]
+        db.execute(
+            "INSERT INTO accounts(id,email,password_hash) VALUES (%s,%s,%s)",
+            (account, "example@example.org", "hash"),
+        )
+        db.execute(
+            """INSERT INTO language_profiles(id,owner_id,learning_language,support_language)
+               VALUES (%s,%s,'en','fr')""",
+            (profile, account),
+        )
+
+        def insert_attempt(id_):
+            db.execute(
+                """INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+                   support_language,rubric_version,state)
+                   VALUES (%s,%s,%s,'reading','en','fr',%s,'generating')""",
+                (id_, profile, uuid4(), RUBRIC),
+            )
+
+        def insert_delivery(attempt, stage, blueprint, module_id, candidate):
+            id_ = uuid4()
+            db.execute(
+                """INSERT INTO reading_deliveries(id,attempt_id,profile_id,language,stage,
+                   module_id,blueprint_id,passage_ids,unit_ids,passage_hashes,semantic_clusters,
+                   routing_reason,prior_evidence)
+                   SELECT %s,%s,%s,'en',%s,id,%s,%s,%s,passage_hashes,semantic_clusters,'test','[]'
+                   FROM reading_modules WHERE id=%s""",
+                (
+                    id_,
+                    attempt,
+                    profile,
+                    stage,
+                    blueprint,
+                    [p.id for p in candidate.public.passages],
+                    [u.id for u in candidate.public.scoring_units],
+                    module_id,
+                ),
+            )
+            return id_
+
+        insert_attempt(completed)
+        old_history = [
+            module(1, None, (1, 0), "screening"),
+            module(2, "A1", (3, 3), "supported", True),
+            module(3, "A1", (3, 3), "supported", True),
+        ]
+        report = policy.report(old_history, set()).model_dump()
+        report["routing_policy"] = "reading-routing-1"
+        for evidence in report["modules"]:
+            evidence.pop("passage_answered")
+        screening_id, screening = stock(db, "en", "screening", 19)
+        for m, seed in zip(old_history, (19, 34, 96), strict=True):
+            blueprint = m.band or "screening"
+            module_id, candidate = (
+                stock(db, "en", blueprint, seed) if m.band else (screening_id, screening)
+            )
+            delivery = insert_delivery(completed, m.stage, blueprint, module_id, candidate)
+            db.execute(
+                """UPDATE reading_deliveries SET responses='{}',scores='{}',evidence=%s,
+                   submitted_at=now(),next_blueprint=%s,next_reason=%s WHERE id=%s""",
+                (
+                    Jsonb(report["modules"][m.stage - 1]),
+                    "A1" if m.stage < 3 else None,
+                    "confirm" if m.stage < 3 else None,
+                    delivery,
+                ),
+            )
+        db.execute(
+            "UPDATE assessment_attempts SET state='complete',result_level='A1',reading_result=%s"
+            " WHERE id=%s",
+            (Jsonb(report), completed),
+        )
+        insert_attempt(unfinished)
+        unfinished_screen_id, unfinished_screen = stock(db, "en", "screening", 113)
+        delivery = insert_delivery(
+            unfinished, 1, "screening", unfinished_screen_id, unfinished_screen
+        )
+        db.execute(
+            "UPDATE assessment_attempts SET state='awaiting_answer' WHERE id=%s", (unfinished,)
+        )
+
+        migrate(database)
+        migrate(database)
+        historical = db.execute(
+            "SELECT * FROM assessment_attempts WHERE id=%s", (completed,)
+        ).fetchone()
+        assert historical["reading_config"] is None and historical["reading_result"] == report
+        assert stages.view(db, historical, review_available=True).result.model_dump() == report
+        with pytest.raises(psycopg.errors.RaiseException, match="final results are immutable"):
+            db.execute(
+                "UPDATE assessment_attempts SET reading_result='{}' WHERE id=%s", (completed,)
+            )
+        pending = db.execute(
+            "SELECT * FROM assessment_attempts WHERE id=%s", (unfinished,)
+        ).fetchone()
+        assert pending["reading_config"] is None
+        assert stages.view(db, pending, review_available=False).state == "configuration_unavailable"
+        with pytest.raises(HTTPException, match=configuration.CONFIGURATION_UNAVAILABLE):
+            stages.assign(db, account, unfinished, 1)
+        with pytest.raises(
+            psycopg.errors.RaiseException, match="requires an assessment configuration"
+        ):
+            insert_attempt(uuid4())
+        stages.archived(db, account, unfinished)
+        assert (
+            db.execute(
+                "SELECT COUNT(*) AS n FROM reading_deliveries WHERE id=%s AND voided_at IS NULL",
+                (delivery,),
+            ).fetchone()["n"]
+            == 1
+        )
+
+
 def test_upgrade_preserves_legacy_attempts(database, tmp_path):
     for migration in sorted(FILES.glob("*.sql")):
         if migration.name < "008":
@@ -565,6 +1170,7 @@ def test_upgrade_preserves_legacy_attempts(database, tmp_path):
         after = db.execute("SELECT * FROM assessment_attempts WHERE id=%s", (attempt,)).fetchone()
         assert after.pop("reading_result") is None
         assert after.pop("reading_abandoned_at") is None
+        assert after.pop("reading_config") is None
         assert before == after
 
 

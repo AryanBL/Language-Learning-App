@@ -123,7 +123,7 @@ const stageView = diagnostic + ' .reading-module';
     await page.waitForFunction(selector => document.querySelector(selector)?.textContent.includes(
       'Provisional reading estimate'), {}, diagnostic + ' .placement-panel h3');
     assert.match(await page.$eval(diagnostic + ' .placement-panel h3', node => node.textContent),
-      /A1 not yet supported/);
+      /Inconclusive/);
     assert.deepEqual(violations, []);
     console.log('Reading modules, keyboard headings, axe, resume, network retry and provisional report passed');
   } finally {

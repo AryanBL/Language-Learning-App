@@ -381,3 +381,27 @@ def load_reading_skill(
         digest,
         blueprint.model_dump_json(),
     )
+
+
+def load_blueprint_contexts(language: Language, blueprint_id: str, version: str):
+    operations: tuple[Operation, ...] = ("generate", "review", "refine")
+    contexts = {op: load_reading_skill(op, language, blueprint_id, version) for op in operations}
+    generation = contexts["generate"]
+    require(
+        all(
+            ctx.blueprint == generation.blueprint
+            and {
+                path: digest
+                for path, digest in ctx.source_manifest.items()
+                if path not in OPERATIONS.values()
+            }
+            == {
+                path: digest
+                for path, digest in generation.source_manifest.items()
+                if path not in OPERATIONS.values()
+            }
+            for ctx in contexts.values()
+        ),
+        "conflicting_definition",
+    )
+    return contexts

@@ -44,7 +44,8 @@ type Result = {
 
 export type ReadingView = {
   stage: number;
-  state: "ready_to_assign" | "in_progress" | "technically_missing" | "complete" | "archived";
+  state: "ready_to_assign" | "in_progress" | "technically_missing" |
+    "configuration_unavailable" | "complete" | "archived";
   completed_units: number;
   max_units: number;
   delivery_id: string | null;
@@ -62,11 +63,14 @@ const competency: Record<string, [string, string]> = {
 };
 
 const reasons: Record<string, [string, string]> = {
+  same_band_conflict: ["Results at the same band conflict.", "نتایج در یک سطح ناسازگارند."],
   higher_supported_lower_weak: ["Results at lower and higher bands conflict.", "نتایج سطح‌های پایین‌تر و بالاتر ناسازگارند."],
   screening_conflict: ["Later stages did not resolve inconsistent screening results.", "مراحل بعدی ناسازگاری غربالگری را برطرف نکردند."],
   passages_inconsistent: ["Scores differed sharply between passages.", "امتیازهای متن‌ها اختلاف زیادی داشتند."],
   boundary_changed_after_replacement: ["Replacing unavailable material changed the boundary evidence.", "جایگزینی مطالب، شواهد مرزی را تغییر داد."],
   a1_not_yet_supported: ["The evidence fell below the tested A1 threshold.", "شواهد به آستانهٔ آزموده‌شدهٔ A1 نرسید."],
+  confirmed_below_a1_threshold: ["Two A1 stages confirmed performance below the provisional A1 threshold.", "دو مرحلهٔ A1 عملکردی پایین‌تر از آستانهٔ اولیهٔ A1 را تأیید کردند."],
+  insufficient_competency_evidence: ["Some required competencies still need evidence.", "شواهد برای برخی مهارت‌های الزامی هنوز کافی نیست."],
   no_supported_full_module: ["No full stage met the support criteria.", "هیچ مرحله‌ای معیارهای لازم را برآورده نکرد."],
 };
 
@@ -280,6 +284,9 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
       <button type="button" className="secondary" disabled={busy} onClick={() => void send("", undefined, false)}>
         {l("Reload saved stage", "بارگیری مرحلهٔ ذخیره‌شده")}</button></Notice>}
     {reading.state === "archived" || readOnly ? <p>{l("This reading attempt is archived.", "این ارزیابی خواندن بایگانی شده است.")}</p> :
+      reading.state === "configuration_unavailable" ? <Notice tone="error">{l(
+        "The assessment configuration for this attempt is unavailable. Archive the assessment to start again.",
+        "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی را بایگانی کنید.")}</Notice> :
       reading.module && reading.delivery_id ?
         <PassageStage key={reading.delivery_id} module={reading.module} delivery={reading.delivery_id} locale={locale}
           busy={busy} onSubmit={drafts => send("/reading/stages/" + reading.stage + "/submit", {

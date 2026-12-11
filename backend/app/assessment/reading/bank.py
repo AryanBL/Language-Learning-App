@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from app.assessment import provider
-from app.assessment.reading import policy
+from app.assessment.reading import configuration
 from app.assessment.reading.contracts import (
     BLUEPRINT_VERSION,
     CONTRACT_VERSION,
@@ -26,8 +26,8 @@ from app.assessment.reading.duplicates import (
     content_hash,
     similarity,
 )
-from app.assessment.reading.skill import Operation, load_reading_skill, select_allocations
-from app.assessment.reading.text import SCORING_VERSION, ReadingError, require
+from app.assessment.reading.skill import Operation, load_blueprint_contexts, select_allocations
+from app.assessment.reading.text import ReadingError, require
 from app.assessment.reading.validation import validate_candidate, validate_review
 from app.config import get_settings
 
@@ -170,23 +170,8 @@ def generate(
     fixture=False,
 ):
     settings = get_settings()
-    operations: tuple[Operation, ...] = ("generate", "review", "refine")
-    contexts = {
-        op: load_reading_skill(op, language, blueprint_id, BLUEPRINT_VERSION) for op in operations
-    }
+    contexts = load_blueprint_contexts(language, blueprint_id, BLUEPRINT_VERSION)
     ctx = contexts["generate"]
-    require(
-        all(
-            contexts[op].blueprint == ctx.blueprint
-            and all(
-                contexts[op].source_manifest[path] == digest
-                for path, digest in ctx.source_manifest.items()
-                if not path.startswith("instructions/")
-            )
-            for op in operations[1:]
-        ),
-        "conflicting_definition",
-    )
     allocations = select_allocations(ctx.blueprint, randomize=True)
     trace_id = str(uuid4())
     reasons: list[str] = []
@@ -202,8 +187,8 @@ def generate(
             "trace_id": trace_id,
             "retry_count": attempt,
             "fixture": fixture,
-            "routing_policy": policy.VERSION,
-            "scoring_policy": SCORING_VERSION,
+            "routing_policy": configuration.CURRENT_ROUTING,
+            "scoring_policy": configuration.CURRENT_SCORING,
             "competency_groups": ctx.blueprint.module_competency_groups,
             "calls": [],
         }

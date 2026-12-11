@@ -6,6 +6,7 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment.contracts import BANDS, LISTENING_RUBRIC, Band, Contract
+from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC, ReadingResult
 from app.assessment.repository import evidence
 from app.config import get_settings
@@ -211,11 +212,12 @@ def start(db, owner, profile, request_id):
             (diagnostic, profile, request_id),
         )
         for skill in SKILLS:
+            rubric = attempt_rubric(skill)
             db.execute(
                 """INSERT INTO assessment_attempts
                    (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
-                    diagnostic_id)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s)""",
+                    diagnostic_id,reading_config)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s,%s)""",
                 (
                     uuid4(),
                     profile,
@@ -223,8 +225,9 @@ def start(db, owner, profile, request_id):
                     skill,
                     p.learning_language,
                     p.support_language,
-                    attempt_rubric(skill),
+                    rubric,
                     diagnostic,
+                    snapshot_for_start(rubric, p.learning_language),
                 ),
             )
         return diagnostic

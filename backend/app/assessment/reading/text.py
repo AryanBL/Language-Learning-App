@@ -4,9 +4,11 @@ from unicodedata import normalize
 from app.assessment.reading.contracts import (
     Answered,
     HeadingGroup,
+    LearnerResponse,
     MatchingHeading,
     Normalization,
     PrivateAnswer,
+    PublicModule,
     ScoringUnit,
 )
 
@@ -60,3 +62,24 @@ def response_valid(unit: ScoringUnit, response: Answered, groups: dict[str, Head
     if hasattr(unit.response, "max_words"):
         return 0 < word_count(response.answer) <= unit.response.max_words
     return response.answer in {option.id for option in options_for(unit, groups)}
+
+
+def score(
+    public: PublicModule, keys: dict[str, PrivateAnswer], responses: dict[str, LearnerResponse]
+) -> dict[str, str]:
+    """reading-objective-1. Retain the normalization and scoring rules for pinned attempts."""
+    groups = {g.id: g for g in public.groups}
+    scores = {}
+    for unit in public.scoring_units:
+        response = responses[unit.id]
+        if isinstance(response, Answered):
+            require(response_valid(unit, response, groups), "invalid_response")
+            scores[unit.id] = (
+                "answered_correctly"
+                if matches(keys[unit.id], response.answer)
+                else "answered_incorrectly"
+            )
+        else:
+            require(response.status == "learner_skipped", "missing_response")
+            scores[unit.id] = "learner_skipped"
+    return scores

@@ -252,7 +252,9 @@ class StageSubmission(Contract):
     responses: Annotated[dict[Id, LearnerResponse], Field(max_length=8)]
 
 
-Classification = Literal["strong", "supported", "weak", "indeterminate", "screening"]
+Classification = Literal[
+    "strong", "strong_unsupported", "supported", "weak", "indeterminate", "screening"
+]
 
 
 class ModuleEvidence(Contract):
@@ -260,6 +262,7 @@ class ModuleEvidence(Contract):
     band: Band | None
     passage_bands: list[Band]
     passage_scores: list[int]
+    passage_answered: list[int] | None = Field(default=None, exclude_if=lambda value: value is None)
     total_correct: int
     classification: Classification
     supported: bool
@@ -267,6 +270,19 @@ class ModuleEvidence(Contract):
     competencies_correct: list[Competency]
     competency_groups_supported: list[list[Competency]]
     competency_groups_not_supported: list[list[Competency]]
+
+
+class AssessmentVersions(Contract):
+    rubric_version: str
+    skill_version: str
+    skill_hash: str
+    blueprint_version: str
+    blueprint_hashes: dict[str, str]
+    competency_version: str
+    competency_hash: str
+    output_contract_version: str
+    routing_policy: str
+    scoring_policy: str
 
 
 class ReadingResult(Contract):
@@ -278,6 +294,9 @@ class ReadingResult(Contract):
     limitation: str
     routing_policy: str
     scoring_policy: str
+    assessment_versions: AssessmentVersions | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     fixture: bool
 
 
@@ -287,6 +306,7 @@ class ReadingView(Contract):
         "ready_to_assign",
         "in_progress",
         "technically_missing",
+        "configuration_unavailable",
         "complete",
         "archived",
     ]
