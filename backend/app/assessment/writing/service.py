@@ -1,0 +1,370 @@
+"""Durable writing assignment and evaluation workflow."""
+
+import asyncio
+import logging
+from uuid import uuid4
+
+from fastapi import HTTPException
+from psycopg.types.json import Jsonb
+
+from app.assessment import provider
+from app.assessment.writing import bank, evaluation, policy, report
+from app.assessment.writing import repository as repo
+from app.assessment.writing.skill import SkillError, resolve
+from app.db import get_pool
+
+LOG = logging.getLogger(__name__)
+
+
+def deliver(db, owner, attempt):
+    with db.transaction():
+        a = repo.owned(db, owner, attempt)
+        repo.lock_profile(db, a["profile_id"])
+        a = repo.owned(db, owner, attempt, writable=True, lock=True)
+        if a["state"] != "awaiting_task":
+            return
+        try:
+            skill = resolve(a["config"])
+            rows = repo.history(db, attempt)
+            delivered = bank.assign(db, a, skill, len(rows) + 1)
+        except (SkillError, KeyError, TypeError):
+            error = "writing_configuration_unavailable"
+        else:
+            error = None if delivered else "writing_bank_unavailable"
+        db.execute(
+            "UPDATE writing_v2_attempts SET state=%s,error_code=%s WHERE id=%s",
+            ("awaiting_task" if error else "draft", error, attempt),
+        )
+
+
+def retry(db, owner, attempt):
+    with db.transaction():
+        a = repo.owned(db, owner, attempt, writable=True, lock=True)
+        if a["state"] != "evaluation_failed":
+            return
+        task = repo.assignment(db, attempt)
+        updated = db.execute(
+            """UPDATE writing_v2_jobs j SET state='queued',error_code=NULL,updated_at=now()
+               FROM writing_v2_submissions s WHERE s.id=j.submission_id AND s.assignment_id=%s
+               AND j.state='failed' AND j.tries<3 RETURNING j.submission_id""",
+            (task["id"],),
+        ).fetchone()
+        if not updated:
+            raise HTTPException(409, "Writing evaluation retry limit reached")
+        db.execute(
+            "UPDATE writing_v2_attempts SET state='queued',error_code=NULL WHERE id=%s", (attempt,)
+        )
+
+
+def load_ratings(db, submission):
+    return {
+        r["operation"]: r
+        for r in db.execute(
+            "SELECT * FROM writing_v2_ratings WHERE submission_id=%s",
+            (submission,),
+        ).fetchall()
+    }
+
+
+def load_history(db, attempt):
+    rows = repo.history(db, attempt)
+    for row in rows:
+        row["ratings"] = load_ratings(db, row["submission_id"])
+    return rows
+
+
+def lock_worker(db, job, lease):
+    """Match the lock order of learner writes and discard results from expired claims."""
+    attempt = db.execute(
+        "SELECT * FROM writing_v2_attempts WHERE id=%s FOR UPDATE", (job["attempt_id"],)
+    ).fetchone()
+    if attempt["abandoned_at"] or attempt["state"] not in ("queued", "evaluating"):
+        return None
+    if attempt["diagnostic_id"]:
+        group = db.execute(
+            "SELECT abandoned_at FROM diagnostics WHERE id=%s FOR UPDATE",
+            (attempt["diagnostic_id"],),
+        ).fetchone()
+        if group["abandoned_at"]:
+            return None
+    return db.execute(
+        "SELECT * FROM writing_v2_jobs WHERE submission_id=%s AND lease=%s FOR UPDATE",
+        (job["id"], lease),
+    ).fetchone()
+
+
+def claim(db):
+    job = db.execute(
+        """SELECT s.* FROM writing_v2_jobs j JOIN writing_v2_submissions s ON s.id=j.submission_id
+           JOIN writing_v2_attempts w ON w.id=s.attempt_id
+           JOIN language_profiles p ON p.id=w.profile_id AND p.archived_at IS NULL
+           LEFT JOIN diagnostics d ON d.id=w.diagnostic_id
+           WHERE (j.state='queued' OR (j.state='running' AND j.lease_until<now()))
+             AND w.state IN ('queued','evaluating') AND d.abandoned_at IS NULL
+             AND w.abandoned_at IS NULL
+           ORDER BY j.updated_at LIMIT 1"""
+    ).fetchone()
+    if not job:
+        return None
+    with db.transaction():
+        a = db.execute(
+            "SELECT * FROM writing_v2_attempts WHERE id=%s FOR UPDATE SKIP LOCKED",
+            (job["attempt_id"],),
+        ).fetchone()
+        if not a or a["abandoned_at"] or a["state"] not in ("queued", "evaluating"):
+            return None
+        lease = uuid4()
+        row = db.execute(
+            """UPDATE writing_v2_jobs SET state='running',tries=tries+1,lease=%s,
+                 lease_until=now()+interval '4 minutes',updated_at=now()
+               WHERE submission_id=%s AND tries<3 AND
+               (state='queued' OR (state='running' AND lease_until<now()))
+               RETURNING submission_id""",
+            (lease, job["id"]),
+        ).fetchone()
+        if not row:
+            db.execute(
+                """UPDATE writing_v2_jobs SET state='failed',lease=NULL,lease_until=NULL,
+                   error_code='interrupted' WHERE submission_id=%s AND state='running'
+                   AND lease_until<now() AND tries>=3""",
+                (job["id"],),
+            )
+            if db.execute(
+                "SELECT 1 FROM writing_v2_jobs WHERE submission_id=%s AND state='failed'",
+                (job["id"],),
+            ).fetchone():
+                db.execute(
+                    """UPDATE writing_v2_attempts SET state='evaluation_failed',
+                       error_code='writing_evaluation_unavailable' WHERE id=%s""",
+                    (a["id"],),
+                )
+            return None
+        db.execute("UPDATE writing_v2_attempts SET state='evaluating' WHERE id=%s", (a["id"],))
+        return job, a, lease
+
+
+def final_report(db, attempt, compiled):
+    from app.assessment.diagnostics import finalize
+
+    summary, public, feedback = compiled
+    db.execute(
+        """INSERT INTO writing_v2_reports(attempt_id,summary,public,feedback_provenance)
+           VALUES (%s,%s,%s,%s)""",
+        (attempt["id"], Jsonb(summary), Jsonb(public), Jsonb(feedback) if feedback else None),
+    )
+    db.execute(
+        "UPDATE writing_v2_attempts SET state='complete',error_code=NULL WHERE id=%s",
+        (attempt["id"],),
+    )
+    finalize(db, attempt["diagnostic_id"])
+
+
+def close(owner, attempt):
+    with get_pool().connection() as db:
+        with db.transaction():
+            a = repo.owned(db, owner, attempt, writable=True, lock=True)
+            if a["state"] == "complete":
+                return
+            if a["state"] not in ("awaiting_task", "draft", "evaluation_failed"):
+                raise HTTPException(409, "Wait for submitted writing to be reviewed")
+            rows = load_history(db, attempt)
+    skill = repo.pinned(a)
+    results = [evaluation.sample(skill, r, r["decision"]) for r in rows if r["decision"]]
+    pending = policy.requested(skill, results, len(rows))
+    reason = "technical_failure" if a["error_code"] else "learner_stopped"
+    decision = (
+        pending
+        if pending.status == "supported"
+        else policy.Decision(
+            "inconclusive", reason=reason, conflicts=pending.conflicts, missing=pending.missing
+        )
+    )
+    compiled = report.compile_report(skill, a, decision, rows, detailed_feedback=False)
+    with get_pool().connection() as db, db.transaction():
+        latest = repo.owned(db, owner, attempt, writable=True, lock=True)
+        if latest["state"] == "complete":
+            return
+        if any(latest[k] != a[k] for k in ("state", "route", "error_code")):
+            raise HTTPException(409, "Writing diagnostic has changed")
+        final_report(db, latest, compiled)
+
+
+def set_phase(job, lease, phase):
+    with get_pool().connection() as db, db.transaction():
+        if not lock_worker(db, job, lease):
+            return False
+        db.execute(
+            "UPDATE writing_v2_jobs SET phase=%s WHERE submission_id=%s AND lease=%s",
+            (phase, job["id"], lease),
+        )
+        return True
+
+
+def store_rating(db, job, lease, operation, result):
+    with db.transaction():
+        if not lock_worker(db, job, lease):
+            return None
+        value, spans, provenance = result
+        db.execute(
+            """INSERT INTO writing_v2_ratings(submission_id,operation,payload,spans,provenance)
+               VALUES (%s,%s,%s,%s,%s)""",
+            (job["id"], operation, Jsonb(value), Jsonb(spans), Jsonb(provenance)),
+        )
+        db.execute(
+            """UPDATE writing_v2_jobs SET lease_until=now()+interval '4 minutes',updated_at=now()
+               WHERE submission_id=%s AND lease=%s""",
+            (job["id"], lease),
+        )
+        return {"payload": value, "spans": spans, "provenance": provenance}
+
+
+def work(job, attempt, lease):
+    skill = resolve(attempt["config"])
+    with get_pool().connection() as db:
+        rows = load_history(db, attempt["id"])
+    current = rows[-1]
+    prior = [evaluation.sample(skill, r, r["decision"]) for r in rows[:-1] if r["decision"]]
+    ratings = current["ratings"]
+
+    def get(operation, compute):
+        if operation in ratings:
+            return ratings[operation]
+        result = compute()
+        with get_pool().connection() as db:
+            rated = store_rating(db, job, lease, operation, result)
+        if rated:
+            ratings[operation] = rated
+        return rated
+
+    def rate(operation):
+        return evaluation.evaluate(skill, attempt["config"], operation, current, job)
+
+    primary = get("evaluate", lambda: rate("evaluate"))
+    if primary is None:
+        return
+    first_sample = evaluation.sample(skill, current, evaluation.reconcile(primary, None, [], None))
+    second = None
+    if policy.needs_second(first_sample, prior, str(job["id"])):
+        if not set_phase(job, lease, "additional_review"):
+            return
+        second = get("independent_evaluation", lambda: rate("independent_evaluation"))
+        if second is None:
+            return
+    scopes = policy.disagreements(primary["payload"], second["payload"]) if second else []
+    adjudication = None
+    if scopes:
+        try:
+            adjudication = get(
+                "adjudicate",
+                lambda: evaluation.adjudicate(
+                    skill,
+                    attempt["config"],
+                    current,
+                    job,
+                    primary,
+                    second,
+                    scopes,
+                ),
+            )
+        except provider.ProviderError as exc:
+            # Preserve the disagreement even when the adjudication provider exhausts its budget.
+            unavailable = ({"adjudication_id": None, "resolutions": []}, {}, {"error": exc.code})
+            adjudication = get("adjudicate", lambda: unavailable)
+        if adjudication is None:
+            return
+    verdict = evaluation.reconcile(primary, second, scopes, adjudication)
+    current["decision"] = verdict
+    outcome = policy.requested(
+        skill, [*prior, evaluation.sample(skill, current, verdict)], len(rows)
+    )
+    compiled = None
+    if outcome.status:
+        if not set_phase(job, lease, "report"):
+            return
+        compiled = report.compile_report(skill, attempt, outcome, rows)
+    with get_pool().connection() as db, db.transaction():
+        if not lock_worker(db, job, lease):
+            return
+        db.execute(
+            "INSERT INTO writing_v2_sample_results(submission_id,decision) VALUES (%s,%s)",
+            (job["id"], Jsonb(verdict)),
+        )
+        for observation in verdict["rating"]["competencies"]:
+            cid = observation["competency_id"]
+            db.execute(
+                """INSERT INTO writing_v2_evidence
+                   (submission_id,attempt_id,competency_id,dimension,observation,source_operation)
+                   VALUES (%s,%s,%s,%s,%s,%s)""",
+                (
+                    job["id"],
+                    attempt["id"],
+                    cid,
+                    skill.competencies[cid]["dimension"],
+                    Jsonb(observation),
+                    verdict["sources"].get(cid, "evaluate"),
+                ),
+            )
+        db.execute(
+            """UPDATE writing_v2_jobs SET state='done',lease=NULL,lease_until=NULL,updated_at=now()
+               WHERE submission_id=%s""",
+            (job["id"],),
+        )
+        if compiled:
+            final_report(db, attempt, compiled)
+        else:
+            db.execute(
+                """UPDATE writing_v2_attempts SET state='awaiting_task',route=%s,error_code=NULL
+                   WHERE id=%s""",
+                (Jsonb(outcome.route()), attempt["id"]),
+            )
+
+
+def fail(job, lease, code, error):
+    with get_pool().connection() as db, db.transaction():
+        if not lock_worker(db, job, lease):
+            return
+        db.execute(
+            """UPDATE writing_v2_jobs SET state='failed',lease=NULL,lease_until=NULL,error_code=%s,
+               updated_at=now() WHERE submission_id=%s""",
+            (code, job["id"]),
+        )
+        db.execute(
+            "UPDATE writing_v2_attempts SET state='evaluation_failed',error_code=%s WHERE id=%s",
+            (error, job["attempt_id"]),
+        )
+
+
+def process_once():
+    with get_pool().connection() as db:
+        claimed = claim(db)
+    if not claimed:
+        return
+    job, attempt, lease = claimed
+    try:
+        work(job, attempt, lease)
+    except SkillError:
+        fail(job, lease, "configuration", "writing_configuration_unavailable")
+    except provider.ProviderError as exc:
+        fail(
+            job,
+            lease,
+            exc.code,
+            "writing_configuration_unavailable"
+            if exc.code == "configuration"
+            else "writing_evaluation_unavailable",
+        )
+    except Exception as exc:
+        LOG.error("Writing job interrupted error_type=%s", type(exc).__name__)
+        fail(job, lease, "interrupted", "writing_evaluation_unavailable")
+
+
+async def worker(stop):
+    while not stop.is_set():
+        try:
+            await asyncio.to_thread(process_once)
+        except Exception as exc:
+            LOG.warning("Writing queue unavailable error_type=%s", type(exc).__name__)
+        try:
+            await asyncio.wait_for(stop.wait(), timeout=1.2)
+        except TimeoutError:
+            pass

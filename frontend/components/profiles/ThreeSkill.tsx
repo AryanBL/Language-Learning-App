@@ -10,11 +10,12 @@ import { skills, type Interface } from "@/lib/profiles";
 import Diagnostics from "./Diagnostics";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
+import WritingDiagnostic from "./writing/WritingDiagnostic";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
 type Row = { id: string; created_at: string; completed_at: string | null; abandoned_at: string | null; overall: string | null };
 type Session = Row & {
-  attempts: { id: string; state: string; skill: Skill }[];
+  attempts: { id: string; state: string; skill: Skill; writing_v2?: boolean }[];
   result: { overall: string | null; status: string; policy_version: string; fixture: boolean;
     strengths: Skill[]; weaknesses: Skill[]; priorities: Skill[];
     skills: Record<Skill, { level: string | null; status: string; rubric_version: string }>;
@@ -61,6 +62,16 @@ export default function ThreeSkill({ profile, locale, onReport }: {
     finally { setBusy(false); }
   }
 
+  async function updateSection(previous: Session, id: string) {
+    const updated = await api<Session>(`/api/diagnostics/${previous.id}`);
+    setSession(updated);
+    if (!updated.completed_at && updated.attempts.find(step => step.id === id)?.state === "complete") {
+      setSelected(null);
+    }
+    if (!previous.completed_at && updated.completed_at) onReport();
+    if (updated.completed_at) setRows(await api<Row[]>(path));
+  }
+
   async function start() {
     try {
       return await api<Session>(path, { method: "POST", body: JSON.stringify({ request_id: crypto.randomUUID() }) });
@@ -76,6 +87,7 @@ export default function ThreeSkill({ profile, locale, onReport }: {
   const next = session?.abandoned_at ? undefined : session?.attempts.find(attempt => attempt.state !== "complete");
   const current = session?.attempts.find(attempt => attempt.skill === selected) ?? next;
   const result = session?.result;
+  const usesWritingV2 = session?.attempts.some(step => step.writing_v2);
   const open = rows.find(row => !row.completed_at && !row.abandoned_at);
   const latest = rows.find(row => row.completed_at);
   const reviewed = !!(session?.completed_at || session?.abandoned_at);
@@ -177,7 +189,8 @@ export default function ThreeSkill({ profile, locale, onReport }: {
         <BandScale level={result.overall} label={local("CEFR bands", "سطوح CEFR")} />
         <p>{local("This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.",
           "این تعیین سطح آموزشیِ اولیه بر اساس CEFR است. مهارت گفتن هنوز ارزیابی نشده است.")}</p>
-        <p>{local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
+        <p>{usesWritingV2 ? local("Reading, listening and adaptive writing samples provide a limited basis for study planning.",
+          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
           "پنج تکلیف برای هر مهارت پوشش محدودی فراهم می‌کند. از این برآورد برای برنامه‌ریزی مطالعه استفاده کنید. گواهی به ارزیابی جداگانه نیاز دارد.")}</p>
         {!result.overall && <p>{local("A provisional placement requires supported estimates in all three skills.",
           "برای تعیین سطح اولیه، شواهد کافی در هر سه مهارت لازم است.")}</p>}
@@ -191,17 +204,13 @@ export default function ThreeSkill({ profile, locale, onReport }: {
         {session.completed_at && <small>{local("Policy", "سیاست")} <bdi>{result.policy_version}</bdi> ·
           {" "}{local("Rubric", "روبریک")} <bdi>{[...new Set(Object.values(result.skills).map(skill => skill.rubric_version))].join(" · ")}</bdi></small>}
       </div>}
-      {current && <Diagnostics key={current.id} profile={profile} locale={locale}
-        attemptId={current.id} readOnly={!!session.abandoned_at}
-        outcome={reviewed ? result.skills[current.skill] : undefined} onUpdate={async () => {
-          const updated = await api<Session>(`/api/diagnostics/${session.id}`);
-          setSession(updated);
-          if (!updated.completed_at && updated.attempts.find(step => step.id === current.id)?.state === "complete") {
-            setSelected(null);
-          }
-          if (!session.completed_at && updated.completed_at) onReport();
-          if (updated.completed_at) setRows(await api<Row[]>(path));
-        }}/>}
+      {current && (current.writing_v2
+        ? <WritingDiagnostic key={current.id} profile={profile} locale={locale} attemptId={current.id}
+            combined reviewed={reviewed} readOnly={!!session.abandoned_at}
+            onUpdate={() => updateSection(session, current.id)} />
+        : <Diagnostics key={current.id} profile={profile} locale={locale} attemptId={current.id}
+            readOnly={!!session.abandoned_at} outcome={reviewed ? result.skills[current.skill] : undefined}
+            onUpdate={() => updateSection(session, current.id)} />)}
     </>}
   </section>;
 }

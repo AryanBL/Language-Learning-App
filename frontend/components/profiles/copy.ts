@@ -67,6 +67,8 @@ const evidenceStatuses: Record<string, readonly [string, string]> = {
   conflicting_evidence: ["Conflicting evidence", "شواهد ناسازگار"],
   below_a1: ["A1 evidence not demonstrated", "شواهد سطح A1 کافی نبود"],
   insufficient_evidence: ["Insufficient evidence", "شواهد ناکافی"],
+  inconclusive: ["Inconclusive", "نتیجهٔ نامشخص"],
+  provisional: ["Provisional evidence", "شواهد اولیه"],
 };
 
 export function evidenceLabel(status: string, level: string | null, locale: Interface) {

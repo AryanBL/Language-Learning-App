@@ -406,7 +406,9 @@ def test_upgrade_from_005_preserves_existing_diagnostic_evidence(database, tmp_p
             "SELECT profile_id,diagnostic_id FROM assessment_attempts WHERE id=%s",
             (attempt,),
         ).fetchone() == {"profile_id": profile_id, "diagnostic_id": None}
-        assert db.execute("SELECT count(*) AS n FROM schema_migrations").fetchone()["n"] == 7
+        assert [
+            row["name"] for row in db.execute("SELECT name FROM schema_migrations ORDER BY name")
+        ] == [f.name for f in sorted(FILES.glob("*.sql"))]
 
 
 def test_listening_independent_review_hides_key(monkeypatch):

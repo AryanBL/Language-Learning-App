@@ -5,6 +5,7 @@ import LearnerWorkspace from "@/components/profiles/LearnerWorkspace";
 import { API } from "@/lib/api";
 import type { Workspace } from "@/lib/profiles";
 import "./workspace.css";
+import "@/components/profiles/writing/writing.css";
 
 function WorkspaceUnavailable() {
   return <main className="center-card">

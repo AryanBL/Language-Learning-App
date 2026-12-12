@@ -18,6 +18,10 @@ from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
 from app.assessment import provider
+from app.assessment.writing import evaluation as writing_evaluation
+from app.assessment.writing import fixtures as writing_fixtures
+from app.assessment.writing.skill import AI_OPERATIONS
+from app.assessment.writing.skill import bundle as writing_bundle
 from app.auth import service as auth
 from app.config import get_settings
 from app.main import app
@@ -39,6 +43,19 @@ def server():
             raise provider.ProviderError("timeout")
         return original(op, ctx)
 
+    original_writing = writing_evaluation.evaluate
+    release = os.getenv("BROWSER_WRITING_RELEASE")
+
+    def writing_evaluate(*args):
+        if release and not Path(release).with_suffix(".used").exists():
+            for _ in range(400):
+                if Path(release).exists():
+                    Path(release).with_suffix(".used").touch()
+                    break
+                time.sleep(0.05)
+            raise provider.ProviderError("timeout")
+        return original_writing(*args)
+
     mailbox = Path(os.environ["BROWSER_MAILBOX"])
 
     def deliver(email, token):
@@ -49,6 +66,7 @@ def server():
 
     with (
         patch.object(provider, "request", request),
+        patch.object(writing_evaluation, "evaluate", writing_evaluate),
         patch.object(auth, "send_verification", deliver),
     ):
         uvicorn.run(
@@ -61,11 +79,17 @@ def server():
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="lingo-browser-") as workdir:
-        run(Path(workdir))
+    configured = os.getenv("BROWSER_WORKFLOWS")
+    journeys = (
+        [(configured, os.getenv("BROWSER_WRITING_V2") == "1")] if configured else
+        [("workflow.cjs,three_skill.cjs", False), ("writing_v2.cjs", True)]
+    )
+    for scripts, writing in journeys:
+        with tempfile.TemporaryDirectory(prefix="lingo-browser-") as workdir:
+            run(Path(workdir), scripts, writing)
 
 
-def run(workdir):
+def run(workdir, scripts, writing):
     schema = "browser_test_" + uuid4().hex
     test_url = os.environ["PROFILE_TEST_DATABASE_URL"]
     url = make_conninfo(test_url, options="-c search_path=" + schema)
@@ -82,17 +106,26 @@ def run(workdir):
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
         "APP_ENVIRONMENT": "test",
+        "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
     }
+    if writing:
+        env["BROWSER_WRITING_RELEASE"] = str(workdir / "writing-release")
     with psycopg.connect(test_url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
         processes = []
         try:
             migrate(url)
             with psycopg.connect(url, autocommit=True, row_factory=dict_row) as db:
+                if writing:
+                    skill = writing_bundle()
+                    config = skill.snapshot(
+                        "fixture", dict.fromkeys(AI_OPERATIONS, "writing-fixture-1")
+                    )
+                    writing_fixtures.seed(db, skill, config)
                 with patch.object(auth, "send_verification") as mailbox:
                     auth.register(db, "browser@example.org", env["BROWSER_PASSWORD"])
                 auth.verify(db, mailbox.call_args.args[1])
@@ -137,7 +170,6 @@ def run(workdir):
                     time.sleep(0.25)
                 else:
                     raise RuntimeError("Test service unavailable")
-            scripts = os.getenv("BROWSER_WORKFLOWS", "workflow.cjs,three_skill.cjs")
             for script in scripts.split(","):
                 subprocess.run(["node", str(Path(__file__).with_name(script))], env=env, check=True)
         finally:

@@ -7,6 +7,8 @@ import { api, ApiError } from "@/lib/api";
 import { skills, type Interface, type Language } from "@/lib/profiles";
 import { evidenceLabel } from "./copy";
 import ListeningPlayer from "./ListeningPlayer";
+import type { Availability } from "./writing/model";
+import WritingDiagnostic from "./writing/WritingDiagnostic";
 
 type Skill = "reading" | "writing" | "listening";
 type Summary = { id: string; skill: Skill; state: string; result_level: string | null; created_at: string };
@@ -28,6 +30,9 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const heading = useId();
   const fa = locale === "fa";
   const label = (english: string, persian: string) => fa ? persian : english;
+  const [writing, setWriting] = useState<Availability | null>(null);
+  const [showWriting, setShowWriting] = useState(false);
+  const [writingReport, setWritingReport] = useState<string | null>(null);
   const [list, setList] = useState<Summary[]>([]);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [busy, setBusy] = useState(true);
@@ -41,16 +46,18 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     let live = true;
     async function restore() {
       try {
-        const rows = attemptId ? [] : await api<Summary[]>(path);
+        const [rows, available] = attemptId ? [[], null] : await Promise.all([
+          api<Summary[]>(path), api<Availability>(`/api/profiles/${profile}/writing-v2`),
+        ]);
         const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete") ?? rows[0];
         const saved = first ? await api<Attempt>("/api/attempts/" + first.id) : null;
-        if (live) { setList(rows); setAttempt(saved); setError(false); }
+        if (live) { setList(rows); setAttempt(saved); setWriting(available); setError(false); }
       } catch { if (live) setError(true); }
       finally { if (live) setBusy(false); }
     }
     void restore();
     return () => { live = false; };
-  }, [attemptId, path, reload]);
+  }, [attemptId, path, profile, reload]);
 
   async function act(request: () => Promise<Attempt>, advance = true) {
     if (acting.current) return;
@@ -104,14 +111,44 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const verdict = (v: string) => v === "meets" ? label("Demonstrated", "نشان داده شد") :
     v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
   const review = attempt?.history.filter(h => h.verdict !== null) ?? [];
+  if (showWriting && writing) return <>
+    <div className="profile-actions">
+      <button className="secondary" onClick={() => {
+        setShowWriting(false);
+        setWritingReport(null);
+        setReload(x => x + 1);
+      }}>
+        {label("Back to skill diagnostics", "بازگشت به ارزیابی مهارت‌ها")}
+      </button>
+      {writing.history.length > 1 && <label className="profile-fields">
+        {label("Writing history", "تاریخچهٔ نوشتن")}
+        <select value={writingReport ?? writing.latest ?? ""} onChange={(event) => {
+          setWritingReport(event.target.value);
+        }}>
+          {writing.history.map(item => <option key={item.id} value={item.id}>
+            {new Date(item.created_at).toLocaleString(locale)} · {item.archived
+              ? label("Archived", "بایگانی‌شده") : item.complete
+                ? label("Writing report", "گزارش نوشتن") : label("In progress", "در حال انجام")}
+          </option>)}
+        </select>
+      </label>}
+    </div>
+    <WritingDiagnostic key={writingReport ?? writing.latest ?? "new"} profile={profile} locale={locale}
+      attemptId={writingReport ?? writing.latest ?? undefined} canStart={writing.enabled} />
+  </>;
   return <section className={attemptId ? "diagnostic skill-step" : "workspace-card diagnostic"}
     aria-labelledby={heading} aria-busy={busy}>
     <h2 id={heading}>{attemptId && attempt ? name(attempt.skill) : label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
     {!attemptId && <div className="profile-actions">
       {(["reading", "writing"] as const).map(skill => <button key={skill} disabled={busy}
-        onClick={() => act(() => openSkill(skill))}>
+        onClick={() => {
+          if (skill === "writing" && writing?.enabled) setShowWriting(true);
+          else { setShowWriting(false); void act(() => openSkill(skill)); }
+        }}>
         {name(skill)}
       </button>)}
+      {!writing?.enabled && writing?.latest && <button className="secondary" disabled={busy}
+        onClick={() => setShowWriting(true)}>{label("Saved writing diagnostic", "ارزیابی نوشتن ذخیره‌شده")}</button>}
     </div>}
     {!!list.length && <label className="profile-fields">{label("Saved attempts", "ارزیابی‌های ذخیره‌شده")}
       <select value={attempt?.id ?? ""} disabled={busy} onChange={event => {

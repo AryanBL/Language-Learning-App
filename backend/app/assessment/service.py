@@ -6,6 +6,7 @@ from psycopg.types.json import Jsonb
 from app.assessment import audio, diagnostics, listening, policy, provider
 from app.assessment.contracts import LISTENING_RUBRIC, ChoiceTask, Evaluation
 from app.assessment.repository import evidence, owned
+from app.assessment.writing import repository as writing
 from app.db import get_pool
 from app.profiles.service import owned_profile
 
@@ -34,6 +35,8 @@ def start(db, owner, profile, body):
         ).fetchone()
         if active:
             raise HTTPException(409, "An open attempt already exists for this skill")
+        if body.skill == "writing" and writing.enabled():
+            raise HTTPException(409, "Start Writing V2 for this profile")
         attempt = uuid4()
         db.execute(
             """INSERT INTO assessment_attempts

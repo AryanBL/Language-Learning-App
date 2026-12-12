@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.assessment import diagnostics, listening, repository, service
 from app.assessment.contracts import Band, Contract, Start, Submission
-from app.assessment.views import Attempt, Summary
+from app.assessment.views import Attempt, CombinedSummary, Summary
 from app.db import get_pool
 from app.profiles.router import DB, Learner
 
@@ -74,7 +74,7 @@ class ReportRevision(BaseModel):
 
 
 class DiagnosticDetail(DiagnosticSummary):
-    attempts: list[Summary]
+    attempts: list[CombinedSummary]
     result: diagnostics.Placement
     revisions: list[ReportRevision]
 

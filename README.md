@@ -33,13 +33,15 @@ SMTP_PORT=11025 .venv/bin/python -m uvicorn app.main:app --reload
 
 For a local production frontend build, run `npm run build` then `npm run start -- -H 127.0.0.1` from `frontend`. The build embeds `NEXT_PUBLIC_API_URL`. Compose publishes the development ports on loopback. A remote private environment needs its own HTTPS, authenticated SMTP and storage configuration. Check `GET /health` for process liveness and `GET /health/ready` for database readiness.
 
+For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing-diagnostics-v2.md) for no-key setup, learner flows, bank operations, testing and calibration.
+
 ## Persistence and migrations
 
 Synchronous FastAPI routes borrow Psycopg 3 connections. Bind all values using `%s` or named placeholders and pass parameters separately. Explicit SQL shows the ownership predicates, joins, constraints, locks and conflict handling where they matter. Use a short `with db.transaction()` around each group of related writes. A raised exception rolls back the group. PostgreSQL-specific SQL makes support for a second database a separate engineering decision.
 
 Append a new numbered SQL file in `backend/migrations`. Run the migration command from `backend`. It takes a transaction-level advisory lock, validates the ordered history and SHA-256 digests, then commits the batch atomically. Keep deployed files immutable. Back up the target before deployment and rehearse an upgrade on a copy. The migrator needs schema creation privileges to verify a legacy catalog in a private reference schema.
 
-Fresh installations apply all seven files. Installations at either known historical revision undergo a catalog comparison of columns, defaults, constraints and indexes before adoption. Unexpected history or schema differences stop the transaction. Existing unsupported profiles keep their original UUID, language codes and plan. Active queries exclude them. A partial unique index allows a new supported profile without repurposing the archived identity. The six historical application tables and pre-existing login data survive adoption. The migration history for new deployments lives in `schema_migrations`. Migrations 006–007 append diagnostic groups, listening recordings and play grants, versioned reports, roadmaps and daily practice.
+Fresh installations apply all eight files. Installations at either known historical revision undergo a catalog comparison of columns, defaults, constraints and indexes before adoption. Unexpected history or schema differences stop the transaction. Existing unsupported profiles keep their original UUID, language codes and plan. Active queries exclude them. A partial unique index allows a new supported profile without repurposing the archived identity. The six historical application tables and pre-existing login data survive adoption. The migration history for new deployments lives in `schema_migrations`. Migrations 006–007 append diagnostic groups, listening recordings and play grants, versioned reports, roadmaps and daily practice.
 
 ## Verification
 

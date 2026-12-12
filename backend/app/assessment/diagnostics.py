@@ -7,6 +7,7 @@ from psycopg.types.json import Jsonb
 
 from app.assessment.contracts import BANDS, LISTENING_RUBRIC, Band, Contract
 from app.assessment.repository import evidence
+from app.assessment.writing import repository as writing
 from app.profiles.service import owned_profile
 
 SKILLS = ("reading", "writing", "listening")
@@ -55,6 +56,24 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
     for attempt in attempts:
+        if attempt.get("writing_v2"):
+            stored = db.execute(
+                "SELECT public FROM writing_v2_reports WHERE attempt_id=%s", (attempt["id"],),
+            ).fetchone() if review_available else None
+            result = stored["public"] if stored else None
+            status = (
+                ("technical_failure" if result["reason"] == "technical_failure" else
+                 "conflicting_evidence" if result["reason"] in
+                 ("unresolved_disagreement", "cross_task_conflict") else result["status"])
+                if result else "technical_failure" if attempt.get("error_code") else "incomplete"
+            )
+            skills["writing"] = SkillReport(
+                attempt_id=str(attempt["id"]), level=result["level"] if result else None,
+                status=status, rubric_version=attempt["rubric_version"],
+                diverse_evidence=status == "supported", evidence=[],
+            )
+            fixture |= bool(result and result["fixture"])
+            continue
         history = evidence(db, attempt["id"]) if review_available else []
         passes = [BANDS.index(item["band"]) for item in history if item["verdict"] == "meets"]
         fails = [BANDS.index(item["band"]) for item in history if item["verdict"] == "below"]
@@ -113,6 +132,12 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     covered = all(skills[skill].status == "supported" for skill in SKILLS)
     lowest = priority(order[0])
     highest = priority(order[-1])
+    writing_v2 = any(a.get("writing_v2") for a in attempts)
+    weaknesses = [s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)]
+    if writing_v2:
+        # Operational or evidence gaps do not establish an area of weakness.
+        weaknesses = [s for s in weaknesses
+                      if skills[s].status in ("supported", "below_a1")]
     return Placement(
         language=attempts[0]["language"],
         speaking="unassessed",
@@ -122,18 +147,33 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         skills=skills,
         priorities=order if review_available else [],
         strengths=[s for s in order if priority(s) == highest and highest >= 0],
-        weaknesses=[s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)],
-        limitations=LIMITATIONS,
+        weaknesses=weaknesses,
+        limitations=[
+            NOTICE, "The writing pilot uses an adaptive sample. Reading and listening use five "
+            "tasks each. The estimates require calibration with representative learners.",
+        ] if writing_v2 else LIMITATIONS,
         fixture=fixture,
     )
 
 
 def children(db, diagnostic):
     return db.execute(
-        """SELECT id,skill,state,language,rubric_version,result_level,created_at
-        FROM assessment_attempts WHERE diagnostic_id=%s ORDER BY array_position(
-          ARRAY['reading','writing','listening'],skill)""",
-        (diagnostic,),
+        """SELECT * FROM (
+             SELECT id,skill,state,language,rubric_version,result_level,created_at,
+                    false AS writing_v2,NULL::text AS error_code
+             FROM assessment_attempts WHERE diagnostic_id=%s
+             UNION ALL
+             SELECT w.id,'writing',CASE w.state
+                 WHEN 'awaiting_task' THEN CASE WHEN w.error_code IS NULL
+                     THEN 'generating' ELSE 'generation_failed' END
+                 WHEN 'draft' THEN 'awaiting_answer' WHEN 'queued' THEN 'evaluating'
+                 ELSE w.state END,
+                 w.language,w.config->'versions'->>'analytic_rubric',r.public->>'level',
+                 w.created_at,true,w.error_code
+             FROM writing_v2_attempts w LEFT JOIN writing_v2_reports r ON r.attempt_id=w.id
+             WHERE w.diagnostic_id=%s
+           ) steps ORDER BY array_position(ARRAY['reading','writing','listening'],skill)""",
+        (diagnostic, diagnostic),
     ).fetchall()
 
 
@@ -182,6 +222,10 @@ def start(db, owner, profile, request_id):
             (diagnostic, profile, request_id),
         )
         for skill in SKILLS:
+            if skill == "writing" and writing.enabled():
+                writing.create(db, profile, uuid4(), p.learning_language, p.support_language,
+                               diagnostic)
+                continue
             db.execute(
                 """INSERT INTO assessment_attempts
                    (id,profile_id,request_id,skill,language,support_language,rubric_version,state,

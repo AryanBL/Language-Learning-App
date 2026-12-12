@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import uuid
 from contextlib import asynccontextmanager
@@ -10,6 +11,8 @@ from psycopg import OperationalError
 from psycopg_pool import PoolTimeout
 
 from app.assessment.router import router as assessment_router
+from app.assessment.writing.router import router as writing_router
+from app.assessment.writing.service import worker as writing_worker
 from app.auth.router import router
 from app.config import get_settings
 from app.db import get_pool
@@ -25,9 +28,13 @@ settings = get_settings()
 async def lifespan(app):
     pool = get_pool()
     pool.open()
+    stop = asyncio.Event()
+    writing = asyncio.create_task(writing_worker(stop))
     try:
         yield
     finally:
+        stop.set()
+        await writing
         pool.close()
         get_pool.cache_clear()
 
@@ -71,6 +78,7 @@ async def browser_safety(request: Request, call_next):
 app.include_router(router)
 app.include_router(profiles_router)
 app.include_router(assessment_router)
+app.include_router(writing_router)
 app.include_router(learning_router)
 
 

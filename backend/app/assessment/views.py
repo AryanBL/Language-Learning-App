@@ -24,6 +24,10 @@ class Summary(BaseModel):
     created_at: datetime
 
 
+class CombinedSummary(Summary):
+    writing_v2: bool = False
+
+
 class Task(BaseModel):
     id: UUID
     ordinal: int

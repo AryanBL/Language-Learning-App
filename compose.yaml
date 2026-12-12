@@ -25,6 +25,9 @@ services:
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
+      WRITING_DIAGNOSTIC_V2_ENABLED: ${WRITING_DIAGNOSTIC_V2_ENABLED:-false}
+      WRITING_V2_REVIEW_MODEL: ${WRITING_V2_REVIEW_MODEL:-}
+      WRITING_V2_SECOND_MODEL: ${WRITING_V2_SECOND_MODEL:-}
       OPENAI_AUDIO_MODEL: ${OPENAI_AUDIO_MODEL:-gpt-realtime-2.1-mini}
       OPENAI_AUDIO_VOICE: ${OPENAI_AUDIO_VOICE:-marin}
       AUDIO_DIRECTORY: /srv/private-audio

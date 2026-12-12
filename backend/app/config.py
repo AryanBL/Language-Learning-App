@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     app_environment: Literal["development", "test", "production"] = "production"
     ai_provider: Literal["openai", "fixture"] = "openai"
     openai_model: str = ""
+    writing_diagnostic_v2_enabled: bool = False
+    writing_v2_review_model: str = ""
+    writing_v2_second_model: str = ""
     openai_api_key: SecretStr | None = None
     openai_audio_model: str = "gpt-realtime-2.1-mini"
     openai_audio_voice: str = "marin"
