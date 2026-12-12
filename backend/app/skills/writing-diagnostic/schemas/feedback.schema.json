@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/feedback.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "attempt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "support_language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "competency_id": {
+            "$ref": "common.schema.json#/$defs/competency"
+          },
+          "verified_evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "competency_id",
+          "verified_evidence_ids",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 3
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "competency_id": {
+            "$ref": "common.schema.json#/$defs/competency"
+          },
+          "verified_evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "exercise": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "competency_id",
+          "verified_evidence_ids",
+          "text",
+          "exercise"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 3
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 700
+      },
+      "minItems": 0,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "schema_version",
+    "attempt_id",
+    "support_language",
+    "strengths",
+    "priorities",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/task-review.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "review_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "revision_required",
+        "rejected"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "level_alignment": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "clarity": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "authenticity": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "response_fit": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "fairness": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "accessibility": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "ambiguity": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "usefulness": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "scaffolding": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "other_skill_load": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "blueprint": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "privacy_integrity": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        }
+      },
+      "required": [
+        "level_alignment",
+        "clarity",
+        "authenticity",
+        "difficulty",
+        "coverage",
+        "response_fit",
+        "fairness",
+        "accessibility",
+        "topic",
+        "language",
+        "ambiguity",
+        "usefulness",
+        "scaffolding",
+        "other_skill_load",
+        "blueprint",
+        "privacy_integrity"
+      ],
+      "additionalProperties": false
+    },
+    "observed_level": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/level"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_competencies": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/competency"
+      },
+      "minItems": 0,
+      "maxItems": 13
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "check": {
+            "type": "string",
+            "enum": [
+              "level_alignment",
+              "clarity",
+              "authenticity",
+              "difficulty",
+              "coverage",
+              "response_fit",
+              "fairness",
+              "accessibility",
+              "topic",
+              "language",
+              "ambiguity",
+              "usefulness",
+              "scaffolding",
+              "other_skill_load",
+              "blueprint",
+              "privacy_integrity"
+            ]
+          },
+          "public_path": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major",
+              "blocking"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "recommended_correction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "id",
+          "check",
+          "public_path",
+          "severity",
+          "explanation",
+          "recommended_correction"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "revision_id",
+    "review_id",
+    "decision",
+    "checks",
+    "observed_level",
+    "observed_competencies",
+    "findings"
+  ],
+  "additionalProperties": false
+}

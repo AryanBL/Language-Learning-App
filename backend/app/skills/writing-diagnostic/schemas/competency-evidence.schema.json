@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/competency-evidence.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "competency_id": {
+      "$ref": "common.schema.json#/$defs/competency"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "demonstrated",
+        "not_demonstrated",
+        "not_elicited",
+        "insufficient"
+      ]
+    },
+    "sufficiency": {
+      "$ref": "common.schema.json#/$defs/sufficiency"
+    },
+    "demonstrated_level": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/level"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "performance": {
+      "$ref": "common.schema.json#/$defs/performance"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "anchors": {
+            "$ref": "common.schema.json#/$defs/anchors"
+          }
+        },
+        "required": [
+          "feature",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "isolated",
+              "recurring",
+              "systematic",
+              "not_applicable"
+            ]
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "none",
+              "partial",
+              "substantial"
+            ]
+          },
+          "anchors": {
+            "$ref": "common.schema.json#/$defs/anchors"
+          }
+        },
+        "required": [
+          "feature",
+          "frequency",
+          "impact",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "limitation_codes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/limitation_code"
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700
+    }
+  },
+  "required": [
+    "schema_version",
+    "competency_id",
+    "status",
+    "sufficiency",
+    "demonstrated_level",
+    "performance",
+    "strengths",
+    "weaknesses",
+    "limitation_codes",
+    "justification"
+  ],
+  "additionalProperties": false
+}

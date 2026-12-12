@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/refinement.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "previous_revision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "review_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "new_revision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "revised",
+        "cannot_repair"
+      ]
+    },
+    "revised_task": {
+      "anyOf": [
+        {
+          "$ref": "generated-task.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "addressed",
+              "cannot_address"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "finding_id",
+          "outcome",
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "previous_revision_id",
+    "review_id",
+    "new_revision_id",
+    "status",
+    "revised_task",
+    "changes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/public-task.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 280
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "linear_data"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "response_length_guidance": {
+      "$ref": "common.schema.json#/$defs/word_guidance"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "revision_id",
+    "language",
+    "title",
+    "scenario",
+    "audience",
+    "purpose",
+    "instructions",
+    "materials",
+    "response_length_guidance"
+  ],
+  "additionalProperties": false
+}

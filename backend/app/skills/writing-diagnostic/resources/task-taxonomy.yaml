@@ -1,0 +1,109 @@
+version: 1.0.0
+# Opportunity lists describe typical elicitation. The actual independent review decides
+# whether a specific prompt affords the required competency at the intended demand.
+families:
+  - id: functional_message
+    levels: [A1, A2]
+    mode: interaction
+    genres: [note, message, simple form with a prose field]
+    competencies: [W01, W02, W03, W06, W07, W09, W10, W11, W12, W13]
+    use: Convey specific information, arrange a meeting, or make a routine request.
+    limit: Closed form fields and a list of copied details give little grammar or discourse evidence.
+  - id: personal_correspondence
+    levels: [A1, A2, B1, B2]
+    mode: interaction
+    genres: [personal letter, informal email, reply]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Exchange news, coordinate plans, explain a situation, or respond to a personal concern.
+    limit: Avoid idioms tied to particular communities as a required feature.
+  - id: institutional_correspondence
+    levels: [A2, B1, B2, C1, C2]
+    mode: interaction
+    genres: [service email, formal letter, stakeholder reply]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Request help, propose a solution, negotiate terms, or respond diplomatically to competing priorities.
+    limit: Supply institutional context and avoid scoring regional letter formulas or specialist procedure.
+  - id: description
+    levels: [A1, A2, B1, B2, C1, C2]
+    mode: production
+    genres: [caption with sentences, profile, guide entry, descriptive feature]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W13]
+    use: Make a person, place, process context, or experience intelligible and salient to an audience.
+    limit: Visual input must have a text equivalent. Advanced description needs a perspective or editorial purpose.
+  - id: narrative
+    levels: [A2, B1, B2, C1, C2]
+    mode: production
+    genres: [anecdote, account, short story]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W13]
+    use: Relate a sequence of events, explain consequences, or shape perspective for a reader.
+    limit: The setting can be fictional. Literary originality and factual autobiography carry no credit.
+  - id: explanation
+    levels: [A2, B1, B2, C1, C2]
+    mode: production
+    genres: [how-to, explainer, briefing]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W13]
+    use: Explain a reason, process, or relationship and adjust detail to audience needs.
+    limit: Supply any necessary facts and avoid technical recall.
+  - id: opinion
+    levels: [B1, B2, C1]
+    mode: production
+    genres: [forum post, opinion piece, short essay]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Take a position and support it for a defined audience.
+    limit: A bare preference only samples lower-demand language. The chosen stance carries no credit.
+  - id: argument
+    levels: [B2, C1, C2]
+    mode: production
+    genres: [argumentative essay, editorial, recommendation memo]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Develop a case, manage objections, and qualify conclusions or conditions.
+    limit: Avoid debate expertise, ideological alignment, and model essay formulas.
+  - id: problem_solution
+    levels: [B1, B2, C1, C2]
+    mode: production
+    genres: [proposal, recommendation, action memo]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Explain a problem and evaluate feasible responses to constraints.
+    limit: Feasibility follows from supplied facts and reasoning. Professional expertise carries no credit.
+  - id: comparison_evaluation
+    levels: [B1, B2, C1, C2]
+    mode: production
+    genres: [comparison, consumer guide, appraisal]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Compare options against explicit needs and justify a recommendation or qualified evaluation.
+    limit: Avoid mechanically listing features or requiring numerical calculations.
+  - id: report
+    levels: [B2, C1, C2]
+    mode: production
+    genres: [short report, executive brief]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Select and organize findings and implications for a decision-maker.
+    limit: Supply the facts. Limit rubric impact for one presentation convention to its communicative effect.
+  - id: review
+    levels: [A2, B1, B2, C1, C2]
+    mode: production
+    genres: [short recommendation, community review, critical review]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Describe an experience or item and offer a reasoned judgment for a reader.
+    limit: Fictional experience is valid. Advanced tasks need criteria or audience trade-offs beyond personal taste.
+  - id: source_based_writing
+    levels: [B1, B2, C1, C2]
+    mode: production
+    genres: [response to a notice, evidence-based recommendation, briefing]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Transform readily accessible supplied information for a new purpose or audience.
+    limit: Use brief literal input, explicit attribution when needed, and avoid rewarding copied text.
+  - id: information_synthesis
+    levels: [B2, C1, C2]
+    mode: production
+    genres: [synthesis brief, comparative recommendation]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13]
+    use: Reconcile or distinguish salient points from short inputs while preserving uncertainty.
+    limit: Sources must have low reading burden. Track source dependence and confirm via a source-light task.
+  - id: data_description
+    levels: [B2, C1, C2]
+    mode: production
+    genres: [trend summary, accessible table report]
+    competencies: [W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W13]
+    use: Select notable patterns, make direct comparisons, and distinguish observation from inference.
+    limit: Use small labeled data, stated units, and a linear text equivalent. Require no calculation or disciplinary inference.

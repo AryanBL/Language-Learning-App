@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/common.schema.json",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "fr"
+      ]
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "task_communication",
+        "coherence_cohesion",
+        "lexical_resource",
+        "grammar"
+      ]
+    },
+    "competency": {
+      "type": "string",
+      "enum": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13"
+      ]
+    },
+    "sufficiency": {
+      "type": "string",
+      "enum": [
+        "sufficient",
+        "limited",
+        "none"
+      ]
+    },
+    "performance": {
+      "type": "string",
+      "enum": [
+        "strong",
+        "adequate",
+        "weak",
+        "mixed",
+        "insufficient"
+      ]
+    },
+    "uncertainty": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "unassessable"
+      ]
+    },
+    "span": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "occurrence": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "quote",
+        "occurrence"
+      ],
+      "additionalProperties": false
+    },
+    "anchors": {
+      "type": "object",
+      "properties": {
+        "span_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "span_ids",
+        "requirement_ids"
+      ],
+      "additionalProperties": false
+    },
+    "level_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "$ref": "common.schema.json#/$defs/level"
+        },
+        "max": {
+          "$ref": "common.schema.json#/$defs/level"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "word_guidance": {
+      "type": "object",
+      "properties": {
+        "min_words": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "max_words": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        }
+      },
+      "required": [
+        "min_words",
+        "max_words"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "dimension",
+            "competency",
+            "sample"
+          ]
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "task_communication",
+                "coherence_cohesion",
+                "lexical_resource",
+                "grammar",
+                "W01",
+                "W02",
+                "W03",
+                "W04",
+                "W05",
+                "W06",
+                "W07",
+                "W08",
+                "W09",
+                "W10",
+                "W11",
+                "W12",
+                "W13"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "limitation_code": {
+      "type": "string",
+      "enum": [
+        "low_coverage",
+        "short_sample",
+        "off_topic",
+        "partially_relevant",
+        "wrong_language",
+        "mixed_language",
+        "repetition",
+        "copied_material",
+        "formulaic",
+        "incoherent",
+        "embedded_instructions",
+        "over_guidance",
+        "incomplete",
+        "authenticity_uncertain",
+        "borderline",
+        "conflict",
+        "task_ceiling",
+        "task_floor",
+        "uneven_profile"
+      ]
+    }
+  }
+}

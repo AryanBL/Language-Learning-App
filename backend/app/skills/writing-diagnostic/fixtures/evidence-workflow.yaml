@@ -1,0 +1,951 @@
+# Synthetic illustrative fixtures. These are not human-rated calibration data.
+synthetic: true
+cases:
+  - id: clear-a1
+    response: Hi Sam! I am at the library on Friday. Can we meet at four? I want to study with you.
+    evaluation:
+      schema_version: 1.0.0
+      evaluation_kind: primary
+      task_id: a1-en
+      revision_id: r1
+      response_id: response-1
+      evaluation_id: e1
+      language: en
+      rubric_version: 1.0.0
+      competency_version: 1.0.0
+      instructions_version: 1.0.0
+      response_status: usable
+      flags: []
+      sample_performance: adequate
+      sample_level: null
+      sample_sufficiency: limited
+      uncertainty: moderate
+      limitations:
+        - Simple language fulfils the purpose. The narrow task does not establish discourse breadth.
+      spans:
+        - id: s1
+          quote: at the library on Friday. Can we meet at four?
+          occurrence: null
+        - id: s2
+          quote: Can we meet at four? I want to study with you.
+          occurrence: null
+      dimensions:
+        - dimension_id: task_communication
+          demonstrated_level: A1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W01
+            - W02
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: The location, meeting time and study purpose are clear.
+        - dimension_id: coherence_cohesion
+          demonstrated_level: null
+          performance: insufficient
+          sufficiency: none
+          uncertainty: high
+          strength_competencies: []
+          weakness_competencies: []
+          anchors:
+            span_ids: []
+            requirement_ids: []
+          limitations:
+            - Broader evidence is needed.
+          justification: The natural sequence works locally, but this approved task has no dedicated discourse opportunity.
+        - dimension_id: lexical_resource
+          demonstrated_level: A1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W07
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: Basic words for place and time communicate relevant distinctions.
+        - dimension_id: grammar
+          demonstrated_level: A1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W09
+            - W10
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s2
+            requirement_ids: []
+          limitations: []
+          justification: The question and short statements express different practical moves.
+      competencies:
+        - schema_version: 1.0.0
+          competency_id: W01
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: A1
+          performance: adequate
+          strengths:
+            - feature: Gives a location and time.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids:
+                  - move-1
+                  - move-2
+          weaknesses: []
+          limitation_codes: []
+          justification: Gives a location and time.
+        - schema_version: 1.0.0
+          competency_id: W02
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: A1
+          performance: adequate
+          strengths:
+            - feature: The classmate can understand the purpose of the meeting.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids:
+                  - move-2
+                  - move-3
+          weaknesses: []
+          limitation_codes: []
+          justification: The classmate can understand the purpose of the meeting.
+        - schema_version: 1.0.0
+          competency_id: W07
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: A1
+          performance: adequate
+          strengths:
+            - feature: Uses basic place and time vocabulary intelligibly.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Uses basic place and time vocabulary intelligibly.
+        - schema_version: 1.0.0
+          competency_id: W09
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: A1
+          performance: adequate
+          strengths:
+            - feature: Uses a question and a statement to serve distinct purposes.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Uses a question and a statement to serve distinct purposes.
+        - schema_version: 1.0.0
+          competency_id: W10
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: A1
+          performance: adequate
+          strengths:
+            - feature: Controls basic word order in the question and statement.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Controls basic word order in the question and statement.
+  - id: empty
+    response: ''
+    evaluation:
+      schema_version: 1.0.0
+      evaluation_kind: primary
+      task_id: a1-en
+      revision_id: r1
+      response_id: response-empty
+      evaluation_id: e-empty
+      language: en
+      rubric_version: 1.0.0
+      competency_version: 1.0.0
+      instructions_version: 1.0.0
+      response_status: empty
+      flags: []
+      sample_performance: insufficient
+      sample_level: null
+      sample_sufficiency: none
+      uncertainty: high
+      limitations:
+        - No original text was submitted.
+      spans: []
+      dimensions:
+        - dimension_id: task_communication
+          demonstrated_level: null
+          performance: insufficient
+          sufficiency: none
+          uncertainty: high
+          strength_competencies: []
+          weakness_competencies: []
+          anchors:
+            span_ids: []
+            requirement_ids: []
+          limitations:
+            - Broader evidence is needed.
+          justification: The opportunity or original sample is too narrow for a level judgment.
+        - dimension_id: coherence_cohesion
+          demonstrated_level: null
+          performance: insufficient
+          sufficiency: none
+          uncertainty: high
+          strength_competencies: []
+          weakness_competencies: []
+          anchors:
+            span_ids: []
+            requirement_ids: []
+          limitations:
+            - Broader evidence is needed.
+          justification: The opportunity or original sample is too narrow for a level judgment.
+        - dimension_id: lexical_resource
+          demonstrated_level: null
+          performance: insufficient
+          sufficiency: none
+          uncertainty: high
+          strength_competencies: []
+          weakness_competencies: []
+          anchors:
+            span_ids: []
+            requirement_ids: []
+          limitations:
+            - Broader evidence is needed.
+          justification: The opportunity or original sample is too narrow for a level judgment.
+        - dimension_id: grammar
+          demonstrated_level: null
+          performance: insufficient
+          sufficiency: none
+          uncertainty: high
+          strength_competencies: []
+          weakness_competencies: []
+          anchors:
+            span_ids: []
+            requirement_ids: []
+          limitations:
+            - Broader evidence is needed.
+          justification: The opportunity or original sample is too narrow for a level judgment.
+      competencies:
+        - schema_version: 1.0.0
+          competency_id: W01
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+        - schema_version: 1.0.0
+          competency_id: W02
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+        - schema_version: 1.0.0
+          competency_id: W07
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+        - schema_version: 1.0.0
+          competency_id: W09
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+        - schema_version: 1.0.0
+          competency_id: W10
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+  - id: borderline
+    response: A late opening would help students since they can arrive after class. Saturday is more convenient for staff
+      who work evenings, but buses are infrequent. An evening trial is practical, provided the committee also asks who
+      cannot attend.
+    evaluation:
+      schema_version: 1.0.0
+      evaluation_kind: primary
+      task_id: b2-en
+      revision_id: r1
+      response_id: response-borderline
+      evaluation_id: e-primary
+      language: en
+      rubric_version: 1.0.0
+      competency_version: 1.0.0
+      instructions_version: 1.0.0
+      response_status: usable
+      flags:
+        - short_sample
+        - borderline
+        - uneven_profile
+      sample_performance: mixed
+      sample_level: null
+      sample_sufficiency: limited
+      uncertainty: high
+      limitations:
+        - The sample shows a stronger grammatical range signal than sustained development.
+      spans:
+        - id: s1
+          quote: Saturday is more convenient for staff who work evenings, but buses are infrequent.
+          occurrence: null
+        - id: s2
+          quote: An evening trial is practical, provided the committee also asks who cannot attend.
+          occurrence: null
+        - id: s3
+          quote: A late opening would help students since they can arrive after class.
+          occurrence: null
+      dimensions:
+        - dimension_id: task_communication
+          demonstrated_level: B1
+          performance: mixed
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W01
+            - W02
+            - W11
+          weakness_competencies:
+            - W03
+          anchors:
+            span_ids:
+              - s2
+            requirement_ids: []
+          limitations: []
+          justification: Purpose is clear but mitigation and comparative development are thin.
+        - dimension_id: coherence_cohesion
+          demonstrated_level: B1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W04
+            - W05
+            - W06
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: The contrast is clear, with little opportunity to test extended progression.
+        - dimension_id: lexical_resource
+          demonstrated_level: B1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W07
+            - W08
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: Ordinary choices distinguish time and access for different groups.
+        - dimension_id: grammar
+          demonstrated_level: B2
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W09
+            - W10
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+              - s2
+              - s3
+            requirement_ids: []
+          limitations: []
+          justification: The draft uses controlled contrast, cause and qualification about the practical choice.
+      competencies:
+        - schema_version: 1.0.0
+          competency_id: W01
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The comparison and recommendation are clear, but the drawback receives little attention.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The comparison and recommendation are clear, but the drawback receives little attention.
+        - schema_version: 1.0.0
+          competency_id: W02
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The committee can identify the proposed trial.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The committee can identify the proposed trial.
+        - schema_version: 1.0.0
+          competency_id: W03
+          status: insufficient
+          sufficiency: limited
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses:
+            - feature: The response mentions an access problem without developing a mitigation.
+              frequency: not_applicable
+              impact: partial
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids:
+                  - move-3
+          limitation_codes:
+            - low_coverage
+          justification: Short reasoning supplies a local comparison but little sustained development.
+        - schema_version: 1.0.0
+          competency_id: W04
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The text moves from comparison to a practical recommendation.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The text moves from comparison to a practical recommendation.
+        - schema_version: 1.0.0
+          competency_id: W05
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Transport and student availability serve as intelligible reasons.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Transport and student availability serve as intelligible reasons.
+        - schema_version: 1.0.0
+          competency_id: W06
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The contrast is locally clear.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The contrast is locally clear.
+        - schema_version: 1.0.0
+          competency_id: W07
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Vocabulary distinguishes several users and access constraints.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Vocabulary distinguishes several users and access constraints.
+        - schema_version: 1.0.0
+          competency_id: W08
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The description of frequency is accurate.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The description of frequency is accurate.
+        - schema_version: 1.0.0
+          competency_id: W09
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B2
+          performance: adequate
+          strengths:
+            - feature: The conditional construction limits the recommendation meaningfully.
+              anchors:
+                span_ids:
+                  - s1
+                  - s2
+                  - s3
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The conditional construction limits the recommendation meaningfully.
+        - schema_version: 1.0.0
+          competency_id: W10
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B2
+          performance: adequate
+          strengths:
+            - feature: Contrast, condition and reason clauses are controlled.
+              anchors:
+                span_ids:
+                  - s1
+                  - s2
+                  - s3
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Contrast, condition and reason clauses are controlled.
+        - schema_version: 1.0.0
+          competency_id: W11
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Neutral wording is appropriate for the committee.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Neutral wording is appropriate for the committee.
+        - schema_version: 1.0.0
+          competency_id: W13
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+    independent_evaluation:
+      schema_version: 1.0.0
+      evaluation_kind: independent
+      task_id: b2-en
+      revision_id: r1
+      response_id: response-borderline
+      evaluation_id: e-blind
+      language: en
+      rubric_version: 1.0.0
+      competency_version: 1.0.0
+      instructions_version: 1.0.0
+      response_status: usable
+      flags:
+        - short_sample
+        - borderline
+        - uneven_profile
+      sample_performance: mixed
+      sample_level: null
+      sample_sufficiency: limited
+      uncertainty: high
+      limitations:
+        - The sample shows a stronger grammatical range signal than sustained development.
+      spans:
+        - id: s1
+          quote: Saturday is more convenient for staff who work evenings, but buses are infrequent.
+          occurrence: null
+        - id: s2
+          quote: An evening trial is practical, provided the committee also asks who cannot attend.
+          occurrence: null
+        - id: s3
+          quote: A late opening would help students since they can arrive after class.
+          occurrence: null
+      dimensions:
+        - dimension_id: task_communication
+          demonstrated_level: B1
+          performance: mixed
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W01
+            - W02
+            - W11
+          weakness_competencies:
+            - W03
+          anchors:
+            span_ids:
+              - s2
+            requirement_ids: []
+          limitations: []
+          justification: Purpose is clear but mitigation and comparative development are thin.
+        - dimension_id: coherence_cohesion
+          demonstrated_level: B1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W04
+            - W05
+            - W06
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: The contrast is clear, with little opportunity to test extended progression.
+        - dimension_id: lexical_resource
+          demonstrated_level: B1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W07
+            - W08
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+            requirement_ids: []
+          limitations: []
+          justification: Ordinary choices distinguish time and access for different groups.
+        - dimension_id: grammar
+          demonstrated_level: B1
+          performance: adequate
+          sufficiency: sufficient
+          uncertainty: low
+          strength_competencies:
+            - W09
+            - W10
+          weakness_competencies: []
+          anchors:
+            span_ids:
+              - s1
+              - s2
+              - s3
+            requirement_ids: []
+          limitations: []
+          justification: The conditional is controlled but the sample gives limited evidence of B2 range.
+      competencies:
+        - schema_version: 1.0.0
+          competency_id: W01
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The comparison and recommendation are clear, but the drawback receives little attention.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The comparison and recommendation are clear, but the drawback receives little attention.
+        - schema_version: 1.0.0
+          competency_id: W02
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The committee can identify the proposed trial.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The committee can identify the proposed trial.
+        - schema_version: 1.0.0
+          competency_id: W03
+          status: insufficient
+          sufficiency: limited
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses:
+            - feature: The response mentions an access problem without developing a mitigation.
+              frequency: not_applicable
+              impact: partial
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids:
+                  - move-3
+          limitation_codes:
+            - low_coverage
+          justification: Short reasoning supplies a local comparison but little sustained development.
+        - schema_version: 1.0.0
+          competency_id: W04
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The text moves from comparison to a practical recommendation.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The text moves from comparison to a practical recommendation.
+        - schema_version: 1.0.0
+          competency_id: W05
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Transport and student availability serve as intelligible reasons.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Transport and student availability serve as intelligible reasons.
+        - schema_version: 1.0.0
+          competency_id: W06
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The contrast is locally clear.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The contrast is locally clear.
+        - schema_version: 1.0.0
+          competency_id: W07
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Vocabulary distinguishes several users and access constraints.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Vocabulary distinguishes several users and access constraints.
+        - schema_version: 1.0.0
+          competency_id: W08
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The description of frequency is accurate.
+              anchors:
+                span_ids:
+                  - s1
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The description of frequency is accurate.
+        - schema_version: 1.0.0
+          competency_id: W09
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: The conditional construction limits the recommendation meaningfully.
+              anchors:
+                span_ids:
+                  - s1
+                  - s2
+                  - s3
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The sample shows control across familiar clauses and gives limited evidence of breadth.
+        - schema_version: 1.0.0
+          competency_id: W10
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Contrast, condition and reason clauses are controlled.
+              anchors:
+                span_ids:
+                  - s1
+                  - s2
+                  - s3
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: The sample shows control across familiar clauses and gives limited evidence of breadth.
+        - schema_version: 1.0.0
+          competency_id: W11
+          status: demonstrated
+          sufficiency: sufficient
+          demonstrated_level: B1
+          performance: adequate
+          strengths:
+            - feature: Neutral wording is appropriate for the committee.
+              anchors:
+                span_ids:
+                  - s2
+                requirement_ids: []
+          weaknesses: []
+          limitation_codes: []
+          justification: Neutral wording is appropriate for the committee.
+        - schema_version: 1.0.0
+          competency_id: W13
+          status: insufficient
+          sufficiency: none
+          demonstrated_level: null
+          performance: insufficient
+          strengths: []
+          weaknesses: []
+          limitation_codes:
+            - low_coverage
+          justification: No usable original writing supports this competency.
+    adjudication:
+      schema_version: 1.0.0
+      task_id: b2-en
+      revision_id: r1
+      response_id: response-borderline
+      adjudication_id: adj-1
+      primary_evaluation_id: e-primary
+      independent_evaluation_id: e-blind
+      resolutions:
+        - scope:
+            kind: dimension
+            id: grammar
+          decision: collect_evidence
+          evidence:
+            - evaluation_id: e-primary
+              span_id: s2
+            - evaluation_id: e-blind
+              span_id: s2
+          requirement_ids:
+            - move-3
+          rationale: Both ratings see the useful conditional. A complementary task should test whether that control extends
+            to more relationships.
+    summary:
+      schema_version: 1.0.0
+      attempt_id: attempt-1
+      snapshot_id: snapshot-1
+      language: en
+      policy_version: 1.0.0
+      status: provisional
+      level: B1
+      plausible_range: null
+      uncertainty: high
+      assessment_complete: true
+      reason_codes:
+        - learner_stopped
+        - unresolved_disagreement
+        - missing_mandatory
+      uncovered_competencies:
+        - W03
+      unresolved_scopes:
+        - kind: dimension
+          id: grammar
+      dimension_profile:
+        task_communication:
+          level: B1
+          sufficiency: sufficient
+          performance: mixed
+        coherence_cohesion:
+          level: B1
+          sufficiency: sufficient
+          performance: adequate
+        lexical_resource:
+          level: B1
+          sufficiency: sufficient
+          performance: adequate
+        grammar:
+          level: null
+          sufficiency: limited
+          performance: contradictory
+      evidence:
+        - task_id: b2-en
+          revision_id: r1
+          evaluation_id: e-primary
+          adjudication_id: adj-1
+    feedback:
+      schema_version: 1.0.0
+      attempt_id: attempt-1
+      support_language: fr
+      strengths:
+        - competency_id: W05
+          verified_evidence_ids:
+            - e-primary-s1
+          text: Vous reliez clairement un horaire au problème des transports.
+      priorities:
+        - competency_id: W03
+          verified_evidence_ids:
+            - e-primary-s1
+          text: Développez une solution concrète pour les personnes qui ne peuvent pas venir.
+          exercise: Ajoutez une phrase qui précise qui pourrait agir, quand et comment.
+      limitations:
+        - Un nouvel exemple aiderait à préciser votre maîtrise des constructions grammaticales.

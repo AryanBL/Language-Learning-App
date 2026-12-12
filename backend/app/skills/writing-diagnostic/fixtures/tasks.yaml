@@ -1,0 +1,979 @@
+# Synthetic illustrative fixtures. These are not human-rated calibration data.
+synthetic: true
+examples:
+  a1-en:
+    blueprint: A1
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: a1-en
+        revision_id: r1
+        language: en
+        title: A note for a classmate
+        scenario: You want to meet a classmate before class. You can invent the details.
+        audience: A classmate
+        purpose: Arrange a meeting
+        instructions:
+          - Say where to meet.
+          - Say when to meet.
+          - Say what you want to do together.
+        materials: []
+        response_length_guidance:
+          min_words: 15
+          max_words: 35
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: a1-en
+        revision_id: r1
+        language: en
+        target_level: A1
+        skill_version: 1.0.0
+        blueprint_id: writing-a1
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: functional_message
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Say where to meet.
+          - id: move-2
+            kind: required
+            action: Say when to meet.
+          - id: move-3
+            kind: required
+            action: Say what you want to do together.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Addresses the specified moves with usable details.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes the purpose and practical implication clear to the reader.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses vocabulary suited to the distinctions the moves require.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-2
+              - move-3
+            expected_evidence: Uses patterns that express useful distinctions for the moves.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Controls the forms used for the moves.
+        expected_response: A brief original note identifies a place, time and activity with recognizable words and simple
+          forms.
+        difficulty_justification: Familiar details and very basic formulations are enough to arrange the meeting. No
+          reason, comparison or sustained discourse is necessary.
+        risk_notes: []
+    illustrative_response: Hi Sam! I am at the library on Friday. Can we meet at four? I want to study with you.
+  a2-fr:
+    blueprint: A2
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: a2-fr
+        revision_id: r1
+        language: fr
+        title: Changer un rendez-vous
+        scenario: Tu avais prévu de voir une amie demain. Tu dois changer le rendez-vous. Tu peux inventer les détails.
+        audience: Une amie
+        purpose: Trouver un nouveau moment
+        instructions:
+          - Explique simplement pourquoi tu ne peux pas venir.
+          - Propose un autre jour et une autre heure.
+          - Demande si cela convient à ton amie.
+        materials: []
+        response_length_guidance:
+          min_words: 35
+          max_words: 75
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: a2-fr
+        revision_id: r1
+        language: fr
+        target_level: A2
+        skill_version: 1.0.0
+        blueprint_id: writing-a2
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: personal_correspondence
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Explique simplement pourquoi tu ne peux pas venir.
+          - id: move-2
+            kind: required
+            action: Propose un autre jour et une autre heure.
+          - id: move-3
+            kind: required
+            action: Demande si cela convient à ton amie.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Réalise les actions demandées avec des détails utiles.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+            expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Maîtrise les formes employées dans les actions demandées.
+          - competency_id: W12
+            priority: supporting
+            requirement_ids:
+              - move-3
+            expected_evidence: Utilise une convention d’échange adaptée à la relation.
+        expected_response: Un bref message relie la raison du changement et la nouvelle proposition, avec une demande
+          compréhensible.
+        difficulty_justification: La coordination d'un rendez-vous demande des liens simples entre des éléments familiers
+          et une question adaptée à une proche.
+        risk_notes: []
+    illustrative_response: Salut Inès, je ne peux pas venir demain parce que je travaille jusque tard. Est-ce qu’on peut
+      se voir jeudi à six heures ? Je serai libre après mon cours. Dis-moi si ça te va. À bientôt !
+  b1-en:
+    blueprint: B1
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: b1-en
+        revision_id: r1
+        language: en
+        title: The first day of a community activity
+        scenario: A local newsletter invites short accounts from people who tried a new group activity. Your story can
+          be fictional.
+        audience: Neighborhood newsletter readers
+        purpose: Share an experience that helps someone preparing to join
+        instructions:
+          - Explain what you did and describe one difficulty.
+          - Explain how you dealt with the difficulty.
+          - Say what a new participant could do to prepare.
+        materials: []
+        response_length_guidance:
+          min_words: 75
+          max_words: 135
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: b1-en
+        revision_id: r1
+        language: en
+        target_level: B1
+        skill_version: 1.0.0
+        blueprint_id: writing-b1
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: narrative
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Explain what you did and describe one difficulty.
+          - id: move-2
+            kind: required
+            action: Explain how you dealt with the difficulty.
+          - id: move-3
+            kind: required
+            action: Say what a new participant could do to prepare.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Addresses the specified moves with usable details.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes the purpose and practical implication clear to the reader.
+          - competency_id: W03
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Expands a point with relevant support or qualifications.
+          - competency_id: W04
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Arranges points in a clear progression for the genre.
+          - competency_id: W05
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes logical relationships between points recoverable.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+            expected_evidence: Uses references and links that clarify relationships.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses vocabulary suited to the distinctions the moves require.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses patterns that express useful distinctions for the moves.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Controls the forms used for the moves.
+        expected_response: An intelligible narrative connects a difficulty and response to a realistic suggestion.
+        difficulty_justification: The writer sustains a connected account and supports a practical suggestion. The experience
+          and its causal links can be concrete and familiar.
+        risk_notes: []
+    illustrative_response: I joined a community garden last Saturday. I arrived with my gloves but I didn't know which
+      part of the garden belonged to our group. When I started digging near the gate, another volunteer explained that
+      this area was for flowers. She showed me the vegetable beds and asked me to help water them. After that I felt
+      less worried about asking questions. If you are new, ask for a short tour before you start. It will save you time
+      and you'll know who to ask for help.
+  b2-en:
+    blueprint: B2
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: b2-en
+        revision_id: r1
+        language: en
+        title: Choose a better opening time
+        scenario: A free study room can open later one evening a week or open earlier on Saturdays. Evening buses run
+          regularly. The Saturday bus runs only once an hour. The team is considering how to serve students and people
+          who work evenings.
+        audience: The study room committee
+        purpose: Recommend a schedule the committee can use
+        instructions:
+          - Compare the two options for different users.
+          - Recommend one option with reasons.
+          - Explain one drawback and a practical response.
+        materials: []
+        response_length_guidance:
+          min_words: 125
+          max_words: 210
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: b2-en
+        revision_id: r1
+        language: en
+        target_level: B2
+        skill_version: 1.0.0
+        blueprint_id: writing-b2
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: comparison_evaluation
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Compare the two options for different users.
+          - id: move-2
+            kind: required
+            action: Recommend one option with reasons.
+          - id: move-3
+            kind: required
+            action: Explain one drawback and a practical response.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Addresses the specified moves with usable details.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes the purpose and practical implication clear to the reader.
+          - competency_id: W03
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Expands a point with relevant support or qualifications.
+          - competency_id: W04
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Arranges points in a clear progression for the genre.
+          - competency_id: W05
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes logical relationships between points recoverable.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-3
+            expected_evidence: Uses references and links that clarify relationships.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses vocabulary suited to the distinctions the moves require.
+          - competency_id: W08
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Chooses words whose meanings fit the context.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-3
+            expected_evidence: Uses patterns that express useful distinctions for the moves.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Controls the forms used for the moves.
+          - competency_id: W11
+            priority: mandatory
+            requirement_ids:
+              - move-2
+              - move-3
+            expected_evidence: Uses a tone appropriate to the named reader.
+          - competency_id: W13
+            priority: supporting
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses written conventions that support readability.
+        expected_response: A reasoned comparison connects the schedule and transport to concrete user needs, reaches
+          a defensible decision and addresses a drawback.
+        difficulty_justification: The choice demands comparative explanation and organization. The constraints are explicit,
+          and the committee needs a recommendation it can act on.
+        risk_notes: []
+    illustrative_response: |-
+      The committee should try a late opening on Wednesdays. Students could study after class without having to leave just as they settle in, and regular buses mean that getting home need not depend on having a car.
+
+      Earlier Saturday opening would suit people who work evenings. It would also keep the room free at a time when some students have coursework to finish. However, an hourly bus makes an early Saturday slot a less practical option for anyone travelling from further away.
+
+      The evening option cannot serve everyone. To make the trial useful, I suggest collecting short comments from users and from people who cannot attend. If the room is busy on weekdays already, those comments would show whether opening earlier on Saturdays could reach a different group.
+  c1-fr:
+    blueprint: C1
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: c1-fr
+        revision_id: r1
+        language: fr
+        title: Répondre aux associations
+        scenario: Une maison de quartier partage une salle entre un atelier de musique et un groupe qui aide à faire
+          les devoirs. Les deux groupes viennent en semaine. La direction peut tester de nouveaux horaires, mais ne peut
+          pas aménager une autre salle pour le moment.
+        audience: Les deux responsables d'association
+        purpose: Proposer un essai et maintenir une relation constructive
+        instructions:
+          - Présentez les besoins des deux groupes sans les opposer inutilement.
+          - Justifiez un aménagement provisoire et ses conditions.
+          - Répondez à une objection plausible et expliquez comment l'essai sera réexaminé.
+        materials: []
+        response_length_guidance:
+          min_words: 175
+          max_words: 270
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: c1-fr
+        revision_id: r1
+        language: fr
+        target_level: C1
+        skill_version: 1.0.0
+        blueprint_id: writing-c1
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: institutional_correspondence
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Présentez les besoins des deux groupes sans les opposer inutilement.
+          - id: move-2
+            kind: required
+            action: Justifiez un aménagement provisoire et ses conditions.
+          - id: move-3
+            kind: required
+            action: Répondez à une objection plausible et expliquez comment l'essai sera réexaminé.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Réalise les actions demandées avec des détails utiles.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
+          - competency_id: W03
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Développe un point avec un appui ou une nuance pertinente.
+          - competency_id: W04
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Ordonne les points selon une progression adaptée au genre.
+          - competency_id: W05
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Rend compréhensibles les relations logiques entre les points.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
+          - competency_id: W08
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Choisit des mots dont le sens convient au contexte.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Maîtrise les formes employées dans les actions demandées.
+          - competency_id: W11
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Adopte un ton adapté au destinataire.
+          - competency_id: W12
+            priority: supporting
+            requirement_ids:
+              - move-1
+              - move-3
+            expected_evidence: Utilise une convention d’échange adaptée à la relation.
+        expected_response: Le courriel propose un compromis nuancé, tient compte d'une objection et prévoit des conditions
+          de réexamen dans un registre adapté.
+        difficulty_justification: Les attentes concurrentes nécessitent une hiérarchisation, des conditions et une formulation
+          diplomatique à partir d'une situation ordinaire.
+        risk_notes: []
+    illustrative_response: |-
+      Bonjour,
+
+      L'atelier de musique a besoin d'un créneau assez long pour installer les instruments, tandis que le groupe d'aide aux devoirs doit pouvoir accueillir les élèves à la sortie des cours, dans une salle calme. Ces deux contraintes sont réelles, même si elles ne se posent pas aux mêmes heures.
+
+      Je vous propose de réserver le premier créneau du mardi à l'aide aux devoirs et de laisser ensuite vingt minutes pour changer la disposition de la salle. L'atelier disposerait alors d'un créneau continu. Le jeudi, les horaires actuels seraient conservés le temps de l'essai. Cette organisation suppose que le dernier départ du mardi reste compatible avec les transports des participants.
+
+      Il se peut que certains musiciens ne puissent pas décaler leur arrivée. Dans ce cas, nous pourrions ouvrir le hall plus tôt pour leur permettre de se retrouver, sans y répéter. Je vous propose de tester cet aménagement pendant trois semaines, puis de faire le point sur les retards, les absences et les éventuelles interruptions. Si le nouveau créneau exclut une partie du groupe, il faudra revoir la répartition des jours, même si la salle paraît mieux utilisée.
+
+      Merci de me signaler les contraintes que cette proposition n'aurait pas prises en compte.
+  c2-en:
+    blueprint: C2
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: c2-en
+        revision_id: r1
+        language: en
+        title: A decision the public can understand
+        scenario: A public hall offers free bookings. Well-established groups can book far in advance, and new groups
+          struggle to find space. A proposed short booking window would open access but could disrupt groups that depend
+          on regular meetings. The council can reserve some slots for recurring bookings and trial a change.
+        audience: The council and community groups reading its public briefing
+        purpose: Recommend an allocation rule both audiences can interpret accurately
+        instructions:
+          - Distinguish predictable access from an entitlement to scarce time.
+          - Develop a proposal and qualify its trade-offs for different users.
+          - Address a plausible misreading and define what would justify revising the trial.
+        materials: []
+        response_length_guidance:
+          min_words: 200
+          max_words: 310
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: c2-en
+        revision_id: r1
+        language: en
+        target_level: C2
+        skill_version: 1.0.0
+        blueprint_id: writing-c2
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: argument
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Distinguish predictable access from an entitlement to scarce time.
+          - id: move-2
+            kind: required
+            action: Develop a proposal and qualify its trade-offs for different users.
+          - id: move-3
+            kind: required
+            action: Address a plausible misreading and define what would justify revising the trial.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Addresses the specified moves with usable details.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes the purpose and practical implication clear to the reader.
+          - competency_id: W03
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Expands a point with relevant support or qualifications.
+          - competency_id: W04
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Arranges points in a clear progression for the genre.
+          - competency_id: W05
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Makes logical relationships between points recoverable.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses references and links that clarify relationships.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses vocabulary suited to the distinctions the moves require.
+          - competency_id: W08
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Chooses words whose meanings fit the context.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses patterns that express useful distinctions for the moves.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Controls the forms used for the moves.
+          - competency_id: W11
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Uses a tone appropriate to the named reader.
+        expected_response: A public briefing anticipates plausible interpretations, articulates a nuanced rule and criteria
+          for revision, and remains clear for readers with differing interests.
+        difficulty_justification: The prompt makes subtle scope distinctions and public register consequential. The simple
+          facts leave room to explain competing notions of access and reliability.
+        risk_notes: []
+    illustrative_response: |-
+      A group can reasonably depend on a regular meeting time without acquiring a permanent claim to it. The hall's booking rules should protect enough continuity for a group to function while leaving some desirable times genuinely available to newcomers.
+
+      For a trial period, reserve part of each week's peak schedule for recurring meetings. Offer the remaining times on a shorter booking window and release any unused recurring slots into that window. Publish the release dates. A short window is of little use to people who cannot tell when spaces will appear, and the recurring allocation is of little use to groups if they cannot plan at least a few meetings ahead.
+
+      This proposal can be misread in two directions. Existing groups are not being asked to start from scratch each week. New groups are also not being promised that every time will be equally easy to book. To keep the second point from becoming an excuse for the status quo, measure who actually holds meetings in the released slots, rather than counting how many vacancies were posted.
+
+      Review the trial if recurring meetings are regularly cancelled for want of space or if the same few groups still occupy most peak times. Either finding should prompt a change in the balance of slots, but neither establishes that a single booking rule will work for the whole week.
+  screen-fr:
+    blueprint: screening
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: screen-fr
+        revision_id: r1
+        language: fr
+        title: Prévenir un membre du groupe
+        scenario: Tu vas arriver en retard à une activité. Un membre du groupe attend ton message. Tu peux inventer les
+          détails.
+        audience: Un membre du groupe
+        purpose: Prévenir le groupe et convenir d'une solution
+        instructions:
+          - Indique quand tu penses arriver.
+          - Dis ce que le groupe peut faire en attendant.
+          - Si tu veux
+          - explique pourquoi tu es en retard.
+        materials: []
+        response_length_guidance:
+          min_words: 25
+          max_words: 65
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: screen-fr
+        revision_id: r1
+        language: fr
+        target_level: A2
+        skill_version: 1.0.0
+        blueprint_id: writing-screening
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: functional_message
+        intended_use: screening
+        requirements:
+          - id: move-1
+            kind: required
+            action: Indique quand tu penses arriver.
+          - id: move-2
+            kind: required
+            action: Dis ce que le groupe peut faire en attendant.
+          - id: move-3
+            kind: optional
+            action: Si tu veux
+          - id: move-4
+            kind: required
+            action: explique pourquoi tu es en retard.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+            expected_evidence: Réalise les actions demandées avec des détails utiles.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+            expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+            expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Maîtrise les formes employées dans les actions demandées.
+          - competency_id: W03
+            priority: supporting
+            requirement_ids:
+              - move-3
+            expected_evidence: Développe un point avec un appui ou une nuance pertinente.
+        expected_response: Le message donne une heure et une indication utile. Une explication facultative peut élargir
+          les indices disponibles.
+        difficulty_justification: Le contexte familier et les phrases liées ouvrent une première observation autour d'A2,
+          avec une possibilité d'élaboration facultative.
+        risk_notes: []
+    illustrative_response: Salut, je vais arriver vers dix heures. Vous pouvez commencer sans moi. Mon bus est en retard,
+      mais je vous retrouve à la salle.
+  b2-fr-data:
+    blueprint: B2
+    task:
+      schema_version: 1.0.0
+      public:
+        schema_version: 1.0.0
+        task_id: b2-fr-data
+        revision_id: r1
+        language: fr
+        title: Les visites du point d’échange de livres
+        scenario: Le bulletin du quartier présente les visites au point d’échange de livres. Deux créneaux ont été testés
+          pendant trois semaines. Les chiffres indiquent le nombre de visites observées sur chaque créneau.
+        audience: Les lecteurs du bulletin
+        purpose: Résumer les chiffres pour expliquer ce que l’essai permet de constater
+        instructions:
+          - Présentez les principales tendances en comparant les créneaux.
+          - Appuyez votre comparaison sur des chiffres pertinents.
+          - Expliquez ce que les chiffres ne permettent pas de conclure.
+        materials:
+          - id: visits
+            kind: linear_data
+            label: Nombre de visites par semaine et par créneau
+            content: |-
+              Semaine 1. Mardi : 12 visites. Samedi : 20 visites.
+              Semaine 2. Mardi : 16 visites. Samedi : 19 visites.
+              Semaine 3. Mardi : 20 visites. Samedi : 18 visites.
+        response_length_guidance:
+          min_words: 125
+          max_words: 210
+      private_metadata:
+        schema_version: 1.0.0
+        task_id: b2-fr-data
+        revision_id: r1
+        language: fr
+        target_level: B2
+        skill_version: 1.0.0
+        blueprint_id: writing-b2
+        blueprint_version: 1.0.0
+        taxonomy_version: 1.0.0
+        rubric_version: 1.0.0
+        competency_version: 1.0.0
+        policy_version: 1.0.0
+        family_id: data_description
+        intended_use: targeted
+        requirements:
+          - id: move-1
+            kind: required
+            action: Présentez les principales tendances en comparant les créneaux.
+          - id: move-2
+            kind: required
+            action: Appuyez votre comparaison sur des chiffres pertinents.
+          - id: move-3
+            kind: required
+            action: Expliquez ce que les chiffres ne permettent pas de conclure.
+        opportunities:
+          - competency_id: W01
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Réalise les actions demandées avec des détails utiles.
+          - competency_id: W02
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
+          - competency_id: W03
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Développe un point avec un appui ou une nuance pertinente.
+          - competency_id: W04
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Ordonne les points selon une progression adaptée au genre.
+          - competency_id: W05
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Rend compréhensibles les relations logiques entre les points.
+          - competency_id: W06
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
+          - competency_id: W07
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
+          - competency_id: W08
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Choisit des mots dont le sens convient au contexte.
+          - competency_id: W09
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-3
+            expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
+          - competency_id: W10
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Maîtrise les formes employées dans les actions demandées.
+          - competency_id: W11
+            priority: mandatory
+            requirement_ids:
+              - move-1
+              - move-2
+              - move-3
+            expected_evidence: Adopte un ton adapté au destinataire.
+        expected_response: Un compte rendu sélectionne les tendances principales, les compare avec des exemples et distingue
+          observation et interprétation.
+        difficulty_justification: Le lecteur peut repérer chaque tendance sans effectuer de calcul. La tâche demande
+          de sélectionner et d’organiser les faits dans un texte clair pour le public.
+        risk_notes: []
+    illustrative_response: |-
+      Au début de l’essai, le point d’échange attirait davantage de visites le samedi. On en a compté vingt le premier samedi, contre douze le mardi. Au fil des trois semaines, la fréquentation du mardi a augmenté, tandis que celle du samedi est restée assez stable, avec une légère baisse. Le dernier mardi a même dépassé le samedi de la même semaine, avec vingt visites contre dix-huit.
+
+      Ces résultats montrent que le mardi peut lui aussi attirer du monde. Ils ne suffisent cependant pas à dire que c’est le créneau préféré des habitants. L’essai a été court et les chiffres comptent des visites. Une même personne a pu venir plusieurs fois. Il faudrait donc prolonger l’essai pour voir si la tendance se maintient avant de modifier les horaires du point d’échange.

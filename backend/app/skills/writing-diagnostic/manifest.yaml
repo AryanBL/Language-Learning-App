@@ -1,0 +1,66 @@
+skill_version: 1.0.0
+contracts_version: 1.0.0
+evaluation_instructions_version: 1.0.0
+policy_version: 1.0.0
+supported_languages:
+  en: languages/en.md
+  fr: languages/fr.md
+blueprints:
+  screening: blueprints/screening.yaml
+  A1: blueprints/a1.yaml
+  A2: blueprints/a2.yaml
+  B1: blueprints/b1.yaml
+  B2: blueprints/b2.yaml
+  C1: blueprints/c1.yaml
+  C2: blueprints/c2.yaml
+resources:
+  task_family: resources/task-taxonomy.yaml
+  competencies: rubrics/competency-descriptors.yaml
+  analytic_rubric: rubrics/analytic-rubric.yaml
+  evidence_rules: rubrics/evidence-requirements.yaml
+  assessment_policy: references/adaptive-policy.md
+  validation: references/validation.md
+operations:
+  generate:
+    instruction: instructions/generate.md
+    schema: schemas/generated-task.schema.json
+    load: [selected_blueprint, task_family, selected_competencies, task_language]
+  review:
+    instruction: instructions/review.md
+    schema: schemas/task-review.schema.json
+    load: [selected_blueprint, task_family, selected_competencies, task_language, review_checks]
+  refine:
+    instruction: instructions/refine.md
+    schema: schemas/refinement.schema.json
+    load: [selected_blueprint, task_family, selected_competencies, task_language]
+  evaluate:
+    instruction: instructions/evaluate.md
+    schema: schemas/evaluation.schema.json
+    load: [analytic_rubric, selected_competencies, evidence_rules, task_language]
+  independent_evaluation:
+    instruction: instructions/evaluate.md
+    schema: schemas/independent-evaluation.schema.json
+    load: [analytic_rubric, selected_competencies, evidence_rules, task_language]
+  adjudicate:
+    instruction: instructions/adjudicate.md
+    schema: schemas/adjudication.schema.json
+    load: [analytic_rubric, disputed_competencies, evidence_rules, task_language]
+  summarize:
+    owner: backend
+    schema: schemas/assessment-summary.schema.json
+    load: [assessment_policy, evidence_rules, analytic_rubric]
+  feedback:
+    instruction: instructions/feedback.md
+    schema: schemas/feedback.schema.json
+    load: [approved_learner_evidence, learner_safe_summary_context, support_language]
+# Resource projections use these lookup rules. Values derived from context are server supplied.
+selectors:
+  selected_blueprint: blueprints[blueprint_key]
+  task_family: resources.task_family.families[family_id]
+  selected_competencies: resources.competencies.competencies[approved_or_required_ids]
+  disputed_competencies: resources.competencies.competencies[ids_for_dispute_scopes]
+  task_language: supported_languages[learning_language]
+  support_language: supported_languages[support_language]
+  review_checks: resources.validation (candidate, review and refinement rules)
+  approved_learner_evidence: context.approved_learner_evidence
+  learner_safe_summary_context: context.learner_safe_summary_context

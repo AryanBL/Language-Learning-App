@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/generated-task.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "public": {
+      "$ref": "public-task.schema.json"
+    },
+    "private_metadata": {
+      "$ref": "private-metadata.schema.json"
+    }
+  },
+  "required": [
+    "schema_version",
+    "public",
+    "private_metadata"
+  ],
+  "additionalProperties": false
+}

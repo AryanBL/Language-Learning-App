@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/adjudication.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "response_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "adjudication_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "primary_evaluation_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "independent_evaluation_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "common.schema.json#/$defs/scope"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "uphold_primary",
+              "uphold_independent",
+              "collect_evidence",
+              "unresolved"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evaluation_id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "span_id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                }
+              },
+              "required": [
+                "evaluation_id",
+                "span_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 0,
+            "maxItems": 6
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "scope",
+          "decision",
+          "evidence",
+          "requirement_ids",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 18
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "revision_id",
+    "response_id",
+    "adjudication_id",
+    "primary_evaluation_id",
+    "independent_evaluation_id",
+    "resolutions"
+  ],
+  "additionalProperties": false
+}

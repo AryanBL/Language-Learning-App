@@ -1,0 +1,83 @@
+version: 1.0.0
+competency_version: 1.0.0
+aggregation: qualitative_profile
+orthographic_reporting:
+  competency: W13
+  rule: Report orthography separately for instruction. Describe any distinct communicative effect once without scoring the same orthographic error again.
+dimensions:
+  task_communication:
+    title: Task Achievement and Communicative Effectiveness
+    definition: Fulfillment of the communicative purpose through relevant content, development, and appropriate audience choices.
+    purpose: Establish what the writing lets the intended reader understand or do.
+    competencies: [W01, W02, W03, W11, W12]
+    descriptors:
+      A1: Gives basic facts or a simple request intelligibly in a familiar situation.
+      A2: Completes a routine exchange or description with practical detail and basic social conventions.
+      B1: Handles a familiar purpose in connected writing, with simple reasons or examples and generally suitable tone.
+      B2: Handles the substantive requirements through clear support and sustained audience-appropriate choices.
+      C1: Prioritizes salient issues, develops a nuanced position, and adapts tone to the reader and constraints.
+      C2: Meets layered purposes with precise development and calibrated stance, preserving consequential distinctions for the intended reader.
+    indicators: [requested moves, usable details, explained support, audience fit, effect of omissions]
+    positive: '"Can we meet on Tuesday at six?" gives a peer a usable alternative in a basic scheduling task.'
+    negative: An impeccable description of the room omits the requested time and reason for moving a meeting.
+    boundary: A concise message can fully meet a basic purpose. It cannot alone establish nuanced audience adaptation.
+    evidence: Use approved requirement IDs and cite relevant learner wording for fulfilled or missing moves. Evaluate style when the task provides a meaningful audience.
+    common_error: Awarding credit for copied prompt wording, preferred opinions, or essay length.
+    insufficient: If original writing gives no interpretable communicative attempt, record insufficient evidence and the reason.
+  coherence_cohesion:
+    title: Coherence and Cohesion
+    definition: Logical progression and organization supported by appropriate textual connections.
+    purpose: Establish whether the reader can follow the text locally and globally for the genre.
+    competencies: [W04, W05, W06]
+    descriptors:
+      A1: Related words, phrases, or short sentences form a recoverable immediate sequence where the task elicits one.
+      A2: Simple sequencing and basic links hold together short routine writing.
+      B1: Common links and grouping maintain a connected line across straightforward points.
+      B2: Purposeful grouping and clear reference support sustained explanation, narrative, or argument.
+      C1: Flexible organization and controlled links manage multiple strands and qualifications.
+      C2: Subtle, economical connections and structure guide readers through complex shifts without losing precision.
+    indicators: [grouping, ordering, logical links, continuity of reference, guided emphasis]
+    positive: An alternative is presented with a reason before returning to the practical next step.
+    negative: The word therefore joins unrelated claims and no other wording establishes a connection.
+    boundary: Short notes may work without paragraphs. A stock connector does not by itself establish logical progression.
+    evidence: Use linked clauses or multiple spans for progression beyond a local link. Sample the whole text before claiming sustained organization.
+    common_error: Counting connectors or imposing an essay format across genres.
+    insufficient: A lone fragment gives no scope for discourse-level judgment. Record any meaningful local link separately.
+  lexical_resource:
+    title: Lexical Resource
+    definition: Available vocabulary and control of word meaning, collocation, and precision in context.
+    purpose: Assess how well word choices express the intended distinctions.
+    competencies: [W07, W08]
+    descriptors:
+      A1: Recognizable familiar words and chunks convey essential basic meaning.
+      A2: Common everyday choices meet routine needs despite some vague or inaccurate wording.
+      B1: Sufficient range for familiar meanings and paraphrase, with mostly recoverable lapses.
+      B2: Adequate breadth and usually precise choices across sustained explanation or discussion.
+      C1: Flexible and generally idiomatic choices express abstract, concrete, and qualified meanings precisely.
+      C2: Consistently nuanced and natural choices preserve subtle meaning and connotation across purposes.
+    indicators: [functional range, precision, collocation, paraphrase, recoverability]
+    positive: A clear paraphrase preserves the meaning of an unfamiliar term.
+    negative: '"The policy exacerbates access" uses a sophisticated verb inaccurately and leaves the intended effect unclear.'
+    boundary: Repetition of the clearest word can serve cohesion. A regional word can be precise and appropriate.
+    evidence: Judge contextual choices and semantic breadth. Multiple independent choices support range claims.
+    common_error: Rating vocabulary by rarity, length, or conformity to one region.
+    insufficient: Copied phrases and an isolated usable word cannot establish range. Record only demonstrable control.
+  grammar:
+    title: Grammatical Range and Accuracy
+    definition: Range and control of morphological and syntactic forms used to express meaning.
+    purpose: Assess usable patterns and the consistency and communicative impact of their use.
+    competencies: [W09, W10]
+    descriptors:
+      A1: Uses familiar elementary patterns with limited control.
+      A2: Uses simple forms for routine functions. Recurring errors can coexist with clear meaning.
+      B1: Uses common combinations and shows reasonable control in familiar contexts. Intended meaning usually remains clear.
+      B2: Selects varied structures to support meanings with relatively stable control.
+      C1: Uses flexible syntax and high control while sustaining complex content.
+      C2: Maintains precise control across demanding purposes and can adapt syntax for subtle emphasis and meaning.
+    indicators: [form-function fit, clause variety, tense and aspect, agreement, effect on meaning]
+    positive: A controlled conditional limits a claim exactly where the argument requires it.
+    negative: Repeated tense shifts leave event order unclear.
+    boundary: Full intelligibility in a simple text can support local accuracy with limited evidence of range.
+    evidence: Compare comparable constructions for pattern claims. Evaluate only target-language constructions actually used or functional distinctions the task elicited.
+    common_error: Counting errors, rewarding sentence length, or requiring specific forms that the task does not elicit.
+    insufficient: Fragmentary or copied text limits whether range or form control can be judged.

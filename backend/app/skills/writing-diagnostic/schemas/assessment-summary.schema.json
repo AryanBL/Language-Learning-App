@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/assessment-summary.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "attempt_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "policy_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "provisional",
+        "inconclusive",
+        "below_a1"
+      ]
+    },
+    "level": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/level"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plausible_range": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/level_range"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uncertainty": {
+      "$ref": "common.schema.json#/$defs/uncertainty"
+    },
+    "assessment_complete": {
+      "type": "boolean"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "coverage_met",
+          "more_evidence_needed",
+          "budget_exhausted",
+          "learner_stopped",
+          "unresolved_disagreement",
+          "cross_task_conflict",
+          "missing_mandatory",
+          "affirmative_below_a1",
+          "technical_failure",
+          "borderline"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "uncovered_competencies": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/competency"
+      },
+      "minItems": 0,
+      "maxItems": 13
+    },
+    "unresolved_scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/scope"
+      },
+      "minItems": 0,
+      "maxItems": 18
+    },
+    "dimension_profile": {
+      "type": "object",
+      "properties": {
+        "task_communication": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sufficiency": {
+              "$ref": "common.schema.json#/$defs/sufficiency"
+            },
+            "performance": {
+              "type": "string",
+              "enum": [
+                "strong",
+                "adequate",
+                "weak",
+                "mixed",
+                "insufficient",
+                "contradictory"
+              ]
+            }
+          },
+          "required": [
+            "level",
+            "sufficiency",
+            "performance"
+          ],
+          "additionalProperties": false
+        },
+        "coherence_cohesion": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sufficiency": {
+              "$ref": "common.schema.json#/$defs/sufficiency"
+            },
+            "performance": {
+              "type": "string",
+              "enum": [
+                "strong",
+                "adequate",
+                "weak",
+                "mixed",
+                "insufficient",
+                "contradictory"
+              ]
+            }
+          },
+          "required": [
+            "level",
+            "sufficiency",
+            "performance"
+          ],
+          "additionalProperties": false
+        },
+        "lexical_resource": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sufficiency": {
+              "$ref": "common.schema.json#/$defs/sufficiency"
+            },
+            "performance": {
+              "type": "string",
+              "enum": [
+                "strong",
+                "adequate",
+                "weak",
+                "mixed",
+                "insufficient",
+                "contradictory"
+              ]
+            }
+          },
+          "required": [
+            "level",
+            "sufficiency",
+            "performance"
+          ],
+          "additionalProperties": false
+        },
+        "grammar": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sufficiency": {
+              "$ref": "common.schema.json#/$defs/sufficiency"
+            },
+            "performance": {
+              "type": "string",
+              "enum": [
+                "strong",
+                "adequate",
+                "weak",
+                "mixed",
+                "insufficient",
+                "contradictory"
+              ]
+            }
+          },
+          "required": [
+            "level",
+            "sufficiency",
+            "performance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task_communication",
+        "coherence_cohesion",
+        "lexical_resource",
+        "grammar"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "revision_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "evaluation_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "adjudication_id": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "revision_id",
+          "evaluation_id",
+          "adjudication_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "schema_version",
+    "attempt_id",
+    "snapshot_id",
+    "language",
+    "policy_version",
+    "status",
+    "level",
+    "plausible_range",
+    "uncertainty",
+    "assessment_complete",
+    "reason_codes",
+    "uncovered_competencies",
+    "unresolved_scopes",
+    "dimension_profile",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

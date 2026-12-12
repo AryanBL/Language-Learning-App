@@ -1,0 +1,31 @@
+version: 1.0.0
+policy_version: 1.0.0
+observation_statuses:
+  demonstrated: Positive original evidence supports the stated competency judgment.
+  not_demonstrated: Opportunity existed and interpretable performance shows a shortfall or a material omission.
+  not_elicited: The task offered no reasonable opportunity to assess the competency.
+  insufficient: Opportunity was present or unclear, but too little usable evidence was available.
+sufficiency:
+  sufficient: Original relevant evidence covers the stated judgment at its stated scope.
+  limited: An observation is possible but range, persistence, or level cannot be inferred securely.
+  none: No usable original evidence supports the judgment.
+  classification_scope: A task level is a design input. Even a well-elicited sample supports judgments about this performance before it contributes to an attempt-level inference.
+performance:
+  strong: Meets the relevant demand consistently, with evidence of control across useful opportunities.
+  adequate: Meets the essential demand. Local limitations do not materially undermine it.
+  weak: Original evidence shows material shortfall on an elicited demand.
+  mixed: Credible strengths and weaknesses coexist across aspects or opportunities.
+  insufficient: No supported performance comparison can be made for this scope.
+  contradictory: Credible comparable judgments conflict after differences in tasks or rating context have been considered.
+error_frequency:
+  isolated: One observable instance with no supported pattern.
+  recurring: Same kind of issue appears in distinct contexts.
+  systematic: A stable pattern persists across comparable opportunities, including limited successful control.
+communicative_impact:
+  none: Meaning and intended use remain readily available.
+  partial: Reader must repair a relationship, detail, or action locally.
+  substantial: Essential meaning or intended action becomes unclear or misleading.
+anchoring:
+  rule: Use short verbatim original spans. An omission uses a requirement ID and the nearest relevant span when available, never a fabricated quote.
+  recurrence: Cite distinct non-overlapping opportunities for recurring or systematic claims. Two distinct instances alone do not prove a systematic pattern.
+  assignment: Give each observation a primary competency. Reuse a span for a different feature only when the justification states what makes the feature distinct.

@@ -1,0 +1,148 @@
+version: 1.0.0
+# Scale names refer to the Council of Europe CEFR Companion Volume (2020).
+# W codes and level cues are app-authored. Sparse CEFR scales are supplemented by
+# task-level observations, especially for discourse at A1 and A2.
+competencies:
+  W01:
+    name: Task fulfillment
+    dimension: task_communication
+    definition: Completes the specified communicative actions with relevant content.
+    cefr_scales: [Overall written production, Overall written interaction, Reports and essays, Correspondence]
+    expects: {A1: Gives requested basic details, A2: Covers routine needs, B1: Addresses main requirements with relevant detail, B2: Addresses substantive parts and connects support, C1: Prioritizes salient requirements and handles constraints, C2: Integrates competing requirements and implications precisely}
+    positive: The message asks for a new time and proposes an alternative.
+    negative: A polished message leaves the request unstated.
+    learner_difficulty: Responding to the topic while missing the required action.
+    sufficient_when: Compare the response against independently reviewed requirement IDs. Cite nearby writing and the missed requirement for omissions.
+    related: [W02, W03]
+  W02:
+    name: Communicative effectiveness
+    dimension: task_communication
+    definition: Enables the intended reader to recover the purpose and respond or understand as needed.
+    cefr_scales: [Overall written production, Overall written interaction, Propositional precision]
+    expects: {A1: Makes an immediate need recognizable, A2: Conveys a routine purpose directly, B1: Makes a familiar account or opinion clear, B2: Makes reasons and implications clear to the reader, C1: Handles layered purposes and qualifications, C2: Anticipates subtle misreadings and calibrates the message}
+    positive: The intended recipient could act on the proposed change.
+    negative: It is unclear who should act or what action is wanted.
+    learner_difficulty: Assuming facts or referents known only to the writer.
+    sufficient_when: The prompt provides a real audience and objective. Enough original text shows their likely interaction.
+    related: [W01, W05, W11]
+  W03:
+    name: Idea development
+    dimension: task_communication
+    definition: Extends an idea through relevant details, reasons, examples, implications, or qualifications.
+    cefr_scales: [Reports and essays, Creative writing, Thematic development]
+    expects: {A1: Adds one relevant familiar detail when elicited, A2: Adds routine detail or a simple reason, B1: Develops a point with a reason or example, B2: Supports major points and explains a comparison, C1: Develops a layered case and handles objections, C2: Integrates fine distinctions and tests limits of the case}
+    positive: Explains who benefits, under what condition, and how.
+    negative: Rephrases the same claim without support.
+    learner_difficulty: Listing examples without connecting them to the point.
+    sufficient_when: The task invites development and the writing permits inspection of the connection between an idea and its support.
+    related: [W01, W04, W05]
+  W04:
+    name: Organization
+    dimension: coherence_cohesion
+    definition: Arranges information in a sequence or structure appropriate to genre and audience.
+    cefr_scales: [Overall written production, Thematic development, Coherence and cohesion]
+    expects: {A1: Gives a readable sequence of brief details when elicited, A2: Orders routine details or events simply, B1: Groups familiar points in a clear progression, B2: Structures sections or paragraphs by function, C1: Shapes progression and emphasis for a reader, C2: Uses structure flexibly to handle layered relationships}
+    positive: Presents the recommendation before the details needed to act.
+    negative: Alternates between issues and remedies with no discernible grouping.
+    learner_difficulty: Importing an essay structure into a brief message.
+    sufficient_when: More than one idea or communicative move is available to order. Paragraph breaks alone are weak evidence.
+    related: [W03, W05, W06]
+  W05:
+    name: Coherence
+    dimension: coherence_cohesion
+    definition: Maintains a logical thread across propositions and the text as a whole.
+    cefr_scales: [Coherence and cohesion, Thematic development]
+    expects: {A1: Gives related details about one familiar situation when elicited, A2: Maintains a simple shared thread, B1: Connects cause or sequence on a familiar subject, B2: Sustains a line of reasoning with relevant transitions, C1: Integrates qualifications without losing the main thread, C2: Makes subtle relationships and shifts easy to follow}
+    positive: An objection clearly qualifies the stated recommendation.
+    negative: A stated consequence does not follow from the preceding reason.
+    learner_difficulty: Using a connector to signal a logical relation that the ideas do not support.
+    sufficient_when: The prompt and response offer multiple related propositions and enough context to recover their intended relationship.
+    related: [W02, W03, W04, W06]
+  W06:
+    name: Cohesion
+    dimension: coherence_cohesion
+    definition: Connects wording through references, repetition or substitution, connectors, and other textual cues.
+    cefr_scales: [Coherence and cohesion]
+    expects: {A1: Uses elementary links or transparent juxtaposition when elicited, A2: Uses basic additive or time links, B1: Uses common reference and linking devices, B2: Chooses varied economical links with clear referents, C1: Uses flexible explicit and implicit links, C2: Connects complex material unobtrusively and precisely}
+    positive: A pronoun has a clear antecedent and avoids unnecessary repetition.
+    negative: The referent changes without a textual signal.
+    learner_difficulty: Overusing stock transitions or leaving antecedents ambiguous.
+    sufficient_when: Adjacent or distant text units offer a meaningful reason for linkage. Count distinct successful uses only.
+    related: [W04, W05, W10]
+  W07:
+    name: Lexical range
+    dimension: lexical_resource
+    definition: Selects from a usable repertoire to express meanings and distinctions needed for the task.
+    cefr_scales: [Vocabulary range, General linguistic range]
+    expects: {A1: Uses a basic familiar repertoire, A2: Covers predictable everyday needs, B1: Expresses familiar ideas and paraphrases gaps, B2: Varies wording and expresses useful distinctions, C1: Selects flexibly across abstract and concrete meanings, C2: Chooses nuanced and economical lexical alternatives}
+    positive: Reformulates an idea clearly with familiar vocabulary.
+    negative: Depends on one vague expression for several distinct ideas.
+    learner_difficulty: Substituting rare synonyms for functional variety.
+    sufficient_when: The prompt calls for distinct meanings and the response supplies original choices outside copied wording.
+    related: [W08, W11]
+  W08:
+    name: Lexical accuracy
+    dimension: lexical_resource
+    definition: Uses words, idioms, and collocations in meanings and combinations that fit the context.
+    cefr_scales: [Vocabulary control, Propositional precision]
+    expects: {A1: Uses some recognizable familiar words accurately, A2: Uses common expressions with understandable meanings, B1: Controls common choices with recoverable lapses, B2: Generally selects precise words and combinations, C1: Maintains precise idiomatic choices with occasional lapses, C2: Reliably controls fine distinctions and connotations}
+    positive: Uses a common verb and noun combination naturally.
+    negative: A sophisticated word reverses the intended meaning.
+    learner_difficulty: False friends and literal translation of collocations.
+    sufficient_when: The surrounding text makes the intended sense and the effect of the choice reasonably inferable.
+    related: [W07, W10, W11, W13]
+  W09:
+    name: Grammatical range
+    dimension: grammar
+    definition: Draws on sentence and clause patterns that express useful distinctions.
+    cefr_scales: [General linguistic range, Flexibility]
+    expects: {A1: Uses elementary patterns and familiar chunks, A2: Uses basic patterns for routine time and purpose, B1: Combines common clauses for sequence and reasons, B2: Selects structures for contrast and qualification where useful, C1: Shapes syntactic choices flexibly across functions, C2: Selects flexible forms for emphasis and subtle relationships}
+    positive: Uses a condition because it meaningfully limits the recommendation.
+    negative: Adds elaborate clauses that contribute no clear relation.
+    learner_difficulty: Avoidance of an important distinction or use of stock patterns.
+    sufficient_when: The prompt entails more than one communicative relationship for range judgments above elementary levels.
+    related: [W06, W10]
+  W10:
+    name: Grammatical accuracy
+    dimension: grammar
+    definition: Controls morphological and syntactic form in the constructions actually used.
+    cefr_scales: [Grammatical accuracy]
+    expects: {A1: Shows limited control of familiar patterns, A2: Controls some simple forms despite recurring mistakes, B1: Has reasonable control in familiar writing with generally recoverable slips, B2: Usually controls varied forms with limited interference, C1: Maintains high control in sustained complex writing, C2: Maintains reliable control while adapting syntax and purpose}
+    positive: Keeps event times and participants unambiguous through controlled forms.
+    negative: Recurrent form choices obscure when actions occurred.
+    learner_difficulty: Agreement, tense or aspect consistency, and clause boundaries.
+    sufficient_when: Distinguishable original constructions permit checking control. Judge patterns only with comparable opportunities.
+    related: [W06, W09, W13]
+  W11:
+    name: Register and style
+    dimension: task_communication
+    definition: Chooses tone, formality, and stylistic stance for audience, genre, and purpose.
+    cefr_scales: [Sociolinguistic appropriateness, Flexibility, Overall written interaction]
+    expects: {A1: Uses a familiar greeting or straightforward tone when relevant, A2: Uses basic register appropriate to an everyday recipient, B1: Maintains a broadly appropriate familiar or neutral style, B2: Sustains audience-appropriate formality and directness, C1: Adjusts tone and stance with sensitivity to context, C2: Deliberately manages subtle shifts of tone and distance}
+    positive: States a complaint firmly while making a cooperative request.
+    negative: Uses a joking tone that undermines a serious request.
+    learner_difficulty: Over-formality or unsupported changes of tone.
+    sufficient_when: An identified audience and purpose give realistic opportunities for stylistic choices.
+    related: [W02, W08, W12]
+  W12:
+    name: Sociolinguistic appropriateness
+    dimension: task_communication
+    definition: Uses interactional conventions that fit the relationship and situation.
+    cefr_scales: [Sociolinguistic appropriateness, Correspondence]
+    expects: {A1: Uses basic social routines when relevant, A2: Signals thanks or requests with familiar conventions, B1: Handles routine politeness and social relations, B2: Maintains appropriate distance and courtesy across moves, C1: Mitigates sensitive moves and responds to implied concerns, C2: Manages delicate relationships and pragmatic implications flexibly}
+    positive: Acknowledges competing needs before declining a request.
+    negative: A request presupposes authority the writer has not been given.
+    learner_difficulty: Literal translation of a politeness strategy.
+    sufficient_when: A role relationship and consequential interactional move are both present. Accept multiple legitimate conventions.
+    related: [W02, W11]
+  W13:
+    name: Orthographic control
+    dimension: null
+    definition: Controls spelling, accent marks, capitalization, punctuation, and surface layout for readability.
+    cefr_scales: [Orthographic control]
+    expects: {A1: Writes recognizable familiar forms, A2: Uses readable spelling and basic punctuation, B1: Sustains intelligible spelling and punctuation in familiar text, B2: Controls common conventions with limited distraction, C1: Uses conventions consistently to support readability, C2: Uses conventions flexibly and with sustained precision}
+    positive: Punctuation makes a qualification easy to parse.
+    negative: Repeated missing boundaries make sentence segmentation difficult.
+    learner_difficulty: Homophones, diacritics, or inconsistent punctuation.
+    sufficient_when: The response offers several relevant original forms before inferring recurring control. A single instance can be reported as isolated.
+    related: [W06, W08, W10]

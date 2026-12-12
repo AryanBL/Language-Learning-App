@@ -1,0 +1,42 @@
+# Each synthetic mutation applies independently to the named base example.
+cases:
+  - id: private-leak
+    base: a1-en
+    path: [public, difficulty_justification]
+    replacement: Private information
+    layer: schema
+  - id: unsupported-language
+    base: a2-fr
+    path: [public, language]
+    replacement: es
+    layer: schema
+  - id: unknown-competency
+    base: b2-en
+    path: [private_metadata, opportunities, 0, competency_id]
+    replacement: W99
+    layer: schema
+  - id: incompatible-family
+    base: a1-en
+    path: [private_metadata, family_id]
+    replacement: information_synthesis
+    layer: context
+  - id: wrong-revision
+    base: a1-en
+    path: [private_metadata, revision_id]
+    replacement: r2
+    layer: context
+  - id: missing-required-opportunity
+    base: a1-en
+    path: [private_metadata, opportunities, 0, priority]
+    replacement: supporting
+    layer: context
+  - id: unassigned-requirement
+    base: a1-en
+    path: [private_metadata, opportunities, 0, requirement_ids, 0]
+    replacement: other-task-move
+    layer: context
+  - id: altered-guidance
+    base: a1-en
+    path: [public, response_length_guidance, min_words]
+    replacement: 50
+    layer: context
