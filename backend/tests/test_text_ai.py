@@ -623,7 +623,11 @@ def test_bank_failed_call_provenance_and_budget(
     monkeypatch.setattr(bank, "get_settings", lambda: s)
     if kind == "contract":
         s = s.model_copy(update={"reading_generation_output_mode": "json_object"})
-        mock = http_mock(lambda _: httpx.Response(200, json=reply("gpt-4.1-mini", text="{}")))
+        mock = http_mock(
+            lambda _: httpx.Response(
+                200, json=reply("gpt-4.1-mini", text='{"untrusted_field":"untrusted_value"}')
+            )
+        )
     else:
         status = 401 if kind == "permanent" else 429
         mock = http_mock(lambda _: httpx.Response(status, json={"error": {"message": "private"}}))
@@ -640,3 +644,12 @@ def test_bank_failed_call_provenance_and_budget(
     assert last["trace_usage"]["requests_attempted"] == attempts
     if kind == "contract":
         assert call["validation_failure"] == "schema_validation"
+        assert {"path": ["public"], "type": "missing"} in call["schema_errors"]
+        assert {"path": [], "type": "extra_forbidden"} in call["schema_errors"]
+        first, retry = [
+            json.loads(json.loads(request.args[0].content)["messages"][-1]["content"])
+            for request in mock.call_args_list
+        ]
+        assert "previous_schema_errors" not in first
+        assert retry["previous_schema_errors"] == call["schema_errors"]
+        assert "untrusted_" not in json.dumps([last, retry])

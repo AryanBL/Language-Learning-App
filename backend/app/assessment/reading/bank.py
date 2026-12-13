@@ -263,7 +263,23 @@ def generate(
                     context.compile(omit_example=omit_example),
                 )
                 call.update(model=model, usage=usage)
-                output = schema.model_validate(raw)
+                try:
+                    output = schema.model_validate(raw)
+                except ValidationError as exc:
+                    errors = exc.errors(
+                        include_url=False, include_context=False, include_input=False
+                    )
+                    # The final path segment of an extra field comes from the response.
+                    call["schema_errors"] = [
+                        {
+                            "path": error["loc"][:-1]
+                            if error["type"] == "extra_forbidden"
+                            else error["loc"],
+                            "type": error["type"],
+                        }
+                        for error in errors[:8]
+                    ]
+                    raise
                 call["outcome"] = "returned"
                 return output
             except (ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError):
@@ -301,6 +317,8 @@ def generate(
                     rejection_reasons=reasons[-1:],
                     blind_review=last_review.model_dump() if last_review else None,
                 )
+            elif trace_calls and trace_calls[-1].get("schema_errors"):
+                details["previous_schema_errors"] = trace_calls[-1]["schema_errors"]
             original = last
             candidate: Candidate = ask(Candidate, op, details)
             last = candidate
