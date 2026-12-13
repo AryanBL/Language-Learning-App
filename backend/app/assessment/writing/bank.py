@@ -54,6 +54,10 @@ def record(
 
 def generate(db, config, key, family, language, topic):
     skill = resolve(config)
+    if any(
+        ai.selected_provider(config, op) == "fixture" for op in ("generate", "review", "refine")
+    ):
+        raise SkillError("Use the fixture seed command for synthetic writing bank tasks")
     blueprint, _ = skill.selection(key, family)
     use = "screening" if key == "screening" else "targeted"
     context = {
@@ -93,7 +97,7 @@ def generate(db, config, key, family, language, topic):
                 config,
                 topic,
                 "validation_failed",
-                provenance={"error": exc.code},
+                provenance={"creation": exc.provenance, "error": exc.code},
             )
             continue
         output = result.value
@@ -129,8 +133,10 @@ def generate(db, config, key, family, language, topic):
                     config,
                     topic,
                     "validation_failed",
-                    provenance={**provenance, "error": exc.code},
+                    provenance={**provenance, "review": exc.provenance, "error": exc.code},
                 )
+                if exc.code not in ai.RETRYABLE:
+                    raise
                 break
             review = assessed.value
             provenance["review"] = assessed.provenance
@@ -189,8 +195,10 @@ def generate(db, config, key, family, language, topic):
                     config,
                     topic,
                     "validation_failed",
-                    provenance={"parent": previous, "error": exc.code},
+                    provenance={"parent": previous, "creation": exc.provenance, "error": exc.code},
                 )
+                if exc.code not in ai.RETRYABLE:
+                    raise
                 break
             provenance = {
                 "parent": previous,
@@ -218,7 +226,7 @@ def assign(db, attempt, skill, ordinal):
             attempt["language"],
             route["key"],
             attempt["config"]["bundle_hash"],
-            attempt["config"]["provider"] == "fixture",
+            ai.selected_provider(attempt["config"], "generate") == "fixture",
             attempt["profile_id"],
         ),
     ).fetchall()

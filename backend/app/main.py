@@ -11,8 +11,10 @@ from psycopg import OperationalError
 from psycopg_pool import PoolTimeout
 
 from app.assessment.router import router as assessment_router
+from app.assessment.writing import ai
 from app.assessment.writing.router import router as writing_router
 from app.assessment.writing.service import worker as writing_worker
+from app.assessment.writing.skill import SkillError, bundle
 from app.auth.router import router
 from app.config import get_settings
 from app.db import get_pool
@@ -21,11 +23,25 @@ from app.profiles.router import router as profiles_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(app):
+    if get_settings().writing_diagnostic_v2_enabled:
+        try:
+            checks = ai.inspect_config(ai.snapshot(bundle()))
+        except SkillError as exc:
+            logger.warning("Writing configuration unavailable: %s", exc)
+        else:
+            for operation, status in checks.items():
+                if not status["available"]:
+                    logger.warning(
+                        "Writing provider unavailable for %s: %s",
+                        operation,
+                        status.get("reason", "configuration"),
+                    )
     pool = get_pool()
     pool.open()
     stop = asyncio.Event()

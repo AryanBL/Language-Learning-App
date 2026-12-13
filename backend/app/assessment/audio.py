@@ -167,7 +167,7 @@ def realtime(script: str, language: str, model: str, voice: str, key: str):
 def synthesize(script: str, language: str) -> tuple[bytes, Recording]:
     s = get_settings()
     started = monotonic()
-    if s.ai_provider == "fixture":
+    if (s.audio_provider or ("fixture" if s.ai_provider == "fixture" else "openai")) == "fixture":
         voice = {"en": "en-us", "fr": "fr-fr"}[language]
         try:
             # Speech is real. Only the script and provider choice are synthetic fixtures.
@@ -187,10 +187,11 @@ def synthesize(script: str, language: str) -> tuple[bytes, Recording]:
             raise ProviderError("fixture_speech_unavailable") from None
         source, model, usage = "fixture", "espeak-ng", {}
     else:
-        if not s.openai_api_key:
+        key = s.openai_audio_api_key or s.openai_api_key
+        if not key:
             raise ProviderError("configuration")
         source, model, voice = "openai", s.openai_audio_model, s.openai_audio_voice
-        data, usage = realtime(script, language, model, voice, s.openai_api_key.get_secret_value())
+        data, usage = realtime(script, language, model, voice, key.get_secret_value())
     return data, Recording(
         validate_wav(data),
         len(data),

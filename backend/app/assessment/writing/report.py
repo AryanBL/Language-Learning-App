@@ -140,7 +140,7 @@ def compile_report(skill, attempt, decision, rows, *, detailed_feedback=True):
         status=decision.status,
         level=decision.level,
         reason=decision.reason,
-        fixture=config["provider"] == "fixture",
+        fixture=ai.fixture_report(config),
         findings=safe_feedback,
         competencies=competencies,
         dimensions={k: v["performance"] for k, v in dimensions.items()},
@@ -222,7 +222,10 @@ def feedback(skill, attempt, decision, approved, language):
             fixture=fixture,
         )
     except (provider.ProviderError, SkillError) as exc:
-        return [], {"error": getattr(exc, "code", "invalid_feedback")}
+        return [], {
+            **getattr(exc, "provenance", {}),
+            "error": getattr(exc, "code", "invalid_feedback"),
+        }
     findings = []
     for group, kind in (("strengths", "strength"), ("priorities", "priority")):
         for entry in response.value[group]:

@@ -1,3 +1,4 @@
+import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from shutil import copytree
@@ -10,7 +11,17 @@ from conftest import signin
 from psycopg.rows import dict_row
 
 from app.assessment import provider
-from app.assessment.writing import ai, evaluation, fixtures, policy, service, validation
+from app.assessment.text_ai import transport
+from app.assessment.writing import (
+    ai,
+    evaluation,
+    fixtures,
+    metrics,
+    policy,
+    report,
+    service,
+    validation,
+)
 from app.assessment.writing.skill import ROOT, Bundle, SkillError, bundle, resolve
 from app.config import get_settings
 from app.db import get_pool
@@ -477,7 +488,9 @@ def test_missing_pin_preserves_original(writing_site, monkeypatch):
 
 def test_forward_migration_from_007_preserves_legacy_history(database, tmp_path):
     old = tmp_path / "old"
-    copytree(FILES, old, ignore=lambda _, names: [n for n in names if n.startswith("008_")])
+    copytree(
+        FILES, old, ignore=lambda _, names: [n for n in names if n.endswith(".sql") and n >= "008_"]
+    )
     migrate(database, old)
     with psycopg.connect(database, autocommit=True) as db:
         owner, profile, legacy = uuid4(), uuid4(), uuid4()
@@ -530,8 +543,9 @@ def test_screen_to_c2_probe_and_confirmation_within_four_tasks():
         ("invalid", ["validation_failed"] * 2),
     ],
 )
+@pytest.mark.parametrize("snapshot_version", [1, 2])
 def test_bank_generation_blind_review_and_bounded_refinement(
-    database, monkeypatch, review_outcome, expected
+    database, monkeypatch, review_outcome, expected, snapshot_version
 ):
     from app.assessment.writing import bank
 
@@ -601,11 +615,50 @@ def test_bank_generation_blind_review_and_bounded_refinement(
             }
         return result, model, {"total_tokens": 1}
 
-    monkeypatch.setattr(provider, "completion", completion)
+    if snapshot_version == 2:
+        for name, value in {
+            "AI_DEFAULT_PROVIDER": "openai",
+            "AI_DEFAULT_MODEL": "gpt-4.1-mini",
+            "OPENAI_API_KEY": "synthetic-openai-key",
+            "WRITING_REVIEW_PROVIDER": "deepseek",
+            "WRITING_REVIEW_MODEL": "deepseek-flash",
+            "DEEPSEEK_API_KEY": "synthetic-deepseek-key",
+            "WRITING_REFINEMENT_PROVIDER": "qwen",
+            "WRITING_REFINEMENT_MODEL": "qwen3.5-plus",
+            "QWEN_API_KEY": "synthetic-qwen-key",
+            "QWEN_BASE_URL": "https://qwen.test/v1",
+        }.items():
+            monkeypatch.setenv(name, value)
+        get_settings.cache_clear()
+        config = ai.snapshot(skill)
+
+        async def exchange(url, key, body, timeout, deadline):
+            data = json.loads(body["messages"][1]["content"])
+            op = data.pop("operation")
+            assert body["model"] == config["operations"][op]["model"]
+            result, model, usage = completion(None, op, data, body["model"], None)
+            return 200, json.dumps(
+                {
+                    "model": model,
+                    "usage": usage,
+                    "choices": [
+                        {"finish_reason": "stop", "message": {"content": json.dumps(result)}}
+                    ],
+                }
+            ).encode()
+
+        monkeypatch.setattr(transport, "exchange", exchange)
+    else:
+        monkeypatch.setattr(provider, "completion", completion)
     migrate(database)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         if "approved" in expected:
-            assert bank.generate(db, config, "A1", "functional_message", "en", "study")
+            revision = bank.generate(db, config, "A1", "functional_message", "en", "study")
+            assert revision
+            reported = metrics.revision_usage(db, revision)
+            assert reported["totals_observed"]["total_tokens"] == (
+                4 if review_outcome == "revise_once" else 2
+            )
             if review_outcome == "accepted":
                 with pytest.raises(SkillError):
                     bank.generate(db, config, "A1", "functional_message", "en", "study")
@@ -657,3 +710,234 @@ def test_combined_supported_report_finalizes(writing_site):
     roadmap = client.post(profile + "/roadmaps", json={})
     assert roadmap.status_code == 200 and roadmap.json()["versions"]
 
+
+def test_worker_recovers_pinned_cross_provider_calls(writing_site, monkeypatch):
+    client, _, _ = writing_site
+    profile = new_profile(client)
+    settings = {
+        "WRITING_EVALUATION_PROVIDER": "openai",
+        "WRITING_EVALUATION_MODEL": "gpt-4.1-mini",
+        "WRITING_EVALUATION_MAX_ATTEMPTS": "2",
+        "WRITING_EVALUATION_TEMPERATURE": ".25",
+        "WRITING_EVALUATION_TIMEOUT_SECONDS": "26",
+        "WRITING_INDEPENDENT_EVALUATION_PROVIDER": "qwen",
+        "WRITING_INDEPENDENT_EVALUATION_MODEL": "qwen3.5-plus",
+        "WRITING_INDEPENDENT_EVALUATION_THINKING": "false",
+        "WRITING_INDEPENDENT_EVALUATION_CREDENTIAL_ALIAS": "second",
+        "QWEN_BASE_URL": "https://qwen.test/v1",
+        "OPENAI_BASE_URL": "https://openai.test/v1",
+        "OPENAI_API_KEY": "synthetic-openai-key",
+        "AI_CREDENTIALS": '{"second":{"provider":"qwen","key":"synthetic-qwen-old"}}',
+    }
+    for key, value in settings.items():
+        monkeypatch.setenv(key, value)
+    get_settings.cache_clear()
+    path = start(client, profile)
+    attempt = path.rsplit("/", 1)[-1]
+    task = next_task(client, path)["current"]["id"]
+    submitted = submit(client, path, task).json()["submission"]["id"]
+    with get_pool().connection() as db:
+        assigned = db.execute(
+            "SELECT private FROM writing_v2_assignments WHERE id=%s", (task,)
+        ).fetchone()
+        claimed = service.claim(db)
+        assert claimed[0]["job_try"] == 1
+        db.execute(
+            """UPDATE writing_v2_jobs SET lease_until=now()-interval '1 second'
+               WHERE submission_id=%s""",
+            (submitted,),
+        )
+    monkeypatch.setenv("WRITING_EVALUATION_MODEL", "gpt-4.1-nano")
+    monkeypatch.setenv("WRITING_EVALUATION_TEMPERATURE", ".9")
+    monkeypatch.setenv("WRITING_EVALUATION_TIMEOUT_SECONDS", "49")
+    get_settings.cache_clear()
+    calls = []
+
+    async def exchange(url, key, payload, timeout, deadline):
+        data = json.loads(payload["messages"][1]["content"])
+        name = data["operation"]
+        calls.append(name)
+        assert data["original_response"] == RESPONSE
+        assert {"approved_requirements", "approved_opportunities", "public_task"} <= data.keys()
+        if name == "evaluate":
+            assert payload["model"] == "gpt-4.1-mini"
+            assert payload["temperature"] == 0.25 and timeout == 26 and 0 < deadline <= 120
+            if calls.count(name) == 1:
+                return 200, json.dumps(
+                    {
+                        "model": payload["model"],
+                        "usage": {"total_tokens": 2},
+                        "choices": [{"finish_reason": "stop", "message": {"content": "{bad"}}],
+                    }
+                ).encode()
+        elif name == "independent_evaluation":
+            assert payload["model"] == "qwen3.5-plus"
+            assert payload["response_format"] == {"type": "json_object"}
+            assert "ratings" not in data and "primary_evaluation_id" not in data["identity"]
+            if calls.count(name) == 1:
+                assert key.get_secret_value() == "synthetic-qwen-old"
+                return 404, b'{"error":{"code":"model_not_found"}}'
+            assert key.get_secret_value() == "synthetic-qwen-new"
+        else:
+            pytest.fail(f"Unexpected call {name}")
+        rating = fixtures.rate(
+            bundle(),
+            data["identity"],
+            assigned["private"],
+            RESPONSE,
+            False,
+            fixture=True,
+        )
+        return 200, json.dumps(
+            {
+                "model": payload["model"],
+                "usage": {"total_tokens": 3},
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(rating)}}],
+            }
+        ).encode()
+
+    monkeypatch.setattr(transport, "exchange", exchange)
+    monkeypatch.setattr(policy, "needs_second", lambda *args: True)
+    service.process_once()
+    failed = client.get(path).json()
+    assert failed["error"] == "configuration_unavailable" and failed["retry_available"]
+    assert failed["submission"]["original"] == RESPONSE
+    monkeypatch.setenv(
+        "AI_CREDENTIALS", '{"second":{"provider":"qwen","key":"synthetic-qwen-new"}}'
+    )
+    get_settings.cache_clear()
+    assert client.post(path + "/retry", json={}).status_code == 200
+    service.process_once()
+    assert client.get(path).json()["state"] == "awaiting_task"
+    assert calls == ["evaluate", "evaluate", "independent_evaluation", "independent_evaluation"]
+    with get_pool().connection() as db:
+        records = metrics.attempt_usage(db, attempt)
+    assert records["totals_observed"]["total_tokens"] == 8
+    assert {row["job_try"] for row in records["records"]} == {2, 3}
+    assert [row["provenance"]["validation_outcome"] for row in records["records"]] == [
+        "invalid_json",
+        "accepted",
+        "unsupported_model",
+        "accepted",
+    ]
+    assert RESPONSE not in str(records) and "synthetic-qwen" not in str(records)
+    assert ai.snapshot(bundle())["operations"]["evaluate"]["model"] == "gpt-4.1-nano"
+
+
+def test_cross_provider_adjudication_and_feedback_validate_evidence(monkeypatch, caplog):
+    settings = {
+        "APP_ENVIRONMENT": "test",
+        "AI_DEFAULT_PROVIDER": "fixture",
+        "WRITING_ADJUDICATION_PROVIDER": "zai",
+        "WRITING_ADJUDICATION_MODEL": "glm-5.3-flash",
+        "ZAI_API_KEY": "synthetic-adjudication-key",
+        "WRITING_FEEDBACK_PROVIDER": "openrouter",
+        "WRITING_FEEDBACK_MODEL": "openai/gpt-4.1-mini",
+        "OPENROUTER_API_KEY": "synthetic-feedback-key",
+    }
+    for key, value in settings.items():
+        monkeypatch.setenv(key, value)
+    get_settings.cache_clear()
+    try:
+        snapshot = ai.snapshot(bundle())
+    finally:
+        get_settings.cache_clear()
+    primary, ids, private = verified_rating()
+    spans = validation.rating(bundle(), "evaluate", primary, ids, private, RESPONSE, False)
+    secondary = deepcopy(primary)
+    secondary["evaluation_id"] = "secondary-1"
+    secondary["evaluation_kind"] = "independent"
+    secondary["sample_level"] = None
+    task = {
+        "language": "en",
+        "public": task_examples()["a1-en"]["task"]["public"],
+        "private": private,
+        "task_id": ids["task_id"],
+        "revision_id": ids["revision_id"],
+    }
+    scopes = policy.disagreements(primary, secondary)
+    adjudication_attempts = 0
+
+    async def exchange(url, key, payload, timeout, deadline):
+        nonlocal adjudication_attempts
+        data = json.loads(payload["messages"][1]["content"])
+        if data["operation"] == "adjudicate":
+            adjudication_attempts += 1
+            assert payload["model"] == "glm-5.3-flash"
+            assert payload["response_format"]["type"] == "json_object"
+            assert data["original_response"] == RESPONSE
+            assert data["ratings"] == [primary, secondary] and data["disputes"] == scopes
+            content = {
+                **data["identity"],
+                "resolutions": [
+                    {
+                        "scope": scope,
+                        "decision": "uphold_primary",
+                        "evidence": [
+                            {
+                                "evaluation_id": primary["evaluation_id"],
+                                "span_id": "fabricated"
+                                if adjudication_attempts == 1
+                                else next(iter(spans)),
+                            }
+                        ],
+                        "requirement_ids": [],
+                        "rationale": "The excerpt supports this judgment.",
+                    }
+                    for scope in scopes
+                ],
+            }
+        else:
+            assert data["operation"] == "feedback"
+            assert payload["model"] == "openai/gpt-4.1-mini"
+            assert payload["response_format"]["type"] == "json_schema"
+            assert "original_response" not in data and "ratings" not in data
+            assert data["evidence"]["verified-1"]["quote"] == "Bonjour"
+            content = {
+                **data["identity"],
+                "strengths": [
+                    {
+                        "competency_id": "W01",
+                        "verified_evidence_ids": ["verified-1"],
+                        "text": "You opened with a clear greeting.",
+                    }
+                ],
+                "priorities": [],
+                "limitations": [],
+            }
+        return 200, json.dumps(
+            {
+                "model": payload["model"],
+                "usage": {"total_tokens": 10},
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(content)}}],
+            }
+        ).encode()
+
+    monkeypatch.setattr(transport, "exchange", exchange)
+    try:
+        value, _, provenance = evaluation.adjudicate(
+            bundle(),
+            snapshot,
+            task,
+            {"id": ids["response_id"], "original": RESPONSE},
+            {"payload": primary, "spans": spans},
+            {"payload": secondary, "spans": spans},
+            scopes,
+        )
+        assert value["resolutions"][0]["decision"] == "uphold_primary"
+        assert [row["validation_outcome"] for row in provenance["attempts"]] == [
+            "invalid_evidence",
+            "accepted",
+        ]
+        findings, provenance = report.feedback(
+            bundle(),
+            {"config": snapshot, "id": uuid4()},
+            policy.Decision("supported", level="A2"),
+            {"verified-1": {"competency_id": "W01", "kind": "strength", "quote": "Bonjour"}},
+            "en",
+        )
+        assert findings[0].examples == ["Bonjour"]
+        assert provenance["provider"] == "openrouter" and provenance["usage"]["total_tokens"] == 10
+        assert RESPONSE not in caplog.text and "synthetic-feedback-key" not in caplog.text
+    finally:
+        get_settings.cache_clear()

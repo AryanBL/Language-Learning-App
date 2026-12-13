@@ -3,7 +3,7 @@
 from hashlib import sha256
 
 from app.assessment.contracts import BANDS
-from app.assessment.writing import bank, validation
+from app.assessment.writing import ai, bank, validation
 
 SCENARIOS = {
     "en": [
@@ -106,7 +106,12 @@ MOVES = {
 
 
 def seed(db, skill, config):
-    validation.require(config["provider"] == "fixture", "Fixtures require the fixture provider")
+    validation.require(
+        all(
+            ai.selected_provider(config, op) == "fixture" for op in ("generate", "review", "refine")
+        ),
+        "Fixtures require the fixture provider",
+    )
     count = 0
     for language, scenarios in SCENARIOS.items():
         for key, blueprint in skill.blueprints.items():

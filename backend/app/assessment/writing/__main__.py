@@ -6,9 +6,16 @@ import json
 import psycopg
 from psycopg.rows import dict_row
 
-from app.assessment.writing import ai, bank, fixtures
-from app.assessment.writing.skill import bundle, resolve
+from app.assessment.text_ai.capabilities import REGISTRY
+from app.assessment.text_ai.configuration import ConfigurationError, capabilities
+from app.assessment.text_ai.transport import ProviderError
+from app.assessment.writing import ai, bank, fixtures, metrics
+from app.assessment.writing.skill import SkillError, bundle, resolve
 from app.config import get_settings
+
+
+def display(value):
+    print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
 
 
 def main():
@@ -17,6 +24,14 @@ def main():
     sub.add_parser("inventory")
     sub.add_parser("failures")
     sub.add_parser("seed")
+    sub.add_parser("providers")
+    model = sub.add_parser("model")
+    model.add_argument("provider", choices=REGISTRY)
+    model.add_argument("identifier")
+    usage = sub.add_parser("usage")
+    selection = usage.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--attempt")
+    selection.add_argument("--revision")
     compatibility = sub.add_parser("check")
     compatibility.add_argument("--attempt")
     generate = sub.add_parser("generate")
@@ -30,7 +45,25 @@ def main():
         action.add_argument("revision")
     args = parser.parse_args()
     settings = get_settings()
-    skill = bundle()
+    if args.command == "providers":
+        display({name: sorted(models) for name, models in REGISTRY.items()})
+        return
+    if args.command == "model":
+        try:
+            display(capabilities(settings, args.provider, args.identifier).model_dump(mode="json"))
+        except ConfigurationError as exc:
+            parser.error(str(exc))
+        return
+    if args.command == "check" and not args.attempt:
+        try:
+            config = ai.snapshot(bundle())
+            status = ai.inspect_config(config)
+        except (SkillError, ConfigurationError) as exc:
+            parser.error(str(exc))
+        display({"config": config, "availability": status})
+        if any(not entry["available"] for entry in status.values()):
+            raise SystemExit(1)
+        return
     with psycopg.connect(settings.dsn, row_factory=dict_row, autocommit=True) as db:
         if args.command == "inventory":
             value = db.execute(
@@ -45,35 +78,58 @@ def main():
                    ORDER BY created_at DESC LIMIT 100"""
             ).fetchall()
         elif args.command == "check":
-            config = ai.snapshot(skill)
-            if args.attempt:
-                row = db.execute(
-                    "SELECT config FROM writing_v2_attempts WHERE id=%s", (args.attempt,)
-                ).fetchone()
-                if not row:
-                    parser.error("Writing attempt not found")
-                config = row["config"]
-            resolve(config)
-            value = config
+            row = db.execute(
+                "SELECT config FROM writing_v2_attempts WHERE id=%s", (args.attempt,)
+            ).fetchone()
+            if not row:
+                parser.error("Writing attempt not found")
+            config = row["config"]
+            try:
+                resolve(config)
+            except SkillError as exc:
+                display({"config": config, "compatibility_error": str(exc)})
+                raise SystemExit(1) from None
+            value = {"config": config, "availability": ai.inspect_config(config)}
+        elif args.command == "usage":
+            value = (
+                metrics.attempt_usage(db, args.attempt)
+                if args.attempt
+                else metrics.revision_usage(db, args.revision)
+            )
         elif args.command == "seed":
-            if settings.app_environment == "production" or settings.ai_provider != "fixture":
-                parser.error("Seeding requires development or test and AI_PROVIDER=fixture")
+            try:
+                skill = bundle()
+                config = ai.snapshot(skill)
+            except SkillError as exc:
+                parser.error(str(exc))
+            if settings.app_environment == "production" or any(
+                ai.selected_provider(config, name) != "fixture"
+                for name in ("generate", "review", "refine")
+            ):
+                parser.error("Seeding requires fixture bank operations in development or test")
             with db.transaction():
                 db.execute("SELECT pg_advisory_xact_lock(174202612)")
-                value = {"added": fixtures.seed(db, skill, ai.snapshot(skill))}
+                value = {"added": fixtures.seed(db, skill, config)}
         elif args.command == "generate":
-            if settings.ai_provider != "openai" or not settings.openai_api_key:
-                parser.error("Live generation requires configured OpenAI credentials")
-            value = {
-                "approved_revision": bank.generate(
-                    db,
-                    ai.snapshot(skill),
-                    args.blueprint,
-                    args.family,
-                    args.language,
-                    args.topic,
-                )
-            }
+            try:
+                config = ai.snapshot(bundle())
+                status = ai.inspect_config(config)
+                if any(not status[name]["available"] for name in ("generate", "review", "refine")):
+                    parser.error("Generation, review and refinement need available credentials")
+                value = {
+                    "approved_revision": bank.generate(
+                        db,
+                        config,
+                        args.blueprint,
+                        args.family,
+                        args.language,
+                        args.topic,
+                    )
+                }
+            except SkillError as exc:
+                parser.error(str(exc))
+            except ProviderError as exc:
+                parser.error(f"Writing provider error: {exc.code}")
         else:
             state = "retired" if args.command == "retire" else "invalidated"
             value = db.execute(
@@ -84,7 +140,7 @@ def main():
             ).fetchone()
             if value is None:
                 parser.error("Revision is absent or not eligible for this transition")
-    print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
+    display(value)
 
 
 if __name__ == "__main__":

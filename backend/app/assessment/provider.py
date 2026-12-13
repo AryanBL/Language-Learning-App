@@ -16,6 +16,8 @@ from app.assessment.contracts import (
     Writing,
     validate,
 )
+from app.assessment.text_ai import transport
+from app.assessment.text_ai.transport import ProviderError as ProviderError
 from app.config import get_settings
 
 PROMPT_VERSION = "diagnostic-2"
@@ -47,11 +49,6 @@ supported by the script and the question requires listening. Check that the dema
 for the supplied band and criterion. Return the zero-based answer index and an exact supporting
 excerpt. If the task is ambiguous, answerable without the recording, off-band, or the evidence
 is missing, mark valid false, answer_index -1 and anchor empty."""
-
-
-class ProviderError(Exception):
-    def __init__(self, code):
-        self.code = code
 
 
 def identity():
@@ -151,7 +148,9 @@ def review_listening(task, ctx, model):
     }
 
 
-def completion(schema, op, ctx, model, system=SYSTEM, *, max_tokens=2600, deadline=35):
+def completion(
+    schema, op, ctx, model, system=SYSTEM, *, max_tokens=2600, deadline=35, writing_legacy=False
+):
     key = get_settings().openai_api_key
     if not key or model == "unconfigured":
         raise ProviderError("configuration")
@@ -172,6 +171,19 @@ def completion(schema, op, ctx, model, system=SYSTEM, *, max_tokens=2600, deadli
             },
         },
     }
+    if writing_legacy:
+        reply = transport.send(
+            "https://api.openai.com/v1", key, body, httpx.Timeout(20, connect=5), deadline, "openai"
+        )
+        if reply.error:
+            raise ProviderError(
+                reply.error,
+                provenance={
+                    "actual_model": reply.actual_model,
+                    "usage": reply.usage,
+                },
+            )
+        return reply.value, reply.actual_model, reply.usage
     started = monotonic()
     with httpx.stream(
         "POST",

@@ -54,7 +54,7 @@ def evaluate(skill, config, operation, assignment, submission):
             private,
             text,
             submission["skipped"],
-            fixture=config["provider"] == "fixture",
+            fixture=ai.selected_provider(config, operation) == "fixture",
         )
 
     if submission["skipped"] or not (text or "").strip():
@@ -157,6 +157,19 @@ def adjudicate(skill, config, assignment, submission, first, second, scopes):
             "ratings": [first["payload"], second["payload"]],
         },
         check,
+        fixture=lambda: {
+            **ids,
+            "resolutions": [
+                {
+                    "scope": scope,
+                    "decision": "unresolved",
+                    "evidence": [],
+                    "requirement_ids": [],
+                    "rationale": "Synthetic unresolved dispute.",
+                }
+                for scope in scopes
+            ],
+        },
     )
     return result.value, {}, result.provenance
 

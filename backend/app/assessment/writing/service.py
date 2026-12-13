@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment import provider
-from app.assessment.writing import bank, evaluation, policy, report
+from app.assessment.writing import ai, bank, evaluation, policy, report
 from app.assessment.writing import repository as repo
 from app.assessment.writing.skill import SkillError, resolve
 from app.db import get_pool
@@ -88,7 +88,8 @@ def lock_worker(db, job, lease):
         if group["abandoned_at"]:
             return None
     return db.execute(
-        "SELECT * FROM writing_v2_jobs WHERE submission_id=%s AND lease=%s FOR UPDATE",
+        """SELECT * FROM writing_v2_jobs WHERE submission_id=%s AND lease=%s
+           AND state='running' AND lease_until>clock_timestamp() FOR UPDATE""",
         (job["id"], lease),
     ).fetchone()
 
@@ -119,7 +120,7 @@ def claim(db):
                  lease_until=now()+interval '4 minutes',updated_at=now()
                WHERE submission_id=%s AND tries<3 AND
                (state='queued' OR (state='running' AND lease_until<now()))
-               RETURNING submission_id""",
+               RETURNING tries""",
             (lease, job["id"]),
         ).fetchone()
         if not row:
@@ -140,7 +141,7 @@ def claim(db):
                 )
             return None
         db.execute("UPDATE writing_v2_attempts SET state='evaluating' WHERE id=%s", (a["id"],))
-        return job, a, lease
+        return {**job, "job_try": row["tries"]}, a, lease
 
 
 def final_report(db, attempt, compiled):
@@ -268,7 +269,11 @@ def work(job, attempt, lease):
             )
         except provider.ProviderError as exc:
             # Preserve the disagreement even when the adjudication provider exhausts its budget.
-            unavailable = ({"adjudication_id": None, "resolutions": []}, {}, {"error": exc.code})
+            unavailable = (
+                {"adjudication_id": None, "resolutions": []},
+                {},
+                {**exc.provenance, "error": exc.code},
+            )
             adjudication = get("adjudicate", lambda: unavailable)
         if adjudication is None:
             return
@@ -334,12 +339,48 @@ def fail(job, lease, code, error):
         )
 
 
+def audit_calls(job, lease):
+    def begin(operation, attempt, deadline, metadata):
+        with get_pool().connection() as db, db.transaction():
+            if not lock_worker(db, job, lease):
+                raise provider.ProviderError("lease_lost")
+            db.execute(
+                """UPDATE writing_v2_jobs SET lease_until=GREATEST(
+                       lease_until, clock_timestamp() + %s * interval '1 second')
+                   WHERE submission_id=%s AND lease=%s""",
+                (deadline + 30, job["id"], lease),
+            )
+            db.execute(
+                """INSERT INTO writing_v2_ai_calls
+                   (submission_id,job_try,operation,call_number,provenance)
+                   VALUES (%s,%s,%s,%s,%s)""",
+                (
+                    job["id"],
+                    job["job_try"],
+                    operation,
+                    attempt + 1,
+                    Jsonb({**metadata, "validation_outcome": "interrupted_or_pending"}),
+                ),
+            )
+
+    def finish(operation, attempt, metadata):
+        with get_pool().connection() as db:
+            db.execute(
+                """UPDATE writing_v2_ai_calls SET finished_at=clock_timestamp(),provenance=%s
+                   WHERE submission_id=%s AND job_try=%s AND operation=%s AND call_number=%s""",
+                (Jsonb(metadata), job["id"], job["job_try"], operation, attempt + 1),
+            )
+
+    return ai.Audit(begin, finish)
+
+
 def process_once():
     with get_pool().connection() as db:
         claimed = claim(db)
     if not claimed:
         return
     job, attempt, lease = claimed
+    audit = ai.AUDIT.set(audit_calls(job, lease))
     try:
         work(job, attempt, lease)
     except SkillError:
@@ -350,12 +391,20 @@ def process_once():
             lease,
             exc.code,
             "writing_configuration_unavailable"
-            if exc.code == "configuration"
+            if exc.code
+            in (
+                "configuration",
+                "invalid_credentials",
+                "unsupported_model",
+                "unsupported_parameter",
+            )
             else "writing_evaluation_unavailable",
         )
     except Exception as exc:
         LOG.error("Writing job interrupted error_type=%s", type(exc).__name__)
         fail(job, lease, "interrupted", "writing_evaluation_unavailable")
+    finally:
+        ai.AUDIT.reset(audit)
 
 
 async def worker(stop):

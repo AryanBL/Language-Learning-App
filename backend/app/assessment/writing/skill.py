@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
 
 from app.assessment.contracts import BANDS
+from app.assessment.text_ai.configuration import OPERATION_PREFIX, Operation, validate
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "writing-diagnostic"
 RUNTIME_VERSION = "1.0.0"
@@ -20,15 +21,7 @@ VERSION_FIELDS = (
     "evaluation_instructions_version",
     "policy_version",
 )
-AI_OPERATIONS = (
-    "generate",
-    "review",
-    "refine",
-    "evaluate",
-    "independent_evaluation",
-    "adjudicate",
-    "feedback",
-)
+AI_OPERATIONS = tuple(OPERATION_PREFIX)
 RUNTIME_FILES = (
     "ai.py",
     "bank.py",
@@ -39,6 +32,7 @@ RUNTIME_FILES = (
     "validation.py",
     "fixtures.py",
 )
+LEGACY_RUNTIME_HASH = "364c9e53c9abdc3c630f6892a47ce85a0597385922e1cd1c835725957ece5f24"
 MODEL_SETTINGS = {"max_completion_tokens": 7200, "deadline_seconds": 35, "attempts": 2}
 SCHEMA_PREFIX = "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/"
 
@@ -291,13 +285,7 @@ class Bundle:
             "manifest": {path: self.hashes[path] for path in sorted(paths)},
         }
 
-    def snapshot(self, provider: str, models: dict[str, str]):
-        if (
-            set(models) != set(AI_OPERATIONS)
-            or provider not in ("openai", "fixture")
-            or any(not isinstance(model, str) or not model for model in models.values())
-        ):
-            raise SkillError("Unavailable model configuration")
+    def educational_snapshot(self):
         return {
             **{name: self.manifest[name] for name in VERSION_FIELDS},
             "resource_hashes": dict(sorted(self.hashes.items())),
@@ -319,9 +307,31 @@ class Bundle:
             "routing_version": RUNTIME_VERSION,
             "classification_version": RUNTIME_VERSION,
             "generation_version": RUNTIME_VERSION,
+        }
+
+    def snapshot(self, provider: str, models: dict[str, str]):
+        """Original snapshot format retained for historical records."""
+        if (
+            set(models) != set(AI_OPERATIONS)
+            or provider not in ("openai", "fixture")
+            or any(not isinstance(model, str) or not model for model in models.values())
+        ):
+            raise SkillError("Unavailable model configuration")
+        return {
+            **self.educational_snapshot(),
+            "runtime_hash": LEGACY_RUNTIME_HASH,
             "provider": provider,
             "models": models,
-            "model_settings": MODEL_SETTINGS,
+            "model_settings": dict(MODEL_SETTINGS),
+        }
+
+    def operation_snapshot(self, operations: dict[str, Operation]):
+        if set(operations) != set(AI_OPERATIONS):
+            raise SkillError("Missing writing operation settings")
+        return {
+            **self.educational_snapshot(),
+            "snapshot_version": 2,
+            "operations": {name: op.model_dump(mode="json") for name, op in operations.items()},
         }
 
 
@@ -351,6 +361,20 @@ def resolve(snapshot) -> Bundle:
         if len(key) != 64 or any(c not in "0123456789abcdef" for c in key):
             raise SkillError("Missing historical writing configuration")
         active = bundle(ROOT.parent / "writing-diagnostic-releases" / key)
-    if active.snapshot(snapshot["provider"], snapshot["models"]) != snapshot:
+    try:
+        version = snapshot.get("snapshot_version", 1)
+        if version == 1:
+            expected = active.snapshot(snapshot["provider"], snapshot["models"])
+        elif version == 2:
+            operations = {
+                name: validate(Operation.model_validate(value))
+                for name, value in snapshot["operations"].items()
+            }
+            expected = active.operation_snapshot(operations)
+        else:
+            raise SkillError("Unknown writing snapshot version")
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise SkillError("Unavailable pinned writing configuration") from None
+    if expected != snapshot:
         raise SkillError("Incompatible historical writing configuration")
     return active
