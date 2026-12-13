@@ -35,7 +35,7 @@ When introducing a new runtime version, add a registry entry and retain existing
 
 Reading V2 stocks its private bank outside learner HTTP requests. Each generation, review and refinement operation resolves its own validated provider configuration. The runtime loader still compiles the skill and relevant resources, and the blind review receives only the candidate's public module and review context. Every output goes through the full local Pydantic contract and the existing educational, review, lineage and duplicate checks. Provider settings are recorded on bank operations. Learner attempts pin the educational configuration and can continue using compatible bank modules after a provider change.
 
-Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Host processes read that file relative to the project. Compose forwards it to the API service and supplies container-local database, SMTP and audio storage settings. Recreate the API container after editing it and restart host-run APIs or long-lived generation processes. There is no separate reading worker service in this Compose project.
+Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Set the provider and model independently in the generation, review and refinement blocks. Each operation uses the selected provider’s endpoint and key. Reading V2 scoring and adaptive routing run in the backend without model calls. Host processes read that file relative to the project. Compose forwards it to the API service and supplies container-local database, SMTP and audio storage settings. Recreate the API container after editing it and restart host-run APIs or long-lived generation processes. There is no separate reading worker service in this Compose project.
 
 ```sh
 docker compose up -d --build --force-recreate api
@@ -47,7 +47,7 @@ From `backend`, the equivalent offline inspection commands are:
 ```sh
 python -m app.assessment.reading providers
 python -m app.assessment.reading capabilities qwen qwen3.5-plus
-python -m app.assessment.reading capabilities custom
+python -m app.assessment.reading capabilities custom nvidia/nemotron-3-ultra-550b-a55b:free
 python -m app.assessment.reading validate
 ```
 
@@ -59,21 +59,23 @@ The validator prints effective generation, review and refinement settings and cr
 | --- | --- |
 | `AI_DEFAULT_PROVIDER`, `AI_PROVIDER` | `AI_DEFAULT_PROVIDER` selects the default text provider. A blank default inherits the legacy `AI_PROVIDER`, which defaults to `openai`. The fixture provider requires `APP_ENVIRONMENT=development` or `test`. |
 | `AI_DEFAULT_MODEL`, `<PROVIDER>_MODEL` | The default provider uses `AI_DEFAULT_MODEL` then its own model variable. An operation that selects another provider uses that provider's model variable. Each operation can override its model explicitly. With legacy OpenAI settings and no new provider/model default, refinement can inherit `READING_GENERATION_MODEL` before `OPENAI_MODEL`. |
-| `<PROVIDER>_API_KEY`, `<PROVIDER>_BASE_URL` | Provider key and versioned API base path. Use the template defaults or the endpoint for your account. For Qwen and custom, supply the base path. The custom provider permits an unauthenticated endpoint. Use HTTPS for credentials outside a trusted local network. |
+| `<PROVIDER>_API_KEY`, `<PROVIDER>_BASE_URL` | Provider key and versioned API base path. Use the template defaults or the endpoint for your account. For Qwen and custom, supply the base path. Kilo uses `custom` with `https://api.kilo.ai/api/gateway` or `https://ai-gateway.kilo.ai/api/v1`. Registered Kilo `:free` models support an empty key in development/test. Other custom configurations require a key. Use HTTPS for credentials outside a trusted local network. |
 | `AI_CREDENTIALS`, `READING_<OP>_CREDENTIAL_ALIAS` | The optional JSON map has shape `{"qwen":{"review_account":"API_KEY_VALUE"}}`. Set the operation's alias to `review_account`. A named alias must exist for that provider. A blank alias uses its standard key. |
-| `AI_MODEL_PROFILES` | Optional JSON map from `provider:model` to a documented model with the same capabilities at that provider, or to a custom preset. This supports additional deployments and snapshots without a code edit. Add a registry profile for a new capability or wire protocol. |
+| `AI_MODEL_PROFILES` | Optional JSON map from `provider:model` to a registered model of that provider or to a custom preset. Use `{}` when unused. The registered Kilo models below work without aliases at either Kilo gateway URL. Existing explicit custom profile mappings still work. |
 | `READING_<OP>_PROVIDER`, `READING_<OP>_MODEL` | Highest precedence for provider/model selection. Replace `<OP>` with `GENERATION`, `REVIEW` or `REFINEMENT`. |
 | `READING_<OP>_TEMPERATURE`, `TOP_P`, `TOP_K`, `FREQUENCY_PENALTY`, `PRESENCE_PENALTY` | Use the full operation prefix for each suffix. A blank value leaves sampling to the selected model. Capability inspection reports bounds, including exclusive endpoints and restrictions in thinking mode. |
 | `READING_<OP>_THINKING`, `REASONING_EFFORT`, `THINKING_BUDGET` | Optional boolean toggle, named effort and positive token budget. Blank fields leave defaults to the model. A fixed mode can omit the toggle and use its documented effort setting. Unsupported effort names, including DeepSeek compatibility names that remap effort, fail validation. A thinking budget must leave room for the visible answer within the completion limit. |
 | `READING_<OP>_MAX_COMPLETION_TOKENS`, `TIMEOUT_SECONDS`, `DEADLINE_SECONDS` | Max tokens inherit `READING_MAX_COMPLETION_TOKENS` (9000). The request timeout inherits `READING_CALL_TIMEOUT_SECONDS` (30 s) and limits HTTP phases, with at most 5 s for connect. The overall request deadline inherits the operation's effective timeout and limits the entire exchange even if chunks keep arriving. Operation times support fractional seconds up to 1800. |
 | `READING_<OP>_OUTPUT_MODE` | Blank and `auto` use the selected profile's first applicable mode. Explicit values are `strict_json_schema`, `json_schema`, `json_object`, `function` and `prompt_json`. The fixture selects its local mode automatically. |
 | `READING_GENERATION_ATTEMPTS`, `READING_MAX_CALLS_PER_MODULE` | Three attempts and six calls by default. Local validation remains bounded by the same attempt limit. The bank reserves capacity for independent review and ends the trace on permanent configuration, model, parameter or credential errors. |
-| `AI_PRICING`, `AI_LOG_USAGE`, `AI_LOG_COST`, `AI_LOG_REQUEST_METADATA` | Optional explicit flat prices, plus INFO log switches (all true by default). Private bank provenance retains available usage regardless of switches. Logs omit prompts, responses, key aliases and authorization data. |
-| `CUSTOM_MAX_TOKENS_FIELD` | `max_tokens` (default) or `max_completion_tokens` for custom endpoints. |
+| `AI_PRICING`, `AI_LOG_USAGE`, `AI_LOG_COST`, `AI_LOG_REQUEST_METADATA` | Optional explicit flat prices, plus INFO log switches (all true by default). Private bank provenance retains available usage regardless of switches. Use `{}` when pricing overrides are unused. Logs omit prompts, responses, key aliases and authorization data. |
+| `CUSTOM_MAX_TOKENS_FIELD` | `max_tokens` (default) or `max_completion_tokens` for generic custom endpoints. The registered Kilo routes require `max_tokens`. |
 | `AUDIO_PROVIDER`, `OPENAI_AUDIO_API_KEY`, `OPENAI_AUDIO_MODEL`, `OPENAI_AUDIO_VOICE` | Audio has its own selector and optional key, with `OPENAI_API_KEY` as the legacy fallback. A blank audio selector preserves legacy fixture audio when `AI_PROVIDER=fixture`; otherwise it selects OpenAI Realtime. |
 | `READING_DIAGNOSTIC_V2_ENABLED` | Defaults to `false`. This controls new learner attempts. The operator CLI can stock the bank before rollout. |
 
 `strict_json_schema` sends the compatible strict subset of the reading contract. `json_schema` supplies the full JSON Schema to an endpoint that supports that mode. `json_object` sends the full schema in the system prompt and requests a JSON object. `function` forces one named submission function and reads its arguments as data without running a tool. `prompt_json` supplies the full schema and asks for a bare JSON object when the model/mode lacks a dedicated output constraint. The compiled skill stays at the start of the system message. Requests preserve stable prefixes for provider caching and carry only the context for the current operation.
+
+The template leaves Reading V2 disabled and shows a free-model configuration. OpenRouter requires `OPENROUTER_API_KEY` even for Muse Ember 1.1 Free. Kilo allows anonymous access to free models. The app sends one specific model ID per operation, and its OpenRouter adapter disables provider fallback. Free routes are subject to availability and rate limits. Kilo’s NVIDIA free routes are for trial use with non-sensitive data. [OpenRouter Muse Ember 1.1 API](https://openrouter.ai/meta/muse-ember-1.1:free/api), [Kilo authentication](https://kilo.ai/docs/gateway/authentication), [Kilo model catalog](https://api.kilo.ai/api/gateway/models).
 
 ### Provider capability matrix
 
@@ -88,6 +90,10 @@ The table describes registered profiles. The CLI shows exact model IDs, limits a
 | Z.ai `glm-5.3` | 1,000,000 / 131,072 | JSON object | Always thinking, `low/high/max`, temperature 0–1 and top-p 0.01–1 | Cache read and aggregate tokens |
 | Moonshot `kimi-k3.1-pro` | 1,000,000 / provider-selected maximum | Strict schema | Always thinking, `low/high/max` | Implicit prefix caching and cache-write details |
 | OpenRouter `openai/gpt-4.1-mini`, `openai/gpt-5-mini` | See the corresponding OpenAI profiles | Strict schema | Profile-specific OpenAI sampling settings or nested reasoning effort | Routed caching, reasoning and reported account cost when returned |
+| OpenRouter `meta/muse-ember-1.1:free` | 1,048,576 / 524,288 | Strict schema | Temperature 0–2 and nested reasoning effort. Leave thinking and budget blank. | Routed caching, reasoning and reported cost when returned |
+| Kilo `nvidia/nemotron-3-ultra-550b-a55b:free` | 1,000,000 / 65,536 | Prompt JSON | Temperature 0–2, top-p 0–1, thinking toggle and `medium/high` effort | Aggregate tokens |
+| Kilo `nvidia/nemotron-3.5-super-vl:free` | 1,000,000 / 131,072 | Strict schema | Temperature 0–2 | Aggregate tokens |
+| Kilo `nvidia/nemotron-3.5-lightning:free` | 1,000,000 / 65,536 | Prompt JSON | Temperature 0–2 and a thinking toggle. Set `THINKING=false` to reserve the full completion budget for the answer. | Aggregate tokens |
 | Custom | Endpoint-specific | Prompt JSON with the default `chat` preset | Use a known endpoint preset to enable more parameters | Aggregate tokens and compatible usage fields when returned |
 | Fixture `synthetic-v1` | Local | Synthetic candidate and review | All three reading operations must use fixture mode together. | Zero HTTP requests. A fixture module is identified in provenance. |
 
@@ -97,7 +103,7 @@ Additional wire references are [Model Studio Chat Completions](https://www.aliba
 
 ### Example configurations
 
-Apply one row at a time. Clear previous reading overrides when switching examples, or edit all three operation blocks explicitly. Set the required credential variables in `.env`. For Qwen, set `QWEN_BASE_URL` to the compatible-mode base URL shown for your Alibaba Model Studio region and workspace. For example, the international Singapore endpoint is `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` where available. [Model Studio endpoint reference](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)
+Apply one row at a time. Clear the template’s stage provider and model values and any incompatible stage settings when using a shared default from this table. Set the required credential variables in `.env`. For Qwen, set `QWEN_BASE_URL` to the compatible-mode base URL shown for your Alibaba Model Studio region and workspace. For example, the international Singapore endpoint is `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` where available. [Model Studio endpoint reference](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)
 
 | Experiment | Settings to paste, one assignment per line |
 | --- | --- |

@@ -158,6 +158,52 @@ MODELS = {
     "zai": {"glm-5.3": GLM53},
     "moonshot": {"kimi-k3.1-pro": KIMI, "kimi-k3.1-pro-highspeed": KIMI, "kimi-k3": KIMI},
     "openrouter": {
+        "meta/muse-ember-1.1:free": Capability(
+            context_window=1048576,
+            max_output_tokens=524288,
+            temperature=SAMPLING,
+            default_temperature=1.0,
+            reasoning_efforts=("minimal", "low", "medium", "high", "xhigh", "max"),
+            default_reasoning_effort="max",
+            output_modes=(
+                "strict_json_schema",
+                "json_schema",
+                "json_object",
+                "function",
+                "prompt_json",
+            ),
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+            function_strict=True,
+        ),
+        "nvidia/nemotron-3-ultra-550b-a55b:free": Capability(
+            context_window=262144,
+            max_output_tokens=235929,
+            temperature=SAMPLING,
+            default_temperature=1.0,
+            thinking_default=True,
+            reasoning_efforts=("none", "medium", "high"),
+            default_reasoning_effort="high",
+            output_modes=("prompt_json",),
+            usage_fields=ROUTER_USAGE,
+        ),
+        "nvidia/nemotron-3.5-super-vl:free": Capability(
+            context_window=1000000,
+            max_output_tokens=131072,
+            temperature=SAMPLING,
+            output_modes=("strict_json_schema", "json_schema", "json_object", "function", "prompt_json"),
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+            function_strict=True,
+        ),
+        "nvidia/nemotron-3.5-lightning:free": Capability(
+            context_window=1000000,
+            max_output_tokens=65536,
+            temperature=SAMPLING,
+            output_modes=("prompt_json",),
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+        ),
         "openai/gpt-4.1-mini": replace(
             GPT41,
             usage_fields=ROUTER_USAGE,
@@ -194,6 +240,43 @@ CUSTOM_PROFILES = {
         frequency_penalty=PENALTY,
         presence_penalty=PENALTY,
         output_modes=("json_schema", "json_object", "prompt_json"),
+    ),
+    # Kilo's free Lightning route does not advertise structured response formats.
+    "kilo-nemotron-lightning-free": Capability(
+        context_window=1000000,
+        max_output_tokens=65536,
+        temperature=SAMPLING,
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
+        output_modes=("prompt_json",),
+        usage_fields=("tokens",),
+    ),
+    "kilo-nemotron-super-vl-free": Capability(
+        context_window=1000000,
+        max_output_tokens=131072,
+        temperature=SAMPLING,
+        output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
+        function_strict=True,
+        usage_fields=("tokens",),
+    ),
+}
+
+# Kilo profiles are specific to its gateway, since "custom" can use other endpoints.
+KILO_BASE_URLS = frozenset({"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"})
+KILO_FREE_MODELS = {
+    "nvidia/nemotron-3.5-lightning:free": CUSTOM_PROFILES["kilo-nemotron-lightning-free"],
+    "nvidia/nemotron-3.5-super-vl:free": CUSTOM_PROFILES["kilo-nemotron-super-vl-free"],
+    "nvidia/nemotron-3-ultra-550b-a55b:free": Capability(
+        context_window=1000000,
+        max_output_tokens=65536,
+        temperature=SAMPLING,
+        top_p=PROBABILITY,
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
+        reasoning_efforts=("medium", "high"),
+        output_modes=("prompt_json",),
     ),
 }
 

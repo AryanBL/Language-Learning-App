@@ -120,6 +120,94 @@ def test_legacy_defaults_and_named_profiles():
     assert resolve_reading(s, "generate").metadata()["model_alias_for"] == "deepseek-flash"
 
 
+def test_anonymous_kilo_is_limited_to_verified_free_models_and_development(http_mock):
+    kilo_url = "https://api.kilo.ai/api/gateway"
+    allowed = settings(
+        custom_base_url=kilo_url,
+        reading_generation_provider="custom",
+        reading_generation_model="nvidia/nemotron-3.5-lightning:free",
+        reading_generation_thinking=False,
+        reading_generation_output_mode="prompt_json",
+    )
+    config = resolve_reading(allowed, "generate")
+    assert config.endpoint == "https://api.kilo.ai/api/gateway/chat/completions"
+    assert config.credential is None and not config.credential_required
+    assert config.capability.max_output_tokens == 65536
+
+    def exchange(request):
+        body = json.loads(request.content)
+        assert body["reasoning"] == {"effort": "none"}
+        return httpx.Response(200, json=reply(body["model"]))
+
+    http_mock(exchange)
+    assert transport.complete(Example, "generate", {}, "skill", config, {})[0]["answer"] == "ok"
+
+    review = settings(
+        custom_base_url=kilo_url,
+        reading_review_provider="custom",
+        reading_review_model="nvidia/nemotron-3.5-super-vl:free",
+        reading_review_output_mode="strict_json_schema",
+    )
+    assert resolve_reading(review, "review").output_mode == "strict_json_schema"
+
+    ultra = settings(
+        custom_base_url="https://ai-gateway.kilo.ai/api/v1",
+        reading_review_provider="custom",
+        reading_review_model="nvidia/nemotron-3-ultra-550b-a55b:free",
+        reading_review_max_completion_tokens=12000,
+    )
+    config = resolve_reading(ultra, "review")
+    assert config.output_mode == "prompt_json" and not config.credential_required
+
+    def exchange_ultra(request):
+        body = json.loads(request.content)
+        assert "authorization" not in request.headers
+        assert body["model"] == config.model and body["max_tokens"] == 12000
+        assert "models" not in body and "response_format" not in body
+        assert "reasoning" not in body
+        return httpx.Response(200, json=reply(body["model"]))
+
+    http_mock(exchange_ultra)
+    assert transport.complete(Example, "review", {}, "skill", config, {})[0]["answer"] == "ok"
+
+    for overrides, reasoning in (
+        ({"reading_review_thinking": True}, {"enabled": True}),
+        ({"reading_review_reasoning_effort": "high"}, {"effort": "high"}),
+    ):
+        configured = resolve_reading(ultra.model_copy(update=overrides), "review")
+        messages = [{"role": "system", "content": "skill"}]
+        body = transport.ADAPTERS["custom"].body(configured, messages, "Example", {}, {})
+        assert body["reasoning"] == reasoning
+
+    for overrides, parameter in (
+        ({"reading_review_output_mode": "strict_json_schema"}, "output_mode"),
+        ({"reading_review_reasoning_effort": "low"}, "reasoning_effort"),
+        ({"reading_review_thinking_budget": 1000}, "thinking_budget"),
+        ({"custom_max_tokens_field": "max_completion_tokens"}, "custom_max_tokens_field"),
+    ):
+        with pytest.raises(ProviderError, match="unsupported_parameters") as exc:
+            resolve_reading(ultra.model_copy(update=overrides), "review")
+        assert exc.value.parameter == parameter
+
+    for denied in (
+        allowed.model_copy(update={"app_environment": "production"}),
+        allowed.model_copy(
+            update={
+                "custom_base_url": "https://custom.example/api",
+                "reading_generation_thinking": None,
+            }
+        ),
+        allowed.model_copy(
+            update={
+                "reading_generation_model": "nvidia/nemotron-unregistered:free",
+                "reading_generation_thinking": None,
+            }
+        ),
+    ):
+        with pytest.raises(ProviderError, match="configuration"):
+            resolve_reading(denied, "generate")
+
+
 @pytest.mark.parametrize(
     ("provider", "model", "extra", "mode", "token_field", "wire"),
     [
@@ -192,7 +280,7 @@ def test_legacy_defaults_and_named_profiles():
             "openai/gpt-4.1-mini",
             {},
             "strict_json_schema",
-            "max_completion_tokens",
+            "max_tokens",
             {"provider": {"require_parameters": True, "allow_fallbacks": False}},
         ),
         (
@@ -200,8 +288,20 @@ def test_legacy_defaults_and_named_profiles():
             "openai/gpt-5-mini",
             {"reasoning_effort": "low"},
             "strict_json_schema",
-            "max_completion_tokens",
+            "max_tokens",
             {"reasoning": {"effort": "low"}},
+        ),
+        (
+            "openrouter",
+            "meta/muse-ember-1.1:free",
+            {"temperature": 0.7, "reasoning_effort": "low"},
+            "strict_json_schema",
+            "max_tokens",
+            {
+                "provider": {"require_parameters": True, "allow_fallbacks": False},
+                "temperature": 0.7,
+                "reasoning": {"effort": "low"},
+            },
         ),
         ("custom", "test-model", {}, "prompt_json", "max_tokens", {}),
     ],
@@ -336,6 +436,7 @@ def test_function_and_custom_json_schema(http_mock):
         ai_default_provider="custom",
         ai_default_model="local",
         custom_base_url="http://localhost:9000/v1",
+        custom_api_key="test-custom-key",
         ai_model_profiles={"custom:local": "json_schema"},
     )
     cfg = resolve_reading(s, "generate")
@@ -490,8 +591,7 @@ def test_bank_mixed_providers_refinement_and_blind_review(database, http_mock, m
         result = bank.generate(db, "en", "B1", bank.ConfiguredContent())
         assert result.module_id, result.reasons
         rows = db.execute(
-            "SELECT provenance FROM reading_modules "
-            "ORDER BY (provenance->>'retry_count')::int"
+            "SELECT provenance FROM reading_modules ORDER BY (provenance->>'retry_count')::int"
         ).fetchall()
     assert requests == [
         ("generate", "deepseek-flash"),

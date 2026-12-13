@@ -28,7 +28,12 @@ class ChatAdapter:
             **self.fixed_fields,
             **config.sampling,
         }
-        if self.thinking_field and config.explicit_thinking is not None:
+        if self.thinking_field == "reasoning":
+            if config.explicit_thinking is False:
+                body["reasoning"] = {"effort": "none"}
+            elif config.explicit_thinking is True and not config.reasoning_effort:
+                body["reasoning"] = {"enabled": True}
+        elif self.thinking_field and config.explicit_thinking is not None:
             body[self.thinking_field] = (
                 config.explicit_thinking
                 if self.thinking_field == "enable_thinking"
@@ -97,11 +102,13 @@ ADAPTERS = {
     ),
     "moonshot": ChatAdapter("max_completion_tokens", {}, reasoning_field="reasoning_effort"),
     "openrouter": ChatAdapter(
-        "max_completion_tokens",
+        "max_tokens",
         {
             "provider": {"require_parameters": True, "allow_fallbacks": False},
         },
         reasoning_field="reasoning",
     ),
-    "custom": ChatAdapter("max_tokens", {}),
+    "custom": ChatAdapter(
+        "max_tokens", {}, thinking_field="reasoning", reasoning_field="reasoning"
+    ),
 }

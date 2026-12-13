@@ -47,6 +47,7 @@ def inspect_operations(settings):
                 settings,
                 exc.metadata["provider"],
                 getattr(settings, f"reading_{label}_credential_alias"),
+                exc.metadata.get("requested_model") or "",
             )
             output[label] = {
                 **exc.metadata,

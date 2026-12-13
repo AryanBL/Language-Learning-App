@@ -106,6 +106,18 @@ class ConfiguredContent:
             if config.provider == "fixture":
                 self.metadata["actual_model"] = config.model
                 return self.fixture.complete(operation, data), config.model, {}
+            if schema is Candidate and config.output_mode == "prompt_json":
+                system += (
+                    "\n\nKeep the candidate envelope nested. Put language, target_band, "
+                    "blueprint_id, blueprint_version, passages, scoring_units and groups "
+                    "inside public. Put the eight private_answers alongside public. For "
+                    "SHORT_ANSWER and SENTENCE_COMPLETION, answer is an array of extracts, "
+                    "even for a single extract. For the other families use the exact "
+                    "selected ID or TRUE/FALSE/NOT_GIVEN code as specified by the family. "
+                    "For REFERENCE_IDENTIFICATION, response.expression is a span object "
+                    "with id, passage_id, paragraph_id, start, end and text. Include "
+                    "required nullable fields with explicit null values when unused."
+                )
             return transport.complete(
                 schema,
                 operation,

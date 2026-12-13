@@ -10,6 +10,8 @@ from pydantic import SecretStr
 from app.assessment.text_ai.capabilities import (
     BASE_URLS,
     CUSTOM_PROFILES,
+    KILO_BASE_URLS,
+    KILO_FREE_MODELS,
     MODELS,
     OPENAI_CHAT,
     Capability,
@@ -129,7 +131,7 @@ def model_capability(settings: Settings, provider: str, model: str, *, legacy_op
             return CUSTOM_PROFILES[profile]
         raise ProviderError("configuration", "model_profile")
     if provider == "custom":
-        return CUSTOM_PROFILES["chat"]
+        return _kilo_capability(settings, model) or CUSTOM_PROFILES["chat"]
     if legacy_openai:
         # Legacy deployments supplied arbitrary OpenAI structured-output model IDs.
         return replace(
@@ -171,13 +173,35 @@ def _credential(settings: Settings, provider: str, alias: str) -> SecretStr | No
     return getattr(settings, f"{provider}_api_key")
 
 
-def credential_status(settings: Settings, provider: str, alias: str) -> dict[str, bool]:
-    required = provider != "fixture" and (provider != "custom" or bool(alias.strip()))
+def _kilo_capability(settings: Settings, model: str) -> Capability | None:
+    if settings.custom_base_url.strip().rstrip("/") in KILO_BASE_URLS:
+        return KILO_FREE_MODELS.get(model)
+    return None
+
+
+def _anonymous_kilo_allowed(settings: Settings, model: str, alias: str) -> bool:
+    return (
+        not alias
+        and settings.app_environment in ("development", "test")
+        and _kilo_capability(settings, model) is not None
+    )
+
+
+def credential_status(
+    settings: Settings, provider: str, alias: str, model: str = ""
+) -> dict[str, bool]:
+    required = provider != "fixture"
     try:
         key = _credential(settings, provider, alias.strip()) if provider != "fixture" else None
         present = bool(key and key.get_secret_value().strip())
     except ProviderError:
         present = False
+    if (
+        provider == "custom"
+        and not present
+        and _anonymous_kilo_allowed(settings, model, alias.strip())
+    ):
+        required = False
     return {"credential_required": required, "credential_present": present}
 
 
@@ -217,6 +241,12 @@ def _resolve(
     if redact_model(settings, model) != model:
         raise ProviderError("configuration", "model")
     cap = model_capability(settings, provider, model, legacy_openai=legacy_openai)
+    if (
+        provider == "custom"
+        and _kilo_capability(settings, model) is not None
+        and settings.custom_max_tokens_field != "max_tokens"
+    ):
+        raise ProviderError("unsupported_parameters", "custom_max_tokens_field")
     explicit_thinking = options("thinking")
     thinking = cap.thinking_default if explicit_thinking is None else explicit_thinking
     if explicit_thinking is not None and (
@@ -248,7 +278,7 @@ def _resolve(
         raise ProviderError("unsupported_parameters", "output_mode")
     sampling = _sampling(cap, options, thinking)
     alias = (options("credential_alias") or "").strip()
-    credential_required = provider != "fixture" and (provider != "custom" or bool(alias))
+    credential_required = provider != "fixture"
     if provider == "fixture":
         if alias or settings.app_environment == "production":
             raise ProviderError("configuration", "fixture")
@@ -256,6 +286,9 @@ def _resolve(
     else:
         endpoint, credential = _endpoint(settings, provider), _credential(settings, provider, alias)
         credential = credential if credential and credential.get_secret_value().strip() else None
+        if provider == "custom" and not credential:
+            if _anonymous_kilo_allowed(settings, model, alias):
+                credential_required = False
         if require_credentials and credential_required and not credential:
             raise ProviderError("configuration", "credential")
     try:
