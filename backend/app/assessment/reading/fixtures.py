@@ -1,8 +1,11 @@
 """Synthetic reading modules for development and tests."""
 
 from random import Random
+from string import ascii_lowercase
+from typing import Any
 
 from app.assessment.reading.contracts import Candidate, ReviewQuality
+from app.assessment.reading.draft_contracts import GenerationDraft
 from app.assessment.reading.skill import Allocation, load_reading_skill, select_allocations
 from app.assessment.reading.text import word_count
 from app.assessment.text_ai.configuration import ProviderError
@@ -257,34 +260,196 @@ def blind_result(candidate):
     }
 
 
+def draft_from_candidate(candidate: Candidate, slots: list[dict]) -> GenerationDraft:
+    """Project authored and synthetic fixtures onto the production draft interface."""
+    passages, questions = [], []
+    keys = {key.unit_id: key for key in candidate.private_answers}
+    for passage, slot in zip(candidate.public.passages, slots, strict=True):
+        paragraph_refs = dict(zip((p.id for p in passage.paragraphs), ascii_lowercase))
+        groups = [g for g in candidate.public.groups if g.passage_id == passage.id]
+        group_refs = dict(zip((g.id for g in groups), ascii_lowercase))
+        heading_refs = {g.id: dict(zip((o.id for o in g.options), ascii_lowercase)) for g in groups}
+
+        def quoted(span):
+            return {"paragraph": paragraph_refs[span.paragraph_id], "text": span.text}
+
+        passages.append(
+            {
+                "slot": slot["slot"],
+                "title": passage.title,
+                "paragraphs": [
+                    {"ref": paragraph_refs[p.id], "text": p.text} for p in passage.paragraphs
+                ],
+                "heading_groups": [
+                    {
+                        "ref": group_refs[g.id],
+                        "reuse": g.reuse_headings,
+                        "headings": [
+                            {"ref": heading_refs[g.id][o.id], "text": o.text} for o in g.options
+                        ],
+                    }
+                    for g in groups
+                ],
+            }
+        )
+        units = [u for u in candidate.public.scoring_units if u.passage_id == passage.id]
+        for unit, definition in zip(units, slot["questions"], strict=True):
+            raw = unit.response.model_dump()
+            key = keys[unit.id]
+            anchors = key.evidence.anchors
+            evidence: dict[str, Any] = {
+                "kind": "text",
+                "anchors": [quoted(span) for span in anchors],
+            }
+            payload = {
+                "slot": definition["slot"],
+                "family": unit.family,
+                "prompt": unit.prompt,
+                "justification": key.justification,
+            }
+            if unit.family == "TRUE_FALSE_NOT_GIVEN":
+                if key.answer == "NOT_GIVEN":
+                    evidence = {
+                        "kind": "not_given",
+                        "nearby": [quoted(span) for span in anchors],
+                        "searched": [
+                            paragraph_refs[r] for r in key.evidence.searched_paragraph_ids
+                        ],
+                        "support_absent": key.evidence.support_absent,
+                        "contradiction_absent": key.evidence.contradiction_absent,
+                    }
+                payload["judgment"] = {"answer": key.answer, "evidence": evidence}
+            elif unit.family in {"SENTENCE_COMPLETION", "SHORT_ANSWER"}:
+                assert key.normalization is not None
+                payload.update(
+                    answer=key.answer,
+                    evidence=evidence,
+                    normalization=key.normalization.model_dump(),
+                )
+            elif unit.family == "MATCHING_HEADINGS":
+                assert isinstance(key.answer, str)
+                group_id = raw["group_id"]
+                payload.update(
+                    group=group_refs[group_id],
+                    paragraph=paragraph_refs[raw["paragraph_id"]],
+                    answer=heading_refs[group_id][key.answer],
+                    evidence=evidence,
+                )
+            else:
+                assert isinstance(key.answer, str)
+                options = dict(zip((o["id"] for o in raw["options"]), ascii_lowercase))
+                payload.update(
+                    answer=options[key.answer],
+                    options=[{"ref": options[o["id"]], "text": o["text"]} for o in raw["options"]],
+                )
+                if unit.family == "REFERENCE_IDENTIFICATION":
+                    by_id = {anchor.id: anchor for anchor in anchors}
+                    expression = by_id[raw["expression"]["id"]]
+                    referent = by_id[key.answer]
+                    payload.update(
+                        expression=quoted(expression),
+                        referent=quoted(referent),
+                        additional_anchors=[
+                            quoted(a) for a in anchors if a.id not in {expression.id, referent.id}
+                        ],
+                    )
+                else:
+                    payload["evidence"] = evidence
+            questions.append(payload)
+    return GenerationDraft.model_validate(
+        {
+            "passages": passages,
+            "questions": questions,
+            "rationale": candidate.generation.rationale,
+        }
+    )
+
+
+def blind_draft(draft: GenerationDraft, *, disagreement=False):
+    reviews = []
+    for question in draft.model_dump()["questions"]:
+        family = question["family"]
+        review = {"family": family, "question": question["slot"]}
+        if family == "TRUE_FALSE_NOT_GIVEN":
+            review["judgment"] = question["judgment"]
+        elif family == "REFERENCE_IDENTIFICATION":
+            review.update(
+                answer=question["answer"],
+                evidence={
+                    "kind": "text",
+                    "anchors": [
+                        question["expression"],
+                        question["referent"],
+                        *question["additional_anchors"],
+                    ],
+                },
+            )
+        else:
+            answer = question["answer"]
+            review.update(
+                answer=answer[0] if isinstance(answer, list) else answer,
+                evidence=question["evidence"],
+            )
+        reviews.append(review)
+    if disagreement:
+        choice = next(
+            (q for q in draft.model_dump()["questions"] if q["family"] == "MULTIPLE_CHOICE"), None
+        )
+        if choice:
+            review = next(r for r in reviews if r["question"] == choice["slot"])
+            review["answer"] = next(
+                o["ref"] for o in choice["options"] if o["ref"] != review["answer"]
+            )
+        else:
+            reviews[0] = {
+                "family": "UNSOLVED",
+                "question": reviews[0]["question"],
+                "reason": "ambiguous",
+            }
+    return {
+        "units": reviews,
+        "quality": dict.fromkeys(ReviewQuality.model_fields, True),
+        "findings": [],
+    }
+
+
 class ReadingFixture:
-    """Pair a deterministic synthetic candidate with its synthetic test review."""
+    """Pair a deterministic synthetic draft with its synthetic test review."""
 
     def __init__(self) -> None:
-        self.candidate: Candidate | None = None
+        self.draft: GenerationDraft | None = None
 
     def complete(self, operation, data):
         if operation == "review":
-            if self.candidate is None or self.candidate.public.model_dump() != data["public"]:
+            if self.draft is None:
                 raise ProviderError("configuration", "fixture")
-            return blind_result(self.candidate)
+            return blind_draft(self.draft)
+        if operation == "refine":
+            self.draft = GenerationDraft.model_validate(data["previous_draft"])
+            return self.draft.model_dump()
         ctx = load_reading_skill(
             operation,
             data["language"],
             data["blueprint_id"],
             data["blueprint_version"],
         )
-        previous = data.get("rejected_candidate")
-        candidate = synthetic(
-            ctx,
-            seed=int(data["candidate_id"].replace("-", ""), 16),
-            allocations=[Allocation.model_validate(row) for row in data["allocations"]],
-            candidate_id=data["candidate_id"],
-            replaces=previous["candidate_id"] if previous else None,
-        )
-        if previous:
-            candidate = Candidate.model_validate_json(
-                candidate.model_dump_json().replace("passage-", "replacement-")
+        candidate_id = data["_candidate_id"]
+        allocations = [
+            Allocation(
+                genre=p["genre"],
+                topic=p["topic"],
+                families=[q["family"] for q in p["questions"]],
+                competencies=[q["competency"] for q in p["questions"]],
             )
-        self.candidate = candidate
-        return candidate.model_dump()
+            for p in data["slots"]
+        ]
+        self.draft = draft_from_candidate(
+            synthetic(
+                ctx,
+                seed=int(candidate_id.replace("-", ""), 16),
+                allocations=allocations,
+                candidate_id=candidate_id,
+            ),
+            data["slots"],
+        )
+        return self.draft.model_dump()

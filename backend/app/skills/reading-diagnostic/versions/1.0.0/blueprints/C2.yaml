@@ -1,0 +1,58 @@
+id: C2
+version: 1.0.0
+competency_version: 1.0.0
+intended_use: full module
+target_band: C2
+passage_count: 2
+scoring_unit_count: 8
+require_independent_passages: true
+passage_specs:
+- band: C2
+  count: 2
+  scoring_units_per_passage: 4
+  words:
+    min: 380
+    target: 480
+    max: 600
+  genre_purposes:
+    literary_essay: leisure
+    satirical_sketch: leisure
+    analytical_essay: information_and_argument
+    critical_review: information_and_argument
+  allowed_topics: [memory and interpretation, public narratives, design and social values]
+  complexity: Dense, layered discourse with shifts in register or perspective and subtle rhetorical
+    effects. Use abstraction, ambiguity of tone and distant evidence while keeping the keyed reading
+    uniquely defensible.
+  allowed_competencies: [R01, R02, R03, R04, R05, R06, R07, R08, R09]
+  family_max_units_per_passage:
+    MULTIPLE_CHOICE: 2
+    TRUE_FALSE_NOT_GIVEN: 2
+    MATCHING_HEADINGS: 2
+    SENTENCE_COMPLETION: 2
+    SHORT_ANSWER: 2
+    REFERENCE_IDENTIFICATION: 2
+  extractive_units_per_passage:
+    min: 1
+    max: 2
+  extractive_max_words:
+    SENTENCE_COMPLETION: 4
+    SHORT_ANSWER: 4
+module_competency_groups:
+- [R04]
+- [R05, R06]
+- [R07]
+- [R08]
+- [R09]
+min_distinct_families: 3
+max_multiple_choice_units: 3
+selected_units:
+  min: 4
+  max: 6
+extractive_units:
+  min: 2
+  max: 4
+evidence_minimum:
+  anchored_spans_per_answer: 1
+  separated_spans_for_R09: 2
+  not_given_scope: all_paragraphs
+allow_surrounding_punctuation_normalization: false

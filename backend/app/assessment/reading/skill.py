@@ -19,6 +19,8 @@ from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveF
 from app.assessment.reading.text import ReadingError, require
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
+LEGACY_SKILL = "1.0.0"
+DRAFT_EXAMPLES = {op: f"examples/drafts/{op}.json" for op in ("generate", "review", "refine")}
 OPERATIONS = {
     "generate": "instructions/generate-module.md",
     "review": "instructions/review-module.md",
@@ -158,12 +160,40 @@ class ReadingSkillContext:
     def blueprint(self) -> Blueprint:
         return Blueprint.model_validate_json(self._blueprint_json)
 
-    def compile(self, *, omit_example=False):
-        return "\n\n".join(
-            fragment.content
-            for fragment in self.instruction_fragments
-            if fragment.role != "example" or not omit_example
-        )
+    def compile(self, *, omit_example=False, families=()):
+        compiled = []
+        for fragment in self.instruction_fragments:
+            if fragment.role == "duplicate_reference" or (
+                fragment.role == "example" and omit_example
+            ):
+                continue
+            if fragment.role == "example" and fragment.sources[0] in DRAFT_EXAMPLES.values():
+                records = json.loads(fragment.content)
+                if self.operation == "generate":
+                    priority = (
+                        "TRUE_FALSE_NOT_GIVEN",
+                        "REFERENCE_IDENTIFICATION",
+                        "MATCHING_HEADINGS",
+                        "SHORT_ANSWER",
+                        "MULTIPLE_CHOICE",
+                    )
+                    records = sorted(
+                        records, key=lambda row: priority.index(row["example"]["family"])
+                    )
+                    enabled = set(families)
+                    if "SENTENCE_COMPLETION" in enabled:
+                        enabled.add("SHORT_ANSWER")
+                    records = [
+                        row for row in records if not enabled or row["example"]["family"] in enabled
+                    ][:2]
+                if not records:
+                    continue
+                examples = json.dumps(records, ensure_ascii=False, separators=(",", ":"))
+                compiled.append("Fictional response fragments. Use fresh content and actual slots.")
+                compiled.append(examples)
+            else:
+                compiled.append(fragment.content)
+        return "\n\n".join(compiled)
 
 
 def covers(ids, groups):
@@ -301,11 +331,15 @@ def load_reading_skill(
     language: Language,
     blueprint_id: str,
     blueprint_version: str,
+    *,
+    skill_version: str | None = None,
 ) -> ReadingSkillContext:
     require(operation in OPERATIONS, "operation")
     require(language in LANGUAGES, "language")
     require(blueprint_id in (*BANDS, "screening"), "blueprint")
     root = ROOT.resolve()
+    if skill_version == LEGACY_SKILL:
+        root = (root / "versions" / LEGACY_SKILL).resolve()
     assets: dict[str, str] = {}
     manifest: dict[str, str] = {}
 
@@ -323,6 +357,7 @@ def load_reading_skill(
         return assets[name]
 
     version = read("VERSION")
+    require(skill_version is None or skill_version == version, "unsupported_skill_version")
     name = "reading-diagnostic"
     skill = read("SKILL.md").split("---", 2)
     require(len(skill) == 3 and not skill[0] and bool(skill[2].strip()), "invalid_skill")
@@ -367,7 +402,12 @@ def load_reading_skill(
             )
         except ValidationError:
             raise ReadingError("invalid_example") from None
-        fragments.append(Fragment("example", (path,), "Illustrative public data.\n" + data))
+        role = "example" if version == LEGACY_SKILL else "duplicate_reference"
+        fragments.append(Fragment(role, (path,), "Illustrative public data.\n" + data))
+    if version != LEGACY_SKILL:
+        draft_path = DRAFT_EXAMPLES[operation]
+        draft_examples = _draft_examples(operation, read(draft_path))
+        fragments.append(Fragment("example", (draft_path,), draft_examples))
     digest = sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
     return ReadingSkillContext(
         name,
@@ -383,9 +423,15 @@ def load_reading_skill(
     )
 
 
-def load_blueprint_contexts(language: Language, blueprint_id: str, version: str):
+def load_blueprint_contexts(
+    language: Language, blueprint_id: str, version: str, *, skill_version: str | None = None
+):
     operations: tuple[Operation, ...] = ("generate", "review", "refine")
-    contexts = {op: load_reading_skill(op, language, blueprint_id, version) for op in operations}
+    contexts = {
+        op: load_reading_skill(op, language, blueprint_id, version, skill_version=skill_version)
+        for op in operations
+    }
+    operation_assets = {*OPERATIONS.values(), *DRAFT_EXAMPLES.values()}
     generation = contexts["generate"]
     require(
         all(
@@ -393,15 +439,46 @@ def load_blueprint_contexts(language: Language, blueprint_id: str, version: str)
             and {
                 path: digest
                 for path, digest in ctx.source_manifest.items()
-                if path not in OPERATIONS.values()
+                if path not in operation_assets
             }
             == {
                 path: digest
                 for path, digest in generation.source_manifest.items()
-                if path not in OPERATIONS.values()
+                if path not in operation_assets
             }
             for ctx in contexts.values()
         ),
         "conflicting_definition",
     )
     return contexts
+
+
+def _draft_examples(operation: Operation, data: str) -> str:
+    from pydantic import TypeAdapter
+
+    from app.assessment.reading.draft_contracts import DraftFinding, Question, ReviewItem
+
+    try:
+        records = json.loads(data)
+        require(isinstance(records, list) and 1 <= len(records) <= 6, "invalid_example")
+        for record in records:
+            category = record["type"]
+            allowed = {
+                "generate": {"question"},
+                "review": {"review_item", "finding"},
+                "refine": {"question", "defect"},
+            }
+            require(category in allowed[operation], "invalid_example")
+            payload = record["example"]
+            if category == "defect":
+                require(
+                    set(payload) == {"code", "stage", "entity", "expected"}
+                    and all(isinstance(value, str) for value in payload.values()),
+                    "invalid_example",
+                )
+            else:
+                model = {"question": Question, "review_item": ReviewItem, "finding": DraftFinding}
+                TypeAdapter(model[category]).validate_python(payload)
+    except (ValueError, KeyError, TypeError):
+        raise ReadingError("invalid_example") from None
+    return json.dumps(records, ensure_ascii=False, separators=(",", ":"))

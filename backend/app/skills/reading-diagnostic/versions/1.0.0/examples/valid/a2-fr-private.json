@@ -1,0 +1,172 @@
+{
+  "candidate_id": "a2-fr",
+  "skill_version": "1.0.0",
+  "contract_id": "reading-module-candidate",
+  "contract_version": "1.0.0",
+  "generation_metadata": {
+    "fixture": true
+  },
+  "private_answers": [
+    {
+      "unit_id": "salle-u1",
+      "answer": "c",
+      "justification": "Le texte présente la salle, la réservation et les règles d’utilisation.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "salle-p1-s24-75",
+            "passage_id": "salle",
+            "paragraph_id": "salle-p1",
+            "start": 24,
+            "end": 75,
+            "text": "une petite salle que les habitants peuvent réserver"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "salle-u2",
+      "answer": "NOT_GIVEN",
+      "justification": "Le texte indique le nombre de places sans parler de la couleur des chaises.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "salle-p2-s0-23",
+            "passage_id": "salle",
+            "paragraph_id": "salle-p2",
+            "start": 0,
+            "end": 23,
+            "text": "La salle a huit places."
+          }
+        ],
+        "searched_paragraph_ids": [
+          "salle-p1",
+          "salle-p2"
+        ],
+        "support_absent": "Aucun paragraphe ne décrit des chaises vertes.",
+        "contradiction_absent": "Aucun paragraphe ne dit que les chaises sont d’une autre couleur."
+      }
+    },
+    {
+      "unit_id": "salle-u3",
+      "answer": [
+        "boîte bleue"
+      ],
+      "justification": "L’annonce indique quelle boîte demander pour obtenir des crayons.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "salle-p2-s122-203",
+            "passage_id": "salle",
+            "paragraph_id": "salle-p2",
+            "start": 122,
+            "end": 203,
+            "text": "Si vous avez besoin de papier ou de crayons, demandez la boîte bleue à l’accueil."
+          }
+        ]
+      },
+      "normalization": {
+        "ignore_case": true
+      }
+    },
+    {
+      "unit_id": "salle-u4",
+      "answer": "salle-p1-s150-168",
+      "justification": "L’expression reprend la période d’ouverture donnée juste avant.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "salle-p1-s150-168",
+            "passage_id": "salle",
+            "paragraph_id": "salle-p1",
+            "start": 150,
+            "end": 168,
+            "text": "du mardi au samedi"
+          },
+          {
+            "id": "salle-p1-s170-182",
+            "passage_id": "salle",
+            "paragraph_id": "salle-p1",
+            "start": 170,
+            "end": 182,
+            "text": "Ces horaires"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "sortie-u1",
+      "answer": "b",
+      "justification": "Nora demande l’avis de Lina sur les activités qu’elle vient de décrire.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "sortie-p2-s191-283",
+            "passage_id": "sortie",
+            "paragraph_id": "sortie-p2",
+            "start": 191,
+            "end": 283,
+            "text": "Après le jardin, nous rentrerons par la rue des écoles. Dis-moi si ce programme te convient."
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "sortie-u2",
+      "answer": "TRUE",
+      "justification": "Nora indique que le chemin de remplacement passe dans le bois.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "sortie-p2-s75-101",
+            "passage_id": "sortie",
+            "paragraph_id": "sortie-p2",
+            "start": 75,
+            "end": 101,
+            "text": "Il passe par un petit bois"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "sortie-u3",
+      "answer": "FALSE",
+      "justification": "Elle propose de manger après la promenade.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "sortie-p1-s250-298",
+            "passage_id": "sortie",
+            "paragraph_id": "sortie-p1",
+            "start": 250,
+            "end": 298,
+            "text": "On pourra manger un sandwich après la promenade."
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "sortie-u4",
+      "answer": [
+        "l'entrée du parc",
+        "entrée du parc"
+      ],
+      "justification": "Nora propose de se retrouver devant l’entrée du parc.",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "sortie-p1-s153-176",
+            "passage_id": "sortie",
+            "paragraph_id": "sortie-p1",
+            "start": 153,
+            "end": 176,
+            "text": "devant l’entrée du parc"
+          }
+        ]
+      },
+      "normalization": {
+        "ignore_case": true
+      }
+    }
+  ]
+}

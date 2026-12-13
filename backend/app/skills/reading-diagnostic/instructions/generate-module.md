@@ -1,7 +1,7 @@
 # Generate a module
 
-1. Read the selected blueprint and the backend's concrete allocations. Count scoring units, including each match in a shared heading group. Use the specified language consistently in passages and public item data.
-2. Write independent original passages with distinct scenarios and information. Fit the genre to the reading purpose and the language and discourse demands to the assigned band. Allocate stable passage, paragraph and scoring-unit IDs before anchoring evidence.
-3. Write exactly the assigned units. For each, include the family, competency, passage and band, public prompt and response data, private candidate answer, evidence and justification. Keep keys and evidence structurally separate. Group metadata supports presentation and contributes no scoring units.
-4. Solve each unit using its own passage and check that alternatives are demonstrably wrong or unsupported as the family requires. Check the entire candidate for cross-item and cross-passage cues, construct fit, fairness, and unnecessary writing demands. Use whole-passage absence evidence for NOT_GIVEN.
-5. Return the complete candidate in the supplied output contract. Leave provider identity and review provenance to the backend.
+Fill each passage and question slot exactly once. Use its specified genre, topic, purpose, band, family and competency. Write two independent original passages in the target language and keep within each blueprint word range. Submit paragraph text in reading order with short letter-based references unique within the passage. Group heading questions by a shared bank within their passage.
+
+Select answers from the same question's options, or from the named heading group. Extractive keys use an array of normalized exact extracts with the permitted normalization policy. Reference items supply an exact expression and referent excerpt in named paragraphs. The selected option text must equal the referent excerpt. Add separate excerpts for synthesis when needed.
+
+Use text evidence for support or contradiction. Each excerpt must occur exactly once in its named paragraph. Use a longer exact excerpt if necessary. Only NOT_GIVEN uses absence evidence, with all paragraph references in order and separate absence explanations. Use nearby exact excerpts where relevant. Apply the blueprint's coverage, independence and separated-span requirements. Solve every item before returning one draft.

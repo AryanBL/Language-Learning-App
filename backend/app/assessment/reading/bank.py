@@ -5,10 +5,19 @@ from time import monotonic
 from typing import Any, Protocol
 from uuid import uuid4
 
+from psycopg import Error as DatabaseError
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from app.assessment.reading import configuration
+from app.assessment.reading.assembly import (
+    Assembly,
+    assemble,
+    assemble_review,
+    enforce_preservation,
+    repair_scope,
+    slot_table,
+)
 from app.assessment.reading.contracts import (
     BLUEPRINT_VERSION,
     CONTRACT_VERSION,
@@ -16,13 +25,17 @@ from app.assessment.reading.contracts import (
     PublicModule,
     Review,
 )
+from app.assessment.reading.defects import Defect, DraftFailure, schema_defects
+from app.assessment.reading.draft_contracts import (
+    DRAFT_VERSION,
+    GenerationDraft,
+    RefinementDraft,
+    ReviewDraft,
+)
 from app.assessment.reading.duplicates import (
-    NEAR_THRESHOLD,
     DuplicateRejection,
     SemanticProvider,
     check_duplicates,
-    content_hash,
-    similarity,
 )
 from app.assessment.reading.fixtures import ReadingFixture
 from app.assessment.reading.skill import Operation, load_blueprint_contexts, select_allocations
@@ -106,26 +119,15 @@ class ConfiguredContent:
             if config.provider == "fixture":
                 self.metadata["actual_model"] = config.model
                 return self.fixture.complete(operation, data), config.model, {}
-            if schema is Candidate and config.output_mode == "prompt_json":
-                system += (
-                    "\n\nKeep the candidate envelope nested. Put language, target_band, "
-                    "blueprint_id, blueprint_version, passages, scoring_units and groups "
-                    "inside public. Put the eight private_answers alongside public. For "
-                    "SHORT_ANSWER and SENTENCE_COMPLETION, answer is an array of extracts, "
-                    "even for a single extract. For the other families use the exact "
-                    "selected ID or TRUE/FALSE/NOT_GIVEN code as specified by the family. "
-                    "For REFERENCE_IDENTIFICATION, response.expression is a span object "
-                    "with id, passage_id, paragraph_id, start, end and text. Include "
-                    "required nullable fields with explicit null values when unused."
-                )
             return transport.complete(
                 schema,
                 operation,
-                data,
+                {key: value for key, value in data.items() if key != "_candidate_id"},
                 system,
                 config,
                 self.metadata,
                 adapt_schema=_strict_schema,
+                reading_metadata=True,
             )
         except ProviderError as exc:
             self.metadata.update(exc.metadata)
@@ -145,7 +147,7 @@ class GenerationResult:
     reasons: tuple[str, ...]
 
 
-def _config(ctx, allocations):
+def _config(ctx):
     blueprint = ctx.blueprint
     return {
         "language": ctx.language,
@@ -153,9 +155,7 @@ def _config(ctx, allocations):
         "skill_version": ctx.skill_version,
         "blueprint_id": ctx.blueprint_id,
         "blueprint_version": ctx.blueprint_version,
-        "allocations": [allocation.model_dump() for allocation in allocations],
-        "contract_id": SCHEMA_IDS[ctx.operation],
-        "contract_version": CONTRACT_VERSION,
+        "draft_version": DRAFT_VERSION,
     }
 
 
@@ -171,6 +171,8 @@ def _trace(ctx):
         "competency_version": ctx.blueprint.competency_version,
         "contract_id": SCHEMA_IDS[ctx.operation],
         "contract_version": CONTRACT_VERSION,
+        "draft_contract_version": DRAFT_VERSION,
+        "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
 
 
@@ -193,6 +195,84 @@ def _check_refinement(original, successor):
         )
 
 
+def _validation_defect(exc, stage, assembly: Assembly):
+    return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity)))
+
+
+def _review_defects(review, assembly, error):
+    if (
+        error.entity is None
+        and review.findings
+        and str(error) == "review_" + review.findings[0].dimension
+    ):
+        return DraftFailure(
+            *(
+                Defect(
+                    "review",
+                    "review_" + finding.dimension,
+                    assembly.entity(identifier) if identifier else "module",
+                )
+                for finding in review.findings
+                for identifier in (finding.affected_ids or [None])
+            )
+        )
+    return _validation_defect(error, "review", assembly)
+
+
+def _check_bank_compatibility(db, config, module_id):
+    row = db.execute(
+        "SELECT reading_module_compatible(m, %s) AS compatible FROM reading_modules m WHERE id=%s",
+        (config, module_id),
+    ).fetchone()
+    if not row or not row["compatible"]:
+        raise DraftFailure(Defect("bank_acceptance", "configuration"))
+
+
+def _approve(db, assembly, sample, semantic, provenance, config, module_id):
+    candidate = assembly.candidate
+    public = candidate.public
+    try:
+        with db.transaction():
+            # Serialize acceptance per language so a concurrent candidate sees the same bank.
+            db.execute(
+                "SELECT pg_advisory_xact_lock(%s,%s)",
+                (14270823, 1 if public.language == "en" else 2),
+            )
+            originals = [
+                PublicModule.model_validate(row["public_module"])
+                for row in db.execute(
+                    "SELECT public_module FROM reading_modules WHERE language=%s "
+                    "AND accepted_at IS NOT NULL",
+                    (public.language,),
+                ).fetchall()
+            ]
+            if sample:
+                check_duplicates(public, [sample], None)
+            duplicate = check_duplicates(public, originals, semantic)
+            provenance["stages"].update(duplicate_check="passed", bank_acceptance="passed")
+            changed = db.execute(
+                """UPDATE reading_modules SET status='accepted',accepted_at=now(),
+                   candidate=NULL,public_module=%s,frozen_keys=%s,module_hash=%s,
+                   passage_hashes=%s,semantic_clusters=%s,duplicate_checks=%s,provenance=%s
+                   WHERE id=%s AND status='validating'""",
+                (
+                    Jsonb(public.model_dump()),
+                    Jsonb([key.model_dump() for key in candidate.private_answers]),
+                    duplicate.module_hash,
+                    duplicate.passage_hashes,
+                    duplicate.clusters,
+                    Jsonb(asdict(duplicate)),
+                    Jsonb(provenance),
+                    module_id,
+                ),
+            )
+            if changed.rowcount != 1:
+                raise DraftFailure(Defect("bank_acceptance", "bank_write_failed"))
+            _check_bank_compatibility(db, config, module_id)
+    except DatabaseError:
+        raise DraftFailure(Defect("bank_acceptance", "bank_write_failed")) from None
+
+
 def generate(
     db,
     language,
@@ -207,18 +287,39 @@ def generate(
     contexts = load_blueprint_contexts(language, blueprint_id, BLUEPRINT_VERSION)
     ctx = contexts["generate"]
     allocations = select_allocations(ctx.blueprint, randomize=True)
+    slots = slot_table(ctx, allocations)
+    snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
+    archived_example = next(
+        (
+            f
+            for f in contexts["review"].instruction_fragments
+            if f.role in {"duplicate_reference", "example"}
+            and f.sources[0].endswith("-public.json")
+        ),
+        None,
+    )
+    sample = (
+        PublicModule.model_validate_json(archived_example.content.split("\n", 1)[1])
+        if archived_example
+        else None
+    )
     trace_id = str(uuid4())
     reasons: list[str] = []
-    last: Candidate | None = None
-    last_review: Review | None = None
+    feedback: list[Defect] = []
+    previous: GenerationDraft | None = None
+    previous_assembly: Assembly | None = None
+    previous_id: str | None = None
+    permitted_scope: set[str] = set()
+    review_findings: list[dict] = []
     calls = 0
     trace_calls: list[dict] = []
     trace_started = monotonic()
     for attempt in range(settings.reading_generation_attempts):
         if calls + 2 > settings.reading_max_calls_per_module:
             break
+        scope = permitted_scope
+        op: Operation = "refine" if scope else "generate"
         module_id = str(uuid4())
-        op: Operation = "generate" if last is None else "refine"
         provenance = {
             "trace_id": trace_id,
             "retry_count": attempt,
@@ -227,6 +328,7 @@ def generate(
             "scoring_policy": configuration.CURRENT_SCORING,
             "competency_groups": ctx.blueprint.module_competency_groups,
             "calls": [],
+            "stages": {},
         }
         db.execute(
             """INSERT INTO reading_modules(id,language,blueprint_id,blueprint_version,
@@ -243,7 +345,7 @@ def generate(
             ),
         )
 
-        def ask(schema, operation, data, *, omit_example=False):
+        def ask(schema, operation, data):
             nonlocal calls
             calls += 1
             context = contexts[operation]
@@ -259,42 +361,31 @@ def generate(
                 raw, model, usage = content.complete(
                     schema,
                     operation,
-                    {**_config(context, allocations), **data},
-                    context.compile(omit_example=omit_example),
+                    {**_config(context), **data},
+                    context.compile(families={f for row in allocations for f in row.families}),
                 )
-                call.update(model=model, usage=usage)
+                call.update(model=model, usage=usage, outcome="returned")
                 try:
                     output = schema.model_validate(raw)
                 except ValidationError as exc:
-                    errors = exc.errors(
-                        include_url=False, include_context=False, include_input=False
-                    )
-                    # The final path segment of an extra field comes from the response.
+                    errors = schema_defects(schema, exc, "draft_schema")
                     call["schema_errors"] = [
-                        {
-                            "path": error["loc"][:-1]
-                            if error["type"] == "extra_forbidden"
-                            else error["loc"],
-                            "type": error["type"],
-                        }
-                        for error in errors[:8]
+                        {"path": item.path, "type": item.observed} for item in errors
                     ]
-                    raise
-                call["outcome"] = "returned"
+                    call.update(outcome="schema_validation", validation_failure="schema_validation")
+                    raise DraftFailure(*errors) from None
+                provenance["stages"][f"{operation}_draft"] = "passed"
                 return output
-            except (ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError):
-                code = (
-                    "schema_validation"
-                    if isinstance(content, ConfiguredContent)
-                    else "invalid_output"
-                )
-                call.update(outcome=code, validation_failure="schema_validation")
-                raise ReadingError(code) from None
             except ProviderError as exc:
                 call.update(exc.metadata, outcome=exc.code)
-                if exc.code in ("invalid_json", "invalid_output"):
-                    call["validation_failure"] = exc.code
-                raise ReadingError(exc.code) from None
+                stage = "provider_transport"
+                if exc.code == "invalid_json":
+                    stage = "json_decoding"
+                elif isinstance(content, ConfiguredContent) and content.metadata.get(
+                    "response_json_decoded"
+                ):
+                    stage = "draft_schema"
+                raise DraftFailure(Defect(stage, exc.code)) from None
             finally:
                 if isinstance(content, ConfiguredContent):
                     call.update(content.metadata)
@@ -306,97 +397,131 @@ def generate(
                     (Jsonb(provenance), module_id),
                 )
 
+        def record_failure(exc):
+            items = [defect.record() for defect in exc.defects]
+            call = trace_calls[-1]
+            call["defects"] = items
+            call["failure_stage"] = exc.defects[0].stage
+            call["validation_failure"] = str(exc)
+            provenance["stages"][exc.defects[0].stage] = "failed"
+
+        def finalize(outcome):
+            provenance.update(
+                outcome=outcome,
+                trace_usage=summarize(trace_calls),
+                trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
+            )
+
+        draft = None
+        result = None
+        reviewer_response_failed = False
+        findings: list[dict] = []
         try:
             details: dict[str, Any] = {
-                "candidate_id": module_id,
+                "_candidate_id": module_id,
+                "slots": slots,
                 "previous_content": list(previous_content),
             }
-            if last is not None:
+            if feedback:
+                details["defects"] = [defect.record() for defect in feedback]
+            if op == "refine":
+                assert previous is not None
                 details.update(
-                    rejected_candidate=last.model_dump(),
-                    rejection_reasons=reasons[-1:],
-                    blind_review=last_review.model_dump() if last_review else None,
+                    previous_draft=previous.model_dump(),
+                    repair_scope=sorted(scope),
+                    blind_findings=review_findings,
                 )
-            elif trace_calls and trace_calls[-1].get("schema_errors"):
-                details["previous_schema_errors"] = trace_calls[-1]["schema_errors"]
-            original = last
-            candidate: Candidate = ask(Candidate, op, details)
-            last = candidate
-            last_review = None
+            schema = RefinementDraft if op == "refine" else GenerationDraft
+            draft = ask(schema, op, details)
+            if op == "refine":
+                assert previous is not None
+                enforce_preservation(previous, draft, scope)
+            original = previous_assembly if op == "refine" else None
+            try:
+                result = assemble(
+                    draft,
+                    ctx,
+                    slots,
+                    module_id,
+                    previous=original,
+                    previous_draft=previous if op == "refine" else None,
+                    replaces=previous_id if op == "refine" else None,
+                )
+            except ValidationError as exc:
+                raise DraftFailure(*schema_defects(Candidate, exc, "canonical_schema")) from None
+            provenance["stages"].update(
+                reference_resolution="passed", assembly="passed", canonical_schema="passed"
+            )
+            candidate = result.candidate
             db.execute(
                 "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
                 (Jsonb(candidate.model_dump()), module_id),
             )
-            require(candidate.candidate_id == module_id, "candidate_id")
-            _check_refinement(original, candidate)
-            validate_candidate(candidate, ctx, allocations)
-            # If a supplied example overlaps, omit it from the review context entirely.
-            public = candidate.public
-            example = next(
-                (f for f in contexts["review"].instruction_fragments if f.role == "example"), None
-            )
-            omit = False
-            if example:
-                sample = PublicModule.model_validate_json(example.content.split("\n", 1)[1])
-                omit = any(
-                    content_hash(a.text) == content_hash(b.text)
-                    or similarity(a.text, b.text) >= NEAR_THRESHOLD
-                    for a in public.passages
-                    for b in sample.passages
-                )
-            last_review = ask(Review, "review", {"public": public.model_dump()}, omit_example=omit)
+            try:
+                if op != "refine" or original is not None:
+                    _check_refinement(original.candidate if original else None, candidate)
+                elif candidate.generation.replaces_candidate_id != previous_id:
+                    raise ReadingError("refinement_lineage")
+                validate_candidate(candidate, ctx, allocations)
+            except ReadingError as exc:
+                raise _validation_defect(exc, "educational_validation", result) from None
+            provenance["stages"]["educational_validation"] = "passed"
+            if op == "refine":
+                provenance["stages"]["refinement"] = "validated"
+            projection = result.public_projection()
+            for review_attempt in range(2):
+                try:
+                    review_draft = ask(ReviewDraft, "review", {"public": projection})
+                    try:
+                        review = assemble_review(review_draft, result)
+                    except ValidationError as exc:
+                        raise DraftFailure(
+                            *schema_defects(Review, exc, "canonical_schema")
+                        ) from None
+                except DraftFailure as exc:
+                    record_failure(exc)
+                    if (
+                        review_attempt == 0
+                        and calls < settings.reading_max_calls_per_module
+                        and str(exc) not in PERMANENT_ERRORS
+                    ):
+                        continue
+                    reviewer_response_failed = True
+                    raise
+                break
             db.execute(
                 "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
-                (Jsonb(last_review.model_dump()), module_id),
+                (Jsonb(review.model_dump()), module_id),
             )
-            validate_review(candidate, last_review)
-            with db.transaction():
-                # Acceptance is serialized per language so concurrent generators see the same bank.
-                db.execute(
-                    "SELECT pg_advisory_xact_lock(%s,%s)", (14270823, 1 if language == "en" else 2)
-                )
-                originals = [
-                    PublicModule.model_validate(row["public_module"])
-                    for row in db.execute(
-                        "SELECT public_module FROM reading_modules WHERE language=%s "
-                        "AND accepted_at IS NOT NULL",
-                        (language,),
-                    ).fetchall()
+            provenance["stages"]["review_assembly"] = "passed"
+            try:
+                validate_review(candidate, review)
+            except ReadingError as exc:
+                findings = [
+                    {
+                        "dimension": item.dimension,
+                        "affected": item.affected,
+                        "reason": item.reason[:300],
+                    }
+                    for item in review_draft.findings[:8]
                 ]
-                if example:
-                    check_duplicates(public, [sample], None)
-                duplicate = check_duplicates(public, originals, semantic)
-                provenance.update(
-                    outcome="accepted",
-                    trace_usage=summarize(trace_calls),
-                    trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
-                )
-                db.execute(
-                    """UPDATE reading_modules SET status='accepted',accepted_at=now(),
-                       candidate=NULL,public_module=%s,frozen_keys=%s,module_hash=%s,
-                       passage_hashes=%s,semantic_clusters=%s,duplicate_checks=%s,provenance=%s
-                       WHERE id=%s AND status='validating'""",
-                    (
-                        Jsonb(public.model_dump()),
-                        Jsonb([k.model_dump() for k in candidate.private_answers]),
-                        duplicate.module_hash,
-                        duplicate.passage_hashes,
-                        duplicate.clusters,
-                        Jsonb(asdict(duplicate)),
-                        Jsonb(provenance),
-                        module_id,
-                    ),
-                )
+                raise _review_defects(review, result, exc) from None
+            provenance["stages"]["review"] = "passed"
+            finalize("accepted")
+            _approve(db, result, sample, semantic, provenance, snapshot, module_id)
             return GenerationResult(trace_id, module_id, tuple(reasons))
-        except ReadingError as exc:
-            reasons.append(str(exc))
-            if trace_calls and trace_calls[-1]["outcome"] == "returned":
-                trace_calls[-1]["validation_failure"] = str(exc)
+        except (DraftFailure, DuplicateRejection) as exc:
+            error = (
+                DraftFailure(Defect("duplicate_check", str(exc)))
+                if isinstance(exc, DuplicateRejection)
+                else exc
+            )
+            reasons.append(str(error))
+            record_failure(error)
+            finalize("rejected")
             provenance.update(
-                outcome="rejected",
                 rejection_reasons=reasons.copy(),
-                trace_usage=summarize(trace_calls),
-                trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
+                defects=[defect.record() for defect in error.defects],
             )
             db.execute(
                 """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s
@@ -409,6 +534,21 @@ def generate(
                     module_id,
                 ),
             )
-            if str(exc) in PERMANENT_ERRORS:
+            if reviewer_response_failed or str(exc) in PERMANENT_ERRORS:
                 break
+            permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
+            if error.defects[0].stage == "refinement" or (op == "refine" and draft is None):
+                # Keep the last trusted source when the attempted replacement drifted.
+                feedback = [*feedback, *error.defects][:8]
+                continue
+            if draft is not None and all(
+                defect.stage in permitted and defect.entity is not None for defect in error.defects
+            ):
+                previous, previous_assembly, previous_id = draft, result, module_id
+                permitted_scope = repair_scope(list(error.defects), slots)
+                review_findings = findings
+            else:
+                previous, previous_assembly, previous_id, review_findings = None, None, None, []
+                permitted_scope = set()
+            feedback = list(error.defects)
     return GenerationResult(trace_id, None, tuple(reasons or ["call_budget"]))

@@ -65,11 +65,13 @@ SCORING_POLICIES = {"reading-objective-1": text}
 OUTPUT_CONTRACTS = {"1.0.0": OutputContract(PublicModule, TypeAdapter(list[PrivateAnswer]))}
 
 
-def current_config(language: Language) -> AssessmentConfig:
+def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
     blueprints = {}
     manifest: dict[str, str] = {}
     for identifier in BLUEPRINT_IDS:
-        contexts = load_blueprint_contexts(language, identifier, BLUEPRINT_VERSION)
+        contexts = load_blueprint_contexts(
+            language, identifier, BLUEPRINT_VERSION, skill_version=skill_version
+        )
         for ctx in contexts.values():
             if any(
                 manifest.get(path, digest) != digest for path, digest in ctx.source_manifest.items()

@@ -12,7 +12,7 @@ from reading_fixtures import FakeProvider
 
 from app.assessment.reading import bank
 from app.assessment.reading.__main__ import inspect_operations, main
-from app.assessment.reading.contracts import Candidate, Review
+from app.assessment.reading.draft_contracts import GenerationDraft, RefinementDraft, ReviewDraft
 from app.assessment.text_ai import transport
 from app.assessment.text_ai.configuration import ProviderError, resolve_reading
 from app.assessment.text_ai.usage import Pricing, normalize
@@ -575,7 +575,7 @@ def test_bank_mixed_providers_refinement_and_blind_review(database, http_mock, m
         data = json.loads(user["content"])
         op = data.pop("operation")
         requests.append((op, body["model"]))
-        schema = Review if op == "review" else Candidate
+        schema = {"generate": GenerationDraft, "refine": RefinementDraft, "review": ReviewDraft}[op]
         value, _, _ = fake.complete(schema, op, data, system["content"])
         return httpx.Response(
             200,
@@ -644,12 +644,14 @@ def test_bank_failed_call_provenance_and_budget(
     assert last["trace_usage"]["requests_attempted"] == attempts
     if kind == "contract":
         assert call["validation_failure"] == "schema_validation"
-        assert {"path": ["public"], "type": "missing"} in call["schema_errors"]
+        assert {"path": ["passages"], "type": "missing"} in call["schema_errors"]
         assert {"path": [], "type": "extra_forbidden"} in call["schema_errors"]
         first, retry = [
             json.loads(json.loads(request.args[0].content)["messages"][-1]["content"])
             for request in mock.call_args_list
         ]
-        assert "previous_schema_errors" not in first
-        assert retry["previous_schema_errors"] == call["schema_errors"]
+        assert "defects" not in first
+        assert [
+            {"path": entry["path"], "type": entry["observed"]} for entry in retry["defects"]
+        ] == call["schema_errors"]
         assert "untrusted_" not in json.dumps([last, retry])

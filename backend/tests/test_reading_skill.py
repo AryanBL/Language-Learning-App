@@ -392,7 +392,7 @@ def validate_answers(payload):
 
 def check_candidate(payload, baseline):
     blueprint = parse(read(f"blueprints/{baseline['blueprint_id']}.yaml"))
-    assert payload["skill_version"] == read("VERSION").strip()
+    assert payload["skill_version"] == read("versions/1.0.0/VERSION").strip()
     assert (payload["contract_id"], payload["contract_version"]) == (
         "reading-module-candidate",
         "1.0.0",
@@ -410,7 +410,10 @@ def result_of(check, *args):
 
 
 def test_front_matter_and_references():
-    assert list(BUNDLE.rglob("SKILL.md")) == [BUNDLE / "SKILL.md"]
+    assert set(BUNDLE.rglob("SKILL.md")) == {
+        BUNDLE / "SKILL.md",
+        BUNDLE / "versions/1.0.0/SKILL.md",
+    }
     start, front_matter, body = read("SKILL.md").split("---", 2)
     assert not start and body.strip()
     front = parse(front_matter)

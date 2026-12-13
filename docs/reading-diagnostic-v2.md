@@ -29,11 +29,42 @@ On assignment and submission, the bank and database guard check the module langu
 
 New reports store the rubric, skill, blueprint, competency, output-contract, routing, and scoring identifiers and the relevant public hashes. Completed reports are served from their stored evidence even when a runtime version is unavailable. The private snapshot and module provenance stay server-side.
 
-When introducing a new runtime version, add a registry entry and retain existing implementations and compatible decoders for unfinished attempts. Add a new snapshot schema if its shape changes. Retain the source bundles needed to replenish earlier compatible banks. Each attempt saves the blueprint definitions and digests needed for delivery and scoring. Generating new material for a pinned older bundle also requires the corresponding generation and review assets.
+When introducing a new runtime version, add a registry entry and retain existing implementations and compatible decoders for unfinished attempts. Add a new snapshot schema if its shape changes. Retain the source bundles and hashes used by earlier compatible banks. Each attempt saves the blueprint definitions and digests needed for delivery and scoring. Stocking new material uses the active skill release and its own compatibility pins.
 
 ## Stocking the bank and configuring text providers
 
-Reading V2 stocks its private bank outside learner HTTP requests. Each generation, review and refinement operation resolves its own validated provider configuration. The runtime loader still compiles the skill and relevant resources, and the blind review receives only the candidate's public module and review context. Every output goes through the full local Pydantic contract and the existing educational, review, lineage and duplicate checks. Provider settings are recorded on bank operations. Learner attempts pin the educational configuration and can continue using compatible bank modules after a provider change.
+Reading V2 stocks its private bank outside learner HTTP requests. Each generation, review and refinement operation resolves its own validated provider configuration. Every approved module passes draft validation, canonical assembly, canonical validation, independent review and the existing duplicate and compatibility checks. Learner attempts pin their educational configuration.
+
+### Drafts, deterministic assembly, and review
+
+The stocking CLI still generates one module at a time. Each passage and question has a backend-owned allocation slot. The draft supplies the passages, questions, distractors, answer choices, exact excerpts, and educational justifications. Python fills canonical IDs, metadata, word counts, offsets, fixed English and French TFNG labels, and required storage fields. References use short symbols scoped to their passage, question, or heading group. An excerpt must match exactly once in the named paragraph. A longer exact excerpt can resolve ambiguity.
+
+```mermaid
+flowchart LR
+    subgraph Before
+      A[Model writes canonical Candidate] --> B[Canonical validation]
+      B --> C[Blind model writes canonical Review]
+      C --> D[Review agreement and duplicate check]
+      D --> E[Approved bank]
+    end
+    subgraph After
+      F[Model writes slot-based draft] --> G[Python assembles Candidate]
+      G --> H[Canonical validation]
+      H --> I[Blind model reviews public projection]
+      I --> J[Python assembles Review]
+      J --> K[Review agreement and duplicate check]
+      K --> L[Approved bank]
+      H -. Scoped candidate defect .-> M[Refiner returns replacement draft]
+      K -. Scoped review defect .-> M
+      M --> G
+    end
+```
+
+Draft answer branches distinguish option selections, matching headings, TFNG judgments, and arrays of extractive variants. A TFNG `NOT_GIVEN` response lists the searched paragraphs and explains the absence of both support and contradiction. Ordinary textual evidence carries exact excerpts without absence-search fields. Reference questions link the public expression and selected referent. The reviewer returns one independent extract for an extractive item or may report ambiguity, unanswerability, insufficient evidence, or reliance on outside knowledge. Python resolves reviewer evidence using public content before the existing canonical agreement checks run.
+
+Malformed reviewer responses can receive one retry against the same public projection, within the module call cap. Structured defects carry a stage, stable code, safe field path and affected slot when available. Refinement receives the prior typed draft, the affected dependency scope, and relevant blind findings. The assembler enforces unchanged passage, question, answer and evidence data outside that scope, retains IDs for identical public objects and rewires affected dependencies. Mandatory fresh review and the existing duplicate and compatibility gates still apply.
+
+Skill `1.1.0` is active. The runtime can load the exact archived `1.0.0` assets under their original logical paths. Existing pins, canonical contracts, blueprints, taxonomy, scores, and frozen reports retain their original versions. New material uses the new skill hashes. An older pinned attempt continues with eligible older inventory. If it runs out, archive the attempt and start a new one using the current pin.
 
 Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Set the provider and model independently in the generation, review and refinement blocks. Each operation uses the selected provider’s endpoint and key. Reading V2 scoring and adaptive routing run in the backend without model calls. Host processes read that file relative to the project. Compose forwards it to the API service and supplies container-local database, SMTP and audio storage settings. Recreate the API container after editing it and restart host-run APIs or long-lived generation processes. There is no separate reading worker service in this Compose project.
 
@@ -125,9 +156,58 @@ python -m app.assessment.reading trace TRACE_ID
 
 In Compose, run the live invocation as `docker compose exec -e RUN_LIVE_AI_TESTS=1 api python -m app.assessment.reading generate en screening`. Omit the live opt-in for the fixture configuration. Generate enough independently reviewed modules for retakes and multiple visits to each band before enabling the delivery flag. Retirement is available through `python -m app.assessment.reading retire MODULE_ID`. Add `--invalidate` to replace material in unfinished attempts.
 
+### Offline fixture verification and controlled free live probe
+
+From `backend`, point `PROFILE_TEST_DATABASE_URL` at a disposable PostgreSQL database or a development database where the test user can create its own isolated schemas. Use eSpeak NG for the listening fixture tests.
+
+```sh
+python -m app.assessment.reading validate
+python -m pytest -q tests/test_reading_drafts.py tests/test_reading_skill.py
+python -m pytest -q tests/test_reading_v2.py tests/test_text_ai.py
+ruff check .
+mypy app
+python -m pytest -q
+BROWSER_READING_V2=1 PYTHONPATH=. python tests/browser/run.py
+PYTHONPATH=. python tests/browser/run.py
+```
+
+After explicit authorization, run **one** controlled round from `backend` in the development environment. The probe creates its own schema, verifies the chosen OpenRouter endpoint, current zero prices, supported parameters and remaining quota, pins one route without fallback, and counts all inference POSTs against the lower of 12 or the remaining allowance. It stops upon a rate limit or a repeated defect. The default sequence is English screening, French screening, English A1, French B1, then English C2 if the prior samples were approved. Successful screening results exercise real assignment and the same-profile exposure restriction against a synthetic profile in the probe schema.
+
+```sh
+PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta
+```
+
+For a single-language screening run, use one of the following **instead of** the full round. Treat separate invocations as separate budgets.
+
+```sh
+PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta --screening en
+PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta --screening fr
+```
+
+| Probe operation | Reasoning effort | Temperature | Completion limit | HTTP timeout / overall deadline |
+| --- | --- | --- | --- | --- |
+| Generation | low | 0.25 | 12,000 | 120 s / 180 s |
+| Review | medium | Provider default | 12,000 | 180 s / 240 s |
+| Refinement | low | 0.30 | 12,000 | 120 s / 180 s |
+
+All three overrides use Muse Ember 1.1 Free and strict JSON Schema. They apply only to the probe process. Provider availability, model quality, latency, and approval reliability require live evidence. [OpenRouter model metadata](https://openrouter.ai/api/v1/models) · [OpenRouter account limits](https://openrouter.ai/docs/api/reference/limits).
+
+Set `RD_PROBE_SCHEMA` and `RD_TRACE_ID` to the values printed by the probe. Its result includes sanitized rejection records with stage, code, scope, token usage and latency. To re-read a trace with the same development database connection:
+
+```sh
+PGOPTIONS="-c search_path=${RD_PROBE_SCHEMA}" python -m app.assessment.reading trace "$RD_TRACE_ID"
+```
+
+To list rejected candidates in the probe schema with a shell-exported development `DATABASE_URL`:
+
+```sh
+PGOPTIONS="-c search_path=${RD_PROBE_SCHEMA}" psql "$DATABASE_URL" -X -c \
+  "SELECT id, blueprint_id, provenance->>'trace_id' AS trace_id, provenance->'defects' AS defects FROM reading_modules WHERE status='rejected' ORDER BY generated_at;"
+```
+
 ### Usage, trace inspection and limits
 
-Each trace includes effective settings, requested and returned model, output mode, request latency through response headers, time through response parsing, per-operation retries, validation failures, and provider or local outcomes. `trace TRACE_ID` reads each candidate row and its operations. The latest row includes cumulative known token/cost totals and the number of observations contributing to each metric. A missing field is unknown. A reported zero remains zero. Legacy prompt, completion and total token counts are retained. The non-reasoning count subtracts reasoning from inclusive output tokens, and cache read and cache-write counts are subtracted before estimating uncached input.
+Each trace records canonical and draft versions, model identity, the transmitted reasoning settings, output mode, available finish and upstream information, request and operation latency, per-operation retries, and validation, review, duplicate and acceptance outcomes. Historical records retain the fields that were available at the time. `trace TRACE_ID` reads each candidate row and its operations. The latest row includes cumulative known token/cost totals and the number of observations contributing to each metric. A missing field is unknown. A reported zero remains zero. Legacy prompt, completion and total token counts are retained. The non-reasoning count subtracts reasoning from inclusive output tokens, and cache read and cache-write counts are subtracted before estimating uncached input.
 
 OpenRouter account charges are stored separately from optional estimates. For example, the following records manually supplied flat test rates per million tokens:
 
@@ -145,7 +225,7 @@ The duplicate scan uses normalized passage hashes and five-word shingle similari
 
 ## Provisional policies and calibration
 
-The routing and deterministic scoring policy versions are `reading-routing-2` and `reading-objective-1`. The shipped skill, blueprint, taxonomy and candidate/review contract versions are 1.0.0. Objective scoring retains the existing answer-key and normalization rules. Classification also records how many units on each passage the learner answered.
+The routing and deterministic scoring policy versions are `reading-routing-2` and `reading-objective-1`. The active skill version is 1.1.0. Blueprint, taxonomy, canonical candidate/review and independent draft contract versions are 1.0.0. Objective scoring retains the existing answer-key and normalization rules. Classification also records how many units on each passage the learner answered.
 
 - A full module supports its band with at least 6/8, at least 2/4 on each passage, and a correct response in each mandatory competency group. Strong performance requires at least 7/8 and 3/4 per passage. A strong score with a missing group is classified as `strong_unsupported`.
 - Weak evidence requires at least three answered units on each passage and either at most 4/8 overall or at most 1/4 on one passage. Other unsupported outcomes are indeterminate. Explicit skips contribute no correct units. Missing technical responses leave the stage unscored and open. Screening can use raw scores to choose a starting band. A screening conflict requires at least three answers on the A2 passage.

@@ -1,10 +1,10 @@
 # Reading Diagnostic Skill
 
-This bundle specifies generation, blind review and refinement for English and French reading modules. The follow-up application integration will consume it using the [runtime loader contract](references/runtime-loader-contract.md).
+This bundle specifies generation, blind review and refinement for English and French reading modules. The backend loads it using the [runtime loader contract](references/runtime-loader-contract.md).
 
 ## Installation
 
-The bundle ships as files under `backend/app/skills/reading-diagnostic/`. A checkout that includes this directory already has the bundle installed. Keep the whole directory together so the loader can resolve its instructions, blueprints, references, and examples. Installing the files makes them available to the backend. The application still needs the loader described in the [runtime contract](references/runtime-loader-contract.md) to use them for diagnostics.
+The bundle ships as files under `backend/app/skills/reading-diagnostic/`. A checkout that includes this directory already has the bundle installed. Keep the whole directory together so the loader can resolve its instructions, blueprints, references, and examples. The active backend loader also supports the byte-preserved historical release under `versions/1.0.0`.
 
 ### Copy into an existing backend checkout
 
@@ -36,14 +36,14 @@ For a container build, run `docker compose build api` from the destination repos
 | [Screening](blueprints/screening.yaml), [A1](blueprints/A1.yaml), [A2](blueprints/A2.yaml), [B1](blueprints/B1.yaml), [B2](blueprints/B2.yaml), [C1](blueprints/C1.yaml) and [C2](blueprints/C2.yaml) | Per-version passage and scoring-unit allocations, bounds and content targets |
 | [Competencies](references/competencies.yaml) | Versioned application reading taxonomy |
 | [Question types](references/question-types.md) and [item writing](references/item-writing-rules.md) | Family semantics, evidence and normalization |
-| [Runtime contract](references/runtime-loader-contract.md) | Loading, version traceability and model request boundaries. Application Pydantic models will own the runtime schema. |
+| [Runtime contract](references/runtime-loader-contract.md) | Loading, version traceability and model request boundaries. Private draft and canonical Pydantic models own the runtime schema. |
 | [Source register](references/source-register.md) | Primary educational references and application design decisions |
 
 Version the skill, each blueprint, competency taxonomy and application output contracts independently. A change to a versioned blueprint or the taxonomy requires a new version of that resource. Bump the bundle version for changes to the runtime contents it delivers.
 
 ## Examples
 
-The English B1 and French A2 examples each have public passages and items in a standalone JSON file. Their private companion files carry frozen answers, evidence and fixture metadata. [Advanced item excerpts](examples/valid/advanced-items.md) illustrate stance, argument and synthesis in smaller units. [Invalid examples](examples/invalid/cases.yaml) apply isolated mutations or use synthetic content, with an expected detection layer and reason for each failure.
+The compact draft examples under `examples/drafts` are validated and selected by operation. The English B1 and French A2 examples each have public passages and items in a standalone JSON file. Their private companion files carry frozen answers, evidence and fixture metadata. [Advanced item excerpts](examples/valid/advanced-items.md) illustrate stance, argument and synthesis in smaller units. [Invalid examples](examples/invalid/cases.yaml) apply isolated mutations or use synthetic content, with an expected detection layer and reason for each failure.
 
 ## Offline validation
 

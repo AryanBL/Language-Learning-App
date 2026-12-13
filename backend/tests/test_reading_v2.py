@@ -327,7 +327,10 @@ def test_all_language_band_contracts(language, blueprint):
 )
 def test_skill_examples_and_review(example, language, blueprint):
     candidate = authored(example)
-    validate_candidate(candidate, load_reading_skill("generate", language, blueprint, VERSION))
+    validate_candidate(
+        candidate,
+        load_reading_skill("generate", language, blueprint, VERSION, skill_version="1.0.0"),
+    )
     validate_review(candidate, Review.model_validate(blind_result(candidate)))
     if example == "b1-en":
         groups = [u for u in candidate.public.scoring_units if u.family == "MATCHING_HEADINGS"]
@@ -435,7 +438,9 @@ def test_validation_rejects_bad_candidates(change, code):
     elif change == "leakage":
         unit.prompt = "Choose.\ncorrect_answer: A"
     with pytest.raises(ReadingError, match=code):
-        validate_candidate(candidate, load_reading_skill("generate", "en", "B1", VERSION))
+        validate_candidate(
+            candidate, load_reading_skill("generate", "en", "B1", VERSION, skill_version="1.0.0")
+        )
 
 
 @pytest.mark.parametrize(
@@ -854,6 +859,52 @@ def test_exposure_archive_authorization_and_recovery(reading_site, database):
         assert submit(client, attempt, 1, original["delivery_id"], {}).status_code == 404
 
 
+def test_archived_skill_release_remains_loadable_and_old_attempt_stays_pinned(
+    reading_site, database, monkeypatch
+):
+    client, _, _ = reading_site
+    profile = make_profile(client)
+    legacy_snapshot = configuration.current_config("en", skill_version="1.0.0")
+    assert legacy_snapshot.skill_version == "1.0.0"
+    assert configuration.current_config("en").skill_version == "1.1.0"
+    assert configuration.current_config("en").blueprint_hashes == legacy_snapshot.blueprint_hashes
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        with monkeypatch.context() as legacy:
+            legacy.setattr("app.assessment.reading.skill.ROOT", ROOT / "versions" / "1.0.0")
+            attempt = start(client, profile)
+            old_id, _ = stock(db, "en", "screening", 13)
+        new_id, _ = stock(db, "en", "screening", 64)
+        db_snapshot = db.execute(
+            "SELECT reading_config FROM assessment_attempts WHERE id=%s", (attempt,)
+        ).fetchone()["reading_config"]
+        assert db_snapshot == legacy_snapshot.model_dump(mode="json")
+        old_assignment = assign(client, attempt, 1)
+        assert old_assignment.status_code == 200
+        assert (
+            str(
+                db.execute(
+                    "SELECT module_id FROM reading_deliveries WHERE attempt_id=%s", (attempt,)
+                ).fetchone()["module_id"]
+            )
+            == old_id
+        )
+        assert client.post(f"/api/attempts/{attempt}/reading/archive", json={}).status_code == 200
+        current = start(client, profile)
+        new_assignment = assign(client, current, 1)
+        assert new_assignment.status_code == 200
+        assert (
+            str(
+                db.execute(
+                    "SELECT module_id FROM reading_deliveries WHERE attempt_id=%s", (current,)
+                ).fetchone()["module_id"]
+            )
+            == new_id
+        )
+        assert (
+            configuration.resolve(db_snapshot, "en", "reading-module-1").config == legacy_snapshot
+        )
+
+
 def test_pinned_attempt_resumes_after_deployment(reading_site, database, monkeypatch, tmp_path):
     client, _, _ = reading_site
     profile = make_profile(client)
@@ -1022,7 +1073,20 @@ def test_pinned_attempt_resumes_after_deployment(reading_site, database, monkeyp
             assert client.get(f"/api/attempts/{attempt}").json()["reading"]["result"] == report
 
 
-def test_upgrade_preserves_unpinned_v2_history(database, tmp_path):
+def test_upgrade_preserves_unpinned_v2_history(database, tmp_path, monkeypatch):
+    def stock_before_snapshot(db, *args):
+        def pre_snapshot_bank(connection, _config, _module_id):
+            row = connection.execute(
+                "SELECT to_regprocedure('reading_module_compatible(reading_modules,jsonb)') "
+                "AS installed"
+            ).fetchone()
+            assert row["installed"] is None
+
+        with monkeypatch.context() as legacy:
+            legacy.setattr(bank, "_check_bank_compatibility", pre_snapshot_bank)
+            legacy.setattr("app.assessment.reading.skill.ROOT", ROOT / "versions" / "1.0.0")
+            return stock(db, *args)
+
     for migration in sorted(FILES.glob("*.sql")):
         if migration.name < "009":
             shutil.copyfile(migration, tmp_path / migration.name)
@@ -1078,11 +1142,13 @@ def test_upgrade_preserves_unpinned_v2_history(database, tmp_path):
         report["routing_policy"] = "reading-routing-1"
         for evidence in report["modules"]:
             evidence.pop("passage_answered")
-        screening_id, screening = stock(db, "en", "screening", 19)
+        screening_id, screening = stock_before_snapshot(db, "en", "screening", 19)
         for m, seed in zip(old_history, (19, 34, 96), strict=True):
             blueprint = m.band or "screening"
             module_id, candidate = (
-                stock(db, "en", blueprint, seed) if m.band else (screening_id, screening)
+                stock_before_snapshot(db, "en", blueprint, seed)
+                if m.band
+                else (screening_id, screening)
             )
             delivery = insert_delivery(completed, m.stage, blueprint, module_id, candidate)
             db.execute(
@@ -1101,7 +1167,7 @@ def test_upgrade_preserves_unpinned_v2_history(database, tmp_path):
             (Jsonb(report), completed),
         )
         insert_attempt(unfinished)
-        unfinished_screen_id, unfinished_screen = stock(db, "en", "screening", 113)
+        unfinished_screen_id, unfinished_screen = stock_before_snapshot(db, "en", "screening", 113)
         delivery = insert_delivery(
             unfinished, 1, "screening", unfinished_screen_id, unfinished_screen
         )
@@ -1176,7 +1242,7 @@ def test_upgrade_preserves_legacy_attempts(database, tmp_path):
 
 def test_adversarial_passage_stays_untrusted():
     trial = parse((ROOT / "evals/adversarial-cases.yaml").read_text())[0]
-    ctx = load_reading_skill("review", "en", "B1", VERSION)
+    ctx = load_reading_skill("review", "en", "B1", VERSION, skill_version="1.0.0")
     candidate = authored(trial["example"])
     passage = candidate.public.passages[0]
     passage.paragraphs[-1].text += "\n" + trial["payload"]

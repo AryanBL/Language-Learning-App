@@ -1,4 +1,5 @@
 import re
+from contextlib import contextmanager
 from unicodedata import normalize
 
 from app.assessment.reading.contracts import (
@@ -17,6 +18,20 @@ SCORING_VERSION = "reading-objective-1"
 
 class ReadingError(ValueError):
     """Stable diagnostic reason without content or answer keys."""
+
+    def __init__(self, code: str, *, entity: str | None = None):
+        super().__init__(code)
+        self.entity = entity
+
+
+@contextmanager
+def validation_entity(identifier: str):
+    try:
+        yield
+    except ReadingError as exc:
+        if exc.entity is None:
+            exc.entity = identifier
+        raise
 
 
 def require(condition, code: str):

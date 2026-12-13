@@ -1,0 +1,30 @@
+version: "1.0.0"
+scope: Application taxonomy informed by reading constructs and CEFR descriptors. These are not official CEFR codes.
+competencies:
+  - id: R01
+    name: Gist or overall meaning
+    operation: Identify the main message or summarize the text as a whole.
+  - id: R02
+    name: Explicit detail
+    operation: Locate or paraphrase information expressly stated in the passage.
+  - id: R03
+    name: Vocabulary in context
+    operation: Use surrounding language to determine the intended sense of a word or phrase.
+  - id: R04
+    name: Inference
+    operation: Derive a warranted implication from textual clues.
+  - id: R05
+    name: Text organization
+    operation: Identify the function, order, or relationship of parts of the discourse.
+  - id: R06
+    name: Reference and cohesion
+    operation: Resolve a referring expression or interpret a cohesive link.
+  - id: R07
+    name: Author attitude, stance, purpose, or claim
+    operation: Identify the author's position or communicative intent from textual evidence.
+  - id: R08
+    name: Argument
+    operation: Explain the relationship between a claim, reason, and evidence using the text.
+  - id: R09
+    name: Synthesis
+    operation: Integrate information from separated parts of the same passage into a single supported interpretation.

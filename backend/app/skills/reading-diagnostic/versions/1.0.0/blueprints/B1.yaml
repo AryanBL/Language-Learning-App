@@ -1,0 +1,56 @@
+id: B1
+version: 1.0.0
+competency_version: 1.0.0
+intended_use: full module
+target_band: B1
+passage_count: 2
+scoring_unit_count: 8
+require_independent_passages: true
+passage_specs:
+- band: B1
+  count: 2
+  scoring_units_per_passage: 4
+  words:
+    min: 180
+    target: 230
+    max: 300
+  genre_purposes:
+    community_news: information_and_argument
+    email: correspondence
+    public_guide: instructions
+    short_narrative: leisure
+  allowed_topics: [shared spaces, community projects, everyday problem solving]
+  complexity: Connected paragraphs and some subordination. Let readers infer a consequence or motive
+    from a few clear clues and follow simple discourse shifts.
+  allowed_competencies: [R01, R02, R03, R04, R05, R06]
+  family_max_units_per_passage:
+    MULTIPLE_CHOICE: 2
+    TRUE_FALSE_NOT_GIVEN: 2
+    MATCHING_HEADINGS: 2
+    SENTENCE_COMPLETION: 2
+    SHORT_ANSWER: 2
+    REFERENCE_IDENTIFICATION: 1
+  extractive_units_per_passage:
+    min: 1
+    max: 2
+  extractive_max_words:
+    SENTENCE_COMPLETION: 3
+    SHORT_ANSWER: 3
+module_competency_groups:
+- [R01, R02]
+- [R04]
+- [R05]
+- [R06]
+min_distinct_families: 3
+max_multiple_choice_units: 3
+selected_units:
+  min: 4
+  max: 6
+extractive_units:
+  min: 2
+  max: 4
+evidence_minimum:
+  anchored_spans_per_answer: 1
+  separated_spans_for_R09: 2
+  not_given_scope: all_paragraphs
+allow_surrounding_punctuation_normalization: false

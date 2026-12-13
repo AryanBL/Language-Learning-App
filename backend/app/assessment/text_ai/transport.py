@@ -87,7 +87,7 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
         raise ProviderError("connection") from None
 
 
-def _response(config, raw, status, metadata, name):
+def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     try:
         data = _decode(raw)
     except ProviderError:
@@ -96,6 +96,10 @@ def _response(config, raw, status, metadata, name):
         raise
     if not isinstance(data, dict):
         raise ProviderError(_error_code(status, {}) if status != 200 else "invalid_output")
+    if reading_metadata:
+        upstream = data.get("provider")
+        if isinstance(upstream, str) and valid_model_id(upstream.replace(" ", "-")):
+            metadata["upstream_provider"] = redact_model(config.settings, upstream)
     usage = normalize(
         data.get("usage"),
         usage_fields=config.capability.usage_fields,
@@ -112,6 +116,24 @@ def _response(config, raw, status, metadata, name):
         choice = data["choices"][0]
         message = choice["message"]
         reason = choice["finish_reason"]
+        if (
+            reading_metadata
+            and isinstance(reason, str)
+            and reason
+            in {
+                "stop",
+                "length",
+                "tool_calls",
+                "content_filter",
+                "sensitive",
+                "refusal",
+                "error",
+                "network_error",
+                "insufficient_system_resource",
+                "aborted",
+            }
+        ):
+            metadata["finish_reason"] = reason
         if message.get("refusal") or reason in ("content_filter", "sensitive", "refusal"):
             raise ProviderError("model_refusal")
         if reason == "length":
@@ -135,6 +157,8 @@ def _response(config, raw, status, metadata, name):
     if not isinstance(content, str):
         raise ProviderError("invalid_output")
     value = _decode(content)
+    if reading_metadata:
+        metadata["response_json_decoded"] = True
     if not isinstance(value, dict):
         raise ProviderError("invalid_output")
     return value, metadata["actual_model"], usage
@@ -155,6 +179,7 @@ def complete(
     strict_schema=None,
     adapt_schema=None,
     max_bytes=MAX_RESPONSE_BYTES,
+    reading_metadata=False,
 ):
     started = monotonic()
     metadata.update(config.metadata(), request_attempted=False)
@@ -184,11 +209,25 @@ def complete(
             full_schema,
             strict_schema or full_schema,
         )
+        if reading_metadata:
+            metadata["wire_reasoning"] = {
+                key: body[key]
+                for key in (
+                    "reasoning",
+                    "reasoning_effort",
+                    "thinking",
+                    "thinking_budget",
+                    "enable_thinking",
+                )
+                if key in body
+            }
         deadline = started + config.deadline_seconds
         if monotonic() >= deadline:
             raise ProviderError("timeout")
         status, raw = asyncio.run(_exchange(config, body, metadata, max_bytes, deadline))
-        result = _response(config, raw, status, metadata, schema.__name__)
+        result = _response(
+            config, raw, status, metadata, schema.__name__, reading_metadata=reading_metadata
+        )
         if monotonic() >= deadline:
             raise ProviderError("timeout")
         return result

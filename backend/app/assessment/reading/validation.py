@@ -33,6 +33,7 @@ from app.assessment.reading.text import (
     normalization,
     options_for,
     require,
+    validation_entity,
     word_count,
 )
 
@@ -133,57 +134,63 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     except ValueError:
         raise ReadingError("language_mismatch") from None
     for ordinal, (passage, spec) in enumerate(zip(public.passages, bp.specs, strict=True), 1):
-        require(passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch")
-        require(
-            spec.words.includes(passage.word_count)
-            and word_count(passage.text) == passage.word_count,
-            "passage_length",
-        )
-        require(
-            passage.topic in spec.allowed_topics
-            and spec.genre_purposes.get(passage.genre) == passage.reading_purpose,
-            "genre_topic",
-        )
-        require(
-            bool(passage.paragraphs) and all(p.text.strip() for p in passage.paragraphs),
-            "empty_paragraph",
-        )
-        require(not MODEL_DIRECTIVE.search(passage.text), "passage_directive")
-        try:
-            check_language(passage.text, public.language)
-        except ValueError:
-            raise ReadingError("language_mismatch") from None
-        units = [u for u in public.scoring_units if u.passage_id == passage.id]
-        require(len(units) == 4, "scoring_unit_count")
-        require(distinct(normal(u.prompt).strip(" .?!") for u in units), "duplicate_prompt")
-        families = [u.family for u in units]
-        competencies = [u.competency for u in units]
-        require(family_counts(families, spec), "invalid_family")
-        require(
-            set(competencies) <= set(spec.allowed_competencies)
-            and covers(competencies, bp.groups(spec.band)),
-            "invalid_competency",
-        )
-        if allocations:
-            allocation: Allocation = allocations[ordinal - 1]
+        with validation_entity(passage.id):
             require(
-                passage.genre == allocation.genre
-                and passage.topic == allocation.topic
-                and Counter(families) == Counter(allocation.families)
-                and Counter(competencies) == Counter(allocation.competencies),
-                "allocation",
+                passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
             )
-        for unit in units:
-            require(unit.target_band == spec.band and bool(unit.prompt.strip()), "invalid_prompt")
-            if isinstance(unit, SentenceCompletion | ShortAnswer):
+            require(
+                spec.words.includes(passage.word_count)
+                and word_count(passage.text) == passage.word_count,
+                "passage_length",
+            )
+            require(
+                passage.topic in spec.allowed_topics
+                and spec.genre_purposes.get(passage.genre) == passage.reading_purpose,
+                "genre_topic",
+            )
+            require(
+                bool(passage.paragraphs) and all(p.text.strip() for p in passage.paragraphs),
+                "empty_paragraph",
+            )
+            require(not MODEL_DIRECTIVE.search(passage.text), "passage_directive")
+            try:
+                check_language(passage.text, public.language)
+            except ValueError:
+                raise ReadingError("language_mismatch") from None
+            units = [u for u in public.scoring_units if u.passage_id == passage.id]
+            require(len(units) == 4, "scoring_unit_count")
+            require(distinct(normal(u.prompt).strip(" .?!") for u in units), "duplicate_prompt")
+            families = [u.family for u in units]
+            competencies = [u.competency for u in units]
+            require(family_counts(families, spec), "invalid_family")
+            require(
+                set(competencies) <= set(spec.allowed_competencies)
+                and covers(competencies, bp.groups(spec.band)),
+                "invalid_competency",
+            )
+            if allocations:
+                allocation: Allocation = allocations[ordinal - 1]
                 require(
-                    unit.response.max_words == spec.extractive_max_words[unit.family], "word_limit"
+                    passage.genre == allocation.genre
+                    and passage.topic == allocation.topic
+                    and Counter(families) == Counter(allocation.families)
+                    and Counter(competencies) == Counter(allocation.competencies),
+                    "allocation",
                 )
-            if isinstance(unit, SentenceCompletion):
+            for unit in units:
                 require(
-                    len(re.findall(r"_{2,}|\[blank\]", unit.prompt, flags=re.I)) == 1,
-                    "completion_gap",
+                    unit.target_band == spec.band and bool(unit.prompt.strip()), "invalid_prompt"
                 )
+                if isinstance(unit, SentenceCompletion | ShortAnswer):
+                    require(
+                        unit.response.max_words == spec.extractive_max_words[unit.family],
+                        "word_limit",
+                    )
+                if isinstance(unit, SentenceCompletion):
+                    require(
+                        len(re.findall(r"_{2,}|\[blank\]", unit.prompt, flags=re.I)) == 1,
+                        "completion_gap",
+                    )
     require(family_mix([u.family for u in public.scoring_units], bp), "invalid_family_mix")
     require(
         covers([u.competency for u in public.scoring_units], bp.module_competency_groups),
@@ -192,48 +199,50 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     passages = {p.id: p for p in public.passages}
     groups = {g.id: g for g in public.groups}
     for group in public.groups:
-        targets = [
-            u
-            for u in public.scoring_units
-            if isinstance(u, MatchingHeading) and u.response.group_id == group.id
-        ]
-        require(
-            group.passage_id in passages
-            and 1 <= len(targets) < len(group.options)
-            and distinct(u.response.paragraph_id for u in targets),
-            "heading_group",
-        )
+        with validation_entity(group.id):
+            targets = [
+                u
+                for u in public.scoring_units
+                if isinstance(u, MatchingHeading) and u.response.group_id == group.id
+            ]
+            require(
+                group.passage_id in passages
+                and 1 <= len(targets) < len(group.options)
+                and distinct(u.response.paragraph_id for u in targets),
+                "heading_group",
+            )
     for unit in public.scoring_units:
         passage = passages[unit.passage_id]
-        if isinstance(unit, MatchingHeading):
-            matching_group = groups.get(unit.response.group_id)
+        with validation_entity(unit.id):
+            if isinstance(unit, MatchingHeading):
+                matching_group = groups.get(unit.response.group_id)
+                require(
+                    matching_group
+                    and matching_group.passage_id == unit.passage_id
+                    and unit.response.paragraph_id in {p.id for p in passage.paragraphs},
+                    "heading_target",
+                )
+            if isinstance(unit, ReferenceIdentification):
+                validate_span(unit.response.expression, passage)
+            options = options_for(unit, groups)
+            ids = {option.id for option in options}
             require(
-                matching_group
-                and matching_group.passage_id == unit.passage_id
-                and unit.response.paragraph_id in {p.id for p in passage.paragraphs},
-                "heading_target",
+                len(ids) == len(options)
+                and distinct(normal(o.text) for o in options)
+                and all(o.text.strip() for o in options),
+                "duplicate_option",
             )
-        if isinstance(unit, ReferenceIdentification):
-            validate_span(unit.response.expression, passage)
-        options = options_for(unit, groups)
-        ids = {option.id for option in options}
-        require(
-            len(ids) == len(options)
-            and distinct(normal(o.text) for o in options)
-            and all(o.text.strip() for o in options),
-            "duplicate_option",
-        )
-        if unit.family == "MULTIPLE_CHOICE":
-            require(len(ids) == 4, "option_count")
-        elif isinstance(unit, TrueFalseNotGiven):
-            expected = (
-                {"TRUE": "true", "FALSE": "false", "NOT_GIVEN": "not given"}
-                if public.language == "en"
-                else {"TRUE": "vrai", "FALSE": "faux", "NOT_GIVEN": "non indiqué"}
-            )
-            require({o.id: normal(o.text) for o in options} == expected, "tfng_options")
-        elif isinstance(unit, ReferenceIdentification):
-            require(len(ids) >= 2, "reference_options")
+            if unit.family == "MULTIPLE_CHOICE":
+                require(len(ids) == 4, "option_count")
+            elif isinstance(unit, TrueFalseNotGiven):
+                expected = (
+                    {"TRUE": "true", "FALSE": "false", "NOT_GIVEN": "not given"}
+                    if public.language == "en"
+                    else {"TRUE": "vrai", "FALSE": "faux", "NOT_GIVEN": "non indiqué"}
+                )
+                require({o.id: normal(o.text) for o in options} == expected, "tfng_options")
+            elif isinstance(unit, ReferenceIdentification):
+                require(len(ids) >= 2, "reference_options")
 
 
 def _visible_strings(public: PublicModule):
@@ -270,61 +279,67 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
     bp = ctx.blueprint
     for unit in public.scoring_units:
         key = keys[unit.id]
-        passage = passages[unit.passage_id]
-        require(bool(key.justification.strip()), "missing_justification")
-        validate_evidence(key.evidence, key.answer, unit, passage)
-        for span in key.evidence.anchors:
-            require(spans.setdefault(span.id, span) == span, "conflicting_span")
-        if isinstance(unit, SentenceCompletion | ShortAnswer):
-            rules = key.normalization
-            require(
-                rules is not None and isinstance(key.answer, list) and 1 <= len(key.answer) <= 8,
-                "extractive_key",
-            )
-            if rules is None or not isinstance(key.answer, list):
-                raise ReadingError("extractive_key")
-            require(
-                not rules.surrounding_punctuation
-                or (
-                    bp.allow_surrounding_punctuation_normalization
-                    and set(rules.surrounding_punctuation) <= set('.,!?;:«»"')
-                ),
-                "normalization_rules",
-            )
-            require(distinct(key.answer), "duplicate_variant")
-            for value in key.answer:
+        with validation_entity(unit.id):
+            passage = passages[unit.passage_id]
+            require(bool(key.justification.strip()), "missing_justification")
+            validate_evidence(key.evidence, key.answer, unit, passage)
+            for span in key.evidence.anchors:
+                require(spans.setdefault(span.id, span) == span, "conflicting_span")
+            if isinstance(unit, SentenceCompletion | ShortAnswer):
+                rules = key.normalization
                 require(
-                    value == normalization(value, rules)
-                    and 0 < word_count(value) <= unit.response.max_words,
+                    rules is not None
+                    and isinstance(key.answer, list)
+                    and 1 <= len(key.answer) <= 8,
                     "extractive_key",
                 )
+                if rules is None or not isinstance(key.answer, list):
+                    raise ReadingError("extractive_key")
                 require(
-                    any(
-                        contains_extract(
-                            normalization(span.text, rules), value, french=public.language == "fr"
-                        )
-                        for span in key.evidence.anchors
+                    not rules.surrounding_punctuation
+                    or (
+                        bp.allow_surrounding_punctuation_normalization
+                        and set(rules.surrounding_punctuation) <= set('.,!?;:«»"')
                     ),
-                    "extract_not_in_passage",
+                    "normalization_rules",
                 )
+                require(distinct(key.answer), "duplicate_variant")
+                for value in key.answer:
+                    require(
+                        value == normalization(value, rules)
+                        and 0 < word_count(value) <= unit.response.max_words,
+                        "extractive_key",
+                    )
+                    require(
+                        any(
+                            contains_extract(
+                                normalization(span.text, rules),
+                                value,
+                                french=public.language == "fr",
+                            )
+                            for span in key.evidence.anchors
+                        ),
+                        "extract_not_in_passage",
+                    )
+                    require(
+                        not contains_extract(normalization(unit.prompt, rules), value),
+                        "answer_leakage",
+                    )
+            else:
                 require(
-                    not contains_extract(normalization(unit.prompt, rules), value), "answer_leakage"
+                    isinstance(key.answer, str)
+                    and key.normalization is None
+                    and key.answer in {option.id for option in options_for(unit, groups)},
+                    "invalid_answer_id",
                 )
-        else:
-            require(
-                isinstance(key.answer, str)
-                and key.normalization is None
-                and key.answer in {option.id for option in options_for(unit, groups)},
-                "invalid_answer_id",
-            )
-            if (
-                isinstance(unit, MatchingHeading)
-                and not groups[unit.response.group_id].reuse_headings
-            ):
-                used = assigned_headings.setdefault(unit.response.group_id, set())
-                require(key.answer not in used, "reused_heading")
-                if isinstance(key.answer, str):
-                    used.add(key.answer)
+                if (
+                    isinstance(unit, MatchingHeading)
+                    and not groups[unit.response.group_id].reuse_headings
+                ):
+                    used = assigned_headings.setdefault(unit.response.group_id, set())
+                    require(key.answer not in used, "reused_heading")
+                    if isinstance(key.answer, str):
+                        used.add(key.answer)
 
 
 def validate_review(candidate: Candidate, review: Review):
@@ -337,25 +352,26 @@ def validate_review(candidate: Candidate, review: Review):
         "review_coverage",
     )
     for result in review.units:
-        require(not result.ambiguous, "review_ambiguous")
-        require(not result.unanswerable, "review_unanswerable")
-        require(not result.external_knowledge, "review_external_knowledge")
-        if result.answer is None or result.evidence is None:
-            raise ReadingError("review_missing_evidence")
-        unit = units[result.unit_id]
-        validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
-        require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-        rules = keys[result.unit_id].normalization
-        if rules is not None:
-            require(
-                any(
-                    contains_extract(
-                        normalization(span.text, rules), normalization(result.answer, rules)
-                    )
-                    for span in result.evidence.anchors
-                ),
-                "review_extract_evidence",
-            )
+        with validation_entity(result.unit_id):
+            require(not result.ambiguous, "review_ambiguous")
+            require(not result.unanswerable, "review_unanswerable")
+            require(not result.external_knowledge, "review_external_knowledge")
+            if result.answer is None or result.evidence is None:
+                raise ReadingError("review_missing_evidence")
+            unit = units[result.unit_id]
+            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
+            require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+            rules = keys[result.unit_id].normalization
+            if rules is not None:
+                require(
+                    any(
+                        contains_extract(
+                            normalization(span.text, rules), normalization(result.answer, rules)
+                        )
+                        for span in result.evidence.anchors
+                    ),
+                    "review_extract_evidence",
+                )
     if review.findings:
         raise ReadingError("review_" + review.findings[0].dimension)
     require(all(review.quality.model_dump().values()), "review_quality")
