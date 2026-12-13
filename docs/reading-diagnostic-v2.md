@@ -31,20 +31,116 @@ New reports store the rubric, skill, blueprint, competency, output-contract, rou
 
 When introducing a new runtime version, add a registry entry and retain existing implementations and compatible decoders for unfinished attempts. Add a new snapshot schema if its shape changes. Retain the source bundles needed to replenish earlier compatible banks. Each attempt saves the blueprint definitions and digests needed for delivery and scoring. Generating new material for a pinned older bundle also requires the corresponding generation and review assets.
 
-## Stocking and live smoke test
+## Stocking the bank and configuring text providers
 
-Material is generated outside learner HTTP requests. Run the operator command for each language and blueprint, with enough independent modules for retakes and multiple visits to the same band. A very small bank can run out even during a first attempt. Generation and independent review use the existing Chat Completions transport and Pydantic-derived strict Structured Outputs. The loader compiles the skill and the applicable normative fragments into the system message. Previous text and public review material are serialized as data. The reviewer request has no generator answers or learner data. Acceptance freezes keys and records actual provider identifiers, request trace, bundle digests, review, duplicate-check status and usage where available.
+Reading V2 stocks its private bank outside learner HTTP requests. Each generation, review and refinement operation resolves its own validated provider configuration. The runtime loader still compiles the skill and relevant resources, and the blind review receives only the candidate's public module and review context. Every output goes through the full local Pydantic contract and the existing educational, review, lineage and duplicate checks. Provider settings are recorded on bank operations. Learner attempts pin the educational configuration and can continue using compatible bank modules after a provider change.
 
-For an explicitly opted-in live smoke test, configure the key in application secrets and choose structured-output models through `OPENAI_MODEL` or the two reading model overrides. From `backend`, point to a dedicated test database, migrate it and run:
+Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Host processes read that file relative to the project. Compose forwards it to the API service and supplies container-local database, SMTP and audio storage settings. Recreate the API container after editing it and restart host-run APIs or long-lived generation processes. There is no separate reading worker service in this Compose project.
 
 ```sh
-RUN_LIVE_AI_TESTS=1 python -m app.assessment.reading generate en screening
-RUN_LIVE_AI_TESTS=1 python -m app.assessment.reading generate fr screening
+docker compose up -d --build --force-recreate api
+docker compose exec api python -m app.assessment.reading validate
 ```
 
-Check the returned trace and module IDs and the private database acceptance metadata. Stock several modules per blueprint before trying a full route in the UI, then enable the flag in that test environment. The command caps generation/refinement at three attempts and six total model calls by default. Timeout, models, attempts, calls and completion tokens are configurable. To retire a module use `python -m app.assessment.reading retire MODULE_ID`. Add `--invalidate` for material that needs replacing in unfinished readings. This implementation uses a controlled unavailable response when the bank is exhausted.
+From `backend`, the equivalent offline inspection commands are:
 
-The duplicate scan uses normalized passage hashes and five-word shingle similarity against accepted and retired content in the same language. Similarity is a signal with an initial threshold of 0.72. Semantic comparison is an injectable provider at the bank boundary. The operator CLI ships without a configured semantic provider, so its status is `unavailable`. Synthetic fixtures run in offline tests and in the isolated browser test bank. They are technical test data.
+```sh
+python -m app.assessment.reading providers
+python -m app.assessment.reading capabilities qwen qwen3.5-plus
+python -m app.assessment.reading capabilities custom
+python -m app.assessment.reading validate
+```
+
+The validator prints effective generation, review and refinement settings and credential presence. It exits with status 2 when settings are invalid or a required credential is missing. Presence checks are local. Access, quotas, regional model availability and the provider's handling of the full request require a live call.
+
+### Environment precedence and parameters
+
+| Variables | Behavior |
+| --- | --- |
+| `AI_DEFAULT_PROVIDER`, `AI_PROVIDER` | `AI_DEFAULT_PROVIDER` selects the default text provider. A blank default inherits the legacy `AI_PROVIDER`, which defaults to `openai`. The fixture provider requires `APP_ENVIRONMENT=development` or `test`. |
+| `AI_DEFAULT_MODEL`, `<PROVIDER>_MODEL` | The default provider uses `AI_DEFAULT_MODEL` then its own model variable. An operation that selects another provider uses that provider's model variable. Each operation can override its model explicitly. With legacy OpenAI settings and no new provider/model default, refinement can inherit `READING_GENERATION_MODEL` before `OPENAI_MODEL`. |
+| `<PROVIDER>_API_KEY`, `<PROVIDER>_BASE_URL` | Provider key and versioned API base path. Use the template defaults or the endpoint for your account. For Qwen and custom, supply the base path. The custom provider permits an unauthenticated endpoint. Use HTTPS for credentials outside a trusted local network. |
+| `AI_CREDENTIALS`, `READING_<OP>_CREDENTIAL_ALIAS` | The optional JSON map has shape `{"qwen":{"review_account":"API_KEY_VALUE"}}`. Set the operation's alias to `review_account`. A named alias must exist for that provider. A blank alias uses its standard key. |
+| `AI_MODEL_PROFILES` | Optional JSON map from `provider:model` to a documented model with the same capabilities at that provider, or to a custom preset. This supports additional deployments and snapshots without a code edit. Add a registry profile for a new capability or wire protocol. |
+| `READING_<OP>_PROVIDER`, `READING_<OP>_MODEL` | Highest precedence for provider/model selection. Replace `<OP>` with `GENERATION`, `REVIEW` or `REFINEMENT`. |
+| `READING_<OP>_TEMPERATURE`, `TOP_P`, `TOP_K`, `FREQUENCY_PENALTY`, `PRESENCE_PENALTY` | Use the full operation prefix for each suffix. A blank value leaves sampling to the selected model. Capability inspection reports bounds, including exclusive endpoints and restrictions in thinking mode. |
+| `READING_<OP>_THINKING`, `REASONING_EFFORT`, `THINKING_BUDGET` | Optional boolean toggle, named effort and positive token budget. Blank fields leave defaults to the model. A fixed mode can omit the toggle and use its documented effort setting. Unsupported effort names, including DeepSeek compatibility names that remap effort, fail validation. A thinking budget must leave room for the visible answer within the completion limit. |
+| `READING_<OP>_MAX_COMPLETION_TOKENS`, `TIMEOUT_SECONDS`, `DEADLINE_SECONDS` | Max tokens inherit `READING_MAX_COMPLETION_TOKENS` (9000). The request timeout inherits `READING_CALL_TIMEOUT_SECONDS` (30 s) and limits HTTP phases, with at most 5 s for connect. The overall request deadline inherits the operation's effective timeout and limits the entire exchange even if chunks keep arriving. Operation times support fractional seconds up to 1800. |
+| `READING_<OP>_OUTPUT_MODE` | Blank and `auto` use the selected profile's first applicable mode. Explicit values are `strict_json_schema`, `json_schema`, `json_object`, `function` and `prompt_json`. The fixture selects its local mode automatically. |
+| `READING_GENERATION_ATTEMPTS`, `READING_MAX_CALLS_PER_MODULE` | Three attempts and six calls by default. Local validation remains bounded by the same attempt limit. The bank reserves capacity for independent review and ends the trace on permanent configuration, model, parameter or credential errors. |
+| `AI_PRICING`, `AI_LOG_USAGE`, `AI_LOG_COST`, `AI_LOG_REQUEST_METADATA` | Optional explicit flat prices, plus INFO log switches (all true by default). Private bank provenance retains available usage regardless of switches. Logs omit prompts, responses, key aliases and authorization data. |
+| `CUSTOM_MAX_TOKENS_FIELD` | `max_tokens` (default) or `max_completion_tokens` for custom endpoints. |
+| `AUDIO_PROVIDER`, `OPENAI_AUDIO_API_KEY`, `OPENAI_AUDIO_MODEL`, `OPENAI_AUDIO_VOICE` | Audio has its own selector and optional key, with `OPENAI_API_KEY` as the legacy fallback. A blank audio selector preserves legacy fixture audio when `AI_PROVIDER=fixture`; otherwise it selects OpenAI Realtime. |
+| `READING_DIAGNOSTIC_V2_ENABLED` | Defaults to `false`. This controls new learner attempts. The operator CLI can stock the bank before rollout. |
+
+`strict_json_schema` sends the compatible strict subset of the reading contract. `json_schema` supplies the full JSON Schema to an endpoint that supports that mode. `json_object` sends the full schema in the system prompt and requests a JSON object. `function` forces one named submission function and reads its arguments as data without running a tool. `prompt_json` supplies the full schema and asks for a bare JSON object when the model/mode lacks a dedicated output constraint. The compiled skill stays at the start of the system message. Requests preserve stable prefixes for provider caching and carry only the context for the current operation.
+
+### Provider capability matrix
+
+The table describes registered profiles. The CLI shows exact model IDs, limits and settings by model. The same provider may expose other model families or transports.
+
+| Provider and example model | Context / completion cap in tokens | Auto output | Thinking and sampling | Cache and usage |
+| --- | --- | --- | --- | --- |
+| OpenAI `gpt-4.1-mini` | 1,047,576 / 32,768 | Strict schema | Temperature 0–2, top-p and both penalties | Automatic cache reads, token details |
+| OpenAI `gpt-5-mini` | 400,000 / 128,000 | Strict schema | Fixed reasoning mode with `minimal/low/medium/high` | Automatic cache reads, reasoning counts |
+| DeepSeek `deepseek-flash`, `deepseek-v4-pro` | 1,000,000 / 393,216 | JSON object | Thinking on by default, switchable, `low/high/max`. Temperature works with thinking off. Flash top-p works only with thinking on at 0.95–1. Pro top-p works only with thinking off. | Automatic cache read/miss, reasoning counts |
+| Model Studio `qwen3.5-plus` | 1,000,000 / 65,536 profile cap | JSON object with thinking off. Prompt JSON with thinking on. | Toggle and thinking budget. Temperature [0,2), top-p, top-k 0–100, and penalties. | Cached inputs and detailed usage when reported |
+| Z.ai `glm-5.3` | 1,000,000 / 131,072 | JSON object | Always thinking, `low/high/max`, temperature 0–1 and top-p 0.01–1 | Cache read and aggregate tokens |
+| Moonshot `kimi-k3.1-pro` | 1,000,000 / provider-selected maximum | Strict schema | Always thinking, `low/high/max` | Implicit prefix caching and cache-write details |
+| OpenRouter `openai/gpt-4.1-mini`, `openai/gpt-5-mini` | See the corresponding OpenAI profiles | Strict schema | Profile-specific OpenAI sampling settings or nested reasoning effort | Routed caching, reasoning and reported account cost when returned |
+| Custom | Endpoint-specific | Prompt JSON with the default `chat` preset | Use a known endpoint preset to enable more parameters | Aggregate tokens and compatible usage fields when returned |
+| Fixture `synthetic-v1` | Local | Synthetic candidate and review | All three reading operations must use fixture mode together. | Zero HTTP requests. A fixture module is identified in provenance. |
+
+Wire references for the matrix are the [OpenAI Chat Completions reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [OpenAI GPT-4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini), [OpenAI GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini), [DeepSeek reasoning controls](https://api-docs.deepseek.com/guides/thinking_mode/), and [DeepSeek models and limits](https://api-docs.deepseek.com/quick_start/pricing/).
+
+Additional wire references are [Model Studio Chat Completions](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions), [Qwen structured output](https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output), [Z.ai GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3), [Z.ai Chat Completions](https://docs.z.ai/api-reference/llm/chat-completion), [Kimi Chat Completions](https://platform.kimi.ai/docs/api/chat), [Kimi structured output](https://platform.kimi.ai/docs/guide/response_format), [OpenRouter Chat Completions](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion), [OpenRouter usage](https://openrouter.ai/docs/cookbook/administration/usage-accounting), and [vLLM compatibility](https://docs.vllm.ai/en/v0.33.0/serving/online_serving/openai_compatible_server/).
+
+### Example configurations
+
+Apply one row at a time. Clear previous reading overrides when switching examples, or edit all three operation blocks explicitly. Set the required credential variables in `.env`. For Qwen, set `QWEN_BASE_URL` to the compatible-mode base URL shown for your Alibaba Model Studio region and workspace. For example, the international Singapore endpoint is `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` where available. [Model Studio endpoint reference](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)
+
+| Experiment | Settings to paste, one assignment per line |
+| --- | --- |
+| OpenAI only | `AI_DEFAULT_PROVIDER=openai` <br> `AI_DEFAULT_MODEL=gpt-4.1-mini` |
+| DeepSeek only | `AI_DEFAULT_PROVIDER=deepseek` <br> `AI_DEFAULT_MODEL=deepseek-flash` <br> `READING_GENERATION_THINKING=false` <br> `READING_REVIEW_THINKING=false` <br> `READING_REFINEMENT_THINKING=false` |
+| Qwen only | `AI_DEFAULT_PROVIDER=qwen` <br> `AI_DEFAULT_MODEL=qwen3.5-plus` <br> `READING_GENERATION_THINKING=false` <br> `READING_REVIEW_THINKING=false` <br> `READING_REFINEMENT_THINKING=false` |
+| DeepSeek generation + Qwen review | Use DeepSeek-only, then set `READING_REVIEW_PROVIDER=qwen` and `READING_REVIEW_MODEL=qwen3.5-plus`. |
+| Qwen generation + DeepSeek review | Use Qwen-only, then set `READING_REVIEW_PROVIDER=deepseek` and `READING_REVIEW_MODEL=deepseek-flash`. |
+| Independent refinement | Use OpenAI-only, then set `READING_REFINEMENT_MODEL=gpt-5-mini` <br> `READING_REFINEMENT_REASONING_EFFORT=low` <br> `READING_REFINEMENT_MAX_COMPLETION_TOKENS=16000` <br> `READING_REFINEMENT_TIMEOUT_SECONDS=120` <br> `READING_REFINEMENT_DEADLINE_SECONDS=150`. |
+| OpenRouter | `AI_DEFAULT_PROVIDER=openrouter` <br> `AI_DEFAULT_MODEL=openai/gpt-4.1-mini` |
+| Generic Chat Completions | `AI_DEFAULT_PROVIDER=custom` <br> `CUSTOM_BASE_URL=http://127.0.0.1:8001/v1` <br> `CUSTOM_MODEL=local-instruct`. Use the actual model ID and a network address reachable from the API container. For a compatible vLLM model, optionally set `AI_MODEL_PROFILES={"custom:local-instruct":"vllm"}`. |
+| Offline fixtures | `APP_ENVIRONMENT=development` <br> `AI_DEFAULT_PROVIDER=fixture` <br> `AUDIO_PROVIDER=fixture` if testing listening too. Use a disposable database for synthetic bank content. |
+| Z.ai | `AI_DEFAULT_PROVIDER=zai` <br> `AI_DEFAULT_MODEL=glm-5.3` <br> `READING_GENERATION_REASONING_EFFORT=low` <br> `READING_REVIEW_REASONING_EFFORT=low` <br> `READING_REFINEMENT_REASONING_EFFORT=low` |
+| Moonshot | `AI_DEFAULT_PROVIDER=moonshot` <br> `AI_DEFAULT_MODEL=kimi-k3.1-pro` <br> `READING_GENERATION_REASONING_EFFORT=low` <br> `READING_REVIEW_REASONING_EFFORT=low` <br> `READING_REFINEMENT_REASONING_EFFORT=low` |
+
+For a smoke test with explicit authorization and a dedicated database, migrate, validate, then generate one module. The same command uses any live configuration above.
+
+```sh
+python -m app.migrate
+python -m app.assessment.reading validate
+RUN_LIVE_AI_TESTS=1 python -m app.assessment.reading generate en screening
+python -m app.assessment.reading trace TRACE_ID
+```
+
+In Compose, run the live invocation as `docker compose exec -e RUN_LIVE_AI_TESTS=1 api python -m app.assessment.reading generate en screening`. Omit the live opt-in for the fixture configuration. Generate enough independently reviewed modules for retakes and multiple visits to each band before enabling the delivery flag. Retirement is available through `python -m app.assessment.reading retire MODULE_ID`. Add `--invalidate` to replace material in unfinished attempts.
+
+### Usage, trace inspection and limits
+
+Each trace includes effective settings, requested and returned model, output mode, request latency through response headers, time through response parsing, per-operation retries, validation failures, and provider or local outcomes. `trace TRACE_ID` reads each candidate row and its operations. The latest row includes cumulative known token/cost totals and the number of observations contributing to each metric. A missing field is unknown. A reported zero remains zero. Legacy prompt, completion and total token counts are retained. The non-reasoning count subtracts reasoning from inclusive output tokens, and cache read and cache-write counts are subtracted before estimating uncached input.
+
+OpenRouter account charges are stored separately from optional estimates. For example, the following records manually supplied flat test rates per million tokens:
+
+```dotenv
+AI_PRICING={"openai:gpt-4.1-mini":{"input":0.4,"output":1.6,"cached_input":0.1}}
+```
+
+Set rates for the actual account and pricing tier. The trace retains rates used for estimates. The estimator leaves out totals when the required cache breakdown is unavailable. Tiered, regional, time-of-day, and account discounts require the applicable rates or provider billing records.
+
+A single adapter call issues at most one HTTP request. OpenRouter requires parameter-compatible routes and has upstream fallback disabled. The backend validates known completion/context limits without counting the exact compiled prompt with each provider's tokenizer. Providers still enforce total context, endpoint eligibility and schema/compiler limits. Ordinary tests use mocked responses and fixtures. Model Studio is the verified Qwen API family. QwenCloud-specific behavior, alternate text transports, server-sent-event streaming, explicit cache-write requests and undocumented Kimi/GLM controls are outside the current profiles.
+
+The reading transport caps response bodies at 2 MiB. A provider can return an oversized response even when the configured token limit is valid. The trace records the corresponding error and any usage available from a successfully decoded response.
+
+The duplicate scan uses normalized passage hashes and five-word shingle similarity against accepted and retired content in the same language. Similarity is a signal with an initial threshold of 0.72. Semantic comparison is injectable at the bank boundary. The operator CLI ships with its semantic status set to `unavailable`. Synthetic fixtures provide technical test data.
 
 ## Provisional policies and calibration
 
@@ -101,7 +197,30 @@ Public claims require qualified assessment-expert approval of the competency map
 - Added `backend/tests/test_reading_v2.py`, reusable fixtures in `backend/tests/reading_fixtures.py`, and `backend/tests/browser/reading.cjs`. Updated the browser runner, CI, shared test settings and the existing migration assertion to cover the added revision.
 - The refinement adds feasible routing-path enumeration, confirmation and evidence-floor regressions, bank eligibility and exhaustion checks, and populated migration and deployment recovery tests.
 
-## Verification
+## Provider refactor inventory and writing-branch integration
+
+- Added `backend/app/assessment/text_ai/` with model capabilities, configuration resolution, wire adapters, the HTTP transport and usage accounting. Updated `backend/app/assessment/provider.py` and `backend/app/assessment/audio.py` at their existing entry points.
+- Updated `backend/app/assessment/reading/bank.py` and `backend/app/assessment/reading/__main__.py`. Moved reusable synthetic fixture data to `backend/app/assessment/reading/fixtures.py`.
+- Updated the root `.env` and `.env.example`, `compose.yaml`, `backend/app/config.py`, `backend/app/main.py`, this guide and the README.
+- Added `backend/tests/test_text_ai.py`. Updated the legacy HTTP mock, shared pytest fixture configuration, reading fixture helpers and browser runner.
+
+The writing refinement branch edits the shared provider, settings, diagnostics lifecycle and Compose configuration. Its writing client accepts `completion(max_tokens=…)`, which the shared compatibility interface preserves. Its provider snapshot currently recognizes OpenAI and fixtures and its retry classifier expects `network` for HTTP connection failures. A future integration needs to reconcile those choices with shared provider identities and error codes.
+
+The writing and reading branches both use migration prefix `008`. The loader rejects duplicate prefixes and checks the applied name and checksum sequence. Integration therefore needs a migration sequence and an upgrade plan for databases already deployed from either branch. Reading bank provenance uses existing JSON columns, so this provider refactor adds no migration of its own.
+
+## Provider refactor verification
+
+| Check | Result |
+| --- | --- |
+| `ruff check .`, `mypy app` | Passed. mypy checked 51 source files. |
+| `pytest -q --tb=short` with PostgreSQL 16.8 and eSpeak NG | 314 passed, zero skipped. Starlette emitted one deprecation warning. |
+| `npm ci`, lint, typecheck and production build | Passed in a temporary frontend directory using the lockfile. |
+| Chromium browser tests with Reading V2 off and on | Both passed, including their axe accessibility checks. The legacy journey covered audible listening, roadmap and persisted practice. |
+| Compose configuration | Passed. All 86 AI, provider, audio and Reading V2 settings from the template were forwarded to the API service only. |
+| CLI generation and trace | The offline fixture accepted one screening module after two local operations and zero HTTP requests. |
+| `git diff --check` | The provider change files passed. The full working tree passed with `core.whitespace=cr-at-eol` for pre-existing CRLF files. |
+
+## Assessment baseline verification
 
 The verification environment used disposable PostgreSQL 16.8, Python 3.12, local eSpeak NG for listening fixtures, and Node.js 22 with Chromium, Puppeteer and axe. The verification commands ran without an OpenAI API key.
 

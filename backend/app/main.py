@@ -17,6 +17,7 @@ from app.learning.router import router as learning_router
 from app.profiles.router import router as profiles_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 settings = get_settings()
 

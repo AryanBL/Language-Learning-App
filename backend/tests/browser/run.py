@@ -19,8 +19,7 @@ from psycopg.rows import dict_row
 
 from app.assessment import provider
 from app.auth import service as auth
-from app.config import get_settings
-from app.main import app
+from app.config import Settings, get_settings
 from app.migrate import migrate
 from app.profiles import service as profiles
 from app.profiles.schemas import ProfileCreate
@@ -29,6 +28,9 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def server():
+    Settings.model_config["env_file"] = None
+    from app.main import app
+
     original = provider.request
     fail_once = True
 
@@ -111,6 +113,8 @@ def run(workdir):
         "NEXT_PUBLIC_API_URL": f"http://localhost:{api_port}",
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
+        "AI_DEFAULT_PROVIDER": "fixture",
+        "AUDIO_PROVIDER": "fixture",
         "READING_DIAGNOSTIC_V2_ENABLED": "true"
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",

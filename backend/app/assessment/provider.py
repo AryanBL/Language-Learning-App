@@ -1,6 +1,5 @@
 """One backend-only structured request. Retries are durable operations owned by the service."""
 
-import json
 import re
 from time import monotonic
 
@@ -15,6 +14,13 @@ from app.assessment.contracts import (
     Reading,
     Writing,
     validate,
+)
+from app.assessment.text_ai import transport
+from app.assessment.text_ai.configuration import (
+    ProviderError,
+    default_identity,
+    redact_model,
+    resolve_legacy,
 )
 from app.config import get_settings
 
@@ -49,16 +55,10 @@ excerpt. If the task is ambiguous, answerable without the recording, off-band, o
 is missing, mark valid false, answer_index -1 and anchor empty."""
 
 
-class ProviderError(Exception):
-    def __init__(self, code):
-        self.code = code
-
-
 def identity():
-    s = get_settings()
-    if s.ai_provider == "fixture" and s.app_environment in ("test", "development"):
-        return "fixture", "synthetic-v1"
-    return "openai", s.openai_model or "unconfigured"
+    settings = get_settings()
+    source, model = default_identity(settings)
+    return source, redact_model(settings, model)
 
 
 def request(op, ctx):
@@ -86,7 +86,7 @@ def request(op, ctx):
         output = schema.model_validate(value)
         validate(output, ctx)
         if isinstance(output, Listening) and provider != "fixture":
-            usage = {**usage, "listening_review": review_listening(output, ctx, model)}
+            usage = {**usage, "listening_review": review_listening(output, ctx, identity()[1])}
         return output, model, usage
     except (ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError):
         raise ProviderError("invalid_output") from None
@@ -152,63 +152,49 @@ def review_listening(task, ctx, model):
 
 
 def completion(
-    schema, op, ctx, model, system=SYSTEM, *, output_schema=None,
-    max_completion_tokens=2600, timeout=20, deadline=35,
+    schema,
+    op,
+    ctx,
+    model,
+    system=SYSTEM,
+    *,
+    output_schema=None,
+    max_completion_tokens=None,
+    max_tokens=None,
+    timeout=20,
+    deadline=35,
 ):
-    key = get_settings().openai_api_key
-    if not key or model == "unconfigured":
-        raise ProviderError("configuration")
-    body = {
-        "model": model,
-        "store": False,
-        "max_completion_tokens": max_completion_tokens,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": json.dumps({"operation": op, **ctx}, ensure_ascii=False)},
-        ],
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": schema.__name__,
-                "strict": True,
-                "schema": (
-                    output_schema if output_schema is not None else schema.model_json_schema()
-                ),
-            },
-        },
-    }
-    started = monotonic()
-    with httpx.stream(
-        "POST",
-        "https://api.openai.com/v1/chat/completions",
-        headers={"Authorization": "Bearer " + key.get_secret_value()},
-        json=body,
-        timeout=httpx.Timeout(timeout, connect=min(5, timeout)),
-    ) as res:
-        if res.status_code != 200:
-            raise ProviderError(
-                {401: "configuration", 403: "configuration", 429: "rate_limit"}.get(
-                    res.status_code, "provider_error"
-                )
-            )
-        raw = bytearray()
-        for chunk in res.iter_bytes(chunk_size=8192 if output_schema is None else None):
-            raw.extend(chunk)
-            if monotonic() - started > deadline:
-                raise ProviderError("timeout")
-            if len(raw) > 96000:
-                raise ProviderError("oversize")
-    data = json.loads(raw)
-    choice = data["choices"][0]
-    if choice["finish_reason"] != "stop" or choice["message"].get("refusal"):
-        raise ProviderError("incomplete_output")
-    usage = {
-        k: v
-        for k, v in (data.get("usage") or {}).items()
-        if k in ("prompt_tokens", "completion_tokens", "total_tokens", "cost")
-        and type(v) in (int, float)
-    }
-    actual_model = data["model"]
-    if not isinstance(actual_model, str) or not 1 <= len(actual_model) <= 160:
-        raise ProviderError("invalid_output")
-    return json.loads(choice["message"]["content"]), actual_model, usage
+    """Preserve the completion entry point used by diagnostics and roadmaps."""
+    if max_tokens is not None and max_completion_tokens is not None:
+        raise ProviderError("configuration", "max_completion_tokens")
+    limit = max_completion_tokens if max_completion_tokens is not None else max_tokens
+    config = resolve_legacy(
+        get_settings(),
+        model,
+        max_tokens=2600 if limit is None else limit,
+        timeout=timeout,
+        deadline=deadline,
+    )
+    try:
+        return transport.complete(
+            schema,
+            op,
+            ctx,
+            system,
+            config,
+            {},
+            strict_schema=output_schema,
+            max_bytes=96000,
+        )
+    except ProviderError as exc:
+        # Keep legacy error codes used in diagnostic/roadmap retry records.
+        aliases = {
+            "invalid_json": "invalid_output",
+            "model_refusal": "incomplete_output",
+            "truncated": "incomplete_output",
+            "invalid_credentials": "configuration",
+        }
+        code = aliases.get(exc.code, exc.code)
+        if code != exc.code:
+            raise ProviderError(code) from None
+        raise

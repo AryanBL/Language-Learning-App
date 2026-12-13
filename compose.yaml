@@ -21,22 +21,11 @@ services:
   api:
     build: ./backend
     image: language-learning-app-api:local
+    # Forward provider/operation settings and credential aliases to the backend only.
+    env_file: .env
     environment:
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-}
-      READING_DIAGNOSTIC_V2_ENABLED: ${READING_DIAGNOSTIC_V2_ENABLED:-false}
-      READING_GENERATION_MODEL: ${READING_GENERATION_MODEL:-}
-      READING_REVIEW_MODEL: ${READING_REVIEW_MODEL:-}
-      READING_CALL_TIMEOUT_SECONDS: ${READING_CALL_TIMEOUT_SECONDS:-30}
-      READING_GENERATION_ATTEMPTS: ${READING_GENERATION_ATTEMPTS:-3}
-      READING_MAX_CALLS_PER_MODULE: ${READING_MAX_CALLS_PER_MODULE:-6}
-      READING_MAX_COMPLETION_TOKENS: ${READING_MAX_COMPLETION_TOKENS:-9000}
-      OPENAI_AUDIO_MODEL: ${OPENAI_AUDIO_MODEL:-gpt-realtime-2.1-mini}
-      OPENAI_AUDIO_VOICE: ${OPENAI_AUDIO_VOICE:-marin}
       AUDIO_DIRECTORY: /srv/private-audio
-      AI_PROVIDER: ${AI_PROVIDER:-openai}
-      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-production}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"

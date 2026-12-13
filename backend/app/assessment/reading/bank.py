@@ -5,11 +5,9 @@ from time import monotonic
 from typing import Any, Protocol
 from uuid import uuid4
 
-import httpx
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
-from app.assessment import provider
 from app.assessment.reading import configuration
 from app.assessment.reading.contracts import (
     BLUEPRINT_VERSION,
@@ -26,9 +24,18 @@ from app.assessment.reading.duplicates import (
     content_hash,
     similarity,
 )
+from app.assessment.reading.fixtures import ReadingFixture
 from app.assessment.reading.skill import Operation, load_blueprint_contexts, select_allocations
 from app.assessment.reading.text import ReadingError, require
 from app.assessment.reading.validation import validate_candidate, validate_review
+from app.assessment.text_ai import transport
+from app.assessment.text_ai.configuration import (
+    PERMANENT_ERRORS,
+    ProviderError,
+    reading_providers,
+    resolve_reading,
+)
+from app.assessment.text_ai.usage import summarize
 from app.config import get_settings
 
 SCHEMA_IDS = dict(
@@ -43,7 +50,11 @@ class ContentProvider(Protocol):
 
 
 def structured_schema(model):
-    """Adapt Pydantic's discriminated union to Chat Completions' strict subset."""
+    return _strict_schema(model.model_json_schema())
+
+
+def _strict_schema(schema):
+    """Adapt Pydantic's discriminated unions to the strict transport subset."""
 
     def adapt(value):
         if isinstance(value, list):
@@ -75,33 +86,44 @@ def structured_schema(model):
             result["enum"] = [value["const"]]
         return result
 
-    return adapt(model.model_json_schema())
+    return adapt(schema)
 
 
-class OpenAIContent:
+class ConfiguredContent:
+    def __init__(self) -> None:
+        self.settings = get_settings()
+        self.fixture = ReadingFixture()
+        self.metadata: dict[str, Any] = {}
+
     def complete(self, schema, operation, data, system):
-        settings = get_settings()
-        chosen = (
-            settings.reading_review_model
-            if operation == "review"
-            else settings.reading_generation_model
-        )
+        self.metadata = {}
         try:
-            return provider.completion(
+            config = resolve_reading(self.settings, operation)
+            self.metadata.update(config.metadata(), request_attempted=False)
+            fixture_operations = reading_providers(self.settings)
+            if "fixture" in fixture_operations and len(fixture_operations) > 1:
+                raise ProviderError("configuration", "mixed_fixture_operations")
+            if config.provider == "fixture":
+                self.metadata["actual_model"] = config.model
+                return self.fixture.complete(operation, data), config.model, {}
+            return transport.complete(
                 schema,
                 operation,
                 data,
-                chosen or settings.openai_model or "unconfigured",
                 system,
-                output_schema=structured_schema(schema),
-                max_completion_tokens=settings.reading_max_completion_tokens,
-                timeout=settings.reading_call_timeout_seconds,
-                deadline=settings.reading_call_timeout_seconds,
+                config,
+                self.metadata,
+                adapt_schema=_strict_schema,
             )
-        except httpx.TimeoutException:
-            raise provider.ProviderError("timeout") from None
-        except httpx.HTTPError:
-            raise provider.ProviderError("connection") from None
+        except ProviderError as exc:
+            self.metadata.update(exc.metadata)
+            if exc.parameter:
+                self.metadata["error_parameter"] = exc.parameter
+            raise
+
+
+# Older operators and tests can keep importing the original public name.
+OpenAIContent = ConfiguredContent
 
 
 @dataclass(frozen=True)
@@ -178,6 +200,8 @@ def generate(
     last: Candidate | None = None
     last_review: Review | None = None
     calls = 0
+    trace_calls: list[dict] = []
+    trace_started = monotonic()
     for attempt in range(settings.reading_generation_attempts):
         if calls + 2 > settings.reading_max_calls_per_module:
             break
@@ -211,8 +235,13 @@ def generate(
             nonlocal calls
             calls += 1
             context = contexts[operation]
-            call = _trace(context)
+            call = {
+                **_trace(context),
+                "request_attempted": False,
+                "retry_count": sum(item["operation"] == operation for item in trace_calls),
+            }
             provenance["calls"].append(call)
+            trace_calls.append(call)
             start = monotonic()
             try:
                 raw, model, usage = content.complete(
@@ -221,15 +250,28 @@ def generate(
                     {**_config(context, allocations), **data},
                     context.compile(omit_example=omit_example),
                 )
-                call.update(model=model, usage=usage, outcome="returned")
-                return schema.model_validate(raw)
+                call.update(model=model, usage=usage)
+                output = schema.model_validate(raw)
+                call["outcome"] = "returned"
+                return output
             except (ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError):
-                call["outcome"] = "invalid_output"
-                raise ReadingError("invalid_output") from None
-            except provider.ProviderError as exc:
-                call["outcome"] = exc.code
+                code = (
+                    "schema_validation"
+                    if isinstance(content, ConfiguredContent)
+                    else "invalid_output"
+                )
+                call.update(outcome=code, validation_failure="schema_validation")
+                raise ReadingError(code) from None
+            except ProviderError as exc:
+                call.update(exc.metadata, outcome=exc.code)
+                if exc.code in ("invalid_json", "invalid_output"):
+                    call["validation_failure"] = exc.code
                 raise ReadingError(exc.code) from None
             finally:
+                if isinstance(content, ConfiguredContent):
+                    call.update(content.metadata)
+                if call.get("provider") == "fixture":
+                    provenance["fixture"] = True
                 call["latency_ms"] = round((monotonic() - start) * 1000)
                 db.execute(
                     "UPDATE reading_modules SET provenance=%s WHERE id=%s",
@@ -294,7 +336,11 @@ def generate(
                 if example:
                     check_duplicates(public, [sample], None)
                 duplicate = check_duplicates(public, originals, semantic)
-                provenance["outcome"] = "accepted"
+                provenance.update(
+                    outcome="accepted",
+                    trace_usage=summarize(trace_calls),
+                    trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
+                )
                 db.execute(
                     """UPDATE reading_modules SET status='accepted',accepted_at=now(),
                        candidate=NULL,public_module=%s,frozen_keys=%s,module_hash=%s,
@@ -314,7 +360,14 @@ def generate(
             return GenerationResult(trace_id, module_id, tuple(reasons))
         except ReadingError as exc:
             reasons.append(str(exc))
-            provenance.update(outcome="rejected", rejection_reasons=reasons.copy())
+            if trace_calls and trace_calls[-1]["outcome"] == "returned":
+                trace_calls[-1]["validation_failure"] = str(exc)
+            provenance.update(
+                outcome="rejected",
+                rejection_reasons=reasons.copy(),
+                trace_usage=summarize(trace_calls),
+                trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
+            )
             db.execute(
                 """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s
                    WHERE id=%s""",
@@ -326,4 +379,6 @@ def generate(
                     module_id,
                 ),
             )
+            if str(exc) in PERMANENT_ERRORS:
+                break
     return GenerationResult(trace_id, None, tuple(reasons or ["call_budget"]))

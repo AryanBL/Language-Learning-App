@@ -8,13 +8,20 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
 from app.auth.router import _attempts
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.db import get_pool
-from app.main import app
 from app.migrate import migrate
 
 ORIGIN = {"Origin": "http://localhost:3000"}
 PASSWORD = "sample-project-passphrase"
+
+
+@pytest.fixture(autouse=True)
+def isolate_local_env(monkeypatch):
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 @pytest.fixture
@@ -33,6 +40,8 @@ def database():
 
 @pytest.fixture
 def site(database, monkeypatch):
+    from app.main import app
+
     migrate(database)
     monkeypatch.setenv("DATABASE_URL", database)
     monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", "false")
