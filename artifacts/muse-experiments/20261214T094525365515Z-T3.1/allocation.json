@@ -1,0 +1,65 @@
+{
+  "seed": null,
+  "language": "en",
+  "blueprint": "screening",
+  "slots": [
+    {
+      "slot": "passage-a",
+      "band": "A2",
+      "genre": "service_notice",
+      "topic": "daily arrangements",
+      "purpose": "orientation",
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R03"
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "band": "B1",
+      "genre": "community_news",
+      "topic": "community activities",
+      "purpose": "information_and_argument",
+      "questions": [
+        {
+          "slot": "q-b-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-b-2",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-b-3",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R04"
+        },
+        {
+          "slot": "q-b-4",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R05"
+        }
+      ]
+    }
+  ]
+}

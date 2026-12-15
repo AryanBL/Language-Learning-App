@@ -1,0 +1,39 @@
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | 2026-12-14 16:22:10,721 INFO reading_request {"request_id":"9b3b727d76ca","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:46346 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | 2026-12-14 16:22:56,880 INFO reading_request {"request_id":"c09789506c10","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47890 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47894 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | 2026-12-14 16:22:56,911 INFO reading_request {"request_id":"cd87f16bae26","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47904 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-14 16:22:59,069 INFO reading_request {"request_id":"62827259037f","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47040 - "POST /api/auth/logout HTTP/1.1" 200 OK
+api-1  | 2026-12-14 16:23:07,018 INFO reading_request {"request_id":"a8dc1f880ed5","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-14 15:14:46.461 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1   | 2026-12-14 15:14:46.462 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-14 15:14:46.464 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-14 15:14:46.468 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-14 15:14:46.473 UTC [29] LOG:  database system was shut down at 2026-12-14 15:14:46 UTC
+db-1   | 2026-12-14 15:14:46.481 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-14 15:19:46.563 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:19:46.580 UTC [27] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.018 s; sync files=3, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1EC36338, redo lsn=0/1EC36300
+db-1   | 2026-12-14 15:24:46.610 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:24:50.151 UTC [27] LOG:  checkpoint complete: wrote 36 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.521 s, sync=0.011 s, total=3.542 s; sync files=28, longest=0.002 s, average=0.001 s; distance=82 kB, estimate=82 kB; lsn=0/1EC4ABF0, redo lsn=0/1EC4ABB8
+db-1   | 2026-12-14 15:34:46.268 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:34:47.992 UTC [27] LOG:  checkpoint complete: wrote 18 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.706 s, sync=0.010 s, total=1.725 s; sync files=15, longest=0.006 s, average=0.001 s; distance=61 kB, estimate=80 kB; lsn=0/1EC5A200, redo lsn=0/1EC5A1C8
+db-1   | 2026-12-14 15:39:47.047 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:39:47.671 UTC [27] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.608 s, sync=0.005 s, total=0.624 s; sync files=6, longest=0.003 s, average=0.001 s; distance=26 kB, estimate=74 kB; lsn=0/1EC60C50, redo lsn=0/1EC60C18
+db-1   | 2026-12-14 15:54:47.886 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:54:49.217 UTC [27] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.310 s, sync=0.009 s, total=1.331 s; sync files=13, longest=0.005 s, average=0.001 s; distance=31 kB, estimate=70 kB; lsn=0/1EC68A40, redo lsn=0/1EC68A08
+db-1   | 2026-12-14 15:59:47.288 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 15:59:48.410 UTC [27] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.108 s, sync=0.006 s, total=1.123 s; sync files=9, longest=0.003 s, average=0.001 s; distance=53 kB, estimate=68 kB; lsn=0/1EC75FA0, redo lsn=0/1EC75F68
+db-1   | 2026-12-14 16:19:47.776 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 16:19:48.501 UTC [27] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.708 s, sync=0.005 s, total=0.725 s; sync files=8, longest=0.003 s, average=0.001 s; distance=16 kB, estimate=63 kB; lsn=0/1EC7A198, redo lsn=0/1EC7A160
+
+--- stderr ---

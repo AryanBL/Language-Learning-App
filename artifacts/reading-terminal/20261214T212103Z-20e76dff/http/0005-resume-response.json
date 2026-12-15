@@ -1,0 +1,317 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.014374565998878097,
+  "body": {
+    "id": "d287b7c4-4e57-46aa-b810-b374d6fff500",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-14T21:08:20.597944Z",
+    "archived_at": null,
+    "reading": {
+      "stage": 1,
+      "state": "in_progress",
+      "completed_units": 0,
+      "max_units": 32,
+      "delivery_id": "e071dd64-29ca-43a6-afd6-0cefe5ca15c1",
+      "module": {
+        "language": "en",
+        "target_band": null,
+        "blueprint_id": "screening",
+        "blueprint_version": "1.0.0",
+        "passages": [
+          {
+            "id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+            "ordinal": 1,
+            "target_band": "A2",
+            "genre": "personal_message",
+            "topic": "shared facilities",
+            "reading_purpose": "correspondence",
+            "title": "The shared laundry room",
+            "word_count": 116,
+            "paragraphs": [
+              {
+                "id": "para-69bc6d054cf28abc819bd158897e55c1",
+                "text": "Hi Sam, I am writing about the shared laundry room in our building. It is open from seven in the morning until nine at night. Please do not leave wet clothes in the machines, because other neighbours need them during the day."
+              },
+              {
+                "id": "para-b5577f9f822b34d701c9db237405ecf9",
+                "text": "The manager has put a new notice by the door. It says we must clean the filter after each wash and take our baskets home. Last week, someone left a basket there for two days, so the room looked untidy."
+              },
+              {
+                "id": "para-dcd7930d58bdb230b8811679db79f617",
+                "text": "Could you please wash your towels on Saturday morning? I will be at work then, so the machines will be free. Thank you for helping to keep the room clean and pleasant for everyone."
+              }
+            ]
+          },
+          {
+            "id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "ordinal": 2,
+            "target_band": "B1",
+            "genre": "email",
+            "topic": "community activities",
+            "reading_purpose": "correspondence",
+            "title": "A community garden project",
+            "word_count": 157,
+            "paragraphs": [
+              {
+                "id": "para-5a2883a3c08d40c220c3065cb80a4d17",
+                "text": "Dear neighbours, I am pleased to tell you that our community garden project will start next month in the empty plot behind the library. Volunteers have already prepared the soil, ordered seeds, and painted a small sign for the entrance. This shared space will give local families a place to grow vegetables and meet each other."
+              },
+              {
+                "id": "para-91bd4dbf64c8e44d02713ffc08215bf6",
+                "text": "We will meet every Saturday morning to plant and water the beds. Beginners are welcome, because experienced gardeners will show them how to use the tools safely. Please bring gloves and a bottle of water, and wear old shoes that can get muddy in wet weather."
+              },
+              {
+                "id": "para-b19d780bf5c85b1e8d270a3afb60e16d",
+                "text": "If the first planting goes well, we hope to hold a small market in autumn and share the harvest with the food bank. Several shops have offered baskets and compost, so costs should stay low. I hope many of you will join us and help turn this empty plot into a lively place for everyone."
+              }
+            ]
+          }
+        ],
+        "scoring_units": [
+          {
+            "id": "unit-529cfa435fd00eca52035864608493c2",
+            "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+            "target_band": "A2",
+            "competency": "R01",
+            "prompt": "What is the main purpose of this message?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-2849ddbc7b31d131d8ae613992b12a97",
+                  "text": "To explain the rules for using the shared laundry room"
+                },
+                {
+                  "id": "option-ecacb9f28d28ef7f1c06410666196e86",
+                  "text": "To ask Sam to repair the washing machines"
+                },
+                {
+                  "id": "option-5c00bea00eeab86df00112d2636b3578",
+                  "text": "To invite Sam to a meeting with the manager"
+                },
+                {
+                  "id": "option-191ae953b27c8779ad8f3cc776c8ad14",
+                  "text": "To complain about neighbours using the room at night"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-9f676b4914f34d654e07d33e97ddbf7b",
+            "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The shared laundry room is open all night.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-a5e34e663eac762e0f0af42f8a58018f",
+            "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "After each wash, residents must clean ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 2
+            }
+          },
+          {
+            "id": "unit-d4a9e6866d897dd9fd36982333a81824",
+            "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+            "target_band": "A2",
+            "competency": "R06",
+            "prompt": "What does 'them' refer to in paragraph a?",
+            "family": "REFERENCE_IDENTIFICATION",
+            "response": {
+              "options": [
+                {
+                  "id": "option-e04988e3af76f4f1bbe1255665c4a196",
+                  "text": "the machines"
+                },
+                {
+                  "id": "option-95a3ba6050205245efddbdd07d88410a",
+                  "text": "wet clothes"
+                },
+                {
+                  "id": "option-2f80dc70a93fcd628ca280d8c91bb257",
+                  "text": "other neighbours"
+                },
+                {
+                  "id": "option-b482f2d59860556f84f9006bff5b0ccc",
+                  "text": "the shared laundry room"
+                }
+              ],
+              "expression": {
+                "id": "expression-9431c5bb6678c87489ff41f74087d4cc",
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-69bc6d054cf28abc819bd158897e55c1",
+                "start": 205,
+                "end": 209,
+                "text": "them"
+              }
+            }
+          },
+          {
+            "id": "unit-5e62abee32791b4661b7071808ca408b",
+            "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "target_band": "B1",
+            "competency": "R01",
+            "prompt": "What is the main purpose of this email?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-855b6778f3fd5f5ec7eef75633481293",
+                  "text": "To announce a new community garden and invite neighbours to join"
+                },
+                {
+                  "id": "option-82f902732f2e038b5db3978a524e7a9d",
+                  "text": "To ask neighbours to pay for seeds and tools"
+                },
+                {
+                  "id": "option-52ae59feb31b2c4199b3a93fb0345eba",
+                  "text": "To report on a market held last autumn"
+                },
+                {
+                  "id": "option-20aeadbc7f3f7aaf004a2a7b5c7e61b6",
+                  "text": "To explain why the library plot will stay empty"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-e98b9bb51191a373ee3697ca983f4d73",
+            "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "target_band": "B1",
+            "competency": "R04",
+            "prompt": "What can be inferred about beginners from paragraph b?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-ae733b4e3eb4d85dc75c566a1febfa6a",
+                  "text": "Only experienced gardeners may attend the Saturday meetings"
+                },
+                {
+                  "id": "option-6b59bf579f38879e0de0b3ed63907422",
+                  "text": "People with no gardening experience can take part and learn"
+                },
+                {
+                  "id": "option-e6b94b11eb671b3ee7cd1d81051d0670",
+                  "text": "Beginners must bring their own tools from home"
+                },
+                {
+                  "id": "option-21a6f44b1d50efbbc1513fc0200997ff",
+                  "text": "The Saturday meetings are only for local families with children"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-2df050488c54a5045fbddc31c1b7a78b",
+            "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "target_band": "B1",
+            "competency": "R05",
+            "prompt": "Which heading best describes paragraph b?",
+            "family": "MATCHING_HEADINGS",
+            "response": {
+              "group_id": "group-85eb7f57b19ce5a0a175bd8f25d21883",
+              "paragraph_id": "para-91bd4dbf64c8e44d02713ffc08215bf6"
+            }
+          },
+          {
+            "id": "unit-f86276c6e755351e28a83830fbf5b441",
+            "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "target_band": "B1",
+            "competency": "R02",
+            "prompt": "Volunteers have already prepared ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 3
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-85eb7f57b19ce5a0a175bd8f25d21883",
+            "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+            "reuse_headings": true,
+            "options": [
+              {
+                "id": "option-3e6b00bd3597e6e366108ef6d20a1bf0",
+                "text": "A new garden behind the library"
+              },
+              {
+                "id": "option-87cd669d31556a4e61ba25952b7c1e97",
+                "text": "Saturday meetings and what to bring"
+              },
+              {
+                "id": "option-108b81ad93675887b961ab3aaed46d57",
+                "text": "Hopes for a harvest market"
+              },
+              {
+                "id": "option-d7b39e922d8f37dc42b0dc0fa0311b3a",
+                "text": "A history of the empty plot"
+              },
+              {
+                "id": "option-afb02c3c859d841383430e2242b60bc4",
+                "text": "Rules for using library tools"
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "profile_id": "cf563335-f50e-44c8-84f7-de7e9d7b20e7",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "e588f2d60f8c",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.detail",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "main.response:200"
+  ]
+}

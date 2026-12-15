@@ -1,0 +1,133 @@
+{
+  "units": {
+    "q-a-1": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The community laundry room opens at seven on weekdays and at nine on Saturday morning."
+          }
+        ]
+      }
+    },
+    "q-a-2": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Please do not leave clothes unattended, because staff will remove them at closing time."
+          }
+        ]
+      }
+    },
+    "q-a-3": {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-3",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Residents must book a machine before noon on the day before use."
+            }
+          ]
+        }
+      }
+    },
+    "q-a-4": {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4",
+      "answer": "one hour",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Each booking lasts one hour"
+          }
+        ]
+      }
+    },
+    "q-b-1": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "I hope the garden can grow without losing its friendly, neighbourly feeling."
+          }
+        ]
+      }
+    },
+    "q-b-2": {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-2",
+      "answer": "h-b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "For this year, we hope to add a small shed for tools and a bench near the gate."
+          }
+        ]
+      }
+    },
+    "q-b-3": {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-3",
+      "answer": "some money",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The council has offered some money"
+          }
+        ]
+      }
+    },
+    "q-b-4": {
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "which"
+          },
+          {
+            "paragraph": "c",
+            "text": "my garage"
+          }
+        ]
+      }
+    }
+  },
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": []
+}

@@ -1,0 +1,294 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the Riverside Community Laundry. Please follow these steps when you wash your clothes here. First, put your clothes in a machine and add soap. Next, choose a programme and press the green button. The machine will stop when the wash is finished."
+        },
+        {
+          "ref": "b",
+          "text": "After washing, take your clothes out and put them in the dryer. The dryer is on the left side of the room. Dryers cost one coin for thirty minutes. Please do not leave wet clothes in a machine for more than ten minutes."
+        },
+        {
+          "ref": "c",
+          "text": "If a machine does not work, tell the staff at the desk. They will help you choose another machine. Please keep the room clean and take all your things home."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Riverside Community Laundry"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A new garden for the neighbourhood"
+            },
+            {
+              "ref": "b",
+              "text": "Meetings and plans for a market"
+            },
+            {
+              "ref": "c",
+              "text": "Saturday clean-up work"
+            },
+            {
+              "ref": "d",
+              "text": "An invitation to visit"
+            },
+            {
+              "ref": "e",
+              "text": "Watering plants after school"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Maya, I wanted to tell you about the new community garden behind the library. Last month, neighbours cleared the empty land and planted vegetables, flowers and herbs. Many families now visit it every weekend, and children help water the plants after school."
+        },
+        {
+          "ref": "b",
+          "text": "The garden committee meets on Tuesday evenings in the library hall. They plan the watering rota and decide which beds need new soil. Last week, they agreed to open a small Saturday market where residents can sell extra vegetables."
+        },
+        {
+          "ref": "c",
+          "text": "I have joined the Saturday morning clean-up team because the paths get muddy after rain. We sweep the paths, collect fallen leaves and check the fences. It takes about an hour, but we usually stay for tea afterwards and talk about new ideas for the garden."
+        },
+        {
+          "ref": "d",
+          "text": "You should visit when you come home next month. The garden looks especially pretty in the morning, and the market will be a good place to meet old neighbours. Write soon and tell me your news. Love, Sam"
+        }
+      ],
+      "slot": "passage-b",
+      "title": "A message about the community garden"
+    }
+  ],
+  "questions": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Dryers cost one coin for thirty minutes"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph b states the dryer cost and time exactly.",
+      "prompt": "Dryers cost one coin for thirty minutes.",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The dryer is on the left side of the room"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph b says the dryer is on the left side, contradicting right side.",
+      "prompt": "The dryer is on the right side of the room.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "ten minutes"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "more than ten minutes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Paragraph b gives ten minutes as the limit for leaving wet clothes in a machine.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "How long is the maximum time you should not leave wet clothes in a machine?",
+      "slot": "q-a-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "put them in the dryer"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "them"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In paragraph b, them refers to the clothes taken out of the washing machine.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "your clothes"
+        },
+        {
+          "ref": "b",
+          "text": "the dryer"
+        },
+        {
+          "ref": "c",
+          "text": "the room"
+        },
+        {
+          "ref": "d",
+          "text": "one coin"
+        }
+      ],
+      "prompt": "What does them refer to in paragraph b?",
+      "referent": {
+        "paragraph": "b",
+        "text": "your clothes"
+      },
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "when you come home next month"
+          },
+          {
+            "paragraph": "d",
+            "text": "meet old neighbours"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Coming home and meeting old neighbours together imply Maya previously lived in the neighbourhood.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "She used to live in the neighbourhood."
+        },
+        {
+          "ref": "b",
+          "text": "She works at the library."
+        },
+        {
+          "ref": "c",
+          "text": "She will sell vegetables at the market."
+        },
+        {
+          "ref": "d",
+          "text": "She dislikes community activities."
+        }
+      ],
+      "prompt": "What can be inferred about Maya from Sam's message?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "I have joined the Saturday morning clean-up team"
+          },
+          {
+            "paragraph": "c",
+            "text": "We sweep the paths, collect fallen leaves and check the fences"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph c describes Sam's Saturday clean-up work and its tasks, so its role is to explain that regular activity.",
+      "paragraph": "c",
+      "prompt": "Choose the best heading for paragraph c.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "Tuesday"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Tuesday evenings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Paragraph b states the committee meets on Tuesday evenings.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "The garden committee meets on ___ evenings.",
+      "slot": "q-b-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "the new community garden behind the library"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "a",
+        "text": "visit it every weekend"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In paragraph a, it refers to the new community garden behind the library that families visit.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the new community garden"
+        },
+        {
+          "ref": "b",
+          "text": "the library"
+        },
+        {
+          "ref": "c",
+          "text": "the empty land"
+        },
+        {
+          "ref": "d",
+          "text": "the plants"
+        }
+      ],
+      "prompt": "What does it refer to in paragraph a?",
+      "referent": {
+        "paragraph": "a",
+        "text": "the new community garden"
+      },
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Passage A is an A2 practical guide with explicit detail and a simple pronoun reference. Passage B is a B1 email where the inference requires combining coming home with meeting old neighbours, headings test paragraph function, and reference is resolved from context."
+}

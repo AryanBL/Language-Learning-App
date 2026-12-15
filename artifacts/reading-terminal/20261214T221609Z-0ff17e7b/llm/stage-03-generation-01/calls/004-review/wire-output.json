@@ -1,0 +1,199 @@
+{
+  "units": {
+    "q-a-1": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "Miriam disagreed. She believed the empty lot itself was the truest memorial, precisely because it refused to explain itself. A plaque would impose a single meaning; the silence allowed each passerby to wonder what had been lost."
+          }
+        ]
+      }
+    },
+    "q-a-2": {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-2",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Inside the gate, a developer's sign announced loft apartments and a co-working space. Miriam read the rendering twice before she understood that the familiar silhouette of the smokestack would be preserved as a decorative feature, stripped of its function and lit at night."
+            }
+          ]
+        }
+      }
+    },
+    "q-a-3": {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-3",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Tomas laughed, a dry sound that suggested he found the gesture more insulting than tribute."
+            },
+            {
+              "paragraph": "f",
+              "text": "Miriam disagreed. She believed the empty lot itself was the truest memorial, precisely because it refused to explain itself. A plaque would impose a single meaning; the silence allowed each passerby to wonder what had been lost."
+            }
+          ]
+        }
+      }
+    },
+    "q-a-4": {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4",
+      "answer": "whistles rather than notifications",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Miriam touched the rusted lever one last time, not because she expected it to move, but because the gesture connected her to a world in which time had been measured in whistles rather than notifications."
+          }
+        ]
+      }
+    },
+    "q-b-1": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "h",
+            "text": "None of this means returning to an earlier era when fewer voices were heard. It means recognizing that public communication depends on more than access. It depends on the willingness to listen, to qualify, and to accept that consensus, when it arrives, should be the result of exchange rather than its precondition."
+          }
+        ]
+      }
+    },
+    "q-b-2": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "When a message is repeated across enough channels, it begins to feel like common sense rather than one position among many."
+          }
+        ]
+      }
+    },
+    "q-b-3": {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3",
+      "answer": "h5",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "Restoring trust will require more than better fact-checking. It will require spaces where uncertainty can be voiced without immediate punishment, and where repetition is not confused with agreement. Such spaces cannot be engineered by algorithm; they must be cultivated by citizens who remember that disagreement is part of communication, not its failure."
+          }
+        ]
+      }
+    },
+    "q-b-4": {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-4",
+      "answer": "better fact-checking",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "Restoring trust will require more than better fact-checking. It will require spaces where uncertainty can be voiced without immediate punishment, and where repetition is not confused with agreement. Such spaces cannot be engineered by algorithm; they must be cultivated by citizens who remember that disagreement is part of communication, not its failure."
+          }
+        ]
+      }
+    }
+  },
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": [
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-a-2"
+      ],
+      "reason": "The prompt concerns the developer's plan and the smokestack's function, which is an explicit detail rather than an argument relationship; R02 would fit better than R08."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-a-3"
+      ],
+      "reason": "The prompt asks about Miriam's attitude toward the conversion, which is clearly signaled by her disagreement; R07 is appropriate."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-b-1"
+      ],
+      "reason": "The prompt asks for an integrated conclusion drawn from separated parts of the passage, so R09 is appropriate."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-b-2"
+      ],
+      "reason": "The prompt asks for a warranted implication about repetition across channels, so R04 is appropriate."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-b-3"
+      ],
+      "reason": "The prompt asks for the function of paragraph f, so R05 is appropriate."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-a-4",
+        "q-b-4"
+      ],
+      "reason": "The prompts ask for expressly stated phrases, so R02 is appropriate."
+    },
+    {
+      "dimension": "clarity",
+      "affected": [],
+      "reason": "All prompts are clear and self-contained."
+    },
+    {
+      "dimension": "distractors",
+      "affected": [],
+      "reason": "Distractors are plausible before reading and demonstrably wrong given the passage."
+    },
+    {
+      "dimension": "leakage",
+      "affected": [],
+      "reason": "No item reveals the answer to another item."
+    },
+    {
+      "dimension": "external_knowledge",
+      "affected": [],
+      "reason": "All items can be answered from the assigned passage alone."
+    }
+  ]
+}

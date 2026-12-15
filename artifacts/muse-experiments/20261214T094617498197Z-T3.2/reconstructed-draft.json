@@ -1,0 +1,268 @@
+{
+  "passages": [
+    {
+      "title": "Using the Shared Laundry Room",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. It is open from 7 in the morning until 9 in the evening. Please bring your own soap and a card for the machines. Children must stay with an adult."
+        },
+        {
+          "ref": "b",
+          "text": "First, check the pockets of your clothes and remove coins or paper. Put one load in a machine and close the door firmly. Choose a programme and press start. Do not leave wet clothes in the machine for more than thirty minutes."
+        },
+        {
+          "ref": "c",
+          "text": "When your washing is finished, take it out at once. Wipe the machine door and throw away lint from the filter. Please leave the room clean and tidy for the next person."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Maya's New Saturdays",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "On Saturday mornings, Maya used to sleep late and watch television. This spring, she joined a small cycling club that meets near the river. At first, the early start felt difficult, but she enjoyed the fresh air and the quiet roads."
+        },
+        {
+          "ref": "b",
+          "text": "The club soon changed her routine. She began to plan simple routes, carry water, and check her bicycle on Friday evening. Her friends noticed that she was fitter and more cheerful, and two of them asked to come along."
+        },
+        {
+          "ref": "c",
+          "text": "One weekend, the usual path beside the river was closed for repairs. Instead of turning back, the group followed a narrow lane through the village. There they found a small café with a garden, which became their favourite resting place."
+        },
+        {
+          "ref": "d",
+          "text": "By summer, Maya's Saturdays looked very different. She still liked relaxing at home, but now she looked forward to the ride, the conversation, and discovering new places close to home."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A new route leads to a discovery"
+            },
+            {
+              "ref": "h2",
+              "text": "A difficult early start"
+            },
+            {
+              "ref": "h3",
+              "text": "A changed weekly routine"
+            },
+            {
+              "ref": "h4",
+              "text": "Friends notice a difference"
+            }
+          ]
+        }
+      ],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is paragraph b mainly for?",
+      "justification": "R05 text organization: identify the function of paragraph b within the guide's sequence of introduction, washing steps, and cleaning.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain the opening hours"
+        },
+        {
+          "ref": "b",
+          "text": "To give steps for washing clothes"
+        },
+        {
+          "ref": "c",
+          "text": "To describe cleaning after use"
+        },
+        {
+          "ref": "d",
+          "text": "To introduce new machines"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "First, check the pockets of your clothes and remove coins or paper."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What is the guide mainly about?",
+      "justification": "R01 gist: summarize the whole passage, which instructs readers how to use the shared laundry room.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "How to use the shared laundry room correctly"
+        },
+        {
+          "ref": "b",
+          "text": "How to repair washing machines"
+        },
+        {
+          "ref": "c",
+          "text": "How to choose soap for clothes"
+        },
+        {
+          "ref": "d",
+          "text": "How to book a machine in advance"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room."
+          },
+          {
+            "paragraph": "c",
+            "text": "Please leave the room clean and tidy for the next person."
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "According to paragraph c, what should you throw away from the filter? Answer with 1-2 words.",
+      "justification": "R03 vocabulary in context: the word lint is identified in context as the material thrown away from the filter.",
+      "answer": [
+        "lint"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "throw away lint from the filter"
+          }
+        ]
+      },
+      "slot": "q-a-3",
+      "family": "SHORT_ANSWER"
+    },
+    {
+      "prompt": "You may leave wet clothes in the machine all afternoon.",
+      "justification": "R02 explicit detail: paragraph b expressly limits leaving wet clothes to no more than thirty minutes, contradicting the statement.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Do not leave wet clothes in the machine for more than thirty minutes."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-4",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "What did Maya check on Friday evening? Answer with 1-3 words.",
+      "justification": "R03 vocabulary in context: the routine described in paragraph b specifies the object checked, her bicycle, in its immediate context.",
+      "answer": [
+        "her bicycle"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "check her bicycle on Friday evening"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "SHORT_ANSWER"
+    },
+    {
+      "prompt": "Two of Maya's friends wanted to join her on the cycling club ride.",
+      "justification": "R04 inference: friends noticed Maya was fitter and more cheerful and two asked to come along, warranting the implication they wanted to join.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "two of them asked to come along"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Choose the heading that best matches paragraph c.",
+      "justification": "R05 text organization: paragraph c's main function is to show the closed path leading the group to a new lane and café.",
+      "group": "g1",
+      "paragraph": "c",
+      "answer": "h1",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the group followed a narrow lane through the village"
+          },
+          {
+            "paragraph": "c",
+            "text": "which became their favourite resting place"
+          }
+        ]
+      },
+      "slot": "q-b-3",
+      "family": "MATCHING_HEADINGS"
+    },
+    {
+      "prompt": "Complete the sentence: Maya joined a cycling club that meets near the ______. Answer with 1-3 words.",
+      "justification": "R02 explicit detail: paragraph a expressly states where the club meets.",
+      "answer": [
+        "river"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "meets near the river"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 practical guide of about 110 words on shared facilities with concrete instructions; Passage B is a B1 short narrative of about 150 words on everyday changes during leisure. Items cover gist, organization, vocabulary in context, explicit detail, inference, sentence completion and matching headings, each with exact text evidence from its own passage."
+}

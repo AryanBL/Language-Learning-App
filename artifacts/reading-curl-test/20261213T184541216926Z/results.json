@@ -1,0 +1,25 @@
+[
+  {
+    "operation": "preflight",
+    "model": "meta/muse-ember-1.1:free",
+    "route": "meta",
+    "free_requests_remaining": 25,
+    "zero_price_verified": true
+  },
+  {
+    "operation": "01-generation",
+    "http_status": 200,
+    "curl_exit": 0,
+    "latency_seconds": 20.123,
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "finish_reason": "stop",
+    "prompt_tokens": 4653,
+    "completion_tokens": 3957,
+    "reasoning_tokens": 2779,
+    "total_tokens": 8610,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true
+  }
+]

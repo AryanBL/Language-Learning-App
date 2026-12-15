@@ -1,0 +1,157 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-b-1"
+      ],
+      "dimension": "competency",
+      "reason": "The causal link is stated almost explicitly in paragraph b, so the item functions mainly as explicit detail/paraphrase rather than a distinct inference."
+    },
+    {
+      "affected": [
+        "q-a-2"
+      ],
+      "dimension": "clarity",
+      "reason": "FALSE depends on the conventional reading that the specified Tuesday and Wednesday closing days exclude Monday; the passage does not state in a separate sentence that the library stays open at the usual time on Monday."
+    },
+    {
+      "affected": [
+        "q-a-1"
+      ],
+      "dimension": "distractors",
+      "reason": "Distractors are weakly plausible and largely unrelated to the contextual sense, making the vocabulary item very easy, though the key is unambiguous."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "our daily arrangements for next week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "On Tuesday and Wednesday, the library near my office will close early for cleaning."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-a-2"
+    },
+    {
+      "answer": "early bus",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "take the early bus to work"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "the cat",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "feed the cat before you leave in the morning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The first session was so popular that a second afternoon was added."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The community centre has introduced a weekly repair workshop for residents."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-2"
+    },
+    {
+      "answer": "three months",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "review the new arrangements after three months"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "broken lamps, chairs, or bicycles"
+          },
+          {
+            "paragraph": "b",
+            "text": "learn how to fix them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4"
+    }
+  ]
+}

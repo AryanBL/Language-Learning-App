@@ -1,0 +1,106 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-14 18:09:04.195 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-12-14 18:09:04.197 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-14 18:09:04.198 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-14 18:09:04.203 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-14 18:09:04.208 UTC [29] LOG:  database system was shut down at 2026-12-14 17:18:58 UTC
+db-1  | 2026-12-14 18:09:04.218 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-14 18:09:23.821 UTC [57] ERROR:  Immutable diagnostic evidence
+db-1  | 2026-12-14 18:09:23.821 UTC [57] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1  | 2026-12-14 18:09:23.821 UTC [57] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1  | 2026-12-14 18:09:24.952 UTC [69] ERROR:  Immutable diagnostic evidence
+db-1  | 2026-12-14 18:09:24.952 UTC [69] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1  | 2026-12-14 18:09:24.952 UTC [69] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1  | 2026-12-14 18:09:26.171 UTC [73] ERROR:  Immutable diagnostic evidence
+db-1  | 2026-12-14 18:09:26.171 UTC [73] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1  | 2026-12-14 18:09:26.171 UTC [73] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1  | 2026-12-14 18:09:27.432 UTC [77] ERROR:  Immutable diagnostic evidence
+db-1  | 2026-12-14 18:09:27.432 UTC [77] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1  | 2026-12-14 18:09:27.432 UTC [77] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1  | 2026-12-14 18:09:29.941 UTC [94] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1  | 2026-12-14 18:09:29.941 UTC [94] DETAIL:  Key (owner_id, active_profile_id)=(a957079a-09ed-4325-8bc4-e5aea85be937, 6f761600-2318-47f9-92d0-827b520be12c) is not present in table "language_profiles".
+db-1  | 2026-12-14 18:09:29.941 UTC [94] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1  | 2026-12-14 18:09:29.944 UTC [94] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1  | 2026-12-14 18:09:29.944 UTC [94] DETAIL:  Failing row contains (74bed8e7-ebdd-4f4c-987f-c26563dcd514, a957079a-09ed-4325-8bc4-e5aea85be937, en, fa, 2026-12-14 18:09:29.899839+00, null).
+db-1  | 2026-12-14 18:09:29.944 UTC [94] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1  | 2026-12-14 18:09:30.733 UTC [98] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1  | 2026-12-14 18:09:30.733 UTC [98] DETAIL:  Key (owner_id, active_profile_id)=(b4657fcb-c679-4050-ada6-16a02bad4250, 62aa8adc-f108-45b4-a0d2-12f200e2a6d2) is not present in table "language_profiles".
+db-1  | 2026-12-14 18:09:30.733 UTC [98] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1  | 2026-12-14 18:09:30.736 UTC [98] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1  | 2026-12-14 18:09:30.736 UTC [98] DETAIL:  Failing row contains (1a83b60b-3489-4df6-8243-21d9272f998d, b4657fcb-c679-4050-ada6-16a02bad4250, en, fa, 2026-12-14 18:09:30.691819+00, null).
+db-1  | 2026-12-14 18:09:30.736 UTC [98] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1  | 2026-12-14 18:09:30.881 UTC [100] WARNING:  there is already a transaction in progress
+db-1  | 2026-12-14 18:09:31.687 UTC [107] ERROR:  column "unknown_column" does not exist at character 45
+db-1  | 2026-12-14 18:09:31.687 UTC [107] STATEMENT:  CREATE TABLE rollback_probe(id int); SELECT unknown_column;
+db-1  | 2026-12-14 18:09:31.807 UTC [111] WARNING:  there is already a transaction in progress
+db-1  | 2026-12-14 18:09:32.683 UTC [118] ERROR:  duplicate key value violates unique constraint "uq_accounts_email"
+db-1  | 2026-12-14 18:09:32.683 UTC [118] DETAIL:  Key (email)=(author@example.org) already exists.
+db-1  | 2026-12-14 18:09:32.683 UTC [118] STATEMENT:  INSERT INTO accounts(id,email,password_hash) VALUES ($1,$2,$3)
+db-1  | 2026-12-14 18:09:32.936 UTC [122] WARNING:  there is already a transaction in progress
+db-1  | 2026-12-14 18:11:34.533 UTC [338] ERROR:  Accepted reading content and keys are frozen
+db-1  | 2026-12-14 18:11:34.533 UTC [338] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1  | 2026-12-14 18:11:34.533 UTC [338] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1  | 2026-12-14 18:11:38.012 UTC [341] ERROR:  Accepted reading content and keys are frozen
+db-1  | 2026-12-14 18:11:38.012 UTC [341] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1  | 2026-12-14 18:11:38.012 UTC [341] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1  | 2026-12-14 18:13:01.066 UTC [471] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1  | 2026-12-14 18:13:01.066 UTC [471] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1  | 2026-12-14 18:13:01.066 UTC [471] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1  | 	                   submitted_at=now() WHERE id=$1
+db-1  | 2026-12-14 18:13:01.088 UTC [471] ERROR:  Reading assessment configuration is immutable
+db-1  | 2026-12-14 18:13:01.088 UTC [471] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1  | 2026-12-14 18:13:01.088 UTC [471] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1  | 2026-12-14 18:13:20.268 UTC [495] ERROR:  Diagnostic identity and final results are immutable
+db-1  | 2026-12-14 18:13:20.268 UTC [495] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1  | 2026-12-14 18:13:20.268 UTC [495] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1  | 2026-12-14 18:13:20.277 UTC [495] ERROR:  A new reading attempt requires an assessment configuration
+db-1  | 2026-12-14 18:13:20.277 UTC [495] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1  | 2026-12-14 18:13:20.277 UTC [495] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1  | 	                   support_language,rubric_version,state)
+db-1  | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1  | 2026-12-14 18:14:04.271 UTC [27] LOG:  checkpoint starting: time
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     172.18.0.1:46408 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46420 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46426 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46428 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48232 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48240 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48246 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48252 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48254 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45734 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45746 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45754 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45754 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45764 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45768 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45776 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46980 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46992 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46998 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47008 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47012 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46492 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46508 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46516 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46526 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46532 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47258 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47260 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47262 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47262 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47278 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47292 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47308 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44924 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44928 - "GET /api/health HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 18:15:35,494 INFO reading_request {"request_id":"a6c85a045246","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47732 - "GET /health/ready HTTP/1.1" 200 OK
+
+--- stderr ---

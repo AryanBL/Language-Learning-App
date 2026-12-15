@@ -1,0 +1,245 @@
+{
+  "passages": [
+    {
+      "title": "Library Opening Hours This Week",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The town library will open at 9 a.m. on Monday, Tuesday, Thursday and Friday this week. On Wednesday, it will open later, at 11 a.m., because staff have a training meeting in the morning. On Saturday, the library will open from 10 a.m. to 2 p.m. only."
+        },
+        {
+          "ref": "b",
+          "text": "Visitors can borrow books, use computers, and study in the quiet room. Children can join the reading club on Saturday morning. Please return books in the box by the door if you arrive after closing. Thank you for your understanding."
+        },
+        {
+          "ref": "c",
+          "text": "If you need help, ask at the front desk. Staff can show you how to find books and use the computers."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Millfield Street Festival Preparations",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Residents of Millfield are preparing for the street festival next month, and organisers say this year's event will be larger than before. More than thirty local groups have signed up to run stalls, performances and games along the main road. The festival committee hopes the extra activities will attract visitors from nearby villages as well as local families."
+        },
+        {
+          "ref": "b",
+          "text": "However, some residents have raised concerns about noise and parking. The council has promised extra buses on the day and has asked drivers to use the school car park. Committee chair Ana Ruiz said the festival is meant to bring neighbours together, not to cause problems, and she invited residents to a planning meeting on Tuesday evening to discuss these worries."
+        },
+        {
+          "ref": "c",
+          "text": "Local businesses will also take part. The bakery will sell bread in the square, the bookshop will hold a children's story hour, and the sports club will organise a fun run in the morning. Volunteers say the fun run has attracted many entries, suggesting that the festival is becoming a popular tradition for the community."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "R01 gist: the notice as a whole informs readers about this week's opening times and services.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "To inform readers about the library's opening times and services this week"
+        },
+        {
+          "ref": "B",
+          "text": "To persuade readers to join a reading club for children"
+        },
+        {
+          "ref": "C",
+          "text": "To explain how to borrow books from the town library"
+        },
+        {
+          "ref": "D",
+          "text": "To ask readers to help staff at the front desk"
+        }
+      ],
+      "answer": "A",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The town library will open at 9 a.m. on Monday, Tuesday, Thursday and Friday this week."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Why will the library open later on Wednesday?",
+      "justification": "R01 overall meaning: the reason given for the different Wednesday time must be identified.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "Because the reading club meets on Wednesday morning"
+        },
+        {
+          "ref": "B",
+          "text": "Because staff have a training meeting in the morning"
+        },
+        {
+          "ref": "C",
+          "text": "Because visitors must return books by the door"
+        },
+        {
+          "ref": "D",
+          "text": "Because the quiet room is closed on Wednesday"
+        }
+      ],
+      "answer": "B",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "because staff have a training meeting in the morning"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The library opens at 9 a.m. on every weekday this week.",
+      "justification": "R01: the statement must be checked against the whole week's opening times.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On Wednesday, it will open later, at 11 a.m., because staff have a training meeting in the morning."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Visitors can borrow books and then ______ them.",
+      "justification": "R03 vocabulary in context: surrounding language shows borrow is paired with returning the books afterwards.",
+      "answer": [
+        "return"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Please return books in the box by the door if you arrive after closing."
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main purpose of this news report?",
+      "justification": "R01 gist: the report as a whole informs about festival preparations while noting concerns.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "To inform readers about preparations for the festival and residents' concerns"
+        },
+        {
+          "ref": "B",
+          "text": "To persuade readers to enter the fun run in the morning"
+        },
+        {
+          "ref": "C",
+          "text": "To explain how local businesses will sell food and books"
+        },
+        {
+          "ref": "D",
+          "text": "To argue that the festival should be cancelled this year"
+        }
+      ],
+      "answer": "A",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Residents of Millfield are preparing for the street festival next month"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "This year's festival will be smaller than last year's event.",
+      "justification": "R01: the size comparison must be checked against the report's opening statement.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "this year's event will be larger than before"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The organisers expect the festival to attract people from outside Millfield.",
+      "justification": "R04 inference: this follows from the committee's hope to attract visitors from nearby villages.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "hopes the extra activities will attract visitors from nearby villages as well as local families"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The second paragraph mainly deals with residents' ______ about noise and parking.",
+      "justification": "R05 text organization: the function of the second paragraph is identified by its main topic word.",
+      "answer": [
+        "concerns"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "some residents have raised concerns about noise and parking"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 service notice of 108 words about daily library arrangements; passage B is a B1 community news report of 174 words about a street festival. Items cover gist, vocabulary in context, inference and text organization with text-anchored evidence and one-word extractive completions within limits."
+}

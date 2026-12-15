@@ -9,16 +9,17 @@ import { evidenceLabel } from "./copy";
 import ListeningPlayer from "./ListeningPlayer";
 import type { Availability } from "./writing/model";
 import WritingDiagnostic from "./writing/WritingDiagnostic";
+import ReadingModule, { type ReadingView } from "./ReadingModule";
 
 type Skill = "reading" | "writing" | "listening";
-type Summary = { id: string; skill: Skill; state: string; result_level: string | null; created_at: string };
+type Summary = { id: string; skill: Skill; state: string; result_level: string | null; created_at: string; archived_at?: string | null };
 type Task = { id: string; ordinal: number; band: string; prompt: string; passage: string | null;
   choices: string[] | null; answer: string | null; plays_remaining: number | null };
 type Feedback = { selected?: string; anchor?: string; criterion?: string;
   findings?: { criterion: string; excerpt: string; verdict: string; explanation: string }[];
   strengths?: string[]; weaknesses?: string[]; limitation?: string };
 type Attempt = Summary & { language: Language; support_language: Language; rubric_version: string;
-  max_tasks: number; current: Task | null; history: (Task & { verdict: string | null; feedback: Feedback })[];
+  reading: ReadingView | null; max_tasks: number; current: Task | null; history: (Task & { verdict: string | null; feedback: Feedback })[];
   operations: { status: string; provider: string; model: string; error_code: string | null }[] };
 
 const post = (body: object) => ({ method: "POST", body: JSON.stringify(body) });
@@ -49,7 +50,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
         const [rows, available] = attemptId ? [[], null] : await Promise.all([
           api<Summary[]>(path), api<Availability>(`/api/profiles/${profile}/writing-v2`),
         ]);
-        const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete") ?? rows[0];
+        const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete" && !row.archived_at) ?? rows[0];
         const saved = first ? await api<Attempt>("/api/attempts/" + first.id) : null;
         if (live) { setList(rows); setAttempt(saved); setWriting(available); setError(false); }
       } catch { if (live) setError(true); }
@@ -67,7 +68,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       let value = await request();
       setAttempt(value);
       // A single answer can need one evaluation and one generation. Explicit retry after failure.
-      for (let n = 0; advance && n < 2 && ["generating", "evaluating"].includes(value.state); n++) {
+      for (let n = 0; advance && !value.reading && n < 2 && ["generating", "evaluating"].includes(value.state); n++) {
         const operation = value.state === "generating" ? "generate" : "evaluate";
         const prior = value.state;
         value = await api<Attempt>("/api/attempts/" + value.id + "/process",
@@ -86,7 +87,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   }
 
   async function openSkill(skill: Skill) {
-    const resume = (rows: Summary[]) => rows.find(row => row.skill === skill && row.state !== "complete");
+    const resume = (rows: Summary[]) => rows.find(row => row.skill === skill && row.state !== "complete" && !row.archived_at);
     const saved = resume(list);
     if (saved) return api<Attempt>("/api/attempts/" + saved.id);
     try {
@@ -154,13 +155,22 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       <select value={attempt?.id ?? ""} disabled={busy} onChange={event => {
         const id = event.target.value; void act(() => api<Attempt>("/api/attempts/" + id), false);
       }}>{list.map(row => <option key={row.id} value={row.id}>
-        {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : label("In progress", "در حال انجام"))}
+        {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : row.archived_at ? label("Archived", "بایگانی‌شده") : label("In progress", "در حال انجام"))}
       </option>)}</select></label>}
     {busy && <Skeleton label={label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")} />}
     {error && <Notice tone="error">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
       <button className="secondary" disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>
         {label("Reload saved state", "بارگیری دوباره")}</button></Notice>}
-    {attempt && <>
+    {attempt?.reading && <ReadingModule<Attempt> key={attempt.id} reading={attempt.reading}
+      attempt={attempt.id} locale={locale} standalone={!attemptId} readOnly={readOnly}
+      onChange={async updated => {
+        setAttempt(updated);
+        if (onUpdate && updated.state === "complete") await onUpdate();
+        else if (!onUpdate && (updated.state === "complete" || updated.archived_at)) {
+          setList(await api<Summary[]>(path));
+        }
+      }}/>}
+    {attempt && !attempt.reading && <>
       <div className="task-progress">
         <span>{label("Tasks completed", "تکالیف انجام‌شده")}{" "}
           <bdi>{new Intl.NumberFormat(locale).format(attempt.history.length)}</bdi></span>

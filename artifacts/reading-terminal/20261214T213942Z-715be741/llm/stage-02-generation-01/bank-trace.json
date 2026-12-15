@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "a8106cc2-577f-48a3-9e07-0bfe0d6c2144",
+    "language": "en",
+    "blueprint_id": "B2",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 3628,
+            "total_tokens": 9532,
+            "cost_currency": "USD",
+            "output_tokens": 5904,
+            "prompt_tokens": 3628,
+            "reasoning_tokens": 3541,
+            "completion_tokens": 5904,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3060,
+            "uncached_input_tokens": 568,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2363
+          },
+          "defects": [
+            {
+              "code": "excerpt_not_found",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-3",
+              "expected": "Quote an exact substring of the specified paragraph.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 24305,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "bd0a2720dd96c23e44cd1c2b7bea32e54056d10695d90f8fec22e1adefad8750",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "reference_resolution",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 6932,
+          "validation_failure": "excerpt_not_found",
+          "time_to_complete_ms": 24294,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "generate_draft": "passed",
+        "reference_resolution": "failed"
+      },
+      "defects": [
+        {
+          "code": "excerpt_not_found",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-3",
+          "expected": "Quote an exact substring of the specified paragraph.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "7e831478-ed38-44c2-993e-fb9930b6231a",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 1,
+        "input_tokens": {
+          "sum": 3628,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 9532,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 5904,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 3541,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 1,
+        "cached_input_tokens": {
+          "sum": 3060,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "uncached_input_tokens": {
+          "sum": 568,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2363,
+          "observations": 1
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "excerpt_not_found"
+      ],
+      "content_operations": 1,
+      "request_budget_used": 1,
+      "trace_time_to_complete_ms": 24313
+    }
+  },
+  {
+    "id": "b8a0ee14-74fb-4fad-8bdd-5e6e94ef7623",
+    "language": "en",
+    "blueprint_id": "B2",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 15690,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "8603ff41d4d5a52ca0e0b14c7d01137167aa4e265154104253d3b566fde53c2e",
+          "temperature": 0.3,
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 686,
+          "time_to_complete_ms": 691,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 5434,
+            "total_tokens": 6164,
+            "cost_currency": "USD",
+            "output_tokens": 730,
+            "prompt_tokens": 5434,
+            "reasoning_tokens": 529,
+            "completion_tokens": 730,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 5434,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 201
+          },
+          "defects": [
+            {
+              "code": "reference_target",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-3",
+              "expected": "Cite the public expression and the exact text of the chosen option.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 3140,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "8603ff41d4d5a52ca0e0b14c7d01137167aa4e265154104253d3b566fde53c2e",
+          "temperature": 0.3,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "reference_resolution",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3118,
+          "validation_failure": "reference_target",
+          "time_to_complete_ms": 3132,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "refine_draft": "passed",
+        "reference_resolution": "failed"
+      },
+      "defects": [
+        {
+          "code": "reference_target",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-3",
+          "expected": "Cite the public expression and the exact text of the chosen option.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "7e831478-ed38-44c2-993e-fb9930b6231a",
+      "retry_count": 1,
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 9062,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 15696,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6634,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 4070,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 3,
+        "cached_input_tokens": {
+          "sum": 3060,
+          "observations": 2
+        },
+        "validation_failures": 2,
+        "uncached_input_tokens": {
+          "sum": 6002,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2564,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "excerpt_not_found",
+        "reference_target"
+      ],
+      "content_operations": 2,
+      "request_budget_used": 3,
+      "trace_time_to_complete_ms": 58904
+    }
+  },
+  {
+    "id": "0dcef434-7103-40fe-97d2-c0adb3bbd4c4",
+    "language": "en",
+    "blueprint_id": "B2",
+    "status": "rejected",
+    "candidate": {
+      "public": {
+        "groups": [
+          {
+            "id": "group-52ea00a39771b62a729b73331ab21e4f",
+            "options": [
+              {
+                "id": "option-d8857068f95f7f2b7ebd1629e9117c42",
+                "text": "A personal introduction to the library"
+              },
+              {
+                "id": "option-9affc0db72b4f3321e5e4c81460e9518",
+                "text": "Evidence that the later opening is regularly used"
+              },
+              {
+                "id": "option-e94e3497ae2f73de2415b204a58c6120",
+                "text": "A compromise that would reduce costs"
+              },
+              {
+                "id": "option-2453c369849748c356a6e96aab9c3b27",
+                "text": "A request for a public meeting"
+              },
+              {
+                "id": "option-3f97bf33d4b57d1428cccf0b08ac0898",
+                "text": "The history of the community building"
+              },
+              {
+                "id": "option-ca164caac714304ff892d32bb9990d82",
+                "text": "Plans to extend the opening hours"
+              }
+            ],
+            "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "reuse_headings": true
+          }
+        ],
+        "language": "en",
+        "passages": [
+          {
+            "id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "genre": "formal_correspondence",
+            "title": "Letter to the Planning Committee",
+            "topic": "community decisions",
+            "ordinal": 1,
+            "paragraphs": [
+              {
+                "id": "para-0bc25dcf43ebffa16f53d0c988bba97b",
+                "text": "Dear Members of the Planning Committee, I am writing about the proposal to close the Northfield Community Library at six in the evening. I have lived on Elm Street for twelve years, and I use the library most weeks with my two children. I understand that the council must control spending, but I believe this particular saving would harm residents who already have few affordable places to study, meet, or spend time together in the neighbourhood. The library is also where neighbours first hear about local events and volunteer opportunities."
+              },
+              {
+                "id": "para-2421be79d570914574e197b25490258f",
+                "text": "The evening reading room stays open until nine, and students use it for quiet study after work. Parents bring younger children to the Saturday story hour, while older residents attend the computer class on Tuesday mornings. Last month, the librarian recorded 340 visits after six in the evening, and many visitors borrowed books they could not afford to buy. These figures show that the later opening is not a luxury, but a regular part of local life."
+              },
+              {
+                "id": "para-1d737522bcece7dbe28be2c64752399b",
+                "text": "The council has suggested that users could travel to the central library instead, which is three miles away and closes at the same time. They have not yet published the cost of heating the building in winter, nor have they explained how people without cars would make that journey after dark. A shorter evening opening, perhaps until eight, would protect the most valued hours while still reducing some expense. This compromise deserves serious consideration before any final decision is taken."
+              },
+              {
+                "id": "para-4da74b74ae0cac2f03edd9057f1f06bc",
+                "text": "I therefore ask the committee to postpone the closure and to hold a public meeting in the library itself. Residents should be able to question the figures and propose alternatives in a place that belongs to the whole community. If the council listens carefully, it may find a solution that saves money without weakening a service that people trust and value every day. Thank you for considering this letter. I would be pleased to speak briefly at such a meeting and to bring examples from families on our street."
+              }
+            ],
+            "word_count": 336,
+            "target_band": "B2",
+            "reading_purpose": "correspondence"
+          },
+          {
+            "id": "passage-12dd001c4adf0edaded90da588424440",
+            "genre": "opinion_article",
+            "title": "Always Available",
+            "topic": "technology in daily life",
+            "ordinal": 2,
+            "paragraphs": [
+              {
+                "id": "para-1435970b9900304ae05b814a55fac5f0",
+                "text": "For many of us, the day begins with a phone in hand and ends with the same glowing screen beside the bed. These devices can translate a sign in a foreign street, find a lost bus route, or pay for groceries in seconds. It is tempting to describe this convenience as simple progress, and in some respects it is. Yet ease is not the same as attention, and a tool that is always available can quietly shape how we spend the hours it was meant to save."
+              },
+              {
+                "id": "para-1470c3738228f71e348527f8ac25ea50",
+                "text": "The benefits are real and personal. A brief message can reassure a parent who lives alone, and a map can turn an unfamiliar journey into a calm one. I rely on my phone to check train times, store shopping lists, and photograph documents I might otherwise lose. When used for a clear purpose, it returns time to the day and reduces small anxieties that once filled the mind. That practical help explains why few people would willingly return to life without it."
+              },
+              {
+                "id": "para-7f1a44f2b1554f50a1c7e7ea31547af7",
+                "text": "The cost appears in smaller moments. At dinner, constant notifications interrupt conversations at the table, and eyes drift to a screen even when no urgent message has arrived. I have caught myself checking the weather while my friend was describing a difficult week, and the habit felt like a quiet withdrawal from the conversation. The problem is not the device itself, but the expectation that every signal deserves an immediate response, wherever we happen to be."
+              },
+              {
+                "id": "para-c32512c4be5c41131fee966f7e94071d",
+                "text": "I am not arguing that we should abandon these tools or pretend that life was simpler without them. Instead, we can protect the attention they often take by deciding in advance when they will stay silent. Phones switched off during meals, walks, and the first minutes of a conversation leave room for the people in front of us. Technology serves daily life best when we direct it, rather than letting it direct every available moment."
+              }
+            ],
+            "word_count": 320,
+            "target_band": "B2",
+            "reading_purpose": "information_and_argument"
+          }
+        ],
+        "target_band": "B2",
+        "blueprint_id": "B2",
+        "scoring_units": [
+          {
+            "id": "unit-823c4484fcc51adaad68812ea5f3530e",
+            "family": "MATCHING_HEADINGS",
+            "prompt": "Which heading best describes the role of paragraph b in the letter?",
+            "response": {
+              "group_id": "group-52ea00a39771b62a729b73331ab21e4f",
+              "paragraph_id": "para-2421be79d570914574e197b25490258f"
+            },
+            "competency": "R05",
+            "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-bfab8158e80e5bfe48d6075b2e83ae60",
+            "family": "SENTENCE_COMPLETION",
+            "prompt": "Last month, the librarian recorded ___ after six in the evening.",
+            "response": {
+              "max_words": 4
+            },
+            "competency": "R02",
+            "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-d754e09219bf3519d5dc7c2a567c3e7c",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does \"it\" refer to in paragraph b?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-065b50271f16f80445f783716f905cec",
+                  "text": "The evening reading room"
+                },
+                {
+                  "id": "option-e1da080a0f4cc25c4e2af6fee037a134",
+                  "text": "The Saturday story hour"
+                },
+                {
+                  "id": "option-fd09d53b99ff9e5801a369225b8a8952",
+                  "text": "The computer class"
+                },
+                {
+                  "id": "option-0669d2ed652d2c7556d88075f94c8bee",
+                  "text": "The later opening"
+                }
+              ],
+              "expression": {
+                "id": "expression-30fbe22cd8d14ee76548f19d59aadbea",
+                "end": 67,
+                "text": "it",
+                "start": 65,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            },
+            "competency": "R06",
+            "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-a7f861c5955209cfeabdefb7b17f57aa",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does They refer to in paragraph c?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-2716ca0c57a9efc3c150928a164a29fb",
+                  "text": "The council"
+                },
+                {
+                  "id": "option-c328282c1a557c5caf76e54374ddbe64",
+                  "text": "users"
+                },
+                {
+                  "id": "option-37a0757f2c07cf833d56f435361bd6b6",
+                  "text": "people without cars"
+                },
+                {
+                  "id": "option-6c8f11fcd8eead8dcdf79babac8ea9a8",
+                  "text": "residents"
+                }
+              ],
+              "expression": {
+                "id": "expression-35a23ab43bcab73d534432dc38af1a8d",
+                "end": 141,
+                "text": "They",
+                "start": 137,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              }
+            },
+            "competency": "R06",
+            "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-0c47809d3e9834da699465200b8dcf2c",
+            "family": "MULTIPLE_CHOICE",
+            "prompt": "What can be inferred about the author's view of phones in daily life?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-8746b6e488ac348494a742df9988dabf",
+                  "text": "Technology is valuable mainly when people choose when to use it"
+                },
+                {
+                  "id": "option-41d789d2dfd7c1b2b13467e087b5ddd6",
+                  "text": "Technology has made face-to-face conversation unnecessary for most families"
+                },
+                {
+                  "id": "option-c0e3834d3df3befb45ca848be28d7cfc",
+                  "text": "Technology should be avoided because it always reduces independence"
+                },
+                {
+                  "id": "option-94fa36db313b7429d446b2aae6b77a2b",
+                  "text": "Technology is useful only for work and not for personal life"
+                }
+              ]
+            },
+            "competency": "R04",
+            "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-e03c5897b9e41df81e70c282f4fac357",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "The author argues that phones improve family contact by making brief communication easier.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R08",
+            "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-0a127838a317b06dea763fdb4250a7dd",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "The author believes teenagers are more dependent on phones than older adults.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R07",
+            "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+            "target_band": "B2"
+          },
+          {
+            "id": "unit-495db5ea56877eca3f32ff647dfc2960",
+            "family": "SHORT_ANSWER",
+            "prompt": "According to paragraph c, what interrupts conversations at the table?",
+            "response": {
+              "max_words": 4
+            },
+            "competency": "R02",
+            "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+            "target_band": "B2"
+          }
+        ],
+        "blueprint_version": "1.0.0"
+      },
+      "generation": {
+        "rationale": "Passage A is a formal letter about a community library decision; passage B is an opinion article on phones in daily life. Items use distinct evidence spans, exact anchors, and the specified families and competencies.",
+        "replaces_candidate_id": "b8a0ee14-74fb-4fad-8bdd-5e6e94ef7623"
+      },
+      "contract_id": "reading-module-candidate",
+      "candidate_id": "0dcef434-7103-40fe-97d2-c0adb3bbd4c4",
+      "skill_version": "1.1.0",
+      "private_answers": [
+        {
+          "answer": "option-9affc0db72b4f3321e5e4c81460e9518",
+          "unit_id": "unit-823c4484fcc51adaad68812ea5f3530e",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-9e24158d49c837655a874716f8e72806",
+                "end": 416,
+                "text": "These figures show that the later opening is not a luxury",
+                "start": 359,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b presents usage figures and activities to show the later opening is a regular part of local life, which is the role of the selected heading.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "340 visits"
+          ],
+          "unit_id": "unit-bfab8158e80e5bfe48d6075b2e83ae60",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-29a02547a4771fdb2468007919b59247",
+                "end": 294,
+                "text": "recorded 340 visits after six in the evening",
+                "start": 250,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b expressly states the number recorded after six in the evening.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          }
+        },
+        {
+          "answer": "option-065b50271f16f80445f783716f905cec",
+          "unit_id": "unit-d754e09219bf3519d5dc7c2a567c3e7c",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-30fbe22cd8d14ee76548f19d59aadbea",
+                "end": 67,
+                "text": "it",
+                "start": 65,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              },
+              {
+                "id": "option-065b50271f16f80445f783716f905cec",
+                "end": 24,
+                "text": "The evening reading room",
+                "start": 0,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              },
+              {
+                "id": "span-04b6a5058e6aa3b9356cddb054987a20",
+                "end": 94,
+                "text": "students use it for quiet study after work",
+                "start": 52,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "In paragraph b, 'it' in 'students use it for quiet study after work' refers to 'The evening reading room', the subject of the preceding clause.",
+          "normalization": null
+        },
+        {
+          "answer": "option-2716ca0c57a9efc3c150928a164a29fb",
+          "unit_id": "unit-a7f861c5955209cfeabdefb7b17f57aa",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-35a23ab43bcab73d534432dc38af1a8d",
+                "end": 141,
+                "text": "They",
+                "start": 137,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              },
+              {
+                "id": "option-2716ca0c57a9efc3c150928a164a29fb",
+                "end": 11,
+                "text": "The council",
+                "start": 0,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              },
+              {
+                "id": "span-8a9689068e872dc7a1c2822f970feb45",
+                "end": 80,
+                "text": "The council has suggested that users could travel to the central library instead",
+                "start": 0,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "The council is the subject that suggested using the central library, and They continues that subject in the next sentence.",
+          "normalization": null
+        },
+        {
+          "answer": "option-8746b6e488ac348494a742df9988dabf",
+          "unit_id": "unit-0c47809d3e9834da699465200b8dcf2c",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-9e30f1ac2eb86fe2332cc7303f24dda2",
+                "end": 318,
+                "text": "When used for a clear purpose, it returns time to the day",
+                "start": 261,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1470c3738228f71e348527f8ac25ea50"
+              },
+              {
+                "id": "span-4d27b27448b249fd92b6053d768e0c6d",
+                "end": 440,
+                "text": "The problem is not the device itself, but the expectation that every signal deserves an immediate response",
+                "start": 334,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-7f1a44f2b1554f50a1c7e7ea31547af7"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "The benefit described for purposeful use in paragraph b and the problem of immediate response in paragraph c together imply that value depends on choosing when to use the technology.",
+          "normalization": null
+        },
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-e03c5897b9e41df81e70c282f4fac357",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-b9c2cc6d833cf42aa4f7bc5f8e0b3234",
+                "end": 89,
+                "text": "A brief message can reassure a parent who lives alone",
+                "start": 36,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1470c3738228f71e348527f8ac25ea50"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b supports the claim with the example of a brief message reassuring a parent, showing how phones improve family contact.",
+          "normalization": null
+        },
+        {
+          "answer": "NOT_GIVEN",
+          "unit_id": "unit-0a127838a317b06dea763fdb4250a7dd",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-74253fcabf2babc4cd7c74170eec261a",
+                "end": 89,
+                "text": "A brief message can reassure a parent who lives alone",
+                "start": 36,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1470c3738228f71e348527f8ac25ea50"
+              }
+            ],
+            "support_absent": "No paragraph states that teenagers are more dependent on phones than older adults, and no age-group comparison of dependence is made.",
+            "contradiction_absent": "No paragraph compares levels of dependence between age groups or states that one group is less dependent than another.",
+            "searched_paragraph_ids": [
+              "para-1435970b9900304ae05b814a55fac5f0",
+              "para-1470c3738228f71e348527f8ac25ea50",
+              "para-7f1a44f2b1554f50a1c7e7ea31547af7",
+              "para-c32512c4be5c41131fee966f7e94071d"
+            ]
+          },
+          "justification": "The passage discusses phone use generally and gives personal examples, but it neither supports nor contradicts a comparison of dependence between teenagers and older adults.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "constant notifications"
+          ],
+          "unit_id": "unit-495db5ea56877eca3f32ff647dfc2960",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-16e32247e4b2af3d12ea3de59bf9e7bd",
+                "end": 107,
+                "text": "constant notifications interrupt conversations at the table",
+                "start": 48,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-7f1a44f2b1554f50a1c7e7ea31547af7"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph c expressly identifies constant notifications as what interrupts conversations at the table.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          }
+        }
+      ],
+      "contract_version": "1.0.0"
+    },
+    "public_module": null,
+    "blind_review": {
+      "units": [
+        {
+          "answer": "option-9affc0db72b4f3321e5e4c81460e9518",
+          "unit_id": "unit-823c4484fcc51adaad68812ea5f3530e",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-e1c32b5fa1c118055f5ba5b1781852f6",
+                "end": 294,
+                "text": "Last month, the librarian recorded 340 visits after six in the evening",
+                "start": 224,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "340 visits",
+          "unit_id": "unit-bfab8158e80e5bfe48d6075b2e83ae60",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-1edde4ca8d15a993584c58ddee1d91fb",
+                "end": 294,
+                "text": "recorded 340 visits after six in the evening",
+                "start": 250,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-065b50271f16f80445f783716f905cec",
+          "unit_id": "unit-d754e09219bf3519d5dc7c2a567c3e7c",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-30fbe22cd8d14ee76548f19d59aadbea",
+                "end": 67,
+                "text": "it",
+                "start": 65,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              },
+              {
+                "id": "option-065b50271f16f80445f783716f905cec",
+                "end": 24,
+                "text": "The evening reading room",
+                "start": 0,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-2421be79d570914574e197b25490258f"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-2716ca0c57a9efc3c150928a164a29fb",
+          "unit_id": "unit-a7f861c5955209cfeabdefb7b17f57aa",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-35a23ab43bcab73d534432dc38af1a8d",
+                "end": 141,
+                "text": "They",
+                "start": 137,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              },
+              {
+                "id": "option-2716ca0c57a9efc3c150928a164a29fb",
+                "end": 11,
+                "text": "The council",
+                "start": 0,
+                "passage_id": "passage-6b353b388202b0d0eb5f07167542be2b",
+                "paragraph_id": "para-1d737522bcece7dbe28be2c64752399b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-8746b6e488ac348494a742df9988dabf",
+          "unit_id": "unit-0c47809d3e9834da699465200b8dcf2c",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-1d0472818acc4693ef0715f6de1870ad",
+                "end": 433,
+                "text": "Technology serves daily life best when we direct it, rather than letting it direct every available moment.",
+                "start": 327,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-c32512c4be5c41131fee966f7e94071d"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-e03c5897b9e41df81e70c282f4fac357",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-073b1669139c7eb2f764d48ab5b435f0",
+                "end": 89,
+                "text": "A brief message can reassure a parent who lives alone",
+                "start": 36,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1470c3738228f71e348527f8ac25ea50"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "NOT_GIVEN",
+          "unit_id": "unit-0a127838a317b06dea763fdb4250a7dd",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-641645b968ddc91bb9026056d11d14c0",
+                "end": 105,
+                "text": "For many of us, the day begins with a phone in hand and ends with the same glowing screen beside the bed.",
+                "start": 0,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1435970b9900304ae05b814a55fac5f0"
+              },
+              {
+                "id": "span-2d32125c1ebd8e6da4e474d03bc49e52",
+                "end": 89,
+                "text": "A brief message can reassure a parent who lives alone",
+                "start": 36,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-1470c3738228f71e348527f8ac25ea50"
+              },
+              {
+                "id": "span-db459fc819d7372d747135691dbcbd46",
+                "end": 266,
+                "text": "I have caught myself checking the weather while my friend was describing a difficult week",
+                "start": 177,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-7f1a44f2b1554f50a1c7e7ea31547af7"
+              },
+              {
+                "id": "span-003bb5970bb155b5f7038f7fd6bb32f4",
+                "end": 326,
+                "text": "Phones switched off during meals, walks, and the first minutes of a conversation leave room for the people in front of us.",
+                "start": 204,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-c32512c4be5c41131fee966f7e94071d"
+              }
+            ],
+            "support_absent": "No paragraph mentions teenagers, older adults, or a comparison of dependence by age group, and no paragraph contradicts such a comparison.",
+            "contradiction_absent": ".",
+            "searched_paragraph_ids": [
+              "para-1435970b9900304ae05b814a55fac5f0",
+              "para-1470c3738228f71e348527f8ac25ea50",
+              "para-7f1a44f2b1554f50a1c7e7ea31547af7",
+              "para-c32512c4be5c41131fee966f7e94071d"
+            ]
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "constant notifications",
+          "unit_id": "unit-495db5ea56877eca3f32ff647dfc2960",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-5acf6bc323e2c5a419247e19811bc168",
+                "end": 107,
+                "text": "constant notifications interrupt conversations at the table",
+                "start": 48,
+                "passage_id": "passage-12dd001c4adf0edaded90da588424440",
+                "paragraph_id": "para-7f1a44f2b1554f50a1c7e7ea31547af7"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        }
+      ],
+      "quality": {
+        "cefr_plausible": true,
+        "competency_fit": true,
+        "fair_and_accessible": true,
+        "topic_and_genre_fit": true,
+        "passages_independent": true,
+        "distractors_plausible": true,
+        "free_of_cross_item_leakage": true,
+        "writing_burden_appropriate": true
+      },
+      "findings": [
+        {
+          "reason": "'Family contact' is a slightly broader paraphrase of reassuring a parent who lives alone, although the intended TRUE judgment remains defensible from paragraph b.",
+          "dimension": "clarity",
+          "affected_ids": [
+            "unit-e03c5897b9e41df81e70c282f4fac357"
+          ]
+        }
+      ],
+      "contract_id": "reading-module-review",
+      "contract_version": "1.0.0"
+    },
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 5437,
+            "total_tokens": 6661,
+            "cost_currency": "USD",
+            "output_tokens": 1224,
+            "prompt_tokens": 5437,
+            "reasoning_tokens": 1009,
+            "completion_tokens": 1224,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 116,
+            "uncached_input_tokens": 5321,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 215
+          },
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 20491,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 2,
+          "source_hash": "8603ff41d4d5a52ca0e0b14c7d01137167aa4e265154104253d3b566fde53c2e",
+          "temperature": 0.3,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3476,
+          "time_to_complete_ms": 5489,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "top_k": null,
+          "top_p": null,
+          "outcome": "connection",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 15331,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "bbb3f4ae7acde8f1ec71187c02930e1a9f269baf4237f054e4d6659250e23d02",
+          "temperature": 0.2,
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "time_to_complete_ms": 523,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4462,
+            "total_tokens": 6433,
+            "cost_currency": "USD",
+            "output_tokens": 1971,
+            "prompt_tokens": 4462,
+            "reasoning_tokens": 1289,
+            "completion_tokens": 1971,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 2804,
+            "uncached_input_tokens": 1658,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 682
+          },
+          "defects": [
+            {
+              "code": "review_clarity",
+              "path": [],
+              "stage": "review",
+              "entity": "q-b-2",
+              "expected": "Narrow the prompt to one defensible answer from the passage.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 6204,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "bbb3f4ae7acde8f1ec71187c02930e1a9f269baf4237f054e4d6659250e23d02",
+          "temperature": 0.2,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "review",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3505,
+          "validation_failure": "review_clarity",
+          "time_to_complete_ms": 6195,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "review": "failed",
+        "assembly": "passed",
+        "refinement": "validated",
+        "refine_draft": "passed",
+        "review_draft": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      },
+      "defects": [
+        {
+          "code": "review_clarity",
+          "path": [],
+          "stage": "review",
+          "entity": "q-b-2",
+          "expected": "Narrow the prompt to one defensible answer from the passage.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "7e831478-ed38-44c2-993e-fb9930b6231a",
+      "retry_count": 2,
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 18961,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 28790,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 9829,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 6368,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "requests_attempted": 6,
+        "cached_input_tokens": {
+          "sum": 5980,
+          "observations": 4
+        },
+        "validation_failures": 3,
+        "uncached_input_tokens": {
+          "sum": 12981,
+          "observations": 4
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3461,
+          "observations": 4
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "excerpt_not_found",
+        "reference_target",
+        "review_clarity"
+      ],
+      "content_operations": 5,
+      "request_budget_used": 6,
+      "trace_time_to_complete_ms": 116451
+    }
+  }
+]

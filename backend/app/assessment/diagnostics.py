@@ -6,8 +6,12 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment.contracts import BANDS, LISTENING_RUBRIC, Band, Contract
+from app.assessment.reading.configuration import snapshot_for_start
+from app.assessment.reading.contracts import RUBRIC, ReadingResult
 from app.assessment.repository import evidence
 from app.assessment.writing import repository as writing
+from app.config import get_settings
+from app.footprints import traced
 from app.profiles.service import owned_profile
 
 SKILLS = ("reading", "writing", "listening")
@@ -36,6 +40,7 @@ class SkillReport(Contract):
     rubric_version: str
     diverse_evidence: bool
     evidence: list[VerdictSummary]
+    reading: ReadingResult | None = None
 
 
 class Placement(Contract):
@@ -52,6 +57,7 @@ class Placement(Contract):
     fixture: bool
 
 
+@traced
 def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
@@ -73,6 +79,22 @@ def placement(db, attempts, *, review_available=True) -> Placement:
                 diverse_evidence=status == "supported", evidence=[],
             )
             fixture |= bool(result and result["fixture"])
+            continue
+        if attempt["rubric_version"] == RUBRIC:
+            reading = (
+                ReadingResult.model_validate(attempt["reading_result"])
+                if review_available and attempt.get("reading_result") else None
+            )
+            skills["reading"] = SkillReport(
+                attempt_id=str(attempt["id"]),
+                level=reading.level if reading else None,
+                status=reading.status if reading else "incomplete",
+                rubric_version=RUBRIC,
+                diverse_evidence=bool(reading and reading.level),
+                evidence=[],
+                reading=reading,
+            )
+            fixture |= bool(reading and reading.fixture)
             continue
         history = evidence(db, attempt["id"]) if review_available else []
         passes = [BANDS.index(item["band"]) for item in history if item["verdict"] == "meets"]
@@ -148,10 +170,13 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         priorities=order if review_available else [],
         strengths=[s for s in order if priority(s) == highest and highest >= 0],
         weaknesses=weaknesses,
-        limitations=[
-            NOTICE, "The writing pilot uses an adaptive sample. Reading and listening use five "
-            "tasks each. The estimates require calibration with representative learners.",
-        ] if writing_v2 else LIMITATIONS,
+        limitations=(
+            [NOTICE, "Writing uses adaptive samples. Reading, writing and listening estimates "
+             "require calibration with representative learners."] if writing_v2 else
+            [NOTICE, "Reading uses staged passage modules. Writing and listening use five tasks "
+             "each. The samples and cutoffs require calibration with representative learners."]
+            if skills["reading"].rubric_version == RUBRIC else LIMITATIONS
+        ),
         fixture=fixture,
     )
 
@@ -160,16 +185,17 @@ def children(db, diagnostic):
     return db.execute(
         """SELECT * FROM (
              SELECT id,skill,state,language,rubric_version,result_level,created_at,
-                    false AS writing_v2,NULL::text AS error_code
+                    reading_result,false AS writing_v2,NULL::text AS error_code
              FROM assessment_attempts WHERE diagnostic_id=%s
              UNION ALL
              SELECT w.id,'writing',CASE w.state
                  WHEN 'awaiting_task' THEN CASE WHEN w.error_code IS NULL
+                     OR w.error_code='writing_task_requested'
                      THEN 'generating' ELSE 'generation_failed' END
                  WHEN 'draft' THEN 'awaiting_answer' WHEN 'queued' THEN 'evaluating'
                  ELSE w.state END,
                  w.language,w.config->'versions'->>'analytic_rubric',r.public->>'level',
-                 w.created_at,true,w.error_code
+                 w.created_at,NULL,true,w.error_code
              FROM writing_v2_attempts w LEFT JOIN writing_v2_reports r ON r.attempt_id=w.id
              WHERE w.diagnostic_id=%s
            ) steps ORDER BY array_position(ARRAY['reading','writing','listening'],skill)""",
@@ -177,6 +203,7 @@ def children(db, diagnostic):
     ).fetchall()
 
 
+@traced
 def finalize(db, diagnostic):
     if diagnostic is None:
         return
@@ -197,6 +224,13 @@ def finalize(db, diagnostic):
     db.execute("UPDATE diagnostics SET completed_at=now() WHERE id=%s", (diagnostic,))
 
 
+def attempt_rubric(skill):
+    if skill == "reading" and get_settings().reading_diagnostic_v2_enabled:
+        return RUBRIC
+    return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
+
+
+@traced
 def start(db, owner, profile, request_id):
     with db.transaction():
         db.execute(
@@ -226,11 +260,12 @@ def start(db, owner, profile, request_id):
                 writing.create(db, profile, uuid4(), p.learning_language, p.support_language,
                                diagnostic)
                 continue
+            rubric = attempt_rubric(skill)
             db.execute(
                 """INSERT INTO assessment_attempts
                    (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
-                    diagnostic_id)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s)""",
+                    diagnostic_id,reading_config)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s,%s)""",
                 (
                     uuid4(),
                     profile,
@@ -238,13 +273,15 @@ def start(db, owner, profile, request_id):
                     skill,
                     p.learning_language,
                     p.support_language,
-                    LISTENING_RUBRIC if skill == "listening" else "cefr-1",
+                    rubric,
                     diagnostic,
+                    snapshot_for_start(rubric, p.learning_language),
                 ),
             )
         return diagnostic
 
 
+@traced
 def list_sessions(db, owner, profile):
     owned_profile(db, owner, profile)
     return db.execute(
@@ -258,6 +295,7 @@ def list_sessions(db, owner, profile):
     ).fetchall()
 
 
+@traced
 def detail(db, owner, diagnostic):
     with db.transaction():
         session = db.execute(
@@ -275,9 +313,12 @@ def detail(db, owner, diagnostic):
             (diagnostic,),
         ).fetchall()
         review_available = bool(session["completed_at"] or session["abandoned_at"])
-        if not review_available:
-            for attempt in attempts:
+        for attempt in attempts:
+            if not review_available or (attempt["rubric_version"] == RUBRIC
+                                        and not session["completed_at"]):
                 attempt["result_level"] = None
+                if attempt["rubric_version"] == RUBRIC:
+                    attempt["reading_result"] = None
         current = (
             reports[0]["report"]
             if reports
@@ -286,6 +327,7 @@ def detail(db, owner, diagnostic):
         return {**session, "attempts": attempts, "result": current, "revisions": reports}
 
 
+@traced
 def abandon(db, owner, diagnostic):
     with db.transaction():
         updated = db.execute(

@@ -1,0 +1,56 @@
+id: B2
+version: 1.0.0
+competency_version: 1.0.0
+intended_use: full module
+target_band: B2
+passage_count: 2
+scoring_unit_count: 8
+require_independent_passages: true
+passage_specs:
+- band: B2
+  count: 2
+  scoring_units_per_passage: 4
+  words:
+    min: 250
+    target: 320
+    max: 400
+  genre_purposes:
+    opinion_article: information_and_argument
+    feature_article: information_and_argument
+    formal_correspondence: correspondence
+    reflective_narrative: leisure
+  allowed_topics: [public services, technology in daily life, community decisions]
+  complexity: Varied syntax, a mix of explicit and implicit relations, qualified claims and contrasting
+    viewpoints. Define unfamiliar concepts in context.
+  allowed_competencies: [R01, R02, R03, R04, R05, R06, R07, R08]
+  family_max_units_per_passage:
+    MULTIPLE_CHOICE: 2
+    TRUE_FALSE_NOT_GIVEN: 2
+    MATCHING_HEADINGS: 2
+    SENTENCE_COMPLETION: 2
+    SHORT_ANSWER: 2
+    REFERENCE_IDENTIFICATION: 2
+  extractive_units_per_passage:
+    min: 1
+    max: 2
+  extractive_max_words:
+    SENTENCE_COMPLETION: 4
+    SHORT_ANSWER: 4
+module_competency_groups:
+- [R04]
+- [R07]
+- [R08]
+- [R01, R02, R03, R05, R06]
+min_distinct_families: 3
+max_multiple_choice_units: 3
+selected_units:
+  min: 4
+  max: 6
+extractive_units:
+  min: 2
+  max: 4
+evidence_minimum:
+  anchored_spans_per_answer: 1
+  separated_spans_for_R09: 2
+  not_given_scope: all_paragraphs
+allow_surrounding_punctuation_normalization: false

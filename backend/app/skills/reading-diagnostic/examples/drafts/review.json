@@ -1,0 +1,5 @@
+[
+  {"type":"review_item","example":{"family":"UNSOLVED","question":"q-b-3","reason":"ambiguous"}},
+  {"type":"review_item","example":{"family":"SENTENCE_COMPLETION","question":"q-a-4","answer":"the west gate","evidence":{"kind":"text","anchors":[{"paragraph":"b","text":"left through the west gate"}]}}},
+  {"type":"finding","example":{"dimension":"clarity","affected":["q-b-3"],"reason":"The question leaves the intended date unclear."}}
+]

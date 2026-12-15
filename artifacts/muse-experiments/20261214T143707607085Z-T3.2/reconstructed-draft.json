@@ -1,0 +1,294 @@
+{
+  "passages": [
+    {
+      "title": "A message to Sam",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Sam, I am writing about tomorrow. I will leave my flat at eight o'clock and walk to the station. My train leaves at half past eight, so please do not wait for me at the bus stop."
+        },
+        {
+          "ref": "b",
+          "text": "I will arrive in Leeds at ten and go straight to the office. I have a meeting with Mrs Patel at eleven, and it will finish at twelve. After that, I will buy lunch and call you."
+        },
+        {
+          "ref": "c",
+          "text": "In the evening, I will cook at home and finish my homework. Please bring my blue notebook when you come on Friday. See you then. Love, Anna"
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "New Saturday club at Riverside Community Centre",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Centre will open a new Saturday club next month, offering art, music and games for local children aged six to twelve. Organisers say the club will run from ten in the morning until one in the afternoon, and places are free for families who live nearby."
+        },
+        {
+          "ref": "b",
+          "text": "Volunteers from the neighbourhood will lead the activities, and local shops have donated paints, instruments and board games. The centre hopes the club will give parents a few quiet hours while their children learn new skills and make friends. It also aims to bring older residents together through a weekly tea afternoon."
+        },
+        {
+          "ref": "c",
+          "text": "However, the centre still needs more helpers for the Saturday club, especially people who can play the piano or tell stories. Anyone interested can visit the centre on Thursday evening to meet the team and discuss the timetable. Organisers believe that, with enough support, the club could continue throughout the summer."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A new Saturday club for children"
+            },
+            {
+              "ref": "h2",
+              "text": "Shops donate games and paints"
+            },
+            {
+              "ref": "h3",
+              "text": "Helpers needed for summer activities"
+            },
+            {
+              "ref": "h4",
+              "text": "A tea afternoon for older residents"
+            }
+          ]
+        }
+      ],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Anna will travel by bus tomorrow.",
+      "justification": "Explicit detail check: the passage states how Anna travels, contradicting bus travel.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "My train leaves at half past eight"
+            }
+          ]
+        }
+      },
+      "slot": "q-a-1",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Anna will arrive in Leeds at ____.",
+      "justification": "Sentence completion requiring an exact short extract for the arrival time.",
+      "answer": [
+        "ten"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "arrive in Leeds at ten"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What does 'it' refer to in 'it will finish at twelve'?",
+      "justification": "Reference identification: resolve the pronoun from its immediate antecedent.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the office"
+        },
+        {
+          "ref": "b",
+          "text": "a meeting with Mrs Patel"
+        },
+        {
+          "ref": "c",
+          "text": "lunch"
+        },
+        {
+          "ref": "d",
+          "text": "Mrs Patel"
+        }
+      ],
+      "answer": "b",
+      "expression": {
+        "paragraph": "b",
+        "text": "it will finish"
+      },
+      "referent": {
+        "paragraph": "b",
+        "text": "a meeting with Mrs Patel"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "I have a meeting with Mrs Patel at eleven"
+        }
+      ],
+      "slot": "q-a-3",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "What must Sam bring when he comes on Friday?",
+      "justification": "Explicit detail located in the closing request of the message.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Anna's homework"
+        },
+        {
+          "ref": "b",
+          "text": "Anna's blue notebook"
+        },
+        {
+          "ref": "c",
+          "text": "Anna's lunch"
+        },
+        {
+          "ref": "d",
+          "text": "Anna's train ticket"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Please bring my blue notebook when you come on Friday"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Choose the best heading for paragraph a.",
+      "justification": "Gist matching: paragraph a mainly announces the new Saturday club and its basic details.",
+      "group": "g1",
+      "paragraph": "a",
+      "answer": "h1",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "will open a new Saturday club next month"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MATCHING_HEADINGS"
+    },
+    {
+      "prompt": "What does 'It' refer to in 'It also aims to bring older residents together'?",
+      "justification": "Reference identification: resolve the pronoun from the preceding subject and discourse link.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The centre"
+        },
+        {
+          "ref": "b",
+          "text": "the club"
+        },
+        {
+          "ref": "c",
+          "text": "local shops"
+        },
+        {
+          "ref": "d",
+          "text": "older residents"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "It also aims"
+      },
+      "referent": {
+        "paragraph": "b",
+        "text": "The centre"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "The centre hopes the club will give parents a few quiet hours"
+        }
+      ],
+      "slot": "q-b-2",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "What can be inferred about the Saturday club in summer?",
+      "justification": "Inference: continuation is presented as conditional on enough support, not guaranteed.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It will definitely continue all summer."
+        },
+        {
+          "ref": "b",
+          "text": "It may continue if enough support is found."
+        },
+        {
+          "ref": "c",
+          "text": "It will stop before the summer begins."
+        },
+        {
+          "ref": "d",
+          "text": "It will run only on Thursday evenings."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "with enough support, the club could continue throughout the summer"
+          }
+        ]
+      },
+      "slot": "q-b-3",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "When can interested people visit the centre to meet the team?",
+      "justification": "Short-answer extraction of the stated visit time.",
+      "answer": [
+        "Thursday evening"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "visit the centre on Thursday evening"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SHORT_ANSWER"
+    }
+  ],
+  "rationale": "Passage A is an A2 personal message about daily arrangements with explicit details and a simple pronoun reference. Passage B is a B1 community news text about community activities, supporting gist heading matching, reference resolution, a conditional inference, and short extraction. All evidence excerpts are exact and occur once in their named paragraphs."
+}

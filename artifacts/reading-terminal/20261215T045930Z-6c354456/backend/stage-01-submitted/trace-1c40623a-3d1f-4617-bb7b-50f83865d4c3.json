@@ -1,0 +1,452 @@
+[
+  {
+    "id": "7fc73132-e51a-4b79-8eb5-74f1e2c06e19",
+    "status": "accepted",
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 7178,
+            "total_tokens": 11806,
+            "cost_currency": "USD",
+            "output_tokens": 4628,
+            "prompt_tokens": 7178,
+            "reasoning_tokens": 2323,
+            "completion_tokens": 4628,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 7178,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2305
+          },
+          "adapter": "kilo",
+          "outcome": "returned",
+          "provider": "custom",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 29036,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "628da1589231c88c57667ba2a577e00ca7aa97ee98708041d84bf0bd0494bcff",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/french-guidelines.md": "92bf236db2e28bb581e9a64f2d0593219b4f846c0a5fb1928b67f0c636580eb7",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Meta",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 22980,
+          "time_to_complete_ms": 23068,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 6553,
+            "total_tokens": 8118,
+            "cost_currency": "USD",
+            "output_tokens": 1565,
+            "prompt_tokens": 6553,
+            "reasoning_tokens": 854,
+            "completion_tokens": 1565,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 6553,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 711
+          },
+          "adapter": "kilo",
+          "outcome": "returned",
+          "provider": "custom",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 27114,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "977ea88e8862be215c926f185d984de24f02df81cf7de672dc5f648d3de03779",
+          "temperature": 0.2,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/french-guidelines.md": "92bf236db2e28bb581e9a64f2d0593219b4f846c0a5fb1928b67f0c636580eb7",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Meta",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 9049,
+          "time_to_complete_ms": 9075,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "review": "passed",
+        "assembly": "passed",
+        "review_draft": "passed",
+        "generate_draft": "passed",
+        "bank_acceptance": "passed",
+        "duplicate_check": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      },
+      "fixture": false,
+      "outcome": "accepted",
+      "trace_id": "1c40623a-3d1f-4617-bb7b-50f83865d4c3",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 13731,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 19924,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6193,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 3177,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 2,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "validation_failures": 0,
+        "uncached_input_tokens": {
+          "sum": 13731,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3016,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "trace_time_to_complete_ms": 56339
+    },
+    "duplicate_checks": {
+      "clusters": [],
+      "module_hash": "5a6ee7e6932f3bd72039c2e864d621342f1ed388a86b48494f22f676b7e6e70c",
+      "passage_hashes": [
+        "decdf80e60be841ef30c2b568290a2d3700e409d65ed253a15c72dd12fa72322",
+        "134d6d93c1ce8cac1cb8d37382773977f1b515ce460af884583382425fe68e2a"
+      ],
+      "semantic_status": "unavailable",
+      "compared_modules": 0
+    },
+    "blind_review": {
+      "units": [
+        {
+          "answer": "option-0a05c56924745b5656a4f205859a8195",
+          "unit_id": "unit-d5f2174cda8da84883e10714393cd13b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-276edf8056fe98b595757b58b27491bf",
+                "end": 183,
+                "text": "il faut réserver un créneau sur le panneau près de la porte",
+                "start": 124,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-9a48c472c4e27ea0b7595f4cd71fb0b6"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-2bf9cc3a65ea3bf0bdda4fdb2219465d",
+          "unit_id": "unit-936eca6528349f7b45e74d215acf6934",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-baa72d58f4b5fc5af889e7e6dbe1a43e",
+                "end": 64,
+                "text": "je t’écris au sujet de la buanderie de notre immeuble",
+                "start": 11,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-9a48c472c4e27ea0b7595f4cd71fb0b6"
+              },
+              {
+                "id": "span-d7af35c25fb83b4da97f27d4ce7bf695",
+                "end": 53,
+                "text": "Tu peux venir samedi matin avec ta lessive si tu veux",
+                "start": 0,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-1a7c035876f89c5c9c7f9469cc62f72e"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "sept heures",
+          "unit_id": "unit-11b607166d9c31dd3ff471f5e7198faf",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-a9819658ce8e699685b0a3abb4ee3c2a",
+                "end": 117,
+                "text": "Elle est ouverte de sept heures à vingt-deux heures",
+                "start": 66,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-9a48c472c4e27ea0b7595f4cd71fb0b6"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-3d83d3e47e5e2ed807c4d778d2141f59",
+          "unit_id": "unit-b910e2c17ecc839c4f48c483cdc98fd4",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-fe28b9b5d69efa20ecbd8ab45c592e79",
+                "end": 70,
+                "text": "Elle",
+                "start": 66,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-9a48c472c4e27ea0b7595f4cd71fb0b6"
+              },
+              {
+                "id": "option-3d83d3e47e5e2ed807c4d778d2141f59",
+                "end": 64,
+                "text": "la buanderie de notre immeuble",
+                "start": 34,
+                "passage_id": "passage-dd83b8fd704c4ebfe8b11a0386d4ce21",
+                "paragraph_id": "para-9a48c472c4e27ea0b7595f4cd71fb0b6"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-d9aa2c5c1fe750b2b6ed288856883801",
+          "unit_id": "unit-0cf2220dfd7cec9a4833f8b44b394748",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-12a8d9f2fe705bb4fa5b418ef639dc11",
+                "end": 144,
+                "text": "cette année plusieurs parents se sont aussi inscrits avec leurs enfants",
+                "start": 73,
+                "passage_id": "passage-d9651b8761fb515bf00ff96153f9a5b2",
+                "paragraph_id": "para-bc3e4b19ba7b325f0a4f641791eca0ee"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-6846ffe9a5a0fc743b7b5d28353f948b",
+          "unit_id": "unit-c3fda356fedbdc076e0e5126a378bac3",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-708ae119120aef446dcfb71c7de61ab2",
+                "end": 144,
+                "text": "cette année plusieurs parents se sont aussi inscrits avec leurs enfants",
+                "start": 73,
+                "passage_id": "passage-d9651b8761fb515bf00ff96153f9a5b2",
+                "paragraph_id": "para-bc3e4b19ba7b325f0a4f641791eca0ee"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "douze inscrits",
+          "unit_id": "unit-b5aeec421332aa1beb7ddabad9b76ea5",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-358e0aa4eda4b466610e03b588dd9a0f",
+                "end": 137,
+                "text": "Nous avons déjà douze inscrits",
+                "start": 107,
+                "passage_id": "passage-d9651b8761fb515bf00ff96153f9a5b2",
+                "paragraph_id": "para-1db2f9dae2b54c9b82230e44296b9a33"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-de568e5bb371876c099013737be4e763",
+          "unit_id": "unit-6c430af42c14a1397cc86c78b9430c2d",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-3bce4d91379c0e848e20a7419d86c2ad",
+                "end": 75,
+                "text": "Ils",
+                "start": 72,
+                "passage_id": "passage-d9651b8761fb515bf00ff96153f9a5b2",
+                "paragraph_id": "para-c249cc99c50b516065d5baec5e5eed16"
+              },
+              {
+                "id": "option-de568e5bb371876c099013737be4e763",
+                "end": 54,
+                "text": "ton gonfleur et une boîte de rustines",
+                "start": 17,
+                "passage_id": "passage-d9651b8761fb515bf00ff96153f9a5b2",
+                "paragraph_id": "para-c249cc99c50b516065d5baec5e5eed16"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        }
+      ],
+      "quality": {
+        "cefr_plausible": true,
+        "competency_fit": true,
+        "fair_and_accessible": true,
+        "topic_and_genre_fit": true,
+        "passages_independent": true,
+        "distractors_plausible": true,
+        "free_of_cross_item_leakage": true,
+        "writing_burden_appropriate": true
+      },
+      "findings": [],
+      "contract_id": "reading-module-review",
+      "contract_version": "1.0.0"
+    }
+  }
+]

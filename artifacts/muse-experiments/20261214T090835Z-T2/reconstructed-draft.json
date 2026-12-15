@@ -1,0 +1,249 @@
+{
+  "passages": [
+    {
+      "title": "Library Opening Hours This Week",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The town library will open at 9 a.m. on Monday, Tuesday and Friday this week. On Wednesday and Thursday, it will open later, at 11 a.m., because staff have training in the morning. Please note that the reading room closes thirty minutes before the library closes each day."
+        },
+        {
+          "ref": "b",
+          "text": "You can return books to the box by the front door at any time, even when the library is closed. If you need help finding a book, ask at the desk, and staff will check the shelves for you. The computer room is available for one hour at a time."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Changes at Riverside Community Centre",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Centre has changed its evening programme for the spring. The art class that met on Tuesdays will now meet on Thursdays, giving members more time to travel after work. A new walking group will leave from the centre every Saturday morning, and a repair café will open on the first Sunday of each month."
+        },
+        {
+          "ref": "b",
+          "text": "Centre manager Priya Shah said the changes followed requests from local residents. Many people said Tuesday evenings were difficult because buses were crowded, while Thursday buses were quieter. She added that the walking group is intended for beginners, so routes will be short and flat, with a rest stop halfway."
+        },
+        {
+          "ref": "c",
+          "text": "The repair café will let visitors bring broken lamps, chairs and bicycles for help from volunteers. Organisers hope the café will reduce waste and teach useful skills. The centre will also stay open later on Fridays, until nine in the evening, for homework clubs and board games."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "Gist question: the reader must identify the overall message about this week's library arrangements.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain this week's opening times and services"
+        },
+        {
+          "ref": "b",
+          "text": "To advertise new books for sale"
+        },
+        {
+          "ref": "c",
+          "text": "To ask readers to join a book club"
+        },
+        {
+          "ref": "d",
+          "text": "To announce a library closure for a holiday"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The town library will open at 9 a.m. on Monday, Tuesday and Friday this week."
+          },
+          {
+            "paragraph": "b",
+            "text": "You can return books to the box by the front door at any time"
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Why does the library open later on Wednesday and Thursday?",
+      "justification": "Overall orientation to the notice's main arrangement, requiring locating the stated reason for the later opening.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Because the reading room is being cleaned"
+        },
+        {
+          "ref": "b",
+          "text": "Because staff have training in the morning"
+        },
+        {
+          "ref": "c",
+          "text": "Because buses are crowded in the morning"
+        },
+        {
+          "ref": "d",
+          "text": "Because the computer room is closed"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "it will open later, at 11 a.m., because staff have training in the morning"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "You can return books only during opening hours.",
+      "justification": "The passage contradicts the statement by saying returns are possible at any time, even when closed.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "You can return books to the box by the front door at any time, even when the library is closed."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The reading room closes thirty minutes ____ the library closes.",
+      "justification": "Vocabulary in context: the surrounding sentence shows the temporal relation between the two closing times.",
+      "answer": [
+        "before"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the reading room closes thirty minutes before the library closes"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main news in this report?",
+      "justification": "Gist question: the reader must summarise the report as a whole about changes and new activities at the centre.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The centre is changing its programme and adding new activities"
+        },
+        {
+          "ref": "b",
+          "text": "The centre is closing on Tuesday evenings"
+        },
+        {
+          "ref": "c",
+          "text": "Local residents are moving away from Riverside"
+        },
+        {
+          "ref": "d",
+          "text": "Buses to the centre are being cancelled"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The Riverside Community Centre has changed its evening programme for the spring."
+          },
+          {
+            "paragraph": "c",
+            "text": "The centre will also stay open later on Fridays"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The walking group will meet on Tuesday evenings.",
+      "justification": "The passage states a different day and time for the walking group, contradicting the statement.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "A new walking group will leave from the centre every Saturday morning"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Thursday was chosen for the art class partly because travel was easier then.",
+      "justification": "Inference: quieter Thursday buses and more travel time support that travel ease was a reason for the change.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Tuesday evenings were difficult because buses were crowded, while Thursday buses were quieter"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The walking group is intended for ____.",
+      "justification": "Text organization: completing the sentence requires identifying who the new activity described in the paragraph is for.",
+      "answer": [
+        "beginners"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "the walking group is intended for beginners"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is a 98-word A2 service notice about daily library arrangements with gist multiple-choice, a contradicted true/false statement, and a one-word sentence completion. Passage B is a 154-word B1 community news report about community activities with gist multiple-choice, a false statement, an inferred true statement, and a short sentence completion. All evidence excerpts are exact and occur once in their named paragraphs."
+}

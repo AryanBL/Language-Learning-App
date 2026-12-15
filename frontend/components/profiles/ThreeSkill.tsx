@@ -190,7 +190,9 @@ export default function ThreeSkill({ profile, locale, onReport }: {
         <p>{local("This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.",
           "این تعیین سطح آموزشیِ اولیه بر اساس CEFR است. مهارت گفتن هنوز ارزیابی نشده است.")}</p>
         <p>{usesWritingV2 ? local("Reading, listening and adaptive writing samples provide a limited basis for study planning.",
-          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
+          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : result.skills.reading.rubric_version === "reading-module-1" ?
+          local("Reading uses staged passages. Writing and listening use five tasks each. These samples provide limited coverage.",
+            "ارزیابی خواندن در چند مرحله انجام می‌شود. نوشتن و شنیدن هر کدام پنج تکلیف دارند. این نمونه‌ها پوشش محدودی فراهم می‌کنند.") : local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
           "پنج تکلیف برای هر مهارت پوشش محدودی فراهم می‌کند. از این برآورد برای برنامه‌ریزی مطالعه استفاده کنید. گواهی به ارزیابی جداگانه نیاز دارد.")}</p>
         {!result.overall && <p>{local("A provisional placement requires supported estimates in all three skills.",
           "برای تعیین سطح اولیه، شواهد کافی در هر سه مهارت لازم است.")}</p>}

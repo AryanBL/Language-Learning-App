@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.008387113000026147,
+  "body": [
+    {
+      "id": "c442628c-c626-4a1a-884e-ec06df499ec3",
+      "skill": "reading",
+      "state": "awaiting_answer",
+      "result_level": null,
+      "created_at": "2026-12-14T21:03:28.069920Z",
+      "archived_at": "2026-12-15T05:35:23.303716Z"
+    },
+    {
+      "id": "f2a567a5-4dd1-4cc4-995b-2f48f2c0a05b",
+      "skill": "reading",
+      "state": "awaiting_answer",
+      "result_level": null,
+      "created_at": "2026-12-14T20:59:18.628866Z",
+      "archived_at": "2026-12-14T21:03:05.765230Z"
+    },
+    {
+      "id": "f29bb394-5129-42d3-a23d-c0d3d2a4696d",
+      "skill": "reading",
+      "state": "generating",
+      "result_level": null,
+      "created_at": "2026-12-14T15:21:20.882368Z",
+      "archived_at": "2026-12-14T20:58:42.419238Z"
+    }
+  ],
+  "request_id": "f02bd822bec4",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.attempts",
+    "assessment.repository.list_attempts",
+    "profiles.service.owned_profile",
+    "main.response:200"
+  ]
+}

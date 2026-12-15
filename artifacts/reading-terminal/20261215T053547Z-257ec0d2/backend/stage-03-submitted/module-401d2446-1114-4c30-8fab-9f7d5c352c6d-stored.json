@@ -1,0 +1,689 @@
+{
+  "id": "401d2446-1114-4c30-8fab-9f7d5c352c6d",
+  "language": "en",
+  "blueprint_id": "B1",
+  "status": "accepted",
+  "candidate": null,
+  "public_module": {
+    "groups": [
+      {
+        "id": "group-462b4495570381833255bf5299807274",
+        "options": [
+          {
+            "id": "option-0d8aacdc3db39a1cc5507999aefd778b",
+            "text": "Joining the Tool Library"
+          },
+          {
+            "id": "option-f99b093b9cf627eae721c8961781f07a",
+            "text": "Borrowing Tools Safely"
+          },
+          {
+            "id": "option-fa69778a60bfb4e0c6fde628d0f95e8c",
+            "text": "Returning and Repairing Tools"
+          },
+          {
+            "id": "option-360d2dd7a8769537f264d3aae6a01e91",
+            "text": "Planning a Street Party"
+          }
+        ],
+        "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "reuse_headings": true
+      }
+    ],
+    "language": "en",
+    "passages": [
+      {
+        "id": "passage-a484d3258ac7c1639c281b08144afce5",
+        "genre": "short_narrative",
+        "title": "The Shared Courtyard",
+        "topic": "shared spaces",
+        "ordinal": 1,
+        "paragraphs": [
+          {
+            "id": "para-0387fd038b45f64c15c79dfd517c36dd",
+            "text": "Maya Alvarez moved into a flat above a bakery in June, carrying two boxes and a bicycle with a wobbly wheel. Her new neighbours, Mr Patel and Sofia, were sweeping the shared courtyard behind the building. They invited her to join their Saturday cleaning rota, and Maya agreed at once. She liked the idea of a tidy space where everyone could sit, plant herbs, and leave prams without blocking the narrow gate."
+          },
+          {
+            "id": "para-e625bba1e86f2c3d56975f2bcc05b7e9",
+            "text": "By July, the courtyard had changed. Sofia planted tomatoes in old crates, Mr Patel repaired the broken bench, and Maya fixed her bicycle wheel beside the shed. One morning, Maya found a small wooden sign by the gate. It read, 'Please close the gate gently.' She smiled because the sign explained why the gate had kept banging in the wind during the night. That evening, everyone signed the cleaning rota."
+          },
+          {
+            "id": "para-e21fbd655e3c75876093b22c9219ecf2",
+            "text": "In August, rain filled the crates and the tomatoes grew tall. Mr Patel suggested a small shared lunch on the bench, so Sofia brought bread and Maya made lemonade. They ate together while children drew chalk pictures on the warm stones. Maya realised she no longer felt like a stranger in the building. The courtyard was still small and shared, but now it felt like a place where neighbours looked after each other and the gate stayed closed."
+          }
+        ],
+        "word_count": 220,
+        "target_band": "B1",
+        "reading_purpose": "leisure"
+      },
+      {
+        "id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "genre": "public_guide",
+        "title": "Riverside Tool Library Guide",
+        "topic": "community projects",
+        "ordinal": 2,
+        "paragraphs": [
+          {
+            "id": "para-f4e78198698ccc4a0eddcbe1d79fe9e7",
+            "text": "Welcome to the Riverside Tool Library, a community project in the old library building on Mill Street. Local residents can borrow drills, ladders, garden tools and paint sprayers for a small weekly fee. To join, bring proof of address and complete a short form at the front desk. Staff will explain the safety rules and give you a membership card. The library owns only two ladders and one large drill, so popular tools are often booked for weekends."
+          },
+          {
+            "id": "para-3091350c4f8a5e9348a812919846db78",
+            "text": "When you borrow a tool, check it carefully with a staff member before you leave. Note any scratches or damage on the loan form, and ask for help if you are unsure how to use it. Most loans last three days, but ladders and drills may be kept for five days during a home repair. Weekend bookings fill quickly because many neighbours start projects on Saturday morning. Please book large tools in advance if you can."
+          },
+          {
+            "id": "para-acd4171ec3d76e509ede3000494a6bb3",
+            "text": "Return every tool clean and dry by the closing time on the last day of your loan. If a tool breaks during normal use, tell the desk at once and do not try to repair it yourself. Volunteers check returned items each evening and record any problems in the repair book. With careful use and prompt returns, the library can keep its small collection safe and available for the whole street to share."
+          }
+        ],
+        "word_count": 227,
+        "target_band": "B1",
+        "reading_purpose": "instructions"
+      }
+    ],
+    "target_band": "B1",
+    "blueprint_id": "B1",
+    "scoring_units": [
+      {
+        "id": "unit-c90fe71d1c7897e4dd93d1538b5b96f3",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "prompt": "Maya refused to join the Saturday cleaning rota.",
+        "response": {
+          "options": [
+            {
+              "id": "TRUE",
+              "text": "True"
+            },
+            {
+              "id": "FALSE",
+              "text": "False"
+            },
+            {
+              "id": "NOT_GIVEN",
+              "text": "Not given"
+            }
+          ]
+        },
+        "competency": "R02",
+        "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-d7d9de7fc243417d202c99036d3f8aa0",
+        "family": "SENTENCE_COMPLETION",
+        "prompt": "Sofia planted tomatoes in ___.",
+        "response": {
+          "max_words": 3
+        },
+        "competency": "R02",
+        "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-ec40a88079b8dc75b5ac538f7170bf33",
+        "family": "SENTENCE_COMPLETION",
+        "prompt": "Mr Patel repaired the ___.",
+        "response": {
+          "max_words": 3
+        },
+        "competency": "R02",
+        "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-2ad10a65ea93a04bd37d36dae405353a",
+        "family": "REFERENCE_IDENTIFICATION",
+        "prompt": "What does 'It' refer to in paragraph b?",
+        "response": {
+          "options": [
+            {
+              "id": "option-1a521a0c063b1d407dd68a0519a66b58",
+              "text": "the broken bench"
+            },
+            {
+              "id": "option-c08f79f0e9618dede0e356cf2868a9c8",
+              "text": "a small wooden sign"
+            },
+            {
+              "id": "option-b61f3c9a3b6b1aad93ee553220a69400",
+              "text": "the cleaning rota"
+            },
+            {
+              "id": "option-327ca6c8827da7b87f90e96ad19898f3",
+              "text": "the narrow gate"
+            }
+          ],
+          "expression": {
+            "id": "expression-c029b3e1bab40d9b668c791576515e01",
+            "end": 219,
+            "text": "It",
+            "start": 217,
+            "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+            "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9"
+          }
+        },
+        "competency": "R06",
+        "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-5c75b23f92753b74b3556ff5dac0eab2",
+        "family": "MULTIPLE_CHOICE",
+        "prompt": "Why does the guide ask members to book large tools in advance?",
+        "response": {
+          "options": [
+            {
+              "id": "option-93c6a26946f993433322e0e3c38a9fbf",
+              "text": "To increase the weekly membership fee for all residents"
+            },
+            {
+              "id": "option-ee6d19e46f7f530ce0292d2369d84d60",
+              "text": "To prevent neighbours from borrowing tools at weekends"
+            },
+            {
+              "id": "option-e53473bf3abe9f0026c6c77400f9073a",
+              "text": "To help ensure popular tools are available when needed"
+            },
+            {
+              "id": "option-950f7393728a70905f91968d77d1bc29",
+              "text": "To avoid needing to check tools before lending them"
+            }
+          ]
+        },
+        "competency": "R04",
+        "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-c5d962b73f2336f1077932c3079cacdf",
+        "family": "MATCHING_HEADINGS",
+        "prompt": "Choose the best heading for paragraph a.",
+        "response": {
+          "group_id": "group-462b4495570381833255bf5299807274",
+          "paragraph_id": "para-f4e78198698ccc4a0eddcbe1d79fe9e7"
+        },
+        "competency": "R05",
+        "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-6cb503ffbb65b16ae348cce062680a82",
+        "family": "MATCHING_HEADINGS",
+        "prompt": "Choose the best heading for paragraph b.",
+        "response": {
+          "group_id": "group-462b4495570381833255bf5299807274",
+          "paragraph_id": "para-3091350c4f8a5e9348a812919846db78"
+        },
+        "competency": "R05",
+        "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "target_band": "B1"
+      },
+      {
+        "id": "unit-f714167c69b5b664262c0a195001dd53",
+        "family": "SENTENCE_COMPLETION",
+        "prompt": "Return every tool clean and dry by ___.",
+        "response": {
+          "max_words": 3
+        },
+        "competency": "R02",
+        "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+        "target_band": "B1"
+      }
+    ],
+    "blueprint_version": "1.0.0"
+  },
+  "blind_review": {
+    "units": [
+      {
+        "answer": "FALSE",
+        "unit_id": "unit-c90fe71d1c7897e4dd93d1538b5b96f3",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-d23c590ad5e585419190f5a6cd20887e",
+              "end": 284,
+              "text": "They invited her to join their Saturday cleaning rota, and Maya agreed at once.",
+              "start": 205,
+              "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+              "paragraph_id": "para-0387fd038b45f64c15c79dfd517c36dd"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "old crates",
+        "unit_id": "unit-d7d9de7fc243417d202c99036d3f8aa0",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-a3313bd5513663bf2feefc71aded0a1b",
+              "end": 72,
+              "text": "Sofia planted tomatoes in old crates",
+              "start": 36,
+              "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+              "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "broken bench",
+        "unit_id": "unit-ec40a88079b8dc75b5ac538f7170bf33",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-a84d550aa91a9d6cad6bc6aac075e21c",
+              "end": 108,
+              "text": "Mr Patel repaired the broken bench",
+              "start": 74,
+              "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+              "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-c08f79f0e9618dede0e356cf2868a9c8",
+        "unit_id": "unit-2ad10a65ea93a04bd37d36dae405353a",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-c029b3e1bab40d9b668c791576515e01",
+              "end": 219,
+              "text": "It",
+              "start": 217,
+              "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+              "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9"
+            },
+            {
+              "id": "option-c08f79f0e9618dede0e356cf2868a9c8",
+              "end": 203,
+              "text": "a small wooden sign",
+              "start": 184,
+              "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+              "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-e53473bf3abe9f0026c6c77400f9073a",
+        "unit_id": "unit-5c75b23f92753b74b3556ff5dac0eab2",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-defae971ffaab3d322ab3fac76b13cec",
+              "end": 366,
+              "text": "Weekend bookings fill quickly because many neighbours start projects on Saturday morning.",
+              "start": 277,
+              "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+              "paragraph_id": "para-3091350c4f8a5e9348a812919846db78"
+            },
+            {
+              "id": "span-2d77f2b7ae9306c12ab941760f628862",
+              "end": 413,
+              "text": "Please book large tools in advance if you can.",
+              "start": 367,
+              "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+              "paragraph_id": "para-3091350c4f8a5e9348a812919846db78"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-0d8aacdc3db39a1cc5507999aefd778b",
+        "unit_id": "unit-c5d962b73f2336f1077932c3079cacdf",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-298d9da8093d94f724c877f770df4552",
+              "end": 279,
+              "text": "To join, bring proof of address and complete a short form at the front desk.",
+              "start": 203,
+              "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+              "paragraph_id": "para-f4e78198698ccc4a0eddcbe1d79fe9e7"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-f99b093b9cf627eae721c8961781f07a",
+        "unit_id": "unit-6cb503ffbb65b16ae348cce062680a82",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-9cbbd40a4149ecace220e6f595b55cfb",
+              "end": 80,
+              "text": "When you borrow a tool, check it carefully with a staff member before you leave.",
+              "start": 0,
+              "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+              "paragraph_id": "para-3091350c4f8a5e9348a812919846db78"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "the closing time",
+        "unit_id": "unit-f714167c69b5b664262c0a195001dd53",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-ad786ac6755a7d982fc83890d8b34aa6",
+              "end": 81,
+              "text": "Return every tool clean and dry by the closing time on the last day of your loan.",
+              "start": 0,
+              "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+              "paragraph_id": "para-acd4171ec3d76e509ede3000494a6bb3"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      }
+    ],
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "passages_independent": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "writing_burden_appropriate": true
+    },
+    "findings": [],
+    "contract_id": "reading-module-review",
+    "contract_version": "1.0.0"
+  },
+  "duplicate_checks": {
+    "clusters": [],
+    "module_hash": "55233736a0314cc8d516b79871db51e21aed147e46752b45ae0d5f0b16694bc1",
+    "passage_hashes": [
+      "53bfdb1e9a6aee5b710ab61569b13ce0f8a1b4055d9ad60549acc1c697680cce",
+      "f6a6f1de5e5af80d6a85480c98c2247c4beb6b25a15fb8ab7f3cb0d7cab8a478"
+    ],
+    "semantic_status": "unavailable",
+    "compared_modules": 7
+  },
+  "provenance": {
+    "calls": [
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 6545,
+          "total_tokens": 10725,
+          "cost_currency": "USD",
+          "output_tokens": 4180,
+          "prompt_tokens": 6545,
+          "reasoning_tokens": 2458,
+          "completion_tokens": 4180,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 6545,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 1722
+        },
+        "adapter": "kilo",
+        "outcome": "returned",
+        "provider": "custom",
+        "thinking": true,
+        "operation": "generate",
+        "transport": "chat_completions",
+        "latency_ms": 33974,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-candidate",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "891925f2983e5b6fb7142beb4512133e5f933cb1533880642af0eeaa6aa740f6",
+        "temperature": 0.25,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/B1.yaml": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+          "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+          "examples/valid/b1-en-public.json": "7e3abac0b239ee6ffd6f4cec485b436f4ee339eb647acdd75b21a9553b975fb8",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-generate-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Meta",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 19055,
+        "time_to_complete_ms": 19144,
+        "configuration_version": 1,
+        "max_completion_tokens": 12000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      },
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 6307,
+          "total_tokens": 7934,
+          "cost_currency": "USD",
+          "output_tokens": 1627,
+          "prompt_tokens": 6307,
+          "reasoning_tokens": 914,
+          "completion_tokens": 1627,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 6307,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 713
+        },
+        "adapter": "kilo",
+        "outcome": "returned",
+        "provider": "custom",
+        "thinking": true,
+        "operation": "review",
+        "transport": "chat_completions",
+        "latency_ms": 22204,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-review",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "96d31e496f43cdd5e905bec0c49a6f2964756695707fb2b729441405b9d30315",
+        "temperature": 0.2,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/B1.yaml": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+          "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+          "examples/valid/b1-en-public.json": "7e3abac0b239ee6ffd6f4cec485b436f4ee339eb647acdd75b21a9553b975fb8",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-review-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Meta",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 7188,
+        "time_to_complete_ms": 7211,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      }
+    ],
+    "stages": {
+      "review": "passed",
+      "assembly": "passed",
+      "review_draft": "passed",
+      "generate_draft": "passed",
+      "bank_acceptance": "passed",
+      "duplicate_check": "passed",
+      "review_assembly": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed"
+    },
+    "fixture": false,
+    "outcome": "accepted",
+    "trace_id": "065bfea6-8d2a-4cab-8c46-a9665cdb2da5",
+    "retry_count": 0,
+    "trace_usage": {
+      "operations": 2,
+      "input_tokens": {
+        "sum": 12852,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 18659,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 5807,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 3372,
+        "observations": 2
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "requests_attempted": 2,
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "validation_failures": 0,
+      "uncached_input_tokens": {
+        "sum": 12852,
+        "observations": 2
+      },
+      "provider_reported_cost": {
+        "sum": 0,
+        "observations": 2
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 2435,
+        "observations": 2
+      }
+    },
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "competency_groups": [
+      [
+        "R01",
+        "R02"
+      ],
+      [
+        "R04"
+      ],
+      [
+        "R05"
+      ],
+      [
+        "R06"
+      ]
+    ],
+    "content_operations": 2,
+    "request_budget_used": 2,
+    "trace_time_to_complete_ms": 56197
+  }
+}

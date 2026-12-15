@@ -1,0 +1,14 @@
+[
+  {
+    "operation": "preflight",
+    "model": "meta/muse-ember-1.1:free",
+    "route": "meta",
+    "free_requests_remaining": 23,
+    "zero_price_verified": true,
+    "paid_fallback_disabled": true
+  },
+  {
+    "operation": "error",
+    "detail": "RuntimeError: C failed: curl=0, HTTP=429"
+  }
+]

@@ -7,11 +7,10 @@ from fastapi.testclient import TestClient
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
-from app.assessment.text_ai.configuration import Overrides
+from app.assessment.writing.text_ai.configuration import Overrides
 from app.auth.router import _attempts
 from app.config import Settings, get_settings
 from app.db import get_pool
-from app.main import app
 from app.migrate import migrate
 
 ORIGIN = {"Origin": "http://localhost:3000"}
@@ -44,8 +43,11 @@ def database():
 
 @pytest.fixture
 def site(database, monkeypatch):
+    from app.main import app
+
     migrate(database)
     monkeypatch.setenv("DATABASE_URL", database)
+    monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", "false")
     get_settings.cache_clear()
     get_pool.cache_clear()
     _attempts.clear()

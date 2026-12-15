@@ -1,0 +1,65 @@
+{
+  "seed": 44,
+  "language": "en",
+  "blueprint": "A1",
+  "slots": [
+    {
+      "slot": "passage-a",
+      "band": "A1",
+      "genre": "short_narrative",
+      "topic": "meeting arrangements",
+      "purpose": "leisure",
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R03"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06"
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "band": "A1",
+      "genre": "notice",
+      "topic": "familiar places",
+      "purpose": "orientation",
+      "questions": [
+        {
+          "slot": "q-b-1",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R03"
+        },
+        {
+          "slot": "q-b-2",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        },
+        {
+          "slot": "q-b-3",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06"
+        },
+        {
+          "slot": "q-b-4",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R03"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+NAME                              IMAGE                                                                     COMMAND                  SERVICE   CREATED              STATUS                    PORTS
+language-learning-app-api-1       sha256:cb778fd471d41a30bf8170606ac6ca155309b40b9e62c52e544f4b6dfa313015   "sh -c 'python -m ap…"   api       About a minute ago   Up 50 seconds             127.0.0.1:8000->8000/tcp
+language-learning-app-db-1        postgres:16.8-alpine                                                      "docker-entrypoint.s…"   db        53 minutes ago       Up 53 minutes (healthy)   127.0.0.1:5432->5432/tcp
+language-learning-app-mailpit-1   axllent/mailpit:v1.24.0                                                   "/mailpit"               mailpit   48 minutes ago       Up 48 minutes (healthy)   1110/tcp, 127.0.0.1:8025->8025/tcp, 127.0.0.1:11025->1025/tcp
+
+--- stderr ---

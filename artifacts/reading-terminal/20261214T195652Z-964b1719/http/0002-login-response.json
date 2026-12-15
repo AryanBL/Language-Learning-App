@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.05850785999791697,
+  "body": {
+    "authenticated": true
+  },
+  "request_id": "28d53452d502",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.throttle",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "auth.router.login",
+    "auth.service.login",
+    "auth.login.lookup_account",
+    "auth.login.create_session",
+    "auth.login.set_session_cookie",
+    "main.response:200"
+  ]
+}

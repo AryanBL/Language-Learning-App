@@ -1,0 +1,272 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the community laundry room. Please follow these simple rules every day. Put your clothes in a machine, add soap, and start the machine. Do not leave clothes in a machine for more than two hours. If every machine is busy, wait in the chairs by the window."
+        },
+        {
+          "ref": "b",
+          "text": "After washing, fold your clothes on the clean table and take them home. Please clean the table after you use it. If you find a problem with a machine, tell the desk staff and they will help you quickly. Thank you for keeping this room tidy for everyone."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Community Laundry Room Rules"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A successful clean-up last month"
+            },
+            {
+              "ref": "b",
+              "text": "Plans for Saturday's garden work"
+            },
+            {
+              "ref": "c",
+              "text": "A quieter job for a late sleeper"
+            },
+            {
+              "ref": "d",
+              "text": "Bringing food to share"
+            },
+            {
+              "ref": "e",
+              "text": "Tools for the back beds"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Tom, I hope you are well. Last month, twenty neighbours joined our community garden clean-up, and the garden looked much better afterwards. The paths were clear, the flower beds were tidy, and people could sit together again. It was a good reminder that small shared jobs can change a place quickly."
+        },
+        {
+          "ref": "b",
+          "text": "This Saturday we will meet again at nine in the morning. Please bring gloves if you have them, although we will have spare pairs at the gate. Children will plant flowers near the entrance, while older residents will bring chairs and tea. We plan to finish the main work by noon, then share lunch under the trees."
+        },
+        {
+          "ref": "c",
+          "text": "You mentioned that you work at night and usually sleep late, so I have saved a quieter job for you near the back beds. If nine is too early, come at eleven instead; the tools will be ready and there will still be plenty to do. Just let me know if you can come. Best wishes, Maya"
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Community Garden Clean-up"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "keeping this room tidy for everyone"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "In context, keeping the room tidy means keeping it clean and neat for everyone.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "messy and dirty"
+        },
+        {
+          "ref": "b",
+          "text": "clean and neat"
+        },
+        {
+          "ref": "c",
+          "text": "quiet and empty"
+        },
+        {
+          "ref": "d",
+          "text": "busy and crowded"
+        }
+      ],
+      "prompt": "What does the word \"tidy\" mean in the last sentence?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Please follow these simple rules every day"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The notice gives simple rules for using the laundry room, which is its main purpose.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "to explain how to use the laundry room correctly"
+        },
+        {
+          "ref": "b",
+          "text": "to describe the history of the laundry room"
+        },
+        {
+          "ref": "c",
+          "text": "to advertise new machines for sale"
+        },
+        {
+          "ref": "d",
+          "text": "to ask users to apply for a job"
+        }
+      ],
+      "prompt": "What is the main purpose of this notice?",
+      "slot": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Please clean the table after you use it"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The passage says to clean the table after use, contradicting the claim that it should be cleaned before folding clothes.",
+      "prompt": "You should clean the table before you fold your clothes.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "two hours"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "more than two hours"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "The notice states clothes must not be left in a machine for more than two hours.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "How long can you leave clothes in a machine?",
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "you work at night and usually sleep late"
+          },
+          {
+            "paragraph": "c",
+            "text": "come at eleven instead"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Tom works at night and sleeps late, and Maya suggests eleven instead of nine, so he will probably arrive later than most people.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "He will probably arrive later than most people."
+        },
+        {
+          "ref": "b",
+          "text": "He will bring lunch for everyone."
+        },
+        {
+          "ref": "c",
+          "text": "He will lead the children planting flowers."
+        },
+        {
+          "ref": "d",
+          "text": "He will arrive at nine with spare gloves."
+        }
+      ],
+      "prompt": "What can be inferred about Tom's likely arrival on Saturday?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "This Saturday we will meet again at nine in the morning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "This paragraph describes the plans for this Saturday's garden work, including the time, tasks and lunch.",
+      "paragraph": "b",
+      "prompt": "Choose the heading for this paragraph.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "I have saved a quieter job for you near the back beds"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "This paragraph explains the quieter, later job saved for Tom because he sleeps late.",
+      "paragraph": "c",
+      "prompt": "Choose the heading for this paragraph.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "noon"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "finish the main work by noon"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The email states the group plans to finish the main work by noon.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "We plan to finish the main work by ___.",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "A2 practical guide on laundry room rules with vocabulary, gist, true/false/not given and short-answer items; B1 email about a community garden clean-up with inference, matching headings for two paragraphs, and sentence completion. All evidence excerpts are exact and occur once in their named paragraphs."
+}

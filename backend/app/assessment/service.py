@@ -4,13 +4,17 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment import audio, diagnostics, listening, policy, provider
-from app.assessment.contracts import LISTENING_RUBRIC, ChoiceTask, Evaluation
+from app.assessment.contracts import ChoiceTask, Evaluation
+from app.assessment.reading.configuration import snapshot_for_start
+from app.assessment.reading.contracts import RUBRIC
 from app.assessment.repository import evidence, owned
 from app.assessment.writing import repository as writing
 from app.db import get_pool
+from app.footprints import footprint, traced
 from app.profiles.service import owned_profile
 
 
+@traced
 def start(db, owner, profile, body):
     with db.transaction():
         # Serialize starts per profile, including different idempotency keys from two tabs.
@@ -25,15 +29,18 @@ def start(db, owner, profile, body):
             (profile, body.request_id),
         ).fetchone()
         if old:
+            footprint("assessment.start.idempotency_key_found")
             if old["skill"] != body.skill:
                 raise HTTPException(409, "Request already used for another skill")
             return old["id"]
         active = db.execute(
             """SELECT id FROM assessment_attempts WHERE profile_id=%s
-                          AND skill=%s AND state<>'complete' AND diagnostic_id IS NULL""",
+                          AND skill=%s AND state<>'complete' AND diagnostic_id IS NULL
+                          AND reading_abandoned_at IS NULL""",
             (profile, body.skill),
         ).fetchone()
         if active:
+            footprint("assessment.start.open_attempt_conflict")
             raise HTTPException(409, "An open attempt already exists for this skill")
         if body.skill == "writing" and (
             writing.enabled()
@@ -45,10 +52,13 @@ def start(db, owner, profile, body):
         ):
             raise HTTPException(409, "Start Writing V2 for this profile")
         attempt = uuid4()
+        rubric = diagnostics.attempt_rubric(body.skill)
+        footprint("assessment.start.prepare_attempt_insert")
         db.execute(
             """INSERT INTO assessment_attempts
-            (id,profile_id,request_id,skill,language,support_language,rubric_version,state)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,'generating')""",
+            (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
+             reading_config)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s)""",
             (
                 attempt,
                 profile,
@@ -56,7 +66,8 @@ def start(db, owner, profile, body):
                 body.skill,
                 p.learning_language,
                 p.support_language,
-                LISTENING_RUBRIC if body.skill == "listening" else "cefr-1",
+                rubric,
+                snapshot_for_start(rubric, p.learning_language),
             ),
         )
         return attempt
@@ -84,6 +95,8 @@ def finish_item(db, a, item, verdict, feedback):
 def submit(db, owner, attempt, item_id, answer):
     with db.transaction():
         a = owned(db, owner, attempt, lock=True, writable=True)
+        if a["rubric_version"] == RUBRIC:
+            raise HTTPException(409, "Use the reading stage endpoints")
         item = db.execute(
             """SELECT i.*,r.answer FROM assessment_items i LEFT JOIN assessment_responses r
                    ON i.id=r.item_id WHERE i.id=%s AND i.attempt_id=%s""",
@@ -132,6 +145,8 @@ def submit(db, owner, attempt, item_id, answer):
 def claim(db, owner, attempt, op, ordinal):
     with db.transaction():
         a = owned(db, owner, attempt, lock=True, writable=True)
+        if a["rubric_version"] == RUBRIC:
+            raise HTTPException(409, "Use the reading stage endpoints")
         states = {
             "generate": ("generating", "generation_failed"),
             "evaluate": ("evaluating", "evaluation_failed"),

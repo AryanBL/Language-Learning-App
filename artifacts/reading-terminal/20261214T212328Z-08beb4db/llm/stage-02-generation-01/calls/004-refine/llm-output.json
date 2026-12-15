@@ -1,0 +1,265 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "For many households, the day now begins not with a newspaper or a kettle, but with a phone screen glowing on the bedside table. Weather, messages, traffic and the first reminders for work all arrive together, often before anyone has spoken. Digital tools promise to make ordinary routines smoother: they can dim lights, lock doors, order groceries and remind us when a prescription is running low. Yet the same convenience can create a quiet pressure to check, respond and adjust throughout the day. The question is no longer whether technology belongs in daily life, but how much of our attention it should claim."
+        },
+        {
+          "ref": "b",
+          "text": "A shared calendar illustrates both sides of this change. When Maya and her brother began adding work shifts, school events and medical appointments to one calendar, arguments about who had promised to drive their father to the clinic largely disappeared. The calendar sent a warning the evening before, and each person could see the plan without repeated phone calls. However, the system worked only because the family agreed on simple rules: entries had to be confirmed, and private notes stayed private. Without those agreements, the tool merely moved confusion from the kitchen table to a screen."
+        },
+        {
+          "ref": "c",
+          "text": "Similar lessons appear with voice assistants in the home. They can help a person with limited mobility turn off lights, hear the time or add items to a shopping list without crossing the room. For older residents living alone, that independence can be valuable, especially at night. But assistants also listen for a wake word, and some users worry about recordings being stored or misunderstood. Manufacturers have responded with clearer mute buttons and privacy dashboards, although many people still do not explore those settings. Convenience, in other words, depends on trust as well as design."
+        },
+        {
+          "ref": "d",
+          "text": "None of this suggests that families should abandon useful tools. It suggests that technology works best when people decide its place deliberately rather than letting every new feature become a habit. A short weekly review of notifications, permissions and shared lists can restore a sense of control. The aim is not to return to a slower past, but to keep daily life organised without feeling constantly interrupted. When tools support clear agreements and respect privacy, they can reduce friction; when they multiply demands, even a helpful device becomes another task to manage."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Technology in Daily Life"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "I went to the village hall that Tuesday expecting a short meeting and a quick vote. The hall had hosted wedding receptions, toddler groups and winter markets for forty years, yet the council said repairs would cost too much. I had come mainly to support my neighbour, not to speak. Outside, rain tapped the windows, and inside the rows of folding chairs seemed to make everyone sit a little farther apart than usual."
+        },
+        {
+          "ref": "b",
+          "text": "Mrs Patel, who had run the Saturday market since she was thirty, stood first. She reminded us that the hall was where new families learned names, where the older residents found company after bereavement, and where teenagers rehearsed before their first public concert. Her voice shook, but she did not plead for nostalgia. She looked around at the people in the hall and asked us to imagine a village with no warm room that anyone could enter without buying something."
+        },
+        {
+          "ref": "c",
+          "text": "When Mrs Patel finished, they listened in a silence that felt respectful rather than empty. One by one, people described small moments: a borrowed ladder, a language class, a quiet corner to study during exams. I realised that my own memories were not grand events but ordinary afternoons, helping to stack chairs while someone put the kettle on. The hall had shaped daily life by giving neighbours a reason to meet."
+        },
+        {
+          "ref": "d",
+          "text": "The vote was not unanimous, and nobody pretended that money had solved itself. We agreed to share the building with a small library and a repair workshop, to raise funds through monthly suppers, and to review the costs after a year. Walking home, I felt less certain about the future than hopeful about our decision. A place survives, I thought, when people can picture their own lives continuing inside it."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "The Village Hall Meeting"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "technology works best when people decide its place deliberately"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The overall argument is that useful technology should be given a deliberate place through agreements and limits, rather than being rejected or allowed to multiply demands.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Technology should be removed from daily life because it creates pressure."
+        },
+        {
+          "ref": "b",
+          "text": "Technology is most helpful when households set deliberate limits and agreements."
+        },
+        {
+          "ref": "c",
+          "text": "Voice assistants are too dangerous for older residents to use at home."
+        },
+        {
+          "ref": "d",
+          "text": "Shared calendars completely eliminate disagreements within families."
+        }
+      ],
+      "prompt": "What is the main idea of the article?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The calendar sent a warning the evening before, and each person could see the plan without repeated phone calls."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph b states that the calendar warned the family in advance and made the plan visible to each person, reducing repeated calls.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It allowed private notes to be shared with everyone in the family."
+        },
+        {
+          "ref": "b",
+          "text": "It showed confirmed plans and warned them in advance."
+        },
+        {
+          "ref": "c",
+          "text": "It arranged transport to the clinic automatically."
+        },
+        {
+          "ref": "d",
+          "text": "It stored medical records for the clinic."
+        }
+      ],
+      "prompt": "According to paragraph b, why did the shared calendar help Maya's family?",
+      "slot": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "voice assistants in the home"
+            },
+            {
+              "paragraph": "c",
+              "text": "They can help a person with limited mobility"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "PLACEHOLDER",
+      "prompt": "PLACEHOLDER",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "calendar"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "A shared calendar illustrates both sides of this change."
+          },
+          {
+            "paragraph": "b",
+            "text": "the tool merely moved confusion from the kitchen table to a screen"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "In paragraph b, 'the tool' refers back to the shared calendar introduced at the start of the paragraph, so the gap is completed by 'calendar'.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "In paragraph b, 'the tool' in 'the tool merely moved confusion' refers to the shared ___.",
+      "slot": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "I had come mainly to support my neighbour, not to speak."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The narrator states that she came mainly to support her neighbour and not to speak, contradicting the claim that she came mainly to argue against the repair estimate.",
+      "prompt": "The narrator went to the meeting mainly to argue against the council's repair estimate.",
+      "slot": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "I realised that my own memories were not grand events but ordinary afternoons"
+            },
+            {
+              "paragraph": "d",
+              "text": "I felt less certain about the future than hopeful about our decision."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "By paragraph c the narrator explicitly contrasts ordinary afternoons with grand events, and by paragraph d she is hopeful about the decision to keep the hall, supporting the narrowed inference that she valued it for ordinary daily life.",
+      "prompt": "By the end of the meeting, the narrator valued the hall mainly for ordinary afternoons rather than grand events.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "hopeful about our decision"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "hopeful about our decision"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "In paragraph d the narrator describes herself as hopeful about the decision, expressing a positive stance toward the outcome despite uncertainty about the future.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "At the end of paragraph d, how does the narrator describe her feeling about the decision? Answer in no more than four words.",
+      "slot": "q-b-3"
+    },
+    {
+      "additional_anchors": [],
+      "answer": "b",
+      "expression": {
+        "paragraph": "c",
+        "text": "they"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "PLACEHOLDER",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the folding chairs"
+        },
+        {
+          "ref": "b",
+          "text": "the people in the hall"
+        },
+        {
+          "ref": "c",
+          "text": "the older residents"
+        },
+        {
+          "ref": "d",
+          "text": "new families"
+        }
+      ],
+      "prompt": "What does 'they' refer to in paragraph c?",
+      "referent": {
+        "paragraph": "b",
+        "text": "the people in the hall"
+      },
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Passage A is a feature article on technology in daily life testing gist, explicit detail, reference and sentence completion. Passage B is a reflective narrative about a community decision testing inference through TRUE/FALSE/NOT_GIVEN, attitude through short answer, and reference identification linked to argument."
+}

@@ -11,7 +11,6 @@ from conftest import signin
 from psycopg.rows import dict_row
 
 from app.assessment import provider
-from app.assessment.text_ai import transport
 from app.assessment.writing import (
     ai,
     evaluation,
@@ -23,6 +22,7 @@ from app.assessment.writing import (
     validation,
 )
 from app.assessment.writing.skill import ROOT, Bundle, SkillError, bundle, resolve
+from app.assessment.writing.text_ai import transport
 from app.config import get_settings
 from app.db import get_pool
 from app.migrate import FILES, migrate
@@ -641,6 +641,41 @@ def test_forward_migration_from_007_preserves_legacy_history(database, tmp_path)
         assert db.execute("SELECT count(*) FROM writing_v2_attempts").fetchone()[0] == 0
 
 
+@pytest.mark.parametrize("history", ["reading", "writing"])
+def test_merge_upgrade_preserves_pilot_history(database, tmp_path, history):
+    from app.migrate import WRITING_PILOT
+
+    for path in FILES.glob("*.sql"):
+        if path.name < "008" or (history == "reading" and path.name < "011"):
+            (tmp_path / path.name).write_bytes(path.read_bytes())
+    if history == "writing":
+        for old, new in WRITING_PILOT.items():
+            (tmp_path / old).write_bytes((FILES / new).read_bytes())
+    migrate(database, tmp_path)
+    table = "writing_v2_attempts" if history == "writing" else "reading_modules"
+    with psycopg.connect(database, autocommit=True) as db:
+        oid = db.execute("SELECT to_regclass(%s)::oid", (table,)).fetchone()[0]
+        assert oid
+        if history == "writing":
+            name = "009_writing_ai_usage.sql"
+            checksum = db.execute(
+                "SELECT checksum FROM schema_migrations WHERE name=%s", (name,)
+            ).fetchone()[0]
+            db.execute("UPDATE schema_migrations SET checksum='bad' WHERE name=%s", (name,))
+            with pytest.raises(ValueError, match="Changed migration"):
+                migrate(database)
+            assert db.execute("SELECT to_regclass('reading_modules')").fetchone()[0] is None
+            db.execute(
+                "UPDATE schema_migrations SET checksum=%s WHERE name=%s", (checksum, name)
+            )
+        migrate(database)
+        migrate(database)
+        assert db.execute("SELECT to_regclass(%s)::oid", (table,)).fetchone()[0] == oid
+        assert [r[0] for r in db.execute("SELECT name FROM schema_migrations ORDER BY name")] == [
+            p.name for p in sorted(FILES.glob("*.sql"))
+        ]
+
+
 def test_screen_to_c2_probe_and_confirmation_within_four_tasks():
     def extended(sample, level):
         for row in sample.rating["dimensions"]:
@@ -774,7 +809,7 @@ def test_bank_generation_blind_review_and_bounded_refinement(
 
         monkeypatch.setattr(transport, "exchange", exchange)
     else:
-        monkeypatch.setattr(provider, "completion", completion)
+        monkeypatch.setattr(provider, "writing_completion", completion)
     migrate(database)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         if "approved" in expected:
@@ -801,10 +836,14 @@ def test_bank_generation_blind_review_and_bounded_refinement(
             assert calls == ["generate"] * 4
 
 
-def test_combined_supported_report_finalizes(writing_site):
+@pytest.mark.parametrize("reading_v2", [False, True])
+def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_v2):
+    import test_reading_v2 as reading
     from test_s146 import process
 
     client, _, _ = writing_site
+    monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", str(reading_v2))
+    get_settings.cache_clear()
     profile = new_profile(client)
     group = client.post(profile + "/diagnostics", json={"request_id": str(uuid4())}).json()
     path = "/api/writing-v2/" + group["attempts"][1]["id"]
@@ -817,6 +856,21 @@ def test_combined_supported_report_finalizes(writing_site):
     diagnostic = "/api/diagnostics/" + group["id"]
     assert client.get(diagnostic).json()["result"]["skills"]["writing"]["level"] is None
     for step in (group["attempts"][0], group["attempts"][2]):
+        if reading_v2 and step["skill"] == "reading":
+            with get_pool().connection() as db:
+                modules = [
+                    reading.stock(db, "en", key, seed)[1]
+                    for key, seed in (("screening", 11), ("B2", 58), ("C1", 87))
+                ]
+            for stage, module in enumerate(modules, 1):
+                view = reading.assign(client, step["id"], stage).json()["reading"]
+                answers = reading.correct_responses(module)
+                if stage == 3:
+                    answers = dict.fromkeys(answers, {"status": "learner_skipped"})
+                result = reading.submit(client, step["id"], stage, view["delivery_id"], answers)
+                assert result.status_code == 200, result.text
+            assert result.json()["reading"]["result"] is None
+            continue
         attempt = "/api/attempts/" + step["id"]
         for ordinal in range(1, 6):
             current = process(client, attempt, "generate", ordinal)["current"]
@@ -830,6 +884,8 @@ def test_combined_supported_report_finalizes(writing_site):
     assert final["completed_at"]
     assert final["result"]["overall"] == "A2" and final["result"]["speaking"] == "unassessed"
     assert final["result"]["skills"]["writing"]["status"] == "supported"
+    if reading_v2:
+        assert final["result"]["skills"]["reading"]["reading"]["level"] == "B2"
     assert client.get(path).json()["report"]["level"] == "A2"
     assert client.get(diagnostic).json()["revisions"] == final["revisions"]
     roadmap = client.post(profile + "/roadmaps", json={})

@@ -1,0 +1,176 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. It is open every day from 7 a.m. to 9 p.m. Please bring your own soap and a basket for your clothes."
+        },
+        {
+          "ref": "b",
+          "text": "Put your clothes in one machine only. Do not leave them there after the wash ends. If you need help, ask the caretaker in the small office near the door."
+        },
+        {
+          "ref": "c",
+          "text": "When you finish, clean the filter and wipe the top of the machine. Turn off the lights and close the door. Thank you for keeping the room tidy for everyone."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "A New Home",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "When Maya moved to the flat above the bakery, the street felt unfamiliar. She missed the garden behind her old house and the quiet evenings there. Every morning, however, the smell of fresh bread rose through the windows and made the new place seem warmer."
+        },
+        {
+          "ref": "b",
+          "text": "At first she kept her curtains closed and spoke to few neighbours. Then Mrs Ellis invited her to a street lunch. Maya brought a salad, helped arrange the chairs, and stayed to wash the dishes. By the end of the afternoon, people knew her name."
+        },
+        {
+          "ref": "c",
+          "text": "Weeks later, Maya began to notice small changes in her routine. She bought bread from Mrs Ellis, watered the plants on the shared steps, and left her door open when friends visited. The flat no longer felt temporary; it had become part of her daily life."
+        },
+        {
+          "ref": "d",
+          "text": "One evening she looked out at the windows opposite and smiled. She still thought of the old garden sometimes, but she no longer wanted to leave. The street had become home."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A lonely first morning"
+            },
+            {
+              "ref": "h2",
+              "text": "Meeting neighbours at lunch"
+            },
+            {
+              "ref": "h3",
+              "text": "New routines in a new home"
+            },
+            {
+              "ref": "h4",
+              "text": "Wanting to leave the street"
+            },
+            {
+              "ref": "h5",
+              "text": "Opening a new bakery"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the main purpose of this guide?",
+      "justification": "R01 gist: the whole text gives instructions for using the shared laundry room.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain how to use the shared laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "To describe new machines in the laundry room"
+        },
+        {
+          "ref": "c",
+          "text": "To tell residents only the opening hours"
+        },
+        {
+          "ref": "d",
+          "text": "To ask residents to buy soap for the room"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room."
+          },
+          {
+            "paragraph": "c",
+            "text": "Thank you for keeping the room tidy for everyone."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "Residents must bring their own soap.",
+      "justification": "R03 vocabulary in context: 'own' means belonging to yourself, and the guide expressly requires bringing your own soap.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Please bring your own soap and a basket for your clothes."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "In paragraph b, 'them' refers to clothes.",
+      "justification": "R06 reference: 'them' follows 'your clothes' and refers back to those clothes left in the machine.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Put your clothes in one machine only."
+            },
+            {
+              "paragraph": "b",
+              "text": "Do not leave them there after the wash ends."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "If you need help, ask the ______.",
+      "justification": "R06 cohesion and explicit link: the sentence directs the reader to the caretaker for help.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "caretaker"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "ask the caretaker in the small office near the door"
+          }
+        ]
+      }
+    }
+  ],
+  "rationale": "Placeholder"
+}

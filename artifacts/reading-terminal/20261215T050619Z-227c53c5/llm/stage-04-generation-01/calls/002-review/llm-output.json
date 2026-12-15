@@ -1,0 +1,143 @@
+{
+  "units": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-1",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "l'inconfort dissuade l'installation prolongée et rend le repos impossible. Il présente cette contrainte comme une protection de l'espace public, non comme une preuve d'hospitalité"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-2",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "L'auteur de ce sketch ne cache pas son ironie devant tant d'ingéniosité punitive."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3",
+      "answer": "la cérémonie d'inauguration",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "À la cérémonie d'inauguration, le maire a salué l'hospitalité en acier du dispositif, formule aussitôt reprise par les photographes. Les habitants, eux, ont surnommé l'objet « l'exil assis »"
+          }
+        ]
+      }
+    },
+    {
+      "family": "SHORT_ANSWER",
+      "question": "q-a-4",
+      "answer": "le repos pour tous",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Une plaque fixée au dossier proclame « le repos pour tous »"
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "transformant chaque archive en une interprétation fragile plutôt qu'en preuve définitive"
+          },
+          {
+            "paragraph": "i",
+            "text": "elle fait de l'interprétation une responsabilité partagée"
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "e",
+            "text": "Aucun panneau ne tranche ; le désaccord devient lui-même un mode de connaissance."
+          },
+          {
+            "paragraph": "f",
+            "text": "imposer un récit unique reviendrait à répéter le geste des archives d'État"
+          }
+        ]
+      }
+    },
+    {
+      "family": "SHORT_ANSWER",
+      "question": "q-b-3",
+      "answer": "Douze",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Douze photographies occupent la première salle"
+          }
+        ]
+      }
+    },
+    {
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Elle"
+          },
+          {
+            "paragraph": "b",
+            "text": "la mémoire collective"
+          }
+        ]
+      }
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": []
+}

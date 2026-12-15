@@ -1,0 +1,45 @@
+{
+  "configuration_version": 1,
+  "provider": "custom",
+  "transport": "chat_completions",
+  "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+  "model_alias_for": null,
+  "output_mode": "strict_json_schema",
+  "max_completion_tokens": 50000,
+  "timeout_seconds": 360.0,
+  "deadline_seconds": 360.0,
+  "temperature": 0.3,
+  "top_p": null,
+  "top_k": null,
+  "frequency_penalty": null,
+  "presence_penalty": null,
+  "thinking": false,
+  "reasoning_effort": null,
+  "thinking_budget": null,
+  "request_attempted": true,
+  "wire_reasoning": {
+    "reasoning": {
+      "effort": "none"
+    }
+  },
+  "request_latency_ms": 10702,
+  "http_status": 200,
+  "upstream_provider": "Nvidia",
+  "usage": {
+    "prompt_tokens": 5888,
+    "input_tokens": 5888,
+    "completion_tokens": 1226,
+    "output_tokens": 1226,
+    "total_tokens": 7114,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 5888,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "non_reasoning_output_tokens": 1226,
+    "cost": 0
+  },
+  "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+  "finish_reason": "stop",
+  "response_json_decoded": true,
+  "time_to_complete_ms": 10710
+}

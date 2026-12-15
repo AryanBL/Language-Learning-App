@@ -11,6 +11,10 @@ from app.config import get_settings
 
 FILES = Path(__file__).resolve().parents[1] / "migrations"
 LEGACY = {"0001_accounts": 1, "0002_profiles": 2}
+WRITING_PILOT = {
+    "008_writing_diagnostics_v2.sql": "011_writing_diagnostics_v2.sql",
+    "009_writing_ai_usage.sql": "012_writing_ai_usage.sql",
+}
 
 
 def signature(db, names):
@@ -68,8 +72,22 @@ def migrate(url: str, directory: Path = FILES):
         applied: dict[str, str] = dict(
             db.execute("SELECT name,checksum FROM schema_migrations ORDER BY name")
         )
-        if list(applied) != [p.name for p in files[: len(applied)]]:
-            raise ValueError("Unexpected migration history")
+        names = [p.name for p in files]
+        # The writing pilot branched at 007. Only accept that exact history and
+        # byte-equivalent SQL; rename its ledger entries in this same transaction.
+        if list(applied) != names[: len(applied)]:
+            pilot = names[:7] + list(WRITING_PILOT)
+            if (
+                len(applied) not in (8, 9)
+                or list(applied) != pilot[: len(applied)]
+                or names[10:12] != list(WRITING_PILOT.values())
+            ):
+                raise ValueError("Unexpected migration history")
+            for old, new in WRITING_PILOT.items():
+                if old not in applied:
+                    continue
+                applied[new] = applied.pop(old)
+                db.execute("UPDATE schema_migrations SET name=%s WHERE name=%s", (new, old))
         count = 0
         legacy = db.execute("SELECT to_regclass(current_schema()||'.alembic_version')").fetchone()
         if not applied and legacy and legacy[0]:

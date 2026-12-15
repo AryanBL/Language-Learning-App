@@ -1,0 +1,54 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.018796271000155684,
+  "body": {
+    "id": "c442628c-c626-4a1a-884e-ec06df499ec3",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-14T21:03:28.069920Z",
+    "archived_at": "2026-12-15T05:35:23.303716Z",
+    "reading": {
+      "stage": 1,
+      "state": "archived",
+      "completed_units": 0,
+      "max_units": 32,
+      "delivery_id": null,
+      "module": null,
+      "result": null
+    },
+    "profile_id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "0bc2c8966073",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.archive_reading",
+    "assessment.reading.stages.archived",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "main.response:200"
+  ]
+}

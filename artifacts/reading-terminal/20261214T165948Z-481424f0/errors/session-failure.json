@@ -1,0 +1,14 @@
+{
+  "type": "RuntimeError",
+  "message": "Backend readiness timed out",
+  "attempt_id": null,
+  "last_backend_trace": {
+    "source": "http",
+    "artifact": "0005-readiness",
+    "method": "GET",
+    "path": "/health/ready",
+    "error_type": "URLError",
+    "request_id": null,
+    "footprints": []
+  }
+}

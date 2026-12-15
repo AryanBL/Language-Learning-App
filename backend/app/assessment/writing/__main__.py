@@ -6,11 +6,11 @@ import json
 import psycopg
 from psycopg.rows import dict_row
 
-from app.assessment.text_ai.capabilities import REGISTRY
-from app.assessment.text_ai.configuration import ConfigurationError, capabilities
-from app.assessment.text_ai.transport import ProviderError
 from app.assessment.writing import ai, bank, fixtures, metrics
 from app.assessment.writing.skill import SkillError, bundle, resolve
+from app.assessment.writing.text_ai.capabilities import REGISTRY
+from app.assessment.writing.text_ai.configuration import ConfigurationError, capabilities
+from app.assessment.writing.text_ai.transport import ProviderError
 from app.config import get_settings
 
 

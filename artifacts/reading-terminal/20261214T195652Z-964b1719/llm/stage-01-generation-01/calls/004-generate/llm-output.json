@@ -1,0 +1,341 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared kitchen. Please wash your dishes after each meal and put them away in the cupboard above the sink. If the cupboard is full, leave clean plates on the shelf beside it."
+        },
+        {
+          "ref": "b",
+          "text": "The fridge is cleaned every Friday morning. Please label your food with your name and the date. Food without a label will be removed on Monday. Drinks in bottles should be placed on the top shelf."
+        },
+        {
+          "ref": "c",
+          "text": "Please turn off the lights when you leave. If something is broken, write it in the book near the door so the manager can repair it quickly."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared Kitchen Guide"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Centre will open a new repair café next month, inviting residents to bring broken lamps, bicycles and chairs for free help from local volunteers. Organisers say the café aims to reduce waste and help neighbours learn useful skills together."
+        },
+        {
+          "ref": "b",
+          "text": "The idea began when Maya Patel noticed that many usable items were being thrown away near her street. She shared the idea at a residents' meeting, and several people offered tools, time and transport. The centre has now provided a room and will pay for materials."
+        },
+        {
+          "ref": "c",
+          "text": "Sessions will run on Saturday mornings, and visitors can book a place online or simply arrive with an item. Volunteers will not repair large electrical appliances, because these need specialist equipment. Tea and coffee will be available while people wait."
+        },
+        {
+          "ref": "d",
+          "text": "Local businesses have welcomed the plan. A shop owner said the café could bring more visitors to the area and encourage people to reuse goods instead of buying new ones. The first session is expected to attract families who want to save money and meet others."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "New Repair Café for Riverside"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The fridge is cleaned every Friday morning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph b states the fridge cleaning day and time directly.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Monday morning"
+        },
+        {
+          "ref": "b",
+          "text": "Friday morning"
+        },
+        {
+          "ref": "c",
+          "text": "Friday evening"
+        },
+        {
+          "ref": "d",
+          "text": "Monday evening"
+        }
+      ],
+      "prompt": "When is the fridge cleaned?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Food without a label will be removed on Monday"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph b states that unlabelled food is removed on Monday.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It is moved to the top shelf"
+        },
+        {
+          "ref": "b",
+          "text": "It is given to the manager"
+        },
+        {
+          "ref": "c",
+          "text": "It is removed on Monday"
+        },
+        {
+          "ref": "d",
+          "text": "It is cleaned on Friday"
+        }
+      ],
+      "prompt": "What happens to food without a label?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "dishes",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "dishes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "In paragraph a, 'them' refers back to 'dishes' in 'wash your dishes'.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "plates"
+        },
+        {
+          "ref": "b",
+          "text": "meals"
+        },
+        {
+          "ref": "c",
+          "text": "lights"
+        },
+        {
+          "ref": "d",
+          "text": "dishes"
+        }
+      ],
+      "prompt": "In paragraph a, what does 'them' refer to in 'put them away'? Answer with one word.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cupboard above the sink"
+          },
+          {
+            "paragraph": "a",
+            "text": "beside it"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The shelf is beside the cupboard above the sink, so 'it' refers to that cupboard.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the sink"
+        },
+        {
+          "ref": "b",
+          "text": "the cupboard above the sink"
+        },
+        {
+          "ref": "c",
+          "text": "the shelf"
+        },
+        {
+          "ref": "d",
+          "text": "the fridge"
+        }
+      ],
+      "prompt": "What does 'it' refer to in 'leave clean plates on the shelf beside it'?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cupboard above the sink"
+          },
+          {
+            "paragraph": "a",
+            "text": "beside it"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The shelf is beside the cupboard above the sink, so 'it' refers to that cupboard.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the sink"
+        },
+        {
+          "ref": "b",
+          "text": "the cupboard above the sink"
+        },
+        {
+          "ref": "c",
+          "text": "the shelf"
+        },
+        {
+          "ref": "d",
+          "text": "the fridge"
+        }
+      ],
+      "prompt": "What does 'it' refer to in 'leave clean plates on the shelf beside it'?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cupboard above the sink"
+          },
+          {
+            "paragraph": "a",
+            "text": "beside it"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The shelf is beside the cupboard above the sink, so 'it' refers to that cupboard.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the sink"
+        },
+        {
+          "ref": "b",
+          "text": "the cupboard above the sink"
+        },
+        {
+          "ref": "c",
+          "text": "the shelf"
+        },
+        {
+          "ref": "d",
+          "text": "the fridge"
+        }
+      ],
+      "prompt": "What does 'it' refer to in 'leave clean plates on the shelf beside it'?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cupboard above the sink"
+          },
+          {
+            "paragraph": "a",
+            "text": "beside it"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The shelf is beside the cupboard above the sink, so 'it' refers to that cupboard.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the sink"
+        },
+        {
+          "ref": "b",
+          "text": "the cupboard above the sink"
+        },
+        {
+          "ref": "c",
+          "text": "the shelf"
+        },
+        {
+          "ref": "d",
+          "text": "the fridge"
+        }
+      ],
+      "prompt": "What does 'it' refer to in 'leave clean plates on the shelf beside it'?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cupboard above the sink"
+          },
+          {
+            "paragraph": "a",
+            "text": "beside it"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The shelf is beside the cupboard above the sink, so 'it' refers to that cupboard.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the sink"
+        },
+        {
+          "ref": "b",
+          "text": "the cupboard above the sink"
+        },
+        {
+          "ref": "c",
+          "text": "the shelf"
+        },
+        {
+          "ref": "d",
+          "text": "the fridge"
+        }
+      ],
+      "prompt": "What does 'it' refer to in 'leave clean plates on the shelf beside it'?",
+      "slot": "q-a-2"
+    }
+  ],
+  "rationale": "Draft generated to blueprint slots."
+}

@@ -1,0 +1,902 @@
+[
+  {
+    "run": "20261214T085600Z-T1",
+    "test": "T1",
+    "system_chars": 15089,
+    "schema_chars": 9222,
+    "input_tokens": 5839,
+    "completion_tokens": 3459,
+    "reasoning_tokens": 1969,
+    "nonreasoning_tokens": 1490,
+    "total_tokens": 9298,
+    "latency_file_seconds": 23.028,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T085925Z-T1",
+    "test": "T1",
+    "system_chars": 15089,
+    "schema_chars": 9222,
+    "input_tokens": 5839,
+    "completion_tokens": 3778,
+    "reasoning_tokens": 2150,
+    "nonreasoning_tokens": 1628,
+    "total_tokens": 9617,
+    "latency_file_seconds": 22.436,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "fail",
+      "assembly": "not_run",
+      "candidate": "not_run",
+      "errors": [
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        }
+      ]
+    }
+  },
+  {
+    "run": "20261214T090048Z-T1",
+    "test": "T1",
+    "system_chars": 15089,
+    "schema_chars": 9222,
+    "input_tokens": 5839,
+    "completion_tokens": 4202,
+    "reasoning_tokens": 2705,
+    "nonreasoning_tokens": 1497,
+    "total_tokens": 10041,
+    "latency_file_seconds": 24.98,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T090421Z-T1",
+    "test": "T1",
+    "system_chars": 15089,
+    "schema_chars": 9222,
+    "input_tokens": 5839,
+    "completion_tokens": 3523,
+    "reasoning_tokens": 2089,
+    "nonreasoning_tokens": 1434,
+    "total_tokens": 9362,
+    "latency_file_seconds": 20.804,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T090835Z-T2",
+    "test": "T2",
+    "system_chars": 15268,
+    "schema_chars": 8127,
+    "input_tokens": 5530,
+    "completion_tokens": 3318,
+    "reasoning_tokens": 1717,
+    "nonreasoning_tokens": 1601,
+    "total_tokens": 8848,
+    "latency_file_seconds": 20.955,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T091015Z-T2",
+    "test": "T2",
+    "system_chars": 15268,
+    "schema_chars": 8127,
+    "input_tokens": 5530,
+    "completion_tokens": 4094,
+    "reasoning_tokens": 2687,
+    "nonreasoning_tokens": 1407,
+    "total_tokens": 9624,
+    "latency_file_seconds": 23.709,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T091150Z-T2",
+    "test": "T2",
+    "system_chars": 15268,
+    "schema_chars": 8127,
+    "input_tokens": 5530,
+    "completion_tokens": 3100,
+    "reasoning_tokens": 1723,
+    "nonreasoning_tokens": 1377,
+    "total_tokens": 8630,
+    "latency_file_seconds": 19.78,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "pass",
+      "errors": []
+    }
+  },
+  {
+    "run": "20261214T091726Z-T3",
+    "test": "T3",
+    "system_chars": 9831,
+    "schema_chars": 8127,
+    "input_tokens": 4307,
+    "completion_tokens": 3408,
+    "reasoning_tokens": 2010,
+    "nonreasoning_tokens": 1398,
+    "total_tokens": 7715,
+    "latency_file_seconds": 21.701,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "fail",
+      "assembly": "not_run",
+      "candidate": "not_run",
+      "errors": [
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        }
+      ]
+    }
+  },
+  {
+    "run": "20261214T091954Z-T3",
+    "test": "T3",
+    "system_chars": 9831,
+    "schema_chars": 8127,
+    "input_tokens": 4307,
+    "completion_tokens": 3597,
+    "reasoning_tokens": 2136,
+    "nonreasoning_tokens": 1461,
+    "total_tokens": 7904,
+    "latency_file_seconds": 29.891,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "fail",
+      "assembly": "not_run",
+      "candidate": "not_run",
+      "errors": [
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        }
+      ]
+    }
+  },
+  {
+    "run": "20261214T092054Z-T3",
+    "test": "T3",
+    "system_chars": 9831,
+    "schema_chars": 8127,
+    "input_tokens": 4307,
+    "completion_tokens": 3469,
+    "reasoning_tokens": 1893,
+    "nonreasoning_tokens": 1576,
+    "total_tokens": 7776,
+    "latency_file_seconds": 21.497,
+    "cost": 0,
+    "finish": "stop",
+    "validation": {
+      "pydantic": "fail",
+      "assembly": "not_run",
+      "candidate": "not_run",
+      "errors": [
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            0,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            1,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            2,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "options",
+            3,
+            "ref"
+          ],
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "stage": "pydantic",
+          "path": [
+            "questions",
+            4,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "type": "string_pattern_mismatch"
+        }
+      ]
+    }
+  }
+]

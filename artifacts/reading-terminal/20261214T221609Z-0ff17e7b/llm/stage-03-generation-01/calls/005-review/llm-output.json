@@ -1,0 +1,181 @@
+{
+  "units": [
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "She believed the empty lot itself was the truest memorial, precisely because it refused to explain itself. A plaque would impose a single meaning; the silence allowed each passerby to wonder what had been lost."
+          }
+        ]
+      }
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-2",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Inside the gate, a developer's sign announced loft apartments and a co-working space. Miriam read the rendering twice before she understood that the familiar silhouette of the smokestack would be preserved as a decorative feature, stripped of its function and lit at night."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-3",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Tomas laughed, a dry sound that suggested he found the gesture more insulting than tribute."
+            },
+            {
+              "paragraph": "f",
+              "text": "Miriam disagreed. She believed the empty lot itself was the truest memorial, precisely because it refused to explain itself. A plaque would impose a single meaning; the silence allowed each passerby to wonder what had been lost."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4",
+      "answer": "whistles rather than notifications",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Miriam touched the rusted lever one last time, not because she expected it to move, but because the gesture connected her to a world in which time had been measured in whistles rather than notifications."
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "h",
+            "text": "None of this means returning to an earlier era when fewer voices were heard. It means recognizing that public communication depends on more than access. It depends on the willingness to listen, to qualify, and to accept that consensus, when it arrives, should be the result of exchange rather than its precondition."
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "When a message is repeated across enough channels, it begins to feel like common sense rather than one position among many."
+          }
+        ]
+      }
+    },
+    {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3",
+      "answer": "h5",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "Restoring trust will require more than better fact-checking. It will require spaces where uncertainty can be voiced without immediate punishment, and where repetition is not confused with agreement."
+          }
+        ]
+      }
+    },
+    {
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-4",
+      "answer": "better fact-checking",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "Restoring trust will require more than better fact-checking."
+          }
+        ]
+      }
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": [
+    {
+      "dimension": "clarity",
+      "affected": [
+        "q-a-2"
+      ],
+      "reason": "The prompt attributes the plan to 'the developer' without naming the developer in the stem; paragraph c supplies the referent, so the item remains answerable but slightly less self-contained."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-a-2"
+      ],
+      "reason": "The item is keyed to R08 but measures explicit textual contradiction rather than claim-reason-evidence relationships; R02 would be a more precise fit."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-a-3"
+      ],
+      "reason": "The item is keyed to R07 but primarily tests explicit disagreement in paragraph f rather than inferring stance from textual cues; R02 would be a more precise fit."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-b-1"
+      ],
+      "reason": "The item is keyed to R09 but draws on a single concluding paragraph rather than integrating separated parts of the passage; R07 would be a more precise fit."
+    },
+    {
+      "dimension": "competency",
+      "affected": [
+        "q-b-4"
+      ],
+      "reason": "The item is keyed to R02 but tests a comparative phrase ('more than') rather than a plainly stated detail; R04 would be a more precise fit."
+    },
+    {
+      "dimension": "external_knowledge",
+      "affected": [],
+      "reason": "No item depends on outside knowledge; all answers are supported within the assigned passage."
+    },
+    {
+      "dimension": "external_knowledge",
+      "affected": [],
+      "reason": "No item depends on outside knowledge; all answers are supported within the assigned passage."
+    }
+  ]
+}

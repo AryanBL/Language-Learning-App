@@ -1,0 +1,167 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-b-2"
+      ],
+      "dimension": "clarity",
+      "reason": "'Family contact' is a slightly broader paraphrase of reassuring a parent who lives alone, although the intended TRUE judgment remains defensible from paragraph b."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "h2",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Last month, the librarian recorded 340 visits after six in the evening"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "340 visits",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "recorded 340 visits after six in the evening"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "it"
+          },
+          {
+            "paragraph": "b",
+            "text": "The evening reading room"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "They"
+          },
+          {
+            "paragraph": "c",
+            "text": "The council"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Technology serves daily life best when we direct it, rather than letting it direct every available moment."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "A brief message can reassure a parent who lives alone"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "NOT_GIVEN",
+        "evidence": {
+          "contradiction_absent": ".",
+          "kind": "not_given",
+          "nearby": [
+            {
+              "paragraph": "a",
+              "text": "For many of us, the day begins with a phone in hand and ends with the same glowing screen beside the bed."
+            },
+            {
+              "paragraph": "b",
+              "text": "A brief message can reassure a parent who lives alone"
+            },
+            {
+              "paragraph": "c",
+              "text": "I have caught myself checking the weather while my friend was describing a difficult week"
+            },
+            {
+              "paragraph": "d",
+              "text": "Phones switched off during meals, walks, and the first minutes of a conversation leave room for the people in front of us."
+            }
+          ],
+          "searched": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "support_absent": "No paragraph mentions teenagers, older adults, or a comparison of dependence by age group, and no paragraph contradicts such a comparison."
+        }
+      },
+      "question": "q-b-3"
+    },
+    {
+      "answer": "constant notifications",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "constant notifications interrupt conversations at the table"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4"
+    }
+  ]
+}

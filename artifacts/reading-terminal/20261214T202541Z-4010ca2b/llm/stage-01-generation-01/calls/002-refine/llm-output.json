@@ -1,0 +1,266 @@
+{
+  "passages": [
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A difficult journey to work"
+            },
+            {
+              "ref": "b",
+              "text": "Trying a quieter route"
+            },
+            {
+              "ref": "c",
+              "text": "How cycling changed her mornings"
+            },
+            {
+              "ref": "d",
+              "text": "Buying a new bicycle"
+            }
+          ],
+          "ref": "passage-b-headings",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "When Maya moved to a flat near the river, she took the bus to work every morning. The journey took forty minutes, and she often arrived tired and late. She kept a bicycle in the hall, but she rarely used it because the roads near her home felt busy and unsafe."
+        },
+        {
+          "ref": "b",
+          "text": "One spring morning, her neighbour Tom suggested a quieter route along the river path. Maya tried it the next day and discovered the ride was calm, flat, and only twenty minutes long. She began cycling three days a week, leaving the bus for rainy days when the path became muddy."
+        },
+        {
+          "ref": "c",
+          "text": "By summer, cycling had changed Maya's mornings. She arrived at work feeling awake, and she saved money for books and train tickets. On Fridays, she sometimes rode with Tom and stopped for coffee by the bridge. What had once seemed difficult now felt like the best part of her day."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Maya's New Morning Ride"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. Please book a time on the sheet by the door before you wash clothes. Each booking lasts one hour, and you may book only one time each day. Put your clothes in a machine, add soap, and press the green button to start it."
+        },
+        {
+          "ref": "b",
+          "text": "When the wash finishes, take your clothes out at once. Leave the machines empty for the next person. If you need help, ask Sam at the front desk. He can show you how to clean the filter. Please do not leave wet clothes in a machine overnight."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room"
+    }
+  ],
+  "questions": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Each booking lasts one hour"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph a expressly states the booking length.",
+      "prompt": "Each booking lasts one hour.",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "you may book only one time each day"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph a contradicts two bookings by allowing only one time each day.",
+      "prompt": "You may book two times each day.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "Sam"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "ask Sam at the front desk"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Paragraph b names Sam as the person to ask for help with the filter.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Who can show you how to clean the filter?",
+      "slot": "q-a-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "press the green button to start it"
+        }
+      ],
+      "answer": "b",
+      "expression": {
+        "paragraph": "a",
+        "text": "it"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In context, the green button starts the machine into which clothes were put.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the green button"
+        },
+        {
+          "ref": "b",
+          "text": "a machine"
+        },
+        {
+          "ref": "c",
+          "text": "the sheet"
+        },
+        {
+          "ref": "d",
+          "text": "the door"
+        }
+      ],
+      "prompt": "What does 'it' refer to in paragraph a?",
+      "referent": {
+        "paragraph": "a",
+        "text": "a machine"
+      },
+      "slot": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "She began cycling three days a week, leaving the bus for rainy days"
+            },
+            {
+              "paragraph": "c",
+              "text": "now felt like the best part of her day"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Cycling three days a week except on rainy days, together with calling it the best part of her day, supports the inference that she now prefers cycling on most dry days.",
+      "prompt": "Maya now prefers cycling to the bus on most dry days.",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Tom suggested a quieter route along the river path"
+          },
+          {
+            "paragraph": "b",
+            "text": "Maya tried it the next day and discovered the ride was calm, flat, and only twenty minutes long"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "passage-b-headings",
+      "justification": "Paragraph b mainly introduces and describes Tom's quieter river route and Maya trying it.",
+      "paragraph": "b",
+      "prompt": "Choose the best heading for paragraph b. Headings may be reused.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "week"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "cycling three days a week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Paragraph b states she began cycling three days a week.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Maya began cycling three days a ___.",
+      "slot": "q-b-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "Maya tried it the next day"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "it"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "Maya tried the quieter route along the river path suggested by Tom.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "a quieter route along the river path"
+        },
+        {
+          "ref": "b",
+          "text": "the bus"
+        },
+        {
+          "ref": "c",
+          "text": "the bicycle"
+        },
+        {
+          "ref": "d",
+          "text": "the hall"
+        }
+      ],
+      "prompt": "What does 'it' refer to in paragraph b?",
+      "referent": {
+        "paragraph": "b",
+        "text": "a quieter route along the river path"
+      },
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "A2 practical guide and B1 narrative with required families and competencies, exact evidence, and word counts within blueprint ranges."
+}

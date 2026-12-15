@@ -1,0 +1,215 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-3"
+      ],
+      "dimension": "clarity",
+      "reason": "The prompt is the literal placeholder 'PLACEHOLDER'. No proposition is presented, so TRUE, FALSE and NOT_GIVEN cannot be judged and the R06 reference construct cannot be assessed."
+    },
+    {
+      "affected": [
+        "q-a-3"
+      ],
+      "dimension": "competency",
+      "reason": "No defensible R06 reference item exists to review; the slot is unsolved for ambiguity/insufficient evidence, not for passage difficulty."
+    },
+    {
+      "affected": [
+        "q-b-4"
+      ],
+      "dimension": "competency",
+      "reason": "Declared R08 (argument: claim-reason-evidence) does not match the task. Resolving 'they' in paragraph c is R06 reference/cohesion. The referent itself is defensible, but the competency label is wrong."
+    },
+    {
+      "affected": [
+        "q-a-4"
+      ],
+      "dimension": "competency",
+      "reason": "Declared R06 is matched by the content, but the family is SENTENCE_COMPLETION used as a reference-identification task ('the tool' refers to...). This is workable as an extractive completion, yet it duplicates the reference construct also tested in q-b-4 and the prompt supplies the source phrase, reducing independence of the reference resolution."
+    },
+    {
+      "affected": [
+        "q-b-1",
+        "q-b-2"
+      ],
+      "dimension": "competency",
+      "reason": "Both are labelled R04 inference, but both are largely explicit: q-b-1 is contradicted by 'mainly to support my neighbour, not to speak' and q-b-2 is stated almost verbatim as 'not grand events but ordinary afternoons'. They function mainly as R02 explicit detail with light inference, so B2 inference demand is overstated."
+    },
+    {
+      "affected": [
+        "q-b-3"
+      ],
+      "dimension": "clarity",
+      "reason": "The feeling is comparative: 'less certain about the future than hopeful about our decision'. No contiguous extract of four words or fewer captures both poles; 'hopeful about our decision' is exact and defensible but loses the 'less certain' qualification. The item is answerable only with that loss, and alternative contiguous extracts ('less certain about the future' is five words) breach the limit."
+    },
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2",
+        "q-b-1",
+        "q-b-2",
+        "q-b-4"
+      ],
+      "dimension": "cefr",
+      "reason": "Passages are plausible B2: varied syntax, qualified claims and contrasting viewpoints, with unfamiliar ideas contextualised. Lengths are within the 250-400 blueprint range. Difficulty comes mainly from paraphrase and negation rather than from implicit relations, so items sit at the easier end of B2."
+    },
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2"
+      ],
+      "dimension": "distractors",
+      "reason": "Distractors are parallel and demonstrably wrong or unsupported: removal of technology, danger to older residents, sharing private notes, automatic transport and storing medical records are all contradicted or absent. No length, grammar or 'all of the above' cue was found."
+    },
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-4",
+        "q-b-1",
+        "q-b-2",
+        "q-b-3",
+        "q-b-4"
+      ],
+      "dimension": "leakage",
+      "reason": "No item's keyed answer is embedded in another item's prompt or distractors, and no circular dependence was found. q-a-4 reuses the phrase 'the tool merely moved confusion' from the passage in its prompt, which is necessary for the reference task."
+    },
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-4",
+        "q-b-1",
+        "q-b-2",
+        "q-b-3",
+        "q-b-4"
+      ],
+      "dimension": "fairness",
+      "reason": "No specialist, local or stereotyped knowledge is required beyond what the passages supply. Settings are neutral and self-contained; no accessibility barrier based on colour, position, typography or images was found."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": false,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "technology works best when people decide its place deliberately rather than letting every new feature become a habit"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The calendar sent a warning the evening before, and each person could see the plan without repeated phone calls."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "family": "UNSOLVED",
+      "question": "q-a-3",
+      "reason": "ambiguous"
+    },
+    {
+      "answer": "shared calendar",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "A shared calendar illustrates both sides of this change."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "I had come mainly to support my neighbour, not to speak."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "my own memories were not grand events but ordinary afternoons"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "answer": "hopeful about our decision",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "I felt less certain about the future than hopeful about our decision."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "they"
+          },
+          {
+            "paragraph": "b",
+            "text": "the people in the hall"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4"
+    }
+  ]
+}

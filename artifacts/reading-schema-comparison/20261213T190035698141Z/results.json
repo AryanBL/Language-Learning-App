@@ -1,0 +1,79 @@
+[
+  {
+    "experiment": "A",
+    "source": "curl",
+    "http_status": 200,
+    "latency_seconds": 25.448,
+    "finish_reason": "stop",
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "prompt_tokens": 4653,
+    "completion_tokens": 4214,
+    "reasoning_tokens": 2445,
+    "total_tokens": 8867,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true,
+    "validation_errors": [],
+    "zero_cost_reported": true
+  },
+  {
+    "experiment": "B",
+    "source": "curl",
+    "http_status": 200,
+    "latency_seconds": 27.986,
+    "finish_reason": "stop",
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "prompt_tokens": 4673,
+    "completion_tokens": 5645,
+    "reasoning_tokens": 3897,
+    "total_tokens": 10318,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true,
+    "validation_errors": [],
+    "zero_cost_reported": true
+  },
+  {
+    "operation": "http_error",
+    "experiment": "C-schema-rejected",
+    "http_status": 400,
+    "curl_exit": 0,
+    "message": "'oneOf' is not permitted."
+  },
+  {
+    "operation": "http_error",
+    "experiment": "C-rate-limited",
+    "http_status": 429,
+    "curl_exit": 0,
+    "message": "meta/muse-ember-1.1:free is temporarily rate-limited upstream; Retry-After: 60 seconds.",
+    "retry_after_seconds": 60
+  },
+  {
+    "operation": "preflight",
+    "model": "meta/muse-ember-1.1:free",
+    "route": "meta",
+    "free_requests_remaining": 22,
+    "zero_price_verified": true,
+    "paid_fallback_disabled": true
+  },
+  {
+    "experiment": "C",
+    "source": "curl",
+    "http_status": 200,
+    "latency_seconds": 25.488,
+    "finish_reason": "stop",
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "prompt_tokens": 5464,
+    "completion_tokens": 5302,
+    "reasoning_tokens": 3468,
+    "total_tokens": 10766,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true,
+    "validation_errors": [],
+    "zero_cost_reported": true
+  }
+]

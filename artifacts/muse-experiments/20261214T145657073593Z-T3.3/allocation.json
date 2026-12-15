@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "language": "en",
+  "blueprint": "C2",
+  "slots": [
+    {
+      "slot": "passage-a",
+      "band": "C2",
+      "genre": "literary_essay",
+      "topic": "design and social values",
+      "purpose": "leisure",
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R04"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_HEADINGS",
+          "competency": "R05"
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "band": "C2",
+      "genre": "analytical_essay",
+      "topic": "memory and interpretation",
+      "purpose": "information_and_argument",
+      "questions": [
+        {
+          "slot": "q-b-1",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R07"
+        },
+        {
+          "slot": "q-b-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R03"
+        },
+        {
+          "slot": "q-b-3",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R08"
+        },
+        {
+          "slot": "q-b-4",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09"
+        }
+      ]
+    }
+  ]
+}

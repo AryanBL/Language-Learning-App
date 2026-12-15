@@ -1,0 +1,26 @@
+{
+  "questions": {
+    "q-a-4": {
+      "slot": "q-a-4",
+      "prompt": "Time was measured in ___.",
+      "justification": "Paragraph d states that time had been measured in whistles rather than notifications, and the four-word extract fits the gap without rewriting.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "whistles rather than notifications"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "time had been measured in whistles rather than notifications"
+          }
+        ]
+      }
+    }
+  }
+}

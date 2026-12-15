@@ -17,12 +17,14 @@ from app.auth.schemas import (
 from app.auth.schemas import AccountResponse as Account
 from app.config import get_settings
 from app.db import get_db, get_pool
+from app.footprints import footprint, traced
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 _attempts: dict[str, deque[datetime]] = defaultdict(deque)
 _lock = Lock()
 
 
+@traced
 def throttle(request: Request) -> None:
     # Local development protection. A shared limiter is required for multiple workers.
     key = f"{request.client.host if request.client else 'unknown'}:{request.url.path}"
@@ -32,19 +34,25 @@ def throttle(request: Request) -> None:
         while attempts and attempts[0] < cutoff:
             attempts.popleft()
         if len(attempts) >= 10:
+            footprint("auth.throttle.rate_limited")
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many requests; try later")
         attempts.append(datetime.now(UTC))
 
 
+@traced
 def current_account(session: str | None = Cookie(default=None)) -> Account:
     if not session:
+        footprint("auth.session.cookie_missing")
         raise HTTPException(401, "Authentication required")
+    footprint("auth.session.acquire_database")
     with get_pool().connection() as db:
         return service.account_for_session(db, session)
 
 
+@traced
 def learner(account: Account = Depends(current_account)) -> Account:
     if account.role != "learner":
+        footprint("auth.learner.role_rejected")
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Learner access required")
     return account
 
@@ -70,9 +78,11 @@ def verify(body: VerifyRequest, db: Connection = Depends(get_db)) -> MessageResp
 
 
 @router.post("/login", response_model=AccountResponse, dependencies=[Depends(throttle)])
+@traced
 def login(body: LoginRequest, response: Response, db: Connection = Depends(get_db)) -> Account:
     account, token = service.login(db, str(body.email), body.password)
     settings = get_settings()
+    footprint("auth.login.set_session_cookie")
     response.set_cookie(
         "session",
         token,
@@ -86,6 +96,7 @@ def login(body: LoginRequest, response: Response, db: Connection = Depends(get_d
 
 
 @router.post("/logout", response_model=MessageResponse)
+@traced
 def logout(
     response: Response, session: str | None = Cookie(default=None), db: Connection = Depends(get_db)
 ) -> MessageResponse:

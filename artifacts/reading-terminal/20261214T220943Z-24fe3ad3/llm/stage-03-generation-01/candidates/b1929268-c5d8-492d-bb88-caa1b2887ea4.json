@@ -1,0 +1,645 @@
+{
+  "id": "b1929268-c5d8-492d-bb88-caa1b2887ea4",
+  "language": "en",
+  "blueprint_id": "C1",
+  "status": "rejected",
+  "candidate": {
+    "public": {
+      "groups": [
+        {
+          "id": "group-651013a9d1de8622bd44dd42e42cac1d",
+          "options": [
+            {
+              "id": "option-73a449e8cfac5cf3eeaf3baf7839dba3",
+              "text": "A ritual transformed by new priorities"
+            },
+            {
+              "id": "option-c9b0f089c00f7daca4d19564cc472848",
+              "text": "The visual appeal of modern celebrations"
+            },
+            {
+              "id": "option-76a1fb35319757703d646aa2943cdc80",
+              "text": "A solitary reminder of the past"
+            },
+            {
+              "id": "option-b90347e370a4f06f75eb602ead3ab0b9",
+              "text": "Organizational disputes over event details"
+            },
+            {
+              "id": "option-f741a782b1b2ef752a13c57a35f83e42",
+              "text": "The changing meaning of a community tradition"
+            }
+          ],
+          "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "reuse_headings": true
+        }
+      ],
+      "language": "en",
+      "passages": [
+        {
+          "id": "passage-1f295e280e18b4d102c805c76bfb428f",
+          "genre": "analytical_essay",
+          "title": "The Invisible Architecture of Remote Work",
+          "topic": "work and social change",
+          "ordinal": 1,
+          "paragraphs": [
+            {
+              "id": "para-4d7c74d6996fd63e1cc87535939de80c",
+              "text": "The shift to remote work has been described as a liberation from the office, yet it has quietly reconstructed the boundaries between professional and private life. Where commuting once marked a physical transition, digital connectivity now collapses that threshold into a continuous stream of notifications. Employers celebrate flexibility as a benefit, but the same technology that permits work from anywhere also permits work at all hours, eroding the distinction between employment and leisure."
+            },
+            {
+              "id": "para-b95e0bdd0d9a731b436c7836cc483958",
+              "text": "This reorganization is not merely logistical. It alters how status is conferred and how trust is performed. In shared spaces, presence itself served as a visible proxy for commitment; a worker seen at a desk was assumed to be engaged. Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance. Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement."
+            },
+            {
+              "id": "para-6e32e2258c5ac1265a2423312a0434b0",
+              "text": "The social consequences extend beyond individual schedules. Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding. When interaction becomes scheduled and instrumental, those unplanned exchanges disappear. New employees, in particular, lose access to the tacit cues that help them navigate organizational culture, while long-standing staff may find their mentoring roles diminished to formal check-ins."
+            },
+            {
+              "id": "para-3ec7b2e11e9252ad89ad046f6667e47e",
+              "text": "None of this suggests that remote work should be abandoned. Rather, its adoption requires institutions to recognize that flexibility is not costless. Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value. Without such deliberate design, the promise of autonomy risks becoming a regime of constant availability."
+            }
+          ],
+          "word_count": 271,
+          "target_band": "C1",
+          "reading_purpose": "information_and_argument"
+        },
+        {
+          "id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "genre": "literary_sketch",
+          "title": "The Lantern Festival",
+          "topic": "collective memory",
+          "ordinal": 2,
+          "paragraphs": [
+            {
+              "id": "para-7167fc7d7aab2839fc35fe2a65f012c0",
+              "text": "Every autumn, the town gathered beside the river to release lanterns onto the water. The tradition had begun generations earlier as a quiet farewell to those who had died, but over time its meaning had softened into a general celebration of community. Elderly residents still spoke of the ritual's solemn origins, while younger participants treated the evening as a festival of light and music."
+            },
+            {
+              "id": "para-a62add526da3187c5fae9505812d5b28",
+              "text": "Mira had helped organize the event for fifteen years. She believed the lanterns should carry names, dates, and brief messages, preserving the connection between each light and a particular memory. The new committee, however, preferred anonymous lanterns, arguing that uniformity made the display more beautiful. To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose."
+            },
+            {
+              "id": "para-d787060aa4b1d2c9f53f0751e62f443f",
+              "text": "On the night of the festival, the river filled with hundreds of small lights. Mira watched from the bank as unnamed lanterns drifted past, their glow reflecting on the water. She noticed that people took photographs of the spectacle but rarely looked at one another. The beauty of the display seemed to replace the conversation it had once inspired."
+            },
+            {
+              "id": "para-8cb01895a3bcf65bff08451e71a40ca4",
+              "text": "Afterward, Mira found a single lantern caught in the reeds near the shore. It bore a faded name and a date from decades ago, apparently overlooked by the cleanup crew. She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water."
+            }
+          ],
+          "word_count": 237,
+          "target_band": "C1",
+          "reading_purpose": "leisure"
+        }
+      ],
+      "target_band": "C1",
+      "blueprint_id": "C1",
+      "scoring_units": [
+        {
+          "id": "unit-c73192d0e8d40e6cc47db0ad5329a9ce",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "According to the passage, what is the relationship between remote work and organizational culture?",
+          "response": {
+            "options": [
+              {
+                "id": "option-c468d1704ea491d74355cada2b0f2ce3",
+                "text": "It strengthens culture by making mentoring more formal and consistent."
+              },
+              {
+                "id": "option-9883fbdb6a3c5847ab44340a8a8ac450",
+                "text": "It weakens informal cultural transmission while requiring deliberate policies to replace it."
+              },
+              {
+                "id": "option-fddec373eb1a6f60da6391acbda3470e",
+                "text": "It has no measurable effect on how employees understand organizational values."
+              },
+              {
+                "id": "option-2699212facb5f59be5805c98e197faf5",
+                "text": "It improves culture by replacing visible attendance with objective performance metrics."
+              }
+            ]
+          },
+          "competency": "R09",
+          "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-cd838298b8dbb711a0458a148db62cbc",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What can be inferred about performance metrics in remote work environments?",
+          "response": {
+            "options": [
+              {
+                "id": "option-7c7f439422b85065d90813b7e9085698",
+                "text": "They reliably measure every form of employee contribution."
+              },
+              {
+                "id": "option-cca350b730f93b44fbefb5dde7665585",
+                "text": "They may overlook collaborative or creative work that resists simple measurement."
+              },
+              {
+                "id": "option-a701c902e908f1ab9fac924cc8e1036e",
+                "text": "They were designed specifically to replace physical presence in the office."
+              },
+              {
+                "id": "option-ef4634faafe788c200629f31b0cf1ac8",
+                "text": "They are universally accepted as fairer than attendance-based assessment."
+              }
+            ]
+          },
+          "competency": "R04",
+          "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-2c159ef2a1449a6af2b1a6a9f0779783",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "Complete the sentence using no more than four words from the passage: Remote environments replace physical presence with measurable ___.",
+          "response": {
+            "max_words": 4
+          },
+          "competency": "R02",
+          "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-ecf117d585f6a1625a59d1f4db8ce545",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "Complete the sentence using no more than four words from the passage: Offices once served as incidental sites of ___.",
+          "response": {
+            "max_words": 4
+          },
+          "competency": "R02",
+          "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-75205068ad80fcb77cc8e36b0b2a0e5b",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "prompt": "The author regrets that the lanterns no longer carry names.",
+          "response": {
+            "options": [
+              {
+                "id": "TRUE",
+                "text": "True"
+              },
+              {
+                "id": "FALSE",
+                "text": "False"
+              },
+              {
+                "id": "NOT_GIVEN",
+                "text": "Not given"
+              }
+            ]
+          },
+          "competency": "R07",
+          "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-d3094b105c7620b14a836d83254944aa",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "prompt": "The new committee preferred anonymous lanterns because they believed names would make the display less beautiful.",
+          "response": {
+            "options": [
+              {
+                "id": "TRUE",
+                "text": "True"
+              },
+              {
+                "id": "FALSE",
+                "text": "False"
+              },
+              {
+                "id": "NOT_GIVEN",
+                "text": "Not given"
+              }
+            ]
+          },
+          "competency": "R08",
+          "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-a52aa0df84b51dba4cda0f0bb62cd7af",
+          "family": "MATCHING_HEADINGS",
+          "prompt": "Choose the heading for paragraph c.",
+          "response": {
+            "group_id": "group-651013a9d1de8622bd44dd42e42cac1d",
+            "paragraph_id": "para-d787060aa4b1d2c9f53f0751e62f443f"
+          },
+          "competency": "R05",
+          "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "target_band": "C1"
+        },
+        {
+          "id": "unit-af207b84dfc17de2e443f312b3a1c70c",
+          "family": "SHORT_ANSWER",
+          "prompt": "What did Mira find caught in the reeds after the festival?",
+          "response": {
+            "max_words": 4
+          },
+          "competency": "R02",
+          "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+          "target_band": "C1"
+        }
+      ],
+      "blueprint_version": "1.0.0"
+    },
+    "generation": {
+      "rationale": "Passage A is an analytical essay on remote work and social change; Passage B is a literary sketch on collective memory. Each passage contains four paragraphs and approximately 410 words. The eight scoring units cover R09, R04, R02, R02, R07, R08, R05, and R02 across three families: MULTIPLE_CHOICE, TRUE_FALSE_NOT_GIVEN, MATCHING_HEADINGS, SENTENCE_COMPLETION, and SHORT_ANSWER. All answers are anchored to exact verbatim excerpts, and extractive answers respect the four-word limit.",
+      "replaces_candidate_id": "a8d7f164-08c7-4c28-96e2-6ac268dee5ec"
+    },
+    "contract_id": "reading-module-candidate",
+    "candidate_id": "b1929268-c5d8-492d-bb88-caa1b2887ea4",
+    "skill_version": "1.1.0",
+    "private_answers": [
+      {
+        "answer": "option-9883fbdb6a3c5847ab44340a8a8ac450",
+        "unit_id": "unit-c73192d0e8d40e6cc47db0ad5329a9ce",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-3fa8c1ca908ac59ce3d941d640566756",
+              "end": 218,
+              "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding.",
+              "start": 60,
+              "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+              "paragraph_id": "para-6e32e2258c5ac1265a2423312a0434b0"
+            },
+            {
+              "id": "span-8f8d4d082147abdece93d40f830e688a",
+              "end": 305,
+              "text": "Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value.",
+              "start": 150,
+              "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+              "paragraph_id": "para-3ec7b2e11e9252ad89ad046f6667e47e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The correct answer integrates the loss of informal cross-departmental encounters described in paragraph c with the need for deliberate institutional design described in paragraph d.",
+        "normalization": null
+      },
+      {
+        "answer": "option-cca350b730f93b44fbefb5dde7665585",
+        "unit_id": "unit-cd838298b8dbb711a0458a148db62cbc",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-46dff64243550ab4f942ea79d0b4f25d",
+              "end": 525,
+              "text": "Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement.",
+              "start": 352,
+              "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+              "paragraph_id": "para-b95e0bdd0d9a731b436c7836cc483958"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The passage states that metrics privilege easily quantified tasks and that presence once served as a proxy for commitment; together these clues imply that metrics may fail to capture collaborative or creative contributions.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "outputs"
+        ],
+        "unit_id": "unit-2c159ef2a1449a6af2b1a6a9f0779783",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2b87b4a9a9c20cffb3fac137b9c6d9e0",
+              "end": 351,
+              "text": "Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance.",
+              "start": 235,
+              "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+              "paragraph_id": "para-b95e0bdd0d9a731b436c7836cc483958"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The extract fits the gap grammatically and is drawn directly from paragraph b.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": [
+          "cross-departmental encounter"
+        ],
+        "unit_id": "unit-ecf117d585f6a1625a59d1f4db8ce545",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-27ab3b3afadc98cd14ac66728a6efa82",
+              "end": 218,
+              "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding.",
+              "start": 60,
+              "passage_id": "passage-1f295e280e18b4d102c805c76bfb428f",
+              "paragraph_id": "para-6e32e2258c5ac1265a2423312a0434b0"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The extract fits the gap grammatically and is drawn directly from paragraph c.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": "TRUE",
+        "unit_id": "unit-75205068ad80fcb77cc8e36b0b2a0e5b",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-0df58191deaf6227b05314b503139cfe",
+              "end": 411,
+              "text": "To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose.",
+              "start": 312,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-a62add526da3187c5fae9505812d5b28"
+            },
+            {
+              "id": "span-231e8fe69fa6a7671dd812afb2defdba",
+              "end": 294,
+              "text": "She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water.",
+              "start": 168,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-8cb01895a3bcf65bff08451e71a40ca4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph b states Mira's belief that removing names is an erasure of the event's purpose, and paragraph d shows her acting to preserve a named lantern, supporting the author's alignment with her regret.",
+        "normalization": null
+      },
+      {
+        "answer": "FALSE",
+        "unit_id": "unit-d3094b105c7620b14a836d83254944aa",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-ad7341405ca1631d515439f52d23d1a0",
+              "end": 311,
+              "text": "The new committee, however, preferred anonymous lanterns, arguing that uniformity made the display more beautiful.",
+              "start": 197,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-a62add526da3187c5fae9505812d5b28"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph b states the committee argued that uniformity made the display more beautiful, which directly contradicts the claim that names would make it less beautiful.",
+        "normalization": null
+      },
+      {
+        "answer": "option-c9b0f089c00f7daca4d19564cc472848",
+        "unit_id": "unit-a52aa0df84b51dba4cda0f0bb62cd7af",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-b36a1b0f060a37dae2e3998bdb4db6f2",
+              "end": 77,
+              "text": "On the night of the festival, the river filled with hundreds of small lights.",
+              "start": 0,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-d787060aa4b1d2c9f53f0751e62f443f"
+            },
+            {
+              "id": "span-9c9baeb26cec05f7716e27110fc29324",
+              "end": 266,
+              "text": "She noticed that people took photographs of the spectacle but rarely looked at one another.",
+              "start": 175,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-d787060aa4b1d2c9f53f0751e62f443f"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph c describes the visual spectacle of unnamed lanterns and people photographing the display rather than conversing, matching the heading about visual appeal.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "a single lantern"
+        ],
+        "unit_id": "unit-af207b84dfc17de2e443f312b3a1c70c",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-6ae82bddf0e2c17e7a0711411599cc37",
+              "end": 74,
+              "text": "Afterward, Mira found a single lantern caught in the reeds near the shore.",
+              "start": 0,
+              "passage_id": "passage-7780fcfafe6e5cea8d3e5d1f6fb83c12",
+              "paragraph_id": "para-8cb01895a3bcf65bff08451e71a40ca4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The answer is a short extract from paragraph d.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      }
+    ],
+    "contract_version": "1.0.0"
+  },
+  "public_module": null,
+  "blind_review": null,
+  "duplicate_checks": null,
+  "provenance": {
+    "calls": [
+      {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 5869,
+          "total_tokens": 6058,
+          "output_tokens": 189,
+          "prompt_tokens": 5869,
+          "reasoning_tokens": 0,
+          "completion_tokens": 189,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 5869,
+          "non_reasoning_output_tokens": 189
+        },
+        "defects": [
+          {
+            "code": "passage_length",
+            "path": [],
+            "stage": "educational_validation",
+            "entity": "passage-a",
+            "expected": "Rewrite the affected passage within the blueprint word range.",
+            "observed": null
+          }
+        ],
+        "outcome": "returned",
+        "provider": "custom",
+        "thinking": false,
+        "operation": "refine",
+        "transport": "chat_completions",
+        "latency_ms": 17753,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-candidate",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "374c9f44bc448f253c84d94ec3fcc8cd381768eae1db1e4e43498df4b63264e6",
+        "temperature": 0.3,
+        "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+        "failure_stage": "educational_validation",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/C1.yaml": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+          "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": null,
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-refine-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Nvidia",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 2747,
+        "validation_failure": "passage_length",
+        "time_to_complete_ms": 2756,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      }
+    ],
+    "stages": {
+      "assembly": "passed",
+      "refine_draft": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "failed"
+    },
+    "defects": [
+      {
+        "code": "passage_length",
+        "path": [],
+        "stage": "educational_validation",
+        "entity": "passage-a",
+        "expected": "Rewrite the affected passage within the blueprint word range.",
+        "observed": null
+      }
+    ],
+    "fixture": false,
+    "outcome": "rejected",
+    "trace_id": "3b25bbf5-8748-4d9b-b731-753ce9c81dd1",
+    "retry_count": 1,
+    "trace_usage": {
+      "operations": 3,
+      "input_tokens": {
+        "sum": 9747,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 12394,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 2647,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "requests_attempted": 2,
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "validation_failures": 2,
+      "uncached_input_tokens": {
+        "sum": 9747,
+        "observations": 2
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 2647,
+        "observations": 2
+      }
+    },
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "competency_groups": [
+      [
+        "R04"
+      ],
+      [
+        "R05"
+      ],
+      [
+        "R07"
+      ],
+      [
+        "R08"
+      ],
+      [
+        "R09"
+      ]
+    ],
+    "rejection_reasons": [
+      "excerpt_not_found",
+      "passage_length"
+    ],
+    "content_operations": 2,
+    "request_budget_used": 3,
+    "trace_time_to_complete_ms": 41617
+  }
+}

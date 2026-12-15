@@ -1,0 +1,29 @@
+api-1  | Traceback (most recent call last):
+api-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1  |   File "<frozen runpy>", line 88, in _run_code
+api-1  |   File "/srv/app/migrate.py", line 96, in <module>
+api-1  |     migrate(get_settings().dsn)
+api-1  |             ^^^^^^^^^^^^^^
+api-1  |   File "/srv/app/config.py", line 211, in get_settings
+api-1  |     return Settings()
+api-1  |            ^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/pydantic_settings/main.py", line 176, in __init__
+api-1  |     super().__init__(
+api-1  |   File "/usr/local/lib/python3.12/site-packages/pydantic/main.py", line 280, in __init__
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+api-1  |     validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+api-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  | pydantic_core._pydantic_core.ValidationError: 1 validation error for Settings
+api-1  | reading_call_timeout_seconds
+api-1  |   Input should be less than or equal to 120 [type=less_than_equal]
+api-1  |     For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+db-1   | 2026-12-14 16:59:51.025 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1   | 2026-12-14 16:59:51.027 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-14 16:59:51.028 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-14 16:59:51.032 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-14 16:59:51.037 UTC [29] LOG:  database system was shut down at 2026-12-14 16:59:43 UTC
+db-1   | 2026-12-14 16:59:51.045 UTC [1] LOG:  database system is ready to accept connections
+
+--- stderr ---

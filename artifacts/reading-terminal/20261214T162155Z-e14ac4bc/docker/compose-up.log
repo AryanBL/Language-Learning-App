@@ -1,0 +1,69 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 604B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 422B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 116B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 ...
+
+#6 [1/7] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#6 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 17.66kB 1.1s done
+#5 DONE 1.1s
+
+#7 [4/7] COPY requirements.txt constraints-linux-py312.txt ./
+#7 CACHED
+
+#8 [6/7] COPY migrations ./migrations
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [2/7] WORKDIR /srv
+#10 CACHED
+
+#11 [3/7] RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [7/7] COPY app ./app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:d09bddeac257b7d6a0bb389d46e66c0441a5233b4f6a914114c191ba1db5ada4 done
+#13 exporting config sha256:fc4a303add2dc50ed0c7c0310aee05795645150016b07d52e5fb224915833dce done
+#13 exporting attestation manifest sha256:202f85c45cf449c4f6f2fe4deb69cff9aa78f6f09c74643cb4bd58fcd6d7d3f2 0.0s done
+#13 exporting manifest list sha256:37462055bd1de8d8ca3e4511c9e2732ff205a899b81b7bceed0efa47c82c5c2f 0.0s done
+#13 naming to docker.io/library/language-learning-app-api:local
+#13 naming to docker.io/library/language-learning-app-api:local done
+#13 unpacking to docker.io/library/language-learning-app-api:local done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+
+--- stderr ---
+ Image language-learning-app-api:local Building 
+ Image language-learning-app-api:local Built 
+ Container language-learning-app-db-1 Running 
+ Container language-learning-app-mailpit-1 Running 
+ Container language-learning-app-api-1 Recreate 
+ Container language-learning-app-api-1 Recreated 
+ Container language-learning-app-db-1 Waiting 
+ Container language-learning-app-db-1 Healthy 
+ Container language-learning-app-api-1 Starting 
+ Container language-learning-app-api-1 Started 

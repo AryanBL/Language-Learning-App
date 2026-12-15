@@ -1,248 +1,296 @@
-"""Versioned Chat Completions capabilities. Undeclared settings are rejected."""
+"""A small registry of documented Chat Completions model profiles."""
 
-import re
-from typing import Literal
+from dataclasses import dataclass, replace
+from typing import get_args
 
-from pydantic import BaseModel, ConfigDict, PositiveInt, model_validator
-
-PROVIDERS = ("openai", "deepseek", "qwen", "zai", "moonshot", "openrouter", "custom", "fixture")
-ADAPTER_VERSION = 1
-SAMPLING = ("temperature", "top_p", "top_k", "frequency_penalty", "presence_penalty")
-OutputMode = Literal["json_schema", "json_object", "prompt_json", "fixture"]
-Sampling = Literal["temperature", "top_p", "top_k", "frequency_penalty", "presence_penalty"]
+from app.config import PROVIDERS
 
 
-class Capabilities(BaseModel):
-    model_config = ConfigDict(
-        frozen=True, extra="forbid", hide_input_in_errors=True, allow_inf_nan=False
-    )
+@dataclass(frozen=True)
+class Bounds:
+    low: float
+    high: float
+    include_low: bool = True
+    include_high: bool = True
 
-    transport: Literal["chat_completions", "fixture"] = "chat_completions"
-    token_field: Literal["max_tokens", "max_completion_tokens"] = "max_tokens"
-    temperature: tuple[float, float] | None = None
-    top_p: tuple[float, float] | None = None
-    top_k: tuple[int, int] | None = None
-    frequency_penalty: tuple[float | None, float | None] | None = None
-    presence_penalty: tuple[float, float] | None = None
-    exclusive_minimum: tuple[Sampling, ...] = ()
-    exclusive_maximum: tuple[Sampling, ...] = ()
-    thinking: Literal["toggle", "always", "effort", "router"] | None = None
+    def accepts(self, value: float) -> bool:
+        lower = self.low <= value if self.include_low else self.low < value
+        upper = value <= self.high if self.include_high else value < self.high
+        return lower and upper
+
+
+@dataclass(frozen=True)
+class Capability:
+    transport: str = "chat_completions"
+    context_window: int | None = None
+    max_output_tokens: int | None = None
+    temperature: Bounds | None = None
+    default_temperature: float | None = None
+    top_p: Bounds | None = None
+    top_k: Bounds | None = None
+    frequency_penalty: Bounds | None = None
+    presence_penalty: Bounds | None = None
     thinking_default: bool | None = None
+    accepts_thinking_toggle: bool = False
     can_disable_thinking: bool = False
     reasoning_efforts: tuple[str, ...] = ()
-    thinking_budget: PositiveInt | None = None
-    sampling_requires_non_thinking: tuple[Sampling, ...] = ()
-    structured_requires_non_thinking: bool = False
-    top_p_requires_thinking: bool = False
-    fixed_temperature: tuple[float, float] | None = None  # disabled, enabled
-    context_window: PositiveInt | None = None
-    max_completion_tokens: PositiveInt | None = None
-    output_modes: tuple[OutputMode, ...] = ("prompt_json",)
-    function_calls: bool = False
-    caching: Literal["automatic", "endpoint_dependent"] | None = None
-    usage: tuple[str, ...] = ("input", "output", "total")
-
-    @model_validator(mode="after")
-    def consistent(self):
-        for name in SAMPLING:
-            limits = getattr(self, name)
-            if limits is not None and None not in limits and limits[0] > limits[1]:
-                raise ValueError("Invalid sampling interval")
-        if not self.output_modes:
-            raise ValueError("At least one output mode is required")
-        return self
+    default_reasoning_effort: str | None = None
+    thinking_budget_max: int | None = None
+    sampling_unavailable_in_thinking: tuple[str, ...] = ()
+    top_p_in_thinking: Bounds | None = None
+    output_modes: tuple[str, ...] = ("prompt_json",)
+    thinking_output_modes: tuple[str, ...] | None = None
+    prompt_caching: str = "unknown"
+    usage_fields: tuple[str, ...] = ("tokens",)
+    model_alias_for: str | None = None
+    function_strict: bool = False
 
 
-def variant(base: Capabilities, **fields) -> Capabilities:
-    return Capabilities.model_validate({**base.model_dump(), **fields})
-
-
-OPENAI_TEXT = Capabilities(
-    token_field="max_completion_tokens",
-    temperature=(0, 2),
-    top_p=(0, 1),
-    frequency_penalty=(-2, 2),
-    presence_penalty=(-2, 2),
-    output_modes=("json_schema", "json_object", "prompt_json"),
-    function_calls=True,
-    caching="automatic",
-    usage=("input", "output", "total", "cached_input"),
+STRICT = ("strict_json_schema", "json_schema", "json_object", "function", "prompt_json")
+SAMPLING = Bounds(0, 2)
+PROBABILITY = Bounds(0, 1)
+PENALTY = Bounds(-2, 2)
+OPENAI_USAGE = ("tokens", "cache_read", "reasoning")
+ROUTER_USAGE = (*OPENAI_USAGE, "cache_write", "cost")
+GENERIC_CHAT = Capability(usage_fields=(*ROUTER_USAGE, "cache_miss", "legacy_cached_tokens"))
+OPENAI_CHAT = Capability(
+    temperature=SAMPLING,
+    default_temperature=1.0,
+    top_p=PROBABILITY,
+    frequency_penalty=PENALTY,
+    presence_penalty=PENALTY,
+    output_modes=STRICT,
+    prompt_caching="automatic",
+    usage_fields=OPENAI_USAGE,
+    function_strict=True,
 )
-GPT41 = variant(OPENAI_TEXT, context_window=1047576, max_completion_tokens=32768)
-GPT5 = variant(
-    OPENAI_TEXT,
-    temperature=None,
-    top_p=None,
-    frequency_penalty=None,
-    presence_penalty=None,
-    thinking="always",
+GPT41 = replace(OPENAI_CHAT, context_window=1047576, max_output_tokens=32768)
+GPT4O = replace(OPENAI_CHAT, context_window=128000, max_output_tokens=16384)
+GPT5_MINI = Capability(
+    context_window=400000,
+    max_output_tokens=128000,
     thinking_default=True,
     reasoning_efforts=("minimal", "low", "medium", "high"),
-    context_window=400000,
-    max_completion_tokens=128000,
-    usage=(*OPENAI_TEXT.usage, "reasoning"),
+    default_reasoning_effort="medium",
+    output_modes=STRICT,
+    prompt_caching="automatic",
+    usage_fields=OPENAI_USAGE,
+    function_strict=True,
 )
-GPT52 = variant(
-    GPT5,
-    temperature=(0, 2),
-    top_p=(0, 1),
-    thinking="effort",
-    thinking_default=False,
-    can_disable_thinking=True,
-    reasoning_efforts=("none", "low", "medium", "high", "xhigh"),
-    sampling_requires_non_thinking=("temperature", "top_p"),
-)
-DEEPSEEK = Capabilities(
-    temperature=(0, 2),
-    top_p=(0, 1),
-    exclusive_minimum=("top_p",),
-    thinking="toggle",
-    thinking_default=True,
-    can_disable_thinking=True,
-    reasoning_efforts=("none", "low", "high", "max"),
-    sampling_requires_non_thinking=("temperature", "top_p"),
-    context_window=1048576,
-    max_completion_tokens=393216,
-    output_modes=("json_object", "prompt_json"),
-    function_calls=True,
-    caching="automatic",
-    usage=("input", "output", "total", "cached_input", "uncached_input", "reasoning"),
-)
-QWEN = Capabilities(
-    token_field="max_completion_tokens",
-    temperature=(0, 2),
-    top_p=(0, 1),
-    top_k=(0, 100),
-    frequency_penalty=(None, None),
-    presence_penalty=(-2, 2),
-    exclusive_minimum=("top_p",),
-    exclusive_maximum=("temperature",),
-    thinking="toggle",
-    thinking_default=True,
-    can_disable_thinking=True,
-    thinking_budget=81920,
-    structured_requires_non_thinking=True,
+DEEPSEEK_FLASH = Capability(
     context_window=1000000,
-    max_completion_tokens=65536,
-    output_modes=("json_object", "prompt_json"),
-    function_calls=True,
-    caching="automatic",
-    usage=("input", "output", "total", "cached_input", "cache_write", "reasoning"),
-)
-ZAI = Capabilities(
-    temperature=(0, 1),
-    top_p=(0.01, 1),
-    thinking="toggle",
+    max_output_tokens=393216,
+    temperature=SAMPLING,
     thinking_default=True,
+    accepts_thinking_toggle=True,
     can_disable_thinking=True,
-    function_calls=True,
-    caching="automatic",
-    max_completion_tokens=131072,
-    usage=("input", "output", "total", "cached_input"),
+    reasoning_efforts=("low", "high", "max"),
+    default_reasoning_effort="high",
+    sampling_unavailable_in_thinking=("temperature",),
+    top_p_in_thinking=Bounds(0.95, 1),
+    output_modes=("json_object", "function", "prompt_json"),
+    prompt_caching="automatic",
+    usage_fields=("tokens", "cache_read", "cache_miss", "reasoning"),
 )
-KIMI_K3 = Capabilities(
-    token_field="max_completion_tokens",
-    thinking="always",
+QWEN_35 = Capability(
+    context_window=1000000,
+    max_output_tokens=65536,
+    temperature=Bounds(0, 2, include_high=False),
+    top_p=Bounds(0, 1, include_low=False),
+    top_k=Bounds(0, 100),
+    frequency_penalty=PENALTY,
+    presence_penalty=PENALTY,
+    thinking_default=True,
+    accepts_thinking_toggle=True,
+    can_disable_thinking=True,
+    thinking_budget_max=81920,
+    output_modes=("json_object", "prompt_json"),
+    thinking_output_modes=("prompt_json",),
+    prompt_caching="automatic",
+    usage_fields=("tokens", "cache_read", "cache_write", "reasoning"),
+)
+KIMI = Capability(
+    context_window=1000000,
     thinking_default=True,
     reasoning_efforts=("low", "high", "max"),
-    context_window=1048576,
-    max_completion_tokens=1048576,
-    output_modes=("json_schema", "json_object", "prompt_json"),
-    function_calls=True,
-    caching="automatic",
-    usage=("input", "output", "total", "cached_input", "cache_write", "reasoning"),
+    default_reasoning_effort="max",
+    output_modes=("strict_json_schema", "json_object", "prompt_json"),
+    prompt_caching="automatic",
+    usage_fields=("tokens", "cache_read", "cache_write", "legacy_cached_tokens", "reasoning"),
 )
-KIMI_K26 = variant(
-    KIMI_K3,
-    temperature=(0, 1),
-    fixed_temperature=(0.6, 1.0),
-    thinking="toggle",
-    can_disable_thinking=True,
-    reasoning_efforts=(),
-    context_window=262144,
-    max_completion_tokens=None,
+GLM53 = Capability(
+    context_window=1000000,
+    max_output_tokens=131072,
+    temperature=Bounds(0, 1),
+    default_temperature=1.0,
+    top_p=Bounds(0.01, 1),
+    thinking_default=True,
+    accepts_thinking_toggle=True,
+    reasoning_efforts=("low", "high", "max"),
+    default_reasoning_effort="max",
     output_modes=("json_object", "prompt_json"),
+    prompt_caching="automatic",
+    usage_fields=("tokens", "cache_read"),
 )
-ROUTER = Capabilities(
-    temperature=(0, 2),
-    top_p=(0, 1),
-    top_k=(0, 100),
-    frequency_penalty=(-2, 2),
-    presence_penalty=(-2, 2),
-    thinking="router",
-    can_disable_thinking=True,
-    reasoning_efforts=("none", "minimal", "low", "medium", "high", "xhigh", "max"),
-    thinking_budget=128000,
-    output_modes=("json_schema", "json_object", "prompt_json"),
-    function_calls=True,
-    caching="endpoint_dependent",
-    usage=("input", "output", "total", "cached_input", "cache_write", "reasoning", "cost"),
-)
-FIXTURE = Capabilities(transport="fixture", output_modes=("fixture",), usage=())
 
-REGISTRY = {
+MODELS = {
     "openai": {
-        **dict.fromkeys(("gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano"), GPT41),
-        "gpt-4o": variant(OPENAI_TEXT, context_window=128000, max_completion_tokens=16384),
-        "gpt-4o-mini": variant(OPENAI_TEXT, context_window=128000, max_completion_tokens=16384),
-        **dict.fromkeys(("gpt-5", "gpt-5-mini", "gpt-5-nano"), GPT5),
-        "gpt-5.2": GPT52,
+        "gpt-4.1": GPT41,
+        "gpt-4.1-mini": GPT41,
+        "gpt-4.1-nano": GPT41,
+        "gpt-4.1-mini-2025-04-14": GPT41,
+        "gpt-4o": GPT4O,
+        "gpt-4o-mini": GPT4O,
+        "gpt-5-mini": GPT5_MINI,
+        "gpt-5-mini-2025-08-07": GPT5_MINI,
     },
     "deepseek": {
-        "deepseek-flash": variant(
-            DEEPSEEK,
-            top_p=(0.95, 1),
-            exclusive_minimum=(),
-            sampling_requires_non_thinking=("temperature",),
-            top_p_requires_thinking=True,
-        ),
-        "deepseek-v4-pro": DEEPSEEK,
-    },
-    "qwen": {"qwen3.5-plus": QWEN, "qwen3.5-flash": QWEN},
-    "zai": {
-        "glm-4.7": ZAI,
-        "glm-5": variant(ZAI, context_window=202752, max_completion_tokens=131072),
-        "glm-5.3-flash": variant(
-            ZAI,
-            thinking="always",
-            can_disable_thinking=False,
-            output_modes=("json_object", "prompt_json"),
-            reasoning_efforts=("low", "high", "max"),
+        "deepseek-flash": DEEPSEEK_FLASH,
+        "deepseek-v4-flash": replace(DEEPSEEK_FLASH, model_alias_for="deepseek-flash"),
+        "deepseek-v4-flash-vision-exp": replace(DEEPSEEK_FLASH, model_alias_for="deepseek-flash"),
+        "deepseek-v4-pro": replace(
+            DEEPSEEK_FLASH,
+            top_p=PROBABILITY,
+            top_p_in_thinking=None,
+            sampling_unavailable_in_thinking=("temperature", "top_p"),
         ),
     },
-    "moonshot": {
-        "kimi-k2.6": KIMI_K26,
-        "kimi-k3": KIMI_K3,
-        "kimi-k3.1-pro": KIMI_K3,
-        "kimi-k3.1-pro-highspeed": KIMI_K3,
-    },
+    "qwen": {"qwen3.5-plus": QWEN_35},
+    "zai": {"glm-5.3": GLM53},
+    "moonshot": {"kimi-k3.1-pro": KIMI, "kimi-k3.1-pro-highspeed": KIMI, "kimi-k3": KIMI},
     "openrouter": {
-        "meta/muse-ember-1.1:free": variant(
-            ROUTER,
+        "meta/muse-ember-1.1:free": Capability(
             context_window=1048576,
-            max_completion_tokens=524288,
-            can_disable_thinking=False,
+            max_output_tokens=524288,
+            temperature=SAMPLING,
+            default_temperature=1.0,
+            thinking_default=True,
             reasoning_efforts=("minimal", "low", "medium", "high", "xhigh", "max"),
-            thinking_budget=None,
-            frequency_penalty=None,
-            presence_penalty=None,
+            default_reasoning_effort="max",
+            output_modes=(
+                "strict_json_schema",
+                "json_schema",
+                "json_object",
+                "function",
+                "prompt_json",
+            ),
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+            function_strict=True,
         ),
-        "openai/gpt-4.1-mini": variant(
+        "nvidia/nemotron-3-ultra-550b-a55b:free": Capability(
+            context_window=262144,
+            max_output_tokens=235929,
+            temperature=SAMPLING,
+            default_temperature=1.0,
+            thinking_default=True,
+            reasoning_efforts=("none", "medium", "high"),
+            default_reasoning_effort="high",
+            output_modes=("prompt_json",),
+            usage_fields=ROUTER_USAGE,
+        ),
+        "nvidia/nemotron-3.5-super-vl:free": Capability(
+            context_window=1000000,
+            max_output_tokens=131072,
+            temperature=SAMPLING,
+            output_modes=STRICT,
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+            function_strict=True,
+        ),
+        "nvidia/nemotron-3.5-lightning:free": Capability(
+            context_window=1000000,
+            max_output_tokens=65536,
+            temperature=SAMPLING,
+            output_modes=("prompt_json",),
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+        ),
+        "openai/gpt-4.1-mini": replace(
             GPT41,
-            token_field="max_tokens",
-            caching="endpoint_dependent",
-            usage=ROUTER.usage,
+            usage_fields=ROUTER_USAGE,
+            prompt_caching="routed",
+            default_temperature=None,
+            output_modes=("strict_json_schema", "function", "prompt_json"),
+        ),
+        "openai/gpt-5-mini": replace(
+            GPT5_MINI,
+            usage_fields=ROUTER_USAGE,
+            prompt_caching="routed",
+            output_modes=("strict_json_schema", "function", "prompt_json"),
         ),
     },
     "custom": {},
-    "fixture": {"writing-fixture-1": FIXTURE},
+    "fixture": {
+        "synthetic-v1": Capability(
+            transport="fixture", output_modes=("fixture",), usage_fields=(), prompt_caching="none"
+        )
+    },
 }
 
+CUSTOM_PROFILES = {
+    "chat": GENERIC_CHAT,
+    "json_object": Capability(output_modes=("json_object", "prompt_json")),
+    "json_schema": Capability(output_modes=("json_schema", "json_object", "prompt_json")),
+    "strict": replace(
+        OPENAI_CHAT, default_temperature=None, prompt_caching="unknown", usage_fields=("tokens",)
+    ),
+    "vllm": Capability(
+        temperature=SAMPLING,
+        top_p=Bounds(0, 1, include_low=False),
+        top_k=Bounds(1, 2147483647),
+        frequency_penalty=PENALTY,
+        presence_penalty=PENALTY,
+        output_modes=("json_schema", "json_object", "prompt_json"),
+    ),
+    # Kilo's free Lightning route does not advertise structured response formats.
+    "kilo-nemotron-lightning-free": Capability(
+        context_window=1000000,
+        max_output_tokens=65536,
+        temperature=SAMPLING,
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
+        output_modes=("prompt_json",),
+        usage_fields=("tokens",),
+    ),
+    "kilo-nemotron-super-vl-free": Capability(
+        context_window=1000000,
+        max_output_tokens=131072,
+        temperature=SAMPLING,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
+        output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
+        function_strict=True,
+        usage_fields=("tokens",),
+    ),
+}
 
-def registered(provider: str, model: str) -> Capabilities | None:
-    models = REGISTRY[provider]
-    if model in models:
-        return models[model]
-    if provider in ("openai", "qwen"):
-        return models.get(re.sub(r"-20\d\d-\d\d-\d\d$", "", model))
-    return None
+# Kilo profiles are specific to its gateway, since "custom" can use other endpoints.
+KILO_BASE_URLS = frozenset({"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"})
+KILO_FREE_MODELS = {
+    "meta/muse-ember-1.1:free": MODELS["openrouter"]["meta/muse-ember-1.1:free"],
+    "nvidia/nemotron-3.5-lightning:free": CUSTOM_PROFILES["kilo-nemotron-lightning-free"],
+    "nvidia/nemotron-3.5-super-vl:free": CUSTOM_PROFILES["kilo-nemotron-super-vl-free"],
+    "nvidia/nemotron-3-ultra-550b-a55b:free": Capability(
+        context_window=1000000,
+        max_output_tokens=65536,
+        temperature=SAMPLING,
+        top_p=PROBABILITY,
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
+        reasoning_efforts=("medium", "high"),
+        output_modes=("prompt_json",),
+    ),
+}
+
+BASE_URLS: dict[str, str] = {
+    "openai": "https://api.openai.com/v1",
+    "deepseek": "https://api.deepseek.com",
+    "qwen": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "zai": "https://api.z.ai/api/paas/v4",
+    "moonshot": "https://api.moonshot.ai/v1",
+    "openrouter": "https://openrouter.ai/api/v1",
+}
+PROVIDER_NAMES: tuple[str, ...] = get_args(PROVIDERS)

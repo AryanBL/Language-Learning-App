@@ -1,0 +1,26 @@
+{
+  "questions": {
+    "q-b-1": {
+      "slot": "q-b-1",
+      "prompt": "The author regrets that the lanterns no longer carry names.",
+      "justification": "Paragraph b states Mira's belief that removing names is an erasure of the event's purpose, and paragraph d shows her acting to preserve a named lantern, supporting the author's alignment with her regret.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose."
+            },
+            {
+              "paragraph": "d",
+              "text": "She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

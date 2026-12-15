@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
 
 from app.assessment.contracts import BANDS
-from app.assessment.text_ai.configuration import OPERATION_PREFIX, Operation, validate
+from app.assessment.writing.text_ai.configuration import OPERATION_PREFIX, Operation, validate
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "writing-diagnostic"
 RUNTIME_VERSION = "1.0.0"

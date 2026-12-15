@@ -1,0 +1,519 @@
+[
+  {
+    "id": "b5884804-e730-42c3-bd20-c9c516a6990e",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "defects": [
+            {
+              "code": "rate_limit",
+              "path": [],
+              "stage": "provider_transport",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 928,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "dd16cc3c29db369fbd7f208cac6552c399c26c28da6b9cf1d094edd2dc0dd705",
+          "temperature": 0.25,
+          "failure_stage": "provider_transport",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ea70506ce062aa0761e954fffb52f6ac7ee5f70ccf678e0616bd32d3967eaeef",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "609d2948af8a9da753bf58b946bad34368828786fa4ed3c46dba52739a977bb7",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 919,
+          "validation_failure": "rate_limit",
+          "time_to_complete_ms": 924,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "60e83fbc-6bb1-420e-b129-37c2c3bbecf9",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 1,
+        "requests_attempted": 1,
+        "validation_failures": 1
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "rate_limit"
+      ],
+      "trace_time_to_complete_ms": 936
+    }
+  },
+  {
+    "id": "443e45b4-ca04-40fc-94ae-286a69dc518a",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "defects": [
+            {
+              "code": "rate_limit",
+              "path": [],
+              "stage": "provider_transport",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 695,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "dd16cc3c29db369fbd7f208cac6552c399c26c28da6b9cf1d094edd2dc0dd705",
+          "temperature": 0.25,
+          "failure_stage": "provider_transport",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ea70506ce062aa0761e954fffb52f6ac7ee5f70ccf678e0616bd32d3967eaeef",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "609d2948af8a9da753bf58b946bad34368828786fa4ed3c46dba52739a977bb7",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 687,
+          "validation_failure": "rate_limit",
+          "time_to_complete_ms": 692,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "60e83fbc-6bb1-420e-b129-37c2c3bbecf9",
+      "retry_count": 1,
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "validation_failures": 2
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "rate_limit",
+        "rate_limit"
+      ],
+      "trace_time_to_complete_ms": 1635
+    }
+  },
+  {
+    "id": "8069de04-edaf-4223-b613-793da00f896b",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 3371,
+            "total_tokens": 6872,
+            "cost_currency": "USD",
+            "output_tokens": 3501,
+            "prompt_tokens": 3371,
+            "reasoning_tokens": 2185,
+            "completion_tokens": 3501,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 3371,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1316
+          },
+          "defects": [
+            {
+              "code": "schema_validation",
+              "path": [
+                "questions",
+                0,
+                "MULTIPLE_CHOICE",
+                "options"
+              ],
+              "stage": "draft_schema",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "too_short"
+            },
+            {
+              "code": "schema_validation",
+              "path": [
+                "questions",
+                0,
+                "MULTIPLE_CHOICE",
+                "answer"
+              ],
+              "stage": "draft_schema",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "string_pattern_mismatch"
+            },
+            {
+              "code": "schema_validation",
+              "path": [
+                "questions",
+                5,
+                "MULTIPLE_CHOICE",
+                "options"
+              ],
+              "stage": "draft_schema",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "too_short"
+            },
+            {
+              "code": "schema_validation",
+              "path": [
+                "questions",
+                5,
+                "MULTIPLE_CHOICE",
+                "answer"
+              ],
+              "stage": "draft_schema",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "string_pattern_mismatch"
+            }
+          ],
+          "outcome": "schema_validation",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 9660,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 2,
+          "source_hash": "dd16cc3c29db369fbd7f208cac6552c399c26c28da6b9cf1d094edd2dc0dd705",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "draft_schema",
+          "finish_reason": "stop",
+          "schema_errors": [
+            {
+              "path": [
+                "questions",
+                0,
+                "MULTIPLE_CHOICE",
+                "options"
+              ],
+              "type": "too_short"
+            },
+            {
+              "path": [
+                "questions",
+                0,
+                "MULTIPLE_CHOICE",
+                "answer"
+              ],
+              "type": "string_pattern_mismatch"
+            },
+            {
+              "path": [
+                "questions",
+                5,
+                "MULTIPLE_CHOICE",
+                "options"
+              ],
+              "type": "too_short"
+            },
+            {
+              "path": [
+                "questions",
+                5,
+                "MULTIPLE_CHOICE",
+                "answer"
+              ],
+              "type": "string_pattern_mismatch"
+            }
+          ],
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ea70506ce062aa0761e954fffb52f6ac7ee5f70ccf678e0616bd32d3967eaeef",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "609d2948af8a9da753bf58b946bad34368828786fa4ed3c46dba52739a977bb7",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3430,
+          "validation_failure": "schema_validation",
+          "time_to_complete_ms": 9655,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "draft_schema": "failed"
+      },
+      "defects": [
+        {
+          "code": "schema_validation",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "options"
+          ],
+          "stage": "draft_schema",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "too_short"
+        },
+        {
+          "code": "schema_validation",
+          "path": [
+            "questions",
+            0,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "stage": "draft_schema",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "string_pattern_mismatch"
+        },
+        {
+          "code": "schema_validation",
+          "path": [
+            "questions",
+            5,
+            "MULTIPLE_CHOICE",
+            "options"
+          ],
+          "stage": "draft_schema",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "too_short"
+        },
+        {
+          "code": "schema_validation",
+          "path": [
+            "questions",
+            5,
+            "MULTIPLE_CHOICE",
+            "answer"
+          ],
+          "stage": "draft_schema",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "string_pattern_mismatch"
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "60e83fbc-6bb1-420e-b129-37c2c3bbecf9",
+      "retry_count": 2,
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 3371,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 6872,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 3501,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 2185,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 3,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 3,
+        "uncached_input_tokens": {
+          "sum": 3371,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1316,
+          "observations": 1
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "rate_limit",
+        "rate_limit",
+        "schema_validation"
+      ],
+      "trace_time_to_complete_ms": 11300
+    }
+  }
+]

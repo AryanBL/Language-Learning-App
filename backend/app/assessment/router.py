@@ -1,14 +1,17 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Path, Response
 from pydantic import BaseModel, Field
 
 from app.assessment import diagnostics, listening, repository, service
 from app.assessment.contracts import Band, Contract, Start, Submission
+from app.assessment.reading import stages
+from app.assessment.reading.contracts import StageRequest, StageSubmission
 from app.assessment.views import Attempt, CombinedSummary, Summary
 from app.db import get_pool
+from app.footprints import traced
 from app.profiles.router import DB, Learner
 
 router = APIRouter(prefix="/api", tags=["diagnostics"])
@@ -20,17 +23,20 @@ class Process(Contract):
 
 
 @router.get("/profiles/{profile}/attempts", response_model=list[Summary])
+@traced
 def attempts(profile: UUID, account: Learner, db: DB):
     return repository.list_attempts(db, account.id, profile)
 
 
 @router.post("/profiles/{profile}/attempts", response_model=Attempt)
+@traced
 def start(profile: UUID, body: Start, account: Learner, db: DB):
     attempt = service.start(db, account.id, profile, body)
     return repository.snapshot(db, account.id, attempt)
 
 
 @router.get("/attempts/{attempt}", response_model=Attempt)
+@traced
 def detail(attempt: UUID, account: Learner, db: DB):
     return repository.snapshot(db, account.id, attempt)
 
@@ -80,17 +86,20 @@ class DiagnosticDetail(DiagnosticSummary):
 
 
 @router.get("/profiles/{profile}/diagnostics", response_model=list[DiagnosticHistory])
+@traced
 def sessions(profile: UUID, account: Learner, db: DB):
     return diagnostics.list_sessions(db, account.id, profile)
 
 
 @router.post("/profiles/{profile}/diagnostics", response_model=DiagnosticDetail)
+@traced
 def start_session(profile: UUID, body: RequestKey, account: Learner, db: DB):
     diagnostic = diagnostics.start(db, account.id, profile, body.request_id)
     return diagnostics.detail(db, account.id, diagnostic)
 
 
 @router.get("/diagnostics/{diagnostic}", response_model=DiagnosticDetail)
+@traced
 def session_detail(diagnostic: UUID, account: Learner, db: DB):
     return diagnostics.detail(db, account.id, diagnostic)
 
@@ -112,5 +121,30 @@ def audio_error(attempt: UUID, item: UUID, body: RequestKey, account: Learner, d
 
 
 @router.post("/diagnostics/{diagnostic}/archive", response_model=DiagnosticDetail)
+@traced
 def archive_session(diagnostic: UUID, body: Contract, account: Learner, db: DB):
     return diagnostics.abandon(db, account.id, diagnostic)
+
+
+@router.post("/attempts/{attempt}/reading/stage", response_model=Attempt)
+@traced
+def assign_reading_stage(attempt: UUID, body: StageRequest, account: Learner, db: DB):
+    stages.assign(db, account.id, attempt, body.stage)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/stages/{stage}/submit", response_model=Attempt)
+@traced
+def submit_reading_stage(
+    attempt: UUID, stage: Annotated[int, Path(ge=1, le=4)],
+    body: StageSubmission, account: Learner, db: DB,
+):
+    stages.submit(db, account.id, attempt, stage, body)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/archive", response_model=Attempt)
+@traced
+def archive_reading(attempt: UUID, body: Contract, account: Learner, db: DB):
+    stages.archived(db, account.id, attempt)
+    return repository.snapshot(db, account.id, attempt)

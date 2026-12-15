@@ -1,0 +1,50 @@
+[
+  {
+    "operation": "preflight",
+    "model": "meta/muse-ember-1.1:free",
+    "route": "meta",
+    "free_requests_remaining": 24,
+    "zero_price_verified": true,
+    "paid_fallback_disabled": true
+  },
+  {
+    "experiment": "A",
+    "source": "curl",
+    "http_status": null,
+    "latency_seconds": 25.448,
+    "finish_reason": "stop",
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "prompt_tokens": 4653,
+    "completion_tokens": 4214,
+    "reasoning_tokens": 2445,
+    "total_tokens": 8867,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true,
+    "validation_errors": [],
+    "zero_cost_reported": true
+  },
+  {
+    "experiment": "B",
+    "source": "curl",
+    "http_status": null,
+    "latency_seconds": 27.986,
+    "finish_reason": "stop",
+    "model": "meta/muse-ember-1.1:free",
+    "upstream": "Meta",
+    "prompt_tokens": 4673,
+    "completion_tokens": 5645,
+    "reasoning_tokens": 3897,
+    "total_tokens": 10318,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true,
+    "validation_errors": [],
+    "zero_cost_reported": true
+  },
+  {
+    "operation": "error",
+    "detail": "RuntimeError: C failed: curl=0, HTTP=400"
+  }
+]

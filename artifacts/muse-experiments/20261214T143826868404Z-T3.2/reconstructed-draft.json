@@ -1,0 +1,279 @@
+{
+  "passages": [
+    {
+      "title": "Utiliser la buanderie commune",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Voici la buanderie commune de l’immeuble. Elle est ouverte de 7 h à 22 h. Pour l’utiliser, prenez une carte auprès du gardien. Cette carte permet d’ouvrir la porte et de payer les machines."
+        },
+        {
+          "ref": "b",
+          "text": "Choisissez une machine libre, puis mettez votre linge dans le tambour. Ajoutez la lessive dans le tiroir prévu. Fermez la porte avant de lancer le programme. Quand le cycle est terminé, retirez votre linge, car d’autres résidents peuvent en avoir besoin."
+        },
+        {
+          "ref": "c",
+          "text": "Après chaque utilisation, nettoyez le filtre et essuyez l’intérieur du tambour. Laissez la porte entrouverte pour éviter les odeurs. Si une machine ne fonctionne pas, signalez le problème au gardien et n’essayez pas de la réparer vous-même."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Un nouveau rythme",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Depuis sa retraite, Henri se levait très tôt pour arroser ses tomates. Chaque matin, il écoutait les oiseaux et sentait l’air frais. C’était son moment de calme avant le reste de la journée."
+        },
+        {
+          "ref": "b",
+          "text": "Un samedi, sa petite-fille Léa est venue passer le week-end chez lui. Elle lui a proposé une longue promenade à vélo jusqu’au lac, puis un pique-nique. Henri a hésité, car il se sentait fatigué, mais il a accepté avec plaisir."
+        },
+        {
+          "ref": "c",
+          "text": "Sur le chemin, ils ont parlé de ses anciens voyages et des projets d’études de Léa. Henri était épuisé, c’est-à-dire complètement vidé, en arrivant au lac, mais il a souri en mangeant près de l’eau."
+        },
+        {
+          "ref": "d",
+          "text": "Le soir, Henri a compris que ses habitudes pouvaient changer sans perdre leur charme. Il arroserait toujours ses tomates le matin, mais il inviterait aussi Léa plus souvent. Cette promenade lui avait ouvert une nouvelle façon de profiter de son temps libre."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "À quoi renvoie le mot « Elle » dans la première phrase du paragraphe a ?",
+      "justification": "R06 : identifier l’antécédent immédiat du pronom sujet dans une phrase simple.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "la buanderie commune"
+        },
+        {
+          "ref": "b",
+          "text": "une carte"
+        },
+        {
+          "ref": "c",
+          "text": "la porte"
+        },
+        {
+          "ref": "d",
+          "text": "les machines"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "a",
+        "text": "Elle"
+      },
+      "referent": {
+        "paragraph": "a",
+        "text": "la buanderie commune"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "Elle est ouverte de 7 h à 22 h"
+        }
+      ],
+      "slot": "q-a-1",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "À quelle heure la buanderie ouvre-t-elle ? Répondez par un extrait court du texte.",
+      "justification": "R02 : repérer un horaire explicite dans le paragraphe a.",
+      "answer": [
+        "7 h"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "de 7 h à 22 h"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "SHORT_ANSWER"
+    },
+    {
+      "prompt": "Les résidents doivent réparer eux-mêmes une machine en panne.",
+      "justification": "R02 : vérifier une consigne explicite du paragraphe c, qui contredit la proposition.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "n’essayez pas de la réparer vous-même"
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Quel est l’objectif principal de ce texte ?",
+      "justification": "R01 : dégager le message global d’un guide pratique à partir de l’ensemble des instructions.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Présenter les horaires du gardien de l’immeuble"
+        },
+        {
+          "ref": "b",
+          "text": "Expliquer comment utiliser la buanderie commune"
+        },
+        {
+          "ref": "c",
+          "text": "Décrire les avantages d’une nouvelle machine à laver"
+        },
+        {
+          "ref": "d",
+          "text": "Raconter une panne survenue dans l’immeuble"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Voici la buanderie commune de l’immeuble"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Pourquoi Henri hésite-t-il avant d’accepter la proposition de Léa ?",
+      "justification": "R02 : repérer la raison explicitement donnée dans le paragraphe b.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Parce qu’il doit arroser ses tomates"
+        },
+        {
+          "ref": "b",
+          "text": "Parce qu’il se sent fatigué"
+        },
+        {
+          "ref": "c",
+          "text": "Parce qu’il n’aime pas le vélo"
+        },
+        {
+          "ref": "d",
+          "text": "Parce qu’il attend des invités"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "car il se sentait fatigué"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Henri envisage de modifier légèrement ses habitudes à l’avenir.",
+      "justification": "R04 : inférer un changement futur à partir de la conclusion du paragraphe d.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "ses habitudes pouvaient changer sans perdre leur charme"
+            },
+            {
+              "paragraph": "d",
+              "text": "il inviterait aussi Léa plus souvent"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "À quoi renvoie l’expression « Cette promenade » dans le paragraphe d ?",
+      "justification": "R06 : résoudre une référence anaphorique distante reliant la conclusion à la proposition du paragraphe b.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "une longue promenade à vélo jusqu’au lac"
+        },
+        {
+          "ref": "b",
+          "text": "un pique-nique près de l’eau"
+        },
+        {
+          "ref": "c",
+          "text": "une visite chez sa petite-fille"
+        },
+        {
+          "ref": "d",
+          "text": "un moment de calme le matin"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "d",
+        "text": "Cette promenade"
+      },
+      "referent": {
+        "paragraph": "b",
+        "text": "une longue promenade à vélo jusqu’au lac"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "d",
+          "text": "Cette promenade lui avait ouvert une nouvelle façon de profiter de son temps libre"
+        }
+      ],
+      "slot": "q-b-3",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "Que signifie « épuisé » dans le texte ? Répondez par l’extrait qui explique ce mot.",
+      "justification": "R03 : utiliser la reformulation explicite « c’est-à-dire » pour déterminer le sens en contexte.",
+      "answer": [
+        "complètement vidé"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "épuisé, c’est-à-dire complètement vidé"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SHORT_ANSWER"
+    }
+  ],
+  "rationale": "Passage A A2 : guide pratique sur les installations partagées, phrases concrètes et référence simple. Passage B B1 : récit bref sur un changement quotidien, avec inférence locale et référence distante. Chaque question utilise un ancrage exact unique dans son paragraphe nommé, sans dépendance entre items."
+}

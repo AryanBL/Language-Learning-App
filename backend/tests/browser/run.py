@@ -18,14 +18,13 @@ from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
 from app.assessment import provider
-from app.assessment.text_ai.configuration import Overrides
 from app.assessment.writing import evaluation as writing_evaluation
 from app.assessment.writing import fixtures as writing_fixtures
 from app.assessment.writing.skill import AI_OPERATIONS
 from app.assessment.writing.skill import bundle as writing_bundle
+from app.assessment.writing.text_ai.configuration import Overrides
 from app.auth import service as auth
 from app.config import Settings, get_settings
-from app.main import app
 from app.migrate import migrate
 from app.profiles import service as profiles
 from app.profiles.schemas import ProfileCreate
@@ -37,6 +36,7 @@ def server():
     for model in (Settings, Overrides):
         model.model_config["env_file"] = None
     get_settings.cache_clear()
+    from app.main import app
     original = provider.request
     fail_once = True
 
@@ -82,8 +82,40 @@ def server():
         )
 
 
+def seed_reading(db):
+    sys.path.insert(0, str(ROOT / "backend" / "tests"))
+    from reading_fixtures import stock
+
+    from app.assessment.reading import bank
+    from app.assessment.reading.skill import select_allocations
+
+    def choose(blueprint, **_):
+        allocation = select_allocations(blueprint)
+        if blueprint.id == "screening":
+            allocation[1].families = [
+                "MATCHING_HEADINGS",
+                "TRUE_FALSE_NOT_GIVEN",
+                "SHORT_ANSWER",
+                "MULTIPLE_CHOICE",
+            ]
+            allocation[0].families = [
+                "MULTIPLE_CHOICE",
+                "TRUE_FALSE_NOT_GIVEN",
+                "SHORT_ANSWER",
+                "REFERENCE_IDENTIFICATION",
+            ]
+        return allocation
+
+    with patch.object(bank, "select_allocations", choose):
+        stock(db, "fr", "screening", 71)
+    for seed in (30, 42, 91):
+        stock(db, "fr", "A1", seed)
+
+
 def main():
     configured = os.getenv("BROWSER_WORKFLOWS")
+    if not configured and os.getenv("BROWSER_READING_V2") == "1":
+        configured = "reading.cjs"
     journeys = (
         [(configured, os.getenv("BROWSER_WRITING_V2") == "1")] if configured else
         [("workflow.cjs,three_skill.cjs", False), ("writing_v2.cjs", True)]
@@ -109,6 +141,11 @@ def run(workdir, scripts, writing):
         "NEXT_PUBLIC_API_URL": f"http://localhost:{api_port}",
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
+        "AI_DEFAULT_PROVIDER": "fixture",
+        "AUDIO_PROVIDER": "fixture",
+        "READING_DIAGNOSTIC_V2_ENABLED": "true"
+        if os.getenv("BROWSER_READING_V2") == "1"
+        else "false",
         "APP_ENVIRONMENT": "test",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
@@ -140,6 +177,8 @@ def run(workdir, scripts, writing):
                         owner,
                         ProfileCreate(learning_language=language, support_language=support),
                     )
+                if os.getenv("BROWSER_READING_V2") == "1":
+                    seed_reading(db)
             processes.append(
                 subprocess.Popen(
                     [sys.executable, __file__, "serve"], env=env, start_new_session=True

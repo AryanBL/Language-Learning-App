@@ -1,0 +1,230 @@
+{
+  "label": "Provisional reading estimate",
+  "status": "supported",
+  "level": "C2",
+  "modules": [
+    {
+      "stage": 1,
+      "band": null,
+      "passage_bands": [
+        "A2",
+        "B1"
+      ],
+      "passage_scores": [
+        4,
+        3
+      ],
+      "passage_answered": [
+        4,
+        4
+      ],
+      "total_correct": 7,
+      "classification": "screening",
+      "supported": false,
+      "competencies_sampled": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "competencies_correct": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "competency_groups_supported": [],
+      "competency_groups_not_supported": []
+    },
+    {
+      "stage": 2,
+      "band": "B2",
+      "passage_bands": [
+        "B2",
+        "B2"
+      ],
+      "passage_scores": [
+        4,
+        4
+      ],
+      "passage_answered": [
+        4,
+        4
+      ],
+      "total_correct": 8,
+      "classification": "strong",
+      "supported": true,
+      "competencies_sampled": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "competencies_correct": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "competency_groups_supported": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "competency_groups_not_supported": []
+    },
+    {
+      "stage": 3,
+      "band": "C1",
+      "passage_bands": [
+        "C1",
+        "C1"
+      ],
+      "passage_scores": [
+        4,
+        4
+      ],
+      "passage_answered": [
+        4,
+        4
+      ],
+      "total_correct": 8,
+      "classification": "strong",
+      "supported": true,
+      "competencies_sampled": [
+        "R02",
+        "R04",
+        "R05",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "competencies_correct": [
+        "R02",
+        "R04",
+        "R05",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "competency_groups_supported": [
+        [
+          "R04"
+        ],
+        [
+          "R05"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R09"
+        ]
+      ],
+      "competency_groups_not_supported": []
+    },
+    {
+      "stage": 4,
+      "band": "C2",
+      "passage_bands": [
+        "C2",
+        "C2"
+      ],
+      "passage_scores": [
+        4,
+        4
+      ],
+      "passage_answered": [
+        4,
+        4
+      ],
+      "total_correct": 8,
+      "classification": "strong",
+      "supported": true,
+      "competencies_sampled": [
+        "R02",
+        "R04",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "competencies_correct": [
+        "R02",
+        "R04",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "competency_groups_supported": [
+        [
+          "R04"
+        ],
+        [
+          "R05",
+          "R06"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R09"
+        ]
+      ],
+      "competency_groups_not_supported": []
+    }
+  ],
+  "reasons": [],
+  "limitation": "This provisional CEFR-informed reading estimate reflects the passages and competencies sampled. The provisional cutoffs and modules require learner calibration.",
+  "routing_policy": "reading-routing-2",
+  "scoring_policy": "reading-objective-1",
+  "assessment_versions": {
+    "rubric_version": "reading-module-1",
+    "skill_version": "1.1.0",
+    "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+    "blueprint_version": "1.0.0",
+    "blueprint_hashes": {
+      "A1": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+      "A2": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+      "B1": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+      "B2": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+      "C1": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+      "C2": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+      "screening": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "1.0.0",
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1"
+  },
+  "fixture": false
+}

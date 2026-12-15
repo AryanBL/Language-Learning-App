@@ -1,0 +1,888 @@
+{
+  "attempt_id": "d287b7c4-4e57-46aa-b810-b374d6fff500",
+  "state": "generating",
+  "stage": 2,
+  "blueprint": "B2",
+  "reason": "screening",
+  "language": "en",
+  "configuration": {
+    "language": "en",
+    "blueprints": {
+      "A1": {
+        "definition": {
+          "id": "A1",
+          "version": "1.0.0",
+          "target_band": "A1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A1",
+              "count": 2,
+              "words": {
+                "max": 110,
+                "min": 60,
+                "target": 85
+              },
+              "complexity": "High-frequency words, concrete events, short clauses and explicit links. Any reference has a nearby, clear antecedent.",
+              "allowed_topics": [
+                "daily routines",
+                "meeting arrangements",
+                "familiar places"
+              ],
+              "genre_purposes": {
+                "notice": "orientation",
+                "short_narrative": "leisure",
+                "personal_message": "correspondence",
+                "simple_directions": "instructions"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 2,
+                "SENTENCE_COMPLETION": 2
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01"
+            ],
+            [
+              "R02"
+            ],
+            [
+              "R03"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "8b7f532b95f612fe6bf9a5432b5de0924ed0a26da2c16a9c38651fedaf74d5d1",
+          "review": "a56e83af566e32d9f3efb67b0bd5e76216f7ca2291722fa5de0e0734ae79fbd6",
+          "generate": "b32166ddff55b1d33aa3ed60b10080e1e39d1bc0390dfd8e77015843664c7704"
+        }
+      },
+      "A2": {
+        "definition": {
+          "id": "A2",
+          "version": "1.0.0",
+          "target_band": "A2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A2",
+              "count": 2,
+              "words": {
+                "max": 180,
+                "min": 100,
+                "target": 140
+              },
+              "complexity": "Familiar concrete settings, common time and cause markers, short connected paragraphs and simple cohesion.",
+              "allowed_topics": [
+                "community facilities",
+                "everyday activities",
+                "appointments and plans"
+              ],
+              "genre_purposes": {
+                "service_notice": "orientation",
+                "practical_guide": "instructions",
+                "short_narrative": "leisure",
+                "personal_message": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01"
+            ],
+            [
+              "R02"
+            ],
+            [
+              "R03"
+            ],
+            [
+              "R05",
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "dc5e0e6c68bbaf73d4c59e43a6bec163338875d399390253eeda24e8d626d637",
+          "review": "9b6655e3f6d25b22f96f5d6f8b456cbac11e5518d600a1d476ab39af8e6a60c7",
+          "generate": "0cb860675a1795b1880e3d5518b8e8157ed94c6fa5fd160274c0f9e3e87e8688"
+        }
+      },
+      "B1": {
+        "definition": {
+          "id": "B1",
+          "version": "1.0.0",
+          "target_band": "B1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "B1",
+              "count": 2,
+              "words": {
+                "max": 300,
+                "min": 180,
+                "target": 230
+              },
+              "complexity": "Connected paragraphs and some subordination. Let readers infer a consequence or motive from a few clear clues and follow simple discourse shifts.",
+              "allowed_topics": [
+                "shared spaces",
+                "community projects",
+                "everyday problem solving"
+              ],
+              "genre_purposes": {
+                "email": "correspondence",
+                "public_guide": "instructions",
+                "community_news": "information_and_argument",
+                "short_narrative": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01",
+              "R02"
+            ],
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "90e3e813bb88a13652241ed5ab7d9721ccc6e889b2e0295b551bd3a1812c3e9f",
+          "review": "96d31e496f43cdd5e905bec0c49a6f2964756695707fb2b729441405b9d30315",
+          "generate": "891925f2983e5b6fb7142beb4512133e5f933cb1533880642af0eeaa6aa740f6"
+        }
+      },
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "1.0.0",
+          "target_band": "B2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "B2",
+              "count": 2,
+              "words": {
+                "max": 400,
+                "min": 250,
+                "target": 320
+              },
+              "complexity": "Varied syntax, a mix of explicit and implicit relations, qualified claims and contrasting viewpoints. Define unfamiliar concepts in context.",
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "genre_purposes": {
+                "feature_article": "information_and_argument",
+                "opinion_article": "information_and_argument",
+                "reflective_narrative": "leisure",
+                "formal_correspondence": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "8603ff41d4d5a52ca0e0b14c7d01137167aa4e265154104253d3b566fde53c2e",
+          "review": "bbb3f4ae7acde8f1ec71187c02930e1a9f269baf4237f054e4d6659250e23d02",
+          "generate": "bd0a2720dd96c23e44cd1c2b7bea32e54056d10695d90f8fec22e1adefad8750"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "1.0.0",
+          "target_band": "C1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "C1",
+              "count": 2,
+              "words": {
+                "max": 520,
+                "min": 320,
+                "target": 410
+              },
+              "complexity": "Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions.",
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "genre_purposes": {
+                "criticism": "information_and_argument",
+                "literary_sketch": "leisure",
+                "analytical_essay": "information_and_argument",
+                "formal_correspondence": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "374c9f44bc448f253c84d94ec3fcc8cd381768eae1db1e4e43498df4b63264e6",
+          "review": "e557fc59f227c2871b654c107b460c7eab8066f809f7f3ea8e976a5e47462c8f",
+          "generate": "26cdb9eaef16935dc2e10fe0aa9f1b8d11d9a2ddbb4591b2ce519bec37514b5d"
+        }
+      },
+      "C2": {
+        "definition": {
+          "id": "C2",
+          "version": "1.0.0",
+          "target_band": "C2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "C2",
+              "count": 2,
+              "words": {
+                "max": 600,
+                "min": 380,
+                "target": 480
+              },
+              "complexity": "Dense, layered discourse with shifts in register or perspective and subtle rhetorical effects. Use abstraction, ambiguity of tone and distant evidence while keeping the keyed reading uniquely defensible.",
+              "allowed_topics": [
+                "memory and interpretation",
+                "public narratives",
+                "design and social values"
+              ],
+              "genre_purposes": {
+                "literary_essay": "leisure",
+                "critical_review": "information_and_argument",
+                "analytical_essay": "information_and_argument",
+                "satirical_sketch": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05",
+              "R06"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "be609472906974bd07ba821ba332f3855fd6d48212ddad1faa998a3543770eae",
+          "review": "06d011a7b041e0de5ceebbd0dcea50314756f93b485db425af25c2c1c080a8d6",
+          "generate": "51a50a082c8394933122b93e85f75a2d602f63fc214e67ccf93f54c4c4d22366"
+        }
+      },
+      "screening": {
+        "definition": {
+          "id": "screening",
+          "version": "1.0.0",
+          "target_band": null,
+          "intended_use": "routing evidence only",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A2",
+              "count": 1,
+              "words": {
+                "max": 120,
+                "min": 80,
+                "target": 100
+              },
+              "complexity": "Concrete facts, familiar connected sentences and a simple reference or discourse link.",
+              "allowed_topics": [
+                "daily arrangements",
+                "shared facilities"
+              ],
+              "genre_purposes": {
+                "service_notice": "orientation",
+                "practical_guide": "instructions",
+                "personal_message": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 2,
+                "SENTENCE_COMPLETION": 2
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 1,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 1,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            },
+            {
+              "band": "B1",
+              "count": 1,
+              "words": {
+                "max": 175,
+                "min": 130,
+                "target": 155
+              },
+              "complexity": "Short coherent discourse with a supported local inference and basic paragraph connections.",
+              "allowed_topics": [
+                "community activities",
+                "everyday changes"
+              ],
+              "genre_purposes": {
+                "email": "correspondence",
+                "community_news": "information_and_argument",
+                "short_narrative": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 1,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 1,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [
+            {
+              "band": "A2",
+              "competency_groups": [
+                [
+                  "R01",
+                  "R02"
+                ],
+                [
+                  "R03",
+                  "R05",
+                  "R06"
+                ]
+              ]
+            },
+            {
+              "band": "B1",
+              "competency_groups": [
+                [
+                  "R04"
+                ],
+                [
+                  "R05",
+                  "R06"
+                ]
+              ]
+            }
+          ],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "review": "9b4d7f958faec9dc55dd1869caec99fa6d9445b17533908285207c7046922f71",
+          "generate": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f"
+        }
+      }
+    },
+    "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+    "skill_version": "1.1.0",
+    "routing_policy": "reading-routing-2",
+    "rubric_version": "reading-module-1",
+    "scoring_policy": "reading-objective-1",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "source_manifest": {
+      "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+      "blueprints/A1.yaml": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+      "blueprints/A2.yaml": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+      "blueprints/B1.yaml": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+      "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+      "blueprints/C1.yaml": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+      "blueprints/C2.yaml": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+      "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+      "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+      "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+      "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+      "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+      "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+      "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+      "examples/valid/b1-en-public.json": "7e3abac0b239ee6ffd6f4cec485b436f4ee339eb647acdd75b21a9553b975fb8",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+      "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+      "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+    },
+    "blueprint_hashes": {
+      "A1": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+      "A2": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+      "B1": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+      "B2": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+      "C1": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+      "C2": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+      "screening": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be"
+    },
+    "snapshot_version": 1,
+    "blueprint_version": "1.0.0",
+    "competency_version": "1.0.0",
+    "output_contract_version": "1.0.0"
+  },
+  "deliveries": [
+    {
+      "id": "e071dd64-29ca-43a6-afd6-0cefe5ca15c1",
+      "stage": 1,
+      "module_id": "158bdad8-594a-4c92-a1f4-d1889a3ff70c",
+      "blueprint_id": "screening",
+      "routing_reason": "initial_screening",
+      "submitted_at": "2026-12-14 21:21:08.138596+00:00",
+      "voided_at": null,
+      "void_reason": null,
+      "responses": {
+        "unit-2df050488c54a5045fbddc31c1b7a78b": {
+          "answer": "option-87cd669d31556a4e61ba25952b7c1e97",
+          "status": "answered"
+        },
+        "unit-529cfa435fd00eca52035864608493c2": {
+          "answer": "option-2849ddbc7b31d131d8ae613992b12a97",
+          "status": "answered"
+        },
+        "unit-5e62abee32791b4661b7071808ca408b": {
+          "answer": "option-855b6778f3fd5f5ec7eef75633481293",
+          "status": "answered"
+        },
+        "unit-9f676b4914f34d654e07d33e97ddbf7b": {
+          "answer": "FALSE",
+          "status": "answered"
+        },
+        "unit-a5e34e663eac762e0f0af42f8a58018f": {
+          "answer": "the filter",
+          "status": "answered"
+        },
+        "unit-d4a9e6866d897dd9fd36982333a81824": {
+          "answer": "option-e04988e3af76f4f1bbe1255665c4a196",
+          "status": "answered"
+        },
+        "unit-e98b9bb51191a373ee3697ca983f4d73": {
+          "answer": "option-6b59bf579f38879e0de0b3ed63907422",
+          "status": "answered"
+        },
+        "unit-f86276c6e755351e28a83830fbf5b441": {
+          "answer": "the soil",
+          "status": "answered"
+        }
+      },
+      "scores": {
+        "unit-2df050488c54a5045fbddc31c1b7a78b": "answered_correctly",
+        "unit-529cfa435fd00eca52035864608493c2": "answered_correctly",
+        "unit-5e62abee32791b4661b7071808ca408b": "answered_correctly",
+        "unit-9f676b4914f34d654e07d33e97ddbf7b": "answered_correctly",
+        "unit-a5e34e663eac762e0f0af42f8a58018f": "answered_correctly",
+        "unit-d4a9e6866d897dd9fd36982333a81824": "answered_correctly",
+        "unit-e98b9bb51191a373ee3697ca983f4d73": "answered_correctly",
+        "unit-f86276c6e755351e28a83830fbf5b441": "answered_correctly"
+      },
+      "evidence": {
+        "band": null,
+        "stage": 1,
+        "supported": false,
+        "passage_bands": [
+          "A2",
+          "B1"
+        ],
+        "total_correct": 8,
+        "classification": "screening",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R01",
+          "R02",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competencies_sampled": [
+          "R01",
+          "R02",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competency_groups_supported": [],
+        "competency_groups_not_supported": []
+      },
+      "next_blueprint": "B2",
+      "next_reason": "screening"
+    }
+  ],
+  "result": null
+}

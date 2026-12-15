@@ -1,0 +1,326 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.02273627700014913,
+  "body": {
+    "id": "e2979670-ec30-4f97-9f08-b9fe4e74774e",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-15T05:36:18.759876Z",
+    "archived_at": null,
+    "reading": {
+      "stage": 1,
+      "state": "in_progress",
+      "completed_units": 0,
+      "max_units": 32,
+      "delivery_id": "c4c51abe-c0d8-4fef-aee3-e10f4853e4e6",
+      "module": {
+        "language": "en",
+        "target_band": null,
+        "blueprint_id": "screening",
+        "blueprint_version": "1.0.0",
+        "passages": [
+          {
+            "id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+            "ordinal": 1,
+            "target_band": "A2",
+            "genre": "practical_guide",
+            "topic": "daily arrangements",
+            "reading_purpose": "instructions",
+            "title": "Community Laundry Room",
+            "word_count": 110,
+            "paragraphs": [
+              {
+                "id": "para-156f2a398b72e73c624cf81456aacf4c",
+                "text": "Welcome to the community laundry room. It is open every day from 7 in the morning until 9 in the evening. Please bring your own soap and put dirty clothes in the baskets by the door."
+              },
+              {
+                "id": "para-782bd667386a74ac3e3f033fe676c90a",
+                "text": "When you finish, clean the machines and leave the room tidy. If a machine does not work, tell the desk staff and write the number on the sheet. Do not leave clothes in the machine for more than ten minutes after it stops."
+              },
+              {
+                "id": "para-e5a3a320562704448b2c249b0185482d",
+                "text": "On Fridays, the room closes early at 5 in the evening for cleaning. Please take all your clothes home before this time. Thank you for helping everyone share the room fairly."
+              }
+            ]
+          },
+          {
+            "id": "passage-2f988609156833706695b90036cfac71",
+            "ordinal": 2,
+            "target_band": "B1",
+            "genre": "short_narrative",
+            "topic": "community activities",
+            "reading_purpose": "leisure",
+            "title": "The Saturday Walking Group",
+            "word_count": 164,
+            "paragraphs": [
+              {
+                "id": "para-d972906c3077cfb1a1bf8b838029020b",
+                "text": "Mara moved to a small town in spring and joined the Saturday walking group to meet neighbours. The first walk was slow and friendly. Older members showed her the library, the bakery, and a narrow path behind the market where flowers grew."
+              },
+              {
+                "id": "para-a456fc7cdeefde6a78e619e58bfa9b4c",
+                "text": "After a few weeks, Mara noticed that Mr Ellis, who usually carried the map, had stopped coming. She learned he was recovering at home after a fall. The group decided to visit him together, bringing soup and photographs from their walks."
+              },
+              {
+                "id": "para-2b1ea38e93643e2e60a1b807a38390c1",
+                "text": "Mr Ellis smiled when they arrived and showed them his garden through the window. He told stories about the town's history, and Mara wrote down names of old streets. Everyone agreed the walks were about friendship as much as exercise."
+              },
+              {
+                "id": "para-f45f666e546f0c0779f525d5d7d2f449",
+                "text": "In the following months, the group added a short visit to Mr Ellis before each walk. New members soon understood the tradition, and the route felt warmer, even on cold mornings. Mara had found a community that looked after its own."
+              }
+            ]
+          }
+        ],
+        "scoring_units": [
+          {
+            "id": "unit-e9a72831290d775fa07ca4e6866e445b",
+            "passage_id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The laundry room is open until 9 in the evening every day.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-c853d0729f13c03b446817108022411f",
+            "passage_id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "Users may leave clothes in a machine until the next user arrives.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-6f2888468fad12f9583b682daaeac4ca",
+            "passage_id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "On Fridays, the room closes early at ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 2
+            }
+          },
+          {
+            "id": "unit-2b92c7e3332e8ef7e3178f34c8319251",
+            "passage_id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+            "target_band": "A2",
+            "competency": "R06",
+            "prompt": "What does 'it' refer to in paragraph b?",
+            "family": "REFERENCE_IDENTIFICATION",
+            "response": {
+              "options": [
+                {
+                  "id": "option-f2dc797ca1b7be64d968ca6c078d69aa",
+                  "text": "a machine"
+                },
+                {
+                  "id": "option-c199e6fb3f0344a8edff74ca2b383bf2",
+                  "text": "the desk staff"
+                },
+                {
+                  "id": "option-1517f58e7b399881374679803efa790a",
+                  "text": "the sheet"
+                },
+                {
+                  "id": "option-8738de5dedf2e14d85c6f3783ca5fad1",
+                  "text": "the room"
+                }
+              ],
+              "expression": {
+                "id": "expression-31d56c8434531fb0cb8bf06b228162ae",
+                "passage_id": "passage-e8b66f9a1d5ac32d9059c66173d78ca7",
+                "paragraph_id": "para-782bd667386a74ac3e3f033fe676c90a",
+                "start": 212,
+                "end": 214,
+                "text": "it"
+              }
+            }
+          },
+          {
+            "id": "unit-02e14aaefdc115494f708d5163039096",
+            "passage_id": "passage-2f988609156833706695b90036cfac71",
+            "target_band": "B1",
+            "competency": "R03",
+            "prompt": "What does 'recovering' mean in paragraph b?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-b94cbabb171fd895ea4b13ea0912e9fc",
+                  "text": "getting better after an injury"
+                },
+                {
+                  "id": "option-fa29bebfd1f8ae3107a60c86a089eb9a",
+                  "text": "learning about new streets"
+                },
+                {
+                  "id": "option-88ff3b67813b7bcc7a01065e1bf467dd",
+                  "text": "carrying a map for a group"
+                },
+                {
+                  "id": "option-74640dbffcb827df21d54e2a4deb736a",
+                  "text": "bringing food to a neighbour"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-d819e48f36aad9dfb27a4b13934101be",
+            "passage_id": "passage-2f988609156833706695b90036cfac71",
+            "target_band": "B1",
+            "competency": "R04",
+            "prompt": "What can be inferred about why the group brought photographs when they visited Mr Ellis?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-52dab90e520f616098ff5abb3542f5c5",
+                  "text": "to show Mr Ellis a new walking route"
+                },
+                {
+                  "id": "option-2ec09a7fcdb04995e3c884a791ffc69c",
+                  "text": "to help Mr Ellis feel included while he was away"
+                },
+                {
+                  "id": "option-5ca5ea01306e97d8b7a9c541b67cc92e",
+                  "text": "to ask Mr Ellis to carry the map again"
+                },
+                {
+                  "id": "option-d154b62fd50f75fbec45f5bd28f1a221",
+                  "text": "to record the history of the town"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-9e9162a94e16026d08bf39908e6153a8",
+            "passage_id": "passage-2f988609156833706695b90036cfac71",
+            "target_band": "B1",
+            "competency": "R05",
+            "prompt": "Which heading best describes paragraph c? Headings may be used more than once.",
+            "family": "MATCHING_HEADINGS",
+            "response": {
+              "group_id": "group-d5c815dfb1670400dd10df81f6fcb276",
+              "paragraph_id": "para-2b1ea38e93643e2e60a1b807a38390c1"
+            }
+          },
+          {
+            "id": "unit-dfe7aec87d8b71ce17727087c9f102f7",
+            "passage_id": "passage-2f988609156833706695b90036cfac71",
+            "target_band": "B1",
+            "competency": "R02",
+            "prompt": "Where did the flowers grow?",
+            "family": "SHORT_ANSWER",
+            "response": {
+              "max_words": 3
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-d5c815dfb1670400dd10df81f6fcb276",
+            "passage_id": "passage-2f988609156833706695b90036cfac71",
+            "reuse_headings": true,
+            "options": [
+              {
+                "id": "option-cc532fd024b207c79d7bf0a9f16b3c15",
+                "text": "A new neighbour joins the group"
+              },
+              {
+                "id": "option-d076eeb40fdfc67341e4a9a360dd0a3a",
+                "text": "A walk through familiar places"
+              },
+              {
+                "id": "option-c4b9bfbccce98814c654e4a4a201cd6e",
+                "text": "Stories shared during a visit"
+              },
+              {
+                "id": "option-7a25fea5814e76bd8984133c85a608a0",
+                "text": "A new routine for the group"
+              },
+              {
+                "id": "option-eb8530a3ea67b382d7300e1638d8eb3e",
+                "text": "Preparing for a long race"
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "profile_id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "9d6539bc1725",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.assign_reading_stage",
+    "assessment.reading.stages.assign",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._pick",
+    "reading.assign.persist_delivery",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "main.response:200"
+  ]
+}

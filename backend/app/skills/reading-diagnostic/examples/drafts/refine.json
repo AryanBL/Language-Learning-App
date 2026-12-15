@@ -1,0 +1,4 @@
+[
+  {"type":"defect","example":{"stage":"reference_resolution","code":"excerpt_ambiguous","entity":"q-b-1","expected":"Expand the exact excerpt until it has one match."}},
+  {"type":"question","example":{"slot":"q-b-1","family":"TRUE_FALSE_NOT_GIVEN","prompt":"The office opens before sunrise.","judgment":{"answer":"FALSE","evidence":{"kind":"text","anchors":[{"paragraph":"a","text":"opens just after sunrise"}]}},"justification":"The passage explicitly places opening after sunrise."}}
+]

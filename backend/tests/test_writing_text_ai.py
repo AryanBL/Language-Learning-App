@@ -6,15 +6,15 @@ import httpx
 import pytest
 import yaml
 
-from app.assessment.text_ai import transport
-from app.assessment.text_ai.configuration import (
+from app.assessment.writing import ai
+from app.assessment.writing.skill import ROOT, SkillError, bundle, resolve
+from app.assessment.writing.text_ai import transport
+from app.assessment.writing.text_ai.configuration import (
     ConfigurationError,
     Operation,
     bind,
     resolve_operation,
 )
-from app.assessment.writing import ai
-from app.assessment.writing.skill import ROOT, SkillError, bundle, resolve
 from app.config import get_settings
 
 
@@ -42,6 +42,17 @@ def configure(monkeypatch):
     get_settings.cache_clear()
 
 
+def test_offline_default_ignores_live_model_and_reasoning_settings(configure):
+    settings = configure(
+        AI_DEFAULT_PROVIDER="fixture",
+        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        WRITING_EVALUATION_REASONING_EFFORT="low",
+    )
+    op = resolve_operation(settings, "evaluate")
+    assert op.model == "writing-fixture-1"
+    assert op.reasoning_effort is None and bind(settings, op) is None
+
+
 def test_kilo_anonymous_access_is_limited_to_the_free_model_and_gateway(configure):
     settings = configure(
         AI_DEFAULT_PROVIDER="custom",
@@ -60,15 +71,16 @@ def test_kilo_anonymous_access_is_limited_to_the_free_model_and_gateway(configur
         bind(other, resolve_operation(other, "review"))
 
 
-def test_openrouter_free_model_keeps_privacy_and_model_on_failover(configure):
+@pytest.mark.parametrize("model", ["meta/muse-ember-1.1:free", "z-ai/glm-5.3:free"])
+def test_openrouter_free_model_keeps_privacy_and_model_on_failover(configure, model):
     settings = configure(
         AI_DEFAULT_PROVIDER="openrouter",
-        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        AI_DEFAULT_MODEL=model,
         WRITING_EVALUATION_REASONING_EFFORT="low",
     )
     op = resolve_operation(settings, "evaluate")
     body = transport.request_body(op, [], "evaluate", {})
-    assert body["model"] == "meta/muse-ember-1.1:free"
+    assert body["model"] == model
     assert body["provider"] == {
         "require_parameters": True,
         "allow_fallbacks": True,

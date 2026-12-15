@@ -1,0 +1,153 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-2",
+        "q-a-3"
+      ],
+      "dimension": "competency",
+      "reason": "Labelled R01 gist, but both require locating explicit detail, i.e. R02. The proposition in q-a-2 is stated verbatim in paragraph a and q-a-3 is contradicted by an explicit time in paragraph b; neither requires overall meaning."
+    },
+    {
+      "affected": [
+        "q-a-4",
+        "q-b-3",
+        "q-b-4"
+      ],
+      "dimension": "competency",
+      "reason": "Labelled R05 text organization, but all three require locating an explicit detail, i.e. R02. None asks about function, order or relationship of discourse parts."
+    },
+    {
+      "affected": [
+        "passage-a",
+        "passage-b"
+      ],
+      "dimension": "competency",
+      "reason": "As labelled, coverage does not meet the blueprint groups: passage-a has no R03/R05/R06 item apart from the mislabelled R05 q-a-4, and passage-b has no R06 item. Relabelling the explicit-detail items to R02 would leave the R05/R06 groups uncovered."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": false,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "I am writing about Saturday"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "TRUE",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "In the morning, I will go to the market with Mum"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "FALSE",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "my cousin arrives at two o'clock"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "football boots",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "bring your football boots"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "our neighbourhood has changed a lot this year"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "I miss the old library sometimes, but the centre feels lively and welcoming"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2"
+    },
+    {
+      "answer": "mornings",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "runs a repair café on Saturday mornings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "walk to work",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "I walk to work when the weather is fine"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Notice to residents: The shared laundry room will close early on Friday for cleaning. It will open again at 8 a.m. on Saturday. Please take your clothes from the machines before 6 p.m. on Friday."
+        },
+        {
+          "ref": "b",
+          "text": "The notice board in the hall will show the new times for next week. If you need the room on Friday evening, please use the laundry on Mill Road instead. Thank you for keeping the room clean and quiet for everyone in the building. Please do not leave baskets in the doorway or on the stairs."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared Laundry Room Notice"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The old car park behind Elm Street will soon become a community garden. For years, the empty plot was used only for parking a few cars. Now, local families will grow vegetables there, and children from the nearby school will help plant flowers along the fence. The council says it will make the street greener."
+        },
+        {
+          "ref": "b",
+          "text": "Some residents welcome the change because the area was often untidy and noisy at night. Others worry that losing parking spaces will make shopping harder for older people. At a recent meeting, neighbours suggested a small parking area at the far end of the site. The council promised to think about this idea."
+        },
+        {
+          "ref": "c",
+          "text": "If the plan goes ahead, the first vegetables could be ready by late summer. Volunteers will meet every Saturday morning to water the plants and share tools. The garden will also have benches where neighbours can sit together. It may become a place that brings the whole street closer."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "A New Community Garden for Elm Street"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The shared laundry room will close early on Friday for cleaning"
+          },
+          {
+            "paragraph": "b",
+            "text": "The notice board in the hall will show the new times for next week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The notice mainly informs residents about the changed opening times and related arrangements.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To tell residents about changed laundry room times"
+        },
+        {
+          "ref": "b",
+          "text": "To ask residents to clean the laundry room"
+        },
+        {
+          "ref": "c",
+          "text": "To advertise a laundry on Mill Road"
+        },
+        {
+          "ref": "d",
+          "text": "To invite residents to a building meeting"
+        }
+      ],
+      "prompt": "What is the main purpose of the notice?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "will close early on Friday for cleaning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The passage states that the room closes early on Friday for cleaning.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Because the machines need repair"
+        },
+        {
+          "ref": "b",
+          "text": "Because the room will be cleaned"
+        },
+        {
+          "ref": "c",
+          "text": "Because residents asked for shorter hours"
+        },
+        {
+          "ref": "d",
+          "text": "Because the room will open on Saturday"
+        }
+      ],
+      "prompt": "Why will the shared laundry room close early on Friday?",
+      "slot": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Please take your clothes from the machines before 6 p.m. on Friday"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The notice explicitly asks residents to take their clothes from the machines before 6 p.m. on Friday.",
+      "prompt": "Residents should take their clothes from the machines before 6 p.m. on Friday.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": "8 a.m.",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "It will open again at 8 a.m. on Saturday"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Placeholder replaced below.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "8 a.m."
+        },
+        {
+          "ref": "b",
+          "text": "6 p.m."
+        },
+        {
+          "ref": "c",
+          "text": "Friday evening"
+        },
+        {
+          "ref": "d",
+          "text": "next week"
+        }
+      ],
+      "prompt": "The shared laundry room will open again at ___ on Saturday.",
+      "slot": "q-a-4"
+    }
+  ],
+  "rationale": "Two independent passages with eight items following the supplied slots, families, competencies, word ranges and extractive limits."
+}

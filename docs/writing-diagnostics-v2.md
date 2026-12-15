@@ -55,7 +55,7 @@ A blind second rating runs on high uncertainty, flagged borderline or authentici
 
 ## Data migration and API
 
-[008_writing_diagnostics_v2.sql](../backend/migrations/008_writing_diagnostics_v2.sql) adds the attempts, bank, assignments/exposure, drafts, submissions, jobs, ratings, accepted sample decisions, competency evidence and reports tables. Composite ownership and lineage foreign keys, unique active standalone attempts, unique per-attempt assignments and submissions, exposure indexes, lease checks and immutable evidence/report triggers enforce the main lifecycle invariants. Legacy tables, earlier migration files and stored reports are kept intact. The browser continues to use the previous reading and listening engines, and a combined diagnostic always marks speaking unassessed.
+[011_writing_diagnostics_v2.sql](../backend/migrations/011_writing_diagnostics_v2.sql) adds the attempts, bank, assignments/exposure, drafts, submissions, jobs, ratings, accepted sample decisions, competency evidence and reports tables. Composite ownership and lineage foreign keys, unique active standalone attempts, unique per-attempt assignments and submissions, exposure indexes, lease checks and immutable evidence/report triggers enforce the main lifecycle invariants. Legacy tables, earlier migration files and stored reports are kept intact. The browser continues to use the previous reading and listening engines, and a combined diagnostic always marks speaking unassessed.
 
 The flag controls new attempts. In-progress combined groups use the writing engine selected at creation. Existing standalone legacy writing can resume when the flag is enabled, and existing Writing V2 can be read or recovered when the flag is disabled. Supported Writing V2 can contribute to the existing weakest-supported-skill placement and roadmap source. Below-A1, inconclusive, conflicted, failed and unfinished writing are distinct from supported evidence. Detailed combined feedback becomes available when the group closes.
 
@@ -98,7 +98,7 @@ python -m app.assessment.writing check
 python -m uvicorn app.main:app --reload
 ```
 
-With Compose, set the same flags in the local `.env`, recreate the API with `docker compose up -d --build api`, and seed using `docker compose exec api python -m app.assessment.writing seed`. Set `WRITING_DIAGNOSTIC_V2_ENABLED=false` and restart or recreate the API to stop new V2 enrollment. Keep migration 008 and its data when disabling the feature. Run the frontend from `frontend` with `npm run dev -- -H 127.0.0.1` and use the mail inbox and login described in the [README](../README.md).
+With Compose, set the same flags in the local `.env`, recreate the API with `docker compose up -d --build api`, and seed using `docker compose exec api python -m app.assessment.writing seed`. Set `WRITING_DIAGNOSTIC_V2_ENABLED=false` and restart or recreate the API to stop new V2 enrollment. Keep migration 011 and its data when disabling the feature. Run the frontend from `frontend` with `npm run dev -- -H 127.0.0.1` and use the mail inbox and login described in the [README](../README.md).
 
 ```bash
 # backend, using a disposable PostgreSQL schema-capable database URL
@@ -114,6 +114,8 @@ npm run build
 ```
 
 Set `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` and `AXE_SCRIPT` as described in the README, then run `PYTHONPATH=. python tests/browser/run.py` from `backend`. The runner launches a legacy journey on a flag-off database and a separate Writing V2 journey on a flag-on database. Use `BROWSER_ASSETS` to retain screenshots. For Writing V2 only, add `BROWSER_WORKFLOWS=writing_v2.cjs BROWSER_WRITING_V2=1`. The fixtures are synthetic and use no model credentials.
+
+For English-only standalone and combined browser journeys, set `BROWSER_WRITING_EN_ONLY=1` alongside the two Writing V2 options above.
 
 Operators can run `python -m app.assessment.writing failures`, `check --attempt "$ATTEMPT_ID"`, `retire "$REVISION_ID"` or `invalidate "$REVISION_ID"`. Before live use, verify reviewed inventory in each language across blueprints, complementary modes and replacement forms. No live calls are required for migration, fixture commands or CI.
 
@@ -166,14 +168,14 @@ settings. `WRITING_REPLENISH_ON_DEMAND` defaults to false. When enabled, a bank
 miss schedules a bounded live generation and independent review for that attempt's
 language, level and requested mode. The editor polls until a reviewed revision is
 assigned. A failed request returns to the manual retry/finish screen. The worker
-does not receive the learner's response for generation. Use a separate Compose
-project/volume for this branch because its migration history differs from reading.
+does not receive the learner's response for generation. Reading and writing now
+share the ordered migration history described below.
 
 Start with the root [.env.example](../.env.example). Keep the root `.env` server-side and out of Git. The API and its in-process writing worker read the same settings. Host runs read the file from the repository root and use process environment variables in preference to dotenv. Compose passes the file to the API service, with its container-specific database, SMTP and audio directory settings. After changing `.env`, recreate the API with `docker compose up -d --force-recreate api`. Use `--build` when deploying source changes.
 
 ### Environment precedence and reference
 
-Provider precedence is `WRITING_<OPERATION>_PROVIDER`, then `AI_DEFAULT_PROVIDER`, then `AI_PROVIDER`, then `openai`. Model precedence is the operation’s `MODEL`, its applicable OpenAI legacy alias, `AI_DEFAULT_MODEL` when the operation uses the default provider, then that provider’s `*_MODEL`. The two OpenAI legacy aliases are `WRITING_V2_REVIEW_MODEL` and `WRITING_V2_SECOND_MODEL`. The fixture provider defaults to `writing-fixture-1`. An operation switched to another provider uses that provider’s model or an explicit operation model. Blank optional values inherit.
+Provider precedence is `WRITING_<OPERATION>_PROVIDER`, then `AI_DEFAULT_PROVIDER`, then `AI_PROVIDER`, then `openai`. Model precedence is the operation’s `MODEL`, its applicable OpenAI legacy alias, `AI_DEFAULT_MODEL` when the operation uses the default provider, then that provider’s `*_MODEL`. The two OpenAI legacy aliases are `WRITING_V2_REVIEW_MODEL` and `WRITING_V2_SECOND_MODEL`. Operations inheriting the fixture provider use `writing-fixture-1` and ignore live inference settings. Explicit operation provider overrides still take precedence. Blank optional values inherit.
 
 | Global variable | Meaning |
 | --- | --- |
@@ -345,7 +347,7 @@ New attempts pin the effective settings of all seven operations, the adapter ver
 
 Version 1 snapshots from the original Writing V2 release keep their recorded OpenAI or fixture identity, model per operation, and shared limits. The known historical runtime implies the original OpenAI URL, key reference, strict output and transport behavior. No V2 configuration is retroactively written to these attempts. Keep a compatible deployment for historical runtimes the current worker cannot resolve. Completed reports do not change.
 
-The worker makes up to three durable claims per submission. The pinned per-operation limit applies per claim, and already accepted ratings are reused on later claims. Each provider exchange renews the lease to cover the request deadline and commit time. A forward-only [migration](../backend/migrations/009_writing_ai_usage.sql) records the start and result of each observed call. A process can die after the upstream accepted a call and before usage or the rating commits. Such a call is marked pending or interrupted if its result was unavailable, and a later claim can retry the missing stage. Provider billing cannot be made exactly-once by the local lease.
+The worker makes up to three durable claims per submission. The pinned per-operation limit applies per claim, and already accepted ratings are reused on later claims. Each provider exchange renews the lease to cover the request deadline and commit time. A forward-only [migration](../backend/migrations/012_writing_ai_usage.sql) records the start and result of each observed call. A process can die after the upstream accepted a call and before usage or the rating commits. Such a call is marked pending or interrupted if its result was unavailable, and a later claim can retry the missing stage. Provider billing cannot be made exactly-once by the local lease.
 
 Run these from `backend`. The first three commands work offline without PostgreSQL or live provider calls.
 
@@ -381,4 +383,4 @@ The [skill calibration plan](../backend/app/skills/writing-diagnostic/references
 
 Recruit qualified English and French raters. Double-rate a stratified sample blind to model outputs and learner history. Measure human–human and AI–human agreement by band and dimension, exact and adjacent band accuracy, disagreement patterns, and the share of inconclusive results. Evaluate task difficulty and comparability with linked or counterbalanced forms, and check test–retest behavior, subgroup fairness, accommodations, fatigue, completion rates, latency and cost. Hold out learners and task lineages during calibration. Report sample sizes and uncertainty in all comparisons. The task budget, coverage rules, second-rating rate, higher-band probes and conflict resolution are provisional. Software correctness and model agreement alone establish no psychometric validity.
 
-Reading V2 currently uses migration prefixes 008 and 009, which also appear on this branch. Before integration, reconcile the shared settings, provider facade, Compose and startup changes. This migrator rejects duplicate numbers and changed applied files. Preserve every deployed migration and its checksum. Resolve numbering before either migration ships together, or reconcile divergent deployed histories through a separately tested forward upgrade. Reconcile combined step discrimination and placement after both skill-specific APIs are present. Snapshot and manifest mechanics, operation records, exposure and bank primitives may be candidates for later consolidation. Review writing-specific evidence, open text, assessor blinding, adjudication and task effort before sharing any educational policy with reading.
+Reading V2 uses migrations 008–010. Writing V2 follows in 011–012. The migrator recognizes the original writing pilot's 008 and 009 after 007, verifies the SQL checksums, and renames their ledger entries while applying the missing reading migrations in one transaction. Other unexpected histories are rejected.

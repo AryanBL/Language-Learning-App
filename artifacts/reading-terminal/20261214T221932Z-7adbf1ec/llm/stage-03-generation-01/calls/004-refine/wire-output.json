@@ -1,0 +1,26 @@
+{
+  "questions": {
+    "q-a-3": {
+      "slot": "q-a-3",
+      "prompt": "Within what timeframe did the council announce the bridge would reopen?",
+      "justification": "R02 explicit detail: paragraph c states the council announced the bridge would reopen within days, before engineers had inspected the supports. The timeframe is a unique short extract.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "within days"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the bridge would reopen within days"
+          }
+        ]
+      }
+    }
+  }
+}

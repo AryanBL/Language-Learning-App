@@ -1,0 +1,554 @@
+[
+  {
+    "id": "32471681-8dcf-4c58-a517-bb161ec45ccd",
+    "status": "accepted",
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 6745,
+            "total_tokens": 12873,
+            "cost_currency": "USD",
+            "output_tokens": 6128,
+            "prompt_tokens": 6745,
+            "reasoning_tokens": 3263,
+            "completion_tokens": 6128,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 6745,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2865
+          },
+          "outcome": "returned",
+          "provider": "custom",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 58033,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "51a50a082c8394933122b93e85f75a2d602f63fc214e67ccf93f54c4c4d22366",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/C2.yaml": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Meta",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 57898,
+          "time_to_complete_ms": 58029,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 7296,
+            "total_tokens": 8983,
+            "cost_currency": "USD",
+            "output_tokens": 1687,
+            "prompt_tokens": 7296,
+            "reasoning_tokens": 1056,
+            "completion_tokens": 1687,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 7296,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 631
+          },
+          "defects": [
+            {
+              "code": "reference_target",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-4",
+              "expected": "Cite the public expression and the exact text of the chosen option.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "custom",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 28335,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "06d011a7b041e0de5ceebbd0dcea50314756f93b485db425af25c2c1c080a8d6",
+          "temperature": 0.2,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "reference_resolution",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/C2.yaml": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Meta",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 13515,
+          "validation_failure": "reference_target",
+          "time_to_complete_ms": 13538,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 7296,
+            "total_tokens": 8837,
+            "cost_currency": "USD",
+            "output_tokens": 1541,
+            "prompt_tokens": 7296,
+            "reasoning_tokens": 910,
+            "completion_tokens": 1541,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 7284,
+            "uncached_input_tokens": 12,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 631
+          },
+          "outcome": "returned",
+          "provider": "custom",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 26515,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "06d011a7b041e0de5ceebbd0dcea50314756f93b485db425af25c2c1c080a8d6",
+          "temperature": 0.2,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/C2.yaml": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Meta",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 11490,
+          "time_to_complete_ms": 11514,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "review": "passed",
+        "assembly": "passed",
+        "review_draft": "passed",
+        "generate_draft": "passed",
+        "bank_acceptance": "passed",
+        "duplicate_check": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "failed",
+        "educational_validation": "passed"
+      },
+      "fixture": false,
+      "outcome": "accepted",
+      "trace_id": "e11ea17d-ee1a-4eed-8978-dae1e5cca2ee",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 21337,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 30693,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 9356,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 5229,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "requests_attempted": 3,
+        "cached_input_tokens": {
+          "sum": 7284,
+          "observations": 3
+        },
+        "validation_failures": 1,
+        "uncached_input_tokens": {
+          "sum": 14053,
+          "observations": 3
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 4127,
+          "observations": 3
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R05",
+          "R06"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R09"
+        ]
+      ],
+      "content_operations": 3,
+      "request_budget_used": 3,
+      "trace_time_to_complete_ms": 113100
+    },
+    "duplicate_checks": {
+      "clusters": [],
+      "module_hash": "a3a048150e10fbe90ba8f94faf95605a31c218952c63b0e11b408944c7b3fb37",
+      "passage_hashes": [
+        "33917388c93d5a5828c8b849fa3afb7ba782ba924f737381324a23312287ede0",
+        "80ce862f186df8b1ca708c6eeb2253523336bd99030df9031edbc312d955798c"
+      ],
+      "semantic_status": "unavailable",
+      "compared_modules": 3
+    },
+    "blind_review": {
+      "units": [
+        {
+          "answer": "option-ec4d72403cdffd36d062290d98c9bb9e",
+          "unit_id": "unit-d2896f32c6dff92e6146dabc9ff9f6d7",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-198bc68f483b4d865c871f2c6f95c5a7",
+                "end": 209,
+                "text": "When my brother and I argue, I hear less a contest over facts than a negotiation over loyalty.",
+                "start": 115,
+                "passage_id": "passage-3b8667dfb86171a09c479ec1608b8ef6",
+                "paragraph_id": "para-9f815f4df4a1d3828620b9c53e1d8156"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "FALSE",
+          "unit_id": "unit-8bca4b2f9df5d5ffd51fef9e58193537",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-9b6a7bbe7a4ac9d3845a5b794d435119",
+                "end": 56,
+                "text": "To interpret memory, then, is not to accuse it of lying.",
+                "start": 0,
+                "passage_id": "passage-3b8667dfb86171a09c479ec1608b8ef6",
+                "paragraph_id": "para-2240006e420524a476f04cb47684fb12"
+              },
+              {
+                "id": "span-45a07b647161c358bef6910f86901006",
+                "end": 114,
+                "text": "I keep the photograph now, not because it settles anything, but because its disagreements have become instructive.",
+                "start": 0,
+                "passage_id": "passage-3b8667dfb86171a09c479ec1608b8ef6",
+                "paragraph_id": "para-9f815f4df4a1d3828620b9c53e1d8156"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "a broken gate",
+          "unit_id": "unit-f7a68b39d383f4edc54dc9f3840a629b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-67ff7898abdcaec04a9b75df7f24668d",
+                "end": 56,
+                "text": "My brother insists the argument began over a broken gate",
+                "start": 0,
+                "passage_id": "passage-3b8667dfb86171a09c479ec1608b8ef6",
+                "paragraph_id": "para-6321f383eb70684ff69a9f5252265951"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "face down",
+          "unit_id": "unit-c7bdee0f46fa817b276d855fe1b15839",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-fcb257dff97585af2c586c40a3811c4f",
+                "end": 78,
+                "text": "finally placed the photograph face down.",
+                "start": 38,
+                "passage_id": "passage-3b8667dfb86171a09c479ec1608b8ef6",
+                "paragraph_id": "para-daa05022b9da90c9960d5f50d415e2fa"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-fd6d3670c1fb882400cfed07badd3702",
+          "unit_id": "unit-364cb5699d331219a003dfb089e2a200",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-7d16987b42ac26445f9765fcba7de0c2",
+                "end": 315,
+                "text": "Where it succeeds, it shows that design can widen who counts as a public. Where it falters, it shows how easily welcome becomes conditional when security and efficiency are allowed to set the terms.",
+                "start": 117,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-0de0be3cce31d4e47bd3de03e26d7414"
+              },
+              {
+                "id": "span-fb6a9a1fe7a69fce5b28a1d2e10dc93e",
+                "end": 285,
+                "text": "The Meridian deserves praise for imagining a more generous public life, and criticism for imagining that generosity needs so much guarding.",
+                "start": 146,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-58cc8f78090dd6c6ca5f14f3d7158dbd"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "FALSE",
+          "unit_id": "unit-ecec3beae84750cf0b95271329bb64ce",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-8e9e288b8ce652ed35b1060e8d2d4f1e",
+                "end": 261,
+                "text": "Critics reply that protection has been designed as theatre: visible, metallic, and unavoidable, it teaches citizens to expect scrutiny as the condition of access.",
+                "start": 99,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-488ab1fa8e228d8c08c38653c96e68b4"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "near the centre",
+          "unit_id": "unit-0689efa43841ffd3712d0450c9eaa2bb",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-19c4d0eae2cdc975ba4afb3d525144c1",
+                "end": 196,
+                "text": "children are not exiled to a distant basement but placed, noisily and deliberately, near the centre.",
+                "start": 96,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-65850cf8701d93592a775e90186f466b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-73586f42aaf8276898a856498ab92eb9",
+          "unit_id": "unit-4a5acd74f298c0249c5efc7ba559fa08",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-12604984fe7f881e8dfccf31ec4d0cb1",
+                "end": 197,
+                "text": "it",
+                "start": 195,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-488ab1fa8e228d8c08c38653c96e68b4"
+              },
+              {
+                "id": "option-73586f42aaf8276898a856498ab92eb9",
+                "end": 31,
+                "text": "the turnstile",
+                "start": 18,
+                "passage_id": "passage-c59f1c524ceddf5fc9ea16129f084254",
+                "paragraph_id": "para-488ab1fa8e228d8c08c38653c96e68b4"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        }
+      ],
+      "quality": {
+        "cefr_plausible": true,
+        "competency_fit": true,
+        "fair_and_accessible": true,
+        "topic_and_genre_fit": true,
+        "passages_independent": true,
+        "distractors_plausible": true,
+        "free_of_cross_item_leakage": true,
+        "writing_burden_appropriate": true
+      },
+      "findings": [],
+      "contract_id": "reading-module-review",
+      "contract_version": "1.0.0"
+    }
+  }
+]

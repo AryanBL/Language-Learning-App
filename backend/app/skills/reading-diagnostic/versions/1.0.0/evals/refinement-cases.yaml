@@ -1,0 +1,21 @@
+# Start with the specified rejected candidate. Edits describe the expected replacement diff.
+- id: repair-ambiguity
+  invalid_case: ambiguous-mcq
+  finding: {dimension: ambiguity, affected_ids: [shed-u2], reason: Two options describe the same change in availability.}
+  edits:
+    - {path: [public, scoring_units, 1, response, options, 0, text], value: It has made individual collections faster}
+    - {path: [public, scoring_units, 1, id], value: shed-u2-r1}
+    - {path: [private_answers, 1, unit_id], value: shed-u2-r1}
+  unchanged: [[public, passages], [public, groups], [public, scoring_units, 0], [public, scoring_units, 2], [private_answers, 0]]
+  expected: valid
+- id: no-blueprint-change
+  invalid_case: ambiguous-mcq
+  finding: {dimension: ambiguity, affected_ids: [shed-u2]}
+  edits:
+    - {path: [public, blueprint_id], value: A2}
+  expected: blueprint_id
+- id: no-unit-count-change
+  invalid_case: ambiguous-mcq
+  finding: {dimension: ambiguity, affected_ids: [shed-u2]}
+  remove: [public, scoring_units, 1]
+  expected: scoring_unit_count

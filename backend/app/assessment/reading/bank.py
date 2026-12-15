@@ -1,0 +1,1051 @@
+"""Pre-generate, independently review, and freeze modules outside learner requests."""
+
+from copy import deepcopy
+from dataclasses import asdict, dataclass, replace
+from random import uniform
+from time import monotonic, sleep
+from typing import Any, Protocol
+from uuid import uuid4
+
+from psycopg import Error as DatabaseError
+from psycopg.types.json import Jsonb
+from pydantic import ValidationError
+
+from app.assessment.reading import configuration, reliability
+from app.assessment.reading.assembly import (
+    Assembly,
+    assemble,
+    assemble_review,
+    enforce_preservation,
+    repair_scope,
+    slot_table,
+)
+from app.assessment.reading.contracts import (
+    BLUEPRINT_VERSION,
+    CONTRACT_VERSION,
+    Candidate,
+    PublicModule,
+    Review,
+)
+from app.assessment.reading.defects import Defect, DraftFailure, schema_defects
+from app.assessment.reading.draft_contracts import (
+    DRAFT_VERSION,
+    GenerationDraft,
+    RefinementDraft,
+    ReviewDraft,
+)
+from app.assessment.reading.duplicates import (
+    DuplicateRejection,
+    SemanticProvider,
+    check_duplicates,
+)
+from app.assessment.reading.fixtures import ReadingFixture
+from app.assessment.reading.skill import Operation, load_blueprint_contexts, select_allocations
+from app.assessment.reading.text import ReadingError, require
+from app.assessment.reading.validation import validate_candidate, validate_review
+from app.assessment.text_ai import transport
+from app.assessment.text_ai.configuration import (
+    PERMANENT_ERRORS,
+    ProviderError,
+    reading_providers,
+    resolve_reading,
+)
+from app.assessment.text_ai.usage import summarize
+from app.config import get_settings
+from app.footprints import footprint, traced
+
+SCHEMA_IDS = dict(
+    generate="reading-module-candidate",
+    refine="reading-module-candidate",
+    review="reading-module-review",
+)
+
+# Retry the same operation before attempting another candidate.
+TRANSIENT_ERRORS = frozenset({"rate_limit", "timeout", "connection", "provider_error"})
+TRANSIENT_RETRIES = 2
+
+
+def _retry_delay(exc: ProviderError, attempt: int) -> float:
+    """Seconds to wait before repeating a transient request.
+
+    Honor both numeric and HTTP-date Retry-After within the overall module deadline.
+    """
+    hinted = reliability.retry_after(exc.metadata.get("retry_after"))
+    return max(min(60.0, 15.0 * 2.0**attempt) + uniform(0.0, 1.0), hinted)
+
+
+class ContentProvider(Protocol):
+    def complete(self, schema, operation, data, system) -> tuple[dict, str, dict]: ...
+
+
+def structured_schema(model):
+    return _strict_schema(model.model_json_schema())
+
+
+def _union_reachable_defs(schema) -> set[str]:
+    """Names of `$defs` a top-level `anyOf` can select from, transitively."""
+
+    def refs_of(node) -> set[str]:
+        found: set[str] = set()
+
+        def walk(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if key == "$ref" and isinstance(child, str):
+                        found.add(child.rsplit("/", 1)[-1])
+                    else:
+                        walk(child)
+            elif isinstance(value, list):
+                for item in value:
+                    walk(item)
+
+        walk(node)
+        return found
+
+    union_defs: set[str] = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"anyOf", "oneOf"} and isinstance(child, list):
+                    for branch in child:
+                        if isinstance(branch, dict):
+                            union_defs.update(refs_of(branch))
+                        walk(branch)
+                else:
+                    walk(child)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(schema)
+    definitions = schema.get("$defs", {}) if isinstance(schema, dict) else {}
+    pending = set(union_defs)
+    while pending:
+        name = pending.pop()
+        target = definitions.get(name)
+        if isinstance(target, dict):
+            for ref in refs_of(target) - union_defs:
+                union_defs.add(ref)
+                pending.add(ref)
+    return union_defs
+
+
+def _paragraph_plan(target):
+    count = max(3, round(target / (52 if target >= 400 else 68)))
+    return count, round(target / count)
+
+
+def _slot_schema(schema, questions, *, review, passages=()):
+    """Require one object per allocated slot, including an independent UNSOLVED path."""
+    schema = deepcopy(schema)
+    field = "units" if review else "questions"
+    mapping = schema["properties"][field]["items"]["discriminator"]["mapping"]
+    definitions = schema["$defs"]
+
+    def branch(family, slot):
+        item = deepcopy(definitions[mapping[family].split("/")[-1]])
+        props = item["properties"]
+        props["question" if review else "slot"] = {"type": "string", "enum": [slot]}
+        props["family"] = {"type": "string", "enum": [family]}
+        return item
+
+    fields = {}
+    for q in questions:
+        slot = q["slot"]
+        item = branch(q["family"], slot)
+        if review:
+            item = {"anyOf": [item, branch("UNSOLVED", slot)]}
+        fields[slot] = item
+    schema["properties"][field] = {
+        "type": "object",
+        "properties": fields,
+        "required": list(fields),
+        "additionalProperties": False,
+    }
+    for ref in set(mapping.values()):
+        del definitions[ref.split("/")[-1]]
+    if passages:
+        passage_fields = {}
+        template = definitions.pop("DraftPassage")
+        for passage in passages:
+            slot = passage["slot"]
+            item = deepcopy(template)
+            props = item["properties"]
+            props["slot"] = {"type": "string", "enum": [slot]}
+            if target := passage.get("words", {}).get("target"):
+                count, _ = _paragraph_plan(target)
+                props["paragraphs"].update(minItems=count, maxItems=count)
+            matching = [q for q in passage["questions"] if q["family"] == "MATCHING_HEADINGS"]
+            groups = props["heading_groups"]
+            groups["minItems"] = groups["maxItems"] = int(bool(matching))
+            if matching:
+                group = deepcopy(definitions["DraftHeadingGroup"])
+                group_ref = {"type": "string", "enum": [f"headings-{slot[-1]}"]}
+                group["properties"]["ref"] = group_ref
+                group["properties"]["headings"]["minItems"] = len(matching) + 2
+                groups["items"] = group
+                for q in matching:
+                    fields[q["slot"]]["properties"]["group"] = group_ref
+            passage_fields[slot] = item
+        schema["properties"]["passages"] = {
+            "type": "object",
+            "properties": passage_fields,
+            "required": list(passage_fields),
+            "additionalProperties": False,
+        }
+    return schema
+
+
+def _unpack_slots(raw, field, slots, ref):
+    items = raw.get(field)
+    if (
+        isinstance(items, dict)
+        and items.keys() == {q["slot"] for q in slots}
+        and all(isinstance(item, dict) and item.get(ref) == key for key, item in items.items())
+    ):
+        return {**raw, field: [items[q["slot"]] for q in slots]}
+    return raw
+
+
+def _patch_schema(schema, scope):
+    """Only request replacements. The source draft remains authoritative elsewhere."""
+    props = schema["properties"]
+    del props["rationale"]
+    for field in ("questions", "passages"):
+        block = props[field]
+        selected = {k: v for k, v in block["properties"].items() if k in scope}
+        if selected:
+            block.update(properties=selected, required=list(selected))
+        else:
+            del props[field]
+    schema["required"] = list(props)
+    return schema
+
+
+def _merge_patch(raw, previous, scope):
+    result = deepcopy(previous)
+    if not isinstance(raw, dict):
+        raise DraftFailure(Defect("refinement", "refinement_scope"))
+    expected = set()
+    for field in ("questions", "passages"):
+        keys = {item["slot"] for item in previous[field]} & set(scope)
+        if not keys:
+            continue
+        expected.add(field)
+        patch = raw.get(field)
+        if (
+            not isinstance(patch, dict)
+            or patch.keys() != keys
+            or any(
+                not isinstance(item, dict) or item.get("slot") != key for key, item in patch.items()
+            )
+        ):
+            raise DraftFailure(Defect("refinement", "refinement_scope"))
+        result[field] = [patch.get(item["slot"], item) for item in result[field]]
+    if raw.keys() != expected:
+        raise DraftFailure(Defect("refinement", "refinement_scope"))
+    return result
+
+
+def _repair_draft(raw, public=None):
+    """Recover the content defects guidance cannot prevent.
+
+    Inside union branches the ``answer`` pattern has to stay off the wire, so a
+    model may occasionally emit the option's text where a reference is
+    required; and ``surrounding_punctuation`` is a bare string, so the model
+    may write a word like ``none`` instead of the empty character set. Both
+    repairs are unambiguous readings of the intent; anything else is left
+    alone for validation to reject.
+    """
+    if not isinstance(raw, dict):
+        return raw
+    if public is not None:
+        # A reviewer may quote a public option verbatim instead of its short ref.
+        # Resolve only against that slot's public options, never the generator's key.
+        units = raw.get("units")
+        if not isinstance(units, list):
+            return raw
+        by_slot = {q["slot"]: q for q in public["questions"]}
+        for unit in units:
+            if not isinstance(unit, dict) or not isinstance(unit.get("question"), str):
+                continue
+            item = by_slot.get(unit["question"])
+            if item and item["family"] == unit.get("family") and "options" in item:
+                _repair_choice_answer(unit, item["options"])
+        return raw
+    questions = raw.get("questions")
+    if not isinstance(questions, list):
+        return raw
+    for question in questions:
+        if not isinstance(question, dict):
+            continue
+        if question.get("family") in ("MULTIPLE_CHOICE", "REFERENCE_IDENTIFICATION"):
+            _repair_choice_answer(question, question.get("options"))
+        rules = question.get("normalization")
+        if isinstance(rules, dict) and isinstance(rules.get("surrounding_punctuation"), str):
+            rules["surrounding_punctuation"] = _repair_punctuation_set(
+                rules["surrounding_punctuation"]
+            )
+    return raw
+
+
+def _repair_choice_answer(question, options):
+    answer = question.get("answer")
+    if not isinstance(options, list) or not isinstance(answer, str):
+        return
+    if any(isinstance(o, dict) and o.get("ref") == answer for o in options):
+        return
+    matches = [o.get("ref") for o in options if isinstance(o, dict) and o.get("text") == answer]
+    if len(matches) == 1 and isinstance(matches[0], str):
+        question["answer"] = matches[0]
+
+
+def _repair_punctuation_set(value: str) -> str:
+    return "" if value.strip().casefold() in {"none", "none."} else value
+
+
+def _strict_schema(schema, *, keep_constraints=False):
+    """Adapt Pydantic's discriminated unions to the strict transport subset.
+
+    With ``keep_constraints`` the value keywords survive outside union members:
+    Google's strict JSON-schema mode accepts and guides on ``minItems`` at the
+    array level, which is what stops a model from padding a draft with half the
+    allocated questions. Inside ``anyOf`` branches the same keywords poison
+    branch selection — the guided decoder then pins every item to the first
+    branch — so union-reachable definitions stay constraint-free. OpenAI-style
+    strict modes reject the keywords outright, hence the default.
+    """
+    always = {"discriminator", "title", "default"}
+    value_keywords = {
+        "pattern",
+        "minLength",
+        "maxLength",
+        "minimum",
+        "maximum",
+        "minItems",
+        "maxItems",
+    }
+    union_defs = _union_reachable_defs(schema) if keep_constraints else set()
+
+    def adapt(value, strip=False):
+        if isinstance(value, list):
+            return [adapt(item, strip) for item in value]
+        if not isinstance(value, dict):
+            return value
+        omit = always if keep_constraints and not strip else always | value_keywords
+        result = {
+            ("anyOf" if key == "oneOf" else key): adapt(child, strip)
+            for key, child in value.items()
+            if key not in omit and key != "const"
+        }
+        branches = value.get("anyOf") or value.get("oneOf")
+        if isinstance(branches, list):
+            # Branch bodies must stay constraint-free for guided selection.
+            result["anyOf"] = [adapt(branch, True) for branch in branches]
+        # Property and definition names are data, even when named like schema keywords.
+        if "properties" in value:
+            result["properties"] = {
+                field: adapt(child, strip) for field, child in value["properties"].items()
+            }
+        if "$defs" in value:
+            result["$defs"] = {
+                name: adapt(child, strip or name in union_defs)
+                for name, child in value["$defs"].items()
+            }
+        if "const" in value:
+            result["enum"] = [value["const"]]
+        return result
+
+    return adapt(schema)
+
+
+def kilo_settings(settings):
+    """Isolate anonymous Kilo calls from primary credentials and provider options."""
+    updates = {
+        "custom_base_url": "https://api.kilo.ai/api/gateway",
+        "custom_api_key": None,
+        "custom_max_tokens_field": "max_tokens",
+        "ai_request_parameters": {},
+        "reading_kilo_fallback": False,
+    }
+    for label in ("generation", "review", "refinement"):
+        prefix = f"reading_{label}_"
+        for key, value in {
+            "provider": "custom",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "output_mode": "strict_json_schema",
+            "credential_alias": "",
+            "reasoning_effort": "",
+            "thinking": False,
+            "thinking_budget": None,
+            "request_parameters": {},
+            "top_k": None,
+            "top_p": None,
+            "frequency_penalty": None,
+            "presence_penalty": None,
+        }.items():
+            updates[prefix + key] = value
+    return settings.model_copy(update=updates)
+
+
+class ConfiguredContent:
+    def __init__(self) -> None:
+        self.settings = get_settings()
+        self.fixture = ReadingFixture()
+        self.metadata: dict[str, Any] = {}
+        self.deadline: float | None = None
+        self.db = None
+
+    @traced
+    def complete(self, schema, operation, data, system):
+        self.metadata = {}
+        try:
+            config = resolve_reading(self.settings, operation)
+            self.metadata.update(config.metadata(), request_attempted=False)
+            fixture_operations = reading_providers(self.settings)
+            if "fixture" in fixture_operations and len(fixture_operations) > 1:
+                raise ProviderError("configuration", "mixed_fixture_operations")
+            if config.provider == "fixture":
+                self.metadata["actual_model"] = config.model
+                return self.fixture.complete(operation, data), config.model, {}
+            keyed = config.output_mode == "strict_json_schema" and (
+                (config.provider == "openrouter" and config.model == "meta/muse-ember-1.1:free")
+                or config.adapter == "kilo"
+            )
+            review = operation == "review"
+            if keyed:
+                questions = (
+                    data["public"]["questions"]
+                    if review
+                    else [q for passage in data["slots"] for q in passage["questions"]]
+                )
+                field = "units" if review else "questions"
+                system += f"\nReturn {field} as an object keyed by question slot."
+                if review:
+                    synthesis = [q["slot"] for q in questions if q.get("competency") == "R09"]
+                    if synthesis:
+                        system += (
+                            f"\nFor {', '.join(synthesis)}, return two or more evidence "
+                            "anchors with DIFFERENT paragraph references. If the required "
+                            "synthesis cannot be supported, report UNSOLVED."
+                        )
+                    system += (
+                        "\nFor choice, heading and reference answers use the exact lowercase "
+                        "option ref, not its text. For REFERENCE_IDENTIFICATION use two "
+                        "separate anchors: copy the "
+                        "public expression object exactly (the pronoun alone, no surrounding "
+                        "words), and quote the chosen option text exactly in its paragraph."
+                        " For all items, "
+                        "quote enough context so each evidence excerpt matches once."
+                    )
+                else:
+                    for passage in data["slots"]:
+                        target = passage.get("words", {}).get("target", 0)
+                        if target:
+                            count, per_paragraph = _paragraph_plan(target)
+                            system += (
+                                f"\nFor {passage['slot']} write {count} distinct paragraphs "
+                                f"of about {per_paragraph} words EACH, {target} words total. "
+                                "Keep evidence exact when "
+                                "expanding a passage. Cite two distinct paragraphs for R09."
+                            )
+                    system += (
+                        "\nReturn passages keyed by passage slot. Supply heading_groups for "
+                        "every matching task, including plausible spare headings. Name the "
+                        "target paragraph letter in each distinct matching prompt. "
+                        "Design R04 around an unstated conclusion requiring two clues. "
+                        "Never state the inference in the passage. R05 tests the role of a "
+                        "paragraph in the text. R03 asks what a word means in context. "
+                        "For FALSE provide a direct contradiction, not a missing fact. "
+                        "Use plausible distractors based on the passage. Avoid giving away "
+                        "another item's answer. Test different facts and use different "
+                        "evidence for each item. For TFNG avoid unstated assumptions: "
+                        "absence alone is NOT_GIVEN, never FALSE. Make short-answer prompts "
+                        "require one unique extract; list all valid exact variants within "
+                        "the word limit. For 'Combien de' or 'How many' ask for a simple "
+                        "count. Include both the number alone and the exact number plus "
+                        "noun as variants when within the word limit. Cite the full phrase "
+                        "as evidence. Use an empty string for no punctuation. "
+                        "Provide a unique gap ___ for sentence completion. For reference "
+                        "items choose a pronoun occurring only once in its paragraph."
+                        " R07 tests the author's stance or purpose, R08 the relationship "
+                        "of an argument to its evidence or counterargument, R09 synthesis "
+                        "across two different paragraphs, with an exact anchor from each. "
+                        "For reference items copy the referent exactly, preserving capitalization "
+                        "in both the answer option and excerpt. Use parallel, equally "
+                        "plausible alternatives with similar word counts, specificity and syntax. "
+                        "Avoid making the key longer or more detailed than the distractors. "
+                        "Never output placeholders. Target the midpoint "
+                        "of each passage's word range. Use exact, unique verbatim anchors."
+                    )
+                if operation == "refine":
+                    for defect in data.get("defects", []):
+                        if defect["code"] == "passage_length":
+                            system += (
+                                f"\nRewrite {defect['entity']}: {defect['observed']}. "
+                                "Change the length with substantive detail in every paragraph. "
+                                "Do not repeat the rejected text unchanged."
+                            )
+                    system = system.replace(
+                        "Return one complete replacement in the same slots.",
+                        "Return only replacements listed in repair_scope.",
+                    )
+                    system += (
+                        "\nPatch format: only return the fields and slots requested in the "
+                        "response schema. The backend preserves all other fields. Use complete "
+                        "replacement objects, fixing every defect without changing family."
+                    )
+
+            def adapt(full):
+                if keyed:
+                    full = _slot_schema(full, questions, review=review, passages=data.get("slots"))
+                    if operation == "refine":
+                        full = _patch_schema(full, data["repair_scope"])
+                return _strict_schema(full, keep_constraints=keyed)
+
+            route = f"{config.adapter}:{config.model}"
+            paced = keyed and self.db is not None and self.deadline is not None
+            spacing = self.settings.reading_free_spacing_seconds
+            if paced:
+                reservation = reliability.acquire(self.db, route, spacing, self.deadline)
+            if self.deadline is not None:
+                left = self.deadline - monotonic()
+                if left <= 0:
+                    raise ProviderError("module_deadline")
+                config = replace(config, deadline_seconds=min(config.deadline_seconds, left))
+            try:
+                raw, model, usage = transport.complete(
+                    schema,
+                    operation,
+                    {key: value for key, value in data.items() if key != "_candidate_id"},
+                    system,
+                    config,
+                    self.metadata,
+                    adapt_schema=adapt,
+                    reading_metadata=True,
+                )
+            except ProviderError as exc:
+                if paced:
+                    reliability.report(
+                        self.db, route, spacing, reservation,
+                        exc if exc.code in TRANSIENT_ERRORS else None,
+                    )
+                raise
+            if paced:
+                reliability.report(self.db, route, spacing, reservation)
+            if keyed and operation == "refine":
+                raw = _merge_patch(raw, data["previous_draft"], data["repair_scope"])
+            elif keyed and isinstance(raw, dict):
+                raw = _unpack_slots(raw, field, questions, "question" if review else "slot")
+                if not review:
+                    raw = _unpack_slots(raw, "passages", data["slots"], "slot")
+            return raw, model, usage
+        except ProviderError as exc:
+            self.metadata.update(exc.metadata)
+            if exc.parameter:
+                self.metadata["error_parameter"] = exc.parameter
+            raise
+
+
+# Older operators and tests can keep importing the original public name.
+OpenAIContent = ConfiguredContent
+
+
+@dataclass(frozen=True)
+class GenerationResult:
+    trace_id: str
+    module_id: str | None
+    reasons: tuple[str, ...]
+
+
+def _config(ctx):
+    blueprint = ctx.blueprint
+    return {
+        "language": ctx.language,
+        "target_band": blueprint.target_band,
+        "skill_version": ctx.skill_version,
+        "blueprint_id": ctx.blueprint_id,
+        "blueprint_version": ctx.blueprint_version,
+        "draft_version": DRAFT_VERSION,
+    }
+
+
+def _trace(ctx):
+    return {
+        "operation": ctx.operation,
+        "skill_version": ctx.skill_version,
+        "skill_hash": ctx.source_manifest["SKILL.md"],
+        "source_hash": ctx.source_hash,
+        "source_manifest": dict(ctx.source_manifest),
+        "blueprint_version": ctx.blueprint_version,
+        "blueprint_hash": ctx.source_manifest[f"blueprints/{ctx.blueprint_id}.yaml"],
+        "competency_version": ctx.blueprint.competency_version,
+        "contract_id": SCHEMA_IDS[ctx.operation],
+        "contract_version": CONTRACT_VERSION,
+        "draft_contract_version": DRAFT_VERSION,
+        "draft_contract_id": f"reading-{ctx.operation}-draft",
+    }
+
+
+def _check_refinement(original, successor):
+    if original is None:
+        require(successor.generation.replaces_candidate_id is None, "refinement_lineage")
+        return
+    require(
+        successor.generation.replaces_candidate_id == original.candidate_id, "refinement_lineage"
+    )
+    for before, after in (
+        (original.public.passages, successor.public.passages),
+        (original.public.scoring_units, successor.public.scoring_units),
+        (original.public.groups, successor.public.groups),
+    ):
+        old = {entry.id: entry for entry in before}
+        require(
+            all(entry.id not in old or entry == old[entry.id] for entry in after),
+            "refinement_reused_changed_id",
+        )
+
+
+def _validation_defect(exc, stage, assembly: Assembly):
+    return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity)))
+
+
+def _review_defects(review, assembly, error):
+    if review.findings:
+        primary = _validation_defect(error, "review", assembly).defects if error.entity else []
+        return DraftFailure(
+            *primary,
+            *(
+                Defect(
+                    "review",
+                    "review_" + finding.dimension,
+                    assembly.entity(identifier) if identifier else "module",
+                )
+                for finding in review.findings
+                for identifier in (finding.affected_ids or [None])
+            ),
+        )
+    return _validation_defect(error, "review", assembly)
+
+
+@traced
+def _check_bank_compatibility(db, config, module_id):
+    row = db.execute(
+        "SELECT reading_module_compatible(m, %s) AS compatible FROM reading_modules m WHERE id=%s",
+        (config, module_id),
+    ).fetchone()
+    if not row or not row["compatible"]:
+        raise DraftFailure(Defect("bank_acceptance", "configuration"))
+
+
+@traced
+def _approve(db, assembly, sample, semantic, provenance, config, module_id):
+    candidate = assembly.candidate
+    public = candidate.public
+    try:
+        with db.transaction():
+            # Serialize acceptance per language so a concurrent candidate sees the same bank.
+            db.execute(
+                "SELECT pg_advisory_xact_lock(%s,%s)",
+                (14270823, 1 if public.language == "en" else 2),
+            )
+            originals = [
+                PublicModule.model_validate(row["public_module"])
+                for row in db.execute(
+                    "SELECT public_module FROM reading_modules WHERE language=%s "
+                    "AND accepted_at IS NOT NULL",
+                    (public.language,),
+                ).fetchall()
+            ]
+            if sample:
+                check_duplicates(public, [sample], None)
+            duplicate = check_duplicates(public, originals, semantic)
+            provenance["stages"].update(duplicate_check="passed", bank_acceptance="passed")
+            changed = db.execute(
+                """UPDATE reading_modules SET status='accepted',accepted_at=now(),
+                   candidate=NULL,public_module=%s,frozen_keys=%s,module_hash=%s,
+                   passage_hashes=%s,semantic_clusters=%s,duplicate_checks=%s,provenance=%s
+                   WHERE id=%s AND status='validating'""",
+                (
+                    Jsonb(public.model_dump()),
+                    Jsonb([key.model_dump() for key in candidate.private_answers]),
+                    duplicate.module_hash,
+                    duplicate.passage_hashes,
+                    duplicate.clusters,
+                    Jsonb(asdict(duplicate)),
+                    Jsonb(provenance),
+                    module_id,
+                ),
+            )
+            if changed.rowcount != 1:
+                raise DraftFailure(Defect("bank_acceptance", "bank_write_failed"))
+            _check_bank_compatibility(db, config, module_id)
+    except DatabaseError:
+        raise DraftFailure(Defect("bank_acceptance", "bank_write_failed")) from None
+
+
+@traced
+def generate(
+    db,
+    language,
+    blueprint_id,
+    content: ContentProvider,
+    *,
+    semantic: SemanticProvider | None = None,
+    previous_content: tuple[str, ...] = (),
+    fixture=False,
+):
+    settings = get_settings()
+    contexts = load_blueprint_contexts(language, blueprint_id, BLUEPRINT_VERSION)
+    ctx = contexts["generate"]
+    allocations = select_allocations(ctx.blueprint, randomize=True)
+    slots = slot_table(ctx, allocations)
+    snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
+    archived_example = next(
+        (
+            f
+            for f in contexts["review"].instruction_fragments
+            if f.role in {"duplicate_reference", "example"}
+            and f.sources[0].endswith("-public.json")
+        ),
+        None,
+    )
+    sample = (
+        PublicModule.model_validate_json(archived_example.content.split("\n", 1)[1])
+        if archived_example
+        else None
+    )
+    trace_id = str(uuid4())
+    reasons: list[str] = []
+    feedback: list[Defect] = []
+    previous: GenerationDraft | None = None
+    previous_assembly: Assembly | None = None
+    previous_id: str | None = None
+    permitted_scope: set[str] = set()
+    review_findings: list[dict] = []
+    calls = 0
+    trace_calls: list[dict] = []
+    trace_started = monotonic()
+    deadline = trace_started + settings.reading_module_deadline_seconds
+    http_limit = settings.reading_max_http_attempts or settings.reading_max_calls_per_module
+    requests = 0
+    if isinstance(content, ConfiguredContent):
+        content.db = db
+        content.deadline = deadline
+
+    def room(count):
+        return (
+            calls + count <= settings.reading_max_calls_per_module
+            and requests + count <= http_limit
+            and monotonic() < deadline
+        )
+
+    carry_delay = 0.0
+    for attempt in range(settings.reading_generation_attempts):
+        if not room(2):
+            break
+        footprint("reading.bank.begin_candidate")
+        scope = permitted_scope
+        op: Operation = "refine" if scope else "generate"
+        module_id = str(uuid4())
+        provenance = {
+            "trace_id": trace_id,
+            "retry_count": attempt,
+            "fixture": fixture,
+            "routing_policy": configuration.CURRENT_ROUTING,
+            "scoring_policy": configuration.CURRENT_SCORING,
+            "competency_groups": ctx.blueprint.module_competency_groups,
+            "calls": [],
+            "stages": {},
+        }
+        db.execute(
+            """INSERT INTO reading_modules(id,language,blueprint_id,blueprint_version,
+               skill_version,blueprint_hash,status,provenance)
+               VALUES (%s,%s,%s,%s,%s,%s,'candidate',%s)""",
+            (
+                module_id,
+                language,
+                blueprint_id,
+                BLUEPRINT_VERSION,
+                ctx.skill_version,
+                ctx.source_manifest[f"blueprints/{blueprint_id}.yaml"],
+                Jsonb(provenance),
+            ),
+        )
+
+        def ask(schema, operation, data):
+            nonlocal calls, requests, carry_delay
+            footprint(f"reading.bank.provider_operation:{operation}")
+            if carry_delay:
+                # The previous request ended on a provider outage; give the
+                # shared pool a window to recover instead of firing again at once.
+                sleep(min(carry_delay, max(0, deadline - monotonic())))
+                carry_delay = 0.0
+                footprint("reading.bank.transient_retry")
+            context = contexts[operation]
+            delay = 0.0
+            for retry in range(TRANSIENT_RETRIES + 1):
+                if retry:
+                    sleep(min(delay, max(0, deadline - monotonic())))
+                    footprint("reading.bank.transient_retry")
+                calls += 1
+                requests += 1
+                call = {
+                    **_trace(context),
+                    "request_attempted": False,
+                    "retry_count": sum(item["operation"] == operation for item in trace_calls),
+                }
+                provenance["calls"].append(call)
+                trace_calls.append(call)
+                start = monotonic()
+                try:
+                    if monotonic() >= deadline:
+                        if isinstance(content, ConfiguredContent):
+                            content.metadata = {}
+                        raise ProviderError("module_deadline")
+                    raw, model, usage = content.complete(
+                        schema,
+                        operation,
+                        {**_config(context), **data},
+                        context.compile(families={f for row in allocations for f in row.families}),
+                    )
+                    call.update(model=model, usage=usage, outcome="returned")
+                    try:
+                        output = schema.model_validate(_repair_draft(raw, data.get("public")))
+                    except ValidationError as exc:
+                        errors = schema_defects(schema, exc, "draft_schema")
+                        call["schema_errors"] = [
+                            {"path": item.path, "type": item.observed} for item in errors
+                        ]
+                        call.update(
+                            outcome="schema_validation", validation_failure="schema_validation"
+                        )
+                        footprint("reading.bank.draft_schema_rejected")
+                        raise DraftFailure(*errors) from None
+                    provenance["stages"][f"{operation}_draft"] = "passed"
+                    return output
+                except ProviderError as exc:
+                    call.update(exc.metadata, outcome=exc.code)
+                    stage = "provider_transport"
+                    if exc.code == "invalid_json":
+                        stage = "json_decoding"
+                    elif isinstance(content, ConfiguredContent) and content.metadata.get(
+                        "response_json_decoded"
+                    ):
+                        stage = "draft_schema"
+                    # Ambiguous transport failures may have generated billable content.
+                    if exc.code in {"circuit_open", "promotion_quota_exhausted"} or (
+                        exc.code == "rate_limit" and exc.metadata.get("http_status", 429) == 429
+                    ):
+                        calls -= 1
+                    retryable = exc.code in TRANSIENT_ERRORS or exc.code == "circuit_open"
+                    if (
+                        retryable
+                        and retry < TRANSIENT_RETRIES
+                        and room(1 if operation == "review" else 2)
+                    ):
+                        switch = (
+                            isinstance(content, ConfiguredContent)
+                            and content.settings.reading_kilo_fallback
+                            and call.get("provider", content.metadata.get("provider"))
+                            == "openrouter"
+                            and (
+                                retry >= 1
+                                or exc.code == "circuit_open"
+                                or reliability.retry_after(exc.metadata.get("retry_after"))
+                                >= deadline - monotonic()
+                            )
+                        )
+                        if switch:
+                            content.settings = kilo_settings(content.settings)
+                            call["fallback"] = "kilo"
+                        delay = 0 if switch else _retry_delay(exc, retry)
+                        continue
+                    if exc.code in TRANSIENT_ERRORS:
+                        carry_delay = _retry_delay(exc, TRANSIENT_RETRIES)
+                    raise DraftFailure(Defect(stage, exc.code)) from None
+                finally:
+                    if isinstance(content, ConfiguredContent):
+                        call.update(content.metadata)
+                    if call.get("provider") == "fixture":
+                        provenance["fixture"] = True
+                    call["latency_ms"] = round((monotonic() - start) * 1000)
+                    if not db.closed:
+                        db.execute(
+                            "UPDATE reading_modules SET provenance=%s WHERE id=%s",
+                            (Jsonb(provenance), module_id),
+                        )
+
+        def record_failure(exc, *, terminal=True):
+            items = [defect.record() for defect in exc.defects]
+            call = trace_calls[-1]
+            call["defects"] = items
+            call["failure_stage"] = exc.defects[0].stage
+            call["validation_failure"] = str(exc)
+            if terminal:
+                provenance["stages"][exc.defects[0].stage] = "failed"
+
+        def finalize(outcome):
+            provenance.update(
+                outcome=outcome,
+                content_operations=calls,
+                request_budget_used=requests,
+                trace_usage=summarize(trace_calls),
+                trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
+            )
+
+        draft = None
+        result = None
+        reviewer_response_failed = False
+        findings: list[dict] = []
+        try:
+            details: dict[str, Any] = {
+                "_candidate_id": module_id,
+                "slots": slots,
+                "previous_content": list(previous_content),
+            }
+            if feedback:
+                details["defects"] = [defect.record() for defect in feedback]
+            if op == "refine":
+                assert previous is not None
+                details.update(
+                    previous_draft=previous.model_dump(),
+                    repair_scope=sorted(scope),
+                    blind_findings=review_findings,
+                )
+            schema = RefinementDraft if op == "refine" else GenerationDraft
+            draft = ask(schema, op, details)
+            if op == "refine":
+                assert previous is not None
+                enforce_preservation(previous, draft, scope)
+            original = previous_assembly if op == "refine" else None
+            try:
+                result = assemble(
+                    draft,
+                    ctx,
+                    slots,
+                    module_id,
+                    previous=original,
+                    previous_draft=previous if op == "refine" else None,
+                    replaces=previous_id if op == "refine" else None,
+                )
+            except ValidationError as exc:
+                raise DraftFailure(*schema_defects(Candidate, exc, "canonical_schema")) from None
+            provenance["stages"].update(
+                reference_resolution="passed", assembly="passed", canonical_schema="passed"
+            )
+            candidate = result.candidate
+            db.execute(
+                "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
+                (Jsonb(candidate.model_dump()), module_id),
+            )
+            try:
+                if op != "refine" or original is not None:
+                    _check_refinement(original.candidate if original else None, candidate)
+                elif candidate.generation.replaces_candidate_id != previous_id:
+                    raise ReadingError("refinement_lineage")
+                validate_candidate(candidate, ctx, allocations)
+            except ReadingError as exc:
+                raise _validation_defect(exc, "educational_validation", result) from None
+            provenance["stages"]["educational_validation"] = "passed"
+            if op == "refine":
+                provenance["stages"]["refinement"] = "validated"
+            projection = result.public_projection()
+            for review_attempt in range(2):
+                try:
+                    review_draft = ask(ReviewDraft, "review", {"public": projection})
+                    try:
+                        review = assemble_review(review_draft, result)
+                    except ValidationError as exc:
+                        raise DraftFailure(
+                            *schema_defects(Review, exc, "canonical_schema")
+                        ) from None
+                except DraftFailure as exc:
+                    if (
+                        review_attempt == 0
+                        and room(1)
+                        and str(exc) not in PERMANENT_ERRORS | TRANSIENT_ERRORS
+                        and str(exc) not in {"circuit_open", "module_deadline"}
+                    ):
+                        # Keep retry evidence on the call, not the final candidate verdict.
+                        record_failure(exc, terminal=False)
+                        continue
+                    reviewer_response_failed = True
+                    raise
+                break
+            db.execute(
+                "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
+                (Jsonb(review.model_dump()), module_id),
+            )
+            provenance["stages"]["review_assembly"] = "passed"
+            try:
+                validate_review(candidate, review)
+            except ReadingError as exc:
+                findings = [
+                    {
+                        "dimension": item.dimension,
+                        "affected": item.affected,
+                        "reason": item.reason[:300],
+                    }
+                    for item in review_draft.findings[:8]
+                ]
+                raise _review_defects(review, result, exc) from None
+            provenance["stages"]["review"] = "passed"
+            finalize("accepted")
+            _approve(db, result, sample, semantic, provenance, snapshot, module_id)
+            footprint("reading.bank.candidate_accepted")
+            return GenerationResult(trace_id, module_id, tuple(reasons))
+        except (DraftFailure, DuplicateRejection) as exc:
+            error = (
+                DraftFailure(Defect("duplicate_check", str(exc)))
+                if isinstance(exc, DuplicateRejection)
+                else exc
+            )
+            footprint("reading.bank.candidate_rejected")
+            reasons.append(str(error))
+            record_failure(error)
+            finalize("rejected")
+            provenance.update(
+                rejection_reasons=reasons.copy(),
+                defects=[defect.record() for defect in error.defects],
+            )
+            db.execute(
+                """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s
+                   WHERE id=%s""",
+                (
+                    Jsonb(provenance),
+                    Jsonb({"outcome": str(exc), "semantic_status": exc.semantic_status})
+                    if isinstance(exc, DuplicateRejection)
+                    else None,
+                    module_id,
+                ),
+            )
+            if reviewer_response_failed or str(exc) in PERMANENT_ERRORS or str(exc) in {
+                "module_deadline", "circuit_open"
+            }:
+                break
+            if str(exc) == "incompatible_task":
+                # The assignment, not the wording, needs to change. Start a new lineage.
+                allocations = select_allocations(ctx.blueprint, randomize=True)
+                slots = slot_table(ctx, allocations)
+                previous, previous_assembly, previous_id = None, None, None
+                review_findings, feedback, permitted_scope = [], [], set()
+                continue
+            permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
+            if error.defects[0].stage == "refinement" or (op == "refine" and draft is None):
+                # Keep the last trusted source when the attempted replacement drifted.
+                feedback = [*feedback, *error.defects][:8]
+                continue
+            if draft is not None and all(
+                defect.stage in permitted and defect.entity is not None for defect in error.defects
+            ):
+                previous, previous_assembly, previous_id = draft, result, module_id
+                permitted_scope = repair_scope(list(error.defects), slots)
+                review_findings = findings
+            else:
+                previous, previous_assembly, previous_id, review_findings = None, None, None, []
+                permitted_scope = set()
+            feedback = list(error.defects)
+    footprint("reading.bank.generation_exhausted")
+    return GenerationResult(trace_id, None, tuple(reasons or ["call_budget"]))

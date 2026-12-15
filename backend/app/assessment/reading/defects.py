@@ -1,0 +1,98 @@
+"""Bounded reading diagnostics with no untrusted names, values, or text."""
+
+from dataclasses import asdict, dataclass, replace
+from typing import Any
+
+from pydantic import ValidationError
+
+from app.assessment.reading.text import ReadingError
+
+MAX_DEFECTS = 8
+
+GUIDANCE = {
+    "placeholder_prompt": "Replace the placeholder with a complete, answerable question.",
+    "review_competency": "Test the assigned reading operation, not a simpler lookup.",
+    "review_clarity": "Narrow the prompt to one defensible answer from the passage.",
+    "review_leakage": "Use independent facts without revealing answers in other prompts.",
+    "synthesis_span": "Cite exact evidence in two different paragraphs for synthesis.",
+    "allocation": "Use each supplied slot and its assigned question family exactly once.",
+    "invalid_reference": "Select a reference owned by this passage, group, or question.",
+    "duplicate_reference": "Give each entity in this scope a distinct reference.",
+    "excerpt_not_found": "Quote an exact substring of the specified paragraph.",
+    "excerpt_ambiguous": "Expand the excerpt until it has exactly one match in the paragraph.",
+    "reference_target": "Cite the public expression and the exact text of the chosen option.",
+    "not_given_scope": "Record all paragraph references in order and explain both absences.",
+    "passage_length": "Rewrite the affected passage within the blueprint word range.",
+    "extractive_key": "Use a nonempty passage extract within the item's word limit.",
+    "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
+    "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",
+    "review_disagreement": "Recheck the answer and grounding for the affected question.",
+    "review_ambiguous": "Revise the item so only one answer is defensible.",
+    "review_unanswerable": "Make the question answerable from its assigned passage.",
+    "review_missing_evidence": "Supply enough passage evidence to answer the question.",
+    "review_external_knowledge": "Make the question answerable using only its assigned passage.",
+    "refinement_scope": "Keep content, answers and evidence outside scope identical.",
+}
+
+
+@dataclass(frozen=True)
+class Defect:
+    stage: str
+    code: str
+    entity: str | None = None
+    path: tuple[str | int, ...] = ()
+    observed: str | None = None
+
+    def record(self) -> dict[str, Any]:
+        return {
+            **asdict(self),
+            "expected": GUIDANCE.get(self.code, "Conform to the supplied contract and blueprint."),
+        }
+
+
+class DraftFailure(ReadingError):
+    def __init__(self, *defects: Defect):
+        self.defects = defects[:MAX_DEFECTS]
+        super().__init__(self.defects[0].code)
+
+    def at(self, entity: str) -> "DraftFailure":
+        return DraftFailure(
+            *(
+                replace(defect, entity=entity) if defect.entity is None else defect
+                for defect in self.defects
+            )
+        )
+
+
+def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
+    known: set[str] = set()
+
+    def visit(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"properties", "$defs"}:
+                    known.update(child)
+                if key in {"literal", "const"} and isinstance(child, str):
+                    known.add(child)
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(schema.model_json_schema())
+    return [
+        Defect(
+            stage,
+            "schema_validation",
+            path=tuple(
+                part if isinstance(part, int) or part in known else "<field>"
+                for part in (
+                    entry["loc"][:-1] if entry["type"] == "extra_forbidden" else entry["loc"]
+                )[:12]
+            ),
+            observed=entry["type"],
+        )
+        for entry in error.errors(include_url=False, include_context=False, include_input=False)[
+            :MAX_DEFECTS
+        ]
+    ]

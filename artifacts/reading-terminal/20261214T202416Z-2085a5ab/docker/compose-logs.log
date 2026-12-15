@@ -1,0 +1,266 @@
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | 2026-12-14 20:24:31,707 INFO reading_request {"request_id":"fa48da5f2e0d","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:44832 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | 2026-12-14 20:24:32,286 INFO reading_request {"request_id":"17f0201985dd","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | INFO:     172.18.0.1:44836 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | 2026-12-14 20:24:32,317 INFO reading_request {"request_id":"9cd6d42cb6a2","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:44838 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:44854 - "GET /api/profiles/83b856b0-b095-40c1-b57b-b5f397079eed/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-14 20:24:32,343 INFO reading_request {"request_id":"366834a9f467","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | 2026-12-14 20:24:32,376 INFO reading_request {"request_id":"7b123266d8b7","method":"GET","route":"/api/attempts/{attempt}","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.detail","assessment.repository.snapshot","assessment.repository.owned","assessment.reading.stages.view","assessment.reading.stages._active","assessment.reading.stages._route","assessment.reading.stages._runtime","assessment.reading.configuration.resolve","main.response:200"]}
+api-1  | INFO:     172.18.0.1:44862 - "GET /api/attempts/3668451a-59e4-4d95-94ba-ea4189936fea HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45924 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45924 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44924 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:44924 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 20:25:26,736 INFO reading_request {"request_id":"271856d4ee81","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+api-1  | INFO:     172.18.0.1:48346 - "POST /api/auth/logout HTTP/1.1" 200 OK
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-14 18:09:04.195 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1   | 2026-12-14 18:09:04.197 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-14 18:09:04.198 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-14 18:09:04.203 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-14 18:09:04.208 UTC [29] LOG:  database system was shut down at 2026-12-14 17:18:58 UTC
+db-1   | 2026-12-14 18:09:04.218 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-14 18:09:23.821 UTC [57] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:09:23.821 UTC [57] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:09:23.821 UTC [57] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:09:24.952 UTC [69] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:09:24.952 UTC [69] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:09:24.952 UTC [69] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:09:26.171 UTC [73] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:09:26.171 UTC [73] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:09:26.171 UTC [73] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:09:27.432 UTC [77] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:09:27.432 UTC [77] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:09:27.432 UTC [77] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:09:29.941 UTC [94] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 18:09:29.941 UTC [94] DETAIL:  Key (owner_id, active_profile_id)=(a957079a-09ed-4325-8bc4-e5aea85be937, 6f761600-2318-47f9-92d0-827b520be12c) is not present in table "language_profiles".
+db-1   | 2026-12-14 18:09:29.941 UTC [94] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 18:09:29.944 UTC [94] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 18:09:29.944 UTC [94] DETAIL:  Failing row contains (74bed8e7-ebdd-4f4c-987f-c26563dcd514, a957079a-09ed-4325-8bc4-e5aea85be937, en, fa, 2026-12-14 18:09:29.899839+00, null).
+db-1   | 2026-12-14 18:09:29.944 UTC [94] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 18:09:30.733 UTC [98] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 18:09:30.733 UTC [98] DETAIL:  Key (owner_id, active_profile_id)=(b4657fcb-c679-4050-ada6-16a02bad4250, 62aa8adc-f108-45b4-a0d2-12f200e2a6d2) is not present in table "language_profiles".
+db-1   | 2026-12-14 18:09:30.733 UTC [98] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 18:09:30.736 UTC [98] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 18:09:30.736 UTC [98] DETAIL:  Failing row contains (1a83b60b-3489-4df6-8243-21d9272f998d, b4657fcb-c679-4050-ada6-16a02bad4250, en, fa, 2026-12-14 18:09:30.691819+00, null).
+db-1   | 2026-12-14 18:09:30.736 UTC [98] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 18:09:30.881 UTC [100] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:09:31.687 UTC [107] ERROR:  column "unknown_column" does not exist at character 45
+db-1   | 2026-12-14 18:09:31.687 UTC [107] STATEMENT:  CREATE TABLE rollback_probe(id int); SELECT unknown_column;
+db-1   | 2026-12-14 18:09:31.807 UTC [111] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:09:32.683 UTC [118] ERROR:  duplicate key value violates unique constraint "uq_accounts_email"
+db-1   | 2026-12-14 18:09:32.683 UTC [118] DETAIL:  Key (email)=(author@example.org) already exists.
+db-1   | 2026-12-14 18:09:32.683 UTC [118] STATEMENT:  INSERT INTO accounts(id,email,password_hash) VALUES ($1,$2,$3)
+db-1   | 2026-12-14 18:09:32.936 UTC [122] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:11:34.533 UTC [338] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 18:11:34.533 UTC [338] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 18:11:34.533 UTC [338] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 18:11:38.012 UTC [341] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 18:11:38.012 UTC [341] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 18:11:38.012 UTC [341] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 18:13:01.066 UTC [471] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1   | 2026-12-14 18:13:01.066 UTC [471] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1   | 2026-12-14 18:13:01.066 UTC [471] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1   | 	                   submitted_at=now() WHERE id=$1
+db-1   | 2026-12-14 18:13:01.088 UTC [471] ERROR:  Reading assessment configuration is immutable
+db-1   | 2026-12-14 18:13:01.088 UTC [471] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1   | 2026-12-14 18:13:01.088 UTC [471] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1   | 2026-12-14 18:13:20.268 UTC [495] ERROR:  Diagnostic identity and final results are immutable
+db-1   | 2026-12-14 18:13:20.268 UTC [495] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1   | 2026-12-14 18:13:20.268 UTC [495] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1   | 2026-12-14 18:13:20.277 UTC [495] ERROR:  A new reading attempt requires an assessment configuration
+db-1   | 2026-12-14 18:13:20.277 UTC [495] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1   | 2026-12-14 18:13:20.277 UTC [495] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1   | 	                   support_language,rubric_version,state)
+db-1   | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1   | 2026-12-14 18:14:04.271 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:16:50.585 UTC [27] LOG:  checkpoint complete: wrote 1646 buffers (10.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=164.626 s, sync=1.635 s, total=166.315 s; sync files=4812, longest=0.003 s, average=0.001 s; distance=47283 kB, estimate=47283 kB; lsn=0/21B45DE0, redo lsn=0/21ACF2E8
+db-1   | 2026-12-14 18:16:59.773 UTC [889] ERROR:  column p.account_id does not exist at character 8
+db-1   | 2026-12-14 18:16:59.773 UTC [889] STATEMENT:  SELECT p.account_id, p.learning_language, p.support_language FROM language_profiles p;
+db-1   | 2026-12-14 18:19:04.649 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:19:12.379 UTC [1085] ERROR:  column "archived_at" does not exist at character 26
+db-1   | 2026-12-14 18:19:12.379 UTC [1085] STATEMENT:  SELECT id, skill, state, archived_at, created_at FROM assessment_attempts ORDER BY created_at DESC LIMIT 6;
+db-1   | 2026-12-14 18:19:16.383 UTC [27] LOG:  checkpoint complete: wrote 118 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.724 s, sync=0.004 s, total=11.735 s; sync files=5, longest=0.002 s, average=0.001 s; distance=482 kB, estimate=42603 kB; lsn=0/21B49000, redo lsn=0/21B47E10
+db-1   | 2026-12-14 18:19:19.040 UTC [1120] ERROR:  column "archived_at" does not exist at character 26
+db-1   | 2026-12-14 18:19:19.040 UTC [1120] STATEMENT:  SELECT id, skill, state, archived_at IS NOT NULL AS arch FROM assessment_attempts WHERE skill='reading' ORDER BY created_at DESC LIMIT 5;
+db-1   | 2026-12-14 18:19:35.577 UTC [1156] ERROR:  column "id" does not exist at character 17
+db-1   | 2026-12-14 18:19:35.577 UTC [1156] STATEMENT:  SELECT DISTINCT id FROM information_schema.columns WHERE table_name='assessment_attempts' AND column_name='id';
+db-1   | 2026-12-14 18:24:04.456 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:24:19.818 UTC [27] LOG:  checkpoint complete: wrote 154 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=15.333 s, sync=0.020 s, total=15.363 s; sync files=44, longest=0.003 s, average=0.001 s; distance=671 kB, estimate=38410 kB; lsn=0/21BEFA70, redo lsn=0/21BEFA38
+db-1   | 2026-12-14 18:29:04.911 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:29:06.432 UTC [27] LOG:  checkpoint complete: wrote 16 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.506 s, sync=0.007 s, total=1.522 s; sync files=13, longest=0.003 s, average=0.001 s; distance=64 kB, estimate=34575 kB; lsn=0/21BFFA78, redo lsn=0/21BFFA40
+db-1   | 2026-12-14 18:36:42.919 UTC [2656] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:36:42.919 UTC [2656] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:36:42.919 UTC [2656] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:36:44.004 UTC [2660] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:36:44.004 UTC [2660] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:36:44.004 UTC [2660] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:36:45.254 UTC [2672] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:36:45.254 UTC [2672] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:36:45.254 UTC [2672] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:36:46.576 UTC [2676] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 18:36:46.576 UTC [2676] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 18:36:46.576 UTC [2676] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 18:36:49.137 UTC [2686] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 18:36:49.137 UTC [2686] DETAIL:  Key (owner_id, active_profile_id)=(7a06c892-7f94-49d6-ac70-38c2ccced0ef, 02e677db-d03d-4af3-b84c-0444c31a268a) is not present in table "language_profiles".
+db-1   | 2026-12-14 18:36:49.137 UTC [2686] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 18:36:49.140 UTC [2686] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 18:36:49.140 UTC [2686] DETAIL:  Failing row contains (5ea3798d-8604-4428-8bee-a4780a07ca9b, 7a06c892-7f94-49d6-ac70-38c2ccced0ef, en, fa, 2026-12-14 18:36:49.094035+00, null).
+db-1   | 2026-12-14 18:36:49.140 UTC [2686] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 18:36:49.961 UTC [2697] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 18:36:49.961 UTC [2697] DETAIL:  Key (owner_id, active_profile_id)=(56f6f566-5570-4bf5-b281-6d49aecfd606, 48d344c9-56a0-4094-96c6-089d7ba5a064) is not present in table "language_profiles".
+db-1   | 2026-12-14 18:36:49.961 UTC [2697] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 18:36:49.964 UTC [2697] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 18:36:49.964 UTC [2697] DETAIL:  Failing row contains (6976bf18-986d-4334-97af-2440f811e9f4, 56f6f566-5570-4bf5-b281-6d49aecfd606, en, fa, 2026-12-14 18:36:49.917606+00, null).
+db-1   | 2026-12-14 18:36:49.964 UTC [2697] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 18:36:50.115 UTC [2699] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:36:50.909 UTC [2706] ERROR:  column "unknown_column" does not exist at character 45
+db-1   | 2026-12-14 18:36:50.909 UTC [2706] STATEMENT:  CREATE TABLE rollback_probe(id int); SELECT unknown_column;
+db-1   | 2026-12-14 18:36:51.031 UTC [2710] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:36:51.906 UTC [2717] ERROR:  duplicate key value violates unique constraint "uq_accounts_email"
+db-1   | 2026-12-14 18:36:51.906 UTC [2717] DETAIL:  Key (email)=(author@example.org) already exists.
+db-1   | 2026-12-14 18:36:51.906 UTC [2717] STATEMENT:  INSERT INTO accounts(id,email,password_hash) VALUES ($1,$2,$3)
+db-1   | 2026-12-14 18:36:52.147 UTC [2721] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 18:38:54.563 UTC [2938] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 18:38:54.563 UTC [2938] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 18:38:54.563 UTC [2938] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 18:38:58.046 UTC [2941] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 18:38:58.046 UTC [2941] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 18:38:58.046 UTC [2941] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 18:39:04.665 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:40:21.378 UTC [3071] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1   | 2026-12-14 18:40:21.378 UTC [3071] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1   | 2026-12-14 18:40:21.378 UTC [3071] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1   | 	                   submitted_at=now() WHERE id=$1
+db-1   | 2026-12-14 18:40:21.400 UTC [3071] ERROR:  Reading assessment configuration is immutable
+db-1   | 2026-12-14 18:40:21.400 UTC [3071] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1   | 2026-12-14 18:40:21.400 UTC [3071] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1   | 2026-12-14 18:40:40.432 UTC [3095] ERROR:  Diagnostic identity and final results are immutable
+db-1   | 2026-12-14 18:40:40.432 UTC [3095] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1   | 2026-12-14 18:40:40.432 UTC [3095] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1   | 2026-12-14 18:40:40.441 UTC [3095] ERROR:  A new reading attempt requires an assessment configuration
+db-1   | 2026-12-14 18:40:40.441 UTC [3095] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1   | 2026-12-14 18:40:40.441 UTC [3095] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1   | 	                   support_language,rubric_version,state)
+db-1   | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1   | 2026-12-14 18:42:09.749 UTC [27] LOG:  checkpoint complete: wrote 1576 buffers (9.6%); 0 WAL file(s) added, 2 removed, 0 recycled; write=183.327 s, sync=1.721 s, total=185.084 s; sync files=4808, longest=0.001 s, average=0.001 s; distance=30721 kB, estimate=34190 kB; lsn=0/24DB44F0, redo lsn=0/23A000C8
+db-1   | 2026-12-14 18:44:04.850 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 18:46:16.060 UTC [27] LOG:  checkpoint complete: wrote 1314 buffers (8.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=131.157 s, sync=0.030 s, total=131.211 s; sync files=81, longest=0.001 s, average=0.001 s; distance=20461 kB, estimate=32817 kB; lsn=0/24E4DD28, redo lsn=0/24DFB5A0
+db-1   | 2026-12-14 19:04:04.415 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 19:04:12.663 UTC [27] LOG:  checkpoint complete: wrote 83 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.228 s, sync=0.011 s, total=8.248 s; sync files=21, longest=0.005 s, average=0.001 s; distance=382 kB, estimate=29573 kB; lsn=0/24E5B108, redo lsn=0/24E5B0D0
+db-1   | 2026-12-14 19:23:19.340 UTC [6860] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 19:23:19.340 UTC [6860] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 19:23:19.340 UTC [6860] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 19:23:20.501 UTC [6864] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 19:23:20.501 UTC [6864] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 19:23:20.501 UTC [6864] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 19:23:21.804 UTC [6868] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 19:23:21.804 UTC [6868] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 19:23:21.804 UTC [6868] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 19:23:23.152 UTC [6879] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 19:23:23.152 UTC [6879] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 19:23:23.152 UTC [6879] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 19:23:25.768 UTC [6890] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 19:23:25.768 UTC [6890] DETAIL:  Key (owner_id, active_profile_id)=(41d46918-7ee0-4c9f-af6a-64eb85ceb5dc, 045a02e6-b065-4c2c-8d7e-9d863a051d7f) is not present in table "language_profiles".
+db-1   | 2026-12-14 19:23:25.768 UTC [6890] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 19:23:25.771 UTC [6890] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 19:23:25.771 UTC [6890] DETAIL:  Failing row contains (f1ddccb5-9a73-4dfa-9d94-5a91ca4ed390, 41d46918-7ee0-4c9f-af6a-64eb85ceb5dc, en, fa, 2026-12-14 19:23:25.720807+00, null).
+db-1   | 2026-12-14 19:23:25.771 UTC [6890] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 19:23:26.605 UTC [6894] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 19:23:26.605 UTC [6894] DETAIL:  Key (owner_id, active_profile_id)=(00e83cda-f41d-46fa-a945-cbc3397937f8, 4c3a7300-da60-4fb7-bfe1-aab1c61e9d5e) is not present in table "language_profiles".
+db-1   | 2026-12-14 19:23:26.605 UTC [6894] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 19:23:26.608 UTC [6894] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 19:23:26.608 UTC [6894] DETAIL:  Failing row contains (60e3da8c-d064-4e78-a777-835d13e546d4, 00e83cda-f41d-46fa-a945-cbc3397937f8, en, fa, 2026-12-14 19:23:26.556309+00, null).
+db-1   | 2026-12-14 19:23:26.608 UTC [6894] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 19:23:26.778 UTC [6896] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 19:23:27.638 UTC [6910] ERROR:  column "unknown_column" does not exist at character 45
+db-1   | 2026-12-14 19:23:27.638 UTC [6910] STATEMENT:  CREATE TABLE rollback_probe(id int); SELECT unknown_column;
+db-1   | 2026-12-14 19:23:27.764 UTC [6914] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 19:23:28.677 UTC [6921] ERROR:  duplicate key value violates unique constraint "uq_accounts_email"
+db-1   | 2026-12-14 19:23:28.677 UTC [6921] DETAIL:  Key (email)=(author@example.org) already exists.
+db-1   | 2026-12-14 19:23:28.677 UTC [6921] STATEMENT:  INSERT INTO accounts(id,email,password_hash) VALUES ($1,$2,$3)
+db-1   | 2026-12-14 19:23:28.938 UTC [6925] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 19:24:04.420 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 19:25:35.630 UTC [7141] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:25:35.630 UTC [7141] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:25:35.630 UTC [7141] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:25:39.189 UTC [7151] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:25:39.189 UTC [7151] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:25:39.189 UTC [7151] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:26:28.717 UTC [27] LOG:  checkpoint complete: wrote 1229 buffers (7.5%); 0 WAL file(s) added, 1 removed, 1 recycled; write=143.076 s, sync=1.192 s, total=144.298 s; sync files=3335, longest=0.004 s, average=0.001 s; distance=21513 kB, estimate=28767 kB; lsn=0/271997D8, redo lsn=0/2635D688
+db-1   | 2026-12-14 19:27:04.367 UTC [7281] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1   | 2026-12-14 19:27:04.367 UTC [7281] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1   | 2026-12-14 19:27:04.367 UTC [7281] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1   | 	                   submitted_at=now() WHERE id=$1
+db-1   | 2026-12-14 19:27:04.391 UTC [7281] ERROR:  Reading assessment configuration is immutable
+db-1   | 2026-12-14 19:27:04.391 UTC [7281] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1   | 2026-12-14 19:27:04.391 UTC [7281] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1   | 2026-12-14 19:27:23.857 UTC [7306] ERROR:  Diagnostic identity and final results are immutable
+db-1   | 2026-12-14 19:27:23.857 UTC [7306] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1   | 2026-12-14 19:27:23.857 UTC [7306] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1   | 2026-12-14 19:27:23.865 UTC [7306] ERROR:  A new reading attempt requires an assessment configuration
+db-1   | 2026-12-14 19:27:23.865 UTC [7306] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1   | 2026-12-14 19:27:23.865 UTC [7306] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1   | 	                   support_language,rubric_version,state)
+db-1   | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1   | 2026-12-14 19:29:04.057 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 19:31:20.695 UTC [27] LOG:  checkpoint complete: wrote 1360 buffers (8.3%); 0 WAL file(s) added, 0 removed, 1 recycled; write=136.069 s, sync=0.537 s, total=136.639 s; sync files=1568, longest=0.002 s, average=0.001 s; distance=28638 kB, estimate=28754 kB; lsn=0/27FBC460, redo lsn=0/27F54F00
+db-1   | 2026-12-14 19:36:05.084 UTC [8154] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:36:05.084 UTC [8154] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:36:05.084 UTC [8154] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:36:08.725 UTC [8164] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:36:08.725 UTC [8164] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:36:08.725 UTC [8164] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:37:35.154 UTC [8294] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1   | 2026-12-14 19:37:35.154 UTC [8294] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1   | 2026-12-14 19:37:35.154 UTC [8294] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1   | 	                   submitted_at=now() WHERE id=$1
+db-1   | 2026-12-14 19:37:35.182 UTC [8294] ERROR:  Reading assessment configuration is immutable
+db-1   | 2026-12-14 19:37:35.182 UTC [8294] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1   | 2026-12-14 19:37:35.182 UTC [8294] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1   | 2026-12-14 19:37:55.026 UTC [8319] ERROR:  Diagnostic identity and final results are immutable
+db-1   | 2026-12-14 19:37:55.026 UTC [8319] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1   | 2026-12-14 19:37:55.026 UTC [8319] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1   | 2026-12-14 19:37:55.034 UTC [8319] ERROR:  A new reading attempt requires an assessment configuration
+db-1   | 2026-12-14 19:37:55.034 UTC [8319] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1   | 2026-12-14 19:37:55.034 UTC [8319] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1   | 	                   support_language,rubric_version,state)
+db-1   | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1   | 2026-12-14 19:39:05.050 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 19:40:42.387 UTC [27] LOG:  checkpoint complete: wrote 964 buffers (5.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=96.502 s, sync=0.805 s, total=97.338 s; sync files=2241, longest=0.002 s, average=0.001 s; distance=24455 kB, estimate=28324 kB; lsn=0/297446D8, redo lsn=0/29736D70
+db-1   | 2026-12-14 19:54:05.688 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 19:54:26.014 UTC [9823] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:54:26.014 UTC [9823] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:54:26.014 UTC [9823] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:54:29.480 UTC [9834] ERROR:  Accepted reading content and keys are frozen
+db-1   | 2026-12-14 19:54:29.480 UTC [9834] CONTEXT:  PL/pgSQL function protect_reading_module() line 16 at RAISE
+db-1   | 2026-12-14 19:54:29.480 UTC [9834] STATEMENT:  UPDATE reading_modules SET frozen_keys='[]' WHERE id=$1
+db-1   | 2026-12-14 19:55:47.401 UTC [27] LOG:  checkpoint complete: wrote 928 buffers (5.7%); 0 WAL file(s) added, 0 removed, 1 recycled; write=101.003 s, sync=0.691 s, total=101.714 s; sync files=1881, longest=0.002 s, average=0.001 s; distance=11228 kB, estimate=26615 kB; lsn=0/2ADE6228, redo lsn=0/2A22E0E0
+db-1   | 2026-12-14 19:55:51.855 UTC [9955] ERROR:  Reading delivery requires a compatible assessment configuration
+db-1   | 2026-12-14 19:55:51.855 UTC [9955] CONTEXT:  PL/pgSQL function check_reading_delivery_config() line 10 at RAISE
+db-1   | 2026-12-14 19:55:51.855 UTC [9955] STATEMENT:  UPDATE reading_deliveries SET responses='{}',scores='{}',evidence='{}',
+db-1   | 	                   submitted_at=now() WHERE id=$1
+db-1   | 2026-12-14 19:55:51.878 UTC [9955] ERROR:  Reading assessment configuration is immutable
+db-1   | 2026-12-14 19:55:51.878 UTC [9955] CONTEXT:  PL/pgSQL function protect_reading_config() line 4 at RAISE
+db-1   | 2026-12-14 19:55:51.878 UTC [9955] STATEMENT:  UPDATE assessment_attempts SET reading_config='{}' WHERE id=$1
+db-1   | 2026-12-14 19:56:10.823 UTC [9980] ERROR:  Diagnostic identity and final results are immutable
+db-1   | 2026-12-14 19:56:10.823 UTC [9980] CONTEXT:  PL/pgSQL function check_attempt_transition() line 12 at RAISE
+db-1   | 2026-12-14 19:56:10.823 UTC [9980] STATEMENT:  UPDATE assessment_attempts SET reading_result='{}' WHERE id=$1
+db-1   | 2026-12-14 19:56:10.831 UTC [9980] ERROR:  A new reading attempt requires an assessment configuration
+db-1   | 2026-12-14 19:56:10.831 UTC [9980] CONTEXT:  PL/pgSQL function protect_reading_config() line 15 at RAISE
+db-1   | 2026-12-14 19:56:10.831 UTC [9980] STATEMENT:  INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
+db-1   | 	                   support_language,rubric_version,state)
+db-1   | 	                   VALUES ($1,$2,$3,'reading','en','fr',$4,'generating')
+db-1   | 2026-12-14 19:59:05.502 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 20:00:21.629 UTC [27] LOG:  checkpoint complete: wrote 760 buffers (4.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=75.950 s, sync=0.155 s, total=76.128 s; sync files=439, longest=0.004 s, average=0.001 s; distance=15858 kB, estimate=25539 kB; lsn=0/2B1AABD8, redo lsn=0/2B1AABA0
+db-1   | 2026-12-14 20:24:06.069 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 20:24:07.494 UTC [27] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.408 s, sync=0.009 s, total=1.425 s; sync files=13, longest=0.005 s, average=0.001 s; distance=57 kB, estimate=22991 kB; lsn=0/2B1B91D0, redo lsn=0/2B1B9198
+
+--- stderr ---

@@ -198,3 +198,10 @@ details summary::marker { color: var(--primary); }
   .milestone-icon { inline-size: 1.75rem; block-size: 1.75rem; inset-inline-start: -2.35rem; }
   .milestone-icon svg { inline-size: .92rem; }
 }
+
+.reading-module .task-passage p { margin-block: .75rem; line-height: 1.65; }
+.reading-module .task-passage h3 { margin-block: 0 .75rem; }
+.reading-module fieldset { display: grid; gap: .55rem; }
+.reading-module fieldset > p { margin: 0; }
+.reading-module button[aria-current="step"] { border-color: var(--primary); }
+.reading-module > .profile-actions { margin-block: .75rem; }

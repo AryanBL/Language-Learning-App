@@ -1,0 +1,131 @@
+{
+  "findings": [],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Mrs Patel, who has worked there for twenty years, recognised me at once and asked about my mother"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the library offered beginner computer classes for people who wanted to send emails or apply for jobs online"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "local history records",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "When I asked for information about local history records, she brought out folders, maps and newspaper cuttings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "beginner computer classes",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the library offered beginner computer classes for people who wanted to send emails or apply for jobs online"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "the council voted for a trial lasting three months rather than a permanent change"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The survey was not used to predict future income; it simply recorded how much different visitors had spent on those days"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "I would not yet argue for a permanent ban, because the evidence about spending is limited and the needs of traders are real"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-3"
+    },
+    {
+      "answer": "three months",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "the council voted for a trial lasting three months rather than a permanent change"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4"
+    }
+  ]
+}

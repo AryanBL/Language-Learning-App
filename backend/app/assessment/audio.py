@@ -167,7 +167,8 @@ def realtime(script: str, language: str, model: str, voice: str, key: str):
 def synthesize(script: str, language: str) -> tuple[bytes, Recording]:
     s = get_settings()
     started = monotonic()
-    if (s.audio_provider or ("fixture" if s.ai_provider == "fixture" else "openai")) == "fixture":
+    source = s.audio_provider or ("fixture" if s.ai_provider == "fixture" else "openai")
+    if source == "fixture":
         voice = {"en": "en-us", "fr": "fr-fr"}[language]
         try:
             # Speech is real. Only the script and provider choice are synthetic fixtures.

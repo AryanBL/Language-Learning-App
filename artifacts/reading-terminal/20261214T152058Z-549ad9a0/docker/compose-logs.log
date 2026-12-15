@@ -1,0 +1,60 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-14 15:14:46.461 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-12-14 15:14:46.462 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-14 15:14:46.464 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-14 15:14:46.468 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-14 15:14:46.473 UTC [29] LOG:  database system was shut down at 2026-12-14 15:14:46 UTC
+db-1  | 2026-12-14 15:14:46.481 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-14 15:19:46.563 UTC [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-14 15:19:46.580 UTC [27] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.018 s; sync files=3, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1EC36338, redo lsn=0/1EC36300
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | Traceback (most recent call last):
+api-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1  |   File "<frozen runpy>", line 88, in _run_code
+api-1  |   File "/srv/app/migrate.py", line 96, in <module>
+api-1  |     migrate(get_settings().dsn)
+api-1  |   File "/srv/app/migrate.py", line 63, in migrate
+api-1  |     with psycopg.connect(url, connect_timeout=5) as db, db.transaction():
+api-1  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 98, in connect
+api-1  |     attempts = conninfo_attempts(params)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+api-1  |     raise last_exc
+api-1  | psycopg.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+api-1  | Traceback (most recent call last):
+api-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1  |   File "<frozen runpy>", line 88, in _run_code
+api-1  |   File "/srv/app/migrate.py", line 96, in <module>
+api-1  |     migrate(get_settings().dsn)
+api-1  |   File "/srv/app/migrate.py", line 63, in migrate
+api-1  |     with psycopg.connect(url, connect_timeout=5) as db, db.transaction():
+api-1  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 98, in connect
+api-1  |     attempts = conninfo_attempts(params)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+api-1  |     raise last_exc
+api-1  | psycopg.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     172.18.0.1:44638 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47816 - "POST /api/auth/login HTTP/1.1" 403 Forbidden
+api-1  | INFO:     172.18.0.1:47798 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47914 - "POST /api/auth/login HTTP/1.1" 403 Forbidden
+api-1  | INFO:     172.18.0.1:46766 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45514 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45522 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45032 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45046 - "POST /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45062 - "POST /api/attempts/f29bb394-5129-42d3-a23d-c0d3d2a4696d/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:46940 - "POST /api/auth/logout HTTP/1.1" 200 OK
+
+--- stderr ---

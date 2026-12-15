@@ -1,0 +1,704 @@
+{
+  "id": "8b40a3a0-bebf-4138-a1da-67cdcf1d82f5",
+  "language": "en",
+  "blueprint_id": "A2",
+  "status": "accepted",
+  "candidate": null,
+  "public_module": {
+    "groups": [],
+    "language": "en",
+    "passages": [
+      {
+        "id": "passage-c9c32d591b86042553f4278c22663013",
+        "genre": "personal_message",
+        "title": "A visit to the community centre",
+        "topic": "community facilities",
+        "ordinal": 1,
+        "paragraphs": [
+          {
+            "id": "para-b4f0cb488ada174e0eb00dd848fb61a4",
+            "text": "Hi Maya, I visited the new community centre on Saturday with my brother. It is near the library and has a small café, a sports hall, and rooms for classes. I liked the bright hall because many people were talking and laughing there together happily."
+          },
+          {
+            "id": "para-3f906abefada7c0406e3fe687a5287f9",
+            "text": "My brother joined a football class in the sports hall, but I chose a painting class in a quiet room upstairs. The teacher, Mr Lee, showed us how to mix colours for trees and skies. We painted for one hour and then drank tea in the café downstairs."
+          },
+          {
+            "id": "para-c3ca631cea0532697121d6b8c43fcba4",
+            "text": "Next week I want to return with you. The centre is open until nine in the evening, and painting classes are free for students on Fridays. Please bring your old blue bag for your brushes. I hope we can paint pictures for the library wall together soon."
+          }
+        ],
+        "word_count": 140,
+        "target_band": "A2",
+        "reading_purpose": "correspondence"
+      },
+      {
+        "id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+        "genre": "practical_guide",
+        "title": "Borrowing a bicycle in the park",
+        "topic": "everyday activities",
+        "ordinal": 2,
+        "paragraphs": [
+          {
+            "id": "para-65ebc0e8cd8b08409ab3d5bf49393762",
+            "text": "To borrow a bicycle from the park station, first find a free bicycle near the blue gate. Check the tyres and the brakes before you ride. If a tyre is flat, choose another bicycle and tell the worker at the small desk near the gate this morning."
+          },
+          {
+            "id": "para-9eca1fde723573c2a097841654389d5c",
+            "text": "Next, put your bag in a locker and keep the key with you. The lockers are beside the toilets, and they are free for one hour. Do not leave money or a phone inside the locker, because the lockers are not very safe for valuable things today."
+          },
+          {
+            "id": "para-9c66a58df93967d05958bc7c045e3f26",
+            "text": "When you return, bring the bicycle back to the same blue gate and lock it firmly. A worker will check the bicycle and give you a small ticket. Keep this ticket until you leave the park, because this ticket shows that you returned the bicycle safely on time."
+          }
+        ],
+        "word_count": 142,
+        "target_band": "A2",
+        "reading_purpose": "instructions"
+      }
+    ],
+    "target_band": "A2",
+    "blueprint_id": "A2",
+    "scoring_units": [
+      {
+        "id": "unit-51ce6aab7f6275dc4397538fb8f200e4",
+        "family": "MULTIPLE_CHOICE",
+        "prompt": "What is the main purpose of this message?",
+        "response": {
+          "options": [
+            {
+              "id": "option-6fb874f8b348e1d18146b89ef8713bd9",
+              "text": "To ask Maya to lend her blue bag for painting"
+            },
+            {
+              "id": "option-315d770764471e104baece3e5fa654a0",
+              "text": "To tell Maya about a visit and invite her to return"
+            },
+            {
+              "id": "option-c9289f5846e2bb8522da2487deb5e12c",
+              "text": "To explain why football classes are better than painting"
+            },
+            {
+              "id": "option-2f4ebb9dd035098d9c6ab493c2dda7be",
+              "text": "To describe the opening hours of the local library"
+            }
+          ]
+        },
+        "competency": "R01",
+        "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-77265c03b84d71fa2dd23ee5d27792c9",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "prompt": "Painting classes are free for students on Fridays.",
+        "response": {
+          "options": [
+            {
+              "id": "TRUE",
+              "text": "True"
+            },
+            {
+              "id": "FALSE",
+              "text": "False"
+            },
+            {
+              "id": "NOT_GIVEN",
+              "text": "Not given"
+            }
+          ]
+        },
+        "competency": "R02",
+        "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-d657da5b20caa6eafa433dacd5d35524",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "prompt": "The community centre closes at five in the evening.",
+        "response": {
+          "options": [
+            {
+              "id": "TRUE",
+              "text": "True"
+            },
+            {
+              "id": "FALSE",
+              "text": "False"
+            },
+            {
+              "id": "NOT_GIVEN",
+              "text": "Not given"
+            }
+          ]
+        },
+        "competency": "R02",
+        "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-51a33c6eefe81693c51c395f77c8e551",
+        "family": "SENTENCE_COMPLETION",
+        "prompt": "Maya should bring her old blue bag for her ___.",
+        "response": {
+          "max_words": 3
+        },
+        "competency": "R02",
+        "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-c94d56417428842da25493a933c61b84",
+        "family": "MULTIPLE_CHOICE",
+        "prompt": "What does the word \"firmly\" mean in the sentence \"lock it firmly\"?",
+        "response": {
+          "options": [
+            {
+              "id": "option-fa401de15fc1034016f4066c56e368c0",
+              "text": "securely"
+            },
+            {
+              "id": "option-9fa354287ffc8ab694b933384c4ee2d7",
+              "text": "quickly"
+            },
+            {
+              "id": "option-b1e743940f3f33847ef2efbe487181c7",
+              "text": "quietly"
+            },
+            {
+              "id": "option-bae7341d1b8067cd2569a9eba832581e",
+              "text": "happily"
+            }
+          ]
+        },
+        "competency": "R03",
+        "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-d6dcb86bbef0247b17956e981d25d420",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "prompt": "The lockers are free for one hour.",
+        "response": {
+          "options": [
+            {
+              "id": "TRUE",
+              "text": "True"
+            },
+            {
+              "id": "FALSE",
+              "text": "False"
+            },
+            {
+              "id": "NOT_GIVEN",
+              "text": "Not given"
+            }
+          ]
+        },
+        "competency": "R02",
+        "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-6cb2d11a1e56cae5c16fc0ab202a4330",
+        "family": "SENTENCE_COMPLETION",
+        "prompt": "If a tyre is flat, choose another ___.",
+        "response": {
+          "max_words": 3
+        },
+        "competency": "R02",
+        "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+        "target_band": "A2"
+      },
+      {
+        "id": "unit-78233ff3ce3097dd5dffea0657e5b2e5",
+        "family": "REFERENCE_IDENTIFICATION",
+        "prompt": "What does \"they\" refer to in paragraph b?",
+        "response": {
+          "options": [
+            {
+              "id": "option-d908946362359fd1975c289e4ac1e308",
+              "text": "The lockers"
+            },
+            {
+              "id": "option-9f2bc0cba129ddc218b0c82a8dfd0936",
+              "text": "the toilets"
+            },
+            {
+              "id": "option-382e0112d8a28e3db8e0a2e41a52fc44",
+              "text": "the small desk"
+            },
+            {
+              "id": "option-2700351f39d2bda93e4fabb88ba68a9f",
+              "text": "the blue gate"
+            }
+          ],
+          "expression": {
+            "id": "expression-c02ec454f0b9a604b52b63b9a1e75608",
+            "end": 102,
+            "text": "they",
+            "start": 98,
+            "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "paragraph_id": "para-9eca1fde723573c2a097841654389d5c"
+          }
+        },
+        "competency": "R06",
+        "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+        "target_band": "A2"
+      }
+    ],
+    "blueprint_version": "1.0.0"
+  },
+  "blind_review": {
+    "units": [
+      {
+        "answer": "option-315d770764471e104baece3e5fa654a0",
+        "unit_id": "unit-51ce6aab7f6275dc4397538fb8f200e4",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-1337d5fad50a15c61810208e6a37940d",
+              "end": 72,
+              "text": "I visited the new community centre on Saturday with my brother.",
+              "start": 9,
+              "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+              "paragraph_id": "para-b4f0cb488ada174e0eb00dd848fb61a4"
+            },
+            {
+              "id": "span-0e72164b358e3ea2540875ad54b5778a",
+              "end": 36,
+              "text": "Next week I want to return with you.",
+              "start": 0,
+              "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+              "paragraph_id": "para-c3ca631cea0532697121d6b8c43fcba4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "TRUE",
+        "unit_id": "unit-77265c03b84d71fa2dd23ee5d27792c9",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-d5ff4fc5651dcbe19a1aaa77bc7654df",
+              "end": 136,
+              "text": "painting classes are free for students on Fridays",
+              "start": 87,
+              "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+              "paragraph_id": "para-c3ca631cea0532697121d6b8c43fcba4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "FALSE",
+        "unit_id": "unit-d657da5b20caa6eafa433dacd5d35524",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-58446679eee27db6ebac150a5d49de13",
+              "end": 81,
+              "text": "The centre is open until nine in the evening",
+              "start": 37,
+              "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+              "paragraph_id": "para-c3ca631cea0532697121d6b8c43fcba4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "brushes",
+        "unit_id": "unit-51a33c6eefe81693c51c395f77c8e551",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-a1c43b1e039f59f83547dec9a4290ebf",
+              "end": 186,
+              "text": "Please bring your old blue bag for your brushes.",
+              "start": 138,
+              "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+              "paragraph_id": "para-c3ca631cea0532697121d6b8c43fcba4"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-fa401de15fc1034016f4066c56e368c0",
+        "unit_id": "unit-c94d56417428842da25493a933c61b84",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-d6df73caad6d43c0813fae5544b134ba",
+              "end": 81,
+              "text": "bring the bicycle back to the same blue gate and lock it firmly.",
+              "start": 17,
+              "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+              "paragraph_id": "para-9c66a58df93967d05958bc7c045e3f26"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "TRUE",
+        "unit_id": "unit-d6dcb86bbef0247b17956e981d25d420",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-b1ec07f98c7775468c0ef187c64d989c",
+              "end": 125,
+              "text": "they are free for one hour.",
+              "start": 98,
+              "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+              "paragraph_id": "para-9eca1fde723573c2a097841654389d5c"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "bicycle",
+        "unit_id": "unit-6cb2d11a1e56cae5c16fc0ab202a4330",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-46531635cf55da9d77474acc2d82b2d9",
+              "end": 178,
+              "text": "choose another bicycle",
+              "start": 156,
+              "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+              "paragraph_id": "para-65ebc0e8cd8b08409ab3d5bf49393762"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-d908946362359fd1975c289e4ac1e308",
+        "unit_id": "unit-78233ff3ce3097dd5dffea0657e5b2e5",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-c02ec454f0b9a604b52b63b9a1e75608",
+              "end": 102,
+              "text": "they",
+              "start": 98,
+              "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+              "paragraph_id": "para-9eca1fde723573c2a097841654389d5c"
+            },
+            {
+              "id": "option-d908946362359fd1975c289e4ac1e308",
+              "end": 69,
+              "text": "The lockers",
+              "start": 58,
+              "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+              "paragraph_id": "para-9eca1fde723573c2a097841654389d5c"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      }
+    ],
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "passages_independent": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "writing_burden_appropriate": true
+    },
+    "findings": [],
+    "contract_id": "reading-module-review",
+    "contract_version": "1.0.0"
+  },
+  "duplicate_checks": {
+    "clusters": [],
+    "module_hash": "ac201e74d8b513e24932c7931a23072811b242c70306560e902efd4799e059a7",
+    "passage_hashes": [
+      "78161d037af6577ea18d8f865d91937eeb0c3582d242b04a5eda15a313446d2a",
+      "64d5b9a0060c78a159b41ef8c3c3e94bcd7354c02cfed749954b0708eb0bd122"
+    ],
+    "semantic_status": "unavailable",
+    "compared_modules": 6
+  },
+  "provenance": {
+    "calls": [
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 6792,
+          "total_tokens": 10669,
+          "cost_currency": "USD",
+          "output_tokens": 3877,
+          "prompt_tokens": 6792,
+          "reasoning_tokens": 2493,
+          "completion_tokens": 3877,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 6792,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 1384
+        },
+        "adapter": "kilo",
+        "outcome": "returned",
+        "provider": "custom",
+        "thinking": true,
+        "operation": "generate",
+        "transport": "chat_completions",
+        "latency_ms": 18718,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-candidate",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "0cb860675a1795b1880e3d5518b8e8157ed94c6fa5fd160274c0f9e3e87e8688",
+        "temperature": 0.25,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/A2.yaml": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+          "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-generate-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Meta",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 18618,
+        "time_to_complete_ms": 18710,
+        "configuration_version": 1,
+        "max_completion_tokens": 12000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      },
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 6413,
+          "total_tokens": 7880,
+          "cost_currency": "USD",
+          "output_tokens": 1467,
+          "prompt_tokens": 6413,
+          "reasoning_tokens": 928,
+          "completion_tokens": 1467,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 6413,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 539
+        },
+        "adapter": "kilo",
+        "outcome": "returned",
+        "provider": "custom",
+        "thinking": true,
+        "operation": "review",
+        "transport": "chat_completions",
+        "latency_ms": 21390,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-review",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "9b6655e3f6d25b22f96f5d6f8b456cbac11e5518d600a1d476ab39af8e6a60c7",
+        "temperature": 0.2,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/A2.yaml": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+          "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-review-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Meta",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 6606,
+        "time_to_complete_ms": 6629,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      }
+    ],
+    "stages": {
+      "review": "passed",
+      "assembly": "passed",
+      "review_draft": "passed",
+      "generate_draft": "passed",
+      "bank_acceptance": "passed",
+      "duplicate_check": "passed",
+      "review_assembly": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed"
+    },
+    "fixture": false,
+    "outcome": "accepted",
+    "trace_id": "56782e23-a480-4efe-84ba-985fe8e30061",
+    "retry_count": 0,
+    "trace_usage": {
+      "operations": 2,
+      "input_tokens": {
+        "sum": 13205,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 18549,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 5344,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 3421,
+        "observations": 2
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "requests_attempted": 2,
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "validation_failures": 0,
+      "uncached_input_tokens": {
+        "sum": 13205,
+        "observations": 2
+      },
+      "provider_reported_cost": {
+        "sum": 0,
+        "observations": 2
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 1923,
+        "observations": 2
+      }
+    },
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "competency_groups": [
+      [
+        "R01"
+      ],
+      [
+        "R02"
+      ],
+      [
+        "R03"
+      ],
+      [
+        "R05",
+        "R06"
+      ]
+    ],
+    "content_operations": 2,
+    "request_budget_used": 2,
+    "trace_time_to_complete_ms": 40363
+  }
+}

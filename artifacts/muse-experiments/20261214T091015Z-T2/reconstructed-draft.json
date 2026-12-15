@@ -1,0 +1,245 @@
+{
+  "passages": [
+    {
+      "title": "Riverside Library: New Arrangements",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays. The library will close at 6 p.m. as usual. On Saturday, it will open from 10 a.m. to 4 p.m., and it will stay closed on Sunday."
+        },
+        {
+          "ref": "b",
+          "text": "Members can borrow up to six books for three weeks. If a book is late, there is a small charge of 20 cents for each day. Please return books to the desk near the entrance, not to the box outside."
+        },
+        {
+          "ref": "c",
+          "text": "New computers are now available on the first floor. You can use them for one hour each day, and staff can help you print documents. Please ask at the desk if you need help."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Maple Street Community Garden Opens New Season",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Maple Street Community Garden opened its new season last Saturday with a picnic for local families. More than eighty residents attended, bringing food to share and helping to plant tomatoes, beans and herbs in the raised beds. Organisers said the garden gives neighbours a place to meet, learn about growing food, and enjoy air."
+        },
+        {
+          "ref": "b",
+          "text": "This year, the garden committee has introduced Saturday morning workshops led by volunteers. The first workshop explained how to save water during dry weather, while the next will focus on composting kitchen waste. Committee members hope these sessions will attract younger residents who have not visited before, and they plan to offer tools and seeds free to new members."
+        },
+        {
+          "ref": "c",
+          "text": "Local shops have supported the project by donating soil and wooden boards for paths. The council has promised to repair the broken fence by the end of the month, although some residents worry that the work may take longer. Despite these concerns, organisers remain confident that the garden will continue to grow and bring people together throughout the summer."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "R01 gist: the notice as a whole announces changed opening arrangements, with supporting details about borrowing and computers.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To announce new opening times and library services"
+        },
+        {
+          "ref": "b",
+          "text": "To explain how to join the library as a member"
+        },
+        {
+          "ref": "c",
+          "text": "To ask readers to return late books quickly"
+        },
+        {
+          "ref": "d",
+          "text": "To advertise new computers for sale"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "At what time will the library close on weekdays?",
+      "justification": "R01 explicit detail supporting overall orientation to the new arrangements; the closing time is stated directly.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "9 a.m."
+        },
+        {
+          "ref": "b",
+          "text": "10 a.m."
+        },
+        {
+          "ref": "c",
+          "text": "4 p.m."
+        },
+        {
+          "ref": "d",
+          "text": "6 p.m."
+        }
+      ],
+      "answer": "d",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The library will close at 6 p.m. as usual."
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The library is open on Sunday morning.",
+      "justification": "R01: the statement contradicts the explicit Sunday closure in paragraph a.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "it will stay closed on Sunday"
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Complete the sentence: If a book is late, there is a small ____ of 20 cents for each day.",
+      "justification": "R03 vocabulary in context: the surrounding words show that charge means an amount of money to pay.",
+      "answer": [
+        "charge"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "there is a small charge of 20 cents for each day"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main idea of this news report?",
+      "justification": "R01 gist: the report as a whole describes the garden's new season, workshops and community support.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The garden will close because the fence is broken"
+        },
+        {
+          "ref": "b",
+          "text": "Local shops are taking over the community garden"
+        },
+        {
+          "ref": "c",
+          "text": "The garden has begun a new season with community activities and support"
+        },
+        {
+          "ref": "d",
+          "text": "Residents are worried about dry weather in summer"
+        }
+      ],
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The Maple Street Community Garden opened its new season last Saturday with a picnic for local families."
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The Saturday workshops are led by council workers.",
+      "justification": "R01 explicit detail: paragraph b states who leads the workshops, contradicting council workers.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Saturday morning workshops led by volunteers"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The organisers expect the workshops to attract people who have not visited the garden before.",
+      "justification": "R04 inference: the committee's stated hope about attracting younger residents who have not visited supports this implication.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Committee members hope these sessions will attract younger residents who have not visited before"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Complete the sentence: The first workshop explained how to save water during ____.",
+      "justification": "R05 text organization: the first/next contrast in paragraph b locates the first workshop topic in sequence.",
+      "answer": [
+        "dry weather"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The first workshop explained how to save water during dry weather"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 service notice within 80-120 words; Passage B is a B1 community news report within 130-175 words. Items cover gist, explicit detail, vocabulary in context, inference and text organization with exact text evidence and bounded extractive answers."
+}

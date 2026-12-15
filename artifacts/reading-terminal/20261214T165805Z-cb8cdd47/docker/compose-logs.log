@@ -1,0 +1,31 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-14 16:52:29.261 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-12-14 16:52:29.263 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-14 16:52:29.264 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-14 16:52:29.269 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-14 16:52:29.274 UTC [29] LOG:  database system was shut down at 2026-12-14 16:25:52 UTC
+db-1  | 2026-12-14 16:52:29.284 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-14 16:57:29.374 UTC [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-14 16:57:30.702 UTC [27] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.307 s, sync=0.011 s, total=1.329 s; sync files=16, longest=0.005 s, average=0.001 s; distance=41 kB, estimate=41 kB; lsn=0/1EC88BC8, redo lsn=0/1EC88B90
+api-1  | Traceback (most recent call last):
+api-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1  |   File "<frozen runpy>", line 88, in _run_code
+api-1  |   File "/srv/app/migrate.py", line 96, in <module>
+api-1  |     migrate(get_settings().dsn)
+api-1  |             ^^^^^^^^^^^^^^
+api-1  |   File "/srv/app/config.py", line 211, in get_settings
+api-1  |     return Settings()
+api-1  |            ^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/pydantic_settings/main.py", line 176, in __init__
+api-1  |     super().__init__(
+api-1  |   File "/usr/local/lib/python3.12/site-packages/pydantic/main.py", line 280, in __init__
+api-1  |     validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+api-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  | pydantic_core._pydantic_core.ValidationError: 1 validation error for Settings
+api-1  | reading_call_timeout_seconds
+api-1  |   Input should be less than or equal to 120 [type=less_than_equal]
+api-1  |     For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+
+--- stderr ---

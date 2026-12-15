@@ -1,0 +1,135 @@
+{
+  "units": {
+    "q-a-1": {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-1",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "This is not nostalgia for an older gatekeeping order, which excluded many voices unfairly and mistook familiarity for reliability."
+            }
+          ]
+        }
+      }
+    },
+    "q-a-2": {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-2",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "The result is an asymmetry that no apology can fully repair."
+            }
+          ]
+        }
+      }
+    },
+    "q-a-3": {
+      "family": "SHORT_ANSWER",
+      "question": "q-a-3",
+      "answer": "would reopen within days",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "announced that the bridge would reopen within days"
+          }
+        ]
+      }
+    },
+    "q-a-4": {
+      "family": "SHORT_ANSWER",
+      "question": "q-a-4",
+      "answer": "transparent interim statements",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "g",
+            "text": "officials should issue transparent interim statements that preserve trust without manufacturing closure"
+          }
+        ]
+      }
+    },
+    "q-b-1": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "g",
+            "text": "She left her notebook on Tomas's bench, open at a page describing a brake that failed only in rain."
+          },
+          {
+            "paragraph": "h",
+            "text": "Yet in that pause, Elena's knowledge continued, altered but not extinguished, inside the work itself."
+          }
+        ]
+      }
+    },
+    "q-b-2": {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "She taught him to distrust any system that asked for faith without offering a way to question it."
+          }
+        ]
+      }
+    },
+    "q-b-3": {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3",
+      "answer": "new-arrival",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the new trams arrived almost silent, gliding into the depot as if the building had been holding its breath for them. Managers described the silent trams as progress"
+          }
+        ]
+      }
+    },
+    "q-b-4": {
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4",
+      "answer": "her notebook",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "g",
+            "text": "She left her notebook on Tomas's bench"
+          }
+        ]
+      }
+    }
+  },
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": []
+}

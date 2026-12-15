@@ -1,0 +1,766 @@
+[
+  {
+    "id": "a37b76f9-3e9f-450e-8aa1-164bfbf40e6c",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 3579,
+            "total_tokens": 7272,
+            "cost_currency": "USD",
+            "output_tokens": 3693,
+            "prompt_tokens": 3579,
+            "reasoning_tokens": 2623,
+            "completion_tokens": 3693,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3316,
+            "uncached_input_tokens": 263,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1070
+          },
+          "defects": [
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-1",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-2",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-3",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-4",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-1",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-2",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-3",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-4",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 11793,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "reference_resolution",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3484,
+          "validation_failure": "allocation",
+          "time_to_complete_ms": 11788,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "generate_draft": "passed",
+        "reference_resolution": "failed"
+      },
+      "defects": [
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-1",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-2",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-3",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-4",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-1",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-2",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-3",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-4",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "22b81827-3308-4e03-87fe-85c18b18ff77",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 1,
+        "input_tokens": {
+          "sum": 3579,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 7272,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 3693,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 2623,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 1,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "uncached_input_tokens": {
+          "sum": 263,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1070,
+          "observations": 1
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "allocation"
+      ],
+      "trace_time_to_complete_ms": 11804
+    }
+  },
+  {
+    "id": "2e481117-c8f4-442a-9d07-3903a44fd2b7",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4716,
+            "total_tokens": 7970,
+            "cost_currency": "USD",
+            "output_tokens": 3254,
+            "prompt_tokens": 4716,
+            "reasoning_tokens": 1843,
+            "completion_tokens": 3254,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 4716,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1411
+          },
+          "defects": [
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-1",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-2",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-3",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-a-4",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-1",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-2",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-3",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            },
+            {
+              "code": "allocation",
+              "path": [],
+              "stage": "reference_resolution",
+              "entity": "q-b-4",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 9399,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "temperature": 0.3,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "reference_resolution",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3444,
+          "validation_failure": "allocation",
+          "time_to_complete_ms": 9395,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "refine_draft": "passed",
+        "reference_resolution": "failed"
+      },
+      "defects": [
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-1",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-2",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-3",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-a-4",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-1",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-2",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-3",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        },
+        {
+          "code": "allocation",
+          "path": [],
+          "stage": "reference_resolution",
+          "entity": "q-b-4",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "22b81827-3308-4e03-87fe-85c18b18ff77",
+      "retry_count": 1,
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 8295,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 15242,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6947,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 4466,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 2,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 2
+        },
+        "validation_failures": 2,
+        "uncached_input_tokens": {
+          "sum": 4979,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2481,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "allocation",
+        "allocation"
+      ],
+      "trace_time_to_complete_ms": 21211
+    }
+  },
+  {
+    "id": "063f2488-1231-4636-adcc-1e022b5d60f6",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 719,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "temperature": 0.3,
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 710,
+          "time_to_complete_ms": 715,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "defects": [
+            {
+              "code": "rate_limit",
+              "path": [],
+              "stage": "provider_transport",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 596,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 2,
+          "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "temperature": 0.3,
+          "failure_stage": "provider_transport",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 588,
+          "validation_failure": "rate_limit",
+          "time_to_complete_ms": 592,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "22b81827-3308-4e03-87fe-85c18b18ff77",
+      "retry_count": 2,
+      "trace_usage": {
+        "operations": 4,
+        "input_tokens": {
+          "sum": 8295,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 15242,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6947,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 4466,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 4,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 2
+        },
+        "validation_failures": 3,
+        "uncached_input_tokens": {
+          "sum": 4979,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2481,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "allocation",
+        "allocation",
+        "rate_limit"
+      ],
+      "trace_time_to_complete_ms": 37620
+    }
+  }
+]

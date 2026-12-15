@@ -1,0 +1,261 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Sam, I am writing about our daily arrangements for next week. On Monday, I will take the early bus to work because my car is being repaired. Please feed the cat before you leave in the morning."
+        },
+        {
+          "ref": "b",
+          "text": "On Tuesday and Wednesday, the library near my office will close early for cleaning. I can collect your parcel on Tuesday afternoon if it arrives before four. The parcel is small and light, so I can carry it easily."
+        },
+        {
+          "ref": "c",
+          "text": "Thank you for helping with these changes. Please reply tonight and tell me if the new plan works for you. I will call you on Thursday evening to confirm the details."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "A message about next week"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A new place to fix things together"
+            },
+            {
+              "ref": "b",
+              "text": "Shops stay open later on Fridays"
+            },
+            {
+              "ref": "c",
+              "text": "Concerns about noise and parking"
+            },
+            {
+              "ref": "d",
+              "text": "Flowers planted in the park"
+            }
+          ],
+          "ref": "h1",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Residents of Mill Street have noticed several everyday changes in their neighbourhood this spring. The small park now opens earlier, and volunteers have planted flowers along the path. Local shops have also changed their opening hours, with some staying open later on Fridays. Many people say the area feels busier and more welcoming than it did last year."
+        },
+        {
+          "ref": "b",
+          "text": "The community centre has introduced a weekly repair workshop for residents. People can bring broken lamps, chairs, or bicycles and learn how to fix them with help from volunteers. Organisers say the workshop reduces waste and helps neighbours meet each other. The first session was so popular that a second afternoon was added."
+        },
+        {
+          "ref": "c",
+          "text": "Not everyone welcomes every change. Some residents worry about extra noise when the park stays open late, and a few drivers complain that parking has become harder. The council says it will listen to concerns and review the new arrangements after three months. For now, most families seem pleased with the improvements."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Changes on Mill Street"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "daily arrangements"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "In context, arrangements refers to plans for what will happen each day next week.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "plans for what will happen"
+        },
+        {
+          "ref": "b",
+          "text": "repairs to a car"
+        },
+        {
+          "ref": "c",
+          "text": "letters to a friend"
+        },
+        {
+          "ref": "d",
+          "text": "food for a cat"
+        }
+      ],
+      "prompt": "What does the word \"arrangements\" mean in this message?",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "On Tuesday and Wednesday, the library near my office will close early for cleaning"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The passage says the library closes early on Tuesday and Wednesday, not on Monday.",
+      "prompt": "The library will close early on Monday.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "early bus"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "early bus"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The message states the writer will take the early bus on Monday.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "prompt": "On Monday, I will take the ___ to work.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "the cat"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "the cat"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Sam is asked to feed the cat before leaving in the morning.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "prompt": "Who should Sam feed before he leaves in the morning?",
+      "slot": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The first session was so popular that a second afternoon was added"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The second afternoon was added because the first session was popular, supporting the inference that popularity caused the addition.",
+      "prompt": "A second workshop afternoon was added because the first session attracted many people.",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The community centre has introduced a weekly repair workshop for residents"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "h1",
+      "justification": "Paragraph b is mainly about the new weekly repair workshop where residents fix items together.",
+      "paragraph": "b",
+      "prompt": "Choose the best heading for paragraph b. Headings may be reused.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "three months"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "three months"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The council will review the arrangements after three months.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "prompt": "The council will review the new arrangements after ___.",
+      "slot": "q-b-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "learn how to fix them"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "them"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "\"Them\" refers to the broken items people bring to fix.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "broken lamps, chairs, or bicycles"
+        },
+        {
+          "ref": "b",
+          "text": "volunteers"
+        },
+        {
+          "ref": "c",
+          "text": "residents"
+        },
+        {
+          "ref": "d",
+          "text": "the first session"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "referent": {
+        "paragraph": "b",
+        "text": "broken lamps, chairs, or bicycles"
+      },
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "A2 personal message and B1 community news with required families, competencies, word ranges and exact evidence."
+}

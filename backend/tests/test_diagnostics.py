@@ -199,7 +199,7 @@ def test_failed_generation_retry_limit(fixture_site, monkeypatch):
 
 def test_http_adapter(monkeypatch):
     import json
-    from contextlib import contextmanager
+    from unittest.mock import patch
 
     c = ctx("reading", "en", "A1")
     response = {
@@ -209,23 +209,35 @@ def test_http_adapter(monkeypatch):
         "model": "configured-snapshot",
         "usage": {"total_tokens": 40},
     }
+    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "openai")
+    monkeypatch.setenv("AI_DEFAULT_MODEL", "")
+    monkeypatch.setenv("AI_OUTPUT_MODE", "strict_json_schema")
     monkeypatch.setenv("OPENAI_MODEL", "configured")
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-test-only")
     get_settings.cache_clear()
 
-    @contextmanager
-    def transport(method, url, *, headers, json, timeout):
-        assert json["response_format"]["json_schema"]["strict"] and json["store"] is False
-        assert "account" not in json["messages"][1]["content"]
-        yield httpx.Response(200, json=response)
+    def transport(request):
+        body = json.loads(request.content)
+        assert body["response_format"]["json_schema"]["strict"] and body["store"] is False
+        assert request.url == "https://api.openai.com/v1/chat/completions"
+        assert "account" not in body["messages"][1]["content"]
+        return httpx.Response(200, json=response)
 
-    monkeypatch.setattr(httpx, "stream", transport)
+    client = httpx.AsyncClient
     try:
-        out, model, usage = provider.request("generate", c)
-        assert out.band == "A1" and model == "configured-snapshot" and usage == {"total_tokens": 40}
-        response["choices"][0]["message"]["content"] = "{malformed"
-        with pytest.raises(provider.ProviderError) as err:
-            provider.request("generate", c)
-        assert err.value.code == "invalid_output"
+        mock = httpx.MockTransport(transport)
+        with patch.object(
+            httpx, "AsyncClient", side_effect=lambda **kw: client(**kw, transport=mock)
+        ):
+            out, model, usage = provider.request("generate", c)
+            assert (
+                out.band == "A1"
+                and model == "configured-snapshot"
+                and usage == {"total_tokens": 40}
+            )
+            response["choices"][0]["message"]["content"] = "{malformed"
+            with pytest.raises(provider.ProviderError) as err:
+                provider.request("generate", c)
+            assert err.value.code == "invalid_output"
     finally:
         get_settings.cache_clear()

@@ -3,8 +3,12 @@
 from fastapi import HTTPException
 
 from app.assessment.policy import MAX_TASKS
+from app.assessment.reading import stages
+from app.assessment.reading.contracts import RUBRIC
+from app.footprints import traced
 
 
+@traced
 def owned(db, owner, attempt, *, lock=False, writable=False):
     query = """SELECT a.* FROM assessment_attempts a JOIN language_profiles p ON a.profile_id=p.id
                WHERE a.id=%s AND p.owner_id=%s AND p.archived_at IS NULL"""
@@ -34,11 +38,35 @@ def evidence(db, attempt):
     ).fetchall()
 
 
+@traced
 def snapshot(db, owner, attempt):
     with db.transaction():
         a = owned(db, owner, attempt, lock=True)
         a.pop("request_id")
         a.pop("final_evidence_id")
+        reading_config = a.pop("reading_config")
+        a["archived_at"] = a.pop("reading_abandoned_at")
+        if a["rubric_version"] == RUBRIC:
+            group = (
+                db.execute("SELECT completed_at,abandoned_at FROM diagnostics WHERE id=%s",
+                           (a["diagnostic_id"],)).fetchone()
+                if a["diagnostic_id"] else None
+            )
+            reviewed = bool(group["completed_at"]) if group else a["state"] == "complete"
+            reading = stages.view(
+                db,
+                a | {"reading_abandoned_at": a["archived_at"], "reading_config": reading_config},
+                review_available=reviewed, group_archived=bool(group and group["abandoned_at"]),
+            )
+            a.pop("reading_result")
+            if not reviewed:
+                a["result_level"] = None
+            return {
+                **a, "reading": reading, "history": [], "current": None, "operations": [],
+                "max_tasks": reading.max_units,
+                "unassessed_skills": ["speaking"] if group else ["listening", "speaking"],
+            }
+        a.pop("reading_result")
         history = evidence(db, attempt)
         if a["diagnostic_id"]:
             group = db.execute(
@@ -81,12 +109,14 @@ def snapshot(db, owner, attempt):
         }
 
 
+@traced
 def list_attempts(db, owner, profile):
     from app.profiles.service import owned_profile
 
     owned_profile(db, owner, profile)
     return db.execute(
-        """SELECT id,skill,state,result_level,created_at FROM assessment_attempts
+        """SELECT id,skill,state,result_level,created_at,
+            reading_abandoned_at AS archived_at FROM assessment_attempts
             WHERE profile_id=%s AND diagnostic_id IS NULL ORDER BY created_at DESC,id""",
         (profile,),
     ).fetchall()

@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.007423475999985385,
+  "body": {
+    "authenticated": true
+  },
+  "request_id": "f9d209e0de8e",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "auth.router.logout",
+    "auth.service.logout",
+    "main.response:200"
+  ]
+}

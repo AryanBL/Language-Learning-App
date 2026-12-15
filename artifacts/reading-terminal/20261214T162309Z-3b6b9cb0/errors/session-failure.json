@@ -1,0 +1,20 @@
+{
+  "type": "RuntimeError",
+  "message": "Reading provider settings invalid; see configuration/settings.json",
+  "attempt_id": "f29bb394-5129-42d3-a23d-c0d3d2a4696d",
+  "last_backend_trace": {
+    "source": "worker",
+    "folder": "backend/stage-01-bank-exhausted",
+    "operation": "inspect",
+    "returncode": 0,
+    "footprints": [
+      "worker.import_dependencies",
+      "worker.load_settings",
+      "worker.connect_database",
+      "worker.lookup_attempt",
+      "assessment.reading.stages._active",
+      "assessment.reading.stages._route",
+      "worker.inspect_deliveries"
+    ]
+  }
+}

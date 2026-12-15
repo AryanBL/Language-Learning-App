@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.010036112999841862,
+  "body": {
+    "active_profile_id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+    "interface_language": "en",
+    "profiles": [
+      {
+        "id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+        "learning_language": "en",
+        "support_language": "en",
+        "created_at": "2026-12-13T09:43:54.858153Z",
+        "preferences": {
+          "purpose": "immigration",
+          "interests": [
+            "technology"
+          ],
+          "daily_minutes": 15,
+          "target_skills": [
+            "reading"
+          ],
+          "correction": "end_of_session"
+        }
+      }
+    ]
+  },
+  "request_id": "ddf96c3d8dad",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "profiles.router.list_profiles",
+    "profiles.service.workspace",
+    "main.response:200"
+  ]
+}

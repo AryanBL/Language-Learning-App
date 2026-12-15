@@ -1,0 +1,29 @@
+{
+  "configuration_version": 1,
+  "provider": "openrouter",
+  "transport": "chat_completions",
+  "requested_model": "meta/muse-ember-1.1:free",
+  "model_alias_for": null,
+  "output_mode": "strict_json_schema",
+  "max_completion_tokens": 50000,
+  "timeout_seconds": 360.0,
+  "deadline_seconds": 360.0,
+  "temperature": 0.3,
+  "top_p": null,
+  "top_k": null,
+  "frequency_penalty": null,
+  "presence_penalty": null,
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": null,
+  "request_attempted": true,
+  "wire_reasoning": {
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "request_latency_ms": 564,
+  "http_status": 429,
+  "usage": {},
+  "time_to_complete_ms": 570
+}
