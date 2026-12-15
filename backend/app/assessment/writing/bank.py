@@ -70,6 +70,25 @@ def generate(db, config, key, family, language, topic):
         op: skill.project(op, language, key=key, family=family)
         for op in ("generate", "review", "refine")
     }
+    if config.get("snapshot_version") == 2:
+        if key == "A1":
+            projects["review"]["instruction"] += (
+                "\nAssess supporting opportunities as well as mandatory ones. At A1, W06 "
+                "may be elicited via elementary links or transparent juxtaposition of "
+                "related details. Include it if the actual prompt affords this opportunity."
+            )
+            context["design_constraints"] = (
+                "Use two or three simple moves. Ask for two connected details about the "
+                "same person, object or place, allowing a basic link such as 'and'. "
+                "Use consistent informal singular address throughout. Keep W06 supporting."
+            )
+        for op in ("generate", "refine"):
+            projects[op] = validation.draft_projection(
+                projects[op],
+                op,
+                validation.task_identity(skill, config, key, family, language, "", ""),
+            )
+            projects[op]["draft"] = True
     for _ in range(2):
         task_id = str(uuid4())
         identity = validation.task_identity(
@@ -99,6 +118,8 @@ def generate(db, config, key, family, language, topic):
                 "validation_failed",
                 provenance={"creation": exc.provenance, "error": exc.code},
             )
+            if exc.code not in ai.RETRYABLE:
+                raise
             continue
         output = result.value
         provenance = {"creation": result.provenance}
@@ -142,6 +163,18 @@ def generate(db, config, key, family, language, topic):
             provenance["review"] = assessed.provenance
             decision = review["decision"]
             state = "approved" if decision == "accepted" else decision
+            if state == "approved":
+                previous_tasks = db.execute(
+                    """SELECT public FROM writing_v2_bank
+                       WHERE language=%s AND NOT fixture
+                       AND state IN ('approved','retired','invalidated')""",
+                    (language,),
+                )
+                if validation.near_duplicate(
+                    output["public"], (r["public"] for r in previous_tasks)
+                ):
+                    state = "rejected"
+                    provenance["error"] = "duplicate"
             if decision == "revision_required" and revision == 2:
                 state = "rejected"
                 provenance["error"] = "refinement_budget"
@@ -278,10 +311,15 @@ def assign(db, attempt, skill, ordinal):
             "public": row["public"],
             "private_metadata": row["private"],
         }
-        validation.candidate(skill, output, identity, route["key"])
-        validation.review(
-            skill, row["review"], row["public"], row["private"], row["review"]["review_id"]
-        )
+        try:
+            validation.candidate(skill, output, identity, route["key"])
+            validation.review(
+                skill, row["review"], row["public"], row["private"], row["review"]["review_id"]
+            )
+            validation.match(row["review"], decision="accepted")
+        except SkillError:
+            # A revision approved under older checks must not block later valid stock.
+            continue
         db.execute(
             """INSERT INTO writing_v2_assignments
                (id,attempt_id,profile_id,language,ordinal,revision_id,task_id,blueprint_key,family,

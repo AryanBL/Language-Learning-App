@@ -79,6 +79,7 @@ def compile_report(skill, attempt, decision, rows, *, detailed_feedback=True):
         state = (
             "contradictory"
             if ("competency", cid) in decision.conflicts
+            or {"demonstrated", "not_demonstrated"} <= states
             else "demonstrated"
             if "demonstrated" in states
             else "not_demonstrated"
@@ -97,6 +98,8 @@ def compile_report(skill, attempt, decision, rows, *, detailed_feedback=True):
             for field, kind in (("strengths", "strength"), ("weaknesses", "priority")):
                 for entry in observation[field][:1]:
                     for span in entry["anchors"]["span_ids"][:1]:
+                        if operation == "independent_evaluation":
+                            span = r["decision"].get("independent_spans", {}).get(span, span)
                         eid = fixtures.evidence_id(r["submission_id"], operation, cid, span)
                         approved[eid] = {
                             "competency_id": cid,
@@ -113,7 +116,17 @@ def compile_report(skill, attempt, decision, rows, *, detailed_feedback=True):
         "status": decision.status,
         "level": decision.level,
         "plausible_range": None,
-        "uncertainty": "low" if decision.status == "supported" else "high",
+        "uncertainty": (
+            "high"
+            if decision.status != "supported"
+            else "moderate"
+            if any(
+                r["decision"]["adjudication_id"] or r["decision"]["rating"]["uncertainty"] != "low"
+                for r in usable
+            )
+            or "contradictory" in competencies.values()
+            else "low"
+        ),
         "assessment_complete": True,
         "reason_codes": [stop_reason(decision)],
         "uncovered_competencies": list(decision.missing),

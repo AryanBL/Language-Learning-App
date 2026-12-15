@@ -42,6 +42,42 @@ def configure(monkeypatch):
     get_settings.cache_clear()
 
 
+def test_kilo_anonymous_access_is_limited_to_the_free_model_and_gateway(configure):
+    settings = configure(
+        AI_DEFAULT_PROVIDER="custom",
+        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        CUSTOM_BASE_URL="https://api.kilo.ai/api/gateway",
+        WRITING_GENERATION_REASONING_EFFORT="low",
+    )
+    op = resolve_operation(settings, "generate")
+    assert op.output_mode == "json_schema"
+    assert not bind(settings, op)[1]
+    assert transport.request_body(op, [], "generate", {})["reasoning_effort"] == "low"
+    other = configure(CUSTOM_BASE_URL="https://other.example.org/v1")
+    with pytest.raises(ConfigurationError, match="endpoint"):
+        bind(other, op)
+    with pytest.raises(ConfigurationError, match="credential"):
+        bind(other, resolve_operation(other, "review"))
+
+
+def test_openrouter_free_model_keeps_privacy_and_model_on_failover(configure):
+    settings = configure(
+        AI_DEFAULT_PROVIDER="openrouter",
+        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        WRITING_EVALUATION_REASONING_EFFORT="low",
+    )
+    op = resolve_operation(settings, "evaluate")
+    body = transport.request_body(op, [], "evaluate", {})
+    assert body["model"] == "meta/muse-ember-1.1:free"
+    assert body["provider"] == {
+        "require_parameters": True,
+        "allow_fallbacks": True,
+        "data_collection": "deny",
+    }
+    with pytest.raises(ConfigurationError, match="explicit model"):
+        resolve_operation(configure(AI_DEFAULT_MODEL="unknown/model:free"), "evaluate")
+
+
 @pytest.mark.parametrize(
     ("name", "model", "overrides", "wire", "mode"),
     [
@@ -353,6 +389,8 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     )
     assert result.value == task
     assert messages[0][0] == messages[1][0]
+    assert "title/minLength" in messages[1][-1]["content"]
+    assert "validation_rule" not in result.provenance
     assert [a["validation_outcome"] for a in result.provenance["attempts"]] == [
         "schema_failure",
         "accepted",
@@ -361,6 +399,27 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     assert result.provenance["output_mode"] == mode
     assert "privacy_marker" not in caplog.text
     assert "synthetic-key-one" not in json.dumps(result.provenance)
+
+
+def test_rate_limit_respects_retry_after_without_exceeding_budget(monkeypatch, configure):
+    configure(WRITING_GENERATION_MAX_ATTEMPTS=2, WRITING_GENERATION_DEADLINE_SECONDS=30)
+    skill = bundle()
+    snapshot = ai.snapshot(skill)
+    project = skill.project("generate", "en", key="A1", family="functional_message")
+    delays = []
+    monkeypatch.setattr(ai, "sleep", delays.append)
+    replies = iter(
+        [
+            transport.Reply(None, None, {}, "rate_limit", 0, 7),
+            transport.Reply(None, None, {}, "rate_limit", 0, 60),
+        ]
+    )
+    monkeypatch.setattr(transport, "complete", lambda *args, **kwargs: next(replies))
+    with pytest.raises(transport.ProviderError, match="rate_limit"):
+        ai.run(skill, snapshot, "generate", project, {}, lambda _: None)
+    assert delays == [7]
+    assert transport.retry_seconds("7") == 7
+    assert transport.retry_seconds("invalid") is None
 
 
 def test_exchange_total_deadline_cancels_stream(monkeypatch):

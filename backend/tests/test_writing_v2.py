@@ -111,6 +111,39 @@ def test_task_candidate_and_exact_duplicate():
     copy = deepcopy(output["public"])
     copy["instructions"][0] = "  " + copy["instructions"][0].upper() + "\n"
     assert validation.fingerprint(output["public"]) == validation.fingerprint(copy)
+    copy["scenario"] = copy["scenario"].replace(".", "!")
+    assert validation.near_duplicate(copy, [output["public"]])
+    assert not validation.near_duplicate(copy, [task_examples()["b1-en"]["task"]["public"]])
+    moves = output["private_metadata"]["requirements"]
+    moves.append({**moves[0], "id": "extra", "kind": "optional"})
+    with pytest.raises(SkillError, match="public moves"):
+        validation.candidate(skill, output, identity, "A1")
+
+
+def test_draft_assembly_owns_identity_and_moves():
+    skill = bundle()
+    identity = validation.task_identity(
+        skill, CONFIG, "A1", "functional_message", "en", "a1-en", "r1"
+    )
+    canonical = task_examples()["a1-en"]["task"]
+    project = validation.draft_projection(
+        skill.project("generate", "en", key="A1", family="functional_message"),
+        "generate",
+        identity,
+    )
+    draft = deepcopy(canonical)
+    for key in ("public", "private_metadata"):
+        fields = project["schema"]["properties"][key]["properties"]
+        draft[key] = {k: v for k, v in draft[key].items() if k in fields}
+    assert "instructions" not in draft["public"] and "revision_id" not in draft["private_metadata"]
+    validation.assemble_draft(
+        draft,
+        "generate",
+        {"identity": identity, "intended_use": "targeted", "contract_version": "1.0.0"},
+        skill.blueprints["A1"],
+    )
+    validation.candidate(skill, draft, identity, "A1")
+    assert draft == canonical
 
 
 def verified_rating(text=RESPONSE, skipped=False, operation="evaluate"):
@@ -211,6 +244,72 @@ def make_sample(
         "uncertainty": "low",
     }
     return policy.Sample(key, mode, source, rating, conflicts, independent)
+
+
+def test_screen_dispute_does_not_veto_later_evidence_and_higher_probe_is_not_a_floor():
+    screen = make_sample("screening", "interaction", conflicts=(("sample", None),))
+    a = make_sample("B1", "interaction")
+    b = make_sample("B1", "production")
+    assert policy.requested(bundle(), [screen, a, b], 3).level == "B1"
+    probe = make_sample("B2", "production")
+    assert policy.requested(bundle(), [screen, a, probe], 3).key == "B2"
+    assert policy.requested(bundle(), [screen, a, probe, a], 4).level == "B1"
+    route = policy.requested(bundle(), [make_sample("A1", "interaction")], 2)
+    assert set(route.missing) == {"W04", "W05", "W06"}
+
+
+def test_unsupported_claims_are_withheld_without_inventing_evidence():
+    rating, ids, private = verified_rating()
+    rating["sample_level"] = "B2"
+    row = rating["competencies"][0]
+    row["sufficiency"] = "limited"
+    row["weaknesses"] = [
+        {
+            "feature": "An unclear detail",
+            "frequency": "recurring",
+            "impact": "partial",
+            "anchors": {"span_ids": ["s1"], "requirement_ids": []},
+        }
+    ]
+    assert set(evaluation.restrict_claims(rating, RESPONSE, "A1")) == {
+        "sample_level",
+        "demonstrated_level",
+        "frequency",
+    }
+    assert rating["sample_level"] is None and row["demonstrated_level"] is None
+    assert row["weaknesses"][0]["frequency"] == "not_applicable"
+    validation.rating(bundle(), "evaluate", rating, ids, private, RESPONSE, False)
+    with pytest.raises(SkillError, match="occurrence"):
+        evaluation.restrict_claims(rating, "Unrelated text.", "A1")
+
+
+def test_reconcile_keeps_raters_spans_distinct():
+    primary, ids, private = verified_rating()
+    second, second_ids, _ = verified_rating(operation="independent_evaluation")
+    second["evaluation_id"] = second_ids["evaluation_id"] = "independent-2"
+    second["spans"][0]["quote"] = "bibliothèque"
+    validation.rating(
+        bundle(), "independent_evaluation", second, second_ids, private, RESPONSE, False
+    )
+    scopes = [
+        {"kind": "dimension", "id": "task_communication"},
+        {"kind": "competency", "id": "W01"},
+    ]
+    choice = {
+        "payload": {
+            "adjudication_id": "result",
+            "resolutions": [{"scope": s, "decision": "uphold_independent"} for s in scopes],
+        }
+    }
+    verdict = evaluation.reconcile({"payload": primary}, {"payload": second}, scopes, choice)
+    merged = verdict["rating"]
+    spans = validation.rating(bundle(), "evaluate", merged, ids, private, RESPONSE, False)
+    dimension = next(d for d in merged["dimensions"] if d["dimension_id"] == "task_communication")
+    ref = dimension["anchors"]["span_ids"][0]
+    assert spans[ref]["quote"] == "bibliothèque" and ref != "s1"
+    assert verdict["independent_spans"][ref] == "s1"
+    assert spans["s1"]["quote"] == primary["spans"][0]["quote"]
+    assert merged["competencies"][0]["strengths"][0]["anchors"]["span_ids"] == [ref]
 
 
 def test_routes_on_positive_coverage_and_never_uses_screen_as_confirmation():
@@ -400,6 +499,32 @@ def test_standalone_autosave_conflict_immutable_submission_and_full_report(writi
         with pytest.raises(psycopg.Error):
             db.execute("UPDATE writing_v2_reports SET public='{}'")
     assert client.get(path).json()["report"] == report
+
+
+def test_replenishment_failure_is_bounded_and_retryable(writing_site, monkeypatch):
+    client, _, _ = writing_site
+    monkeypatch.setenv("WRITING_REPLENISH_ON_DEMAND", "true")
+    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "openai")
+    monkeypatch.setenv("AI_DEFAULT_MODEL", "gpt-4.1-mini")
+    get_settings.cache_clear()
+    calls = []
+
+    def unavailable(db, config, key, family, language, topic):
+        calls.append((key, language))
+        raise provider.ProviderError("timeout")
+
+    monkeypatch.setattr(service.bank, "generate", unavailable)
+    path = start(client, new_profile(client))
+    assert next_task(client, path)["preparing_task"]
+    service.replenish_once()
+    service.replenish_once()
+    assert calls == [("screening", "en")]
+    result = client.get(path).json()
+    assert result["error"] == "bank_unavailable" and not result["preparing_task"]
+    assert next_task(client, path)["preparing_task"]
+    assert client.post(path + "/archive", json={}).status_code == 200
+    service.replenish_once()
+    assert len(calls) == 1
 
 
 def test_safe_evaluation_retry_and_bank_shortage(writing_site, monkeypatch):

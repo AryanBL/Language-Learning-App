@@ -24,11 +24,16 @@ Deploy packaged resources as immutable releases. Compatible historical resources
 
 ### Bank and exposure
 
+Version 2 requests only authored draft fields for generation and refinement. The
+backend supplies identity, versions and length guidance, projects the ordered
+requirement actions as learner instructions and validates the complete canonical
+task before blind review. Scoped revisions must preserve unrelated public fields.
+
 An authorized operator chooses a language, blueprint, family and topic hint. The workflow allows up to two generated candidates and two revisions per candidate. Independent review receives the public prompt and trusted design obligations. A blocking finding rejects the candidate. A repairable finding triggers a bounded refinement and fresh independent review. The backend checks identity, required moves, opportunities, length guidance, findings and revision lineage before approval. Review determines educational suitability. Literal checks cannot independently establish task equivalence or fairness.
 
 A bank row stores its exact public and private task, review, revision lineage, topic and family, provider provenance, fingerprint, compatible bundle and lifecycle state. An assignment is a frozen copy of that revision and the exposure event. A profile lock serializes deliveries across standalone and combined attempts. Selection avoids exposed lineages and exact normalized repeats for each profile and learning language. It prefers complementary modes and source demand, then task and topic variety. Skipped and abandoned deliveries count. Retiring or invalidating a revision blocks future assignments and preserves prior assignments and completed evidence.
 
-Fingerprinting normalizes NFC, case and whitespace in ordered scenario, moves and source text. It can miss semantic paraphrases, rearrangements and changed topic details. Task family and operator-supplied topic tags support selection, with no semantic similarity service or calibrated duplicate threshold.
+Fingerprinting normalizes NFC, case and whitespace in ordered scenario, moves and source text. Live generation also rejects prompts with at least eight distinct word triples whose Jaccard overlap with earlier prompts reaches 0.8. This pilot heuristic can miss semantic paraphrases, rearrangements and changed topic details. Task family and topic tags support selection; the threshold is not empirically calibrated.
 
 ### Drafts, submissions and rating
 
@@ -113,6 +118,56 @@ Set `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` and `AXE_SCRIPT`
 Operators can run `python -m app.assessment.writing failures`, `check --attempt "$ATTEMPT_ID"`, `retire "$REVISION_ID"` or `invalidate "$REVISION_ID"`. Before live use, verify reviewed inventory in each language across blueprints, complementary modes and replacement forms. No live calls are required for migration, fixture commands or CI.
 
 ## Text provider configuration
+
+### Local Kilo development
+
+The following settings select the free Muse model for all seven writing operations.
+The legacy text and audio engines in this example use their development fixtures.
+The writing operations use live calls, including learner submissions for rating.
+Use synthetic accounts and responses when testing. Only the exact Kilo gateway
+URLs and this model support anonymous requests; leave `CUSTOM_API_KEY` blank.
+
+```dotenv
+APP_ENVIRONMENT=development
+AI_PROVIDER=fixture
+AUDIO_PROVIDER=fixture
+AI_DEFAULT_PROVIDER=custom
+AI_DEFAULT_MODEL=meta/muse-ember-1.1:free
+CUSTOM_BASE_URL=https://api.kilo.ai/api/gateway
+WRITING_DIAGNOSTIC_V2_ENABLED=true
+WRITING_REPLENISH_ON_DEMAND=true
+WRITING_MAX_COMPLETION_TOKENS=6000
+WRITING_GENERATION_MAX_COMPLETION_TOKENS=3500
+WRITING_REVIEW_MAX_COMPLETION_TOKENS=2200
+WRITING_REFINEMENT_MAX_COMPLETION_TOKENS=4200
+WRITING_FEEDBACK_MAX_COMPLETION_TOKENS=2400
+WRITING_CALL_TIMEOUT_SECONDS=360
+WRITING_CALL_DEADLINE_SECONDS=360
+WRITING_GENERATION_REASONING_EFFORT=low
+WRITING_REVIEW_REASONING_EFFORT=low
+WRITING_REFINEMENT_REASONING_EFFORT=low
+WRITING_EVALUATION_REASONING_EFFORT=low
+WRITING_INDEPENDENT_EVALUATION_REASONING_EFFORT=low
+WRITING_ADJUDICATION_REASONING_EFFORT=low
+WRITING_FEEDBACK_REASONING_EFFORT=low
+```
+
+For OpenRouter, set `AI_DEFAULT_PROVIDER=openrouter` and provide `OPENROUTER_API_KEY`
+in the untracked `.env`. The same explicit `meta/muse-ember-1.1:free` model and
+reasoning settings work with OpenRouter. Automatic model aliases remain disabled.
+For registered free models, OpenRouter may try another upstream serving the
+same model with the same required parameters and `data_collection=deny`.
+HTTP 429 retries respect `Retry-After` or use exponential backoff within the
+operation's attempt and deadline limits. Exhaustion leaves the submission retryable.
+Switching providers applies to new attempts; in-progress attempts retain their pins.
+
+Run `python -m app.assessment.writing check` from `backend` to inspect the effective
+settings. `WRITING_REPLENISH_ON_DEMAND` defaults to false. When enabled, a bank
+miss schedules a bounded live generation and independent review for that attempt's
+language, level and requested mode. The editor polls until a reviewed revision is
+assigned. A failed request returns to the manual retry/finish screen. The worker
+does not receive the learner's response for generation. Use a separate Compose
+project/volume for this branch because its migration history differs from reading.
 
 Start with the root [.env.example](../.env.example). Keep the root `.env` server-side and out of Git. The API and its in-process writing worker read the same settings. Host runs read the file from the repository root and use process environment variables in preference to dotenv. Compose passes the file to the API service, with its container-specific database, SMTP and audio directory settings. After changing `.env`, recreate the API with `docker compose up -d --force-recreate api`. Use `--build` when deploying source changes.
 

@@ -221,7 +221,9 @@ def upper_probe(sample, maximum):
 
 
 def requested(skill, samples, delivered):
-    conflicts = contradictions(samples).union(c for s in samples for c in s.conflicts)
+    conflicts = contradictions(samples).union(
+        c for s in samples if s.key != "screening" for c in s.conflicts
+    )
     credible = [s for s in samples if s.key != "screening" and s.credible]
     candidate = max((s.rating["sample_level"] for s in credible), key=BANDS.index, default=None)
     last = samples[-1] if samples else None
@@ -238,50 +240,16 @@ def requested(skill, samples, delivered):
         return Decision("below_a1", reason="affirmative_below_a1")
 
     if candidate:
-        mandatory = set(skill.blueprints[candidate]["mandatory_competencies"])
-        qualified = [s for s in credible if band_at_least(s.rating["sample_level"], candidate)]
-        seen = set().union(
-            *(observed(s, "competencies", "competency_id", candidate) for s in qualified)
+        # At the task cap, an unconfirmed higher probe must not erase a
+        # corroborated lower band. Only consider bands actually observed.
+        candidates = sorted(
+            {s.rating["sample_level"] for s in credible}, key=BANDS.index, reverse=True
         )
-        missing = tuple(sorted(mandatory - seen))
-        if (
-            delivered == 2
-            and last
-            and last in qualified
-            and not missing
-            and observed(last, "dimensions", "dimension_id", candidate) == skill.dimensions.keys()
-        ):
-            probe = upper_probe(last, "C2")
-            if probe:
-                return Decision(key=probe, reason="upper_boundary")
-        for pair in combinations(qualified, 2):
-            if pair[0].mode == pair[1].mode or all(s.source_based for s in pair):
-                continue
-            competencies = [observed(s, "competencies", "competency_id", candidate) for s in pair]
-            dimensions = set().union(
-                *(observed(s, "dimensions", "dimension_id", candidate) for s in pair)
-            )
-            if (
-                mandatory <= set.union(*competencies)
-                and dimensions == skill.dimensions.keys()
-                and all({"W01", "W02"} <= c for c in competencies)
-                and (candidate != "A1" or set.union(*competencies) & {"W04", "W05", "W06"})
-            ):
-                return Decision("supported", candidate, reason="coverage_met")
-        if delivered >= MAX_TASKS:
-            return Decision("inconclusive", reason="budget_exhausted", missing=missing)
-        modes = {s.mode for s in qualified}
-        mode = (
-            ("production" if "interaction" in modes else "interaction") if len(modes) == 1 else None
-        )
-        if candidate == "A1" and not seen & {"W04", "W05", "W06"}:
-            missing = tuple(sorted({*missing, "W06"}))
-        return Decision(
-            key=candidate,
-            mode=mode,
-            reason="coverage" if missing else "confirmation",
-            missing=missing,
-        )
+        for band in candidates if delivered >= MAX_TASKS else [candidate]:
+            decision = assess_band(skill, credible, band, delivered, last)
+            if decision.status == "supported" or delivered < MAX_TASKS:
+                return decision
+        return assess_band(skill, credible, candidate, delivered, last)
 
     if delivered >= MAX_TASKS:
         return Decision("inconclusive", reason="budget_exhausted")
@@ -302,3 +270,48 @@ def requested(skill, samples, delivered):
         band -= 1
     complementary = "production" if last.mode == "interaction" else "interaction"
     return Decision(key=BANDS[band], mode=complementary, reason="confirmation")
+
+
+def assess_band(skill, credible, candidate, delivered, last):
+    mandatory = set(skill.blueprints[candidate]["mandatory_competencies"])
+    qualified = [s for s in credible if band_at_least(s.rating["sample_level"], candidate)]
+    seen = set().union(
+        *(observed(s, "competencies", "competency_id", candidate) for s in qualified)
+    )
+    missing = tuple(sorted(mandatory - seen))
+    if (
+        delivered == 2
+        and last
+        and last in qualified
+        and not missing
+        and observed(last, "dimensions", "dimension_id", candidate) == skill.dimensions.keys()
+    ):
+        probe = upper_probe(last, "C2")
+        if probe:
+            return Decision(key=probe, reason="upper_boundary")
+    for pair in combinations(qualified, 2):
+        if pair[0].mode == pair[1].mode or all(s.source_based for s in pair):
+            continue
+        competencies = [observed(s, "competencies", "competency_id", candidate) for s in pair]
+        dimensions = set().union(
+            *(observed(s, "dimensions", "dimension_id", candidate) for s in pair)
+        )
+        if (
+            mandatory <= set.union(*competencies)
+            and dimensions == skill.dimensions.keys()
+            and all({"W01", "W02"} <= c for c in competencies)
+            and (candidate != "A1" or set.union(*competencies) & {"W04", "W05", "W06"})
+        ):
+            return Decision("supported", candidate, reason="coverage_met")
+    if delivered >= MAX_TASKS:
+        return Decision("inconclusive", reason="budget_exhausted", missing=missing)
+    modes = {s.mode for s in qualified}
+    mode = ("production" if "interaction" in modes else "interaction") if len(modes) == 1 else None
+    if candidate == "A1" and not seen & {"W04", "W05", "W06"}:
+        missing = tuple(sorted({*missing, "W04", "W05", "W06"}))
+    return Decision(
+        key=candidate,
+        mode=mode,
+        reason="coverage" if missing else "confirmation",
+        missing=missing,
+    )

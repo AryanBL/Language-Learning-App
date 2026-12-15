@@ -217,6 +217,16 @@ REGISTRY = {
         "kimi-k3.1-pro-highspeed": KIMI_K3,
     },
     "openrouter": {
+        "meta/muse-ember-1.1:free": variant(
+            ROUTER,
+            context_window=1048576,
+            max_completion_tokens=524288,
+            can_disable_thinking=False,
+            reasoning_efforts=("minimal", "low", "medium", "high", "xhigh", "max"),
+            thinking_budget=None,
+            frequency_penalty=None,
+            presence_penalty=None,
+        ),
         "openai/gpt-4.1-mini": variant(
             GPT41,
             token_field="max_tokens",

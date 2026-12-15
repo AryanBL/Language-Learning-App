@@ -32,6 +32,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
   const moveFocus = useRef(false);
   const currentId = attempt?.id;
   const state = attempt?.state;
+  const preparing = attempt?.preparing_task;
   const running = state === "queued" || state === "evaluating";
   const archived = readOnly || attempt?.archived;
 
@@ -46,7 +47,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
   }, [attemptId, reload]);
 
   useEffect(() => {
-    if (!running || !currentId || archived) return;
+    if ((!running && !preparing) || !currentId || archived) return;
     let active = true;
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
@@ -56,7 +57,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
         if (!active) return;
         setAttempt(value);
         setPollError(false);
-        if (!["queued", "evaluating"].includes(value.state)) return;
+        if (!value.preparing_task && !["queued", "evaluating"].includes(value.state)) return;
       } catch {
         if (active) setPollError(true);
       }
@@ -64,7 +65,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
     }
     void poll();
     return () => { active = false; clearTimeout(timer); };
-  }, [running, currentId, archived]);
+  }, [running, preparing, currentId, archived]);
 
   useEffect(() => {
     if (state !== "complete" || !currentId || !onUpdate || announced.current === currentId) return;
@@ -131,7 +132,10 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
         {local("Reload diagnostic", "بارگیری دوبارهٔ ارزیابی")}
       </button>}
     </Notice>}
-    {!loading && intro && (!attemptId || attempt || !error) && !archived && <div className="writing-intro">
+    {preparing && !archived && <p role="status">{pollError
+      ? local("Connection interrupted. Checking again…", "ارتباط قطع شد. در حال بررسی دوباره…")
+      : local("Preparing and reviewing your next task…", "در حال آماده‌سازی و بررسی تکلیف بعدی…")}</p>}
+    {!preparing && !loading && intro && (!attemptId || attempt || !error) && !archived && <div className="writing-intro">
       <p>{local("Write for everyday situations and different readers. Your first short sample helps choose the tasks that follow.",
         "برای موقعیت‌های روزمره و مخاطبان مختلف بنویسید. نخستین نمونهٔ کوتاه به انتخاب تکلیف‌های بعدی کمک می‌کند.")}</p>
       <ul className="writing-intro-details">
@@ -146,7 +150,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
         {local("Start writing", "شروع نوشتن")}<ArrowRight size={17} className="direction-arrow" aria-hidden="true" />
       </button>}
     </div>}
-    {attempt && !intro && state === "awaiting_task" && !archived && <div className="writing-stage">
+    {attempt && !preparing && !intro && state === "awaiting_task" && !archived && <div className="writing-stage">
       {attempt.error ? <Notice tone="error">{attempt.error === "bank_unavailable"
         ? local("A suitable writing task is temporarily unavailable. Any submitted work is safe.",
           "تکلیف نوشتاری مناسب فعلاً در دسترس نیست. پاسخ‌های ارسال‌شده محفوظ هستند.")

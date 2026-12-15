@@ -89,6 +89,7 @@ class Attempt(BaseModel):
     draft: Draft | None
     submission: Submitted | None
     completed_tasks: int
+    preparing_task: bool = False
     retry_available: bool
     phase: Literal["primary", "additional_review", "report"] | None
     error: Literal["bank_unavailable", "configuration_unavailable", "evaluation_unavailable"] | None

@@ -30,6 +30,7 @@ jobs:
       - run: ruff check .
       - run: mypy app
       - run: pytest -q
+      - run: python -m unittest discover -s app/skills/writing-diagnostic/tests
   frontend:
     runs-on: ubuntu-latest
     env:

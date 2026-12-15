@@ -115,6 +115,10 @@ def mapping(secret: SecretStr, field: str) -> dict:
     raise ConfigurationError(f"{field} must be a JSON object")
 
 
+KILO_ENDPOINTS = {"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"}
+KILO_MUSE = "meta/muse-ember-1.1:free"
+
+
 def capabilities(settings: Settings, provider: str, model: str) -> Capabilities:
     if provider not in PROVIDERS:
         raise ConfigurationError("Unknown provider")
@@ -138,6 +142,17 @@ def capabilities(settings: Settings, provider: str, model: str) -> Capabilities:
         base = Capabilities(token_field="max_completion_tokens")
     if provider == "custom":
         base = variant(base, token_field=settings.custom_max_tokens_field)
+        if model == KILO_MUSE and endpoint(settings, provider) in KILO_ENDPOINTS and not profile:
+            return variant(
+                base,
+                temperature=(0, 2),
+                context_window=1048576,
+                max_completion_tokens=524288,
+                thinking="always",
+                thinking_default=True,
+                reasoning_efforts=("minimal", "low", "medium", "high", "xhigh", "max"),
+                output_modes=("json_schema", "json_object", "prompt_json"),
+            )
     if provider == "openrouter":
         base = variant(base, caching="endpoint_dependent", usage=ROUTER.usage)
     if profile is None:
@@ -258,7 +273,8 @@ def validate(config: Operation) -> Operation:
     if config.provider == "openrouter" and (
         "/" not in config.model
         or config.model.split("/", 1)[0] == "openrouter"
-        or config.model.endswith((":free", ":auto"))
+        or config.model.endswith(":auto")
+        or (config.model.endswith(":free") and not registered("openrouter", config.model))
     ):
         raise ConfigurationError("OpenRouter requires an explicit model without a routing alias")
     if config.thinking is not None and (
@@ -395,6 +411,14 @@ def bind(settings: Settings, config: Operation) -> tuple[str, SecretStr] | None:
     if endpoint_hash(url) != config.endpoint_hash:
         raise ConfigurationError("Pinned provider endpoint unavailable")
     key = credential(settings, config.provider, config.credential_alias or "")
+    if (
+        key is None
+        and config.provider == "custom"
+        and config.model == KILO_MUSE
+        and url in KILO_ENDPOINTS
+        and config.credential_alias == "default"
+    ):
+        return url, SecretStr("")
     if key is None:
         raise ConfigurationError("Pinned provider credential unavailable")
     if not re.fullmatch(r"[!-~]+", key.get_secret_value()):

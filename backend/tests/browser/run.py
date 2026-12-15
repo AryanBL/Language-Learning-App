@@ -18,12 +18,13 @@ from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
 from app.assessment import provider
+from app.assessment.text_ai.configuration import Overrides
 from app.assessment.writing import evaluation as writing_evaluation
 from app.assessment.writing import fixtures as writing_fixtures
 from app.assessment.writing.skill import AI_OPERATIONS
 from app.assessment.writing.skill import bundle as writing_bundle
 from app.auth import service as auth
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.main import app
 from app.migrate import migrate
 from app.profiles import service as profiles
@@ -33,6 +34,9 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def server():
+    for model in (Settings, Overrides):
+        model.model_config["env_file"] = None
+    get_settings.cache_clear()
     original = provider.request
     fail_once = True
 

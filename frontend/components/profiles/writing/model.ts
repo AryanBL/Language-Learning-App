@@ -43,6 +43,7 @@ export type Attempt = {
   draft: Draft | null;
   submission: Submitted | null;
   completed_tasks: number;
+  preparing_task: boolean;
   retry_available: boolean;
   phase: "primary" | "additional_review" | "report" | null;
   error: "bank_unavailable" | "configuration_unavailable" | "evaluation_unavailable" | null;

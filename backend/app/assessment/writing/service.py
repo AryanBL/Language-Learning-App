@@ -2,21 +2,23 @@
 
 import asyncio
 import logging
+from secrets import choice
 from uuid import uuid4
 
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment import provider
-from app.assessment.writing import ai, bank, evaluation, policy, report
+from app.assessment.writing import ai, bank, evaluation, policy, report, validation
 from app.assessment.writing import repository as repo
 from app.assessment.writing.skill import SkillError, resolve
+from app.config import get_settings
 from app.db import get_pool
 
 LOG = logging.getLogger(__name__)
 
 
-def deliver(db, owner, attempt):
+def deliver(db, owner, attempt, *, allow_request=True):
     with db.transaction():
         a = repo.owned(db, owner, attempt)
         repo.lock_profile(db, a["profile_id"])
@@ -31,10 +33,79 @@ def deliver(db, owner, attempt):
             error = "writing_configuration_unavailable"
         else:
             error = None if delivered else "writing_bank_unavailable"
+            if (
+                not delivered
+                and allow_request
+                and get_settings().writing_replenish_on_demand
+                and all(
+                    ai.selected_provider(a["config"], op) != "fixture"
+                    for op in ("generate", "review", "refine")
+                )
+            ):
+                error = "writing_task_requested"
         db.execute(
             "UPDATE writing_v2_attempts SET state=%s,error_code=%s WHERE id=%s",
             ("awaiting_task" if error else "draft", error, attempt),
         )
+
+
+def replenish_once():
+    # One session lock per request. A crash releases the lock and leaves the
+    # request queued. Never hold a transaction or learner lock over inference.
+    with get_pool().connection() as db:
+        request = db.execute(
+            """SELECT w.*,p.owner_id,hashtextextended(w.id::text,0) AS lock_key
+               FROM writing_v2_attempts w JOIN language_profiles p ON p.id=w.profile_id
+               LEFT JOIN diagnostics d ON d.id=w.diagnostic_id
+               WHERE w.state='awaiting_task' AND w.error_code='writing_task_requested'
+               AND p.archived_at IS NULL AND w.abandoned_at IS NULL AND d.abandoned_at IS NULL
+               ORDER BY w.created_at LIMIT 1"""
+        ).fetchone()
+        if not request:
+            return
+        args = (request["lock_key"],)
+        if not db.execute("SELECT pg_try_advisory_lock(%s) AS locked", args).fetchone()["locked"]:
+            return
+        try:
+            attempt = request["id"]
+            owner = request["owner_id"]
+            current = repo.owned(db, owner, attempt)
+            if current["archived_at"] or current["error_code"] != "writing_task_requested":
+                return
+            config = current["config"]
+            skill = resolve(config)
+            route = current["route"]
+            key = route["key"]
+            families = [
+                f
+                for f in skill.blueprints[key]["task_families"]
+                if (not route.get("mode") or skill.families[f]["mode"] == route["mode"])
+                and f not in {"source_based_writing", "information_synthesis", "data_description"}
+                and set(skill.blueprints[key]["mandatory_competencies"])
+                <= set(skill.families[f]["competencies"])
+            ]
+            if families and get_settings().writing_replenish_on_demand:
+                topic = choice(
+                    (
+                        "neighbourhood garden",
+                        "library event",
+                        "book exchange",
+                        "shared workshop",
+                        "community art project",
+                        "local walking group",
+                    )
+                )
+                bank.generate(db, config, key, choice(families), current["language"], topic)
+            deliver(db, owner, attempt, allow_request=False)
+        except (provider.ProviderError, SkillError, HTTPException) as exc:
+            LOG.warning("Writing replenishment unavailable: %s", type(exc).__name__)
+            db.execute(
+                """UPDATE writing_v2_attempts SET error_code='writing_bank_unavailable'
+                   WHERE id=%s AND error_code='writing_task_requested'""",
+                (request["id"],),
+            )
+        finally:
+            db.execute("SELECT pg_advisory_unlock(%s)", args)
 
 
 def retry(db, owner, attempt):
@@ -278,6 +349,25 @@ def work(job, attempt, lease):
         if adjudication is None:
             return
     verdict = evaluation.reconcile(primary, second, scopes, adjudication)
+    if adjudication:
+        try:
+            validation.rating(
+                skill,
+                "evaluate",
+                verdict["rating"],
+                {"response_id": str(job["id"]), "revision_id": current["revision_id"]},
+                current["private"],
+                job["original"],
+                job["skipped"],
+            )
+        except SkillError:
+            # A mix of individually valid judgments can violate cross-scope
+            # constraints. Preserve both originals but withhold this sample.
+            verdict["rating"] = primary["payload"]
+            verdict["sources"] = {}
+            verdict["dimension_sources"] = {}
+            verdict["independent_spans"] = {}
+            verdict["unresolved"] = scopes
     current["decision"] = verdict
     outcome = policy.requested(
         skill, [*prior, evaluation.sample(skill, current, verdict)], len(rows)
@@ -296,6 +386,14 @@ def work(job, attempt, lease):
         )
         for observation in verdict["rating"]["competencies"]:
             cid = observation["competency_id"]
+            source = verdict["sources"].get(cid, "evaluate")
+            # The evidence table references the original rating, not the
+            # reconciled projection with its namespaced span IDs.
+            source_row = next(
+                row
+                for row in ratings[source]["payload"]["competencies"]
+                if row["competency_id"] == cid
+            )
             db.execute(
                 """INSERT INTO writing_v2_evidence
                    (submission_id,attempt_id,competency_id,dimension,observation,source_operation)
@@ -305,8 +403,8 @@ def work(job, attempt, lease):
                     attempt["id"],
                     cid,
                     skill.competencies[cid]["dimension"],
-                    Jsonb(observation),
-                    verdict["sources"].get(cid, "evaluate"),
+                    Jsonb(source_row),
+                    source,
                 ),
             )
         db.execute(
@@ -407,13 +505,17 @@ def process_once():
         ai.AUDIT.reset(audit)
 
 
-async def worker(stop):
+async def run_queue(stop, process):
     while not stop.is_set():
         try:
-            await asyncio.to_thread(process_once)
+            await asyncio.to_thread(process)
         except Exception as exc:
             LOG.warning("Writing queue unavailable error_type=%s", type(exc).__name__)
         try:
             await asyncio.wait_for(stop.wait(), timeout=1.2)
         except TimeoutError:
             pass
+
+
+async def worker(stop):
+    await asyncio.gather(run_queue(stop, process_once), run_queue(stop, replenish_once))

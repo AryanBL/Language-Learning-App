@@ -7,14 +7,25 @@ from fastapi.testclient import TestClient
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
+from app.assessment.text_ai.configuration import Overrides
 from app.auth.router import _attempts
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.db import get_pool
 from app.main import app
 from app.migrate import migrate
 
 ORIGIN = {"Origin": "http://localhost:3000"}
 PASSWORD = "sample-project-passphrase"
+
+
+@pytest.fixture(autouse=True)
+def isolate_dotenv(monkeypatch):
+    # Never inherit a developer's live endpoints or credentials in offline tests.
+    for model in (Settings, Overrides):
+        monkeypatch.setitem(model.model_config, "env_file", None)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 @pytest.fixture

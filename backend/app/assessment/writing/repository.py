@@ -236,6 +236,7 @@ def public_attempt(db, owner, attempt):
             draft=d,
             submission=submission,
             completed_tasks=count,
+            preparing_task=a["error_code"] == "writing_task_requested" and not a["archived_at"],
             error=ERRORS.get(a["error_code"]),
             retry_available=bool(a["state"] == "evaluation_failed" and job and job["tries"] < 3),
             phase=job["phase"] if job else None,

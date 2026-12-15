@@ -35,7 +35,14 @@ def start(db, owner, profile, body):
         ).fetchone()
         if active:
             raise HTTPException(409, "An open attempt already exists for this skill")
-        if body.skill == "writing" and writing.enabled():
+        if body.skill == "writing" and (
+            writing.enabled()
+            or db.execute(
+                """SELECT 1 FROM writing_v2_attempts WHERE profile_id=%s AND diagnostic_id IS NULL
+               AND state<>'complete' AND abandoned_at IS NULL""",
+                (profile,),
+            ).fetchone()
+        ):
             raise HTTPException(409, "Start Writing V2 for this profile")
         attempt = uuid4()
         db.execute(
@@ -260,8 +267,12 @@ def process(owner, attempt, op, ordinal):
                 """UPDATE assessment_operations SET status='ok',model=%s,usage=%s,
                        provider=CASE WHEN %s THEN 'local' ELSE provider END,
                        finished_at=now() WHERE id=%s""",
-                (model, listening.recording_usage(usage, recording) if recording else Jsonb(usage),
-                 model == "local-insufficient-v1", ticket),
+                (
+                    model,
+                    listening.recording_usage(usage, recording) if recording else Jsonb(usage),
+                    model == "local-insufficient-v1",
+                    ticket,
+                ),
             )
             if isinstance(output, Evaluation):
                 finish_item(db, a, item_id, output.verdict, output.model_dump())
@@ -287,9 +298,15 @@ def insert_item(db, attempt, item, ordinal, ctx, output):
         (id,attempt_id,ordinal,band,prompt,passage,choices,answer_index,anchor,criterion)
         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
         (
-            item, attempt, ordinal, ctx["band"], output.prompt,
-            output.passage if objective else None, output.choices if objective else None,
-            output.answer_index if objective else None, output.anchor if objective else None,
+            item,
+            attempt,
+            ordinal,
+            ctx["band"],
+            output.prompt,
+            output.passage if objective else None,
+            output.choices if objective else None,
+            output.answer_index if objective else None,
+            output.anchor if objective else None,
             output.criterion if objective else None,
         ),
     )

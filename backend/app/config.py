@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     openrouter_zdr: bool = False
     openai_model: str = ""
     writing_diagnostic_v2_enabled: bool = False
+    writing_replenish_on_demand: bool = False
     writing_v2_review_model: str = ""
     writing_v2_second_model: str = ""
     writing_max_completion_tokens: int = Field(default=7200, gt=0)

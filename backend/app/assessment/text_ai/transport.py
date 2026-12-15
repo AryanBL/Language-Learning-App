@@ -4,6 +4,8 @@ import asyncio
 import json
 import logging
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from math import isfinite
 from time import monotonic
 
@@ -32,6 +34,18 @@ class Reply:
     usage: dict
     error: str | None
     latency_ms: int
+    retry_after: float | None = None
+
+
+def retry_seconds(header: str) -> float | None:
+    try:
+        seconds = float(header)
+    except ValueError:
+        try:
+            seconds = (parsedate_to_datetime(header) - datetime.now(UTC)).total_seconds()
+        except (ValueError, TypeError, OverflowError):
+            return None
+    return max(0, seconds) if isfinite(seconds) else None
 
 
 def request_body(config: Operation, messages: list[dict], name: str, schema: dict) -> dict:
@@ -65,7 +79,13 @@ def request_body(config: Operation, messages: list[dict], name: str, schema: dic
     ):
         body["thinking"] = {"type": "enabled" if thinking else "disabled"}
     if config.provider == "openrouter":
-        routing = {"require_parameters": True, "allow_fallbacks": False, "data_collection": "deny"}
+        # A free model can be served by multiple upstreams. Permit an alternate
+        # endpoint for that exact model while retaining parameter and privacy checks.
+        routing = {
+            "require_parameters": True,
+            "allow_fallbacks": config.model.endswith(":free"),
+            "data_collection": "deny",
+        }
         if config.router_zdr:
             routing["zdr"] = True
         body["provider"] = routing
@@ -292,10 +312,15 @@ async def exchange(
         client.stream(
             "POST",
             url + "/chat/completions",
-            headers={"Authorization": "Bearer " + key.get_secret_value()},
+            headers={"Authorization": "Bearer " + key.get_secret_value()} if key else {},
             json=body,
         ) as response,
     ):
+        if response.status_code == 429 and "retry-after" in response.headers:
+            raise ProviderError(
+                "rate_limit",
+                provenance={"retry_after": retry_seconds(response.headers["retry-after"])},
+            )
         raw = bytearray()
         async for part in response.aiter_bytes(chunk_size=8192):
             raw.extend(part)
@@ -305,6 +330,8 @@ async def exchange(
 
 
 def redact(value: str, secret: str) -> str:
+    if not secret:
+        return value
     return value.replace(secret, "[redacted]").replace(json.dumps(secret)[1:-1], "[redacted]")
 
 
@@ -353,6 +380,7 @@ def send(
     name: str = "",
 ) -> Reply:
     started = monotonic()
+    retry_after = None
     try:
         status, raw = asyncio.run(exchange(url, key, body, timeout, deadline))
     except (TimeoutError, httpx.TimeoutException):
@@ -361,6 +389,7 @@ def send(
         code = "network"
     except ProviderError as exc:
         code = exc.code
+        retry_after = exc.provenance.get("retry_after")
     else:
         if log_response and status == 200:
             LOG.warning(
@@ -377,4 +406,5 @@ def send(
         normalize_usage(None, provider, None),
         code,
         round((monotonic() - started) * 1000),
+        retry_after,
     )

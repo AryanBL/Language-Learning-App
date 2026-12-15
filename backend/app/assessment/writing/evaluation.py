@@ -19,6 +19,51 @@ def sample(skill, assignment, decision):
     )
 
 
+def restrict_claims(value, text, ceiling):
+    """Withhold unsupported optional claims; never add evidence or infer a level."""
+    from app.assessment.contracts import BANDS
+
+    spans = validation.anchor_spans(value, text)
+    withheld = []
+
+    def supported(performance, sufficiency, anchors):
+        return (
+            performance in ("strong", "adequate", "mixed")
+            and sufficiency == "sufficient"
+            and bool(anchors)
+        )
+
+    level = value["sample_level"]
+    if level and (
+        BANDS.index(level) > BANDS.index(ceiling)
+        or not supported(value["sample_performance"], value["sample_sufficiency"], spans)
+    ):
+        value["sample_level"] = None
+        withheld.append("sample_level")
+    for row in value["competencies"] + value["dimensions"]:
+        observations = row.get("strengths", []) + row.get("weaknesses", [])
+        anchors = (
+            row["anchors"]["span_ids"]
+            if "anchors" in row
+            else any(entry["anchors"]["span_ids"] for entry in observations)
+        )
+        if row["demonstrated_level"] and (
+            row.get("status", "demonstrated") != "demonstrated"
+            or not supported(row["performance"], row["sufficiency"], anchors)
+        ):
+            row["demonstrated_level"] = None
+            withheld.append("demonstrated_level")
+        for finding in row.get("weaknesses", []):
+            if finding["frequency"] not in ("recurring", "systematic"):
+                continue
+            refs = finding["anchors"]["span_ids"]
+            ordered = sorted((spans[key] for key in refs), key=lambda s: s["start"])
+            if len(ordered) < 2 or any(a["end"] > b["start"] for a, b in zip(ordered, ordered[1:])):
+                finding["frequency"] = "not_applicable"
+                withheld.append("frequency")
+    return withheld
+
+
 def evaluate(skill, config, operation, assignment, submission):
     private = assignment["private"]
     text = submission["original"]
@@ -40,8 +85,11 @@ def evaluate(skill, config, operation, assignment, submission):
         ids=[x["competency_id"] for x in private["opportunities"]],
     )
     spans = {}
+    withheld = []
 
     def check(value):
+        if config.get("snapshot_version") == 2 and text and text.strip():
+            withheld[:] = restrict_claims(value, text, private["target_level"])
         validated = validation.rating(
             skill, operation, value, ids, private, text, submission["skipped"]
         )
@@ -83,6 +131,8 @@ def evaluate(skill, config, operation, assignment, submission):
         check,
         fixture=offline,
     )
+    if withheld:
+        result.provenance["withheld_claims"] = withheld
     return result.value, spans, result.provenance
 
 
@@ -177,6 +227,35 @@ def adjudicate(skill, config, assignment, submission, first, second, scopes):
 def reconcile(primary, independent, scopes, adjudication):
     verdict = deepcopy(primary["payload"])
     selections = {}
+    dimension_sources = {}
+    span_sources = {}
+    reserved = {span["id"] for span in verdict["spans"]}
+    imported = {}
+
+    def import_row(row):
+        # Span IDs are local to a rating. Never resolve a second rater's "s1"
+        # against a different quote in the primary evaluation.
+        row = deepcopy(row)
+        originals = {s["id"]: s for s in independent["payload"]["spans"]}
+        anchors = (
+            [row["anchors"]]
+            if "dimension_id" in row
+            else [x["anchors"] for x in row["strengths"] + row["weaknesses"]]
+        )
+        for anchor in anchors:
+            for i, old in enumerate(anchor["span_ids"]):
+                if old not in imported:
+                    number = len(imported)
+                    while f"second-{number}" in reserved:
+                        number += 1
+                    new = f"second-{number}"
+                    reserved.add(new)
+                    imported[old] = new
+                    span_sources[new] = old
+                    verdict["spans"].append({**originals[old], "id": new})
+                anchor["span_ids"][i] = imported[old]
+        return row
+
     unresolved = []
     resolutions = (
         {
@@ -211,17 +290,21 @@ def reconcile(primary, independent, scopes, adjudication):
                 else ("dimensions", "dimension_id")
             )
             verdict[bucket] = [
-                next(row for row in alternate[bucket] if row[key] == cid)
+                import_row(next(row for row in alternate[bucket] if row[key] == cid))
                 if old[key] == cid
                 else old
                 for old in verdict[bucket]
             ]
             if kind == "competency" and cid:
                 selections[cid] = "independent_evaluation"
+            elif kind == "dimension":
+                dimension_sources[cid] = "independent_evaluation"
     return {
         "rating": verdict,
         "unresolved": unresolved,
         "sources": selections,
+        "dimension_sources": dimension_sources,
+        "independent_spans": span_sources,
         "independent": independent is not None,
         "floor_confirmed": independent is not None
         and all("task_floor" in record["payload"]["flags"] for record in (primary, independent)),
