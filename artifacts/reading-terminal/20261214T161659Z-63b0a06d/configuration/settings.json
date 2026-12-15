@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "environment": "development",
+  "frontend_origin": "http://localhost:3000",
+  "operations": {
+    "generation": {
+      "configuration_version": 1,
+      "provider": "custom",
+      "requested_model": "kilo-auto/free",
+      "request_attempted": false,
+      "credential_required": true,
+      "credential_present": false,
+      "error": "unsupported_parameters",
+      "parameter": "output_mode"
+    },
+    "review": {
+      "configuration_version": 1,
+      "provider": "custom",
+      "transport": "chat_completions",
+      "requested_model": "kilo-auto/free",
+      "model_alias_for": null,
+      "output_mode": "prompt_json",
+      "max_completion_tokens": 50000,
+      "timeout_seconds": 360.0,
+      "deadline_seconds": 360.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": null,
+      "reasoning_effort": null,
+      "thinking_budget": null,
+      "credential_present": false,
+      "credential_required": true,
+      "error": "configuration",
+      "parameter": "credential"
+    },
+    "refinement": {
+      "configuration_version": 1,
+      "provider": "custom",
+      "requested_model": "kilo-auto/free",
+      "request_attempted": false,
+      "credential_required": true,
+      "credential_present": false,
+      "error": "unsupported_parameters",
+      "parameter": "temperature"
+    }
+  },
+  "valid": false,
+  "generation_attempts": 3,
+  "max_calls_per_module": 6,
+  "providers": [
+    "custom"
+  ]
+}

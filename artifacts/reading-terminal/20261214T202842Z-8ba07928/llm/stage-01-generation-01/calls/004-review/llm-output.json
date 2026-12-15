@@ -1,0 +1,154 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2"
+      ],
+      "dimension": "independence",
+      "reason": "Both items test the same overall gist of passage-a with closely related correct options, so they are largely redundant and not fully independent measures of R01."
+    },
+    {
+      "affected": [
+        "q-a-1"
+      ],
+      "dimension": "clarity",
+      "reason": "The correct option closely reproduces wording from paragraph a, giving a keyword-matching cue that makes the item easier than its intended gist construct, although it remains defensible at A2."
+    },
+    {
+      "affected": [
+        "q-b-1"
+      ],
+      "dimension": "competency",
+      "reason": "The keyed inference is stated almost explicitly in the final sentence of paragraph c, so the item functions more as explicit detail (R02) than as a supported local inference (R04)."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": false,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "This guide explains how to use our shared kitchen and laundry room safely."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "You may use the large tables, but please clean them after you finish."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "the sink",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Put dirty dishes in the sink"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "them"
+          },
+          {
+            "paragraph": "c",
+            "text": "your clothes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the garden is less about vegetables than about having a reason to meet neighbours each week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "has become the neighbourhood's busiest meeting place on Saturday mornings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The change began two years ago, when the council offered grants for unused land."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "twenty boxes",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "fill twenty boxes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4"
+    }
+  ]
+}

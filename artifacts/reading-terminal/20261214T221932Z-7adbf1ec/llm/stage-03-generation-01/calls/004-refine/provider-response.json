@@ -1,0 +1,66 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 6.159962976998941,
+  "body": {
+    "id": "01a276a5-d5f1-73bb-af0a-33446f2cf971",
+    "object": "chat.completion",
+    "created": 1797286909,
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\":{\"q-a-3\":{\"slot\":\"q-a-3\",\"prompt\":\"Within what timeframe did the council announce the bridge would reopen?\",\"justification\":\"R02 explicit detail: paragraph c states the council announced the bridge would reopen within days, before engineers had inspected the supports. The timeframe is a unique short extract.\",\"family\":\"SHORT_ANSWER\",\"answer\":[\"within days\"],\"normalization\":{\"ignore_case\":true,\"surrounding_punctuation\":\"\"},\"evidence\":{\"kind\":\"text\",\"anchors\":[{\"paragraph\":\"c\",\"text\":\"the bridge would reopen within days\"}]}}}}",
+          "refusal": null,
+          "reasoning": "Reviewing q-a-3 for word-limit compliance and evidence uniqueness, and narrowing the prompt to enforce a four-word extract.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.summary",
+              "summary": "Reviewing q-a-3 for word-limit compliance and evidence uniqueness, and narrowing the prompt to enforce a four-word extract.",
+              "format": "unknown",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "Q-PaDgEhwOScWVJykzoCOueuHvT7upXsrPZIONAnSsk0Duo51WuhL_U7UdU_GVWpKmUY_UXsB_oCD5PGGlpvyqdIGpTKrwEkWNGW84pflqTc7xbVRzQGwuX461KxUuCETwibWOyRyhlPfAgCcN7KEa4Ezcb2MjOAWy2eGU2_fqhzmLuL16XHLDUCUV7aRaIbePfeA546y4331L2j3NZuPkUAjx9_AadlWCxBf8N5q49zXQT-DTk154ZqJlhxtg-my7BKiRJg1HNXM69t0zHT3Sy7fN7HMA9wdtv4at6fVXToivNppA_Z0zjnHUEdNO8lFxemYRmkWGtOVG90y94yqgEMcHEr2F35Od1HBirVjDY_ZDfYpC_oqaoPTPPWQ3XheXFAg9NLxsGftPfX3Rxi81w8PjuUu1EKPflaMujEv0QuEC9tuki__3VjF9dMkb5uy-ZfEQFZJbxWtjtkfHmHNppvPlWWjphYckC7rE58p7h1dNwyJFS1HFIxkPoJXN1Xvka4ZjSoCjK3doJ299HYLbSvXlsmEnvVsN05d1C4xeW7FcbJvEgDbyFQ1wz1TKA3Hlow74NjA1Mu6ZkTCogNq_Z50BD5nv_14iS0wao5CpPLQYHitd4URI3fm9Hj_Q5G750TmOuP2XtV8cgN7-uadaizDX_miVMmNeymM5zV_KIa7Xjjzcoa2H8azYGI2d9VrduJsfs1hh_X9SIReSaJbwPRu7u2hO4GfBvmTlLwOEYQkhXWijBSnhBoo1kOtGbBdw66d28zX0-WyUiKhd-OI4Yad6EiC0kucZkcW73auVUefjdgm95iHeGMzLoqvYstq3w4NsL-CnQmelFlt0ot31cyNBOd6I8CX9Lb-lThUshk1b3_WgWqw0LgWtkvxr7Y80yqYG5-XrrAfbtCu_5VX2Rky2gkIK4bezmmNz-cXbtuhn-qEa1T3-ObPLn4hWnuX-tMKT-nOr23AthyZQJqtf2vKGv98RdoUgNv6VdRFzbswKdhEkSdqhVwFrAZ2v8JArXzox8K5h92UlLLoz6pxfQDtNv2n77jItRudg81u1R_yHPKEU36xsIK8DXkyC8Apq1wUvoIRX-e68hWUoWov7qI9EIQt8hp7R2-KapsEuvwk1ZOnQRdLdOSa66Vu5ib2zJas9-RFl8giiBtVuDMPeB8sOcmdcMutDHuOI88KWO7E9mZa-h054owKbLRDuO0Ff-4HVTOOl3J0NPAIEX5PjhaFkFetsq8MTvdYUoiMWshdUC0djND-qJgoHv9kEtbo_uBfCCv_mEoCTkEeeNgpswQyKGFVYXJ1srhFiUiywvT-nYoDmLG32es0PD5kP_J7K8CPDY_tA97-h6HESMrhv5gOe8695HNP1BiaJiPLsKNwOtuqRF9Y8rS5QUjL_2BE8yUknVKPCp3Fn43Ni5Jlx1zAVaqeZX-4yCPW079dgt6_mwhWLoGgxU6gsA2iq8vhW6QzSdqgBoAi3ssOVfyhJOotNY8qjUA9fAbcGvni1_5lOTQ_zyB2t7MP1iOIH6_KZStrrsDfv9HjMokXh5A6uY4XYbxP94HSJ73YcsrgehdjD4WX_S1u3-w7YSjKFzSTAvEqdcMJ3_1k6iHOltdlCpQ9_304VdRYuXmRMbl_RCzdBses1etSRDGHvevR9joic5ZmBLKDFMGldbp6uqHmWxjqCGL2ujLbx5cVyWxVhW4LBqsUpioMeGhcnbm-WFDqHT-EMgIxWNe5hMYvrkSSNYZEB1d361OQ88S9xVUWSVcAY5AnXVhMVetC9t7Rc0kacLeQOFFpkfUDimHaghS0ivsGRz49MBFUnql6STewolE7Xfe1joqWHVdbcLtpFpbRR3EwgYncsx3m5c1f9WmDsTXf4NiVLrFrmmwaozWb5GY77Isjg-fL5m2rqv0kQ6qOXRIuhBzUuSr5DOD_5Ob5JFxU5tQIOawex-USfmFCgRxZtEKk4vIPB6PG_6tnGa2H-OV1C5MN5xe5K3i4OuMRhW_WpU6GHIoiuI5i5lcWEN_LCgaXoKYkgzciACLgnTjbxuEBimlThaOwMoKOc9yF531LAidj5itAOSJ47f2kOslbUNNHC_9CR1csWImnXmXOltcwAU_SDyenm4xVt2m3EPCCrhAzeTuODxcVQuSeKcfIAWImZk25MS6uL2NlbjCWS0wzD2CPqZGab9caoiT4adh6flv1gkBjrwg1pEzODGi8OUuGKJADKGA5PjnuEFa2Sex1ShB0jkTPzKE2RVxNsnSeYEGCLHwsKqyt5L4riaQQDWlK5ocFNXBOYo4ilVYC88l6Z7HzrCZ19P2X2h7kEw-RZMp71tLRoeQ1bEIrM8q0IOmg5FQUlU9lISXaXI5eroNKJ3bbL_LTtQ8s77Q8GXoMLkCbQJXItVXiEejkCPuFafQCN0RxZTaX4vsDmKzC49jv0No2g_0FX8hThXJRUUsvJmpFNFyqlPWOwHbn8-dbLEYsEp9rop_1a-xVR6tDYRqWU9XEqtkrioYyzd7-7ucIpWGVYCkTcmqbOIS-9pwvaXNmWtTpcyav7ignS8_oDk3BY2_YiiwesVJM5sIbHxLwL8t0kof3hwhBbtkCMod6h7dy_wjIzBWsYmp432DdCcWUHl94pSHqFExGyOb7qHn99jGEnDP7dfHm8PkrKzeLcjh9ece0S27B5wngQO_uANOWf_5VhX-x0yBZx0a2vQawqUyZbnmpRDQWhzCD8sYiNU_zpmrzPlQkRnr1C1cfEA04eTRxbyOmP-jTskcjNk3aiFdDCvGV-iNs_h_zr00OJIcI_v-mtaM0D7iBxc8S2suCTxjru2bqJYH57bQ13XtiKVGN-YG3-rVTlgF9nZ9PmXeZpRRi5p283Q5De6Ea-Ua10ldx1zDcuFsEisOipgqrm5Z7tsJthsvVpNMMsVWs8aTWfI1XiOvdrTrxsCd7P7cGe0oQqj7IDpl0VfjooeUbcFnnC5TcF7Wi9tBiVSi7B7YMgUD1fi6yl1mN5KUBOwNgJE0sRDlea92QE7ZWTYMpxoYetiI8_a5aHGBSyY5DShPRUJqOCmZDcA0sqhaReAn4iJa4CxXSc6OOJr6O9DYEcgSMLdx7ge8Zki0ouGjcYHqPPSZcsRQAu1Xe9VYvt3LPv5N9DxrGOJexZBkhKoN6Iak3c6FZVDUKkVzszWAlIcdS17ImkvjYaNqSutcBq5WiXKCg1hg8InXCWCKn-rOuGmJHaX_YVAKVrCqu8zjQsqRBTkEDZV9jTSFRUyOEVqQJyCGzlXhu2RU60B5H66ykCqmRwgsdO9ZEOOuXTuLZI31m7UQDjvph7VVLpHemlMUaRmNRd6GvNCqm92I1Yiae26uvmKzoAJx5mA4NvL-MwxBtNsz9-TdU9JXiPsm0UaRNiXhWjI7uaZXpLdnaR6uqPDsXTUmwj2DUUwWCG9ZEybXt5Dsuth0mpuRQkYSeBK-NQcWtezO-YrNaa5_2VoU9FalXt_BAw9VqkeAPDCW10DQndPWtB6BVwvlV5GPF3-cfx8SORBlWh2pxkYnJtn-1FC8ypcOgeWFY3TWnK3osmsorS-z3RlcGoNlfAiGDD0hfbisQmLQXKbCTWT6ISTR241ALTljcAocn7MLzHrJyp-v_fak0pZ2GDT69rx9oqrx4kfWNmGLQJ-qfdAUaESGzjgACRJChJZK6IOVTcG-seB4F8Zl0HaRtgWnVT64_AanzCPrbPMzVBeUVHv-Gdrt_oYDcobh8Mv5MTGPrwBkq2F-IpyblQDSfIPZORhjdU-gRjHNJ4kOaNYiwkCwsbuXSer1hRG625L1r78h5JnGz-7IcTjdhWgY7bhMOTkqGvlO5GG-Awq6krzNUhlIF5GomswJLE2HxKATsox5N5stAaGU-ndy8hqS5RWAWizLy-CMJEu1N8M_641QOrk5QnqN1c5L1cgiOQmHP8CmGHsVvQQi_p6qM4UTVJvDCPQLKbWVtUglrP87xiuNbRtpCEYBO3evuW505FQSWJYkhGNhctJGkjgrszqopP8_-XpkyTG5SqJIt_n-0WTorYSnF7RNeSGzqvkQjHSwgKtchEh9i2YftqXVGXRWNnuVOI4RkLjyX0jKAKEQGzkQoQrrWHA_gSz1PpqP39d2oiLLGqedD9d3Y3I6SHDbpcKTal88-ZqUEKdbgRX5zbWnUVD_km_6RynFEfBY3YfGBeEAmmQzdbb7pwVWbK9fDL_DOAhUPPUcWfi7qhw7hdsre5q-lyw2XI7qAA50_GpQVZN2MbPwGlri0CM5V-72YLLV1j9KElfrkbk8JnTUkD07JPmhsXnm4FjhZmvSDi_lD5BTJIT0w-_tJRnzXOKtcZLMVlAmHqXRAGzdntZ5il7NPOAVGJ8me8vsN6PHNSBHmXLJ6_JDuALQRjPELF5YLF6RNSblKqAuD-fvaHs2BvfyQQmocPQEl-fcXSorg6JAmRl48jG0kRN5JUT5RRk0OvDaDSvBp-Oy84JQfZxGZ1YitCRVOsKgdX5nFoWk5tkGLfM0r3afScUKNODD1mwpe2B6DZrquPy0v5CwZgzrr5ODnWh0vg4qJNONgIb1yq-6pF623979_un0VnO0u8khyOOi-Yf3ExztL_sg_qXGKMIbzwQ_ZeS0hf1Rr4XId67B7P5veSFYMUBPA57w_N21KAwTlgpWSQvFpD0vERiBGzsfRXtmjS0-YnclasadoDCtgeHK6Q0H0h_Op5Xost03RkNLoe_9YMqHzQPZ4GViaoGGbc0e8YUC1Zuvi__cy_iiB5M9tw9-G8UUU4qFK-7mSLSYVdQVaJf9TWsfl1KO4p6p_Bc1J9SCcoRWBqN_BTsvjoIIB8dEnFqAPHqKlept3gknlZVjUzhzvcdDuh3-UNMpY-k5dBO0BrC5lhqzcGN7dq2kUGhcnkBpn-2s4_GUUbkj9uFHBNZhyxr8JTNjhf6WNGExYrpORq-pYs3xozQAOTmoyjAKShYx87q8TnSn2lELN4dsRNnZsK5rzsZRHssjTaXKDptMUBX5YiotBq1cScVHZd1m2GzeBZhD0zj75aVPdffi24LuGy8-MUlK_PntpXXtEaImxVsELf7fqG1PYJVS-08DtTTNcV55aBgZ6GC9lA3WXVV-qYpaWQ9G-VYxIOOmxttlO3uo5FVgu_YTqZLWObWnwTC7RHPriS5fPw6yNyaJKavlHLnoQBPaB1Z0EPyJagO0egdCtJi0pRGe2EUw9AC5f_DhZaxgI4bdh3kqv4bKbxGF0VH9Oz21wRCztIEJ4CCnl5M13O0teAOwo1kW1VeiSx6_YpXMjsQ9NUqRjEKhsruxKn4mlalerICk9IZs631v42nmiMgRwkT0sSeHQ7awFlWgj9L-S5Mdd7V2BPIQQYaj73dyXEVa7kBWDj5ssMK4FulgzLIKUrdM5vzJnaETraaOzvI-6babZTP-ZxjtFkT3xaa46xf2yaKB1qCWCqwnz-fYfUOfM7V85Ydtmf6embP7iFhrSEX0NwBF-Wszho4mBoViMHjy6cOBvA.eyJlbmRwb2ludF9zbHVnIjoibWV0YS9tdXNlLWVtYmVyLTEuMS0yMDI2MTIwODpmcmVlfG1ldGEifQ",
+              "format": "unknown",
+              "id": "rs_6b206bfd58a5ac899a174c72:rs_01a276a5d8387359b42f36912077d1f2",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6371,
+      "completion_tokens": 557,
+      "total_tokens": 6928,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 408,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "raw_text": null
+}

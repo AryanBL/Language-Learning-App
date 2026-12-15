@@ -1,0 +1,173 @@
+{
+  "attempt": "d287b7c4-4e57-46aa-b810-b374d6fff500",
+  "harness": "test_reading_backend.py",
+  "state": "complete",
+  "level": "C2",
+  "status": "supported",
+  "fixture": false,
+  "stages": [
+    {
+      "stage": 1,
+      "blueprint": "screening",
+      "module": "158bdad8-594a-4c92-a1f4-d1889a3ff70c",
+      "trace": "2de3fe75-b9d4-4336-938f-2b7802816d93",
+      "correct": 8,
+      "next": "B2",
+      "provider": "OpenRouter",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261214T210817Z-2c3b4f6d/http/0006-stage-1-assign-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261214T212103Z-20e76dff/http/0006-stage-1-submit-response.json"
+      }
+    },
+    {
+      "stage": 2,
+      "blueprint": "B2",
+      "module": "5a88c26c-9b95-4f0d-9542-8c6583a64e98",
+      "trace": "4a8ddeaa-4dc6-493d-98be-cfdbde00800f",
+      "correct": 8,
+      "next": "C1",
+      "provider": "OpenRouter",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          429,
+          null
+        ],
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261214T215722Z-46fcdb00/http/0007-stage-2-assign-after-generation-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261214T215836Z-9b2024f2/http/0006-stage-2-submit-response.json"
+      }
+    },
+    {
+      "stage": 3,
+      "blueprint": "C1",
+      "module": "93956eae-c05b-48be-a0fa-d07b87fa912e",
+      "trace": "e36f6e48-cd50-4c67-871a-ed1d64d0bcd4",
+      "correct": 8,
+      "next": "C2",
+      "provider": "Kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          "excerpt_not_found"
+        ],
+        [
+          "refine",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          "review_disagreement"
+        ],
+        [
+          "refine",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261214T221932Z-7adbf1ec/http/0008-stage-3-assign-after-generation-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261214T222249Z-7123b982/http/0007-stage-3-submit-response.json"
+      }
+    },
+    {
+      "stage": 4,
+      "blueprint": "C2",
+      "module": "32471681-8dcf-4c58-a517-bb161ec45ccd",
+      "trace": "e11ea17d-ee1a-4eed-8978-dae1e5cca2ee",
+      "correct": 8,
+      "next": null,
+      "provider": "Kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          "reference_target"
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261214T222249Z-7123b982/http/0008-stage-4-assign-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261214T222329Z-cdbe36d5/http/0010-stage-4-submit-response.json"
+      }
+    }
+  ],
+  "contracts": {
+    "duplicate_assignment": "pass",
+    "missing_unit": "pass",
+    "unknown_unit": "pass",
+    "identical_replay": "pass",
+    "changed_replay": "pass"
+  },
+  "limitation": "This provisional CEFR-informed reading estimate reflects the passages and competencies sampled. The provisional cutoffs and modules require learner calibration.",
+  "correct": 32,
+  "total": 32,
+  "notes": [
+    "Costs cover only the traces producing the four delivered modules.",
+    "The original C2 trace recorded the first review reference_target error in the stage summary even after the second independent review passed. The reporting fix applies to future traces."
+  ]
+}

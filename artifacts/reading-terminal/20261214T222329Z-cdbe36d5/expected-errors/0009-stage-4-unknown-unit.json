@@ -1,0 +1,29 @@
+{
+  "status": 422,
+  "elapsed_seconds": 0.01725557999816374,
+  "body": {
+    "detail": "Unknown reading scoring unit"
+  },
+  "request_id": "4cbe89dfa301",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.submit_reading_stage",
+    "assessment.reading.stages.submit",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "reading.submit.unknown_unit",
+    "assessment.reading.stages.submit:error:HTTPException@assessment.reading.stages.submit:290",
+    "assessment.router.submit_reading_stage:error:HTTPException@assessment.reading.stages.submit:290",
+    "main.response:422"
+  ]
+}

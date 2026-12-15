@@ -1,0 +1,260 @@
+{
+  "passages": [
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A place that felt like home"
+            },
+            {
+              "ref": "b",
+              "text": "Help from someone who remembered me"
+            },
+            {
+              "ref": "c",
+              "text": "Learning new skills together"
+            },
+            {
+              "ref": "d",
+              "text": "Why public services matter beyond books"
+            },
+            {
+              "ref": "e",
+              "text": "A building in need of repair"
+            },
+            {
+              "ref": "f",
+              "text": "Quiet shelves and silent readers"
+            }
+          ],
+          "ref": "headings-a",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "I had not visited our public library for almost ten years when, last autumn, a broken heating pipe forced the council offices next door to close and sent a stream of neighbours through its doors. I went in mainly to escape the cold, expecting rows of silent shelves and a desk where nobody would look up. Instead, I found a warm room full of conversation, where children were reading aloud in one corner and older residents were arguing cheerfully about a chess game. The place felt less like an institution and more like a shared front room."
+        },
+        {
+          "ref": "b",
+          "text": "Mrs Patel, who has worked there for twenty years, recognised me at once and asked about my mother, although I had only borrowed books as a teenager. She showed me a small exhibition of photographs from our street in the 1960s, then helped me trace the house where my grandparents had lived. When I asked for information about local history records, she brought out folders, maps and newspaper cuttings that no website had ever shown me. I left with copies in my bag and a surprising sense of being known."
+        },
+        {
+          "ref": "c",
+          "text": "Over the following weeks I returned for reasons I had not planned. On Tuesday evenings, the library offered beginner computer classes for people who wanted to send emails or apply for jobs online. A retired bus driver taught me how to attach a photograph to a message, while a young mother beside me learned to book a doctor's appointment. The classes were free, patient and practical, and nobody was made to feel foolish for asking a basic question twice. Slowly, the building became part of my weekly routine."
+        },
+        {
+          "ref": "d",
+          "text": "Now I understand that a public service is not only a counter, a form or a timetable. It can also be a place where strangers become neighbours and where memory is kept alive by ordinary acts of help. The library has not solved every problem in our area, and its opening hours are still too short. Yet it has changed how I see the town: not as a collection of separate houses, but as a community that occasionally gathers, learns and remembers together."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "A Shared Front Room"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Every Saturday morning, the market square in Milltown fills before eight o'clock. Stallholders unload vans, bakers arrange loaves in the windows of nearby shops, and the first customers arrive carrying bags for fruit, flowers and cheese. For several years, however, the square has also been crowded with parked cars, making it difficult for people to move between stalls. Last month, the town council proposed closing the centre to traffic on Saturdays, arguing that pedestrians would have more space and that the historic square would become safer and more pleasant."
+        },
+        {
+          "ref": "b",
+          "text": "Not everyone welcomed the idea. Several traders warned that customers who drove into town might stay away if they could no longer park beside the market. One café owner said deliveries would become slower and more expensive. The council therefore published a survey of shoppers on previous Saturdays. The survey was not used to predict future income; it simply recorded how much different visitors had spent on those days. It showed that people arriving by bus often stayed longer and spent slightly more per visit than drivers who made a quick purchase and left."
+        },
+        {
+          "ref": "c",
+          "text": "Residents expressed a wider range of views at a public meeting. An elderly woman supported the proposal because new benches and trees would give older people somewhere to rest in the shade. Teenagers asked for a space where they could meet without being moved on by shopkeepers. Parents of young children welcomed the removal of cars but worried about cyclists riding through the crowds. Others questioned whether buses would be frequent enough for people travelling from villages outside Milltown, especially in bad weather."
+        },
+        {
+          "ref": "d",
+          "text": "After listening to these competing concerns, the council voted for a trial lasting three months rather than a permanent change. During the trial, delivery vans will have access before eight in the morning, and a temporary car park will open behind the station. I would not yet argue for a permanent ban, because the evidence about spending is limited and the needs of traders are real. A trial, though, allows the town to learn from experience instead of arguing only from fear or hope."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "A Square for People or Cars?"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Mrs Patel, who has worked there for twenty years, recognised me at once"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-a",
+      "justification": "Paragraph b focuses on Mrs Patel recognising the narrator and helping with family and local history.",
+      "paragraph": "b",
+      "prompt": "Choose the heading for paragraph b.",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "On Tuesday evenings, the library offered beginner computer classes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-a",
+      "justification": "Paragraph c describes residents learning computer skills together at evening classes.",
+      "paragraph": "c",
+      "prompt": "Choose the heading for paragraph c.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "local history records"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "local history records"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Mrs Patel brought out folders and maps after the narrator asked for this information.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Mrs Patel helped the narrator find information about ___.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "beginner computer classes"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "beginner computer classes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The passage states that these classes were offered on Tuesday evenings.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "On Tuesday evenings, the library offered ___.",
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The survey was not used to predict future income"
+          },
+          {
+            "paragraph": "d",
+            "text": "rather than a permanent change"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The limited survey and the choice of a trial rather than a permanent change together imply the council wanted experience and evidence before deciding permanently.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It had already decided to ban cars permanently"
+        },
+        {
+          "ref": "b",
+          "text": "It wanted evidence before making a permanent decision"
+        },
+        {
+          "ref": "c",
+          "text": "It wanted to avoid consulting local residents"
+        },
+        {
+          "ref": "d",
+          "text": "It believed traders would certainly lose income"
+        }
+      ],
+      "prompt": "What can be inferred about the council's decision to hold a trial?",
+      "slot": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The survey was not used to predict future income"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The passage explicitly says the survey was not used to predict future income, contradicting the claim that it was presented as proof of increased income.",
+      "prompt": "The council presented the survey of spending as proof that closing the square would increase traders' income.",
+      "slot": "q-b-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "I would not yet argue for a permanent ban"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The author explicitly says they would not yet argue for a permanent ban, contradicting the statement.",
+      "prompt": "The author believes the council should immediately make the closure permanent.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "three months"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "trial lasting three months"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Paragraph d states the trial will last three months.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "How long will the trial last?",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Passage A is a reflective narrative about a public library; passage B is a feature article about a community decision on closing a market square to traffic."
+}

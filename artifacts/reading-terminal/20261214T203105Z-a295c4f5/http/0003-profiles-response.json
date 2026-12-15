@@ -1,0 +1,31 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.010894758997892495,
+  "body": {
+    "active_profile_id": "83b856b0-b095-40c1-b57b-b5f397079eed",
+    "interface_language": "en",
+    "profiles": [
+      {
+        "id": "83b856b0-b095-40c1-b57b-b5f397079eed",
+        "learning_language": "en",
+        "support_language": "en",
+        "created_at": "2026-12-14T18:20:47.518926Z",
+        "preferences": null
+      }
+    ]
+  },
+  "request_id": "c6b4b386eb33",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "profiles.router.list_profiles",
+    "profiles.service.workspace",
+    "main.response:200"
+  ]
+}

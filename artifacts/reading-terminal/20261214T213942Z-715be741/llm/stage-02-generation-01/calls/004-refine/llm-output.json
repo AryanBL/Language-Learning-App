@@ -1,0 +1,306 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Letter to the Planning Committee",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Dear Members of the Planning Committee, I am writing about the proposal to close the Northfield Community Library at six in the evening. I have lived on Elm Street for twelve years, and I use the library most weeks with my two children. I understand that the council must control spending, but I believe this particular saving would harm residents who already have few affordable places to study, meet, or spend time together in the neighbourhood. The library is also where neighbours first hear about local events and volunteer opportunities."
+        },
+        {
+          "ref": "b",
+          "text": "The evening reading room stays open until nine, and students use it for quiet study after work. Parents bring younger children to the Saturday story hour, while older residents attend the computer class on Tuesday mornings. Last month, the librarian recorded 340 visits after six in the evening, and many visitors borrowed books they could not afford to buy. These figures show that the later opening is not a luxury, but a regular part of local life."
+        },
+        {
+          "ref": "c",
+          "text": "The council has suggested that users could travel to the central library instead, which is three miles away and closes at the same time. They have not yet published the cost of heating the building in winter, nor have they explained how people without cars would make that journey after dark. A shorter evening opening, perhaps until eight, would protect the most valued hours while still reducing some expense. This compromise deserves serious consideration before any final decision is taken."
+        },
+        {
+          "ref": "d",
+          "text": "I therefore ask the committee to postpone the closure and to hold a public meeting in the library itself. Residents should be able to question the figures and propose alternatives in a place that belongs to the whole community. If the council listens carefully, it may find a solution that saves money without weakening a service that people trust and value every day. Thank you for considering this letter. I would be pleased to speak briefly at such a meeting and to bring examples from families on our street."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "headings-a",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A personal introduction to the library"
+            },
+            {
+              "ref": "h2",
+              "text": "Evidence that the later opening is regularly used"
+            },
+            {
+              "ref": "h3",
+              "text": "A compromise that would reduce costs"
+            },
+            {
+              "ref": "h4",
+              "text": "A request for a public meeting"
+            },
+            {
+              "ref": "h5",
+              "text": "The history of the community building"
+            },
+            {
+              "ref": "h6",
+              "text": "Plans to extend the opening hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "title": "Always Available",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "For many of us, the day begins with a phone in hand and ends with the same glowing screen beside the bed. These devices can translate a sign in a foreign street, find a lost bus route, or pay for groceries in seconds. It is tempting to describe this convenience as simple progress, and in some respects it is. Yet ease is not the same as attention, and a tool that is always available can quietly shape how we spend the hours it was meant to save."
+        },
+        {
+          "ref": "b",
+          "text": "The benefits are real and personal. A brief message can reassure a parent who lives alone, and a map can turn an unfamiliar journey into a calm one. I rely on my phone to check train times, store shopping lists, and photograph documents I might otherwise lose. When used for a clear purpose, it returns time to the day and reduces small anxieties that once filled the mind. That practical help explains why few people would willingly return to life without it."
+        },
+        {
+          "ref": "c",
+          "text": "The cost appears in smaller moments. At dinner, constant notifications interrupt conversations at the table, and eyes drift to a screen even when no urgent message has arrived. I have caught myself checking the weather while my friend was describing a difficult week, and the habit felt like a quiet withdrawal from the conversation. The problem is not the device itself, but the expectation that every signal deserves an immediate response, wherever we happen to be."
+        },
+        {
+          "ref": "d",
+          "text": "I am not arguing that we should abandon these tools or pretend that life was simpler without them. Instead, we can protect the attention they often take by deciding in advance when they will stay silent. Phones switched off during meals, walks, and the first minutes of a conversation leave room for the people in front of us. Technology serves daily life best when we direct it, rather than letting it direct every available moment."
+        }
+      ],
+      "heading_groups": []
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "Which heading best describes the role of paragraph b in the letter?",
+      "justification": "Paragraph b presents usage figures and activities to show the later opening is a regular part of local life, which is the role of the selected heading.",
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-a",
+      "paragraph": "b",
+      "answer": "h2",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "These figures show that the later opening is not a luxury"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "Last month, the librarian recorded ___ after six in the evening.",
+      "justification": "Paragraph b expressly states the number recorded after six in the evening.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "340 visits"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "recorded 340 visits after six in the evening"
+          }
+        ]
+      }
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "students use it for quiet study after work"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "it"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In paragraph b, 'it' in 'students use it for quiet study after work' refers to 'The evening reading room', the subject of the preceding clause.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The evening reading room"
+        },
+        {
+          "ref": "b",
+          "text": "The Saturday story hour"
+        },
+        {
+          "ref": "c",
+          "text": "The computer class"
+        },
+        {
+          "ref": "d",
+          "text": "The later opening"
+        }
+      ],
+      "prompt": "What does \"it\" refer to in paragraph b?",
+      "referent": {
+        "paragraph": "b",
+        "text": "The evening reading room"
+      },
+      "slot": "q-a-3"
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "What does They refer to in paragraph c?",
+      "justification": "The council is the subject that suggested using the central library, and They continues that subject in the next sentence.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The council"
+        },
+        {
+          "ref": "b",
+          "text": "users"
+        },
+        {
+          "ref": "c",
+          "text": "people without cars"
+        },
+        {
+          "ref": "d",
+          "text": "residents"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "c",
+        "text": "They"
+      },
+      "referent": {
+        "paragraph": "c",
+        "text": "The council"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "c",
+          "text": "The council has suggested that users could travel to the central library instead"
+        }
+      ]
+    },
+    {
+      "slot": "q-b-1",
+      "prompt": "What can be inferred about the author's view of phones in daily life?",
+      "justification": "The benefit described for purposeful use in paragraph b and the problem of immediate response in paragraph c together imply that value depends on choosing when to use the technology.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Technology is valuable mainly when people choose when to use it"
+        },
+        {
+          "ref": "b",
+          "text": "Technology has made face-to-face conversation unnecessary for most families"
+        },
+        {
+          "ref": "c",
+          "text": "Technology should be avoided because it always reduces independence"
+        },
+        {
+          "ref": "d",
+          "text": "Technology is useful only for work and not for personal life"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "When used for a clear purpose, it returns time to the day"
+          },
+          {
+            "paragraph": "c",
+            "text": "The problem is not the device itself, but the expectation that every signal deserves an immediate response"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-2",
+      "prompt": "The author argues that phones improve family contact by making brief communication easier.",
+      "justification": "Paragraph b supports the claim with the example of a brief message reassuring a parent, showing how phones improve family contact.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "A brief message can reassure a parent who lives alone"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-3",
+      "prompt": "The author believes teenagers are more dependent on phones than older adults.",
+      "justification": "The passage discusses phone use generally and gives personal examples, but it neither supports nor contradicts a comparison of dependence between teenagers and older adults.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "NOT_GIVEN",
+        "evidence": {
+          "kind": "not_given",
+          "searched": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "support_absent": "No paragraph states that teenagers are more dependent on phones than older adults, and no age-group comparison of dependence is made.",
+          "contradiction_absent": "No paragraph compares levels of dependence between age groups or states that one group is less dependent than another.",
+          "nearby": [
+            {
+              "paragraph": "b",
+              "text": "A brief message can reassure a parent who lives alone"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-4",
+      "prompt": "According to paragraph c, what interrupts conversations at the table?",
+      "justification": "Paragraph c expressly identifies constant notifications as what interrupts conversations at the table.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "constant notifications"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "constant notifications interrupt conversations at the table"
+          }
+        ]
+      }
+    }
+  ],
+  "rationale": "Passage A is a formal letter about a community library decision; passage B is an opinion article on phones in daily life. Items use distinct evidence spans, exact anchors, and the specified families and competencies."
+}

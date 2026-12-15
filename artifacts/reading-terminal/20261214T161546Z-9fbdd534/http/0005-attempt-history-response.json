@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.008918180000364373,
+  "body": [
+    {
+      "id": "f29bb394-5129-42d3-a23d-c0d3d2a4696d",
+      "skill": "reading",
+      "state": "generating",
+      "result_level": null,
+      "created_at": "2026-12-14T15:21:20.882368Z",
+      "archived_at": null
+    }
+  ],
+  "request_id": "2ea4944c1db8",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.attempts",
+    "assessment.repository.list_attempts",
+    "profiles.service.owned_profile",
+    "main.response:200"
+  ]
+}

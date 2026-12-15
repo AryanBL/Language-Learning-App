@@ -1,0 +1,31 @@
+{
+  "status": 503,
+  "elapsed_seconds": 0.01756858199951239,
+  "body": {
+    "detail": "Reading content unavailable"
+  },
+  "request_id": "c36449a64fac",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.assign_reading_stage",
+    "assessment.reading.stages.assign",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._pick",
+    "reading.assign.bank_exhausted",
+    "assessment.reading.stages.assign:error:HTTPException@assessment.reading.stages.assign:234",
+    "assessment.router.assign_reading_stage:error:HTTPException@assessment.reading.stages.assign:234",
+    "main.response:503"
+  ]
+}

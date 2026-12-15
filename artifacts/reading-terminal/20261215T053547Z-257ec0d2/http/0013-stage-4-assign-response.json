@@ -1,0 +1,306 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.02771038499986389,
+  "body": {
+    "id": "e2979670-ec30-4f97-9f08-b9fe4e74774e",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-15T05:36:18.759876Z",
+    "archived_at": null,
+    "reading": {
+      "stage": 4,
+      "state": "in_progress",
+      "completed_units": 24,
+      "max_units": 32,
+      "delivery_id": "e90db895-2aef-4dd9-93ef-83b432e1d42b",
+      "module": {
+        "language": "en",
+        "target_band": "A2",
+        "blueprint_id": "A2",
+        "blueprint_version": "1.0.0",
+        "passages": [
+          {
+            "id": "passage-c9c32d591b86042553f4278c22663013",
+            "ordinal": 1,
+            "target_band": "A2",
+            "genre": "personal_message",
+            "topic": "community facilities",
+            "reading_purpose": "correspondence",
+            "title": "A visit to the community centre",
+            "word_count": 140,
+            "paragraphs": [
+              {
+                "id": "para-b4f0cb488ada174e0eb00dd848fb61a4",
+                "text": "Hi Maya, I visited the new community centre on Saturday with my brother. It is near the library and has a small café, a sports hall, and rooms for classes. I liked the bright hall because many people were talking and laughing there together happily."
+              },
+              {
+                "id": "para-3f906abefada7c0406e3fe687a5287f9",
+                "text": "My brother joined a football class in the sports hall, but I chose a painting class in a quiet room upstairs. The teacher, Mr Lee, showed us how to mix colours for trees and skies. We painted for one hour and then drank tea in the café downstairs."
+              },
+              {
+                "id": "para-c3ca631cea0532697121d6b8c43fcba4",
+                "text": "Next week I want to return with you. The centre is open until nine in the evening, and painting classes are free for students on Fridays. Please bring your old blue bag for your brushes. I hope we can paint pictures for the library wall together soon."
+              }
+            ]
+          },
+          {
+            "id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "ordinal": 2,
+            "target_band": "A2",
+            "genre": "practical_guide",
+            "topic": "everyday activities",
+            "reading_purpose": "instructions",
+            "title": "Borrowing a bicycle in the park",
+            "word_count": 142,
+            "paragraphs": [
+              {
+                "id": "para-65ebc0e8cd8b08409ab3d5bf49393762",
+                "text": "To borrow a bicycle from the park station, first find a free bicycle near the blue gate. Check the tyres and the brakes before you ride. If a tyre is flat, choose another bicycle and tell the worker at the small desk near the gate this morning."
+              },
+              {
+                "id": "para-9eca1fde723573c2a097841654389d5c",
+                "text": "Next, put your bag in a locker and keep the key with you. The lockers are beside the toilets, and they are free for one hour. Do not leave money or a phone inside the locker, because the lockers are not very safe for valuable things today."
+              },
+              {
+                "id": "para-9c66a58df93967d05958bc7c045e3f26",
+                "text": "When you return, bring the bicycle back to the same blue gate and lock it firmly. A worker will check the bicycle and give you a small ticket. Keep this ticket until you leave the park, because this ticket shows that you returned the bicycle safely on time."
+              }
+            ]
+          }
+        ],
+        "scoring_units": [
+          {
+            "id": "unit-51ce6aab7f6275dc4397538fb8f200e4",
+            "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+            "target_band": "A2",
+            "competency": "R01",
+            "prompt": "What is the main purpose of this message?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-6fb874f8b348e1d18146b89ef8713bd9",
+                  "text": "To ask Maya to lend her blue bag for painting"
+                },
+                {
+                  "id": "option-315d770764471e104baece3e5fa654a0",
+                  "text": "To tell Maya about a visit and invite her to return"
+                },
+                {
+                  "id": "option-c9289f5846e2bb8522da2487deb5e12c",
+                  "text": "To explain why football classes are better than painting"
+                },
+                {
+                  "id": "option-2f4ebb9dd035098d9c6ab493c2dda7be",
+                  "text": "To describe the opening hours of the local library"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-77265c03b84d71fa2dd23ee5d27792c9",
+            "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "Painting classes are free for students on Fridays.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-d657da5b20caa6eafa433dacd5d35524",
+            "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The community centre closes at five in the evening.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-51a33c6eefe81693c51c395f77c8e551",
+            "passage_id": "passage-c9c32d591b86042553f4278c22663013",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "Maya should bring her old blue bag for her ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 3
+            }
+          },
+          {
+            "id": "unit-c94d56417428842da25493a933c61b84",
+            "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "target_band": "A2",
+            "competency": "R03",
+            "prompt": "What does the word \"firmly\" mean in the sentence \"lock it firmly\"?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-fa401de15fc1034016f4066c56e368c0",
+                  "text": "securely"
+                },
+                {
+                  "id": "option-9fa354287ffc8ab694b933384c4ee2d7",
+                  "text": "quickly"
+                },
+                {
+                  "id": "option-b1e743940f3f33847ef2efbe487181c7",
+                  "text": "quietly"
+                },
+                {
+                  "id": "option-bae7341d1b8067cd2569a9eba832581e",
+                  "text": "happily"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-d6dcb86bbef0247b17956e981d25d420",
+            "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The lockers are free for one hour.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-6cb2d11a1e56cae5c16fc0ab202a4330",
+            "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "If a tyre is flat, choose another ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 3
+            }
+          },
+          {
+            "id": "unit-78233ff3ce3097dd5dffea0657e5b2e5",
+            "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+            "target_band": "A2",
+            "competency": "R06",
+            "prompt": "What does \"they\" refer to in paragraph b?",
+            "family": "REFERENCE_IDENTIFICATION",
+            "response": {
+              "options": [
+                {
+                  "id": "option-d908946362359fd1975c289e4ac1e308",
+                  "text": "The lockers"
+                },
+                {
+                  "id": "option-9f2bc0cba129ddc218b0c82a8dfd0936",
+                  "text": "the toilets"
+                },
+                {
+                  "id": "option-382e0112d8a28e3db8e0a2e41a52fc44",
+                  "text": "the small desk"
+                },
+                {
+                  "id": "option-2700351f39d2bda93e4fabb88ba68a9f",
+                  "text": "the blue gate"
+                }
+              ],
+              "expression": {
+                "id": "expression-c02ec454f0b9a604b52b63b9a1e75608",
+                "passage_id": "passage-9ed3471cbe1f0cea3518c548c1fa492c",
+                "paragraph_id": "para-9eca1fde723573c2a097841654389d5c",
+                "start": 98,
+                "end": 102,
+                "text": "they"
+              }
+            }
+          }
+        ],
+        "groups": []
+      },
+      "result": null
+    },
+    "profile_id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "46b96b24604a",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.assign_reading_stage",
+    "assessment.reading.stages.assign",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._pick",
+    "reading.assign.persist_delivery",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "main.response:200"
+  ]
+}

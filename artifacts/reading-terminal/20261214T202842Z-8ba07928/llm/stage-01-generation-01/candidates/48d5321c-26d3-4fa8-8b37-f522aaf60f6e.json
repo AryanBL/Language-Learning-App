@@ -1,0 +1,993 @@
+{
+  "id": "48d5321c-26d3-4fa8-8b37-f522aaf60f6e",
+  "language": "en",
+  "blueprint_id": "screening",
+  "status": "rejected",
+  "candidate": {
+    "public": {
+      "groups": [
+        {
+          "id": "group-c8d011e96b40f035d06d4130e3553833",
+          "options": [
+            {
+              "id": "option-039db8d6e8a826f65790d11c53a9b817",
+              "text": "A garden that brings neighbours together"
+            },
+            {
+              "id": "option-b2606fd1634ffc3efceaa6dc6912e16f",
+              "text": "How a grant started a shared project"
+            },
+            {
+              "id": "option-60a6e27fc4c5041eba7a5e5bb2e7a9ca",
+              "text": "Complaints about Saturday noise"
+            },
+            {
+              "id": "option-add015d0e65c264c81cecd6d6fd9402d",
+              "text": "Vegetables for sale at the market"
+            },
+            {
+              "id": "option-1d5eb379b07577f188273135f3955051",
+              "text": "A quiet corner behind the library"
+            },
+            {
+              "id": "option-30ae5d6f25a44377b023cccf87d975fe",
+              "text": "Rules for using library computers"
+            }
+          ],
+          "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "reuse_headings": true
+        }
+      ],
+      "language": "en",
+      "passages": [
+        {
+          "id": "passage-10f85d73c022a105b53820c6fba33baf",
+          "genre": "practical_guide",
+          "title": "Using Shared Facilities",
+          "topic": "shared facilities",
+          "ordinal": 1,
+          "paragraphs": [
+            {
+              "id": "para-d4274e7fd4967660d82c482b6fe8c370",
+              "text": "Welcome to the Riverside Community Centre. This guide explains how to use our shared kitchen and laundry room safely. Please read these instructions before your first visit."
+            },
+            {
+              "id": "para-ba00026d537af5d53c836394207c3265",
+              "text": "In the kitchen, wash your hands first. You may use the large tables, but please clean them after you finish. Put dirty dishes in the sink and wash them with soap. Do not leave food in the fridge for more than two days."
+            },
+            {
+              "id": "para-a0a6eaaf9e543d62e93c663171c23efc",
+              "text": "In the laundry room, machines are free for members. Book a time on the sheet by the door. When your clothes are ready, take them out promptly. This helps other people start their washing on time."
+            }
+          ],
+          "word_count": 106,
+          "target_band": "A2",
+          "reading_purpose": "instructions"
+        },
+        {
+          "id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "genre": "community_news",
+          "title": "A Garden for the Neighbourhood",
+          "topic": "community activities",
+          "ordinal": 2,
+          "paragraphs": [
+            {
+              "id": "para-834fa2d3623aa9d8c345be03e8e51c1e",
+              "text": "The Maple Street library garden, once a quiet corner behind the building, has become the neighbourhood's busiest meeting place on Saturday mornings. Volunteers arrive early with tools, seeds and coffee, and by nine o'clock the beds are full of families planting vegetables together. Last month the group harvested enough tomatoes to fill twenty boxes for the food bank."
+            },
+            {
+              "id": "para-38849cd9a1f12a4de6a4fe432fb197e0",
+              "text": "The change began two years ago, when the council offered grants for unused land. Residents formed a committee, agreed rules for sharing water and tools, and invited older neighbours to teach younger ones about soil and seasons. The committee now meets monthly, but most decisions are made informally among the beds while people work."
+            },
+            {
+              "id": "para-fb7c8441b2956e7581bba31afd854611",
+              "text": "Not everyone is pleased. A few residents complain about noise early on Saturdays, and the committee has promised to start later in winter. Still, attendance keeps rising, and two streets have asked for help to start gardens of their own. For many participants, the garden is less about vegetables than about having a reason to meet neighbours each week."
+            }
+          ],
+          "word_count": 171,
+          "target_band": "B1",
+          "reading_purpose": "information_and_argument"
+        }
+      ],
+      "target_band": null,
+      "blueprint_id": "screening",
+      "scoring_units": [
+        {
+          "id": "unit-fa462be8d930f7c414d03dd096724862",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What is this guide mainly for?",
+          "response": {
+            "options": [
+              {
+                "id": "option-a38e5fb98eae5c7bf2144755565d9dd4",
+                "text": "To explain how to use the shared kitchen and laundry room safely"
+              },
+              {
+                "id": "option-bf83c6ebe82f9e45aee382ddea2ea903",
+                "text": "To announce the opening date of a new community centre"
+              },
+              {
+                "id": "option-37789aaae805595281876e9007f7460b",
+                "text": "To describe the history of the Riverside Community Centre"
+              },
+              {
+                "id": "option-b00bd7a0a70ed5caaca10ce921b94e8e",
+                "text": "To list the prices for using the centre's facilities"
+              }
+            ]
+          },
+          "competency": "R01",
+          "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-64d39233f9cef0eb6d29ee464ae712cc",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What is the main message about using these shared spaces?",
+          "response": {
+            "options": [
+              {
+                "id": "option-29a79cc67fd59a0ac667eef8cfa9867b",
+                "text": "To avoid using the shared facilities at busy times"
+              },
+              {
+                "id": "option-ec4327310a2406effd64fe542d82dda6",
+                "text": "To use shared spaces carefully and leave them ready for others"
+              },
+              {
+                "id": "option-deb89c97a52b0c86c20317a33a179658",
+                "text": "To book every facility before visiting the centre"
+              },
+              {
+                "id": "option-bfd7429b0d8f62f19cedd86b81ceba12",
+                "text": "To keep all food and clothes at the centre"
+              }
+            ]
+          },
+          "competency": "R01",
+          "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-b88ef7dd066036edb8b1fcda81c89588",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "Do not leave food in the fridge for more than two ___.",
+          "response": {
+            "max_words": 2
+          },
+          "competency": "R02",
+          "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-4402dc377f24c7ee7c92dbb82dc5d156",
+          "family": "REFERENCE_IDENTIFICATION",
+          "prompt": "What does 'them' refer to in paragraph c?",
+          "response": {
+            "options": [
+              {
+                "id": "option-3a6bcaae3d17fb63688e63af0aa9f610",
+                "text": "your clothes"
+              },
+              {
+                "id": "option-97b2c72f8b2ca4363c1aec0d0eb6bdb4",
+                "text": "the machines"
+              },
+              {
+                "id": "option-1e133d4ec8b1348de81b7321afba4967",
+                "text": "the sheet"
+              },
+              {
+                "id": "option-aa4d9fd6437c10142ef7e057e76cc398",
+                "text": "other people"
+              }
+            ],
+            "expression": {
+              "id": "expression-3902023acb8842193f111f0f1ac5b294",
+              "end": 128,
+              "text": "them",
+              "start": 124,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            }
+          },
+          "competency": "R06",
+          "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-43c094172d4291672bbfd6e8db23b5ab",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What can be inferred about why the garden is successful?",
+          "response": {
+            "options": [
+              {
+                "id": "option-7877e922c9276243aad342b3c418b6aa",
+                "text": "It is valued mainly as a place for neighbours to meet"
+              },
+              {
+                "id": "option-fe3866ddc69868725833cfcc282e39f0",
+                "text": "It will close when the weather becomes colder"
+              },
+              {
+                "id": "option-ff7991f6d3feca2bb9b41b3c9dc8a33d",
+                "text": "It earns money by selling tomatoes at a market"
+              },
+              {
+                "id": "option-d942cd4fae79190fcc4a9bf19175c307",
+                "text": "Most residents want the garden to be removed"
+              }
+            ]
+          },
+          "competency": "R04",
+          "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-dacaf01e3095e9c7e96eb73794235172",
+          "family": "MATCHING_HEADINGS",
+          "prompt": "Choose the best heading for paragraph a.",
+          "response": {
+            "group_id": "group-c8d011e96b40f035d06d4130e3553833",
+            "paragraph_id": "para-834fa2d3623aa9d8c345be03e8e51c1e"
+          },
+          "competency": "R05",
+          "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-da1f872ce80de9ffd7218ba115bc8bcd",
+          "family": "MATCHING_HEADINGS",
+          "prompt": "Choose the best heading for paragraph b.",
+          "response": {
+            "group_id": "group-c8d011e96b40f035d06d4130e3553833",
+            "paragraph_id": "para-38849cd9a1f12a4de6a4fe432fb197e0"
+          },
+          "competency": "R05",
+          "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-c3d019af02aea45144fb8258b050c73f",
+          "family": "SHORT_ANSWER",
+          "prompt": "How many boxes of tomatoes did the group harvest last month?",
+          "response": {
+            "max_words": 3
+          },
+          "competency": "R02",
+          "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+          "target_band": "B1"
+        }
+      ],
+      "blueprint_version": "1.0.0"
+    },
+    "generation": {
+      "rationale": "Two independent passages with eight scoring units covering gist, explicit detail, inference, text organization and reference.",
+      "replaces_candidate_id": "2362f214-49e9-4762-8d30-993c253e0ed3"
+    },
+    "contract_id": "reading-module-candidate",
+    "candidate_id": "48d5321c-26d3-4fa8-8b37-f522aaf60f6e",
+    "skill_version": "1.1.0",
+    "private_answers": [
+      {
+        "answer": "option-a38e5fb98eae5c7bf2144755565d9dd4",
+        "unit_id": "unit-fa462be8d930f7c414d03dd096724862",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-6f49da21020916a933871745eb2b2af1",
+              "end": 116,
+              "text": "This guide explains how to use our shared kitchen and laundry room safely",
+              "start": 43,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-d4274e7fd4967660d82c482b6fe8c370"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The opening states the guide's overall purpose.",
+        "normalization": null
+      },
+      {
+        "answer": "option-ec4327310a2406effd64fe542d82dda6",
+        "unit_id": "unit-64d39233f9cef0eb6d29ee464ae712cc",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-703cc063270b12fc3daf3196c25a429a",
+              "end": 107,
+              "text": "please clean them after you finish",
+              "start": 73,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-ba00026d537af5d53c836394207c3265"
+            },
+            {
+              "id": "span-206dc31402168fe8170b4e5f0f5cc011",
+              "end": 194,
+              "text": "This helps other people start their washing on time",
+              "start": 143,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Cleaning tables, washing dishes and removing clothes promptly all show consideration for other users.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "days"
+        ],
+        "unit_id": "unit-b88ef7dd066036edb8b1fcda81c89588",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-a4b809750416bf74f9c12707d69fad07",
+              "end": 217,
+              "text": "Do not leave food in the fridge for more than two days",
+              "start": 163,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-ba00026d537af5d53c836394207c3265"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The kitchen instructions explicitly limit how long food may be left in the fridge to more than two days, and the one-word extract fits the gap grammatically.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": "option-3a6bcaae3d17fb63688e63af0aa9f610",
+        "unit_id": "unit-4402dc377f24c7ee7c92dbb82dc5d156",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-3902023acb8842193f111f0f1ac5b294",
+              "end": 128,
+              "text": "them",
+              "start": 124,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            },
+            {
+              "id": "option-3a6bcaae3d17fb63688e63af0aa9f610",
+              "end": 107,
+              "text": "your clothes",
+              "start": 95,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            },
+            {
+              "id": "span-329a7a3d2d63edd08aa42bf9d0c76478",
+              "end": 117,
+              "text": "When your clothes are ready",
+              "start": 90,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "In context, 'take them out' refers to the clothes that are ready.",
+        "normalization": null
+      },
+      {
+        "answer": "option-7877e922c9276243aad342b3c418b6aa",
+        "unit_id": "unit-43c094172d4291672bbfd6e8db23b5ab",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-ed885fd2fbb299b388e84ce8a48b9800",
+              "end": 169,
+              "text": "attendance keeps rising",
+              "start": 146,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-fb7c8441b2956e7581bba31afd854611"
+            },
+            {
+              "id": "span-9738c51911f9f1d96983dddbf78f290e",
+              "end": 352,
+              "text": "less about vegetables than about having a reason to meet neighbours each week",
+              "start": 275,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-fb7c8441b2956e7581bba31afd854611"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Rising attendance together with the statement that meeting neighbours matters more than vegetables supports the inference that the garden's social value is central.",
+        "normalization": null
+      },
+      {
+        "answer": "option-039db8d6e8a826f65790d11c53a9b817",
+        "unit_id": "unit-dacaf01e3095e9c7e96eb73794235172",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2d23f1d1adb142d943ca4fb820aba399",
+              "end": 147,
+              "text": "has become the neighbourhood's busiest meeting place on Saturday mornings",
+              "start": 74,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-834fa2d3623aa9d8c345be03e8e51c1e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph a describes the garden as a busy meeting place where families work together.",
+        "normalization": null
+      },
+      {
+        "answer": "option-b2606fd1634ffc3efceaa6dc6912e16f",
+        "unit_id": "unit-da1f872ce80de9ffd7218ba115bc8bcd",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-1926d748ba65604cec28ddbebd9ee655",
+              "end": 79,
+              "text": "when the council offered grants for unused land",
+              "start": 32,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-38849cd9a1f12a4de6a4fe432fb197e0"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph b explains that council grants for unused land started the project.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "twenty boxes"
+        ],
+        "unit_id": "unit-c3d019af02aea45144fb8258b050c73f",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-144fdad171a5a0718e51e9f0ad3df589",
+              "end": 368,
+              "text": "fill twenty boxes for the food bank",
+              "start": 333,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-834fa2d3623aa9d8c345be03e8e51c1e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The passage states that last month's tomato harvest filled twenty boxes.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      }
+    ],
+    "contract_version": "1.0.0"
+  },
+  "public_module": null,
+  "blind_review": {
+    "units": [
+      {
+        "answer": "option-a38e5fb98eae5c7bf2144755565d9dd4",
+        "unit_id": "unit-fa462be8d930f7c414d03dd096724862",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-dd08042a8dedfe1335d00e159623f210",
+              "end": 117,
+              "text": "This guide explains how to use our shared kitchen and laundry room safely.",
+              "start": 43,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-d4274e7fd4967660d82c482b6fe8c370"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-ec4327310a2406effd64fe542d82dda6",
+        "unit_id": "unit-64d39233f9cef0eb6d29ee464ae712cc",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-db2d37ddf6bb2ce02ed35895cd98d07f",
+              "end": 107,
+              "text": "please clean them after you finish",
+              "start": 73,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-ba00026d537af5d53c836394207c3265"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "days",
+        "unit_id": "unit-b88ef7dd066036edb8b1fcda81c89588",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-e0b953e26a6378f9cce5b4347522a77d",
+              "end": 217,
+              "text": "more than two days",
+              "start": 199,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-ba00026d537af5d53c836394207c3265"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-3a6bcaae3d17fb63688e63af0aa9f610",
+        "unit_id": "unit-4402dc377f24c7ee7c92dbb82dc5d156",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-3902023acb8842193f111f0f1ac5b294",
+              "end": 128,
+              "text": "them",
+              "start": 124,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            },
+            {
+              "id": "option-3a6bcaae3d17fb63688e63af0aa9f610",
+              "end": 107,
+              "text": "your clothes",
+              "start": 95,
+              "passage_id": "passage-10f85d73c022a105b53820c6fba33baf",
+              "paragraph_id": "para-a0a6eaaf9e543d62e93c663171c23efc"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-7877e922c9276243aad342b3c418b6aa",
+        "unit_id": "unit-43c094172d4291672bbfd6e8db23b5ab",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-5493ea26b0f039b63047eb0b034892c6",
+              "end": 352,
+              "text": "the garden is less about vegetables than about having a reason to meet neighbours each week",
+              "start": 261,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-fb7c8441b2956e7581bba31afd854611"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-039db8d6e8a826f65790d11c53a9b817",
+        "unit_id": "unit-dacaf01e3095e9c7e96eb73794235172",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-6d3e0d5bf7c89c50af2caba3b112014d",
+              "end": 147,
+              "text": "busiest meeting place on Saturday mornings",
+              "start": 105,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-834fa2d3623aa9d8c345be03e8e51c1e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "option-b2606fd1634ffc3efceaa6dc6912e16f",
+        "unit_id": "unit-da1f872ce80de9ffd7218ba115bc8bcd",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-81af33ecd029a6f0d911804335fd318c",
+              "end": 79,
+              "text": "when the council offered grants for unused land",
+              "start": 32,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-38849cd9a1f12a4de6a4fe432fb197e0"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      },
+      {
+        "answer": "twenty boxes",
+        "unit_id": "unit-c3d019af02aea45144fb8258b050c73f",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2fa2f9a4aeaf18a3643161ab771f7b0d",
+              "end": 368,
+              "text": "enough tomatoes to fill twenty boxes for the food bank",
+              "start": 314,
+              "passage_id": "passage-0ec6347430f72e90e71b8602fdbd5258",
+              "paragraph_id": "para-834fa2d3623aa9d8c345be03e8e51c1e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "ambiguous": false,
+        "unanswerable": false,
+        "external_knowledge": false
+      }
+    ],
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "passages_independent": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": false,
+      "writing_burden_appropriate": true
+    },
+    "findings": [
+      {
+        "reason": "Both items ask for the overall main message of passage-a, so they substantially duplicate the same gist judgement rather than measuring independent evidence.",
+        "dimension": "independence",
+        "affected_ids": [
+          "unit-fa462be8d930f7c414d03dd096724862",
+          "unit-64d39233f9cef0eb6d29ee464ae712cc"
+        ]
+      },
+      {
+        "reason": "The correct heading for paragraph a, 'A garden that brings neighbours together', closely paraphrases the correct inference option in q-b-1, creating a possible cue between items.",
+        "dimension": "leakage",
+        "affected_ids": [
+          "unit-43c094172d4291672bbfd6e8db23b5ab",
+          "unit-dacaf01e3095e9c7e96eb73794235172"
+        ]
+      }
+    ],
+    "contract_id": "reading-module-review",
+    "contract_version": "1.0.0"
+  },
+  "duplicate_checks": null,
+  "provenance": {
+    "calls": [
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 5090,
+          "total_tokens": 7948,
+          "cost_currency": "USD",
+          "output_tokens": 2858,
+          "prompt_tokens": 5090,
+          "reasoning_tokens": 1016,
+          "completion_tokens": 2858,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 2932,
+          "uncached_input_tokens": 2158,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 1842
+        },
+        "outcome": "returned",
+        "provider": "openrouter",
+        "thinking": true,
+        "operation": "refine",
+        "transport": "chat_completions",
+        "latency_ms": 7423,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-candidate",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+        "temperature": 0.3,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-refine-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Google",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 3465,
+        "time_to_complete_ms": 7419,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      },
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 4307,
+          "total_tokens": 6321,
+          "cost_currency": "USD",
+          "output_tokens": 2014,
+          "prompt_tokens": 4307,
+          "reasoning_tokens": 1444,
+          "completion_tokens": 2014,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 3828,
+          "uncached_input_tokens": 479,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 570
+        },
+        "defects": [
+          {
+            "code": "review_independence",
+            "path": [],
+            "stage": "review",
+            "entity": "q-a-1",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null
+          },
+          {
+            "code": "review_independence",
+            "path": [],
+            "stage": "review",
+            "entity": "q-a-2",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null
+          },
+          {
+            "code": "review_leakage",
+            "path": [],
+            "stage": "review",
+            "entity": "q-b-1",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null
+          },
+          {
+            "code": "review_leakage",
+            "path": [],
+            "stage": "review",
+            "entity": "q-b-2",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null
+          }
+        ],
+        "outcome": "returned",
+        "provider": "openrouter",
+        "thinking": true,
+        "operation": "review",
+        "transport": "chat_completions",
+        "latency_ms": 6716,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-review",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 3,
+        "source_hash": "9b4d7f958faec9dc55dd1869caec99fa6d9445b17533908285207c7046922f71",
+        "temperature": 0.2,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "failure_stage": "review",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-review-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Google",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 3435,
+        "validation_failure": "review_independence",
+        "time_to_complete_ms": 6713,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      }
+    ],
+    "stages": {
+      "review": "failed",
+      "assembly": "passed",
+      "refinement": "validated",
+      "refine_draft": "passed",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed"
+    },
+    "defects": [
+      {
+        "code": "review_independence",
+        "path": [],
+        "stage": "review",
+        "entity": "q-a-1",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null
+      },
+      {
+        "code": "review_independence",
+        "path": [],
+        "stage": "review",
+        "entity": "q-a-2",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null
+      },
+      {
+        "code": "review_leakage",
+        "path": [],
+        "stage": "review",
+        "entity": "q-b-1",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null
+      },
+      {
+        "code": "review_leakage",
+        "path": [],
+        "stage": "review",
+        "entity": "q-b-2",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null
+      }
+    ],
+    "fixture": false,
+    "outcome": "rejected",
+    "trace_id": "894d81a4-d6aa-4f50-97b0-333d78f31da9",
+    "retry_count": 1,
+    "trace_usage": {
+      "operations": 6,
+      "input_tokens": {
+        "sum": 17394,
+        "observations": 4
+      },
+      "total_tokens": {
+        "sum": 29111,
+        "observations": 4
+      },
+      "output_tokens": {
+        "sum": 11717,
+        "observations": 4
+      },
+      "reasoning_tokens": {
+        "sum": 6700,
+        "observations": 4
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 4
+      },
+      "requests_attempted": 6,
+      "cached_input_tokens": {
+        "sum": 12752,
+        "observations": 4
+      },
+      "validation_failures": 2,
+      "uncached_input_tokens": {
+        "sum": 4642,
+        "observations": 4
+      },
+      "provider_reported_cost": {
+        "sum": 0,
+        "observations": 4
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 5017,
+        "observations": 4
+      }
+    },
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "competency_groups": [],
+    "rejection_reasons": [
+      "review_disagreement",
+      "review_independence"
+    ],
+    "trace_time_to_complete_ms": 82494
+  }
+}

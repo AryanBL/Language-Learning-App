@@ -1,0 +1,20 @@
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | Traceback (most recent call last):
+api-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1  |   File "<frozen runpy>", line 88, in _run_code
+api-1  |   File "/srv/app/migrate.py", line 96, in <module>
+api-1  |     migrate(get_settings().dsn)
+api-1  |   File "/srv/app/migrate.py", line 63, in migrate
+api-1  |     with psycopg.connect(url, connect_timeout=5) as db, db.transaction():
+api-1  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 98, in connect
+api-1  |     attempts = conninfo_attempts(params)
+api-1  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+api-1  |     raise last_exc
+api-1  | psycopg.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+
+--- stderr ---

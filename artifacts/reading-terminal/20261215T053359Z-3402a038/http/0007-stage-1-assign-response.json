@@ -1,0 +1,306 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.02833804900001269,
+  "body": {
+    "id": "c442628c-c626-4a1a-884e-ec06df499ec3",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-14T21:03:28.069920Z",
+    "archived_at": null,
+    "reading": {
+      "stage": 1,
+      "state": "in_progress",
+      "completed_units": 0,
+      "max_units": 32,
+      "delivery_id": "f5110ad8-38b9-4834-901e-0ca7ba562c5b",
+      "module": {
+        "language": "en",
+        "target_band": null,
+        "blueprint_id": "screening",
+        "blueprint_version": "1.0.0",
+        "passages": [
+          {
+            "id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+            "ordinal": 1,
+            "target_band": "A2",
+            "genre": "personal_message",
+            "topic": "shared facilities",
+            "reading_purpose": "correspondence",
+            "title": null,
+            "word_count": 98,
+            "paragraphs": [
+              {
+                "id": "para-b8e0bd84cedf2b7758c2fcb0cc4687fd",
+                "text": "Hi Sam, I moved into Flat 4 last week. The shared laundry room is downstairs, next to the bike store near the stairs. It is open from seven in the morning until nine at night."
+              },
+              {
+                "id": "para-e61312d74afde044518836f59ff6384f",
+                "text": "Please bring your own basket for your clothes. The machines take coins, but the dryer is free this month. I usually wash on Tuesday evening because the room is quiet then."
+              },
+              {
+                "id": "para-3d7cc4d46542b477c95c80d29a59b1b7",
+                "text": "The kitchen is also shared, and we clean it after cooking. Could you visit on Saturday? I can show you the laundry room and the small garden with flowers behind the building."
+              }
+            ]
+          },
+          {
+            "id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+            "ordinal": 2,
+            "target_band": "B1",
+            "genre": "community_news",
+            "topic": "community activities",
+            "reading_purpose": "information_and_argument",
+            "title": null,
+            "word_count": 160,
+            "paragraphs": [
+              {
+                "id": "para-fe0dd32f5a32a6fdc8c881706b16907f",
+                "text": "The Riverside Community Centre will open its doors until ten each evening from next month. Manager Ana Ruiz said the change follows a year of growing attendance at clubs, classes and homework sessions. The centre, which serves three neighbourhoods, now welcomes about four hundred visitors a week, twice as many as last spring."
+              },
+              {
+                "id": "para-2bab2e95563ac964e9e858bbb6956056",
+                "text": "Evening classes in English and computer skills are already full, and a waiting list has formed for the first time. Local groups have also asked to use the hall for weekend markets and film nights. Ruiz explained that extra evening hours will give residents more choice without building a larger centre."
+              },
+              {
+                "id": "para-6962cdb9eeb3752272d8dbda719e1d95",
+                "text": "To manage the busier evenings, the centre is recruiting six new volunteers to welcome visitors and help at the desk. Training will take place on two Saturdays in June, and volunteers will receive free entry to one class each month. Ruiz hopes the longer hours will help neighbours meet, learn and feel safer walking home together."
+              }
+            ]
+          }
+        ],
+        "scoring_units": [
+          {
+            "id": "unit-1bae07a58287139fb8d93e92435222a3",
+            "passage_id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The shared laundry room is open until nine at night.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-7f96cfd852652e9bd599360a2b5043d8",
+            "passage_id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The dryer costs coins to use this month.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-8aefb9796e7bdf9e7884c8a3e30a0d32",
+            "passage_id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+            "target_band": "A2",
+            "competency": "R02",
+            "prompt": "The machines take ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 2
+            }
+          },
+          {
+            "id": "unit-f166511dc4b2d95caa7c025f2e48227f",
+            "passage_id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+            "target_band": "A2",
+            "competency": "R06",
+            "prompt": "What does \"It\" refer to in paragraph a?",
+            "family": "REFERENCE_IDENTIFICATION",
+            "response": {
+              "options": [
+                {
+                  "id": "option-cc887a1f95f946c57303901e0f075b16",
+                  "text": "The shared laundry room"
+                },
+                {
+                  "id": "option-bdcb0e542cdeed7283309a9663aba4ee",
+                  "text": "the bike store near the stairs"
+                },
+                {
+                  "id": "option-b800c22a6b78ab0b775c71db482f5484",
+                  "text": "Flat 4"
+                }
+              ],
+              "expression": {
+                "id": "expression-448f1a3dd9cea9fc00a5228979c7aeb4",
+                "passage_id": "passage-2d09b4dd3f8f4af5303936d32777d258",
+                "paragraph_id": "para-b8e0bd84cedf2b7758c2fcb0cc4687fd",
+                "start": 118,
+                "end": 120,
+                "text": "It"
+              }
+            }
+          },
+          {
+            "id": "unit-bddb6bb5de5a13158c9fb5accb21d50a",
+            "passage_id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+            "target_band": "B1",
+            "competency": "R04",
+            "prompt": "What can be inferred about demand for evening activities at the centre?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-51ba24f44764e9d7797447489f2dd3b8",
+                  "text": "Demand is falling because fewer residents use the centre"
+                },
+                {
+                  "id": "option-cbdfaab4d84d4616a4a19cab9e45a8f1",
+                  "text": "Demand is exceeding the centre's current evening capacity"
+                },
+                {
+                  "id": "option-ead9d72d9c01f4307fd445401f04eec5",
+                  "text": "Demand will be met by building a larger centre soon"
+                },
+                {
+                  "id": "option-81102d4c03d10a13d8d3cda451393243",
+                  "text": "Demand is limited mainly to weekend markets and films"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-dd584414c083bccfaabac3bcb911820c",
+            "passage_id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+            "target_band": "B1",
+            "competency": "R02",
+            "prompt": "The centre will build a larger centre next month.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-3677f056de8ba7df6522c25688a08b89",
+            "passage_id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+            "target_band": "B1",
+            "competency": "R02",
+            "prompt": "Volunteers will receive free entry to ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 3
+            }
+          },
+          {
+            "id": "unit-5a69c77f0e009f239fd2c4cd8262b6ec",
+            "passage_id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+            "target_band": "B1",
+            "competency": "R06",
+            "prompt": "What does \"its\" refer to in paragraph a?",
+            "family": "REFERENCE_IDENTIFICATION",
+            "response": {
+              "options": [
+                {
+                  "id": "option-d6e985d9d1ad23ab42aa0028602ecbae",
+                  "text": "The Riverside Community Centre"
+                },
+                {
+                  "id": "option-545fabffa80de9496f0920be39d6edef",
+                  "text": "three neighbourhoods"
+                },
+                {
+                  "id": "option-79e89f787403765424a68212b7440b31",
+                  "text": "four hundred visitors"
+                }
+              ],
+              "expression": {
+                "id": "expression-c80e5c64193a0be34b3bbfe4e51e7fdf",
+                "passage_id": "passage-8a81f6323ce81e4c66d41cfa02c056f6",
+                "paragraph_id": "para-fe0dd32f5a32a6fdc8c881706b16907f",
+                "start": 41,
+                "end": 44,
+                "text": "its"
+              }
+            }
+          }
+        ],
+        "groups": []
+      },
+      "result": null
+    },
+    "profile_id": "c7e024f2-c00f-48f6-9e94-e00b85844c84",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "2bee99eac082",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.assign_reading_stage",
+    "assessment.reading.stages.assign",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._pick",
+    "reading.assign.persist_delivery",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "main.response:200"
+  ]
+}

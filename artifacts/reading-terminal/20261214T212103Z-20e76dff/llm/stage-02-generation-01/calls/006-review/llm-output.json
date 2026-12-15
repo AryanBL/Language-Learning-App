@@ -1,0 +1,169 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-3",
+        "q-a-4"
+      ],
+      "dimension": "competency",
+      "reason": "Both are labelled R07 author attitude/stance, but each requires locating an explicit phrase in paragraphs c-d. The operation is R02 explicit detail, not inference of stance."
+    },
+    {
+      "affected": [
+        "q-a-1"
+      ],
+      "dimension": "competency",
+      "reason": "Labelled R03 vocabulary in context but presented as TRUE/FALSE/NOT_GIVEN about a suggested implication. The TFNG format obscures the vocabulary operation and invites a TRUE/FALSE judgement on a metaphor rather than selection of the intended sense."
+    },
+    {
+      "affected": [
+        "q-b-3"
+      ],
+      "dimension": "competency",
+      "reason": "Labelled R07, but choosing a heading for paragraph c requires gist/text-organisation, R01/R05, not author attitude."
+    },
+    {
+      "affected": [
+        "q-b-4"
+      ],
+      "dimension": "clarity",
+      "reason": "The prompt 'evening opening is needed because ___' admits several different <=4-word extracts from paragraph c, e.g. a reason concerning students and a reason concerning older residents, and the most general extract 'the only practical option' does not fit grammatically after 'because'. No single defensible extract is uniquely specified."
+    },
+    {
+      "affected": [
+        "q-b-4"
+      ],
+      "dimension": "competency",
+      "reason": "Labelled R08 argument, but a single short extract cannot by itself show the claim-reason-evidence relationship required by R08; the item as worded tests explicit detail."
+    },
+    {
+      "affected": [
+        "passage-a",
+        "passage-b"
+      ],
+      "dimension": "independence",
+      "reason": "Passages are independent in topic and genre and no item in one passage reveals an answer in the other. Within passage-a, q-a-3 and q-a-4 both depend on closely related explicit statements in paragraphs c-d, reducing independence of evidence."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": false,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "my phone lay tethered to the kitchen table by habit, face down and silent"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "I did not throw the phone away. I still need it for maps, tickets and messages that genuinely matter"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-a-2"
+    },
+    {
+      "answer": "a constant companion",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "The phone is a constant companion"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "in another room",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "leave it in another room while I eat"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Students need quiet study space after college, and many older residents attend computer classes or collect books after daytime appointments."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "I understand the pressure to save money, and we do not dismiss the council's financial difficulties. Nevertheless, a saving achieved by removing a well-used service may simply transfer costs to families, schools and voluntary groups."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Our survey of 412 residents, carried out in March, found that evening opening is heavily used."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3"
+    },
+    {
+      "family": "UNSOLVED",
+      "question": "q-b-4",
+      "reason": "ambiguous"
+    }
+  ]
+}

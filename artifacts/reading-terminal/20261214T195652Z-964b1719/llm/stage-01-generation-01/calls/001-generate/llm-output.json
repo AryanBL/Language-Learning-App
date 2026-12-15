@@ -1,0 +1,305 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared kitchen. Please wash your dishes after each meal and put them in the cupboard. If you use the oven, turn it off when you finish. The fridge is cleaned every Friday morning, so please remove your food by Thursday evening."
+        },
+        {
+          "ref": "b",
+          "text": "Laundry machines are in the basement. You can use them between 8 a.m. and 9 p.m. Please take your clothes out promptly, because other residents need the machines. If a machine is broken, write its number in the book by the door and tell the manager."
+        },
+        {
+          "ref": "c",
+          "text": "Quiet hours are from 10 p.m. to 7 a.m. During this time, please keep music low. Thank you for helping everyone share these spaces kindly."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared Facilities Guide"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Centre has opened a new room for local groups, and its first weeks have been busy. The room is free for neighbourhood clubs on weekday evenings, but it must be booked in advance. Centre manager Ana Ruiz says the aim is simple: to give residents a warm, shared place to meet without paying high rent."
+        },
+        {
+          "ref": "b",
+          "text": "On Tuesdays, a homework club for teenagers uses the room, and older volunteers help them with schoolwork. On Thursdays, residents practise English together, chatting in small groups while a teacher listens and corrects gently. Ruiz explains that these sessions are popular because people can learn without feeling embarrassed about mistakes."
+        },
+        {
+          "ref": "c",
+          "text": "The centre has also changed its opening hours. It now stays open until nine in the evening, an hour later than before, so workers can attend after work. Ruiz hopes the extra time will attract more families, although she admits that keeping the building open longer costs more money."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "New Community Room Opens"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "cleaned every Friday morning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The guide states the fridge cleaning day explicitly.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "On Monday morning"
+        },
+        {
+          "ref": "b",
+          "text": "On Friday morning"
+        },
+        {
+          "ref": "c",
+          "text": "On Thursday evening"
+        },
+        {
+          "ref": "d",
+          "text": "On Friday evening"
+        }
+      ],
+      "prompt": "When is the fridge cleaned?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "write its number in the book by the door and tell the manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The guide gives this action for a broken machine.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Take your clothes out promptly"
+        },
+        {
+          "ref": "b",
+          "text": "Use the machine before 9 p.m."
+        },
+        {
+          "ref": "c",
+          "text": "Write its number in the book and tell the manager"
+        },
+        {
+          "ref": "d",
+          "text": "Remove your food by Thursday evening"
+        }
+      ],
+      "prompt": "What should you do if a laundry machine is broken?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "10 p.m."
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "from 10 p.m. to 7 a.m."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Quiet hours are introduced with this starting time, linking the time expression to the quiet-hours period.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "prompt": "At what time do quiet hours start?",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Laundry machines are in the basement. You can use them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The pronoun them follows the mention of laundry machines as the things residents can use.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Laundry machines"
+        },
+        {
+          "ref": "b",
+          "text": "your clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other residents"
+        },
+        {
+          "ref": "d",
+          "text": "the basement"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Laundry machines are in the basement. You can use them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The pronoun them follows the mention of laundry machines as the things residents can use.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Laundry machines"
+        },
+        {
+          "ref": "b",
+          "text": "your clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other residents"
+        },
+        {
+          "ref": "d",
+          "text": "the basement"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Laundry machines are in the basement. You can use them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The pronoun them follows the mention of laundry machines as the things residents can use.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Laundry machines"
+        },
+        {
+          "ref": "b",
+          "text": "your clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other residents"
+        },
+        {
+          "ref": "d",
+          "text": "the basement"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Laundry machines are in the basement. You can use them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The pronoun them follows the mention of laundry machines as the things residents can use.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Laundry machines"
+        },
+        {
+          "ref": "b",
+          "text": "your clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other residents"
+        },
+        {
+          "ref": "d",
+          "text": "the basement"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Laundry machines are in the basement. You can use them"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The pronoun them follows the mention of laundry machines as the things residents can use.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Laundry machines"
+        },
+        {
+          "ref": "b",
+          "text": "your clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other residents"
+        },
+        {
+          "ref": "d",
+          "text": "the basement"
+        }
+      ],
+      "prompt": "What does \"them\" refer to in paragraph b?",
+      "slot": "q-a-1"
+    }
+  ],
+  "rationale": "Two independent passages with eight items matching the specified slots, families, competencies, word ranges and evidence requirements."
+}

@@ -1,0 +1,60 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 3.8894997110000986,
+  "body": {
+    "id": "01a276a5-24f0-735c-abe8-ae0b96257f05",
+    "object": "chat.completion",
+    "created": 1797286864,
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\":{\"q-b-3\":{\"slot\":\"q-b-3\",\"prompt\":\"Choose the best heading for paragraph c.\",\"justification\":\"R05 text organisation: paragraph c introduces the new silent trams and their official reception as progress.\",\"family\":\"MATCHING_HEADINGS\",\"group\":\"headings-b\",\"paragraph\":\"c\",\"answer\":\"new-arrival\",\"evidence\":{\"kind\":\"text\",\"anchors\":[{\"paragraph\":\"c\",\"text\":\"Managers described the silent trams as progress\"}]}}}}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "Q-PaDgFEBJaMEDI2Nz5DrWTWKdMZTzy5qjYw0BvAP1CeCH_IDUpRYMZjapzAkHE6RsN63UwB-PkjgU849iA_jwV5qXe_L-g1Lh4Sl7GMrp1I3BaTHLqyO2nt6RlzAC6k-Ngj_aauOReShkL7uZ5Ecy_GMwGmH4Yui5aq6RISYN7WiU_ivLRTBhXG1pracb7K813aSLv3zmtoNFNN57UZVdLmtY88fUdxyUVQTIj2zj0x74qRpJZUhoWLd5bq8SCJAXGPMlUZsRHa-VAbvusz1rHi2ZYByJYmQIy56q7WBcNLqs3MHvh4ddSyTNaA19lYkz-5R5vFcCcFSKutTfMKp56Vnm1Y2YK1EW-0Uxqv1DRYpmFcFAqWC2aWoBYJWeBiNHEZF1-uFyu7r5WmB9CTJNcmcErV8cQfuEfIEVHKCzNnshilENslzktgJBVL3Tkv4JKUcruAO8sxst1LscJuapd5-0zg2CHAprztZCLSgJGduET0L-0SPx5BlVy6BO7nBT8oBiLH3xEm11WwMP7P1xJpSy16TEUPA5Oqr9R8eTwX4tbOHq-fkAHOivGaqAyES4TRpO6ygVVN91baC1O6DG7xnFbeJgOr8-iSXA1sdyBQX7LBcuQwcbR1WxjHeFrbVTZPOW_YJHIotFEZwO4Fw0oMKfR92vD7Hm93dm0cXaqyVuydURjj3j0aJ1n5XreavkfSQmqHoDfE_8CC-8WcyV3cUUhEDSAXV7jKn1TF0Z6F0W8TL1RNUfhRpHLcawnQlNdbtaw7CgvuPcxxUDHv0dFo_DQ9So9U8ogYv_0WndJotsMvRECnUyIiBeOlAsoj5dLyb5qsvaQjerVE7lSx6wKlPi75V-Y0eptjKn_u39xOg061LXD2o_6AlGZJ3kxySVxZsl6pbr_-6RvlyyPzim5nHiH3On9rzgUM7sCsUUGItADZCfyaiqcJI2DkYZCtkYoyybvtsGDxY3DLgvrReAJdErY5y4GPm0yPUrjsXLPXohp2imtYBjKXbkiRhxIwb0Ib7rIQYCtQ5nKxIicxQG2Gvp3hFhwRhkpfbLeh--hAD_QWJ9zCnf0HbomsPYLI9iDV8KzVyfykETsKn0v-ahnUwII6RKY2y1jZmZPveyWgPqsAClmfS5i6dB4Btczrt5-KzRx8nJ-09FyqAMCEzSLN8uyHDbjrMe2qzyJdFO4pdihL8DhxiTIEnaaJxDTfQ8y9Lzd04Fg0V6oldRqUREvl3Y1rNkYLGGcc03hCUUFR6W9w9cuQi3yXbcINkagVCdR4rm2jsjWzh7L-jrAv3fraLrk1prQNskIYytIDYV6GN3QnvgB5OCrBXY1ZpZIojqnMXezU9A4kTEiExQn7LkAsbjk7hEfDvYhY6zRDbovZR9M0qMb-Jkeos-4qbLlrzHB2YT9oJjRu2npBurND5B6sk4Xob3eIkXSHNR8gdFrXyaUBP7gZS3Jy04TQTHKK7xl-f8HQ31tzllF6HVFybypoZDDM4eYEnssTC-6r4JYcHU8-b0DCMfjuvmGBMprSdS02r4aDVS73-osJFBFvLzJ8aQV9JHxr0rsX1v_QYj0_17PeT7Dx9nIJOLyq5_D_sbF4cq-4iqxJx0XTut-4rQRpAXCmaif3hqyk5Ek3oyYy6U7We8rrGuzkGYJoA8mkcqO_2mvADF7kjyxH_Gjyv0r68IfWwYvWakhBzritSC_bQv2EavOjD5aqxPaAmCXDBaygyF63oZaUSCn7ujr2S3Xppv2zFBpGigjQTZsppzFg0YMaX5MRhioKz8wFPl5wX3KTyGWzhvvsYTq8qxo5mJnRlC9yx8e9giXvLuRThBL11mRqiwtZ68nOs-4mGFCZRUiN6tRu9-6zFZW0PK8MaSYxcRVX690NS1MOjhf_amyY80NSmOfNBalCj8S8g8YQp3pfZFoT6TzosPod8t6NxfNXVZntfDGme-OyQ7b2k9X346Aydvc3LWbIxtmhzlxl5KK-QulBSXg2sBB-O5BOZtQyf7VkLqDXpXuU-uFS5D5XMrciYPvY_09XhHvWy9DIdaVDSHmNCXHDf7lElegHfh0mK2rgWiz4kG51B_E60Vr6oxOVKgATrOfgQLB4Vm7orNdJt__H0xtZhI3tObYh8frE7jIAVvSPo8FoaoTw9QphmHn_9n8gR7ucIKtMOlcva52NKJtIJaLCoxEXiTkHkeU4fOk0geqJzp93NMn0DMkLoIKbTqxnFcJl1EAKf1-02JTApeSrVArhQ5LIO_pNuaEDZV_21E0vr5b7Sgyf0rr04GOxZpJ9tdZBFWrdXQd8GWg7emJ_yluCqUSFTDCufKa_S2uZwziHABriIkEkMg_Ip39IaKXAI-kES7AjEDszz0UgcMTYHWbL2mcsEzLbctFsyuoP5Nb8CmU0H3QUycjGbJXfzgWZMXF3isu-OO6kDPosx4cq7PvKAMuEakMReg4QKWkE3gguz4Tx4Zt1J1yMrDXCsmBDoB6fKjNuxRfTQO-9fQhb6LN76Nq05EomGeYuDQgW6SIcWJOZR39fUJqR-eGhprKeO3TRfb8OIkI7L7NI1HRqgXlYxFUv6uZqrTwr2KhOb97TFfvgEhFb4zFnXN148CaI6gpLJ53kDvnZynKQEYNpDjWNzHH8mZZXIOpSrMPde3L7bf6r7jOXkGRCngpe0-9riesheo4ibDCJg62iysVCrUGgyXWLrUjpLS_T0ez1ko_7suPWPTbNA2_ShQNmslA0GRKbfBAltTt9L4RuSeTd6moU90ovFvLsBimGfBAJDWhqdNNfGy0.eyJlbmRwb2ludF9zbHVnIjoibWV0YS9tdXNlLWVtYmVyLTEuMS0yMDI2MTIwODpmcmVlfG1ldGEifQ",
+              "format": "unknown",
+              "id": "rs_6b206bd02ec9e13ee065472d:rs_01a276a5273e7110b1520b3cade5fb40",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6362,
+      "completion_tokens": 322,
+      "total_tokens": 6684,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 216,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "raw_text": null
+}

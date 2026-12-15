@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "402dc156-a24b-400b-b502-120b0634ded0",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": {
+      "public": {
+        "groups": [],
+        "language": "en",
+        "passages": [
+          {
+            "id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "genre": "personal_message",
+            "title": "Flat arrangements for next week",
+            "topic": "daily arrangements",
+            "ordinal": 1,
+            "paragraphs": [
+              {
+                "id": "para-3801b84f24acae57eefc061459a014a4",
+                "text": "Hi Maya, I am writing about our flat arrangements for next week. I will work late on Tuesday, so I cannot cook dinner that evening. Please use the food in the fridge and heat it in the oven."
+              },
+              {
+                "id": "para-1b59f76fc863761dea6990754bcda806",
+                "text": "On Wednesday, my brother Tom will visit. He will arrive at six and stay for tea. Could you put the blue chairs in the kitchen? They are near the door now, and we need more space for everyone."
+              },
+              {
+                "id": "para-5007b8df1ac92d555ef9e56a5a70aafb",
+                "text": "Thank you for your help. I will clean the bathroom on Thursday morning before work. Please leave your laundry basket by the washing machine, and I will wash the towels together."
+              }
+            ],
+            "word_count": 107,
+            "target_band": "A2",
+            "reading_purpose": "correspondence"
+          },
+          {
+            "id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "genre": "short_narrative",
+            "title": "A new home",
+            "topic": "everyday changes",
+            "ordinal": 2,
+            "paragraphs": [
+              {
+                "id": "para-2573799e36dc97a5624747d4aaa86d2b",
+                "text": "When Lena moved to the small town, she missed the busy market near her old flat. The new street was quiet, and the shops closed early. At first, she walked alone in the evenings and felt lonely."
+              },
+              {
+                "id": "para-805596a642c8b0a08242590530cc7954",
+                "text": "One Saturday, she noticed a notice about a community garden behind the library. Volunteers needed help to plant vegetables and repair the old fence. Lena decided to go, although she felt nervous about meeting strangers."
+              },
+              {
+                "id": "para-83b27297f70eae125a3c478835f50301",
+                "text": "Soon she was digging in the soil every weekend and laughing with the other volunteers. They shared tools, stories, and cups of tea. By autumn, the garden produced tomatoes, beans, and flowers for neighbours. Lena no longer walked alone; she had found friends close to her new home."
+              },
+              {
+                "id": "para-6d413d412c19a153ebf6a886d3d519e7",
+                "text": "She still missed the old market sometimes, but now the quiet street felt warm and familiar, like a place where she truly belonged."
+              }
+            ],
+            "word_count": 143,
+            "target_band": "B1",
+            "reading_purpose": "leisure"
+          }
+        ],
+        "target_band": null,
+        "blueprint_id": "screening",
+        "scoring_units": [
+          {
+            "id": "unit-747fac15f3b5da64dfc33a1547d46069",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "The writer will work late on Tuesday.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-732dfd7e549bd2076443c67d1d4a633a",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "Tom will bring food for tea on Wednesday.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-f3ce47c44cd5d605553b0d1f8240b896",
+            "family": "SENTENCE_COMPLETION",
+            "prompt": "Tom will arrive at ___.",
+            "response": {
+              "max_words": 2
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-def07ca479ab414e111eadc0d1db527a",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does \"They\" refer to in paragraph b?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-3cd2490410b673a7922d67553ce82cf2",
+                  "text": "the blue chairs"
+                },
+                {
+                  "id": "option-b8d712af74ceb1dbdf067f40af573c65",
+                  "text": "the kitchen"
+                },
+                {
+                  "id": "option-e9171ab8faf80a6d718c1df32c932ad0",
+                  "text": "the door"
+                },
+                {
+                  "id": "option-39db1147cd066b2ac495271172ed3889",
+                  "text": "more space"
+                }
+              ],
+              "expression": {
+                "id": "expression-8e906a71b71b3f9697899abb20115870",
+                "end": 131,
+                "text": "They",
+                "start": 127,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            },
+            "competency": "R05",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-918639484ec332418aafd300e6c0baf7",
+            "family": "MULTIPLE_CHOICE",
+            "prompt": "In paragraph b, \"nervous\" means:",
+            "response": {
+              "options": [
+                {
+                  "id": "option-b1cb702ba5882554ea1d3d92cd8b9926",
+                  "text": "worried about meeting new people"
+                },
+                {
+                  "id": "option-c2a0b73d3ae8cd5d4e292f65f31a2ae7",
+                  "text": "angry about working in a garden"
+                },
+                {
+                  "id": "option-89125c266193c43c0d1540bdd6774817",
+                  "text": "tired after walking alone"
+                },
+                {
+                  "id": "option-b4b7f49a39edc822d37df0aaf0d219e7",
+                  "text": "excited about visiting a library"
+                }
+              ]
+            },
+            "competency": "R03",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-fef9d09803ecf9670bbe5beb762ab342",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "Lena's evenings changed after she joined the garden.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R04",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-3ef3bf67753e0cfd9da77dd71cec370a",
+            "family": "SHORT_ANSWER",
+            "prompt": "Where was the community garden?",
+            "response": {
+              "max_words": 3
+            },
+            "competency": "R05",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-9fcfa19d0d99eb389ae908beb308497d",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does \"They\" refer to in paragraph c?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-a7289a9334431538295a94f5151661f7",
+                  "text": "the other volunteers"
+                },
+                {
+                  "id": "option-6c302597dce6ff14e6a27345c9b20314",
+                  "text": "tools"
+                },
+                {
+                  "id": "option-9e88a61d9e59d27868b4461d28aa75de",
+                  "text": "stories"
+                },
+                {
+                  "id": "option-da66ea9888d4687ae52b794afeeddc8d",
+                  "text": "cups of tea"
+                }
+              ],
+              "expression": {
+                "id": "expression-f9d35845ea4273e71f085877d878027c",
+                "end": 91,
+                "text": "They",
+                "start": 87,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            },
+            "competency": "R05",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          }
+        ],
+        "blueprint_version": "1.0.0"
+      },
+      "generation": {
+        "rationale": "Two independent original passages with one item per slot, exact evidence anchors, and extractive answers within blueprint limits.",
+        "replaces_candidate_id": null
+      },
+      "contract_id": "reading-module-candidate",
+      "candidate_id": "402dc156-a24b-400b-b502-120b0634ded0",
+      "skill_version": "1.1.0",
+      "private_answers": [
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-747fac15f3b5da64dfc33a1547d46069",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-eda8f04909725c059805617ce0976a94",
+                "end": 92,
+                "text": "I will work late on Tuesday",
+                "start": 65,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-3801b84f24acae57eefc061459a014a4"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph a states the writer will work late on Tuesday.",
+          "normalization": null
+        },
+        {
+          "answer": "NOT_GIVEN",
+          "unit_id": "unit-732dfd7e549bd2076443c67d1d4a633a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-7564021d1b019af3fb8a84c1dfe08f5f",
+                "end": 79,
+                "text": "stay for tea",
+                "start": 67,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": "The passage says Tom will visit and stay for tea, but it never says he will bring food.",
+            "contradiction_absent": "No paragraph says Tom will not bring food, or that someone else will provide the food for tea.",
+            "searched_paragraph_ids": [
+              "para-3801b84f24acae57eefc061459a014a4",
+              "para-1b59f76fc863761dea6990754bcda806",
+              "para-5007b8df1ac92d555ef9e56a5a70aafb"
+            ]
+          },
+          "justification": "Neither support nor contradiction is given for Tom bringing food.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "six"
+          ],
+          "unit_id": "unit-f3ce47c44cd5d605553b0d1f8240b896",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-1098801bdf41120eacf70887b12b7e6f",
+                "end": 62,
+                "text": "arrive at six",
+                "start": 49,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b states Tom will arrive at six.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": "none"
+          }
+        },
+        {
+          "answer": "option-3cd2490410b673a7922d67553ce82cf2",
+          "unit_id": "unit-def07ca479ab414e111eadc0d1db527a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-8e906a71b71b3f9697899abb20115870",
+                "end": 131,
+                "text": "They",
+                "start": 127,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              },
+              {
+                "id": "option-3cd2490410b673a7922d67553ce82cf2",
+                "end": 110,
+                "text": "the blue chairs",
+                "start": 95,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              },
+              {
+                "id": "span-c653ca6ab6d6b22d027e2f1ca170d720",
+                "end": 125,
+                "text": "put the blue chairs in the kitchen",
+                "start": 91,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "In paragraph b, 'They' refers back to 'the blue chairs' mentioned in the preceding question.",
+          "normalization": null
+        },
+        {
+          "answer": "option-b1cb702ba5882554ea1d3d92cd8b9926",
+          "unit_id": "unit-918639484ec332418aafd300e6c0baf7",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-67de0aca4524acd64cf8b4f8736d0162",
+                "end": 218,
+                "text": "felt nervous about meeting strangers",
+                "start": 182,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-805596a642c8b0a08242590530cc7954"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b links 'nervous' to meeting strangers, meaning worried about meeting new people.",
+          "normalization": null
+        },
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-fef9d09803ecf9670bbe5beb762ab342",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-4a9358a39eae90cc87b28d106bee78ef",
+                "end": 235,
+                "text": "no longer walked alone",
+                "start": 213,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph a says Lena walked alone at first, and paragraph c says she no longer walked alone after joining the garden, supporting the inference that her evenings changed.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "behind the library"
+          ],
+          "unit_id": "unit-3ef3bf67753e0cfd9da77dd71cec370a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-33cf6bfcbaf52664f9b74d501d1a6d29",
+                "end": 78,
+                "text": "behind the library",
+                "start": 60,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-805596a642c8b0a08242590530cc7954"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b locates the community garden behind the library.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": "none"
+          }
+        },
+        {
+          "answer": "option-a7289a9334431538295a94f5151661f7",
+          "unit_id": "unit-9fcfa19d0d99eb389ae908beb308497d",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-f9d35845ea4273e71f085877d878027c",
+                "end": 91,
+                "text": "They",
+                "start": 87,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              },
+              {
+                "id": "option-a7289a9334431538295a94f5151661f7",
+                "end": 85,
+                "text": "the other volunteers",
+                "start": 65,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              },
+              {
+                "id": "span-d16c25ab73992ddef30f4c2ff55ef6c7",
+                "end": 85,
+                "text": "laughing with the other volunteers",
+                "start": 51,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "In paragraph c, 'They' refers to 'the other volunteers' with whom Lena shared tools, stories, and tea.",
+          "normalization": null
+        }
+      ],
+      "contract_version": "1.0.0"
+    },
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 740,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f",
+          "temperature": 0.25,
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 729,
+          "time_to_complete_ms": 737,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 3579,
+            "total_tokens": 7372,
+            "cost_currency": "USD",
+            "output_tokens": 3793,
+            "prompt_tokens": 3579,
+            "reasoning_tokens": 1861,
+            "completion_tokens": 3793,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3316,
+            "uncached_input_tokens": 263,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1932
+          },
+          "defects": [
+            {
+              "code": "normalization_rules",
+              "path": [],
+              "stage": "educational_validation",
+              "entity": "q-a-3",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 9395,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "educational_validation",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3448,
+          "validation_failure": "normalization_rules",
+          "time_to_complete_ms": 9391,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "assembly": "passed",
+        "generate_draft": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "failed"
+      },
+      "defects": [
+        {
+          "code": "normalization_rules",
+          "path": [],
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "55359359-eae5-4c8b-b1e9-f44b7567d663",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 3579,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 7372,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 3793,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 1861,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 2,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "uncached_input_tokens": {
+          "sum": 263,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1932,
+          "observations": 1
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "normalization_rules"
+      ],
+      "trace_time_to_complete_ms": 26189
+    }
+  },
+  {
+    "id": "fd93a8a7-e2f5-4f4a-9701-3232fbedbc8e",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": {
+      "public": {
+        "groups": [],
+        "language": "en",
+        "passages": [
+          {
+            "id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "genre": "personal_message",
+            "title": "Flat arrangements for next week",
+            "topic": "daily arrangements",
+            "ordinal": 1,
+            "paragraphs": [
+              {
+                "id": "para-3801b84f24acae57eefc061459a014a4",
+                "text": "Hi Maya, I am writing about our flat arrangements for next week. I will work late on Tuesday, so I cannot cook dinner that evening. Please use the food in the fridge and heat it in the oven."
+              },
+              {
+                "id": "para-1b59f76fc863761dea6990754bcda806",
+                "text": "On Wednesday, my brother Tom will visit. He will arrive at six and stay for tea. Could you put the blue chairs in the kitchen? They are near the door now, and we need more space for everyone."
+              },
+              {
+                "id": "para-5007b8df1ac92d555ef9e56a5a70aafb",
+                "text": "Thank you for your help. I will clean the bathroom on Thursday morning before work. Please leave your laundry basket by the washing machine, and I will wash the towels together."
+              }
+            ],
+            "word_count": 107,
+            "target_band": "A2",
+            "reading_purpose": "correspondence"
+          },
+          {
+            "id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "genre": "short_narrative",
+            "title": "A new home",
+            "topic": "everyday changes",
+            "ordinal": 2,
+            "paragraphs": [
+              {
+                "id": "para-2573799e36dc97a5624747d4aaa86d2b",
+                "text": "When Lena moved to the small town, she missed the busy market near her old flat. The new street was quiet, and the shops closed early. At first, she walked alone in the evenings and felt lonely."
+              },
+              {
+                "id": "para-805596a642c8b0a08242590530cc7954",
+                "text": "One Saturday, she noticed a notice about a community garden behind the library. Volunteers needed help to plant vegetables and repair the old fence. Lena decided to go, although she felt nervous about meeting strangers."
+              },
+              {
+                "id": "para-83b27297f70eae125a3c478835f50301",
+                "text": "Soon she was digging in the soil every weekend and laughing with the other volunteers. They shared tools, stories, and cups of tea. By autumn, the garden produced tomatoes, beans, and flowers for neighbours. Lena no longer walked alone; she had found friends close to her new home."
+              },
+              {
+                "id": "para-6d413d412c19a153ebf6a886d3d519e7",
+                "text": "She still missed the old market sometimes, but now the quiet street felt warm and familiar, like a place where she truly belonged."
+              }
+            ],
+            "word_count": 143,
+            "target_band": "B1",
+            "reading_purpose": "leisure"
+          }
+        ],
+        "target_band": null,
+        "blueprint_id": "screening",
+        "scoring_units": [
+          {
+            "id": "unit-747fac15f3b5da64dfc33a1547d46069",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "The writer will work late on Tuesday.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-732dfd7e549bd2076443c67d1d4a633a",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "Tom will bring food for tea on Wednesday.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-f3ce47c44cd5d605553b0d1f8240b896",
+            "family": "SENTENCE_COMPLETION",
+            "prompt": "Tom will arrive at ___.",
+            "response": {
+              "max_words": 2
+            },
+            "competency": "R02",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-def07ca479ab414e111eadc0d1db527a",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does \"They\" refer to in paragraph b?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-3cd2490410b673a7922d67553ce82cf2",
+                  "text": "the blue chairs"
+                },
+                {
+                  "id": "option-b8d712af74ceb1dbdf067f40af573c65",
+                  "text": "the kitchen"
+                },
+                {
+                  "id": "option-e9171ab8faf80a6d718c1df32c932ad0",
+                  "text": "the door"
+                },
+                {
+                  "id": "option-39db1147cd066b2ac495271172ed3889",
+                  "text": "more space"
+                }
+              ],
+              "expression": {
+                "id": "expression-8e906a71b71b3f9697899abb20115870",
+                "end": 131,
+                "text": "They",
+                "start": 127,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            },
+            "competency": "R05",
+            "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+            "target_band": "A2"
+          },
+          {
+            "id": "unit-918639484ec332418aafd300e6c0baf7",
+            "family": "MULTIPLE_CHOICE",
+            "prompt": "In paragraph b, \"nervous\" means:",
+            "response": {
+              "options": [
+                {
+                  "id": "option-b1cb702ba5882554ea1d3d92cd8b9926",
+                  "text": "worried about meeting new people"
+                },
+                {
+                  "id": "option-c2a0b73d3ae8cd5d4e292f65f31a2ae7",
+                  "text": "angry about working in a garden"
+                },
+                {
+                  "id": "option-89125c266193c43c0d1540bdd6774817",
+                  "text": "tired after walking alone"
+                },
+                {
+                  "id": "option-b4b7f49a39edc822d37df0aaf0d219e7",
+                  "text": "excited about visiting a library"
+                }
+              ]
+            },
+            "competency": "R03",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-fef9d09803ecf9670bbe5beb762ab342",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "prompt": "Lena's evenings changed after she joined the garden.",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            },
+            "competency": "R04",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-3ef3bf67753e0cfd9da77dd71cec370a",
+            "family": "SHORT_ANSWER",
+            "prompt": "Where was the community garden?",
+            "response": {
+              "max_words": 3
+            },
+            "competency": "R05",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          },
+          {
+            "id": "unit-9fcfa19d0d99eb389ae908beb308497d",
+            "family": "REFERENCE_IDENTIFICATION",
+            "prompt": "What does \"They\" refer to in paragraph c?",
+            "response": {
+              "options": [
+                {
+                  "id": "option-a7289a9334431538295a94f5151661f7",
+                  "text": "the other volunteers"
+                },
+                {
+                  "id": "option-6c302597dce6ff14e6a27345c9b20314",
+                  "text": "tools"
+                },
+                {
+                  "id": "option-9e88a61d9e59d27868b4461d28aa75de",
+                  "text": "stories"
+                },
+                {
+                  "id": "option-da66ea9888d4687ae52b794afeeddc8d",
+                  "text": "cups of tea"
+                }
+              ],
+              "expression": {
+                "id": "expression-f9d35845ea4273e71f085877d878027c",
+                "end": 91,
+                "text": "They",
+                "start": 87,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            },
+            "competency": "R05",
+            "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+            "target_band": "B1"
+          }
+        ],
+        "blueprint_version": "1.0.0"
+      },
+      "generation": {
+        "rationale": "Two independent original passages with one item per slot, exact evidence anchors, and extractive answers within blueprint limits. Repaired q-a-3 normalization to conform to the blueprint, which does not allow surrounding-punctuation normalization, while preserving the sound public item and its evidence.",
+        "replaces_candidate_id": "402dc156-a24b-400b-b502-120b0634ded0"
+      },
+      "contract_id": "reading-module-candidate",
+      "candidate_id": "fd93a8a7-e2f5-4f4a-9701-3232fbedbc8e",
+      "skill_version": "1.1.0",
+      "private_answers": [
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-747fac15f3b5da64dfc33a1547d46069",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-eda8f04909725c059805617ce0976a94",
+                "end": 92,
+                "text": "I will work late on Tuesday",
+                "start": 65,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-3801b84f24acae57eefc061459a014a4"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph a states the writer will work late on Tuesday.",
+          "normalization": null
+        },
+        {
+          "answer": "NOT_GIVEN",
+          "unit_id": "unit-732dfd7e549bd2076443c67d1d4a633a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-7564021d1b019af3fb8a84c1dfe08f5f",
+                "end": 79,
+                "text": "stay for tea",
+                "start": 67,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": "The passage says Tom will visit and stay for tea, but it never says he will bring food.",
+            "contradiction_absent": "No paragraph says Tom will not bring food, or that someone else will provide the food for tea.",
+            "searched_paragraph_ids": [
+              "para-3801b84f24acae57eefc061459a014a4",
+              "para-1b59f76fc863761dea6990754bcda806",
+              "para-5007b8df1ac92d555ef9e56a5a70aafb"
+            ]
+          },
+          "justification": "Neither support nor contradiction is given for Tom bringing food.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "six"
+          ],
+          "unit_id": "unit-f3ce47c44cd5d605553b0d1f8240b896",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-4644220e5d4a0fc2ba4c090408674c0f",
+                "end": 62,
+                "text": "arrive at six",
+                "start": 49,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b states Tom will arrive at six.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": "],"
+          }
+        },
+        {
+          "answer": "option-3cd2490410b673a7922d67553ce82cf2",
+          "unit_id": "unit-def07ca479ab414e111eadc0d1db527a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-8e906a71b71b3f9697899abb20115870",
+                "end": 131,
+                "text": "They",
+                "start": 127,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              },
+              {
+                "id": "option-3cd2490410b673a7922d67553ce82cf2",
+                "end": 110,
+                "text": "the blue chairs",
+                "start": 95,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              },
+              {
+                "id": "span-c653ca6ab6d6b22d027e2f1ca170d720",
+                "end": 125,
+                "text": "put the blue chairs in the kitchen",
+                "start": 91,
+                "passage_id": "passage-628c87ef9c27abd7df21aacca4d858d8",
+                "paragraph_id": "para-1b59f76fc863761dea6990754bcda806"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "In paragraph b, 'They' refers back to 'the blue chairs' mentioned in the preceding question.",
+          "normalization": null
+        },
+        {
+          "answer": "option-b1cb702ba5882554ea1d3d92cd8b9926",
+          "unit_id": "unit-918639484ec332418aafd300e6c0baf7",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-67de0aca4524acd64cf8b4f8736d0162",
+                "end": 218,
+                "text": "felt nervous about meeting strangers",
+                "start": 182,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-805596a642c8b0a08242590530cc7954"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b links 'nervous' to meeting strangers, meaning worried about meeting new people.",
+          "normalization": null
+        },
+        {
+          "answer": "TRUE",
+          "unit_id": "unit-fef9d09803ecf9670bbe5beb762ab342",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-4a9358a39eae90cc87b28d106bee78ef",
+                "end": 235,
+                "text": "no longer walked alone",
+                "start": 213,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph a says Lena walked alone at first, and paragraph c says she no longer walked alone after joining the garden, supporting the inference that her evenings changed.",
+          "normalization": null
+        },
+        {
+          "answer": [
+            "behind the library"
+          ],
+          "unit_id": "unit-3ef3bf67753e0cfd9da77dd71cec370a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-33cf6bfcbaf52664f9b74d501d1a6d29",
+                "end": 78,
+                "text": "behind the library",
+                "start": 60,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-805596a642c8b0a08242590530cc7954"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "Paragraph b locates the community garden behind the library.",
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": "none"
+          }
+        },
+        {
+          "answer": "option-a7289a9334431538295a94f5151661f7",
+          "unit_id": "unit-9fcfa19d0d99eb389ae908beb308497d",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-f9d35845ea4273e71f085877d878027c",
+                "end": 91,
+                "text": "They",
+                "start": 87,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              },
+              {
+                "id": "option-a7289a9334431538295a94f5151661f7",
+                "end": 85,
+                "text": "the other volunteers",
+                "start": 65,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              },
+              {
+                "id": "span-d16c25ab73992ddef30f4c2ff55ef6c7",
+                "end": 85,
+                "text": "laughing with the other volunteers",
+                "start": 51,
+                "passage_id": "passage-ecf74c7857c98d652ef1a3d58ae5c255",
+                "paragraph_id": "para-83b27297f70eae125a3c478835f50301"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "justification": "In paragraph c, 'They' refers to 'the other volunteers' with whom Lena shared tools, stories, and tea.",
+          "normalization": null
+        }
+      ],
+      "contract_version": "1.0.0"
+    },
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4611,
+            "total_tokens": 7233,
+            "cost_currency": "USD",
+            "output_tokens": 2622,
+            "prompt_tokens": 4611,
+            "reasoning_tokens": 1329,
+            "completion_tokens": 2622,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 4611,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1293
+          },
+          "defects": [
+            {
+              "code": "normalization_rules",
+              "path": [],
+              "stage": "educational_validation",
+              "entity": "q-a-3",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 9181,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "temperature": 0.3,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "failure_stage": "educational_validation",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3445,
+          "validation_failure": "normalization_rules",
+          "time_to_complete_ms": 9178,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "assembly": "passed",
+        "refine_draft": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "failed"
+      },
+      "defects": [
+        {
+          "code": "normalization_rules",
+          "path": [],
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "55359359-eae5-4c8b-b1e9-f44b7567d663",
+      "retry_count": 1,
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 8190,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 14605,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6415,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 3190,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 3,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 2
+        },
+        "validation_failures": 2,
+        "uncached_input_tokens": {
+          "sum": 4874,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3225,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "normalization_rules",
+        "normalization_rules"
+      ],
+      "trace_time_to_complete_ms": 35384
+    }
+  },
+  {
+    "id": "38d3cf5d-beb3-48c9-bb1c-35dac075f79e",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {},
+          "defects": [
+            {
+              "code": "rate_limit",
+              "path": [],
+              "stage": "provider_transport",
+              "entity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null
+            }
+          ],
+          "outcome": "rate_limit",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "latency_ms": 720,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 429,
+          "output_mode": "strict_json_schema",
+          "retry_count": 1,
+          "source_hash": "929326ba49b5a1ca8cdf7807f21c98fe659c82d24f1d395a8f5d776a9afbde7d",
+          "temperature": 0.3,
+          "failure_stage": "provider_transport",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "competency_version": "1.0.0",
+          "request_latency_ms": 711,
+          "validation_failure": "rate_limit",
+          "time_to_complete_ms": 716,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "55359359-eae5-4c8b-b1e9-f44b7567d663",
+      "retry_count": 2,
+      "trace_usage": {
+        "operations": 4,
+        "input_tokens": {
+          "sum": 8190,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 14605,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 6415,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 3190,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 4,
+        "cached_input_tokens": {
+          "sum": 3316,
+          "observations": 2
+        },
+        "validation_failures": 3,
+        "uncached_input_tokens": {
+          "sum": 4874,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3225,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "rejection_reasons": [
+        "normalization_rules",
+        "normalization_rules",
+        "rate_limit"
+      ],
+      "trace_time_to_complete_ms": 36108
+    }
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "language": "en",
+  "target_band": "B1",
+  "blueprint_id": "B1",
+  "blueprint_version": "1.0.0",
+  "passages": [
+    {
+      "id": "passage-a484d3258ac7c1639c281b08144afce5",
+      "ordinal": 1,
+      "target_band": "B1",
+      "genre": "short_narrative",
+      "topic": "shared spaces",
+      "reading_purpose": "leisure",
+      "title": "The Shared Courtyard",
+      "word_count": 220,
+      "paragraphs": [
+        {
+          "id": "para-0387fd038b45f64c15c79dfd517c36dd",
+          "text": "Maya Alvarez moved into a flat above a bakery in June, carrying two boxes and a bicycle with a wobbly wheel. Her new neighbours, Mr Patel and Sofia, were sweeping the shared courtyard behind the building. They invited her to join their Saturday cleaning rota, and Maya agreed at once. She liked the idea of a tidy space where everyone could sit, plant herbs, and leave prams without blocking the narrow gate."
+        },
+        {
+          "id": "para-e625bba1e86f2c3d56975f2bcc05b7e9",
+          "text": "By July, the courtyard had changed. Sofia planted tomatoes in old crates, Mr Patel repaired the broken bench, and Maya fixed her bicycle wheel beside the shed. One morning, Maya found a small wooden sign by the gate. It read, 'Please close the gate gently.' She smiled because the sign explained why the gate had kept banging in the wind during the night. That evening, everyone signed the cleaning rota."
+        },
+        {
+          "id": "para-e21fbd655e3c75876093b22c9219ecf2",
+          "text": "In August, rain filled the crates and the tomatoes grew tall. Mr Patel suggested a small shared lunch on the bench, so Sofia brought bread and Maya made lemonade. They ate together while children drew chalk pictures on the warm stones. Maya realised she no longer felt like a stranger in the building. The courtyard was still small and shared, but now it felt like a place where neighbours looked after each other and the gate stayed closed."
+        }
+      ]
+    },
+    {
+      "id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "ordinal": 2,
+      "target_band": "B1",
+      "genre": "public_guide",
+      "topic": "community projects",
+      "reading_purpose": "instructions",
+      "title": "Riverside Tool Library Guide",
+      "word_count": 227,
+      "paragraphs": [
+        {
+          "id": "para-f4e78198698ccc4a0eddcbe1d79fe9e7",
+          "text": "Welcome to the Riverside Tool Library, a community project in the old library building on Mill Street. Local residents can borrow drills, ladders, garden tools and paint sprayers for a small weekly fee. To join, bring proof of address and complete a short form at the front desk. Staff will explain the safety rules and give you a membership card. The library owns only two ladders and one large drill, so popular tools are often booked for weekends."
+        },
+        {
+          "id": "para-3091350c4f8a5e9348a812919846db78",
+          "text": "When you borrow a tool, check it carefully with a staff member before you leave. Note any scratches or damage on the loan form, and ask for help if you are unsure how to use it. Most loans last three days, but ladders and drills may be kept for five days during a home repair. Weekend bookings fill quickly because many neighbours start projects on Saturday morning. Please book large tools in advance if you can."
+        },
+        {
+          "id": "para-acd4171ec3d76e509ede3000494a6bb3",
+          "text": "Return every tool clean and dry by the closing time on the last day of your loan. If a tool breaks during normal use, tell the desk at once and do not try to repair it yourself. Volunteers check returned items each evening and record any problems in the repair book. With careful use and prompt returns, the library can keep its small collection safe and available for the whole street to share."
+        }
+      ]
+    }
+  ],
+  "scoring_units": [
+    {
+      "id": "unit-c90fe71d1c7897e4dd93d1538b5b96f3",
+      "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+      "target_band": "B1",
+      "competency": "R02",
+      "prompt": "Maya refused to join the Saturday cleaning rota.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "response": {
+        "options": [
+          {
+            "id": "TRUE",
+            "text": "True"
+          },
+          {
+            "id": "FALSE",
+            "text": "False"
+          },
+          {
+            "id": "NOT_GIVEN",
+            "text": "Not given"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-d7d9de7fc243417d202c99036d3f8aa0",
+      "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+      "target_band": "B1",
+      "competency": "R02",
+      "prompt": "Sofia planted tomatoes in ___.",
+      "family": "SENTENCE_COMPLETION",
+      "response": {
+        "max_words": 3
+      }
+    },
+    {
+      "id": "unit-ec40a88079b8dc75b5ac538f7170bf33",
+      "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+      "target_band": "B1",
+      "competency": "R02",
+      "prompt": "Mr Patel repaired the ___.",
+      "family": "SENTENCE_COMPLETION",
+      "response": {
+        "max_words": 3
+      }
+    },
+    {
+      "id": "unit-2ad10a65ea93a04bd37d36dae405353a",
+      "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+      "target_band": "B1",
+      "competency": "R06",
+      "prompt": "What does 'It' refer to in paragraph b?",
+      "family": "REFERENCE_IDENTIFICATION",
+      "response": {
+        "options": [
+          {
+            "id": "option-1a521a0c063b1d407dd68a0519a66b58",
+            "text": "the broken bench"
+          },
+          {
+            "id": "option-c08f79f0e9618dede0e356cf2868a9c8",
+            "text": "a small wooden sign"
+          },
+          {
+            "id": "option-b61f3c9a3b6b1aad93ee553220a69400",
+            "text": "the cleaning rota"
+          },
+          {
+            "id": "option-327ca6c8827da7b87f90e96ad19898f3",
+            "text": "the narrow gate"
+          }
+        ],
+        "expression": {
+          "id": "expression-c029b3e1bab40d9b668c791576515e01",
+          "passage_id": "passage-a484d3258ac7c1639c281b08144afce5",
+          "paragraph_id": "para-e625bba1e86f2c3d56975f2bcc05b7e9",
+          "start": 217,
+          "end": 219,
+          "text": "It"
+        }
+      }
+    },
+    {
+      "id": "unit-5c75b23f92753b74b3556ff5dac0eab2",
+      "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "target_band": "B1",
+      "competency": "R04",
+      "prompt": "Why does the guide ask members to book large tools in advance?",
+      "family": "MULTIPLE_CHOICE",
+      "response": {
+        "options": [
+          {
+            "id": "option-93c6a26946f993433322e0e3c38a9fbf",
+            "text": "To increase the weekly membership fee for all residents"
+          },
+          {
+            "id": "option-ee6d19e46f7f530ce0292d2369d84d60",
+            "text": "To prevent neighbours from borrowing tools at weekends"
+          },
+          {
+            "id": "option-e53473bf3abe9f0026c6c77400f9073a",
+            "text": "To help ensure popular tools are available when needed"
+          },
+          {
+            "id": "option-950f7393728a70905f91968d77d1bc29",
+            "text": "To avoid needing to check tools before lending them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-c5d962b73f2336f1077932c3079cacdf",
+      "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "target_band": "B1",
+      "competency": "R05",
+      "prompt": "Choose the best heading for paragraph a.",
+      "family": "MATCHING_HEADINGS",
+      "response": {
+        "group_id": "group-462b4495570381833255bf5299807274",
+        "paragraph_id": "para-f4e78198698ccc4a0eddcbe1d79fe9e7"
+      }
+    },
+    {
+      "id": "unit-6cb503ffbb65b16ae348cce062680a82",
+      "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "target_band": "B1",
+      "competency": "R05",
+      "prompt": "Choose the best heading for paragraph b.",
+      "family": "MATCHING_HEADINGS",
+      "response": {
+        "group_id": "group-462b4495570381833255bf5299807274",
+        "paragraph_id": "para-3091350c4f8a5e9348a812919846db78"
+      }
+    },
+    {
+      "id": "unit-f714167c69b5b664262c0a195001dd53",
+      "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "target_band": "B1",
+      "competency": "R02",
+      "prompt": "Return every tool clean and dry by ___.",
+      "family": "SENTENCE_COMPLETION",
+      "response": {
+        "max_words": 3
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-462b4495570381833255bf5299807274",
+      "passage_id": "passage-12878ae68abcc2ff815c09014935ff08",
+      "reuse_headings": true,
+      "options": [
+        {
+          "id": "option-0d8aacdc3db39a1cc5507999aefd778b",
+          "text": "Joining the Tool Library"
+        },
+        {
+          "id": "option-f99b093b9cf627eae721c8961781f07a",
+          "text": "Borrowing Tools Safely"
+        },
+        {
+          "id": "option-fa69778a60bfb4e0c6fde628d0f95e8c",
+          "text": "Returning and Repairing Tools"
+        },
+        {
+          "id": "option-360d2dd7a8769537f264d3aae6a01e91",
+          "text": "Planning a Street Party"
+        }
+      ]
+    }
+  ]
+}

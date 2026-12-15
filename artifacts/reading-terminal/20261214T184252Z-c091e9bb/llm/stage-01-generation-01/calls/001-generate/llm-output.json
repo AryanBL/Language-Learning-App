@@ -1,0 +1,169 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Please note that the shared laundry room will close early on Friday for cleaning. It will close at 9 p.m. instead of the usual time. Residents should collect their clothes before then."
+        },
+        {
+          "ref": "b",
+          "text": "The drying racks near the window are for all residents to use. Please do not leave wet clothes there overnight. If a rack is empty, you may use it for up to two hours."
+        },
+        {
+          "ref": "c",
+          "text": "Thank you for keeping the room clean and tidy. If you have a question, please contact the building manager in the office."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared Laundry Room Notice"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The community centre on Mill Road has changed its opening hours this spring. It now opens at eight in the morning, an hour earlier than before. Staff say more neighbours are coming early to use the reading room and computers before work."
+        },
+        {
+          "ref": "b",
+          "text": "The centre has also started a Saturday repair morning. Volunteers fix bicycles, lamps and chairs for local families. The manager, Ana Ruiz, says the repair morning helps people save money and reduces waste in the neighbourhood."
+        },
+        {
+          "ref": "c",
+          "text": "Some changes have been less popular. The small café inside the centre closed last month because few people bought food there. A few residents miss it, but the space will become a quiet room for students next week."
+        },
+        {
+          "ref": "d",
+          "text": "Overall, the centre hopes these everyday changes will bring more people together. A notice board near the door now lists all activities, and staff invite residents to suggest new ideas for the summer."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Changes at the Community Centre"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "will close early on Friday for cleaning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The main message is the early Friday closing for cleaning.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To tell residents the laundry room closes early on Friday"
+        },
+        {
+          "ref": "b",
+          "text": "To explain how to clean the drying racks"
+        },
+        {
+          "ref": "c",
+          "text": "To ask residents to buy new washing machines"
+        },
+        {
+          "ref": "d",
+          "text": "To describe the opening hours of the office"
+        }
+      ],
+      "prompt": "What is the main purpose of this notice?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "d",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "you may use it for up to two hours"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph b states an empty rack may be used for up to two hours.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Wet clothes may be left there overnight"
+        },
+        {
+          "ref": "b",
+          "text": "Only the building manager may use the racks"
+        },
+        {
+          "ref": "c",
+          "text": "Residents must bring their own racks"
+        },
+        {
+          "ref": "d",
+          "text": "An empty rack may be used for up to two hours"
+        }
+      ],
+      "prompt": "What does the notice say about the drying racks?",
+      "slot": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "close at 9 p.m. instead of the usual time"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The room closes early at 9 p.m., not later than usual.",
+      "prompt": "The laundry room will stay open later than usual on Friday.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": "all residents",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "for all residents to use"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Placeholder replaced below.",
+      "options": [],
+      "prompt": "placeholder",
+      "slot": "invalid"
+    },
+    {
+      "answer": "all residents",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "for all residents to use"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Placeholder.",
+      "options": [],
+      "prompt": "placeholder",
+      "slot": "invalid2"
+    }
+  ],
+  "rationale": "draft"
+}

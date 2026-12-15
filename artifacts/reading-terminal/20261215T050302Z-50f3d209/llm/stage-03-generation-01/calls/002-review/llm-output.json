@@ -1,0 +1,135 @@
+{
+  "units": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-a-1",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "expliquer chaque décision importante avant sa mise en œuvre, plutôt qu’à la justifier après coup"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-a-2",
+      "answer": "h-rumeurs",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "des rumeurs circulent sur les travaux du centre-ville et sur le budget des services sociaux."
+          }
+        ]
+      }
+    },
+    {
+      "family": "MATCHING_HEADINGS",
+      "question": "q-a-3",
+      "answer": "h-cout",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "e",
+            "text": "certains collègues craignent une charge de travail supplémentaire et une exposition accrue aux critiques."
+          }
+        ]
+      }
+    },
+    {
+      "family": "SHORT_ANSWER",
+      "question": "q-a-4",
+      "answer": "un bilan public",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "g",
+            "text": "nous publierions un bilan public comparant les engagements annoncés aux résultats obtenus"
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "les volets clos, le jardin envahi d’herbes hautes."
+          }
+        ]
+      }
+    },
+    {
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-2",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "g",
+            "text": "la mémoire collective ne conserve pas le passé tel qu’il fut, mais le recompose à partir de récits partagés, d’objets retrouvés et de silences transmis."
+          },
+          {
+            "paragraph": "e",
+            "text": "en mêlant leurs souvenirs aux miens jusqu’à ce que je ne sache plus quelles images m’appartenaient vraiment."
+          }
+        ]
+      }
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "question": "q-b-3",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "la mémoire collective ne conserve pas le passé tel qu’il fut, mais le recompose"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4",
+      "answer": "une boîte de photographies",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "je trouvai une boîte de photographies jaunies par le temps."
+          }
+        ]
+      }
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "free_of_cross_item_leakage": true,
+    "fair_and_accessible": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true,
+    "passages_independent": true
+  },
+  "findings": []
+}

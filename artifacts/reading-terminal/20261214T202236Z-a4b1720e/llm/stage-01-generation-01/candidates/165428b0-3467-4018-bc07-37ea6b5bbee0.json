@@ -1,0 +1,783 @@
+{
+  "id": "165428b0-3467-4018-bc07-37ea6b5bbee0",
+  "language": "en",
+  "blueprint_id": "screening",
+  "status": "rejected",
+  "candidate": {
+    "public": {
+      "groups": [
+        {
+          "id": "group-af44bc9728f3f943386f1fcd8e10dd0d",
+          "options": [
+            {
+              "id": "option-5da0cb7b8923d1977d57631b41d1de05",
+              "text": "A new place to fix things together"
+            },
+            {
+              "id": "option-8fcab279e6eea2c092d408cde7ccf7c8",
+              "text": "Shops stay open later on Fridays"
+            },
+            {
+              "id": "option-f0b6241e1f5725e706388503e0792d7e",
+              "text": "Concerns about noise and parking"
+            },
+            {
+              "id": "option-127accb79385faecd27a342fd82b92a0",
+              "text": "Flowers planted in the park"
+            }
+          ],
+          "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "reuse_headings": true
+        }
+      ],
+      "language": "en",
+      "passages": [
+        {
+          "id": "passage-945bd734047fb68274110ce64c902e39",
+          "genre": "personal_message",
+          "title": "A message about next week",
+          "topic": "daily arrangements",
+          "ordinal": 1,
+          "paragraphs": [
+            {
+              "id": "para-3c022785807d8dbcad218fe95b54b807",
+              "text": "Hi Sam, I am writing about our daily arrangements for next week. On Monday, I will take the early bus to work because my car is being repaired. Please feed the cat before you leave in the morning."
+            },
+            {
+              "id": "para-81d077abc613df6cb1fd35b2fee36ca8",
+              "text": "On Tuesday and Wednesday, the library near my office will close early for cleaning. I can collect your parcel on Tuesday afternoon if it arrives before four. The parcel is small and light, so I can carry it easily."
+            },
+            {
+              "id": "para-7168c1688cbcf5766e110b629db2df46",
+              "text": "Thank you for helping with these changes. Please reply tonight and tell me if the new plan works for you. I will call you on Thursday evening to confirm the details."
+            }
+          ],
+          "word_count": 108,
+          "target_band": "A2",
+          "reading_purpose": "correspondence"
+        },
+        {
+          "id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "genre": "community_news",
+          "title": "Changes on Mill Street",
+          "topic": "everyday changes",
+          "ordinal": 2,
+          "paragraphs": [
+            {
+              "id": "para-538bc000de5b4f910ca5bfa7a6957038",
+              "text": "Residents of Mill Street have noticed several everyday changes in their neighbourhood this spring. The small park now opens earlier, and volunteers have planted flowers along the path. Local shops have also changed their opening hours, with some staying open later on Fridays. Many people say the area feels busier and more welcoming than it did last year."
+            },
+            {
+              "id": "para-3ab65d8698f2847cfcb0d8212f497897",
+              "text": "The community centre has introduced a weekly repair workshop for residents. People can bring broken lamps, chairs, or bicycles and learn how to fix them with help from volunteers. Organisers say the workshop reduces waste and helps neighbours meet each other. The first session was so popular that a second afternoon was added."
+            },
+            {
+              "id": "para-76fc795bda0b1515de19fa03efe35718",
+              "text": "Not everyone welcomes every change. Some residents worry about extra noise when the park stays open late, and a few drivers complain that parking has become harder. The council says it will listen to concerns and review the new arrangements after three months. For now, most families seem pleased with the improvements."
+            }
+          ],
+          "word_count": 163,
+          "target_band": "B1",
+          "reading_purpose": "information_and_argument"
+        }
+      ],
+      "target_band": null,
+      "blueprint_id": "screening",
+      "scoring_units": [
+        {
+          "id": "unit-59123b9bf3f7203c954294cbc084063e",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What does the word \"arrangements\" mean in this message?",
+          "response": {
+            "options": [
+              {
+                "id": "option-90b07f529a6ea884f4a7f99e2c038300",
+                "text": "plans for what will happen"
+              },
+              {
+                "id": "option-8cd3d727d27242c4280f42c0d21df810",
+                "text": "repairs to a car"
+              },
+              {
+                "id": "option-afa37cd3db5cef395b5b75e50000a12b",
+                "text": "letters to a friend"
+              },
+              {
+                "id": "option-64ad61f4b2b0759740cfaa4a419567a9",
+                "text": "food for a cat"
+              }
+            ]
+          },
+          "competency": "R03",
+          "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-2156757c639e569046d6b52cf399edcd",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "prompt": "The library will close early on Monday.",
+          "response": {
+            "options": [
+              {
+                "id": "TRUE",
+                "text": "True"
+              },
+              {
+                "id": "FALSE",
+                "text": "False"
+              },
+              {
+                "id": "NOT_GIVEN",
+                "text": "Not given"
+              }
+            ]
+          },
+          "competency": "R02",
+          "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-a9ea78c023ab3ac0c6f9ffc605b602cd",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "On Monday, I will take the ___ to work.",
+          "response": {
+            "max_words": 2
+          },
+          "competency": "R02",
+          "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-01930a2a46bcee2ce063a4dcfdf9706d",
+          "family": "SHORT_ANSWER",
+          "prompt": "Who should Sam feed before he leaves in the morning?",
+          "response": {
+            "max_words": 2
+          },
+          "competency": "R02",
+          "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-c4defe0f65b8e956c2cce94b638ad59e",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "prompt": "A second workshop afternoon was added because the first session attracted many people.",
+          "response": {
+            "options": [
+              {
+                "id": "TRUE",
+                "text": "True"
+              },
+              {
+                "id": "FALSE",
+                "text": "False"
+              },
+              {
+                "id": "NOT_GIVEN",
+                "text": "Not given"
+              }
+            ]
+          },
+          "competency": "R04",
+          "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-4b2e8426109d96d19e8d04c61030b0be",
+          "family": "MATCHING_HEADINGS",
+          "prompt": "Choose the best heading for paragraph b. Headings may be reused.",
+          "response": {
+            "group_id": "group-af44bc9728f3f943386f1fcd8e10dd0d",
+            "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+          },
+          "competency": "R05",
+          "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-f0e3d9ae3616ffff38d4092be02dc40f",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "The council will review the new arrangements after ___.",
+          "response": {
+            "max_words": 3
+          },
+          "competency": "R02",
+          "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-42360fefd6bc4018ea0de6f8fce9336d",
+          "family": "REFERENCE_IDENTIFICATION",
+          "prompt": "What does \"them\" refer to in paragraph b?",
+          "response": {
+            "options": [
+              {
+                "id": "option-8a6d75fc06bf4fb88c77bb7e5181bfd9",
+                "text": "broken lamps, chairs, or bicycles"
+              },
+              {
+                "id": "option-4ef5725321978e41d6700ca3978f8ddb",
+                "text": "volunteers"
+              },
+              {
+                "id": "option-5bc17690149a9a8935649cbb5689bef7",
+                "text": "residents"
+              },
+              {
+                "id": "option-281ea16a556939997be4e52710309fd2",
+                "text": "the first session"
+              }
+            ],
+            "expression": {
+              "id": "expression-d29d348f0a99e089940a2b10b8abc527",
+              "end": 152,
+              "text": "them",
+              "start": 148,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            }
+          },
+          "competency": "R06",
+          "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+          "target_band": "B1"
+        }
+      ],
+      "blueprint_version": "1.0.0"
+    },
+    "generation": {
+      "rationale": "A2 personal message and B1 community news with required families, competencies, word ranges and exact evidence.",
+      "replaces_candidate_id": null
+    },
+    "contract_id": "reading-module-candidate",
+    "candidate_id": "165428b0-3467-4018-bc07-37ea6b5bbee0",
+    "skill_version": "1.1.0",
+    "private_answers": [
+      {
+        "answer": "option-90b07f529a6ea884f4a7f99e2c038300",
+        "unit_id": "unit-59123b9bf3f7203c954294cbc084063e",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-e9e43bc6df7992f1d7b409073d18efdb",
+              "end": 49,
+              "text": "daily arrangements",
+              "start": 31,
+              "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+              "paragraph_id": "para-3c022785807d8dbcad218fe95b54b807"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "In context, arrangements refers to plans for what will happen each day next week.",
+        "normalization": null
+      },
+      {
+        "answer": "FALSE",
+        "unit_id": "unit-2156757c639e569046d6b52cf399edcd",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-5fd7d40a8e57d6a848a966fc7451e7ac",
+              "end": 82,
+              "text": "On Tuesday and Wednesday, the library near my office will close early for cleaning",
+              "start": 0,
+              "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+              "paragraph_id": "para-81d077abc613df6cb1fd35b2fee36ca8"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The passage says the library closes early on Tuesday and Wednesday, not on Monday.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "early bus"
+        ],
+        "unit_id": "unit-a9ea78c023ab3ac0c6f9ffc605b602cd",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2db6dbd672d2b9f33b03d8e6918a1102",
+              "end": 101,
+              "text": "early bus",
+              "start": 92,
+              "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+              "paragraph_id": "para-3c022785807d8dbcad218fe95b54b807"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The message states the writer will take the early bus on Monday.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": [
+          "the cat"
+        ],
+        "unit_id": "unit-01930a2a46bcee2ce063a4dcfdf9706d",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-b09b92e89fa0009dc32acb2dd6cff4c7",
+              "end": 163,
+              "text": "the cat",
+              "start": 156,
+              "passage_id": "passage-945bd734047fb68274110ce64c902e39",
+              "paragraph_id": "para-3c022785807d8dbcad218fe95b54b807"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Sam is asked to feed the cat before leaving in the morning.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": "TRUE",
+        "unit_id": "unit-c4defe0f65b8e956c2cce94b638ad59e",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-8b1c2e07ff2041f2e782e041aac1582b",
+              "end": 326,
+              "text": "The first session was so popular that a second afternoon was added",
+              "start": 260,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The second afternoon was added because the first session was popular, supporting the inference that popularity caused the addition.",
+        "normalization": null
+      },
+      {
+        "answer": "option-5da0cb7b8923d1977d57631b41d1de05",
+        "unit_id": "unit-4b2e8426109d96d19e8d04c61030b0be",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-70663607ac54275627069123b34db55c",
+              "end": 74,
+              "text": "The community centre has introduced a weekly repair workshop for residents",
+              "start": 0,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph b is mainly about the new weekly repair workshop where residents fix items together.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "three months"
+        ],
+        "unit_id": "unit-f0e3d9ae3616ffff38d4092be02dc40f",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-18d74596731aed03d3eb716746c7fc62",
+              "end": 259,
+              "text": "three months",
+              "start": 247,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-76fc795bda0b1515de19fa03efe35718"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The council will review the arrangements after three months.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": "option-8a6d75fc06bf4fb88c77bb7e5181bfd9",
+        "unit_id": "unit-42360fefd6bc4018ea0de6f8fce9336d",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-d29d348f0a99e089940a2b10b8abc527",
+              "end": 152,
+              "text": "them",
+              "start": 148,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            },
+            {
+              "id": "option-8a6d75fc06bf4fb88c77bb7e5181bfd9",
+              "end": 126,
+              "text": "broken lamps, chairs, or bicycles",
+              "start": 93,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            },
+            {
+              "id": "span-ed88ec3c3f3954bc56dc1f672ee9a2e1",
+              "end": 152,
+              "text": "learn how to fix them",
+              "start": 131,
+              "passage_id": "passage-0e643c149df728ca30ec83369ac5eb98",
+              "paragraph_id": "para-3ab65d8698f2847cfcb0d8212f497897"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "\"Them\" refers to the broken items people bring to fix.",
+        "normalization": null
+      }
+    ],
+    "contract_version": "1.0.0"
+  },
+  "public_module": null,
+  "blind_review": null,
+  "duplicate_checks": null,
+  "provenance": {
+    "calls": [
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 3592,
+          "total_tokens": 7499,
+          "cost_currency": "USD",
+          "output_tokens": 3907,
+          "prompt_tokens": 3592,
+          "reasoning_tokens": 2351,
+          "completion_tokens": 3907,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 3188,
+          "uncached_input_tokens": 404,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 1556
+        },
+        "outcome": "returned",
+        "provider": "openrouter",
+        "thinking": true,
+        "operation": "generate",
+        "transport": "chat_completions",
+        "latency_ms": 13860,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-candidate",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f",
+        "temperature": 0.25,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+          "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-generate-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Google",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 4788,
+        "time_to_complete_ms": 13856,
+        "configuration_version": 1,
+        "max_completion_tokens": 12000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      },
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 4083,
+          "total_tokens": 5643,
+          "cost_currency": "USD",
+          "output_tokens": 1560,
+          "prompt_tokens": 4083,
+          "reasoning_tokens": 910,
+          "completion_tokens": 1560,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 4083,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 650
+        },
+        "defects": [
+          {
+            "code": "reference_target",
+            "path": [],
+            "stage": "reference_resolution",
+            "entity": "q-b-4",
+            "expected": "Cite the public expression and the exact text of the chosen option.",
+            "observed": null
+          }
+        ],
+        "outcome": "returned",
+        "provider": "openrouter",
+        "thinking": true,
+        "operation": "review",
+        "transport": "chat_completions",
+        "latency_ms": 7723,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-review",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 0,
+        "source_hash": "9b4d7f958faec9dc55dd1869caec99fa6d9445b17533908285207c7046922f71",
+        "temperature": 0.2,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "failure_stage": "reference_resolution",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-review-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Google",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 3638,
+        "validation_failure": "reference_target",
+        "time_to_complete_ms": 7719,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      },
+      {
+        "model": "meta/muse-ember-1.1:free",
+        "top_k": null,
+        "top_p": null,
+        "usage": {
+          "cost": 0,
+          "input_tokens": 4083,
+          "total_tokens": 5879,
+          "cost_currency": "USD",
+          "output_tokens": 1796,
+          "prompt_tokens": 4083,
+          "reasoning_tokens": 1165,
+          "completion_tokens": 1796,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 3956,
+          "uncached_input_tokens": 127,
+          "provider_reported_cost": 0,
+          "non_reasoning_output_tokens": 631
+        },
+        "defects": [
+          {
+            "code": "reference_target",
+            "path": [],
+            "stage": "reference_resolution",
+            "entity": "q-b-4",
+            "expected": "Cite the public expression and the exact text of the chosen option.",
+            "observed": null
+          }
+        ],
+        "outcome": "returned",
+        "provider": "openrouter",
+        "thinking": true,
+        "operation": "review",
+        "transport": "chat_completions",
+        "latency_ms": 6628,
+        "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+        "contract_id": "reading-module-review",
+        "http_status": 200,
+        "output_mode": "strict_json_schema",
+        "retry_count": 1,
+        "source_hash": "9b4d7f958faec9dc55dd1869caec99fa6d9445b17533908285207c7046922f71",
+        "temperature": 0.2,
+        "actual_model": "meta/muse-ember-1.1:free",
+        "failure_stage": "reference_resolution",
+        "finish_reason": "stop",
+        "skill_version": "1.1.0",
+        "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "low"
+          }
+        },
+        "model_alias_for": null,
+        "requested_model": "meta/muse-ember-1.1:free",
+        "source_manifest": {
+          "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+          "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+          "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+          "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+          "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+          "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+          "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+          "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+        },
+        "thinking_budget": null,
+        "timeout_seconds": 360.0,
+        "contract_version": "1.0.0",
+        "deadline_seconds": 360.0,
+        "presence_penalty": null,
+        "reasoning_effort": "low",
+        "blueprint_version": "1.0.0",
+        "draft_contract_id": "reading-review-draft",
+        "frequency_penalty": null,
+        "request_attempted": true,
+        "upstream_provider": "Google",
+        "competency_version": "1.0.0",
+        "request_latency_ms": 3441,
+        "validation_failure": "reference_target",
+        "time_to_complete_ms": 6625,
+        "configuration_version": 1,
+        "max_completion_tokens": 50000,
+        "response_json_decoded": true,
+        "draft_contract_version": "1.0.0"
+      }
+    ],
+    "stages": {
+      "assembly": "passed",
+      "review_draft": "passed",
+      "generate_draft": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "failed",
+      "educational_validation": "passed"
+    },
+    "defects": [
+      {
+        "code": "reference_target",
+        "path": [],
+        "stage": "reference_resolution",
+        "entity": "q-b-4",
+        "expected": "Cite the public expression and the exact text of the chosen option.",
+        "observed": null
+      }
+    ],
+    "fixture": false,
+    "outcome": "rejected",
+    "trace_id": "d539799a-da99-4f0b-a10d-3f0084a0ed7d",
+    "retry_count": 0,
+    "trace_usage": {
+      "operations": 3,
+      "input_tokens": {
+        "sum": 11758,
+        "observations": 3
+      },
+      "total_tokens": {
+        "sum": 19021,
+        "observations": 3
+      },
+      "output_tokens": {
+        "sum": 7263,
+        "observations": 3
+      },
+      "reasoning_tokens": {
+        "sum": 4426,
+        "observations": 3
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "requests_attempted": 3,
+      "cached_input_tokens": {
+        "sum": 7144,
+        "observations": 3
+      },
+      "validation_failures": 2,
+      "uncached_input_tokens": {
+        "sum": 4614,
+        "observations": 3
+      },
+      "provider_reported_cost": {
+        "sum": 0,
+        "observations": 3
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 2837,
+        "observations": 3
+      }
+    },
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "competency_groups": [],
+    "rejection_reasons": [
+      "reference_target"
+    ],
+    "trace_time_to_complete_ms": 28429
+  }
+}

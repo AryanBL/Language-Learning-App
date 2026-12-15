@@ -1,0 +1,78 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-14 21:00:11.489 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-12-14 21:00:11.491 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-14 21:00:11.492 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-14 21:00:11.496 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-14 21:00:11.502 UTC [29] LOG:  database system was shut down at 2026-12-14 20:59:57 UTC
+db-1  | 2026-12-14 21:00:11.513 UTC [1] LOG:  database system is ready to accept connections
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     172.18.0.1:47548 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47548 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45072 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45072 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45098 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45084 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/roadmaps HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45084 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/roadmaps HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45084 - "OPTIONS /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45084 - "OPTIONS /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45096 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/roadmaps HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/roadmaps HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "GET /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45096 - "GET /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45084 - "OPTIONS /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45096 - "GET /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "GET /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "POST /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "POST /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:45074 - "OPTIONS /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45094 - "POST /api/attempts/538d0710-fb72-4799-9aca-fda13845eb92/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:45104 - "OPTIONS /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945/archive HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45128 - "POST /api/diagnostics/5aab7b87-3821-43d2-9c38-411914869945/archive HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45104 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45128 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45104 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45128 - "POST /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45104 - "OPTIONS /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45104 - "OPTIONS /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45106 - "OPTIONS /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45128 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/diagnostics HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45158 - "GET /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45142 - "GET /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48288 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48288 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45838 - "OPTIONS /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6/reading/stage HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45164 - "POST /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:45838 - "OPTIONS /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45164 - "GET /api/attempts/bdc71254-3b74-4ff7-a420-05ebd71f77f6 HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46766 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46766 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 21:02:25,343 INFO reading_request {"request_id":"206fee52c671","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:46792 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46338 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46338 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 21:03:00,672 INFO reading_request {"request_id":"62d6d4037ce1","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45980 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45982 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:03:00,700 INFO reading_request {"request_id":"78ee5581cc34","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45600 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:03:02,844 INFO reading_request {"request_id":"6b30ea00d6a2","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45608 - "POST /api/attempts/f2a567a5-4dd1-4cc4-995b-2f48f2c0a05b/reading/archive HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:03:05,778 INFO reading_request {"request_id":"429c88b31993","method":"POST","route":"/api/attempts/{attempt}/reading/archive","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.archive_reading","assessment.reading.stages.archived","assessment.reading.stages._owned","assessment.repository.owned","assessment.repository.snapshot","assessment.repository.owned","assessment.reading.stages.view","assessment.reading.stages._active","assessment.reading.stages._route","main.response:200"]}
+api-1  | 2026-12-14 21:03:06,593 INFO reading_request {"request_id":"e39a7f16a0d9","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45624 - "POST /api/auth/logout HTTP/1.1" 200 OK
+
+--- stderr ---

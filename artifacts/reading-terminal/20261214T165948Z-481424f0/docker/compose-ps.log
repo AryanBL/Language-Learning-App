@@ -1,0 +1,5 @@
+NAME                              IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+language-learning-app-db-1        postgres:16.8-alpine      "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:5432->5432/tcp
+language-learning-app-mailpit-1   axllent/mailpit:v1.24.0   "/mailpit"               mailpit   2 minutes ago   Up 2 minutes (healthy)   1110/tcp, 127.0.0.1:8025->8025/tcp, 127.0.0.1:11025->1025/tcp
+
+--- stderr ---

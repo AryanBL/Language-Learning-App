@@ -1,0 +1,65 @@
+{
+  "seed": 43,
+  "language": "fr",
+  "blueprint": "screening",
+  "slots": [
+    {
+      "slot": "passage-a",
+      "band": "A2",
+      "genre": "practical_guide",
+      "topic": "shared facilities",
+      "purpose": "instructions",
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01"
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "band": "B1",
+      "genre": "short_narrative",
+      "topic": "everyday changes",
+      "purpose": "leisure",
+      "questions": [
+        {
+          "slot": "q-b-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-b-2",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R04"
+        },
+        {
+          "slot": "q-b-3",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06"
+        },
+        {
+          "slot": "q-b-4",
+          "family": "SHORT_ANSWER",
+          "competency": "R03"
+        }
+      ]
+    }
+  ]
+}

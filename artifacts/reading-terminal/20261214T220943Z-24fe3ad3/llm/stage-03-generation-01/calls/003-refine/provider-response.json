@@ -1,0 +1,51 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 2.7516038860012486,
+  "body": {
+    "id": "01a2769b-9e86-7457-a608-04a1b295938f",
+    "object": "chat.completion",
+    "created": 1797286239,
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "Nvidia",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "{\"questions\": {\"q-b-1\": {\"slot\": \"q-b-1\", \"prompt\": \"The author regrets that the lanterns no longer carry names.\", \"justification\": \"Paragraph b states Mira's belief that removing names is an erasure of the event's purpose, and paragraph d shows her acting to preserve a named lantern, supporting the author's alignment with her regret.\", \"family\": \"TRUE_FALSE_NOT_GIVEN\", \"judgment\": {\"answer\": \"TRUE\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"b\", \"text\": \"To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose.\"}, {\"paragraph\": \"d\", \"text\": \"She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water.\"}]}}}}}",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5869,
+      "completion_tokens": 189,
+      "total_tokens": 6058,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "raw_text": null
+}

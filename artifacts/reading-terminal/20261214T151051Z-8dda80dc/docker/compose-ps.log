@@ -1,0 +1,4 @@
+NAME                              IMAGE                     COMMAND      SERVICE   CREATED       STATUS                   PORTS
+language-learning-app-mailpit-1   axllent/mailpit:v1.24.0   "/mailpit"   mailpit   7 hours ago   Up 3 minutes (healthy)   1110/tcp, 127.0.0.1:8025->8025/tcp, 127.0.0.1:11025->1025/tcp
+
+--- stderr ---

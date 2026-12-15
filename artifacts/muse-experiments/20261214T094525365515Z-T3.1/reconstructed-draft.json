@@ -1,0 +1,245 @@
+{
+  "passages": [
+    {
+      "title": "Library Opening Hours This Week",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The town library will open at 9 a.m. on Monday, Tuesday, and Wednesday. On Thursday, it will open later, at 11 a.m., because staff have a training meeting. The reading room closes at 5 p.m. every day this week."
+        },
+        {
+          "ref": "b",
+          "text": "On Friday, the library will stay open until 8 p.m. for a homework club for students. Children must bring a library card and stay with an adult. On Saturday, the library will be closed for cleaning, but books can be returned through the box by the front door."
+        },
+        {
+          "ref": "c",
+          "text": "From next Monday, normal hours will return. We apologise for any inconvenience and thank you for your patience. If you need help, please ask at the front desk."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Riverbank Clean-Up Draws Record Crowd",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "More than eighty volunteers gathered at the riverbank on Saturday morning for the annual clean-up organised by the neighbourhood association. Families, students and retired residents worked together to collect litter, clear fallen branches and plant young trees along the path. By noon, they had filled forty bags and repaired two broken benches near the playground."
+        },
+        {
+          "ref": "b",
+          "text": "Organisers said the event was the largest in five years, partly because local schools encouraged pupils to take part. However, they also warned that litter remains a problem in winter, when fewer people visit the area and rubbish is left behind. The council has promised extra bins and monthly checks, but residents argue that regular patrols would be more effective."
+        },
+        {
+          "ref": "c",
+          "text": "Despite these concerns, many participants described the day as a success. 'It feels good to see the park clean again,' said one mother who brought her two children. The association plans another clean-up in spring and hopes to involve local businesses, which have offered tools and refreshments for future events."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "R01 gist: the notice as a whole informs readers about temporary opening arrangements for this week.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To advertise a new homework club for students"
+        },
+        {
+          "ref": "b",
+          "text": "To inform readers about changed library hours this week"
+        },
+        {
+          "ref": "c",
+          "text": "To explain how to return books when the library is closed"
+        },
+        {
+          "ref": "d",
+          "text": "To recruit staff for a training meeting on Thursday"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The town library will open at 9 a.m. on Monday, Tuesday, and Wednesday."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What will happen from next Monday?",
+      "justification": "R01 overall meaning of the closing paragraph: temporary arrangements end and normal service resumes.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The library will close for cleaning"
+        },
+        {
+          "ref": "b",
+          "text": "The homework club will meet every evening"
+        },
+        {
+          "ref": "c",
+          "text": "Normal opening hours will return"
+        },
+        {
+          "ref": "d",
+          "text": "Staff will attend another training meeting"
+        }
+      ],
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "normal hours will return"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The library will be closed all day on Friday.",
+      "justification": "R01: the passage contradicts the statement by stating Friday evening opening for the homework club.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "the library will stay open until 8 p.m. for a homework club"
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "On Thursday, the library opens later because staff have a training ____.",
+      "justification": "R03 vocabulary in context: the surrounding clause identifies the noun completing the reason for late opening.",
+      "answer": [
+        "meeting"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "training meeting"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main idea of the news report?",
+      "justification": "R01 gist: the report centres on a large volunteer clean-up and its wider community implications.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Local schools organised a record riverbank clean-up"
+        },
+        {
+          "ref": "b",
+          "text": "Volunteers held a large clean-up, with hopes for future action"
+        },
+        {
+          "ref": "c",
+          "text": "The council promised new bins for the riverbank path"
+        },
+        {
+          "ref": "d",
+          "text": "Residents criticised litter problems during the winter"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "More than eighty volunteers gathered at the riverbank on Saturday morning for the annual clean-up"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The council has promised extra bins for the area.",
+      "justification": "R01: the statement is directly supported in the second paragraph.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The council has promised extra bins and monthly checks"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Residents believe regular patrols would be more effective than extra bins.",
+      "justification": "R04 inference: the residents' argument that patrols would be more effective implies a preference over the council's bin measure.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "residents argue that regular patrols would be more effective"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The association plans another clean-up in ____.",
+      "justification": "R05 text organization: the final paragraph moves to future plans, and the extract completes that forward-looking statement.",
+      "answer": [
+        "spring"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "another clean-up in spring"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Two independent passages meet the A2 service notice and B1 community news specifications, with gist, inference, vocabulary and organization items anchored to distinct exact spans."
+}

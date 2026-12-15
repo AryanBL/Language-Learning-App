@@ -1,0 +1,17 @@
+{
+  "pydantic": "fail",
+  "assembly": "not_run",
+  "candidate": "not_run",
+  "errors": [
+    {
+      "type": "string_pattern_mismatch",
+      "loc": [
+        "questions",
+        2,
+        "REFERENCE_IDENTIFICATION",
+        "answer"
+      ],
+      "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+    }
+  ]
+}

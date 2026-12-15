@@ -1,0 +1,245 @@
+{
+  "passages": [
+    {
+      "title": "Riverside Library Opening Hours Change",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays. On Saturdays, it will close at 4 p.m., one hour earlier than before. Sunday hours stay the same, from 11 a.m. to 3 p.m."
+        },
+        {
+          "ref": "b",
+          "text": "Members can borrow books for three weeks and return them to the desk near the entrance. If a book is late, there is no fine for the first two days. Children under 12 must stay with an adult in the reading room."
+        },
+        {
+          "ref": "c",
+          "text": "Please bring your library card when you visit. New members can join at the front desk with photo identification. Thank you for helping us keep the library quiet and welcoming for everyone."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Riverbank Clean-Up Draws Local Volunteers",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "More than eighty residents joined the Riverbank Clean-Up on Saturday morning, carrying bags, gloves and water bottles along the path beside the river. Organisers from the Green Street Association said the event was the largest since the group began three years ago. Children collected litter near the playground while adults cleared branches from the footbridge."
+        },
+        {
+          "ref": "b",
+          "text": "The association argues that regular clean-ups do more than improve the appearance of the area. Its chair, Maya Patel, said cleaner banks encourage people to walk there in the evening, which makes the neighbourhood feel safer. She also pointed to the new noticeboard, where volunteers post photographs of birds and plants found during the walks."
+        },
+        {
+          "ref": "c",
+          "text": "Not everyone was pleased. Some shop owners complained that the closed car park reduced Saturday trade, although the council offered free parking on Mill Road. The association has now promised to hold the next event on a Sunday and to publish the date earlier, so businesses can plan ahead."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of the notice?",
+      "justification": "R01 gist: identifies the overall purpose of announcing changed hours with visitor reminders.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "To announce changed opening hours and remind visitors of library rules"
+        },
+        {
+          "ref": "B",
+          "text": "To describe the history of the Riverside Library"
+        },
+        {
+          "ref": "C",
+          "text": "To advertise new books for members to borrow"
+        },
+        {
+          "ref": "D",
+          "text": "To ask volunteers to help at the front desk"
+        }
+      ],
+      "answer": "A",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What changes from Monday 3 June?",
+      "justification": "R01 overall meaning: summarises the main changes stated in the opening paragraph.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "Weekday opening is later and Sunday closing is earlier"
+        },
+        {
+          "ref": "B",
+          "text": "Weekday opening is earlier and Saturday closing is earlier"
+        },
+        {
+          "ref": "C",
+          "text": "Sunday hours change and weekday closing is later"
+        },
+        {
+          "ref": "D",
+          "text": "Saturday opening is later and Sunday hours stay the same"
+        }
+      ],
+      "answer": "B",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "On Saturdays, it will close at 4 p.m., one hour earlier than before."
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Children under 12 may stay alone in the reading room.",
+      "justification": "R01: the statement contradicts the rule for children in the passage.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Children under 12 must stay with an adult in the reading room."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "If a book is late, there is no ____ for the first two days.",
+      "justification": "R03 vocabulary in context: the surrounding sentence shows the word for a late-book charge.",
+      "answer": [
+        "fine"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "there is no fine for the first two days"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main idea of the news report?",
+      "justification": "R01 gist: captures the large clean-up, its claimed benefits, concerns, and planned adjustment.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "A council plan to close the river path permanently"
+        },
+        {
+          "ref": "B",
+          "text": "A large clean-up that benefited the area but raised business concerns"
+        },
+        {
+          "ref": "C",
+          "text": "A competition to photograph birds along the river"
+        },
+        {
+          "ref": "D",
+          "text": "A dispute that ended the Green Street Association"
+        }
+      ],
+      "answer": "B",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "More than eighty residents joined the Riverbank Clean-Up on Saturday morning"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The clean-up was the largest since the group began three years ago.",
+      "justification": "R01: the statement is directly supported by the organisers' description.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "the event was the largest since the group began three years ago"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Cleaner river banks make evening walks there more likely.",
+      "justification": "R04 inference: the chair's claim links cleaner banks to people walking there in the evening.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "cleaner banks encourage people to walk there in the evening"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "To address business concerns, the next event will be held on a ____.",
+      "justification": "R05 text organization: the final paragraph presents this response to the preceding complaint.",
+      "answer": [
+        "Sunday"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "hold the next event on a Sunday"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 service notice within 80-120 words; Passage B is a B1 community news report within 130-175 words. Items use the allocated families and competencies, with independent evidence spans and extractive answers within blueprint limits."
+}

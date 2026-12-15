@@ -1,0 +1,29 @@
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | 2026-12-15 05:52:17,428 INFO reading_request {"request_id":"798da66ff8c7","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:58021 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:58931 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:58931 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:60017 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:60017 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-15 05:53:19,451 INFO reading_request {"request_id":"8bb6f1d8f325","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | INFO:     172.18.0.1:59353 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | 2026-12-15 05:53:19,474 INFO reading_request {"request_id":"e3695ac1b5f1","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:59361 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:59375 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-15 05:53:20,994 INFO reading_request {"request_id":"dd8b07890f76","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | 2026-12-15 05:53:21,022 INFO reading_request {"request_id":"51f395a16818","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+api-1  | INFO:     172.18.0.1:59391 - "POST /api/auth/logout HTTP/1.1" 200 OK
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-15 05:52:09.733 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1   | 2026-12-15 05:52:09.735 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-15 05:52:09.736 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-15 05:52:09.740 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-15 05:52:09.745 UTC [29] LOG:  database system was shut down at 2026-12-15 05:51:24 UTC
+db-1   | 2026-12-15 05:52:09.752 UTC [1] LOG:  database system is ready to accept connections
+
+--- stderr ---

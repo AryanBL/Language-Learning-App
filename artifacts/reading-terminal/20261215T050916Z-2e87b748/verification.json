@@ -1,0 +1,160 @@
+{
+  "attempt": "e354c024-662e-4141-9b32-9c3cea35db96",
+  "language": "fr",
+  "harness": "test_reading_backend.py",
+  "state": "complete",
+  "level": "C2",
+  "status": "supported",
+  "fixture": false,
+  "stages": [
+    {
+      "stage": 1,
+      "blueprint": "screening",
+      "module": "7fc73132-e51a-4b79-8eb5-74f1e2c06e19",
+      "trace": "1c40623a-3d1f-4617-bb7b-50f83865d4c3",
+      "correct": 7,
+      "next": "B2",
+      "provider": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261215T045920Z-e21ce748/http/0006-stage-1-assign-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261215T045930Z-6c354456/http/0006-stage-1-submit-response.json"
+      }
+    },
+    {
+      "stage": 2,
+      "blueprint": "B2",
+      "module": "215866bb-98b9-415e-b4b0-4588c906c3ff",
+      "trace": "b9183c2c-ee84-4c34-9faa-dd2c6783a698",
+      "correct": 8,
+      "next": "C1",
+      "provider": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          "review_leakage"
+        ],
+        [
+          "refine",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261215T050044Z-41150957/http/0006-stage-2-assign-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261215T050058Z-476042ac/http/0006-stage-2-submit-response.json"
+      }
+    },
+    {
+      "stage": 3,
+      "blueprint": "C1",
+      "module": "8c0bbf7c-83d7-410c-90d2-939de9a697a9",
+      "trace": "31eb9a1f-ee5c-4855-8d53-0ceb7cfee51d",
+      "correct": 8,
+      "next": "C2",
+      "provider": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261215T050302Z-50f3d209/http/0008-stage-3-assign-after-generation-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261215T050619Z-227c53c5/http/0006-stage-3-submit-response.json"
+      }
+    },
+    {
+      "stage": 4,
+      "blueprint": "C2",
+      "module": "5edb3018-0a1b-480a-80bd-2c27f76cc920",
+      "trace": "98c4d3fb-ce46-4cf8-bb75-a3c346834ec4",
+      "correct": 8,
+      "next": null,
+      "provider": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "operations": [
+        [
+          "generate",
+          200,
+          null
+        ],
+        [
+          "review",
+          200,
+          null
+        ]
+      ],
+      "reported_cost_usd": 0,
+      "assign": {
+        "http": 200,
+        "source": "20261215T050619Z-227c53c5/http/0008-stage-4-assign-after-generation-response.json"
+      },
+      "submit": {
+        "http": 200,
+        "source": "20261215T050916Z-2e87b748/http/0010-stage-4-submit-response.json"
+      }
+    }
+  ],
+  "contracts": {
+    "duplicate_assignment": "pass",
+    "missing_unit": "pass",
+    "unknown_unit": "pass",
+    "identical_replay": "pass",
+    "changed_replay": "pass"
+  },
+  "limitation": "This provisional CEFR-informed reading estimate reflects the passages and competencies sampled. The provisional cutoffs and modules require learner calibration.",
+  "correct": 31,
+  "total": 32,
+  "notes": [
+    "Costs cover the traces producing the four delivered modules only.",
+    "Q7: 'douze' was scored incorrect against 'douze inscrits'. Original evidence retained; module retired for future assignments and replaced by 51ae4170-7f28-4495-a655-0fca99ef9f2d.",
+    "C2 Q31 accepted 'Douze' after the new standalone count check."
+  ]
+}

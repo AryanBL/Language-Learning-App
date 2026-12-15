@@ -1,0 +1,297 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Sam, I am writing about the shared laundry room in our building. It is open from seven in the morning until nine at night. Please do not leave wet clothes in the machines, because other neighbours need them during the day."
+        },
+        {
+          "ref": "b",
+          "text": "The manager has put a new notice by the door. It says we must clean the filter after each wash and take our baskets home. Last week, someone left a basket there for two days, so the room looked untidy."
+        },
+        {
+          "ref": "c",
+          "text": "Could you please wash your towels on Saturday morning? I will be at work then, so the machines will be free. Thank you for helping to keep the room clean and pleasant for everyone."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "The shared laundry room"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A new garden behind the library"
+            },
+            {
+              "ref": "b",
+              "text": "Saturday meetings and what to bring"
+            },
+            {
+              "ref": "c",
+              "text": "Hopes for a harvest market"
+            },
+            {
+              "ref": "d",
+              "text": "A history of the empty plot"
+            },
+            {
+              "ref": "e",
+              "text": "Rules for using library tools"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Dear neighbours, I am pleased to tell you that our community garden project will start next month in the empty plot behind the library. Volunteers have already prepared the soil, ordered seeds, and painted a small sign for the entrance. This shared space will give local families a place to grow vegetables and meet each other."
+        },
+        {
+          "ref": "b",
+          "text": "We will meet every Saturday morning to plant and water the beds. Beginners are welcome, because experienced gardeners will show them how to use the tools safely. Please bring gloves and a bottle of water, and wear old shoes that can get muddy in wet weather."
+        },
+        {
+          "ref": "c",
+          "text": "If the first planting goes well, we hope to hold a small market in autumn and share the harvest with the food bank. Several shops have offered baskets and compost, so costs should stay low. I hope many of you will join us and help turn this empty plot into a lively place for everyone."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "A community garden project"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "I am writing about the shared laundry room in our building"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The message is mainly about the shared laundry room, its opening hours and keeping it tidy.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain the rules for using the shared laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "To ask Sam to repair the washing machines"
+        },
+        {
+          "ref": "c",
+          "text": "To invite Sam to a meeting with the manager"
+        },
+        {
+          "ref": "d",
+          "text": "To complain about neighbours using the room at night"
+        }
+      ],
+      "prompt": "What is the main purpose of this message?",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "until nine at night"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The passage says the room is open until nine at night, which contradicts the claim that it is open all night.",
+      "prompt": "The shared laundry room is open all night.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "the filter"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "clean the filter"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The notice says residents must clean the filter after each wash.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "After each wash, residents must clean ___.",
+      "slot": "q-a-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "need them during the day"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "a",
+        "text": "them"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In context, other neighbours need the machines during the day, so 'them' refers to the machines.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the machines"
+        },
+        {
+          "ref": "b",
+          "text": "wet clothes"
+        },
+        {
+          "ref": "c",
+          "text": "other neighbours"
+        },
+        {
+          "ref": "d",
+          "text": "the shared laundry room"
+        }
+      ],
+      "prompt": "What does 'them' refer to in paragraph a?",
+      "referent": {
+        "paragraph": "a",
+        "text": "the machines"
+      },
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "our community garden project will start next month"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The email announces the new community garden project and invites neighbours to take part.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To announce a new community garden and invite neighbours to join"
+        },
+        {
+          "ref": "b",
+          "text": "To ask neighbours to pay for seeds and tools"
+        },
+        {
+          "ref": "c",
+          "text": "To report on a market held last autumn"
+        },
+        {
+          "ref": "d",
+          "text": "To explain why the library plot will stay empty"
+        }
+      ],
+      "prompt": "What is the main purpose of this email?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Beginners are welcome"
+          },
+          {
+            "paragraph": "b",
+            "text": "experienced gardeners will show them how to use the tools safely"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Beginners are explicitly welcome and experienced gardeners will teach them to use tools safely, so people without gardening experience can take part.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Only experienced gardeners may attend the Saturday meetings"
+        },
+        {
+          "ref": "b",
+          "text": "People with no gardening experience can take part and learn"
+        },
+        {
+          "ref": "c",
+          "text": "Beginners must bring their own tools from home"
+        },
+        {
+          "ref": "d",
+          "text": "The Saturday meetings are only for local families with children"
+        }
+      ],
+      "prompt": "What can be inferred about beginners from paragraph b?",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "We will meet every Saturday morning to plant and water the beds"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph b describes the Saturday morning meetings and tells readers what to bring and wear.",
+      "paragraph": "b",
+      "prompt": "Which heading best describes paragraph b?",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "the soil"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "prepared the soil"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The email says volunteers have already prepared the soil.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Volunteers have already prepared ___.",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "A2 personal message about shared laundry facilities (116 words) and B1 email about a community garden (157 words), with gist, detail, inference, heading and reference items as specified."
+}

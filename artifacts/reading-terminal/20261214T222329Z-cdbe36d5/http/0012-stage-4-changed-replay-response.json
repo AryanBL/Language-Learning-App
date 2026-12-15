@@ -1,0 +1,27 @@
+{
+  "status": 409,
+  "elapsed_seconds": 0.016672835001372732,
+  "body": {
+    "detail": "Submitted answers are immutable"
+  },
+  "request_id": "1554d68304b6",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.submit_reading_stage",
+    "assessment.reading.stages.submit",
+    "assessment.reading.stages._owned",
+    "assessment.repository.owned",
+    "assessment.reading.stages._active",
+    "reading.submit.replay_conflict",
+    "assessment.reading.stages.submit:error:HTTPException@assessment.reading.stages.submit:281",
+    "assessment.router.submit_reading_stage:error:HTTPException@assessment.reading.stages.submit:281",
+    "main.response:409"
+  ]
+}

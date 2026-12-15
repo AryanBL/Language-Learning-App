@@ -1,0 +1,264 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "For years I carried my phone the way other people carry keys, without thinking about its weight. It woke me beside the bed, guided me through unfamiliar streets, and filled every queue with news and messages. I told myself this constant connection was efficient, even modern. Only later did I realise how rarely I chose to look at it. More often, a small vibration pulled my attention from the person in front of me before I had decided whether anything was urgent."
+        },
+        {
+          "ref": "b",
+          "text": "The change began during a weekend visit to my sister, where the signal is weak. On the first evening, my phone lay tethered to the kitchen table by habit, face down and silent, while we cooked and talked. I kept reaching for it, then stopping, embarrassed by the reflex. Without interruptions, our conversation wandered as it had not for months. We remembered forgotten stories and laughed at ourselves. I slept better that night because my mind had been allowed to finish its own thoughts."
+        },
+        {
+          "ref": "c",
+          "text": "Back home, I did not throw the phone away. I still need it for maps, tickets and messages that genuinely matter, and I am grateful for the ease it brings. What I have changed is the place it occupies in a room. I now leave it in another room while I eat, read or talk with friends, and I check it at set times rather than whenever it asks. At first this felt like deprivation, but within a week the urge to glance at it had weakened."
+        },
+        {
+          "ref": "d",
+          "text": "I do not romanticise the past, when letters took days. The phone is a constant companion, but a companion should not interrupt every conversation or claim every spare minute. Technology works best for me now when I decide where it belongs. Putting it out of sight has not made me less connected. It has made me more present to the people actually with me, and that is a different and better kind of attention."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "A Different Kind of Attention"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A proposal to reduce library hours"
+            },
+            {
+              "ref": "b",
+              "text": "Financial pressures facing the council"
+            },
+            {
+              "ref": "c",
+              "text": "Evidence of local demand for evening opening"
+            },
+            {
+              "ref": "d",
+              "text": "A request for a trial period"
+            },
+            {
+              "ref": "e",
+              "text": "The history of the library building"
+            },
+            {
+              "ref": "f",
+              "text": "New technology for library readers"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Dear Councillor Hart, I am writing as chair of the Millfield Residents' Association about the proposal to reduce opening hours at Millfield Library from next April. We understand that the council must review every public service, but we ask you to reconsider this particular change before a final decision is taken. The library is not simply a lending point; it is a warm, supervised place where many residents study, seek advice and meet others."
+        },
+        {
+          "ref": "b",
+          "text": "Under the proposal, the library would close on Thursdays and at six o'clock on other weekdays. Staff would be redeployed, and the council expects to save £48,000 a year. No alternative venue has been identified for the reading groups, homework club or citizens' advice sessions that currently use the building. For residents without cars, the nearest branch is a forty-minute bus journey away, a fact that seems to have received little attention in the consultation document."
+        },
+        {
+          "ref": "c",
+          "text": "Our survey of 412 residents, carried out in March, found that evening opening is heavily used. Students need quiet study space after college, and many older residents attend computer classes or collect books after daytime appointments. A petition supporting later opening gathered 900 signatures in two weeks. These figures suggest that evening hours are not marginal extras but the only practical option for a substantial part of the community."
+        },
+        {
+          "ref": "d",
+          "text": "I understand the pressure to save money, and we do not dismiss the council's financial difficulties. Nevertheless, a saving achieved by removing a well-used service may simply transfer costs to families, schools and voluntary groups. The consultation asked whether residents valued the library in general, but it did not ask when they were able to use it. That omission helps to explain why the responses appear to support the proposal more strongly than our own evidence suggests they should."
+        },
+        {
+          "ref": "e",
+          "text": "We therefore request a six-month trial of the present hours, with usage recorded by time of day and published openly. If evening attendance proves genuinely low, we will accept the case for change. Until such evidence is available, however, closing early would risk harming precisely those residents who rely most on this public service. I would welcome the opportunity to discuss these findings with you and library staff next week."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Millfield Library Opening Hours"
+    }
+  ],
+  "questions": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "my phone lay tethered to the kitchen table by habit"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "In context, 'tethered' describes the phone being attached to, or kept at, the kitchen table by habit, not being completely disconnected.",
+      "prompt": "The word 'tethered' in paragraph b suggests that the phone was completely disconnected from the narrator.",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "I did not throw the phone away"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The narrator explicitly rejects abandoning the phone and says it is still needed and valued.",
+      "prompt": "The narrator believes that technology in daily life should be abandoned entirely.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "a constant companion"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "a constant companion"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The narrator calls the phone a constant companion while arguing that it should not interrupt conversations.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "The narrator describes the phone as ___.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "in another room"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "leave it in another room"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The narrator now leaves the phone in another room while eating, reading or talking with friends.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "At home, the narrator now leaves the phone ___ while eating or talking with friends.",
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Students need quiet study space after college"
+          },
+          {
+            "paragraph": "c",
+            "text": "the only practical option for a substantial part of the community"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The survey evidence about students and older residents, together with the statement that evening hours are the only practical option for many people, implies that evening opening serves residents who cannot use the library at other times.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It is mainly used by people who live close to the library."
+        },
+        {
+          "ref": "b",
+          "text": "It serves residents who cannot visit at other times."
+        },
+        {
+          "ref": "c",
+          "text": "It will become unnecessary if a new branch opens nearby."
+        },
+        {
+          "ref": "d",
+          "text": "It is valued mainly because it saves the council money."
+        }
+      ],
+      "prompt": "What does the writer imply about evening opening at the library?",
+      "slot": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "I understand the pressure to save money"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph d begins by acknowledging financial pressure and then presents the writer's counter-argument about transferred costs and the consultation omission.",
+      "prompt": "Paragraph d acknowledges the council's financial pressures before presenting a counter-argument.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Our survey of 412 residents, carried out in March, found that evening opening is heavily used"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph c presents survey and petition evidence showing strong local demand for evening opening.",
+      "paragraph": "c",
+      "prompt": "Choose the heading for paragraph c.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "students need quiet study"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Students need quiet study space after college"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The writer uses the need for quiet study space after college as evidence that evening opening is heavily used and should be retained.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "According to the letter, evening opening is needed because ___.",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Passage A is a reflective narrative about technology in daily life; passage B is formal correspondence about a public service. Items test vocabulary in context, author stance, inference, text organisation, heading matching and argument-based sentence completion with exact textual evidence."
+}

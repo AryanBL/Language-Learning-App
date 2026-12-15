@@ -1,0 +1,252 @@
+{
+  "passages": [
+    {
+      "title": "Riverside Community Centre: New Opening Hours",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "From Monday 12 May, the Riverside Community Centre will open earlier. The doors will open at 9 a.m. instead of 10 a.m. On weekdays, the centre will close at 6 p.m., and on Saturdays it will close at 4 p.m. The centre will remain closed on Sundays."
+        },
+        {
+          "ref": "b",
+          "text": "The morning classes will now start at 9.30 a.m. Members can use the gym and library from 9 a.m. Children’s activities will still take place after school, from 3.30 p.m. to 5 p.m. Please note that the café will close thirty minutes before the centre closes each day."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "Millfield Residents Clean Riverside Path",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Residents of Millfield gathered on Saturday morning to clean the riverside path, an area that had become littered with bottles and broken branches after recent storms. Organisers from the Millfield Association said more than eighty volunteers joined the effort, bringing tools from home and collecting rubbish into large bags provided by the council."
+        },
+        {
+          "ref": "b",
+          "text": "The association argued that regular care would prevent the path from becoming unsafe again, especially for older residents and families with young children. It therefore proposed a monthly clean-up rota and asked the council to install two additional bins near the footbridge. Councillor Dana Reid welcomed the plan and promised to discuss funding at the next council meeting."
+        },
+        {
+          "ref": "c",
+          "text": "Local shopkeepers also supported the event, offering free drinks to volunteers afterwards. Although the path is now clear, organisers stressed that the work is only the first step. They hope the rota will build a lasting sense of responsibility among residents and encourage visitors to respect the shared space."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of the notice?",
+      "justification": "R01 gist: the reader must identify the overall message of the service notice rather than a single detail.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "To announce new opening hours from Monday"
+        },
+        {
+          "ref": "B",
+          "text": "To advertise new gym classes for members"
+        },
+        {
+          "ref": "C",
+          "text": "To invite volunteers to help at the centre"
+        },
+        {
+          "ref": "D",
+          "text": "To explain why the centre closes on Sundays"
+        }
+      ],
+      "answer": "A",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "From Monday 12 May, the Riverside Community Centre will open earlier."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "According to the notice, when will the centre close on weekdays?",
+      "justification": "R01 overall meaning: the reader must understand the main daily arrangement stated in the notice.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "At 4 p.m."
+        },
+        {
+          "ref": "B",
+          "text": "At 5 p.m."
+        },
+        {
+          "ref": "C",
+          "text": "At 6 p.m."
+        },
+        {
+          "ref": "D",
+          "text": "At 9 p.m."
+        }
+      ],
+      "answer": "C",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "On weekdays, the centre will close at 6 p.m."
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The centre will be open on Sundays.",
+      "justification": "R01: the statement must be checked against the overall arrangements in the notice.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "The centre will remain closed on Sundays."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Complete the sentence: The café closes ___ the centre closes each day.",
+      "justification": "R03 vocabulary in context: the surrounding sentence determines the time relationship word that completes the sentence.",
+      "answer": [
+        "before"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "the café will close thirty minutes before the centre closes each day"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main purpose of the article?",
+      "justification": "R01 gist: the reader must summarise the article as a whole, combining the report of the event with its argument for continued care.",
+      "options": [
+        {
+          "ref": "A",
+          "text": "To report a clean-up and argue for continued care of the path"
+        },
+        {
+          "ref": "B",
+          "text": "To announce a new council meeting about local funding"
+        },
+        {
+          "ref": "C",
+          "text": "To advertise free drinks for shop customers"
+        },
+        {
+          "ref": "D",
+          "text": "To describe damage caused by recent storms"
+        }
+      ],
+      "answer": "A",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "organisers stressed that the work is only the first step."
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The volunteers were paid for their work.",
+      "justification": "R01: the reader must check whether the article as a whole supports or contradicts the statement.",
+      "judgment": {
+        "answer": "NOT_GIVEN",
+        "evidence": {
+          "kind": "not_given",
+          "searched": [
+            "a",
+            "b",
+            "c"
+          ],
+          "support_absent": "No paragraph states that volunteers received payment for their work.",
+          "contradiction_absent": "No paragraph states that volunteers were unpaid or that payment was refused.",
+          "nearby": [
+            {
+              "paragraph": "a",
+              "text": "more than eighty volunteers joined the effort"
+            },
+            {
+              "paragraph": "c",
+              "text": "offering free drinks to volunteers afterwards"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Older residents may have difficulty using the path if it is not maintained.",
+      "justification": "R04 inference: the reader must derive this implication from the claim that regular care will prevent the path becoming unsafe, especially for older residents.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "regular care would prevent the path from becoming unsafe again, especially for older residents and families with young children"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Complete the sentence: The article moves from reporting Saturday's event to describing a ___.",
+      "justification": "R05 text organization: the reader must identify how the discourse develops from the reported event to the proposed arrangement that follows it.",
+      "answer": [
+        "monthly clean-up rota"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "proposed a monthly clean-up rota"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 service notice of about 95 words about daily opening arrangements, supporting gist, detail, contradiction and a short contextual completion. Passage B is a B1 community news article of about 160 words about a clean-up and an argument for continued care, supporting gist, absence checking, inference and text organization. Each item is independently solvable from its own passage with exact text evidence."
+}

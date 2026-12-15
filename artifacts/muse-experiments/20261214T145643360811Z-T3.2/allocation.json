@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "language": "en",
+  "blueprint": "C2",
+  "slots": [
+    {
+      "slot": "passage-a",
+      "band": "C2",
+      "genre": "critical_review",
+      "topic": "public narratives",
+      "purpose": "information_and_argument",
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R03"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R02"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_HEADINGS",
+          "competency": "R05"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07"
+        }
+      ]
+    },
+    {
+      "slot": "passage-b",
+      "band": "C2",
+      "genre": "literary_essay",
+      "topic": "memory and interpretation",
+      "purpose": "leisure",
+      "questions": [
+        {
+          "slot": "q-b-1",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R08"
+        },
+        {
+          "slot": "q-b-2",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09"
+        },
+        {
+          "slot": "q-b-3",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R04"
+        },
+        {
+          "slot": "q-b-4",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R03"
+        }
+      ]
+    }
+  ]
+}

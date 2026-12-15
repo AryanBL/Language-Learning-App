@@ -1,0 +1,12 @@
+{
+  "returncode": 0,
+  "footprints": [
+    "worker.import_dependencies",
+    "worker.load_settings",
+    "worker.connect_database",
+    "worker.lookup_attempt",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "worker.inspect_deliveries"
+  ]
+}

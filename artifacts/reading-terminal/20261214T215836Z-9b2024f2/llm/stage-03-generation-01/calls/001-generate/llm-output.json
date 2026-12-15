@@ -1,0 +1,284 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Public notices are often praised for their brevity, as if removing words were the same as removing confusion. A council leaflet that announces a change to waste collection in twelve clipped words may look efficient on a desk in the town hall, yet efficiency for the writer is not clarity for the reader. The modern campaign for plain language has rightly challenged official jargon, but it has sometimes replaced one ritual with another: short sentences, active verbs and large type are treated as proof that communication has succeeded, even when nobody has checked whether residents understand what they are being asked to do."
+        },
+        {
+          "ref": "b",
+          "text": "Consider a recent notice about roadworks that instructed drivers to expect intermittent delays near the station. The phrase was technically accurate and admirably concise. It did not say which entrance would close, whether buses would be diverted, or how long the disruption would last. Residents interviewed by a local newspaper described the notice as polite but useless, because it acknowledged inconvenience without reducing uncertainty. The problem was not length. It was omission disguised as economy, a preference for sounding decisive over being informative when the details were still unsettled."
+        },
+        {
+          "ref": "c",
+          "text": "This criticism should not be mistaken for nostalgia for bureaucratic prose. Long official letters have their own evasions, burying decisions under subordinate clauses and phrases such as arrangements will be implemented in due course. Plain everyday words are a genuine gain when they replace inflated terms that conceal agency. Shorter sentences can also help a reader who is tired, anxious or reading in a second language. The author's objection is narrower: brevity is a virtue only when the essential facts survive it, and a notice that saves ten words by deleting the date has saved nothing that matters."
+        },
+        {
+          "ref": "d",
+          "text": "Evidence from consultation exercises points in the same direction. When residents were shown two versions of a benefits letter, they preferred the shorter text, but they also asked for shorter sentences to be accompanied by a clear list of documents required. Their preference was not for simplicity in the abstract. They wanted to know, before travelling to an office, whether a birth certificate, a tenancy agreement or a letter from an employer would be accepted. Comprehension, in other words, depended less on sentence length than on whether the letter answered the practical questions readers brought to it."
+        },
+        {
+          "ref": "e",
+          "text": "None of this implies that every notice must become a miniature report. A poster warning of a closed footpath can be brief and complete at once. The test is proportionate: the more consequential the action requested, the more carefully a public body should explain who must act, by when, and with what consequence for delay. Brevity alone does not guarantee understanding, and treating it as if it did allows institutions to congratulate themselves for clarity they have not demonstrated. Public communication earns trust when its economy serves the reader, not merely the reputation of the writer."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Brevity Is Not Clarity"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "The unequal distribution of flexibility"
+            },
+            {
+              "ref": "b",
+              "text": "A brief history of office work"
+            },
+            {
+              "ref": "c",
+              "text": "Why remote work began in cities"
+            },
+            {
+              "ref": "d",
+              "text": "The benefits of shorter journeys"
+            },
+            {
+              "ref": "e",
+              "text": "How technology replaced managers"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The most consequential change in working life is not that laptops moved from desks to kitchen tables. It is that time, once organised by a shared timetable, has become negotiable for some workers and remains rigid for others. Hybrid arrangements promise autonomy, yet they also redistribute advantage according to job security, housing space and caring responsibilities. To describe this shift merely as flexibility is to miss its social character: who gains control over the day, who loses informal access to colleagues, and who is expected to be perpetually available because the office is now everywhere."
+        },
+        {
+          "ref": "b",
+          "text": "For many parents and carers, the gains are tangible. Flexible hours allowed some parents to avoid peak commuting and collect children without negotiating every absence as a favour. Commuting time saved can be redirected to sleep, exercise or unpaid care, and workers with disabilities may find that a predictable home base removes barriers that an office never acknowledged. These are not minor conveniences. They alter whether employment is compatible with a sustainable life, especially for people whose responsibilities were previously treated as private problems to be solved outside working hours."
+        },
+        {
+          "ref": "c",
+          "text": "Yet the same arrangements can deepen divisions within a workplace. Junior employees who work remotely more often may receive less informal mentoring, while senior staff with established reputations can afford invisibility. Spontaneous conversation, which once transmitted unwritten knowledge about clients and procedures, becomes scheduled or disappears. Managers, uncertain how to judge presence, may substitute constant messaging for trust. The result is a paradox: autonomy expands for those already secure, while those seeking guidance or promotion must work harder to be noticed, and the boundary between availability and intrusion grows thinner for everyone."
+        },
+        {
+          "ref": "d",
+          "text": "Employers have begun to redesign routines in response, though unevenly. Some firms reserve office days for collaborative tasks rather than solitary screen work, recognising that travel is justified by interaction that cannot be replicated online. Others have introduced explicit norms about response times, meeting-free periods and the documentation of decisions, so that knowledge does not depend on overhearing a corridor conversation. These experiments suggest that hybrid work succeeds when organisations replace physical co-presence with deliberate practices, not when they simply permit employees to work elsewhere and hope culture survives by inertia."
+        },
+        {
+          "ref": "e",
+          "text": "The long-term significance therefore lies beyond individual preference. If flexibility is treated as a private perk, it will reinforce existing inequalities between secure professionals and workers whose presence is monitored by rota or customer demand. If it is treated as a redesign of obligations, it could make work more compatible with care and disability without abandoning collective responsibility. The question is not whether the office will return in its old form, which seems unlikely, but whether institutions will build fairness into arrangements that currently distribute freedom very unevenly."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Flexibility and Its Uneven Gains"
+    }
+  ],
+  "questions": [
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "Brevity alone does not guarantee understanding"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The author directly contradicts the claim that brevity alone guarantees understanding, arguing that treating it as if it did allows institutions to claim undemonstrated clarity.",
+      "prompt": "Brevity alone guarantees that a public notice will be understood.",
+      "slot": "q-a-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "explain who must act, by when, and with what consequence for delay"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "The author states that the more consequential the action requested, the more carefully a public body should explain who must act, by when, and with what consequence.",
+      "prompt": "The author believes that consequential public notices should explain who must act and by when.",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "plain everyday words"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Plain everyday words are a genuine gain"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "The author identifies plain everyday words as a genuine gain when they replace inflated terms that conceal agency.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "What does the author call a genuine gain when plain language replaces inflated terms? Answer with no more than four words.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "shorter sentences"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "they also asked for shorter sentences to be accompanied by a clear list of documents required"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "Residents preferred the shorter text but also asked for shorter sentences to be accompanied by a clear list of documents required.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "In the consultation described, what did residents ask for in addition to a clear list of documents required? Answer with no more than four words.",
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "who gains control over the day, who loses informal access to colleagues"
+          },
+          {
+            "paragraph": "d",
+            "text": "hybrid work succeeds when organisations replace physical co-presence with deliberate practices"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Synthesising the opening claim that hybrid work redistributes control and access unevenly with the later claim that success depends on deliberate practices rather than location alone supports option b.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Hybrid work is mainly a change of location that leaves workplace relationships essentially unchanged."
+        },
+        {
+          "ref": "b",
+          "text": "Hybrid work redistributes control and advantage unevenly, and its effects depend on deliberate organisational practices rather than location alone."
+        },
+        {
+          "ref": "c",
+          "text": "Hybrid work benefits all employees equally because saved commuting time can be redirected to other activities."
+        },
+        {
+          "ref": "d",
+          "text": "Hybrid work will inevitably restore the traditional office because informal conversation cannot be replaced."
+        }
+      ],
+      "prompt": "Which interpretation best synthesises the author's overall argument about hybrid work?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Junior employees who work remotely more often may receive less informal mentoring"
+          },
+          {
+            "paragraph": "c",
+            "text": "those seeking guidance or promotion must work harder to be noticed"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Combining the clue that junior remote employees may receive less informal mentoring with the clue that those seeking guidance or promotion must work harder to be noticed warrants the inference in option c; the passage never states this conclusion directly.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Junior employees will generally prefer remote work because it removes the need for informal mentoring."
+        },
+        {
+          "ref": "b",
+          "text": "Junior employees are unaffected by hybrid arrangements because senior staff can afford invisibility."
+        },
+        {
+          "ref": "c",
+          "text": "Junior employees may be disadvantaged in guidance and visibility despite gaining greater autonomy."
+        },
+        {
+          "ref": "d",
+          "text": "Junior employees will inevitably be promoted faster because managers substitute constant messaging for trust."
+        }
+      ],
+      "prompt": "What can be inferred about junior employees who work remotely more often?",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Yet the same arrangements can deepen divisions within a workplace"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph c qualifies the preceding benefits by explaining how the same arrangements deepen divisions, with autonomy expanding for the secure while junior staff lose mentoring and visibility.",
+      "paragraph": "c",
+      "prompt": "Choose the heading for paragraph c.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "avoid peak commuting"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Flexible hours allowed some parents to avoid peak commuting"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The passage states that flexible hours allowed some parents to avoid peak commuting and collect children without negotiating every absence as a favour.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Flexible hours allowed some parents to ___. Complete the sentence with no more than four words from the passage.",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Passage A is an original criticism of slogan-driven brevity in public communication; Passage B is an original analytical essay on hybrid work and social change. Items test distinct facts and separated evidence."
+}

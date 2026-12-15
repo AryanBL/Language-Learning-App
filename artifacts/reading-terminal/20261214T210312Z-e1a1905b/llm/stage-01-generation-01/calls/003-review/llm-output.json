@@ -1,0 +1,153 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "passage-a",
+        "q-a-1"
+      ],
+      "dimension": "clarity",
+      "reason": "Paragraph b is internally inconsistent: with four washing machines and two dryers, one broken dryer leaves five working machines, not 'the other three machines'. This arithmetic/coherence flaw may confuse A2 readers even though the meaning of 'broken' remains recoverable from 'does not work'."
+    },
+    {
+      "affected": [
+        "q-a-4"
+      ],
+      "dimension": "clarity",
+      "reason": "Option formatting is inconsistent: the keyed option begins with capital 'The' matching the passage, while the other options begin with lower-case 'the'/'a', creating a minor formatting cue."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "One dryer is broken, so please use the other three machines carefully. If a machine does not work"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Notice: The shared laundry room will close early on Friday for cleaning. It will open again at 8 a.m. on Saturday. Please take your clothes out of the machines before 6 p.m. on Friday."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "8 a.m.",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "It will open again at 8 a.m. on Saturday."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "It"
+          },
+          {
+            "paragraph": "a",
+            "text": "The shared laundry room"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Instead of cleaning the whole park, we will repair the benches by the lake."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Mrs Patel organised the tools and brought gloves for everyone."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "answer": "paint",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Mr Ortiz has offered wood and paint"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "they"
+          },
+          {
+            "paragraph": "b",
+            "text": "Several teenagers"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4"
+    }
+  ]
+}

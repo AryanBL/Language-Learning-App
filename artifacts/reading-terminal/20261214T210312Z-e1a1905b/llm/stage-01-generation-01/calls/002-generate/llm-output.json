@@ -1,0 +1,299 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Notice: The shared laundry room will close early on Friday for cleaning. It will open again at 8 a.m. on Saturday. Please take your clothes out of the machines before 6 p.m. on Friday. Machines left with wet clothes will be emptied by staff."
+        },
+        {
+          "ref": "b",
+          "text": "The room has four washing machines and two dryers. One dryer is broken, so please use the other three machines carefully. If a machine does not work, write your name on the list by the door. Do not leave detergent bottles on the machines."
+        },
+        {
+          "ref": "c",
+          "text": "Thank you for keeping the room clean and quiet. If you have a question, ask at the front desk. The desk is open until 9 p.m. every day."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared laundry room notice"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Hi Maya, Thanks for your email about the neighbourhood clean-up last Saturday. I was glad so many people came, even though it rained in the morning. We collected twelve bags of leaves and rubbish from the park paths."
+        },
+        {
+          "ref": "b",
+          "text": "Mrs Patel organised the tools and brought gloves for everyone. She also asked the council to empty the bins afterwards, so the park looked tidy by noon. Several teenagers helped too, and they stayed to plant flowers near the entrance."
+        },
+        {
+          "ref": "c",
+          "text": "Next month we will meet again, but the plan is different. Instead of cleaning the whole park, we will repair the benches by the lake. Mr Ortiz has offered wood and paint, and he will show volunteers how to fix the seats safely."
+        },
+        {
+          "ref": "d",
+          "text": "Please bring your own water bottle and wear old clothes. If it rains again, we will work under the shelter by the lake. I hope you can join us, because your ideas about the garden were very helpful last time."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Email about a neighbourhood clean-up"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "One dryer is broken, so please use the other three machines carefully."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The context shows broken means not working, because residents are told to use the other machines.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "not working"
+        },
+        {
+          "ref": "b",
+          "text": "very old"
+        },
+        {
+          "ref": "c",
+          "text": "very noisy"
+        },
+        {
+          "ref": "d",
+          "text": "difficult to find"
+        }
+      ],
+      "prompt": "In paragraph b, what does the word \"broken\" mean?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The shared laundry room will close early on Friday for cleaning."
+          },
+          {
+            "paragraph": "b",
+            "text": "Do not leave detergent bottles on the machines."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The notice mainly informs residents about the laundry room closing and the rules for using it.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To tell residents about laundry room changes and rules"
+        },
+        {
+          "ref": "b",
+          "text": "To ask residents to buy new washing machines"
+        },
+        {
+          "ref": "c",
+          "text": "To explain why the front desk closes early"
+        },
+        {
+          "ref": "d",
+          "text": "To invite residents to a cleaning day on Friday"
+        }
+      ],
+      "prompt": "What is the main purpose of this notice?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "8 a.m."
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "It will open again at 8 a.m. on Saturday."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Paragraph a states the reopening time on Saturday.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "The shared laundry room will open again at ___ on Saturday.",
+      "slot": "q-a-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "will open again"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "a",
+        "text": "It"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "It refers to the shared laundry room, which closes on Friday and opens again on Saturday.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The shared laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "the front desk"
+        },
+        {
+          "ref": "c",
+          "text": "a washing machine"
+        },
+        {
+          "ref": "d",
+          "text": "Friday cleaning"
+        }
+      ],
+      "prompt": "What does \"It\" in paragraph a refer to?",
+      "referent": {
+        "paragraph": "a",
+        "text": "The shared laundry room"
+      },
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Next month we will meet again, but the plan is different."
+          },
+          {
+            "paragraph": "c",
+            "text": "Instead of cleaning the whole park, we will repair the benches by the lake."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The plan is different next month and will focus on repairing benches instead of cleaning the whole park.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "They will focus on a smaller repair job rather than cleaning the whole park"
+        },
+        {
+          "ref": "b",
+          "text": "They will plant flowers near the park entrance again"
+        },
+        {
+          "ref": "c",
+          "text": "They will ask the council to empty the park bins again"
+        },
+        {
+          "ref": "d",
+          "text": "They will collect bags of leaves from the park paths"
+        }
+      ],
+      "prompt": "What can be inferred about the volunteers' next meeting?",
+      "slot": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Mrs Patel organised the tools and brought gloves for everyone."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "justification": "Paragraph b explicitly states that Mrs Patel brought gloves for everyone.",
+      "prompt": "Mrs Patel brought gloves for everyone.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "paint"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Mr Ortiz has offered wood and paint"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Paragraph c states that Mr Ortiz has offered wood and paint.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Mr Ortiz has offered wood and ___.",
+      "slot": "q-b-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "stayed to plant flowers near the entrance"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "they"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "They refers to several teenagers, who helped and stayed to plant flowers.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Several teenagers"
+        },
+        {
+          "ref": "b",
+          "text": "Mrs Patel"
+        },
+        {
+          "ref": "c",
+          "text": "the council"
+        },
+        {
+          "ref": "d",
+          "text": "the tools"
+        }
+      ],
+      "prompt": "What does \"they\" in paragraph b refer to?",
+      "referent": {
+        "paragraph": "b",
+        "text": "Several teenagers"
+      },
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "A2 service notice on shared facilities and B1 email on community activities, each with four independent items covering the assigned competencies and families, with exact paragraph-anchored evidence."
+}

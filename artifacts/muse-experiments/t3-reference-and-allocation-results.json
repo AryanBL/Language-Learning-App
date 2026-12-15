@@ -1,0 +1,1312 @@
+{
+  "replay": {
+    "20261214T085925Z-T1": {
+      "original": {
+        "pydantic": "fail",
+        "assembly": "not_run",
+        "candidate": "not_run",
+        "errors": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          }
+        ]
+      },
+      "mapping": {
+        "q-a-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-a-2": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-b-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        }
+      },
+      "normalized": {
+        "pydantic": "pass",
+        "assembly": "pass",
+        "candidate": "pass"
+      }
+    },
+    "20261214T091726Z-T3": {
+      "original": {
+        "pydantic": "fail",
+        "assembly": "not_run",
+        "candidate": "not_run",
+        "errors": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          }
+        ]
+      },
+      "mapping": {
+        "q-a-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-a-2": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-b-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        }
+      },
+      "normalized": {
+        "pydantic": "pass",
+        "assembly": "pass",
+        "candidate": "pass"
+      }
+    },
+    "20261214T091954Z-T3": {
+      "original": {
+        "pydantic": "fail",
+        "assembly": "not_run",
+        "candidate": "not_run",
+        "errors": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          }
+        ]
+      },
+      "mapping": {
+        "q-a-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-a-2": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-b-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        }
+      },
+      "normalized": {
+        "pydantic": "pass",
+        "assembly": "pass",
+        "candidate": "pass"
+      }
+    },
+    "20261214T092054Z-T3": {
+      "original": {
+        "pydantic": "fail",
+        "assembly": "not_run",
+        "candidate": "not_run",
+        "errors": [
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              0,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              0,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              1,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              2,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "options",
+              3,
+              "ref"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          },
+          {
+            "type": "string_pattern_mismatch",
+            "loc": [
+              "questions",
+              4,
+              "MULTIPLE_CHOICE",
+              "answer"
+            ],
+            "msg": "String should match pattern '^[a-z][a-z0-9-]{0,31}$'"
+          }
+        ]
+      },
+      "mapping": {
+        "q-a-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-a-2": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        },
+        "q-b-1": {
+          "A": "a",
+          "B": "b",
+          "C": "c",
+          "D": "d"
+        }
+      },
+      "normalized": {
+        "pydantic": "pass",
+        "assembly": "pass",
+        "candidate": "fail",
+        "errors": [
+          {
+            "code": "extractive_key",
+            "entity": "unit-f2d662f4498fed8dbac0e3a62df4bc0a"
+          }
+        ]
+      }
+    }
+  },
+  "allocation": {
+    "screening/en": {
+      "seeds": 100,
+      "family_mixes": 87,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 32,
+      "competency_counts": {
+        "R01": 50,
+        "R02": 257,
+        "R03": 182,
+        "R04": 109,
+        "R05": 107,
+        "R06": 95
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 18,
+        "MATCHING_HEADINGS/R05": 58,
+        "MULTIPLE_CHOICE/R01": 32,
+        "MULTIPLE_CHOICE/R02": 35,
+        "MULTIPLE_CHOICE/R03": 37,
+        "MULTIPLE_CHOICE/R04": 38,
+        "MULTIPLE_CHOICE/R05": 49,
+        "REFERENCE_IDENTIFICATION/R06": 95,
+        "SENTENCE_COMPLETION/R02": 56,
+        "SENTENCE_COMPLETION/R03": 58,
+        "SHORT_ANSWER/R02": 55,
+        "SHORT_ANSWER/R03": 87,
+        "TRUE_FALSE_NOT_GIVEN/R02": 111,
+        "TRUE_FALSE_NOT_GIVEN/R04": 71
+      }
+    },
+    "A1/en": {
+      "seeds": 100,
+      "family_mixes": 35,
+      "joint_profiles": 96,
+      "genre_topic_pairs": 51,
+      "competency_counts": {
+        "R01": 125,
+        "R02": 246,
+        "R03": 286,
+        "R06": 143
+      },
+      "pair_counts": {
+        "MULTIPLE_CHOICE/R01": 125,
+        "MULTIPLE_CHOICE/R02": 79,
+        "MULTIPLE_CHOICE/R03": 83,
+        "REFERENCE_IDENTIFICATION/R06": 143,
+        "SENTENCE_COMPLETION/R02": 90,
+        "SENTENCE_COMPLETION/R03": 90,
+        "SHORT_ANSWER/R02": 77,
+        "SHORT_ANSWER/R03": 113
+      }
+    },
+    "A2/en": {
+      "seeds": 100,
+      "family_mixes": 86,
+      "joint_profiles": 98,
+      "genre_topic_pairs": 49,
+      "competency_counts": {
+        "R01": 108,
+        "R02": 351,
+        "R03": 202,
+        "R05": 46,
+        "R06": 93
+      },
+      "pair_counts": {
+        "MULTIPLE_CHOICE/R01": 108,
+        "MULTIPLE_CHOICE/R02": 22,
+        "MULTIPLE_CHOICE/R03": 27,
+        "MULTIPLE_CHOICE/R05": 46,
+        "REFERENCE_IDENTIFICATION/R06": 93,
+        "SENTENCE_COMPLETION/R02": 66,
+        "SENTENCE_COMPLETION/R03": 94,
+        "SHORT_ANSWER/R02": 76,
+        "SHORT_ANSWER/R03": 81,
+        "TRUE_FALSE_NOT_GIVEN/R02": 187
+      }
+    },
+    "B1/en": {
+      "seeds": 100,
+      "family_mixes": 93,
+      "joint_profiles": 99,
+      "genre_topic_pairs": 54,
+      "competency_counts": {
+        "R01": 52,
+        "R02": 198,
+        "R03": 170,
+        "R04": 138,
+        "R05": 125,
+        "R06": 117
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 42,
+        "MATCHING_HEADINGS/R05": 82,
+        "MULTIPLE_CHOICE/R01": 10,
+        "MULTIPLE_CHOICE/R02": 13,
+        "MULTIPLE_CHOICE/R03": 20,
+        "MULTIPLE_CHOICE/R04": 45,
+        "MULTIPLE_CHOICE/R05": 43,
+        "REFERENCE_IDENTIFICATION/R06": 117,
+        "SENTENCE_COMPLETION/R02": 68,
+        "SENTENCE_COMPLETION/R03": 87,
+        "SHORT_ANSWER/R02": 74,
+        "SHORT_ANSWER/R03": 63,
+        "TRUE_FALSE_NOT_GIVEN/R02": 43,
+        "TRUE_FALSE_NOT_GIVEN/R04": 93
+      }
+    },
+    "B2/en": {
+      "seeds": 100,
+      "family_mixes": 95,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 53,
+      "competency_counts": {
+        "R01": 54,
+        "R02": 163,
+        "R03": 129,
+        "R04": 106,
+        "R05": 46,
+        "R06": 101,
+        "R07": 101,
+        "R08": 100
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 52,
+        "MATCHING_HEADINGS/R05": 45,
+        "MULTIPLE_CHOICE/R01": 2,
+        "MULTIPLE_CHOICE/R02": 4,
+        "MULTIPLE_CHOICE/R03": 5,
+        "MULTIPLE_CHOICE/R04": 51,
+        "MULTIPLE_CHOICE/R05": 1,
+        "MULTIPLE_CHOICE/R07": 50,
+        "MULTIPLE_CHOICE/R08": 55,
+        "REFERENCE_IDENTIFICATION/R06": 101,
+        "SENTENCE_COMPLETION/R02": 74,
+        "SENTENCE_COMPLETION/R03": 64,
+        "SHORT_ANSWER/R02": 80,
+        "SHORT_ANSWER/R03": 60,
+        "TRUE_FALSE_NOT_GIVEN/R02": 5,
+        "TRUE_FALSE_NOT_GIVEN/R04": 55,
+        "TRUE_FALSE_NOT_GIVEN/R07": 51,
+        "TRUE_FALSE_NOT_GIVEN/R08": 45
+      }
+    },
+    "C1/en": {
+      "seeds": 100,
+      "family_mixes": 77,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 55,
+      "competency_counts": {
+        "R01": 15,
+        "R02": 122,
+        "R03": 123,
+        "R04": 100,
+        "R05": 105,
+        "R06": 33,
+        "R07": 101,
+        "R08": 100,
+        "R09": 101
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 15,
+        "MATCHING_HEADINGS/R05": 90,
+        "MULTIPLE_CHOICE/R02": 2,
+        "MULTIPLE_CHOICE/R04": 44,
+        "MULTIPLE_CHOICE/R05": 15,
+        "MULTIPLE_CHOICE/R07": 53,
+        "MULTIPLE_CHOICE/R08": 46,
+        "MULTIPLE_CHOICE/R09": 49,
+        "REFERENCE_IDENTIFICATION/R06": 33,
+        "SENTENCE_COMPLETION/R02": 61,
+        "SENTENCE_COMPLETION/R03": 72,
+        "SHORT_ANSWER/R02": 59,
+        "SHORT_ANSWER/R03": 51,
+        "TRUE_FALSE_NOT_GIVEN/R04": 56,
+        "TRUE_FALSE_NOT_GIVEN/R07": 48,
+        "TRUE_FALSE_NOT_GIVEN/R08": 54,
+        "TRUE_FALSE_NOT_GIVEN/R09": 52
+      }
+    },
+    "C2/en": {
+      "seeds": 100,
+      "family_mixes": 84,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 56,
+      "competency_counts": {
+        "R01": 20,
+        "R02": 129,
+        "R03": 123,
+        "R04": 100,
+        "R05": 62,
+        "R06": 64,
+        "R07": 101,
+        "R08": 100,
+        "R09": 101
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 20,
+        "MATCHING_HEADINGS/R05": 58,
+        "MULTIPLE_CHOICE/R02": 1,
+        "MULTIPLE_CHOICE/R03": 1,
+        "MULTIPLE_CHOICE/R04": 46,
+        "MULTIPLE_CHOICE/R05": 4,
+        "MULTIPLE_CHOICE/R07": 50,
+        "MULTIPLE_CHOICE/R08": 52,
+        "MULTIPLE_CHOICE/R09": 53,
+        "REFERENCE_IDENTIFICATION/R06": 64,
+        "SENTENCE_COMPLETION/R02": 60,
+        "SENTENCE_COMPLETION/R03": 70,
+        "SHORT_ANSWER/R02": 68,
+        "SHORT_ANSWER/R03": 52,
+        "TRUE_FALSE_NOT_GIVEN/R04": 54,
+        "TRUE_FALSE_NOT_GIVEN/R07": 51,
+        "TRUE_FALSE_NOT_GIVEN/R08": 48,
+        "TRUE_FALSE_NOT_GIVEN/R09": 48
+      }
+    },
+    "screening/fr": {
+      "seeds": 100,
+      "family_mixes": 87,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 32,
+      "competency_counts": {
+        "R01": 50,
+        "R02": 257,
+        "R03": 182,
+        "R04": 109,
+        "R05": 107,
+        "R06": 95
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 18,
+        "MATCHING_HEADINGS/R05": 58,
+        "MULTIPLE_CHOICE/R01": 32,
+        "MULTIPLE_CHOICE/R02": 35,
+        "MULTIPLE_CHOICE/R03": 37,
+        "MULTIPLE_CHOICE/R04": 38,
+        "MULTIPLE_CHOICE/R05": 49,
+        "REFERENCE_IDENTIFICATION/R06": 95,
+        "SENTENCE_COMPLETION/R02": 56,
+        "SENTENCE_COMPLETION/R03": 58,
+        "SHORT_ANSWER/R02": 55,
+        "SHORT_ANSWER/R03": 87,
+        "TRUE_FALSE_NOT_GIVEN/R02": 111,
+        "TRUE_FALSE_NOT_GIVEN/R04": 71
+      }
+    },
+    "A1/fr": {
+      "seeds": 100,
+      "family_mixes": 35,
+      "joint_profiles": 96,
+      "genre_topic_pairs": 51,
+      "competency_counts": {
+        "R01": 125,
+        "R02": 246,
+        "R03": 286,
+        "R06": 143
+      },
+      "pair_counts": {
+        "MULTIPLE_CHOICE/R01": 125,
+        "MULTIPLE_CHOICE/R02": 79,
+        "MULTIPLE_CHOICE/R03": 83,
+        "REFERENCE_IDENTIFICATION/R06": 143,
+        "SENTENCE_COMPLETION/R02": 90,
+        "SENTENCE_COMPLETION/R03": 90,
+        "SHORT_ANSWER/R02": 77,
+        "SHORT_ANSWER/R03": 113
+      }
+    },
+    "A2/fr": {
+      "seeds": 100,
+      "family_mixes": 86,
+      "joint_profiles": 98,
+      "genre_topic_pairs": 49,
+      "competency_counts": {
+        "R01": 108,
+        "R02": 351,
+        "R03": 202,
+        "R05": 46,
+        "R06": 93
+      },
+      "pair_counts": {
+        "MULTIPLE_CHOICE/R01": 108,
+        "MULTIPLE_CHOICE/R02": 22,
+        "MULTIPLE_CHOICE/R03": 27,
+        "MULTIPLE_CHOICE/R05": 46,
+        "REFERENCE_IDENTIFICATION/R06": 93,
+        "SENTENCE_COMPLETION/R02": 66,
+        "SENTENCE_COMPLETION/R03": 94,
+        "SHORT_ANSWER/R02": 76,
+        "SHORT_ANSWER/R03": 81,
+        "TRUE_FALSE_NOT_GIVEN/R02": 187
+      }
+    },
+    "B1/fr": {
+      "seeds": 100,
+      "family_mixes": 93,
+      "joint_profiles": 99,
+      "genre_topic_pairs": 54,
+      "competency_counts": {
+        "R01": 52,
+        "R02": 198,
+        "R03": 170,
+        "R04": 138,
+        "R05": 125,
+        "R06": 117
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 42,
+        "MATCHING_HEADINGS/R05": 82,
+        "MULTIPLE_CHOICE/R01": 10,
+        "MULTIPLE_CHOICE/R02": 13,
+        "MULTIPLE_CHOICE/R03": 20,
+        "MULTIPLE_CHOICE/R04": 45,
+        "MULTIPLE_CHOICE/R05": 43,
+        "REFERENCE_IDENTIFICATION/R06": 117,
+        "SENTENCE_COMPLETION/R02": 68,
+        "SENTENCE_COMPLETION/R03": 87,
+        "SHORT_ANSWER/R02": 74,
+        "SHORT_ANSWER/R03": 63,
+        "TRUE_FALSE_NOT_GIVEN/R02": 43,
+        "TRUE_FALSE_NOT_GIVEN/R04": 93
+      }
+    },
+    "B2/fr": {
+      "seeds": 100,
+      "family_mixes": 95,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 53,
+      "competency_counts": {
+        "R01": 54,
+        "R02": 163,
+        "R03": 129,
+        "R04": 106,
+        "R05": 46,
+        "R06": 101,
+        "R07": 101,
+        "R08": 100
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 52,
+        "MATCHING_HEADINGS/R05": 45,
+        "MULTIPLE_CHOICE/R01": 2,
+        "MULTIPLE_CHOICE/R02": 4,
+        "MULTIPLE_CHOICE/R03": 5,
+        "MULTIPLE_CHOICE/R04": 51,
+        "MULTIPLE_CHOICE/R05": 1,
+        "MULTIPLE_CHOICE/R07": 50,
+        "MULTIPLE_CHOICE/R08": 55,
+        "REFERENCE_IDENTIFICATION/R06": 101,
+        "SENTENCE_COMPLETION/R02": 74,
+        "SENTENCE_COMPLETION/R03": 64,
+        "SHORT_ANSWER/R02": 80,
+        "SHORT_ANSWER/R03": 60,
+        "TRUE_FALSE_NOT_GIVEN/R02": 5,
+        "TRUE_FALSE_NOT_GIVEN/R04": 55,
+        "TRUE_FALSE_NOT_GIVEN/R07": 51,
+        "TRUE_FALSE_NOT_GIVEN/R08": 45
+      }
+    },
+    "C1/fr": {
+      "seeds": 100,
+      "family_mixes": 77,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 55,
+      "competency_counts": {
+        "R01": 15,
+        "R02": 122,
+        "R03": 123,
+        "R04": 100,
+        "R05": 105,
+        "R06": 33,
+        "R07": 101,
+        "R08": 100,
+        "R09": 101
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 15,
+        "MATCHING_HEADINGS/R05": 90,
+        "MULTIPLE_CHOICE/R02": 2,
+        "MULTIPLE_CHOICE/R04": 44,
+        "MULTIPLE_CHOICE/R05": 15,
+        "MULTIPLE_CHOICE/R07": 53,
+        "MULTIPLE_CHOICE/R08": 46,
+        "MULTIPLE_CHOICE/R09": 49,
+        "REFERENCE_IDENTIFICATION/R06": 33,
+        "SENTENCE_COMPLETION/R02": 61,
+        "SENTENCE_COMPLETION/R03": 72,
+        "SHORT_ANSWER/R02": 59,
+        "SHORT_ANSWER/R03": 51,
+        "TRUE_FALSE_NOT_GIVEN/R04": 56,
+        "TRUE_FALSE_NOT_GIVEN/R07": 48,
+        "TRUE_FALSE_NOT_GIVEN/R08": 54,
+        "TRUE_FALSE_NOT_GIVEN/R09": 52
+      }
+    },
+    "C2/fr": {
+      "seeds": 100,
+      "family_mixes": 84,
+      "joint_profiles": 100,
+      "genre_topic_pairs": 56,
+      "competency_counts": {
+        "R01": 20,
+        "R02": 129,
+        "R03": 123,
+        "R04": 100,
+        "R05": 62,
+        "R06": 64,
+        "R07": 101,
+        "R08": 100,
+        "R09": 101
+      },
+      "pair_counts": {
+        "MATCHING_HEADINGS/R01": 20,
+        "MATCHING_HEADINGS/R05": 58,
+        "MULTIPLE_CHOICE/R02": 1,
+        "MULTIPLE_CHOICE/R03": 1,
+        "MULTIPLE_CHOICE/R04": 46,
+        "MULTIPLE_CHOICE/R05": 4,
+        "MULTIPLE_CHOICE/R07": 50,
+        "MULTIPLE_CHOICE/R08": 52,
+        "MULTIPLE_CHOICE/R09": 53,
+        "REFERENCE_IDENTIFICATION/R06": 64,
+        "SENTENCE_COMPLETION/R02": 60,
+        "SENTENCE_COMPLETION/R03": 70,
+        "SHORT_ANSWER/R02": 68,
+        "SHORT_ANSWER/R03": 52,
+        "TRUE_FALSE_NOT_GIVEN/R04": 54,
+        "TRUE_FALSE_NOT_GIVEN/R07": 51,
+        "TRUE_FALSE_NOT_GIVEN/R08": 48,
+        "TRUE_FALSE_NOT_GIVEN/R09": 48
+      }
+    }
+  },
+  "families": [
+    "MATCHING_HEADINGS",
+    "MULTIPLE_CHOICE",
+    "REFERENCE_IDENTIFICATION",
+    "SENTENCE_COMPLETION",
+    "SHORT_ANSWER",
+    "TRUE_FALSE_NOT_GIVEN"
+  ],
+  "T3.1": {
+    "mock_posts": 1,
+    "validation": {
+      "pydantic": "pass",
+      "assembly": "pass",
+      "candidate": "fail",
+      "errors": [
+        {
+          "code": "extractive_key",
+          "entity": "unit-37ad2af3fe3fd628ae220fecbf300c25"
+        }
+      ]
+    }
+  },
+  "T3.2": {
+    "mock_posts": 1,
+    "validation": {
+      "pydantic": "not_run",
+      "assembly": "not_run",
+      "candidate": "not_run",
+      "errors": [
+        {
+          "stage": "reconstruction",
+          "code": "KeyError"
+        }
+      ]
+    }
+  }
+}

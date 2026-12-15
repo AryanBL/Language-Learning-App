@@ -1,0 +1,148 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-1",
+        "q-a-2"
+      ],
+      "dimension": "independence",
+      "reason": "Both items ask for the overall main message of passage-a, so they substantially duplicate the same gist judgement rather than measuring independent evidence."
+    },
+    {
+      "affected": [
+        "q-b-1",
+        "q-b-2"
+      ],
+      "dimension": "leakage",
+      "reason": "The correct heading for paragraph a, 'A garden that brings neighbours together', closely paraphrases the correct inference option in q-b-1, creating a possible cue between items."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": false,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "This guide explains how to use our shared kitchen and laundry room safely."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "please clean them after you finish"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "answer": "days",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "more than two days"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "them"
+          },
+          {
+            "paragraph": "c",
+            "text": "your clothes"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "the garden is less about vegetables than about having a reason to meet neighbours each week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "busiest meeting place on Saturday mornings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "when the council offered grants for unused land"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "twenty boxes",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "enough tomatoes to fill twenty boxes for the food bank"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-4"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-b-1"
+      ],
+      "dimension": "clarity",
+      "reason": "Options a and b are capitalised full sentences while c and d are lower-case fragments, and c is noticeably longer; parallelism could be improved, although the keyed answer remains uniquely defensible from paragraph c."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": true,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Please book a time on the sheet by the door before you wash clothes. Each booking lasts one hour"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room. Please book a time on the sheet by the door before you wash clothes."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "you may book only one time each day"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-a-3"
+    },
+    {
+      "answer": "one hour",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Each booking lasts one hour"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4"
+    },
+    {
+      "answer": "c",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Maya smiled, because the garden had become a place where the whole street felt welcome."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-b-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "In July, a dry spell left the soil hard and pale."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "question": "q-b-2"
+    },
+    {
+      "answer": "tomato plants",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Maya brought tomato plants from her balcony"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "They"
+          },
+          {
+            "paragraph": "c",
+            "text": "neighbours who had only watched from the path"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4"
+    }
+  ]
+}

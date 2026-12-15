@@ -1,0 +1,145 @@
+{
+  "passages": {
+    "passage-a": {
+      "slot": "passage-a",
+      "title": "The Invisible Architecture of Remote Work",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The shift to remote work has been described as a liberation from the office, yet it has quietly reconstructed the boundaries between professional and private life. Where commuting once marked a physical transition, digital connectivity now collapses that threshold into a continuous stream of notifications. Employers celebrate flexibility as a benefit, but the same technology that permits work from anywhere also permits work at all hours, eroding the distinction between employment and leisure."
+        },
+        {
+          "ref": "b",
+          "text": "This reorganization is not merely logistical. It alters how status is conferred and how trust is performed. In shared spaces, presence itself served as a visible proxy for commitment; a worker seen at a desk was assumed to be engaged. Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance. Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement."
+        },
+        {
+          "ref": "c",
+          "text": "The social consequences extend beyond individual schedules. Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding. When interaction becomes scheduled and instrumental, those unplanned exchanges disappear. New employees, in particular, lose access to the tacit cues that help them navigate organizational culture, while long-standing staff may find their mentoring roles diminished to formal check-ins."
+        },
+        {
+          "ref": "d",
+          "text": "None of this suggests that remote work should be abandoned. Rather, its adoption requires institutions to recognize that flexibility is not costless. Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value. Without such deliberate design, the promise of autonomy risks becoming a regime of constant availability."
+        }
+      ],
+      "heading_groups": []
+    }
+  },
+  "questions": {
+    "q-a-1": {
+      "slot": "q-a-1",
+      "prompt": "According to the passage, what is the relationship between remote work and organizational culture?",
+      "justification": "The correct answer integrates the loss of informal cross-departmental encounters described in paragraph c with the need for deliberate institutional design described in paragraph d.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It strengthens culture by making mentoring more formal and consistent."
+        },
+        {
+          "ref": "b",
+          "text": "It weakens informal cultural transmission while requiring deliberate policies to replace it."
+        },
+        {
+          "ref": "c",
+          "text": "It has no measurable effect on how employees understand organizational values."
+        },
+        {
+          "ref": "d",
+          "text": "It improves culture by replacing visible attendance with objective performance metrics."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding."
+          },
+          {
+            "paragraph": "d",
+            "text": "Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value."
+          }
+        ]
+      }
+    },
+    "q-a-2": {
+      "slot": "q-a-2",
+      "prompt": "What can be inferred about performance metrics in remote work environments?",
+      "justification": "The passage states that metrics privilege easily quantified tasks and that presence once served as a proxy for commitment; together these clues imply that metrics may fail to capture collaborative or creative contributions.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "They reliably measure every form of employee contribution."
+        },
+        {
+          "ref": "b",
+          "text": "They may overlook collaborative or creative work that resists simple measurement."
+        },
+        {
+          "ref": "c",
+          "text": "They were designed specifically to replace physical presence in the office."
+        },
+        {
+          "ref": "d",
+          "text": "They are universally accepted as fairer than attendance-based assessment."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement."
+          }
+        ]
+      }
+    },
+    "q-a-3": {
+      "slot": "q-a-3",
+      "prompt": "Complete the sentence using no more than four words from the passage: Remote environments replace physical presence with measurable ___.",
+      "justification": "The extract fits the gap grammatically and is drawn directly from paragraph b.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "outputs"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance."
+          }
+        ]
+      }
+    },
+    "q-a-4": {
+      "slot": "q-a-4",
+      "prompt": "Complete the sentence using no more than four words from the passage: Offices once served as incidental sites of ___.",
+      "justification": "The extract fits the gap grammatically and is drawn directly from paragraph c.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "cross-departmental encounter"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 5.705276898999728,
+  "body": {
+    "id": "gen-1797277142-p7lDIBBXwpp8t6x8OxFd",
+    "object": "chat.completion",
+    "created": 1797277142,
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Google",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"findings\":[{\"affected\":[\"q-a-2\",\"q-a-3\"],\"dimension\":\"competency\",\"reason\":\"Labelled R01 gist, but both require locating explicit detail, i.e. R02. The proposition in q-a-2 is stated verbatim in paragraph a and q-a-3 is contradicted by an explicit time in paragraph b; neither requires overall meaning.\"},{\"affected\":[\"q-a-4\",\"q-b-3\",\"q-b-4\"],\"dimension\":\"competency\",\"reason\":\"Labelled R05 text organization, but all three require locating an explicit detail, i.e. R02. None asks about function, order or relationship of discourse parts.\"},{\"affected\":[\"passage-a\",\"passage-b\"],\"dimension\":\"competency\",\"reason\":\"As labelled, coverage does not meet the blueprint groups: passage-a has no R03/R05/R06 item apart from the mislabelled R05 q-a-4, and passage-b has no R06 item. Relabelling the explicit-detail items to R02 would leave the R05/R06 groups uncovered.\"}],\"quality\":{\"cefr_plausible\":true,\"competency_fit\":false,\"distractors_plausible\":true,\"fair_and_accessible\":true,\"free_of_cross_item_leakage\":true,\"passages_independent\":true,\"topic_and_genre_fit\":true,\"writing_burden_appropriate\":true},\"units\":[{\"answer\":\"a\",\"evidence\":{\"anchors\":[{\"paragraph\":\"a\",\"text\":\"I am writing about Saturday\"}],\"kind\":\"text\"},\"family\":\"MULTIPLE_CHOICE\",\"question\":\"q-a-1\"},{\"answer\":\"TRUE\",\"evidence\":{\"anchors\":[{\"paragraph\":\"a\",\"text\":\"In the morning, I will go to the market with Mum\"}],\"kind\":\"text\"},\"family\":\"SENTENCE_COMPLETION\",\"question\":\"q-a-2\"},{\"answer\":\"FALSE\",\"evidence\":{\"anchors\":[{\"paragraph\":\"b\",\"text\":\"my cousin arrives at two o'clock\"}],\"kind\":\"text\"},\"family\":\"SENTENCE_COMPLETION\",\"question\":\"q-a-3\"},{\"answer\":\"football boots\",\"evidence\":{\"anchors\":[{\"paragraph\":\"b\",\"text\":\"bring your football boots\"}],\"kind\":\"text\"},\"family\":\"SHORT_ANSWER\",\"question\":\"q-a-4\"},{\"answer\":\"a\",\"evidence\":{\"anchors\":[{\"paragraph\":\"a\",\"text\":\"our neighbourhood has changed a lot this year\"}],\"kind\":\"text\"},\"family\":\"MULTIPLE_CHOICE\",\"question\":\"q-b-1\"},{\"answer\":\"a\",\"evidence\":{\"anchors\":[{\"paragraph\":\"c\",\"text\":\"I miss the old library sometimes, but the centre feels lively and welcoming\"}],\"kind\":\"text\"},\"family\":\"MULTIPLE_CHOICE\",\"question\":\"q-b-2\"},{\"answer\":\"mornings\",\"evidence\":{\"anchors\":[{\"paragraph\":\"b\",\"text\":\"runs a repair café on Saturday mornings\"}],\"kind\":\"text\"},\"family\":\"SENTENCE_COMPLETION\",\"question\":\"q-b-3\"},{\"answer\":\"walk to work\",\"evidence\":{\"anchors\":[{\"paragraph\":\"c\",\"text\":\"I walk to work when the weather is fine\"}],\"kind\":\"text\"},\"family\":\"SHORT_ANSWER\",\"question\":\"q-b-4\"}]}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "AAl7InYiOiIzIn0AiwokAGoEUL0Lb02PAcQo-GLrI6cPNu4dxazBBkkiSYPd3AXTiS5BEmMqYQoUCgxp6_J-p5tpSqwkIx8QjJivug0SMAoo6hsILwSZOh2e2UC9TXo1lTYf_bFmzn76GvlP4QqJgky-aMo9J09LCRC7k72BDBoXChCtU-Bxdi8JrFiDHZ7w25AnEK7H8gGAjtnK4bfo_XuKJxdkDYwHXPbsvsXeyYFMZ3s2dFJCC_gMAScxLCNQNlZAgLoFpfxYh9JtWDGDwujELyX0lLGk3vXA8GsP3pgihgBWIMsUgvICXKBGnF8OshOnU14Z3Jus0fpQIzit_7vhviw78yAVEqY4Vg1RH8yZG7_aNYYJB5qgpy49K077bPUX5QjWABrJ_ndo-BVwjS_NvMZsspAy6x-V_Sq9Qx4Id_T2RiigceH9xFr7C0aK_NzqeLawBv9KtLeyWeCkXO4rbmjvI8Tee3lkiSsSOMIciHbcLNqXtVSqdMFT7cGvfKCmuRtQJ8EShJq1FxDJAMEqGoUgQBN_d74Wsobk9o_mvCAY9dqlpy8vsMvLDaMDGFagp251e2i2BeKbqcE1UwXE_B4EuOU5TKaRuTKk8xYVxovV4Iwhyu8tSXf-mXA1qLOqyJ23IcTWOeQ0I5tfPc6ub80Xk-NVTu3S9JAkm-oqSGgaLF6Zohkvljogau5WEeGjOeGxMgrSzY0aFUGSkMKX7PVlYf9DPFWw-5WOW5qDkarNJYUvOnBsYAEGUDiIxIRgeBG6RLa5RUjD3FRx4ICWdukOs8gXLM9ElldKNxo2dp5D8bU8ppnNhVMV5ZihFOKbOovIkEi7m-a4cyEJKCbC3_HaShPg6TjL-sNUp-cixRL2x0B3XKIZZqlBI2haG7FoaGvvufvslq86LAiGQ2hA8l3yuRZp7iiCoZMn6lUXvuPQO1cN-0bgE5YBrqNz1XhGcDBMe1uUfypSs-7ctB-6E3Cv6ucRp39R3b6GGgqyVt-BBf31eVpavOspH0YD9Z2TbgKVBLfnPwRV2iPpmlPB3MDXgG0Z-3f2gixYWh9ukkp481dkowFyDl0rpNAzfHIzA41z1tlNmDCS9-BKbWq4iZXexrrZ3PqRLnG3UX8enxrmHgNeUpl8jQw5-IBXzUjZOZg0iVds-2jPXf6R2-lMvuKAV31Gdz0iDo6S65E8blRzYWfQtGSuQMxIobDU3CyW520_Ze5VY1y1OB4Shy-NYPhPCnYv5rtV3n5BWpQenqROw8GJAwDKgUJ7_s-Q_jb7h4djU2oUbO1c-aMDcdvRPHFoSmvs_jXwOSzXOWfYjPvM8BKnkPG7gEee8y3GElk8lps4-flCTB7YcXPlxjP3d5kuboX9uaNYY_EAm-0x7_Mjt0zZQBQ5I5G_m5mYBpljh9zMDtqBXQKJqx5XijVQB5w5jEO2tc4mMNv2d4wnT1PNYoqVvf-7-pJqwaDAnd7weA3WI4vPzGVG82_wZk0639WwvK9CLusS9TXMCLWIm10emgoWVTAYwC6ivkOeIYURXs6L0_hvQLbL-_mv2gTlGdf_KZfYzRsxXzbSbY-ccFUvxyCXEpnndhhHbcHmvJBuhFzKhXHaLFUGk3iq5dKG-5JFwux3DvrQuaUS8cSMNBwo2i0YgR8Qgf0iyptat6_r1noPuFHFxpf6BJBG3MnyAZXYAsulxBHgY6fB-gGNEVvmOSxWuh5pod3U4XnBs5SytXHGk37jQALDadzj8H6DYfPoVbaFETe8HQ84GSQk9u3nG6-fZV7Zg7BJJjPidxszsrfyP32EPCa09_CwOJtrSS5zQzz51JtUVTYznNgExgMaJ0OnFxTuSko0LIZX0jpHxZQhkQzdDh9g8zZ3Sl8u1V2RzBtu1F3iPKU5N3y8lJ3OUG-UFgVpcW8aa-21e7nIfw9qzXHnY450fCGG-E_9dWT9XtqqkT4Zmd4XsAhrtYo4AMNXr_A-dtuUnn-VahzKYsMF3vxpsTobv_1Y7MwKQ2gpFVS3mjy3mR5loU9zxJllfisl6LjgRm6KcR3DGFfjzdZJg1GynP0pQnxbsNZTOJQtwM6Qq4wCxmdUKcmHAg4sq5RRroJywlfyIVUhnYTIeDKGPN9-ETBRU-O0oYrDQYEZ48ysSW_hJ007cx2VaKMFyUvuw9q9eN7Ar9lLgNEapC5aThYvPxc3lFnbNI-vb521ZZA9Pa5293IGF7M-xrM5Kb7MwDc9vUIzFoJtUKSW4GmWfTdANnpWMUVu4xyAg0OeLCcy1sT9UlfituyMZZ2xx6G5NNOmQP2OZ1HN5r0quwj7eDGe4fJUR1yRTtvXj4NR5OB7wMSeZ4AnBtuc9Bv4yzIlfrQzEoxUUMGtI0NYCDiF9hQ7rUsYk9CZKXZJUdXCCDb9U7hyq7lPR-26gQ-U8Scx_A2NF7Mlq5lOdtmrcXtMVKtDj3fik6X-mKoNHbKrGi2JwsC7kOYcFe5P06Yuav5VnXbdQv0Pp4qGjIOA8oS5THAyxby7I6kXjx1m6s-ASkinBnRtQpjpkt8jy5h7R_Wh-Z7JvapttSZg4njILb4TRyhU-vy0TDAFsnHRBlbeE4E7PzzAmftosIbiZ62ZfF8tGKczAGXDuZXhVlSsxUDd0pVteq0VnafEEDPzoDRQI8CdBMZL7E6uTBpgPDbD3ZWICZnxDIQIrsYD6aeZP58923KNLaNdbfqqFe66kWdUQEKTsVxtPBFjfiD6ggb_3vp9_AR7QP0HWQo3TD6Ae0bhUZyf2SbW1o0eWp4q_obIufpocG9hgjL0fD0WxCY6zcZxtNuwQ_A5wqrYiOg5W0nhWmmf9GP-V8k-jBkpXqvfC9cNUO9dH7ItW1GbR7PmZqT6G-2XZ4ajPed3kstBVSCmMKlt9Kxd04YUSMKPCRWVqttdGa6jAVxi8uj-Y0vKuyq0p0OLvcqOe00zXxaHCJhl_o8nnOYCm6UFhAGfI1rJhcACq0t6oYfu-YQalbccMTF9Ap7DT2PBpzLtA5U2QZw2PYnnh2Aiwa2y7aBaW30oR1j0TJbvfVrYEqC1dnXJunxEXYZgYm6suRIABkv0WgDhw_vqr1ZdWEE1shfTRacJgZo982FnvJfwxbm4XcpW77VROCjH9dAEefpVrGyXSwIMhx93iU-CWBfvJSoqlut4G-INDLJ2sL-S3FwOuu74XMBH5g-XrgTjbmnx0UTu8A0ET3Y0oei3W7_Oak9bTV2Hd1OYFVYiEEOMOsZ2OdwprXwMAjoGbtVtxS_9_8ziRqaOr7CXIijjpCTLcC-TEs__JXhQd-K4tHGjegbmMsm7ZZaN5xFb5e8TDZiqmBJ6_PwkOS0aD5geFuaF-DgBzNo6X9TKWSUSHaohqd9fpRBec4Wf02AqeHQYPGo9nxZLVtHls3aViGvHzhRHGViJGnO8OJAbJtYxoo0bsFUyYFIlqCftMRzpMwAs3boH_Wunwz1fOvOqmCbAl_1kAOGz5ExpZ8Dcxvx8T0cz2ZsxtlSsmF6y4c5hz5veB1NQzRdyrmUG49hJbxycfLJQx7h4bU8bIUzEgF-Ggc8v_P9-yzsH2YDPQT8LQtgQ4YSOv26QwiGqRQf2BOuB73nSWVD8YKivrY1sEDo59i1I6ZV5cViiSpY2RWOnbN3HciTl63RV49CAvmoM7fcZE8MK6oJfFh4m8RFzQ9r2gqkqRFcOnVtKleAyEBSHVk4CK1OfbVUS3xfCfijUbMjJkZ54b_E1YjDXPvEEh_buQPoxMNjPVIktAmC_fh93-uwE-s4P7xZ04WW5Ui_lcJKnwHOd4TCpEV8uk1oNULl91lc8gmQQvj7iXblxBIaOX6DFyTGE8tZ7IB9t70EL5gD1MTn9eLj3ljocezeTRD01VTjn0vnXb6UdKz4FOrTvXAnMKy_0xwgNluTQC9FYfVUbkMkT-JVg62qGgGANShSnYeN1w-vI5qF7l0HfJkpdVLWftLB2k96NKfQrKp0iOAtmWtCuf92zEhHOD9h8jZSFI09jbvH4G7AWMnkkYB-Jh9JDErYY9UPn537hoL-FAnizDS8Fw1eBRMMrtJ4me5Z7kzRF6jSGMQ3fYwft7NxR1opO_4PVV7Xf8kePN1esAfpGc8t3C507HKDjnX_MyWRcV8_RbJKUfYr_k3J_PmJGdDJ_06f511E0kHjsR_ngxZRcYpCuswc7W95jHfw3Ggjo7QHvShLZCvKGUDbkoKSD4SVsVHGSeDCS-dPuRvP4ho5Qzc8H6d5RnymI1NseePCUUcFzKLievbQSXvlPed62HhgifSqOobt0bEjezlodo3pEOP62hWpj9a95-rPqSRCUHaJJ8ErRn4q88ZFj1a2zZrJ2OcHnYwCinF9btdZ_-_uITDmiuQTetfZBuBAaO2Kjc2ZsSyZtRMwoCtQKLJGmkt09KKKA4fI_3onVS0-VefII2n405b3nWUBzXnFwvDh9_4A05uri3i0rxPaHlXqMWecuGbi5zpSW6n2ABlzTU0j29EpvhiHXJDRYkfhMMGddEmr4DyczpZwPvSIxwbfL7N6-RqIyMysQivvwEspA1UvzgY1jU9pKjXYm_GYsBRC2yGs4qURlYxSFlaTn1Vn9Cu_auDXib8nvjQydpSuHUVRbTojaySDVtRvzKoW313IbpKOgyLFK2AknbtquPnhthOvsy_6jiIs4YcaV-icE5Pp-PiZ-_M9g_3E_3qCEZ9epyvLxLTfcDnAZcdtFkXYYFEsMko4KCPbzFm82Y5UgAD_9lOu-KfproUKDxVluVMbUKNiMQBZlCKEtwELNRolW6Dd2naGctcOLWwax309LhLk7ZRvznlyyqpfx4cp587Iy60V0zIJUZanzXgHiBGbPEL-Ie6NLLGY7jnuh-U9I5dauThhdiuE-gFegjmPbRojoK4ePl8dwepMADaVzZF3XvDD-3JO8zPHnoPHd5RicAjAyFgxYiCG7oeZch7AxHyvGd6zgSf-9u-Q0KurOJZmcaMn9ou1c1G1m1z_ow7fzPOtC5IvSfv2fwQfUmTRqNcJFznraFSa8S1RMg8nBo7HpXgUg_kSy4PUijRn03ss6wUAZnx0lIoNJkU9a9wJvRzmg8tRkoHmoNuvkRe0SB0yVmuqCkvSrFwZSdjexlE0VzGhMWZ5XUU_LjIRBxZytG7nTV7QzlPO3dHbC1P2DJQZOlmJGtHzd2BF49Nhlg8--5HBx584NQT6SwrMM_tBcU5AROkMKLTFNx4GzseeyBzz8qNdxR89PvwM_jLysWmI-M2TI5y4XOXEk4PiASxLCJwH98X9SKkoakclgcKAEJVTB1CV3LRsKh_7dPcmORF6Ewbw-TabM1QGfps8Hx-0du5b8GdexdKnb36F_DNVOqfr_WgSa3_dY3_m28kNWqNKCIEPkv2mrLvwTZJmvdVer09gPYcsO4Q7TOxq79FgzRSy7qjU2Hd9cVjl3RjaRhfaHwYwp8-m77PCLsOHiPxIYYsSfyi75fnAakQoEf8O4e0HJJx53KdPwYC1MLE6Hs-OJ0qFxk0vpEY4zXvTPGGuenb_ktkvc6jQEfilvkXs041MSIQ4cj96wxrbKtShBC6udgQ1y-HeNa8rVN8iGn99Ntv0I9F0CdyKd9ixeJ1V59gFUF9mX9xVn__GUFSDvwTdaJu7NjSqg0P0VKtuKSNbadONPVNIMTrbKHnxkAIIl4_l6Ktk40vLR3rxmUw.eyJlbmRwb2ludF9zbHVnIjoibWV0YS9tdXNlLWVtYmVyLTEuMS0yMDI2MTIwODpmcmVlfGdvb2dsZS12ZXJ0ZXgvZ2xvYmFsIn0",
+              "format": "google-vertex-meta-responses-v1",
+              "id": "rs_e76b3ffceb7a3ec9:rs_0",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4057,
+      "completion_tokens": 1705,
+      "total_tokens": 5762,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1070,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "raw_text": null
+}

@@ -1,0 +1,47 @@
+{
+  "configuration_version": 1,
+  "provider": "openrouter",
+  "transport": "chat_completions",
+  "requested_model": "meta/muse-ember-1.1:free",
+  "model_alias_for": null,
+  "output_mode": "strict_json_schema",
+  "max_completion_tokens": 12000,
+  "timeout_seconds": 360.0,
+  "deadline_seconds": 360.0,
+  "temperature": 0.25,
+  "top_p": null,
+  "top_k": null,
+  "frequency_penalty": null,
+  "presence_penalty": null,
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": null,
+  "request_attempted": true,
+  "wire_reasoning": {
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "request_latency_ms": 3445,
+  "http_status": 200,
+  "upstream_provider": "Google",
+  "usage": {
+    "prompt_tokens": 3754,
+    "input_tokens": 3754,
+    "completion_tokens": 3912,
+    "output_tokens": 3912,
+    "total_tokens": 7666,
+    "cached_input_tokens": 3444,
+    "uncached_input_tokens": 310,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 3013,
+    "non_reasoning_output_tokens": 899,
+    "cost": 0,
+    "provider_reported_cost": 0,
+    "cost_currency": "USD"
+  },
+  "actual_model": "meta/muse-ember-1.1:free",
+  "finish_reason": "stop",
+  "response_json_decoded": true,
+  "time_to_complete_ms": 12251
+}

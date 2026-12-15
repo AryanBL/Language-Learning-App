@@ -1,0 +1,700 @@
+[
+  {
+    "id": "158bdad8-594a-4c92-a1f4-d1889a3ff70c",
+    "language": "en",
+    "blueprint_id": "screening",
+    "status": "accepted",
+    "candidate": null,
+    "public_module": {
+      "groups": [
+        {
+          "id": "group-85eb7f57b19ce5a0a175bd8f25d21883",
+          "options": [
+            {
+              "id": "option-3e6b00bd3597e6e366108ef6d20a1bf0",
+              "text": "A new garden behind the library"
+            },
+            {
+              "id": "option-87cd669d31556a4e61ba25952b7c1e97",
+              "text": "Saturday meetings and what to bring"
+            },
+            {
+              "id": "option-108b81ad93675887b961ab3aaed46d57",
+              "text": "Hopes for a harvest market"
+            },
+            {
+              "id": "option-d7b39e922d8f37dc42b0dc0fa0311b3a",
+              "text": "A history of the empty plot"
+            },
+            {
+              "id": "option-afb02c3c859d841383430e2242b60bc4",
+              "text": "Rules for using library tools"
+            }
+          ],
+          "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "reuse_headings": true
+        }
+      ],
+      "language": "en",
+      "passages": [
+        {
+          "id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+          "genre": "personal_message",
+          "title": "The shared laundry room",
+          "topic": "shared facilities",
+          "ordinal": 1,
+          "paragraphs": [
+            {
+              "id": "para-69bc6d054cf28abc819bd158897e55c1",
+              "text": "Hi Sam, I am writing about the shared laundry room in our building. It is open from seven in the morning until nine at night. Please do not leave wet clothes in the machines, because other neighbours need them during the day."
+            },
+            {
+              "id": "para-b5577f9f822b34d701c9db237405ecf9",
+              "text": "The manager has put a new notice by the door. It says we must clean the filter after each wash and take our baskets home. Last week, someone left a basket there for two days, so the room looked untidy."
+            },
+            {
+              "id": "para-dcd7930d58bdb230b8811679db79f617",
+              "text": "Could you please wash your towels on Saturday morning? I will be at work then, so the machines will be free. Thank you for helping to keep the room clean and pleasant for everyone."
+            }
+          ],
+          "word_count": 116,
+          "target_band": "A2",
+          "reading_purpose": "correspondence"
+        },
+        {
+          "id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "genre": "email",
+          "title": "A community garden project",
+          "topic": "community activities",
+          "ordinal": 2,
+          "paragraphs": [
+            {
+              "id": "para-5a2883a3c08d40c220c3065cb80a4d17",
+              "text": "Dear neighbours, I am pleased to tell you that our community garden project will start next month in the empty plot behind the library. Volunteers have already prepared the soil, ordered seeds, and painted a small sign for the entrance. This shared space will give local families a place to grow vegetables and meet each other."
+            },
+            {
+              "id": "para-91bd4dbf64c8e44d02713ffc08215bf6",
+              "text": "We will meet every Saturday morning to plant and water the beds. Beginners are welcome, because experienced gardeners will show them how to use the tools safely. Please bring gloves and a bottle of water, and wear old shoes that can get muddy in wet weather."
+            },
+            {
+              "id": "para-b19d780bf5c85b1e8d270a3afb60e16d",
+              "text": "If the first planting goes well, we hope to hold a small market in autumn and share the harvest with the food bank. Several shops have offered baskets and compost, so costs should stay low. I hope many of you will join us and help turn this empty plot into a lively place for everyone."
+            }
+          ],
+          "word_count": 157,
+          "target_band": "B1",
+          "reading_purpose": "correspondence"
+        }
+      ],
+      "target_band": null,
+      "blueprint_id": "screening",
+      "scoring_units": [
+        {
+          "id": "unit-529cfa435fd00eca52035864608493c2",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What is the main purpose of this message?",
+          "response": {
+            "options": [
+              {
+                "id": "option-2849ddbc7b31d131d8ae613992b12a97",
+                "text": "To explain the rules for using the shared laundry room"
+              },
+              {
+                "id": "option-ecacb9f28d28ef7f1c06410666196e86",
+                "text": "To ask Sam to repair the washing machines"
+              },
+              {
+                "id": "option-5c00bea00eeab86df00112d2636b3578",
+                "text": "To invite Sam to a meeting with the manager"
+              },
+              {
+                "id": "option-191ae953b27c8779ad8f3cc776c8ad14",
+                "text": "To complain about neighbours using the room at night"
+              }
+            ]
+          },
+          "competency": "R01",
+          "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-9f676b4914f34d654e07d33e97ddbf7b",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "prompt": "The shared laundry room is open all night.",
+          "response": {
+            "options": [
+              {
+                "id": "TRUE",
+                "text": "True"
+              },
+              {
+                "id": "FALSE",
+                "text": "False"
+              },
+              {
+                "id": "NOT_GIVEN",
+                "text": "Not given"
+              }
+            ]
+          },
+          "competency": "R02",
+          "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-a5e34e663eac762e0f0af42f8a58018f",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "After each wash, residents must clean ___.",
+          "response": {
+            "max_words": 2
+          },
+          "competency": "R02",
+          "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-d4a9e6866d897dd9fd36982333a81824",
+          "family": "REFERENCE_IDENTIFICATION",
+          "prompt": "What does 'them' refer to in paragraph a?",
+          "response": {
+            "options": [
+              {
+                "id": "option-e04988e3af76f4f1bbe1255665c4a196",
+                "text": "the machines"
+              },
+              {
+                "id": "option-95a3ba6050205245efddbdd07d88410a",
+                "text": "wet clothes"
+              },
+              {
+                "id": "option-2f80dc70a93fcd628ca280d8c91bb257",
+                "text": "other neighbours"
+              },
+              {
+                "id": "option-b482f2d59860556f84f9006bff5b0ccc",
+                "text": "the shared laundry room"
+              }
+            ],
+            "expression": {
+              "id": "expression-9431c5bb6678c87489ff41f74087d4cc",
+              "end": 209,
+              "text": "them",
+              "start": 205,
+              "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+              "paragraph_id": "para-69bc6d054cf28abc819bd158897e55c1"
+            }
+          },
+          "competency": "R06",
+          "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+          "target_band": "A2"
+        },
+        {
+          "id": "unit-5e62abee32791b4661b7071808ca408b",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What is the main purpose of this email?",
+          "response": {
+            "options": [
+              {
+                "id": "option-855b6778f3fd5f5ec7eef75633481293",
+                "text": "To announce a new community garden and invite neighbours to join"
+              },
+              {
+                "id": "option-82f902732f2e038b5db3978a524e7a9d",
+                "text": "To ask neighbours to pay for seeds and tools"
+              },
+              {
+                "id": "option-52ae59feb31b2c4199b3a93fb0345eba",
+                "text": "To report on a market held last autumn"
+              },
+              {
+                "id": "option-20aeadbc7f3f7aaf004a2a7b5c7e61b6",
+                "text": "To explain why the library plot will stay empty"
+              }
+            ]
+          },
+          "competency": "R01",
+          "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-e98b9bb51191a373ee3697ca983f4d73",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What can be inferred about beginners from paragraph b?",
+          "response": {
+            "options": [
+              {
+                "id": "option-ae733b4e3eb4d85dc75c566a1febfa6a",
+                "text": "Only experienced gardeners may attend the Saturday meetings"
+              },
+              {
+                "id": "option-6b59bf579f38879e0de0b3ed63907422",
+                "text": "People with no gardening experience can take part and learn"
+              },
+              {
+                "id": "option-e6b94b11eb671b3ee7cd1d81051d0670",
+                "text": "Beginners must bring their own tools from home"
+              },
+              {
+                "id": "option-21a6f44b1d50efbbc1513fc0200997ff",
+                "text": "The Saturday meetings are only for local families with children"
+              }
+            ]
+          },
+          "competency": "R04",
+          "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-2df050488c54a5045fbddc31c1b7a78b",
+          "family": "MATCHING_HEADINGS",
+          "prompt": "Which heading best describes paragraph b?",
+          "response": {
+            "group_id": "group-85eb7f57b19ce5a0a175bd8f25d21883",
+            "paragraph_id": "para-91bd4dbf64c8e44d02713ffc08215bf6"
+          },
+          "competency": "R05",
+          "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "target_band": "B1"
+        },
+        {
+          "id": "unit-f86276c6e755351e28a83830fbf5b441",
+          "family": "SENTENCE_COMPLETION",
+          "prompt": "Volunteers have already prepared ___.",
+          "response": {
+            "max_words": 3
+          },
+          "competency": "R02",
+          "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+          "target_band": "B1"
+        }
+      ],
+      "blueprint_version": "1.0.0"
+    },
+    "blind_review": {
+      "units": [
+        {
+          "answer": "option-2849ddbc7b31d131d8ae613992b12a97",
+          "unit_id": "unit-529cfa435fd00eca52035864608493c2",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-34a5ed93bfdb731478dcbc8aa0a5f929",
+                "end": 120,
+                "text": "we must clean the filter after each wash and take our baskets home",
+                "start": 54,
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-b5577f9f822b34d701c9db237405ecf9"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "FALSE",
+          "unit_id": "unit-9f676b4914f34d654e07d33e97ddbf7b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-1fb7043dec342bd52f07c64be65745d5",
+                "end": 124,
+                "text": "It is open from seven in the morning until nine at night",
+                "start": 68,
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-69bc6d054cf28abc819bd158897e55c1"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "the filter",
+          "unit_id": "unit-a5e34e663eac762e0f0af42f8a58018f",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-e69a2c13cbdc18ed04bdebe02befe5da",
+                "end": 94,
+                "text": "clean the filter after each wash",
+                "start": 62,
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-b5577f9f822b34d701c9db237405ecf9"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-e04988e3af76f4f1bbe1255665c4a196",
+          "unit_id": "unit-d4a9e6866d897dd9fd36982333a81824",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-9431c5bb6678c87489ff41f74087d4cc",
+                "end": 209,
+                "text": "them",
+                "start": 205,
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-69bc6d054cf28abc819bd158897e55c1"
+              },
+              {
+                "id": "option-e04988e3af76f4f1bbe1255665c4a196",
+                "end": 173,
+                "text": "the machines",
+                "start": 161,
+                "passage_id": "passage-87a28fd1f0300d616c8f477e11e18a43",
+                "paragraph_id": "para-69bc6d054cf28abc819bd158897e55c1"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-855b6778f3fd5f5ec7eef75633481293",
+          "unit_id": "unit-5e62abee32791b4661b7071808ca408b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-02ae6c08c0eb61c56cf0ac280c5290ce",
+                "end": 134,
+                "text": "I am pleased to tell you that our community garden project will start next month in the empty plot behind the library",
+                "start": 17,
+                "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+                "paragraph_id": "para-5a2883a3c08d40c220c3065cb80a4d17"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-6b59bf579f38879e0de0b3ed63907422",
+          "unit_id": "unit-e98b9bb51191a373ee3697ca983f4d73",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-65f2521250cf4b5c082f44608dc0836e",
+                "end": 160,
+                "text": "Beginners are welcome, because experienced gardeners will show them how to use the tools safely",
+                "start": 65,
+                "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+                "paragraph_id": "para-91bd4dbf64c8e44d02713ffc08215bf6"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-87cd669d31556a4e61ba25952b7c1e97",
+          "unit_id": "unit-2df050488c54a5045fbddc31c1b7a78b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-9c0ee1ac444b08eac9e1414142cd4e48",
+                "end": 63,
+                "text": "We will meet every Saturday morning to plant and water the beds",
+                "start": 0,
+                "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+                "paragraph_id": "para-91bd4dbf64c8e44d02713ffc08215bf6"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "the soil",
+          "unit_id": "unit-f86276c6e755351e28a83830fbf5b441",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-ad9175b8761f9b8299de46ae8d464f71",
+                "end": 177,
+                "text": "prepared the soil",
+                "start": 160,
+                "passage_id": "passage-025df777ae5b2b10793b81fd09dff45a",
+                "paragraph_id": "para-5a2883a3c08d40c220c3065cb80a4d17"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        }
+      ],
+      "quality": {
+        "cefr_plausible": true,
+        "competency_fit": true,
+        "fair_and_accessible": true,
+        "topic_and_genre_fit": true,
+        "passages_independent": true,
+        "distractors_plausible": true,
+        "free_of_cross_item_leakage": true,
+        "writing_burden_appropriate": true
+      },
+      "findings": [],
+      "contract_id": "reading-module-review",
+      "contract_version": "1.0.0"
+    },
+    "duplicate_checks": {
+      "clusters": [],
+      "module_hash": "55173b935b63b1b7e3a6c79f86ba9306729d8cec1db59bcaed830d9634cde143",
+      "passage_hashes": [
+        "cfc4169fa1eb4cc130620bcfc7810242f10f514575e70c0f24ad132c96166cc5",
+        "5a655dc9d63178cff493d562430d0fce1fc16fc57d1519917b2ea442782d25a0"
+      ],
+      "semantic_status": "unavailable",
+      "compared_modules": 0
+    },
+    "provenance": {
+      "calls": [
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 3770,
+            "total_tokens": 7890,
+            "cost_currency": "USD",
+            "output_tokens": 4120,
+            "prompt_tokens": 3770,
+            "reasoning_tokens": 2644,
+            "completion_tokens": 4120,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3444,
+            "uncached_input_tokens": 326,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1476
+          },
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "latency_ms": 11502,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "9d51966836dfc4b6ec83cf721144ea62d4765f9ea690b3d27566ae4d2763441f",
+          "temperature": 0.25,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+            "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3584,
+          "time_to_complete_ms": 11499,
+          "configuration_version": 1,
+          "max_completion_tokens": 12000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        },
+        {
+          "model": "meta/muse-ember-1.1:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4260,
+            "total_tokens": 5695,
+            "cost_currency": "USD",
+            "output_tokens": 1435,
+            "prompt_tokens": 4260,
+            "reasoning_tokens": 941,
+            "completion_tokens": 1435,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3060,
+            "uncached_input_tokens": 1200,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 494
+          },
+          "outcome": "returned",
+          "provider": "openrouter",
+          "thinking": true,
+          "operation": "review",
+          "transport": "chat_completions",
+          "latency_ms": 5554,
+          "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "strict_json_schema",
+          "retry_count": 0,
+          "source_hash": "9b4d7f958faec9dc55dd1869caec99fa6d9445b17533908285207c7046922f71",
+          "temperature": 0.2,
+          "actual_model": "meta/muse-ember-1.1:free",
+          "finish_reason": "stop",
+          "skill_version": "1.1.0",
+          "blueprint_hash": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "low"
+            }
+          },
+          "model_alias_for": null,
+          "requested_model": "meta/muse-ember-1.1:free",
+          "source_manifest": {
+            "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+            "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+            "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+            "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+            "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+            "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+            "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+            "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 360.0,
+          "contract_version": "1.0.0",
+          "deadline_seconds": 360.0,
+          "presence_penalty": null,
+          "reasoning_effort": "low",
+          "blueprint_version": "1.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "request_attempted": true,
+          "upstream_provider": "Google",
+          "competency_version": "1.0.0",
+          "request_latency_ms": 3482,
+          "time_to_complete_ms": 5552,
+          "configuration_version": 1,
+          "max_completion_tokens": 50000,
+          "response_json_decoded": true,
+          "draft_contract_version": "1.0.0"
+        }
+      ],
+      "stages": {
+        "review": "passed",
+        "assembly": "passed",
+        "review_draft": "passed",
+        "generate_draft": "passed",
+        "bank_acceptance": "passed",
+        "duplicate_check": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      },
+      "fixture": false,
+      "outcome": "accepted",
+      "trace_id": "2de3fe75-b9d4-4336-938f-2b7802816d93",
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 8030,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 13585,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 5555,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 3585,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 2,
+        "cached_input_tokens": {
+          "sum": 6504,
+          "observations": 2
+        },
+        "validation_failures": 0,
+        "uncached_input_tokens": {
+          "sum": 1526,
+          "observations": 2
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 2
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1970,
+          "observations": 2
+        }
+      },
+      "routing_policy": "reading-routing-2",
+      "scoring_policy": "reading-objective-1",
+      "competency_groups": [],
+      "trace_time_to_complete_ms": 17247
+    }
+  }
+]

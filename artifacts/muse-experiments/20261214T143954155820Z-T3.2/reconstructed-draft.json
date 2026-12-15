@@ -1,0 +1,307 @@
+{
+  "passages": [
+    {
+      "title": null,
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "On Saturday, Maya meets her friend Leo at the park at ten o'clock. She brings a ball for a game. Leo arrives late because his bus is slow, but he is happy to see her."
+        },
+        {
+          "ref": "b",
+          "text": "Maya and Leo play in the grass and then sit under a tree. Maya opens her bag and shares sandwiches. Leo says the sandwiches are delicious. After lunch, they walk to the lake and watch the ducks."
+        },
+        {
+          "ref": "c",
+          "text": "At four o'clock, Maya must go home. Leo waves and says, 'See you next week!' Maya smiles and walks to the gate with her bag."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": null,
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to Greenfield Library. The library is open from nine to six every day. Please show your card at the desk when you come in."
+        },
+        {
+          "ref": "b",
+          "text": "On the first floor, you can read books and use computers. On the second floor, there is a quiet room for study. Children can play in the garden behind the building."
+        },
+        {
+          "ref": "c",
+          "text": "Please do not eat in the reading rooms. You can drink water in the garden. Ask a worker if you need help. Thank you and enjoy your visit."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Where do Maya and Leo meet on Saturday?",
+      "justification": "R02 explicit detail: the meeting place is stated directly in the opening sentence.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "At the park"
+        },
+        {
+          "ref": "b",
+          "text": "At the lake"
+        },
+        {
+          "ref": "c",
+          "text": "At the gate"
+        },
+        {
+          "ref": "d",
+          "text": "At the bus stop"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Maya meets her friend Leo at the park at ten o'clock."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "Leo arrives late because his bus is ____.",
+      "justification": "R03 vocabulary in context: the reason for being late is given by the word describing the bus in the passage.",
+      "answer": [
+        "slow"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Leo arrives late because his bus is slow"
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is this passage mainly about?",
+      "justification": "R01 gist: the whole narrative describes Maya and Leo meeting and spending the day together in the park.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Maya travelling alone on a slow bus"
+        },
+        {
+          "ref": "b",
+          "text": "Maya and Leo meeting and spending a day in the park"
+        },
+        {
+          "ref": "c",
+          "text": "Leo learning to watch ducks at a lake"
+        },
+        {
+          "ref": "d",
+          "text": "Maya buying sandwiches for a picnic"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Maya meets her friend Leo at the park at ten o'clock."
+          },
+          {
+            "paragraph": "b",
+            "text": "Maya and Leo play in the grass and then sit under a tree."
+          },
+          {
+            "paragraph": "c",
+            "text": "Maya smiles and walks to the gate with her bag."
+          }
+        ]
+      },
+      "slot": "q-a-3",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What does 'they' refer to in paragraph b?",
+      "justification": "R06 reference and cohesion: 'they' has the nearby clear antecedent Maya and Leo in the same paragraph.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Maya and Leo"
+        },
+        {
+          "ref": "b",
+          "text": "the ducks"
+        },
+        {
+          "ref": "c",
+          "text": "Maya and the ducks"
+        },
+        {
+          "ref": "d",
+          "text": "Leo and the ducks"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "b",
+        "text": "they"
+      },
+      "referent": {
+        "paragraph": "b",
+        "text": "Maya and Leo"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "b",
+          "text": "Maya and Leo play in the grass and then sit under a tree."
+        }
+      ],
+      "slot": "q-a-4",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "The library is open from nine to ____.",
+      "justification": "R03 vocabulary in context: the closing time is completed by the time word given in the opening information.",
+      "answer": [
+        "six"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The library is open from nine to six every day."
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is this notice mainly about?",
+      "justification": "R01 gist: the notice as a whole gives opening times and guidance for visitors to the library.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "How to borrow books from a library"
+        },
+        {
+          "ref": "b",
+          "text": "Information for visitors to Greenfield Library"
+        },
+        {
+          "ref": "c",
+          "text": "Rules for children playing in a garden"
+        },
+        {
+          "ref": "d",
+          "text": "How to use computers on the first floor"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to Greenfield Library."
+          },
+          {
+            "paragraph": "a",
+            "text": "The library is open from nine to six every day."
+          },
+          {
+            "paragraph": "c",
+            "text": "Thank you and enjoy your visit."
+          }
+        ]
+      },
+      "slot": "q-b-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What does 'the building' refer to in paragraph b?",
+      "justification": "R06 reference and cohesion: 'the building' refers to the named place introduced at the start of the notice.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "the garden"
+        },
+        {
+          "ref": "b",
+          "text": "the desk"
+        },
+        {
+          "ref": "c",
+          "text": "Greenfield Library"
+        },
+        {
+          "ref": "d",
+          "text": "a quiet room"
+        }
+      ],
+      "answer": "c",
+      "expression": {
+        "paragraph": "b",
+        "text": "the building"
+      },
+      "referent": {
+        "paragraph": "a",
+        "text": "Greenfield Library"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "a",
+          "text": "Welcome to Greenfield Library."
+        }
+      ],
+      "slot": "q-b-3",
+      "family": "REFERENCE_IDENTIFICATION"
+    },
+    {
+      "prompt": "Please do not eat in the reading ____.",
+      "justification": "R03 vocabulary in context: the prohibited place is completed by the room word used in the rule in the passage.",
+      "answer": [
+        "rooms"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Please do not eat in the reading rooms."
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Two independent A1 passages of 96 and 84 words use high-frequency words and short explicit sentences. Passage A is a short narrative about meeting arrangements for leisure; passage B is a notice orienting visitors to a familiar place. Items cover explicit detail, gist, vocabulary in context through bounded one-word completions, and nearby reference, with exact text evidence for each key."
+}

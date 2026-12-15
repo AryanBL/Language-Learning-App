@@ -1,0 +1,185 @@
+{
+  "findings": [
+    {
+      "affected": [
+        "q-a-3"
+      ],
+      "dimension": "competency",
+      "reason": "A reference statement is presented as TRUE_FALSE_NOT_GIVEN rather than REFERENCE_IDENTIFICATION; the task itself is solvable as TRUE."
+    },
+    {
+      "affected": [
+        "q-a-4"
+      ],
+      "dimension": "clarity",
+      "reason": "The gap admits several passage-supported completions within four words, including 'turn off lights', 'hear the time', and 'add items to a shopping list'; the frozen key would need all defensible variants or a narrower prompt. The declared R06 also does not match this explicit-detail extraction, which is R02."
+    },
+    {
+      "affected": [
+        "q-b-2"
+      ],
+      "dimension": "clarity",
+      "reason": "The change in the narrator's view is inferable from paragraphs a, c and d, but is not stated directly; wording such as 'view of the hall' is broad and could be interpreted narrowly."
+    },
+    {
+      "affected": [
+        "q-b-3"
+      ],
+      "dimension": "competency",
+      "reason": "Locating the described silence is explicit detail, R02, not author attitude/stance, R07."
+    },
+    {
+      "affected": [
+        "q-b-4"
+      ],
+      "dimension": "competency",
+      "reason": "Resolving 'they' is reference/cohesion, R06, not argument, R08."
+    }
+  ],
+  "quality": {
+    "cefr_plausible": true,
+    "competency_fit": false,
+    "distractors_plausible": true,
+    "fair_and_accessible": true,
+    "free_of_cross_item_leakage": true,
+    "passages_independent": true,
+    "topic_and_genre_fit": true,
+    "writing_burden_appropriate": true
+  },
+  "units": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "technology works best when people decide its place deliberately rather than letting every new feature become a habit"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "The calendar sent a warning the evening before, and each person could see the plan without repeated phone calls."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "question": "q-a-2"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "voice assistants in the home"
+            },
+            {
+              "paragraph": "c",
+              "text": "They can help a person with limited mobility"
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-a-3"
+    },
+    {
+      "answer": "turn off lights",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "turn off lights, hear the time or add items to a shopping list without crossing the room"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "question": "q-a-4"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "I had come mainly to support my neighbour, not to speak."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-1"
+    },
+    {
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "I had come mainly to support my neighbour, not to speak."
+            },
+            {
+              "paragraph": "c",
+              "text": "I realised that my own memories were not grand events but ordinary afternoons"
+            },
+            {
+              "paragraph": "d",
+              "text": "I felt less certain about the future than hopeful about our decision."
+            }
+          ],
+          "kind": "text"
+        }
+      },
+      "question": "q-b-2"
+    },
+    {
+      "answer": "respectful rather than empty",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "a silence that felt respectful rather than empty"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "question": "q-b-3"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "they"
+          },
+          {
+            "paragraph": "b",
+            "text": "the people in the hall"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "question": "q-b-4"
+    }
+  ]
+}

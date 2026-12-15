@@ -1,0 +1,245 @@
+{
+  "passages": [
+    {
+      "title": "Riverside Library: Summer Arrangements",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays. The library will close at 6 p.m. as usual. On Saturdays, opening hours stay the same, from 10 a.m. to 4 p.m. The Sunday opening will stop during June and July."
+        },
+        {
+          "ref": "b",
+          "text": "Members can return books in the box by the front door at any time. Please keep food and drinks outside the reading room. Children under twelve must stay with an adult. If you need help, ask at the desk near the entrance."
+        },
+        {
+          "ref": "c",
+          "text": "Thank you for helping us keep the library clean and quiet for everyone."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-a"
+    },
+    {
+      "title": "New Tool Shed Opens at Maple Street Garden",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Maple Street Community Garden opened its new tool shed on Saturday, and more than forty neighbours came to see it. The shed was built by local volunteers using wood from the old school fence. Garden leader Priya Shah said the shed will keep tools dry and safe, so members will not need to carry them home each week."
+        },
+        {
+          "ref": "b",
+          "text": "The garden also announced a Saturday morning club for children aged six to twelve. The club will meet beside the vegetable beds to plant seeds, water young plants, and learn about insects. Organisers hope the club will help children understand where food comes from and encourage families to spend more time outdoors together."
+        },
+        {
+          "ref": "c",
+          "text": "Some residents asked for longer opening hours in summer, but the committee said it must first find more volunteers to lock up at night. A meeting on Thursday will discuss the request and plan the autumn harvest festival. Anyone who wants to help can sign up at the community centre desk before Friday."
+        }
+      ],
+      "heading_groups": [],
+      "slot": "passage-b"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "R01 gist: the notice as a whole informs readers about changed library arrangements.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To tell readers about new library opening arrangements"
+        },
+        {
+          "ref": "b",
+          "text": "To advertise new books for members"
+        },
+        {
+          "ref": "c",
+          "text": "To invite readers to a library event"
+        },
+        {
+          "ref": "d",
+          "text": "To explain how to join the library"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "From Monday 3 June, the Riverside Library will open at 9 a.m. instead of 10 a.m. on weekdays."
+          }
+        ]
+      },
+      "slot": "q-a-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "What will happen on Saturdays from Monday 3 June?",
+      "justification": "R01 overall meaning of the arrangements: Saturday hours are presented as unchanged within the overall notice.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The library will open at 9 a.m."
+        },
+        {
+          "ref": "b",
+          "text": "The library will stay closed all day"
+        },
+        {
+          "ref": "c",
+          "text": "Opening hours will stay the same"
+        },
+        {
+          "ref": "d",
+          "text": "The library will close at 6 p.m."
+        }
+      ],
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "On Saturdays, opening hours stay the same, from 10 a.m. to 4 p.m."
+          }
+        ]
+      },
+      "slot": "q-a-2",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The library will open on Sundays in June.",
+      "justification": "The passage states the Sunday opening will stop during June, contradicting the statement.",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "The Sunday opening will stop during June and July."
+            }
+          ]
+        }
+      },
+      "slot": "q-a-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Members can return books in the ____ by the front door.",
+      "justification": "R03 vocabulary in context: the surrounding phrase identifies the container by the front door.",
+      "answer": [
+        "box"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "in the box by the front door"
+          }
+        ]
+      },
+      "slot": "q-a-4",
+      "family": "SENTENCE_COMPLETION"
+    },
+    {
+      "prompt": "What is the main news in this article?",
+      "justification": "R01 gist: the article as a whole reports garden developments, centred on the new shed and related announcements.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "A garden tool shed has opened and new activities are planned"
+        },
+        {
+          "ref": "b",
+          "text": "The community garden will close for the summer"
+        },
+        {
+          "ref": "c",
+          "text": "Local volunteers have stopped helping the garden"
+        },
+        {
+          "ref": "d",
+          "text": "A new school will be built on the garden site"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The Maple Street Community Garden opened its new tool shed on Saturday"
+          }
+        ]
+      },
+      "slot": "q-b-1",
+      "family": "MULTIPLE_CHOICE"
+    },
+    {
+      "prompt": "The tool shed was built using wood from the old school fence.",
+      "justification": "R01 explicit detail supporting the statement is stated directly in the passage.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "built by local volunteers using wood from the old school fence"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-2",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "Before the shed opened, members had to carry the tools home each week.",
+      "justification": "R04 inference: saying members will not need to carry tools home each week implies this was previously necessary.",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "members will not need to carry them home each week"
+            }
+          ]
+        }
+      },
+      "slot": "q-b-3",
+      "family": "TRUE_FALSE_NOT_GIVEN"
+    },
+    {
+      "prompt": "The meeting on Thursday will discuss the request and plan the ____.",
+      "justification": "R05 text organization: the final paragraph moves from the request for longer hours to the meeting agenda, including the festival plan.",
+      "answer": [
+        "autumn harvest festival"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "plan the autumn harvest festival"
+          }
+        ]
+      },
+      "slot": "q-b-4",
+      "family": "SENTENCE_COMPLETION"
+    }
+  ],
+  "rationale": "Passage A is an A2 service notice on daily arrangements with gist multiple-choice, a false statement about Sunday opening, and a one-word sentence completion. Passage B is a B1 community news article on community activities with gist multiple-choice, true statements including a warranted inference, and a three-word sentence completion. All evidence excerpts occur exactly once in their named paragraphs and word counts are within blueprint ranges."
+}

@@ -1,0 +1,22 @@
+{
+  "configuration_version": 1,
+  "provider": "custom",
+  "transport": "chat_completions",
+  "requested_model": "kilo-auto/free",
+  "model_alias_for": null,
+  "output_mode": "prompt_json",
+  "max_completion_tokens": 12000,
+  "timeout_seconds": 360.0,
+  "deadline_seconds": 360.0,
+  "temperature": 0.25,
+  "top_p": null,
+  "top_k": null,
+  "frequency_penalty": null,
+  "presence_penalty": null,
+  "thinking": null,
+  "reasoning_effort": null,
+  "thinking_budget": null,
+  "request_attempted": true,
+  "wire_reasoning": {},
+  "time_to_complete_ms": 146097
+}

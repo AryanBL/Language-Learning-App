@@ -1,0 +1,1449 @@
+{
+  "attempt_id": "e354c024-662e-4141-9b32-9c3cea35db96",
+  "state": "complete",
+  "stage": 5,
+  "blueprint": null,
+  "reason": null,
+  "language": "fr",
+  "configuration": {
+    "language": "fr",
+    "blueprints": {
+      "A1": {
+        "definition": {
+          "id": "A1",
+          "version": "1.0.0",
+          "target_band": "A1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A1",
+              "count": 2,
+              "words": {
+                "max": 110,
+                "min": 60,
+                "target": 85
+              },
+              "complexity": "High-frequency words, concrete events, short clauses and explicit links. Any reference has a nearby, clear antecedent.",
+              "allowed_topics": [
+                "daily routines",
+                "meeting arrangements",
+                "familiar places"
+              ],
+              "genre_purposes": {
+                "notice": "orientation",
+                "short_narrative": "leisure",
+                "personal_message": "correspondence",
+                "simple_directions": "instructions"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 2,
+                "SENTENCE_COMPLETION": 2
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01"
+            ],
+            [
+              "R02"
+            ],
+            [
+              "R03"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "f5e030afed0ff425c3af2efe4c7da83f33c082d64e0df60bd74b36c33475a1e5",
+          "review": "567f2313e5e39059752371695095391d83e8f3dca013ec7578efa762f80f44c9",
+          "generate": "57e23ae67324f926c514f3259ea4b9c52d3434c36e843b21d67e91f5246510f7"
+        }
+      },
+      "A2": {
+        "definition": {
+          "id": "A2",
+          "version": "1.0.0",
+          "target_band": "A2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A2",
+              "count": 2,
+              "words": {
+                "max": 180,
+                "min": 100,
+                "target": 140
+              },
+              "complexity": "Familiar concrete settings, common time and cause markers, short connected paragraphs and simple cohesion.",
+              "allowed_topics": [
+                "community facilities",
+                "everyday activities",
+                "appointments and plans"
+              ],
+              "genre_purposes": {
+                "service_notice": "orientation",
+                "practical_guide": "instructions",
+                "short_narrative": "leisure",
+                "personal_message": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01"
+            ],
+            [
+              "R02"
+            ],
+            [
+              "R03"
+            ],
+            [
+              "R05",
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "1cc6a0ac28457caf7b62457fb8444fbc6d4be33dde30c42620b941fc6e2ba8fc",
+          "review": "cbfaad6dd5f4769ed3da30291d6599c2a3f9b9aa0c8cfc5b8510f130ac51093a",
+          "generate": "fdecee3cd7d120c7acbc74d7e81c0813b3dcebabad65fabe9950ce06c4b0e559"
+        }
+      },
+      "B1": {
+        "definition": {
+          "id": "B1",
+          "version": "1.0.0",
+          "target_band": "B1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "B1",
+              "count": 2,
+              "words": {
+                "max": 300,
+                "min": 180,
+                "target": 230
+              },
+              "complexity": "Connected paragraphs and some subordination. Let readers infer a consequence or motive from a few clear clues and follow simple discourse shifts.",
+              "allowed_topics": [
+                "shared spaces",
+                "community projects",
+                "everyday problem solving"
+              ],
+              "genre_purposes": {
+                "email": "correspondence",
+                "public_guide": "instructions",
+                "community_news": "information_and_argument",
+                "short_narrative": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R01",
+              "R02"
+            ],
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "242c285d56574044331e1fbceac459550fb97a57324f2f64acac87f73d25ad68",
+          "review": "a7a8e0f26db5f430cd9b571cdb77125254dd8fa875dff70ae2885158b866bcd2",
+          "generate": "1584f8acbb6f6edc71316f19d82e40211a4a2cb95f1941554adb2703be005b95"
+        }
+      },
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "1.0.0",
+          "target_band": "B2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "B2",
+              "count": 2,
+              "words": {
+                "max": 400,
+                "min": 250,
+                "target": 320
+              },
+              "complexity": "Varied syntax, a mix of explicit and implicit relations, qualified claims and contrasting viewpoints. Define unfamiliar concepts in context.",
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "genre_purposes": {
+                "feature_article": "information_and_argument",
+                "opinion_article": "information_and_argument",
+                "reflective_narrative": "leisure",
+                "formal_correspondence": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "24753fe0a75f5f88aea02d179fcdc509fa05e01819f1b0fe2d50bba88c6803d5",
+          "review": "663c12d76cb75a672387db326decf4f7f1647423d2e0fb18823e1d4c1723e8f6",
+          "generate": "d3688ab5d8781a5d0847a358ac75300ada23c032e3a3878785b7a79c2e90625a"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "1.0.0",
+          "target_band": "C1",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "C1",
+              "count": 2,
+              "words": {
+                "max": 520,
+                "min": 320,
+                "target": 410
+              },
+              "complexity": "Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions.",
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "genre_purposes": {
+                "criticism": "information_and_argument",
+                "literary_sketch": "leisure",
+                "analytical_essay": "information_and_argument",
+                "formal_correspondence": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "2bedeaaad396d341c8aa27ad4807bf925ed97452b38c18024d738a5cca0e254e",
+          "review": "b2b75db85a05c2215cfe4ea5314f7c91ef965ae3f2e13fc7409126e49512b116",
+          "generate": "0c2cc78bcb85c2bc660bf7bfb3716705e8fb4f18511c82144d5d54b861567bd2"
+        }
+      },
+      "C2": {
+        "definition": {
+          "id": "C2",
+          "version": "1.0.0",
+          "target_band": "C2",
+          "intended_use": "full module",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "C2",
+              "count": 2,
+              "words": {
+                "max": 600,
+                "min": 380,
+                "target": 480
+              },
+              "complexity": "Dense, layered discourse with shifts in register or perspective and subtle rhetorical effects. Use abstraction, ambiguity of tone and distant evidence while keeping the keyed reading uniquely defensible.",
+              "allowed_topics": [
+                "memory and interpretation",
+                "public narratives",
+                "design and social values"
+              ],
+              "genre_purposes": {
+                "literary_essay": "leisure",
+                "critical_review": "information_and_argument",
+                "analytical_essay": "information_and_argument",
+                "satirical_sketch": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 2,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 2,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 2
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05",
+              "R06"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "e911401d585191aade80d09edfa7a1b6a8f8fed1443d4f8b04a930a900761fa2",
+          "review": "e06810dc4f83b60680e47921d9466c5b8fe7efb88d17a24ab096692b498248e7",
+          "generate": "ab5cbfba788c2737c65f01d54019516d2c4acca2f4353734ad849193d3bb0f4e"
+        }
+      },
+      "screening": {
+        "definition": {
+          "id": "screening",
+          "version": "1.0.0",
+          "target_band": null,
+          "intended_use": "routing evidence only",
+          "passage_count": 2,
+          "passage_specs": [
+            {
+              "band": "A2",
+              "count": 1,
+              "words": {
+                "max": 120,
+                "min": 80,
+                "target": 100
+              },
+              "complexity": "Concrete facts, familiar connected sentences and a simple reference or discourse link.",
+              "allowed_topics": [
+                "daily arrangements",
+                "shared facilities"
+              ],
+              "genre_purposes": {
+                "service_notice": "orientation",
+                "practical_guide": "instructions",
+                "personal_message": "correspondence"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 2,
+                "SENTENCE_COMPLETION": 2
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 1,
+                "MULTIPLE_CHOICE": 2,
+                "SENTENCE_COMPLETION": 1,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            },
+            {
+              "band": "B1",
+              "count": 1,
+              "words": {
+                "max": 175,
+                "min": 130,
+                "target": 155
+              },
+              "complexity": "Short coherent discourse with a supported local inference and basic paragraph connections.",
+              "allowed_topics": [
+                "community activities",
+                "everyday changes"
+              ],
+              "genre_purposes": {
+                "email": "correspondence",
+                "community_news": "information_and_argument",
+                "short_narrative": "leisure"
+              },
+              "allowed_competencies": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06"
+              ],
+              "extractive_max_words": {
+                "SHORT_ANSWER": 3,
+                "SENTENCE_COMPLETION": 3
+              },
+              "scoring_units_per_passage": 4,
+              "extractive_units_per_passage": {
+                "max": 2,
+                "min": 1
+              },
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 1,
+                "MULTIPLE_CHOICE": 2,
+                "MATCHING_HEADINGS": 2,
+                "SENTENCE_COMPLETION": 1,
+                "TRUE_FALSE_NOT_GIVEN": 2,
+                "REFERENCE_IDENTIFICATION": 1
+              }
+            }
+          ],
+          "selected_units": {
+            "max": 6,
+            "min": 4
+          },
+          "evidence_minimum": {
+            "not_given_scope": "all_paragraphs",
+            "separated_spans_for_R09": 2,
+            "anchored_spans_per_answer": 1
+          },
+          "extractive_units": {
+            "max": 4,
+            "min": 2
+          },
+          "band_requirements": [
+            {
+              "band": "A2",
+              "competency_groups": [
+                [
+                  "R01",
+                  "R02"
+                ],
+                [
+                  "R03",
+                  "R05",
+                  "R06"
+                ]
+              ]
+            },
+            {
+              "band": "B1",
+              "competency_groups": [
+                [
+                  "R04"
+                ],
+                [
+                  "R05",
+                  "R06"
+                ]
+              ]
+            }
+          ],
+          "competency_version": "1.0.0",
+          "scoring_unit_count": 8,
+          "min_distinct_families": 3,
+          "module_competency_groups": [],
+          "max_multiple_choice_units": 3,
+          "require_independent_passages": true,
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "refine": "8d2867edf46071fbf8bd2186fcff45065b6fa057747b67ddeb15880fc417adb3",
+          "review": "977ea88e8862be215c926f185d984de24f02df81cf7de672dc5f648d3de03779",
+          "generate": "628da1589231c88c57667ba2a577e00ca7aa97ee98708041d84bf0bd0494bcff"
+        }
+      }
+    },
+    "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+    "skill_version": "1.1.0",
+    "routing_policy": "reading-routing-2",
+    "rubric_version": "reading-module-1",
+    "scoring_policy": "reading-objective-1",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "source_manifest": {
+      "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "SKILL.md": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+      "blueprints/A1.yaml": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+      "blueprints/A2.yaml": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+      "blueprints/B1.yaml": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+      "blueprints/B2.yaml": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+      "blueprints/C1.yaml": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+      "blueprints/C2.yaml": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+      "blueprints/screening.yaml": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be",
+      "examples/drafts/refine.json": "29a0315b1246b4f00cf72113db06032050fc77827893a783a7fbd3dfbab8a981",
+      "examples/drafts/review.json": "bb8dd83a896ff73a2effd38dad0927bf505ed11fa7ef3a4c6622873f8e8f2a38",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "references/question-types.md": "ec719af5961ff30f6e4297c50c899feb8fb122dd798124306b6bacfbf9f53d7f",
+      "examples/drafts/generate.json": "8a7c4ced7e45d56aaa042289ad9adef1c4a5df0ded571971e7e2bfb3d05169b1",
+      "instructions/refine-module.md": "9c890ced074a97f582c1f78df93473f583586c2a15940cb323e30cf239c80081",
+      "instructions/review-module.md": "a6af9ab20386ab7a444c68f3ca705ad4aaba6b6f626e2e3e03c7b197801e0677",
+      "instructions/generate-module.md": "110b371bf5606181df92e396b7f7a4695fd23c04813bd6236b6d78a83dc78b0b",
+      "references/french-guidelines.md": "92bf236db2e28bb581e9a64f2d0593219b4f846c0a5fb1928b67f0c636580eb7",
+      "examples/valid/a2-fr-public.json": "159916c9fd24e38d57981b78ba6bf1e403fb26afbfeb485e6afcbeb42245e104",
+      "references/item-writing-rules.md": "4b536bff31cfd6b53cec769ba01155a815ab9dbd61f64479d2d1b428e790b59c",
+      "references/cefr-reading-framework.md": "5f6b68aa2a2c2abedd6be4555c626ba00dbf31b9e461c538219d53e3a8817bc1",
+      "references/fairness-and-accessibility.md": "6a7c467810bf0d12cf2d57ed27733d2bcbe7b2c93d9d1a07898b4a7731dbacc0"
+    },
+    "blueprint_hashes": {
+      "A1": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+      "A2": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+      "B1": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+      "B2": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+      "C1": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+      "C2": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+      "screening": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be"
+    },
+    "snapshot_version": 1,
+    "blueprint_version": "1.0.0",
+    "competency_version": "1.0.0",
+    "output_contract_version": "1.0.0"
+  },
+  "deliveries": [
+    {
+      "id": "0867ecd8-2a1d-4a5f-bbc2-616fc9ac1bc8",
+      "stage": 1,
+      "module_id": "7fc73132-e51a-4b79-8eb5-74f1e2c06e19",
+      "blueprint_id": "screening",
+      "routing_reason": "initial_screening",
+      "submitted_at": "2026-12-15 04:59:31.935273+00:00",
+      "voided_at": null,
+      "void_reason": null,
+      "responses": {
+        "unit-0cf2220dfd7cec9a4833f8b44b394748": {
+          "answer": "option-d9aa2c5c1fe750b2b6ed288856883801",
+          "status": "answered"
+        },
+        "unit-11b607166d9c31dd3ff471f5e7198faf": {
+          "answer": "sept heures",
+          "status": "answered"
+        },
+        "unit-6c430af42c14a1397cc86c78b9430c2d": {
+          "answer": "option-de568e5bb371876c099013737be4e763",
+          "status": "answered"
+        },
+        "unit-936eca6528349f7b45e74d215acf6934": {
+          "answer": "option-2bf9cc3a65ea3bf0bdda4fdb2219465d",
+          "status": "answered"
+        },
+        "unit-b5aeec421332aa1beb7ddabad9b76ea5": {
+          "answer": "douze",
+          "status": "answered"
+        },
+        "unit-b910e2c17ecc839c4f48c483cdc98fd4": {
+          "answer": "option-3d83d3e47e5e2ed807c4d778d2141f59",
+          "status": "answered"
+        },
+        "unit-c3fda356fedbdc076e0e5126a378bac3": {
+          "answer": "option-6846ffe9a5a0fc743b7b5d28353f948b",
+          "status": "answered"
+        },
+        "unit-d5f2174cda8da84883e10714393cd13b": {
+          "answer": "option-0a05c56924745b5656a4f205859a8195",
+          "status": "answered"
+        }
+      },
+      "scores": {
+        "unit-0cf2220dfd7cec9a4833f8b44b394748": "answered_correctly",
+        "unit-11b607166d9c31dd3ff471f5e7198faf": "answered_correctly",
+        "unit-6c430af42c14a1397cc86c78b9430c2d": "answered_correctly",
+        "unit-936eca6528349f7b45e74d215acf6934": "answered_correctly",
+        "unit-b5aeec421332aa1beb7ddabad9b76ea5": "answered_incorrectly",
+        "unit-b910e2c17ecc839c4f48c483cdc98fd4": "answered_correctly",
+        "unit-c3fda356fedbdc076e0e5126a378bac3": "answered_correctly",
+        "unit-d5f2174cda8da84883e10714393cd13b": "answered_correctly"
+      },
+      "evidence": {
+        "band": null,
+        "stage": 1,
+        "supported": false,
+        "passage_bands": [
+          "A2",
+          "B1"
+        ],
+        "total_correct": 7,
+        "classification": "screening",
+        "passage_scores": [
+          4,
+          3
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competencies_sampled": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competency_groups_supported": [],
+        "competency_groups_not_supported": []
+      },
+      "next_blueprint": "B2",
+      "next_reason": "screening"
+    },
+    {
+      "id": "e1264985-bdff-4faf-9d54-091a89264e1d",
+      "stage": 2,
+      "module_id": "215866bb-98b9-415e-b4b0-4588c906c3ff",
+      "blueprint_id": "B2",
+      "routing_reason": "screening",
+      "submitted_at": "2026-12-15 05:01:00.168140+00:00",
+      "voided_at": null,
+      "void_reason": null,
+      "responses": {
+        "unit-0c42d23af610ca63ff827f9ef4e9656c": {
+          "answer": "dix-huit heures",
+          "status": "answered"
+        },
+        "unit-1fc1b1f5613aef974569ebd2761928f2": {
+          "answer": "option-b9a626fef7e51e48a077c8aa5abb3834",
+          "status": "answered"
+        },
+        "unit-59a9f01dbbd6c938395acc3b55085e83": {
+          "answer": "un carnet en papier",
+          "status": "answered"
+        },
+        "unit-5e571c40caaccb422da9d123edbb4af5": {
+          "answer": "option-929b039faaff041026aaee22cef9b9ff",
+          "status": "answered"
+        },
+        "unit-6219a0a7fdb24696ed7a789ce72381a2": {
+          "answer": "option-631ac518e5e517a722df62825cd4a045",
+          "status": "answered"
+        },
+        "unit-7cf63cc30e7d1af072f0dc4d62a29de4": {
+          "answer": "option-42a38efc05db39cf2c91d3cd362b885d",
+          "status": "answered"
+        },
+        "unit-b1cf09d0729873a99a68c20039c683ba": {
+          "answer": "option-14e0db01a62771d1a27fac4bfe523157",
+          "status": "answered"
+        },
+        "unit-dcc1658bec8c45e4af6ea3bbbef86c84": {
+          "answer": "FALSE",
+          "status": "answered"
+        }
+      },
+      "scores": {
+        "unit-0c42d23af610ca63ff827f9ef4e9656c": "answered_correctly",
+        "unit-1fc1b1f5613aef974569ebd2761928f2": "answered_correctly",
+        "unit-59a9f01dbbd6c938395acc3b55085e83": "answered_correctly",
+        "unit-5e571c40caaccb422da9d123edbb4af5": "answered_correctly",
+        "unit-6219a0a7fdb24696ed7a789ce72381a2": "answered_correctly",
+        "unit-7cf63cc30e7d1af072f0dc4d62a29de4": "answered_correctly",
+        "unit-b1cf09d0729873a99a68c20039c683ba": "answered_correctly",
+        "unit-dcc1658bec8c45e4af6ea3bbbef86c84": "answered_correctly"
+      },
+      "evidence": {
+        "band": "B2",
+        "stage": 2,
+        "supported": true,
+        "passage_bands": [
+          "B2",
+          "B2"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      },
+      "next_blueprint": "C1",
+      "next_reason": "strong"
+    },
+    {
+      "id": "624b4bea-eedb-4448-8e73-441741a8c6b1",
+      "stage": 3,
+      "module_id": "8c0bbf7c-83d7-410c-90d2-939de9a697a9",
+      "blueprint_id": "C1",
+      "routing_reason": "strong",
+      "submitted_at": "2026-12-15 05:06:20.613560+00:00",
+      "voided_at": null,
+      "void_reason": null,
+      "responses": {
+        "unit-23a39370c9d6dc672407ffca73e147b7": {
+          "answer": "option-727b8161af81571b75041381c92101bf",
+          "status": "answered"
+        },
+        "unit-3877effe0a16a7e38cf5fcbdd1cccb42": {
+          "answer": "TRUE",
+          "status": "answered"
+        },
+        "unit-4638908fa43038aee7ea87bfc056e480": {
+          "answer": "option-1df438100fdeea706d163b84e6f965cc",
+          "status": "answered"
+        },
+        "unit-4ad705b9b2c33c60f19b2fbf2da0e0da": {
+          "answer": "un bilan public",
+          "status": "answered"
+        },
+        "unit-6c4f564a8d5105ed94e0956b8aca1f67": {
+          "answer": "FALSE",
+          "status": "answered"
+        },
+        "unit-6d05ea8ca1d4ce3678f4153f5c172182": {
+          "answer": "option-6378019eac18914a15f61eacd445e621",
+          "status": "answered"
+        },
+        "unit-95390a3ae1816098b69e4d4c1c3aa7c8": {
+          "answer": "option-c15bdb8e2881261be8dca266770b5b0c",
+          "status": "answered"
+        },
+        "unit-d4210eebdff0765ebc5b3434b11a7ec8": {
+          "answer": "une boîte de photographies",
+          "status": "answered"
+        }
+      },
+      "scores": {
+        "unit-23a39370c9d6dc672407ffca73e147b7": "answered_correctly",
+        "unit-3877effe0a16a7e38cf5fcbdd1cccb42": "answered_correctly",
+        "unit-4638908fa43038aee7ea87bfc056e480": "answered_correctly",
+        "unit-4ad705b9b2c33c60f19b2fbf2da0e0da": "answered_correctly",
+        "unit-6c4f564a8d5105ed94e0956b8aca1f67": "answered_correctly",
+        "unit-6d05ea8ca1d4ce3678f4153f5c172182": "answered_correctly",
+        "unit-95390a3ae1816098b69e4d4c1c3aa7c8": "answered_correctly",
+        "unit-d4210eebdff0765ebc5b3434b11a7ec8": "answered_correctly"
+      },
+      "evidence": {
+        "band": "C1",
+        "stage": 3,
+        "supported": true,
+        "passage_bands": [
+          "C1",
+          "C1"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R05",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R05",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      },
+      "next_blueprint": "C2",
+      "next_reason": "test_higher_boundary"
+    },
+    {
+      "id": "172c8a34-8351-485f-ac97-34be6fb28179",
+      "stage": 4,
+      "module_id": "5edb3018-0a1b-480a-80bd-2c27f76cc920",
+      "blueprint_id": "C2",
+      "routing_reason": "test_higher_boundary",
+      "submitted_at": "2026-12-15 05:09:18.106760+00:00",
+      "voided_at": null,
+      "void_reason": null,
+      "responses": {
+        "unit-013789947b4be60b49901708b8c5832f": {
+          "answer": "option-0c1eec778bf9ad30df5a40453159132a",
+          "status": "answered"
+        },
+        "unit-29a5f28486153b1a405a19c53b820c0f": {
+          "answer": "TRUE",
+          "status": "answered"
+        },
+        "unit-543b5bfd9ef2705c43da93186bf9d8ca": {
+          "answer": "Douze",
+          "status": "answered"
+        },
+        "unit-55586176ebf31b9f09cf93b9ee1cff11": {
+          "answer": "option-f75c6b18b7cab6120b61cfa779d1f4d2",
+          "status": "answered"
+        },
+        "unit-896cc88e20e8a1134440e598fb09cd4d": {
+          "answer": "le repos pour tous",
+          "status": "answered"
+        },
+        "unit-e755f1d63f17a360c5653fab8a9f8428": {
+          "answer": "option-f622f9d129b7725ebc3b83ab8c90e453",
+          "status": "answered"
+        },
+        "unit-ed271bc82ff0458e4ec7d2afd97d58a5": {
+          "answer": "FALSE",
+          "status": "answered"
+        },
+        "unit-f20e5c025d04f5598dd73398039cdb01": {
+          "answer": "la cérémonie d'inauguration",
+          "status": "answered"
+        }
+      },
+      "scores": {
+        "unit-013789947b4be60b49901708b8c5832f": "answered_correctly",
+        "unit-29a5f28486153b1a405a19c53b820c0f": "answered_correctly",
+        "unit-543b5bfd9ef2705c43da93186bf9d8ca": "answered_correctly",
+        "unit-55586176ebf31b9f09cf93b9ee1cff11": "answered_correctly",
+        "unit-896cc88e20e8a1134440e598fb09cd4d": "answered_correctly",
+        "unit-e755f1d63f17a360c5653fab8a9f8428": "answered_correctly",
+        "unit-ed271bc82ff0458e4ec7d2afd97d58a5": "answered_correctly",
+        "unit-f20e5c025d04f5598dd73398039cdb01": "answered_correctly"
+      },
+      "evidence": {
+        "band": "C2",
+        "stage": 4,
+        "supported": true,
+        "passage_bands": [
+          "C2",
+          "C2"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R06",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R06",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R05",
+            "R06"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      },
+      "next_blueprint": null,
+      "next_reason": null
+    }
+  ],
+  "current_configuration": true,
+  "result": {
+    "label": "Provisional reading estimate",
+    "level": "C2",
+    "status": "supported",
+    "fixture": false,
+    "modules": [
+      {
+        "band": null,
+        "stage": 1,
+        "supported": false,
+        "passage_bands": [
+          "A2",
+          "B1"
+        ],
+        "total_correct": 7,
+        "classification": "screening",
+        "passage_scores": [
+          4,
+          3
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competencies_sampled": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "competency_groups_supported": [],
+        "competency_groups_not_supported": []
+      },
+      {
+        "band": "B2",
+        "stage": 2,
+        "supported": true,
+        "passage_bands": [
+          "B2",
+          "B2"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      },
+      {
+        "band": "C1",
+        "stage": 3,
+        "supported": true,
+        "passage_bands": [
+          "C1",
+          "C1"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R05",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R05",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      },
+      {
+        "band": "C2",
+        "stage": 4,
+        "supported": true,
+        "passage_bands": [
+          "C2",
+          "C2"
+        ],
+        "total_correct": 8,
+        "classification": "strong",
+        "passage_scores": [
+          4,
+          4
+        ],
+        "passage_answered": [
+          4,
+          4
+        ],
+        "competencies_correct": [
+          "R02",
+          "R04",
+          "R06",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competencies_sampled": [
+          "R02",
+          "R04",
+          "R06",
+          "R07",
+          "R08",
+          "R09"
+        ],
+        "competency_groups_supported": [
+          [
+            "R04"
+          ],
+          [
+            "R05",
+            "R06"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competency_groups_not_supported": []
+      }
+    ],
+    "reasons": [],
+    "limitation": "This provisional CEFR-informed reading estimate reflects the passages and competencies sampled. The provisional cutoffs and modules require learner calibration.",
+    "routing_policy": "reading-routing-2",
+    "scoring_policy": "reading-objective-1",
+    "assessment_versions": {
+      "skill_hash": "60340e72a79d9f41f6da1b52276cddd7e245feb3d953b9975fe472bda5e27b57",
+      "skill_version": "1.1.0",
+      "routing_policy": "reading-routing-2",
+      "rubric_version": "reading-module-1",
+      "scoring_policy": "reading-objective-1",
+      "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "blueprint_hashes": {
+        "A1": "ac1e3bb1c41e1f5332833350dbbdbff2bd8153a44bac3212e572177861f4fdf4",
+        "A2": "aa47ac5d91b0cedc6d6013e48eb23359593f4fc7833edd7b83262902bac2baea",
+        "B1": "ab6c92d9f949af2da66e14d8056f305f71df1d1bbf1b7e4c7f343bea3c729171",
+        "B2": "a09ca4ff7bd5e6d43efd1f9939ed5bc491dde947bf808260206b02925f0bc907",
+        "C1": "b4f7899ccacdbe1f0bc056c13dd75d8fcf03184959ca8a91d46346474bb1f56d",
+        "C2": "3ff628023ebdc26a4829de50486d5c40d4fa912954c528510f54468af585ffc0",
+        "screening": "530a0e19367ce769b074f0f3e1d60a46b46eea924315401e5f445fc0d83ea7be"
+      },
+      "blueprint_version": "1.0.0",
+      "competency_version": "1.0.0",
+      "output_contract_version": "1.0.0"
+    }
+  }
+}

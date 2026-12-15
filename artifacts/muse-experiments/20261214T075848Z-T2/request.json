@@ -1,0 +1,741 @@
+{
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "headers": {
+    "Accept": "application/json",
+    "Authorization": "Bearer [REDACTED]"
+  },
+  "body": {
+    "model": "meta/muse-ember-1.1:free",
+    "max_tokens": 12000,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Create the requested English screening reading content. Return only the JSON object.\nWrite two independent passages at the blueprint's specified band and word range.\nUse only the supplied slot allocations; keep every answer explicitly supported by its passage.\nFor each question, follow its allocated family and competency. Use concise, unambiguous wording.\nUse exact paragraph references and evidence excerpts copied verbatim from the passage.\nAvoid outside knowledge, trick questions, stereotypes, and unsupported inferences.\nPassages and question slots:\n[{\"slot\":\"passage-a\",\"band\":\"A2\",\"genre\":\"service_notice\",\"topic\":\"daily arrangements\",\"purpose\":\"orientation\",\"questions\":[{\"slot\":\"q-a-1\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-a-2\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-a-3\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R01\"},{\"slot\":\"q-a-4\",\"family\":\"SENTENCE_COMPLETION\",\"competency\":\"R03\"}]},{\"slot\":\"passage-b\",\"band\":\"B1\",\"genre\":\"community_news\",\"topic\":\"community activities\",\"purpose\":\"information_and_argument\",\"questions\":[{\"slot\":\"q-b-1\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-b-2\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R01\"},{\"slot\":\"q-b-3\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R04\"},{\"slot\":\"q-b-4\",\"family\":\"SENTENCE_COMPLETION\",\"competency\":\"R05\"}]}]"
+      },
+      {
+        "role": "user",
+        "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":null,\"skill_version\":\"1.1.0\",\"blueprint_id\":\"screening\",\"blueprint_version\":\"1.0.0\",\"draft_version\":\"1.0.0\",\"slots\":[{\"slot\":\"passage-a\",\"band\":\"A2\",\"genre\":\"service_notice\",\"topic\":\"daily arrangements\",\"purpose\":\"orientation\",\"questions\":[{\"slot\":\"q-a-1\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-a-2\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-a-3\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R01\"},{\"slot\":\"q-a-4\",\"family\":\"SENTENCE_COMPLETION\",\"competency\":\"R03\"}]},{\"slot\":\"passage-b\",\"band\":\"B1\",\"genre\":\"community_news\",\"topic\":\"community activities\",\"purpose\":\"information_and_argument\",\"questions\":[{\"slot\":\"q-b-1\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\"},{\"slot\":\"q-b-2\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R01\"},{\"slot\":\"q-b-3\",\"family\":\"TRUE_FALSE_NOT_GIVEN\",\"competency\":\"R04\"},{\"slot\":\"q-b-4\",\"family\":\"SENTENCE_COMPLETION\",\"competency\":\"R05\"}]}],\"previous_content\":[]}"
+      }
+    ],
+    "provider": {
+      "require_parameters": true,
+      "allow_fallbacks": false,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0,
+        "request": 0
+      },
+      "only": [
+        "meta"
+      ]
+    },
+    "temperature": 0.25,
+    "reasoning": {
+      "effort": "low"
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "GenerationDraft",
+        "schema": {
+          "$defs": {
+            "AbsenceEvidence": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "not_given"
+                  ]
+                },
+                "searched": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "support_absent": {
+                  "type": "string"
+                },
+                "contradiction_absent": {
+                  "type": "string"
+                },
+                "nearby": {
+                  "items": {
+                    "$ref": "#/$defs/Excerpt"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "kind",
+                "searched",
+                "support_absent",
+                "contradiction_absent",
+                "nearby"
+              ],
+              "type": "object"
+            },
+            "AbsenceJudgment": {
+              "additionalProperties": false,
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_GIVEN"
+                  ]
+                },
+                "evidence": {
+                  "$ref": "#/$defs/AbsenceEvidence"
+                }
+              },
+              "required": [
+                "answer",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "DraftExtractive": {
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "family": {
+                  "enum": [
+                    "SENTENCE_COMPLETION",
+                    "SHORT_ANSWER"
+                  ],
+                  "type": "string"
+                },
+                "answer": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "normalization": {
+                  "$ref": "#/$defs/Normalization"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/TextEvidence"
+                }
+              },
+              "required": [
+                "slot",
+                "prompt",
+                "justification",
+                "family",
+                "answer",
+                "normalization",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "DraftHeadingGroup": {
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "reuse": {
+                  "type": "boolean"
+                },
+                "headings": {
+                  "items": {
+                    "$ref": "#/$defs/DraftOption"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "ref",
+                "reuse",
+                "headings"
+              ],
+              "type": "object"
+            },
+            "DraftMatching": {
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string",
+                  "enum": [
+                    "MATCHING_HEADINGS"
+                  ]
+                },
+                "group": {
+                  "type": "string"
+                },
+                "paragraph": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/TextEvidence"
+                }
+              },
+              "required": [
+                "slot",
+                "prompt",
+                "justification",
+                "family",
+                "group",
+                "paragraph",
+                "answer",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "DraftMultipleChoice": {
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string",
+                  "enum": [
+                    "MULTIPLE_CHOICE"
+                  ]
+                },
+                "options": {
+                  "items": {
+                    "$ref": "#/$defs/DraftOption"
+                  },
+                  "type": "array"
+                },
+                "answer": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/TextEvidence"
+                }
+              },
+              "required": [
+                "slot",
+                "prompt",
+                "justification",
+                "family",
+                "options",
+                "answer",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "DraftOption": {
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ref",
+                "text"
+              ],
+              "type": "object"
+            },
+            "DraftParagraph": {
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ref",
+                "text"
+              ],
+              "type": "object"
+            },
+            "DraftPassage": {
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "paragraphs": {
+                  "items": {
+                    "$ref": "#/$defs/DraftParagraph"
+                  },
+                  "type": "array"
+                },
+                "heading_groups": {
+                  "items": {
+                    "$ref": "#/$defs/DraftHeadingGroup"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "title",
+                "paragraphs",
+                "heading_groups"
+              ],
+              "type": "object"
+            },
+            "DraftReference": {
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string",
+                  "enum": [
+                    "REFERENCE_IDENTIFICATION"
+                  ]
+                },
+                "options": {
+                  "items": {
+                    "$ref": "#/$defs/DraftOption"
+                  },
+                  "type": "array"
+                },
+                "answer": {
+                  "type": "string"
+                },
+                "expression": {
+                  "$ref": "#/$defs/Excerpt"
+                },
+                "referent": {
+                  "$ref": "#/$defs/Excerpt"
+                },
+                "additional_anchors": {
+                  "items": {
+                    "$ref": "#/$defs/Excerpt"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "slot",
+                "prompt",
+                "justification",
+                "family",
+                "options",
+                "answer",
+                "expression",
+                "referent",
+                "additional_anchors"
+              ],
+              "type": "object"
+            },
+            "DraftTFNG": {
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string",
+                  "enum": [
+                    "TRUE_FALSE_NOT_GIVEN"
+                  ]
+                },
+                "judgment": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/TextJudgment"
+                    },
+                    {
+                      "$ref": "#/$defs/AbsenceJudgment"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "slot",
+                "prompt",
+                "justification",
+                "family",
+                "judgment"
+              ],
+              "type": "object"
+            },
+            "Excerpt": {
+              "additionalProperties": false,
+              "properties": {
+                "paragraph": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paragraph",
+                "text"
+              ],
+              "type": "object"
+            },
+            "Normalization": {
+              "additionalProperties": false,
+              "properties": {
+                "ignore_case": {
+                  "type": "boolean"
+                },
+                "surrounding_punctuation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ignore_case",
+                "surrounding_punctuation"
+              ],
+              "type": "object"
+            },
+            "TextEvidence": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text"
+                  ]
+                },
+                "anchors": {
+                  "items": {
+                    "$ref": "#/$defs/Excerpt"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "kind",
+                "anchors"
+              ],
+              "type": "object"
+            },
+            "TextJudgment": {
+              "additionalProperties": false,
+              "properties": {
+                "answer": {
+                  "enum": [
+                    "TRUE",
+                    "FALSE"
+                  ],
+                  "type": "string"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/TextEvidence"
+                }
+              },
+              "required": [
+                "answer",
+                "evidence"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "passages": {
+              "items": {
+                "$ref": "#/$defs/DraftPassage"
+              },
+              "type": "array"
+            },
+            "questions": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "options": {
+                      "items": {
+                        "$ref": "#/$defs/DraftOption"
+                      },
+                      "type": "array"
+                    },
+                    "answer": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/TextEvidence"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "options",
+                    "answer",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "options": {
+                      "items": {
+                        "$ref": "#/$defs/DraftOption"
+                      },
+                      "type": "array"
+                    },
+                    "answer": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/TextEvidence"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "options",
+                    "answer",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "judgment": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/TextJudgment"
+                        },
+                        {
+                          "$ref": "#/$defs/AbsenceJudgment"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "judgment"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "answer": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "normalization": {
+                      "$ref": "#/$defs/Normalization"
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/TextEvidence"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "answer",
+                    "normalization",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "options": {
+                      "items": {
+                        "$ref": "#/$defs/DraftOption"
+                      },
+                      "type": "array"
+                    },
+                    "answer": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/TextEvidence"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "options",
+                    "answer",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "judgment": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/TextJudgment"
+                        },
+                        {
+                          "$ref": "#/$defs/AbsenceJudgment"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "judgment"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "judgment": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/TextJudgment"
+                        },
+                        {
+                          "$ref": "#/$defs/AbsenceJudgment"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "judgment"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "justification": {
+                      "type": "string"
+                    },
+                    "answer": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "normalization": {
+                      "$ref": "#/$defs/Normalization"
+                    },
+                    "evidence": {
+                      "$ref": "#/$defs/TextEvidence"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "justification",
+                    "answer",
+                    "normalization",
+                    "evidence"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "required": [
+            "passages",
+            "questions"
+          ],
+          "type": "object"
+        },
+        "strict": true
+      }
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "passages": {
+    "passage-a": {
+      "slot": "passage-a",
+      "title": "Community Laundry Room Notice",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The community laundry room opens at seven on weekdays and at nine on Saturday morning. Residents must book a machine before noon on the day before use. Please leave the room clean."
+        },
+        {
+          "ref": "b",
+          "text": "Each booking lasts one hour, and the key is available from the front desk. If you need to cancel, please tell the desk before eight in the evening. Late cancellations may lose the next booking slot."
+        },
+        {
+          "ref": "c",
+          "text": "Children under twelve must stay with an adult in the laundry room. Please do not leave clothes unattended, because staff will remove them at closing time. Thank you for helping everyone share this space fairly."
+        }
+      ],
+      "heading_groups": []
+    },
+    "passage-b": {
+      "slot": "passage-b",
+      "title": "Email about the Community Garden",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Dear neighbours, I am writing about our community garden behind Maple Street. Last spring, twelve families joined, and by summer the beds were full of tomatoes, beans and flowers. Many people told me they enjoyed meeting neighbours while they worked outdoors together each week. It felt like a small village project."
+        },
+        {
+          "ref": "b",
+          "text": "For this year, we hope to add a small shed for tools and a bench near the gate. The council has offered some money, but we still need volunteers to build the shed on two Saturdays in April. If you can help, please reply to this email before Friday. Thank you."
+        },
+        {
+          "ref": "c",
+          "text": "At present, tools are kept in my garage, which is becoming crowded and difficult to access. A shared shed would keep everything together and make Saturday mornings easier for everyone. I hope the garden can grow without losing its friendly, neighbourly feeling. Please share your ideas at the meeting on Tuesday evening at the hall."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "headings-b",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h-a",
+              "text": "A successful first year for the garden"
+            },
+            {
+              "ref": "h-b",
+              "text": "Plans and help needed for this year"
+            },
+            {
+              "ref": "h-c",
+              "text": "Why a shared shed would help"
+            },
+            {
+              "ref": "h-d",
+              "text": "A new garden in a different street"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "questions": {
+    "q-a-1": {
+      "slot": "q-a-1",
+      "prompt": "What is this notice mainly about?",
+      "justification": "R01 gist: the whole notice explains opening times and rules for using the shared laundry room.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "How residents can use the community laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "How to repair machines in the laundry room"
+        },
+        {
+          "ref": "c",
+          "text": "When the front desk closes in the evening"
+        },
+        {
+          "ref": "d",
+          "text": "How children can book a machine alone"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The community laundry room opens at seven on weekdays and at nine on Saturday morning."
+          }
+        ]
+      }
+    },
+    "q-a-2": {
+      "slot": "q-a-2",
+      "prompt": "What does the word \"unattended\" mean in this notice?",
+      "justification": "R03 vocabulary in context: clothes must not be left alone without someone watching them.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Left alone without someone watching them"
+        },
+        {
+          "ref": "b",
+          "text": "Washed in very hot water"
+        },
+        {
+          "ref": "c",
+          "text": "Folded neatly on a table"
+        },
+        {
+          "ref": "d",
+          "text": "Taken away by staff at closing"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "do not leave clothes unattended"
+          }
+        ]
+      }
+    },
+    "q-a-3": {
+      "slot": "q-a-3",
+      "prompt": "Residents can book a machine on the same morning they use it.",
+      "justification": "R02 explicit detail: the passage directly contradicts this because booking must be before noon on the day before use.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "must book a machine before noon on the day before use"
+            }
+          ]
+        }
+      }
+    },
+    "q-a-4": {
+      "slot": "q-a-4",
+      "prompt": "Each booking lasts ___.",
+      "justification": "R02 explicit detail: the notice states the length of each booking.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "one hour"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Each booking lasts one hour"
+          }
+        ]
+      }
+    },
+    "q-b-1": {
+      "slot": "q-b-1",
+      "prompt": "What can be inferred about the writer's concern about the garden's future?",
+      "justification": "R04 inference: the crowded garage shows a practical storage problem, and the hope to grow without losing the friendly feeling shows concern that expansion could change the garden's character. Neither conclusion is stated directly.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "She wants practical improvements while keeping the garden friendly"
+        },
+        {
+          "ref": "b",
+          "text": "She wants to close the garden and sell the tools"
+        },
+        {
+          "ref": "c",
+          "text": "She wants fewer families to join the garden this year"
+        },
+        {
+          "ref": "d",
+          "text": "She wants the council to take over the garden completely"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "which is becoming crowded and difficult to access"
+          },
+          {
+            "paragraph": "c",
+            "text": "without losing its friendly, neighbourly feeling"
+          }
+        ]
+      }
+    },
+    "q-b-2": {
+      "slot": "q-b-2",
+      "prompt": "Choose the best heading for paragraph b.",
+      "justification": "R05 text organization: paragraph b presents this year's plans and asks for volunteers, so it functions as plans and help needed.",
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "paragraph": "b",
+      "answer": "h-b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "For this year, we hope to add a small shed for tools and a bench near the gate."
+          }
+        ]
+      }
+    },
+    "q-b-3": {
+      "slot": "q-b-3",
+      "prompt": "The council has offered ___.",
+      "justification": "R02 explicit detail: the email states what the council has offered.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "some money"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "has offered some money"
+          }
+        ]
+      }
+    },
+    "q-b-4": {
+      "slot": "q-b-4",
+      "prompt": "What does \"which\" refer to in paragraph c?",
+      "justification": "R06 reference: \"which\" follows \"my garage\" and describes it as crowded and difficult to access.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "my garage"
+        },
+        {
+          "ref": "b",
+          "text": "the small shed"
+        },
+        {
+          "ref": "c",
+          "text": "the council money"
+        },
+        {
+          "ref": "d",
+          "text": "the bench near the gate"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "c",
+        "text": "which"
+      },
+      "referent": {
+        "paragraph": "c",
+        "text": "my garage"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "c",
+          "text": "tools are kept in my garage"
+        }
+      ]
+    }
+  },
+  "rationale": "Passage A is an A2 service notice about daily laundry arrangements with gist, vocabulary, contradiction and extractive detail items. Passage B is a B1 email about community activities requiring inference from two clues, heading matching for paragraph b, extractive completion, and reference resolution for \"which\". All evidence anchors are exact and unique in their named paragraphs, distractors are plausible but unsupported, and items test different facts."
+}

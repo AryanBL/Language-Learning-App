@@ -1,0 +1,258 @@
+{
+  "passages": [
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "Longer evening opening for local readers"
+            },
+            {
+              "ref": "h2",
+              "text": "How the extra hours will be paid for"
+            },
+            {
+              "ref": "h3",
+              "text": "New evening groups at the library"
+            },
+            {
+              "ref": "h4",
+              "text": "A new building for the library"
+            }
+          ],
+          "ref": "b-headings",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Library will stay open until 9 p.m. on weekdays from next month, instead of closing at 6 p.m. Librarians say more students and workers asked for evening hours because they cannot visit during the day. The change follows a survey last spring in which most local residents supported longer opening times."
+        },
+        {
+          "ref": "b",
+          "text": "To pay for the extra hours, the council will reduce spending on printed newsletters and use volunteers for some evening events. Manager Ana Ruiz said the library will still buy new books each month. She added that weekend hours will remain the same, so Saturday visitors will notice no difference."
+        },
+        {
+          "ref": "c",
+          "text": "Local groups welcome the plan. A homework club for teenagers will meet on Tuesday evenings, and an English conversation group will start on Thursdays. Ruiz hopes the later closing will bring new visitors who previously found the library closed after work. 'We want this building to be useful at different times of day,' she said."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "Riverside library to open later"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Notice to residents: The shared laundry room will close on Monday for cleaning. Please collect your clothes before 9 a.m. on Sunday evening. The room will open again on Tuesday morning at 8 a.m."
+        },
+        {
+          "ref": "b",
+          "text": "During the closure, you can use the laundry room in Building B. It is open from 7 a.m. to 10 p.m. Please bring your own soap and do not leave clothes in the machines."
+        },
+        {
+          "ref": "c",
+          "text": "Please keep the shared kitchen clean. Wash your dishes after use and put food in the fridge with your name on it. Thank you for helping everyone use these rooms well."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Shared rooms notice"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "TRUE",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The shared laundry room will close on Monday for cleaning"
+          },
+          {
+            "paragraph": "b",
+            "text": "you can use the laundry room in Building B"
+          },
+          {
+            "paragraph": "c",
+            "text": "Please keep the shared kitchen clean"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Placeholder removed in final ordering below.",
+      "options": [],
+      "prompt": "placeholder",
+      "slot": "q-a-1-x"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "more students and workers asked for evening hours because they cannot visit during the day"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The passage states that students and workers asked for evening hours because they cannot visit during the day, supporting the inference that daytime unavailability motivated the change.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Students and workers cannot visit during the day."
+        },
+        {
+          "ref": "b",
+          "text": "The council reduced spending on printed newsletters."
+        },
+        {
+          "ref": "c",
+          "text": "Saturday visitors asked for longer weekend hours."
+        },
+        {
+          "ref": "d",
+          "text": "Volunteers offered to run all evening events."
+        }
+      ],
+      "prompt": "Why did the library decide to extend its weekday opening hours?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "h2",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "To pay for the extra hours, the council will reduce spending on printed newsletters"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "b-headings",
+      "justification": "Paragraph b mainly explains how the extra hours will be paid for, through reduced newsletter spending and volunteers.",
+      "paragraph": "b",
+      "prompt": "Choose the heading for paragraph b.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": [
+        "remain the same"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "weekend hours will remain the same"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The sentence in paragraph b states that weekend hours will remain the same, completing the statement about the organisation of opening times.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "},"
+      },
+      "prompt": "Weekend hours will ______.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "students and workers"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "more students and workers asked for evening hours because they cannot visit during the day"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "The pronoun 'they' refers back to the students and workers mentioned immediately before it in the same sentence.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "},"
+      },
+      "prompt": "In paragraph a, who does 'they' refer to in 'they cannot visit during the day'?",
+      "slot": "q-b-4"
+    },
+    {
+      "answer": "TRUE",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The shared laundry room will close on Monday for cleaning"
+          },
+          {
+            "paragraph": "b",
+            "text": "you can use the laundry room in Building B"
+          },
+          {
+            "paragraph": "c",
+            "text": "Please keep the shared kitchen clean"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Placeholder removed in final ordering below.",
+      "options": [],
+      "prompt": "placeholder",
+      "slot": "q-a-2-x"
+    },
+    {
+      "answer": [
+        "Tuesday"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "open again on Tuesday morning"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "Paragraph a states that the room will open again on Tuesday morning.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "},"
+      },
+      "prompt": "The shared laundry room will open again on ______ morning.",
+      "slot": "q-a-3"
+    },
+    {
+      "answer": [
+        "your clothes"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "collect your clothes before 9 a.m."
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "The first instruction in the sequence, before the Monday closure, is to collect your clothes before Sunday evening.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "},"
+      },
+      "prompt": "What should residents collect before Sunday evening?",
+      "slot": "q-a-4"
+    }
+  ],
+  "rationale": "Two independent passages with eight scoring units covering the required competencies, families and extractive limits."
+}

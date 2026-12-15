@@ -1,0 +1,65 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-14 17:04:35.301 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-12-14 17:04:35.303 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-14 17:04:35.304 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-14 17:04:35.308 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-14 17:04:35.313 UTC [29] LOG:  database system was shut down at 2026-12-14 17:04:28 UTC
+db-1  | 2026-12-14 17:04:35.321 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-14 17:09:35.413 UTC [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-14 17:09:37.040 UTC [27] LOG:  checkpoint complete: wrote 18 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.607 s, sync=0.011 s, total=1.628 s; sync files=18, longest=0.005 s, average=0.001 s; distance=42 kB, estimate=42 kB; lsn=0/1EC95108, redo lsn=0/1EC950D0
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | 2026-12-14 17:04:43,014 INFO reading_request {"request_id":"48720d4d8e48","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47244 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46502 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46502 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48532 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48532 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45034 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | 2026-12-14 17:05:40,402 INFO reading_request {"request_id":"5bffdc1d8c0e","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | 2026-12-14 17:05:40,426 INFO reading_request {"request_id":"6e484b49b4a9","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45050 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | 2026-12-14 17:05:43,130 INFO reading_request {"request_id":"69341f2772c6","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45064 - "GET /api/profiles/c7e024f2-c00f-48f6-9e94-e00b85844c84/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-14 17:05:44,637 INFO reading_request {"request_id":"c91a00db83be","method":"GET","route":"/api/attempts/{attempt}","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.detail","assessment.repository.snapshot","assessment.repository.owned","assessment.reading.stages.view","assessment.reading.stages._active","assessment.reading.stages._route","assessment.reading.stages._runtime","assessment.reading.configuration.resolve","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45076 - "GET /api/attempts/f29bb394-5129-42d3-a23d-c0d3d2a4696d HTTP/1.1" 200 OK
+api-1  | 2026-12-14 17:05:44,677 INFO reading_request {"request_id":"17276735f074","method":"POST","route":"/api/attempts/{attempt}/reading/stage","status":503,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.assign_reading_stage","assessment.reading.stages.assign","assessment.reading.stages._owned","assessment.repository.owned","assessment.reading.stages._active","assessment.reading.stages._runtime","assessment.reading.configuration.resolve","assessment.reading.stages._route","assessment.reading.stages._pick","reading.assign.bank_exhausted","assessment.reading.stages.assign:error:HTTPException@assessment.reading.stages.assign:234","assessment.router.assign_reading_stage:error:HTTPException@assessment.reading.stages.assign:234","main.response:503"]}
+api-1  | INFO:     172.18.0.1:45086 - "POST /api/attempts/f29bb394-5129-42d3-a23d-c0d3d2a4696d/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:48636 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48636 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46148 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46148 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47436 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47436 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45456 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45456 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45276 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45276 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46528 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46528 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:48506 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48506 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47966 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47966 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47038 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47038 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47060 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47060 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44650 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:44650 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44902 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:44902 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45098 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45098 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46954 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46954 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:47756 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:47756 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44836 - "POST /api/auth/logout HTTP/1.1" 200 OK
+api-1  | 2026-12-14 17:13:06,002 INFO reading_request {"request_id":"356c749885b9","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+
+--- stderr ---

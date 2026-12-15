@@ -1,0 +1,261 @@
+{
+  "language": "en",
+  "target_band": null,
+  "blueprint_id": "screening",
+  "blueprint_version": "1.0.0",
+  "passages": [
+    {
+      "id": "passage-29a7eda404892801c0e011aabd9771af",
+      "ordinal": 1,
+      "target_band": "A2",
+      "genre": "service_notice",
+      "topic": "daily arrangements",
+      "reading_purpose": "orientation",
+      "title": "Community Laundry Room Notice",
+      "word_count": 103,
+      "paragraphs": [
+        {
+          "id": "para-38a5e8d4a6f0330ccdbd15eb1afdaa97",
+          "text": "The community laundry room opens at seven on weekdays and at nine on Saturday morning. Residents must book a machine before noon on the day before use. Please leave the room clean."
+        },
+        {
+          "id": "para-e663d36a9c8832495405c962af2700e4",
+          "text": "Each booking lasts one hour, and the key is available from the front desk. If you need to cancel, please tell the desk before eight in the evening. Late cancellations may lose the next booking slot."
+        },
+        {
+          "id": "para-f76ac4a19f87276683b957043763d15f",
+          "text": "Children under twelve must stay with an adult in the laundry room. Please do not leave clothes unattended, because staff will remove them at closing time. Thank you for helping everyone share this space fairly."
+        }
+      ]
+    },
+    {
+      "id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "ordinal": 2,
+      "target_band": "B1",
+      "genre": "email",
+      "topic": "community activities",
+      "reading_purpose": "correspondence",
+      "title": "Email about the Community Garden",
+      "word_count": 157,
+      "paragraphs": [
+        {
+          "id": "para-d4cf7a685ab85b0f5f7365d1702f3dce",
+          "text": "Dear neighbours, I am writing about our community garden behind Maple Street. Last spring, twelve families joined, and by summer the beds were full of tomatoes, beans and flowers. Many people told me they enjoyed meeting neighbours while they worked outdoors together each week. It felt like a small village project."
+        },
+        {
+          "id": "para-778d642fbe6b41a2560d868b6075a8e7",
+          "text": "For this year, we hope to add a small shed for tools and a bench near the gate. The council has offered some money, but we still need volunteers to build the shed on two Saturdays in April. If you can help, please reply to this email before Friday. Thank you."
+        },
+        {
+          "id": "para-facc77e3da36e499ab88d4f20f8a16aa",
+          "text": "At present, tools are kept in my garage, which is becoming crowded and difficult to access. A shared shed would keep everything together and make Saturday mornings easier for everyone. I hope the garden can grow without losing its friendly, neighbourly feeling. Please share your ideas at the meeting on Tuesday evening at the hall."
+        }
+      ]
+    }
+  ],
+  "scoring_units": [
+    {
+      "id": "unit-2c236716a8048ec0fa9d774a879c7c81",
+      "passage_id": "passage-29a7eda404892801c0e011aabd9771af",
+      "target_band": "A2",
+      "competency": "R01",
+      "prompt": "What is this notice mainly about?",
+      "family": "MULTIPLE_CHOICE",
+      "response": {
+        "options": [
+          {
+            "id": "option-851e11b7f6641562fc411e0da9fcc9c7",
+            "text": "How residents can use the community laundry room"
+          },
+          {
+            "id": "option-028ae536f5d589c9b194520b966605ec",
+            "text": "How to repair machines in the laundry room"
+          },
+          {
+            "id": "option-4e3226d939d8b7bfe5a31dbe6d89a6d2",
+            "text": "When the front desk closes in the evening"
+          },
+          {
+            "id": "option-71dbd6d9263e08eb7b47a2cd63e23d3f",
+            "text": "How children can book a machine alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-bc4dadcf122d09f247266117b8f4b464",
+      "passage_id": "passage-29a7eda404892801c0e011aabd9771af",
+      "target_band": "A2",
+      "competency": "R03",
+      "prompt": "What does the word \"unattended\" mean in this notice?",
+      "family": "MULTIPLE_CHOICE",
+      "response": {
+        "options": [
+          {
+            "id": "option-2ee79a3a9cb55ba03fd8a84392882602",
+            "text": "Left alone without someone watching them"
+          },
+          {
+            "id": "option-4494e4528c13f00dec16e3c4cb6619c4",
+            "text": "Washed in very hot water"
+          },
+          {
+            "id": "option-e9f983a64935a2b09a2e5f970e758323",
+            "text": "Folded neatly on a table"
+          },
+          {
+            "id": "option-948e6c7426423707939516ea3d23e29c",
+            "text": "Taken away by staff at closing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-fb81fdb677efcd89470aded656e8a4a3",
+      "passage_id": "passage-29a7eda404892801c0e011aabd9771af",
+      "target_band": "A2",
+      "competency": "R02",
+      "prompt": "Residents can book a machine on the same morning they use it.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "response": {
+        "options": [
+          {
+            "id": "TRUE",
+            "text": "True"
+          },
+          {
+            "id": "FALSE",
+            "text": "False"
+          },
+          {
+            "id": "NOT_GIVEN",
+            "text": "Not given"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-020d45c173f399577a369ae0a9da2560",
+      "passage_id": "passage-29a7eda404892801c0e011aabd9771af",
+      "target_band": "A2",
+      "competency": "R02",
+      "prompt": "Each booking lasts ___.",
+      "family": "SENTENCE_COMPLETION",
+      "response": {
+        "max_words": 2
+      }
+    },
+    {
+      "id": "unit-368baffb3c5bfbcde9ea244d7110f605",
+      "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "target_band": "B1",
+      "competency": "R04",
+      "prompt": "What can be inferred about the writer's concern about the garden's future?",
+      "family": "MULTIPLE_CHOICE",
+      "response": {
+        "options": [
+          {
+            "id": "option-88d7c0dde9f556214f6a3795e6b2d86a",
+            "text": "She wants practical improvements while keeping the garden friendly"
+          },
+          {
+            "id": "option-213b8abd34c164ce74d0950ef22744c5",
+            "text": "She wants to close the garden and sell the tools"
+          },
+          {
+            "id": "option-2bdc288c889989b3be4ea7dcd9c96a39",
+            "text": "She wants fewer families to join the garden this year"
+          },
+          {
+            "id": "option-f220a76815fc879ac4796f304f77a25b",
+            "text": "She wants the council to take over the garden completely"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-251d946a566b8825ce9caaf372bc8417",
+      "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "target_band": "B1",
+      "competency": "R05",
+      "prompt": "Choose the best heading for paragraph b.",
+      "family": "MATCHING_HEADINGS",
+      "response": {
+        "group_id": "group-a8d705813c44d0e7dc62d31eac5d38d5",
+        "paragraph_id": "para-778d642fbe6b41a2560d868b6075a8e7"
+      }
+    },
+    {
+      "id": "unit-e85697aa3b5606c4bff3b6dd3587369b",
+      "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "target_band": "B1",
+      "competency": "R02",
+      "prompt": "The council has offered ___.",
+      "family": "SENTENCE_COMPLETION",
+      "response": {
+        "max_words": 3
+      }
+    },
+    {
+      "id": "unit-21e04be3efc36c825781d08d8de114ba",
+      "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "target_band": "B1",
+      "competency": "R06",
+      "prompt": "What does \"which\" refer to in paragraph c?",
+      "family": "REFERENCE_IDENTIFICATION",
+      "response": {
+        "options": [
+          {
+            "id": "option-cb958dd669cf0e094a465d01e9e4db78",
+            "text": "my garage"
+          },
+          {
+            "id": "option-2e9447d47720f2c70ad786720fc41713",
+            "text": "the small shed"
+          },
+          {
+            "id": "option-1b7e16d12b3a5a57cb5e6b1428e5edf4",
+            "text": "the council money"
+          },
+          {
+            "id": "option-60517e4a023b6fd4f95a72ce77604e14",
+            "text": "the bench near the gate"
+          }
+        ],
+        "expression": {
+          "id": "expression-983e333fbfe7754a0a9a7353e087d618",
+          "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+          "paragraph_id": "para-facc77e3da36e499ab88d4f20f8a16aa",
+          "start": 41,
+          "end": 46,
+          "text": "which"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-a8d705813c44d0e7dc62d31eac5d38d5",
+      "passage_id": "passage-f7682f98fa4df68aa8299469a664cb2f",
+      "reuse_headings": true,
+      "options": [
+        {
+          "id": "option-5686455d8213ce5fa9c497cba38fe874",
+          "text": "A successful first year for the garden"
+        },
+        {
+          "id": "option-c09c2d0dc0d465686293c35c7832ad86",
+          "text": "Plans and help needed for this year"
+        },
+        {
+          "id": "option-8cee4ed074db2cddb08709cb2b0a9c3c",
+          "text": "Why a shared shed would help"
+        },
+        {
+          "id": "option-cc79d91fe0e8469b43d54ffcca06374a",
+          "text": "A new garden in a different street"
+        }
+      ]
+    }
+  ]
+}

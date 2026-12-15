@@ -1,0 +1,79 @@
+api-1  | INFO:     Started server process [8]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     172.18.0.1:46298 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46298 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 21:39:45,690 INFO reading_request {"request_id":"5ac743f08e55","method":"GET","route":"/health/ready","status":200,"footprints":["main.browser_safety","main.route_dispatch","main.readiness","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45590 - "GET /health/ready HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:39:46,273 INFO reading_request {"request_id":"2f606888d516","method":"POST","route":"/api/auth/login","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.throttle","db.acquire_connection","db.connection_ready","auth.router.login","auth.service.login","auth.login.lookup_account","auth.login.create_session","auth.login.set_session_cookie","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45600 - "POST /api/auth/login HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:39:46,305 INFO reading_request {"request_id":"5e05de791a24","method":"GET","route":"/api/profiles","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","profiles.router.list_profiles","profiles.service.workspace","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45610 - "GET /api/profiles HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45618 - "GET /api/profiles/cf563335-f50e-44c8-84f7-de7e9d7b20e7/attempts HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:39:46,325 INFO reading_request {"request_id":"189bba618274","method":"GET","route":"/api/profiles/{profile}/attempts","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.attempts","assessment.repository.list_attempts","profiles.service.owned_profile","main.response:200"]}
+api-1  | INFO:     172.18.0.1:45626 - "GET /api/attempts/d287b7c4-4e57-46aa-b810-b374d6fff500 HTTP/1.1" 200 OK
+api-1  | 2026-12-14 21:39:46,350 INFO reading_request {"request_id":"146734f85e54","method":"GET","route":"/api/attempts/{attempt}","status":200,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.detail","assessment.repository.snapshot","assessment.repository.owned","assessment.reading.stages.view","assessment.reading.stages._active","assessment.reading.stages._route","assessment.reading.stages._runtime","assessment.reading.configuration.resolve","main.response:200"]}
+api-1  | 2026-12-14 21:39:46,395 INFO reading_request {"request_id":"5b71bec27f83","method":"POST","route":"/api/attempts/{attempt}/reading/stage","status":503,"footprints":["main.browser_safety","main.route_dispatch","auth.router.current_account","auth.session.acquire_database","auth.service.account_for_session","auth.router.learner","db.acquire_connection","db.connection_ready","assessment.router.assign_reading_stage","assessment.reading.stages.assign","assessment.reading.stages._owned","assessment.repository.owned","assessment.reading.stages._active","assessment.reading.stages._runtime","assessment.reading.configuration.resolve","assessment.reading.stages._route","assessment.reading.stages._pick","reading.assign.bank_exhausted","assessment.reading.stages.assign:error:HTTPException@assessment.reading.stages.assign:234","assessment.router.assign_reading_stage:error:HTTPException@assessment.reading.stages.assign:234","main.response:503"]}
+api-1  | INFO:     172.18.0.1:45630 - "POST /api/attempts/d287b7c4-4e57-46aa-b810-b374d6fff500/reading/stage HTTP/1.1" 503 Service Unavailable
+api-1  | INFO:     172.18.0.1:46834 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46834 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:44892 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:44892 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:46178 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:46178 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | INFO:     172.18.0.1:45254 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:45254 - "GET /v1/models HTTP/1.1" 404 Not Found
+api-1  | 2026-12-14 21:49:43,242 INFO reading_request {"request_id":"4718b4045d1f","method":"POST","route":"/api/auth/logout","status":200,"footprints":["main.browser_safety","main.route_dispatch","db.acquire_connection","db.connection_ready","auth.router.logout","auth.service.logout","main.response:200"]}
+api-1  | INFO:     172.18.0.1:47070 - "POST /api/auth/logout HTTP/1.1" 200 OK
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-14 21:07:55.091 UTC [1] LOG:  starting PostgreSQL 16.8 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1   | 2026-12-14 21:07:55.092 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-14 21:07:55.093 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-14 21:07:55.098 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-14 21:07:55.103 UTC [29] LOG:  database system was shut down at 2026-12-14 21:06:32 UTC
+db-1   | 2026-12-14 21:07:55.111 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-14 21:12:55.206 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 21:13:01.084 UTC [27] LOG:  checkpoint complete: wrote 60 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.845 s, sync=0.023 s, total=5.882 s; sync files=48, longest=0.004 s, average=0.001 s; distance=135 kB, estimate=135 kB; lsn=0/2FF4EA58, redo lsn=0/2FF4EA20
+db-1   | 2026-12-14 21:17:55.185 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 21:17:55.301 UTC [27] LOG:  checkpoint complete: wrote 1 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.102 s, sync=0.002 s, total=0.117 s; sync files=1, longest=0.002 s, average=0.002 s; distance=4 kB, estimate=122 kB; lsn=0/2FF4FE50, redo lsn=0/2FF4FE18
+db-1   | 2026-12-14 21:22:55.401 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 21:22:58.433 UTC [27] LOG:  checkpoint complete: wrote 31 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.010 s, sync=0.013 s, total=3.032 s; sync files=24, longest=0.005 s, average=0.001 s; distance=102 kB, estimate=120 kB; lsn=0/2FF69A08, redo lsn=0/2FF699D0
+db-1   | 2026-12-14 21:27:55.533 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-14 21:27:58.371 UTC [27] LOG:  checkpoint complete: wrote 29 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.818 s, sync=0.011 s, total=2.839 s; sync files=15, longest=0.005 s, average=0.001 s; distance=155 kB, estimate=155 kB; lsn=0/2FF90700, redo lsn=0/2FF906C8
+db-1   | 2026-12-14 21:40:56.304 UTC [2923] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 21:40:56.304 UTC [2923] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 21:40:56.304 UTC [2923] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 21:40:57.393 UTC [2927] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 21:40:57.393 UTC [2927] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 21:40:57.393 UTC [2927] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 21:40:58.648 UTC [2938] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 21:40:58.648 UTC [2938] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 21:40:58.648 UTC [2938] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 21:40:59.932 UTC [2942] ERROR:  Immutable diagnostic evidence
+db-1   | 2026-12-14 21:40:59.932 UTC [2942] CONTEXT:  PL/pgSQL function protect_evidence() line 2 at RAISE
+db-1   | 2026-12-14 21:40:59.932 UTC [2942] STATEMENT:  UPDATE assessment_responses SET answer='edited' WHERE item_id=$1
+db-1   | 2026-12-14 21:41:02.575 UTC [2952] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 21:41:02.575 UTC [2952] DETAIL:  Key (owner_id, active_profile_id)=(ada5aeef-42f2-425f-a1b2-bb267c2a7a3e, d3b01447-ecca-4754-9f4a-9e09b332c00d) is not present in table "language_profiles".
+db-1   | 2026-12-14 21:41:02.575 UTC [2952] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 21:41:02.577 UTC [2952] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 21:41:02.577 UTC [2952] DETAIL:  Failing row contains (22de2d50-da0a-4fad-998d-4a9cf47775d2, ada5aeef-42f2-425f-a1b2-bb267c2a7a3e, en, fa, 2026-12-14 21:41:02.531877+00, null).
+db-1   | 2026-12-14 21:41:02.577 UTC [2952] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 21:41:03.428 UTC [2963] ERROR:  insert or update on table "learner_settings" violates foreign key constraint "fk_settings_owned_profile"
+db-1   | 2026-12-14 21:41:03.428 UTC [2963] DETAIL:  Key (owner_id, active_profile_id)=(f60a0253-724d-404b-94ac-2958995211d8, 39cea33a-63eb-43af-9189-2eb9d246fca2) is not present in table "language_profiles".
+db-1   | 2026-12-14 21:41:03.428 UTC [2963] STATEMENT:  UPDATE learner_settings SET active_profile_id=$1 WHERE owner_id=$2
+db-1   | 2026-12-14 21:41:03.431 UTC [2963] ERROR:  new row for relation "language_profiles" violates check constraint "active_languages"
+db-1   | 2026-12-14 21:41:03.431 UTC [2963] DETAIL:  Failing row contains (9e5e17e2-7d9f-4005-8c6b-765480bb7aa1, f60a0253-724d-404b-94ac-2958995211d8, en, fa, 2026-12-14 21:41:03.380196+00, null).
+db-1   | 2026-12-14 21:41:03.431 UTC [2963] STATEMENT:  INSERT INTO language_profiles(id,owner_id,learning_language,support_language) VALUES ($1,$2,'en','fa')
+db-1   | 2026-12-14 21:41:03.599 UTC [2965] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 21:41:04.551 UTC [2972] ERROR:  column "unknown_column" does not exist at character 45
+db-1   | 2026-12-14 21:41:04.551 UTC [2972] STATEMENT:  CREATE TABLE rollback_probe(id int); SELECT unknown_column;
+db-1   | 2026-12-14 21:41:04.674 UTC [2976] WARNING:  there is already a transaction in progress
+db-1   | 2026-12-14 21:41:05.592 UTC [2983] ERROR:  duplicate key value violates unique constraint "uq_accounts_email"
+db-1   | 2026-12-14 21:41:05.592 UTC [2983] DETAIL:  Key (email)=(author@example.org) already exists.
+db-1   | 2026-12-14 21:41:05.592 UTC [2983] STATEMENT:  INSERT INTO accounts(id,email,password_hash) VALUES ($1,$2,$3)
+db-1   | 2026-12-14 21:41:05.841 UTC [2987] WARNING:  there is already a transaction in progress
+
+--- stderr ---

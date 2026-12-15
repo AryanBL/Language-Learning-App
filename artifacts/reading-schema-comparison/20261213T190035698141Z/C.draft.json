@@ -1,0 +1,265 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. It is open from 7 in the morning until 9 in the evening. Please bring soap and a basket for your clean clothes. Do not leave wet clothes in the machines overnight."
+        },
+        {
+          "ref": "b",
+          "text": "First, check the pockets of your clothes and remove coins and paper. Put only one load in each machine. If a machine is full, wait in the chairs by the door. Please do not put shoes or blankets in the small machines."
+        },
+        {
+          "ref": "c",
+          "text": "After you finish, clean the filter and wipe the top of the machine. Take your clothes with you when you leave. If something is broken, tell the building manager. Thank you for keeping the room clean and quiet."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "Maya's New Neighbourhood",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "When Maya moved to a smaller flat near the station, she worried that her life would feel narrow and quiet. Her old house had a garden, but the new flat had only a balcony. She could hear trains, and the street below was busy at night."
+        },
+        {
+          "ref": "b",
+          "text": "At first, Maya missed her garden and cooked simple meals indoors. Then she found a park behind the library, where neighbours grew tomatoes and herbs. She began to visit every Saturday, carrying seeds and staying to talk with them after lunch."
+        },
+        {
+          "ref": "c",
+          "text": "Mrs Patel, who lived on the same floor, noticed Maya's habit and invited her to a community lunch. There Maya met people who shared tools, swapped books, and organised a walk. The flat still felt small, but her days became fuller because she knew people nearby."
+        },
+        {
+          "ref": "d",
+          "text": "Now Maya keeps herbs on her balcony and joins the Saturday walk before shopping. She still hears the trains, but they no longer bother her. The move changed her routine, yet it gave her a neighbourhood that felt like home."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A worrying move to a small flat"
+            },
+            {
+              "ref": "h2",
+              "text": "Finding people and places nearby"
+            },
+            {
+              "ref": "h3",
+              "text": "A new routine and feeling at home"
+            },
+            {
+              "ref": "h4",
+              "text": "A trip to another city"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the main purpose of the guide?",
+      "justification": "R01 gist: the whole guide gives instructions for using the shared laundry room, not only opening hours or complaints.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain how to use the shared laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "To announce the opening hours of the laundry room"
+        },
+        {
+          "ref": "c",
+          "text": "To ask residents to book a machine in advance"
+        },
+        {
+          "ref": "d",
+          "text": "To complain about noise in the building"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room."
+          },
+          {
+            "paragraph": "c",
+            "text": "Thank you for keeping the room clean and quiet."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "In the guide, 'load' means a group of clothes washed at one time.",
+      "justification": "R03 vocabulary in context: 'one load in each machine' shows the intended sense of load.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Put only one load in each machine."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "You may leave wet clothes in the machines overnight if you return early in the morning.",
+      "justification": "R06 reference and cohesion: the prohibition in paragraph a applies to wet clothes in the machines overnight, contradicting the statement.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Do not leave wet clothes in the machines overnight."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "If something is broken, tell the ______.",
+      "justification": "R06 reference: the sentence completion requires resolving who is told when something is broken, stated explicitly in paragraph c.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "building manager"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "tell the building manager"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-1",
+      "prompt": "'Fuller' in paragraph c means Maya's days had more activities and people.",
+      "justification": "R03 vocabulary in context: the fuller days are explained by knowing people nearby after meeting them at lunch.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "her days became fuller because she knew people nearby"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-2",
+      "prompt": "Choose the best heading for paragraph c.",
+      "justification": "R03 vocabulary in context within a heading task: paragraph c is about meeting neighbours and sharing activities nearby, matching the heading about finding people and places nearby.",
+      "family": "MATCHING_HEADINGS",
+      "group": "g1",
+      "paragraph": "c",
+      "answer": "h2",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Maya met people who shared tools, swapped books, and organised a walk."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-3",
+      "prompt": "What no longer bothers Maya?",
+      "justification": "R04 inference: Maya still hears the trains but they no longer bother her, requiring a short extractive answer.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "the trains"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "She still hears the trains, but they no longer bother her."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-4",
+      "prompt": "What does 'it' refer to in 'yet it gave her a neighbourhood that felt like home'?",
+      "justification": "R05 text organization and reference: the subject of the preceding clause, the move, is the antecedent for 'it' in the concluding sentence.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The move"
+        },
+        {
+          "ref": "b",
+          "text": "her balcony"
+        },
+        {
+          "ref": "c",
+          "text": "the Saturday walk"
+        },
+        {
+          "ref": "d",
+          "text": "a neighbourhood"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "d",
+        "text": "it gave her a neighbourhood"
+      },
+      "referent": {
+        "paragraph": "d",
+        "text": "The move"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "d",
+          "text": "The move changed her routine"
+        }
+      ]
+    }
+  ],
+  "rationale": "Two independent passages meet the A2 practical guide and B1 short narrative specifications. Passage A items cover gist, vocabulary, reference-based contradiction, and extractive completion. Passage B items cover vocabulary, matching headings, inference-based short answer, and reference identification, with exact text evidence for each key."
+}

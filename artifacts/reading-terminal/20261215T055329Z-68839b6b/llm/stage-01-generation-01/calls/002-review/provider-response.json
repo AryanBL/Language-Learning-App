@@ -1,0 +1,66 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 8.4888513220003,
+  "body": {
+    "id": "01a27844-25fc-7431-802b-42d251b9be53",
+    "object": "chat.completion",
+    "created": 1797314061,
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"units\": {\"q-a-1\": {\"family\": \"MULTIPLE_CHOICE\", \"question\": \"q-a-1\", \"answer\": \"a\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"a\", \"text\": \"The community laundry room opens at seven on weekdays and at nine on Saturday morning.\"}]}}, \"q-a-2\": {\"family\": \"MULTIPLE_CHOICE\", \"question\": \"q-a-2\", \"answer\": \"a\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"c\", \"text\": \"Please do not leave clothes unattended, because staff will remove them at closing time.\"}]}}, \"q-a-3\": {\"family\": \"TRUE_FALSE_NOT_GIVEN\", \"question\": \"q-a-3\", \"judgment\": {\"answer\": \"FALSE\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"a\", \"text\": \"Residents must book a machine before noon on the day before use.\"}]}}}, \"q-a-4\": {\"family\": \"SENTENCE_COMPLETION\", \"question\": \"q-a-4\", \"answer\": \"one hour\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"b\", \"text\": \"Each booking lasts one hour\"}]}}, \"q-b-1\": {\"family\": \"MULTIPLE_CHOICE\", \"question\": \"q-b-1\", \"answer\": \"a\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"c\", \"text\": \"I hope the garden can grow without losing its friendly, neighbourly feeling.\"}]}}, \"q-b-2\": {\"family\": \"MATCHING_HEADINGS\", \"question\": \"q-b-2\", \"answer\": \"h-b\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"b\", \"text\": \"For this year, we hope to add a small shed for tools and a bench near the gate.\"}]}}, \"q-b-3\": {\"family\": \"SENTENCE_COMPLETION\", \"question\": \"q-b-3\", \"answer\": \"some money\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"b\", \"text\": \"The council has offered some money\"}]}}, \"q-b-4\": {\"family\": \"REFERENCE_IDENTIFICATION\", \"question\": \"q-b-4\", \"answer\": \"a\", \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"c\", \"text\": \"which\"}, {\"paragraph\": \"c\", \"text\": \"my garage\"}]}}}, \"quality\": {\"cefr_plausible\": true, \"competency_fit\": true, \"distractors_plausible\": true, \"free_of_cross_item_leakage\": true, \"fair_and_accessible\": true, \"topic_and_genre_fit\": true, \"writing_burden_appropriate\": true, \"passages_independent\": true}, \"findings\": []}",
+          "refusal": null,
+          "reasoning": "Extracting answers from two passages with multiple-choice, true-false, and fill-in-the-blank constraints.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.summary",
+              "summary": "Extracting answers from two passages with multiple-choice, true-false, and fill-in-the-blank constraints.",
+              "format": "unknown",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "Q-PaDgEsLfvqUVFuFKL7h-x5NojI-btyfNOd2qSb6sp1mGpy-dAe-4DXC3B3veAmx0VtUQo_QrbTPs9vPxkI10vo2nWNEjQeirNKzYEDSQ-nIgklS6VcL694lGNPTjirJo3js_gcfatkOfIVkA4EuPg1w2ZwngOtFu8rvdaBJCHGjQIMk5TiS9HzUeQ-4degj_KnS0ajemA_tRBA-GvNdcGj0VIhHgUGGL4zmUJjP8JYnnlM4LbDpowVYB4P_z0ufusv6uVre2f60JyPf9i_3WUHpsvq9q5MUx51GYD3JlcbH_dp8hMT721f5ot56_lhQtyhGqwz1ZTymkPe9go_2PNTRh1fGyG6ywjzx3jHTlkmEEtcY0wFLgJcbowQTdq5mRpVNTroxc67q7ZqI8EzJIycg7BwMHd9bKXhelfS6DxqEk5jpF4ikMPO8R-j8Ejz1pMEAJLjJoG2xoKoYKFDmYI2nOtNtWg057UoA4uqELq2IxNXtKOitcPgZHRYK2ADB7NKea3FfsaTDkIcvRnLA1s8_Pilq-uruUg0PvIptE5i6ZlQxdnCqcev37qGyC0W0_fZ1O9WqOqcDkS5GH5lyT1z8DvQi180FERtm8SjEu8k68B9-ldhlwcY5o_QHwyUlQgl7PJ6kFNtNfCSCxBHXTjvWA-SdpsTWD-rAI7V-EX6ld-kgBSuzZ5G9E0Z6NmGf3d4HBTs1qgs8ALWW9trfvM7SwBmzHHvZZ8qaIHOcbArZ5LbWXR1yqzu7Cdn1CGlExiLsp6PhMTRJyaX-wNFyN4uJl5C60d832o63I8SirGlwJ5zX3bvz3WwAVfqgDEL9uvkIB00eJamk5VjqNfLfg4FBcailB9Yb_O_j1ft7Zdpza-voVMEjni23DCBuge0RZYF91hJdXt0gYwkx7nIYR8t0pUdIm4iwrWFJaWWr6WIXG5-IxfoWFVGBaYr3QsPBwlVXSPlh-PkD9jEBi-QGPanDuLxkNsFDg_6blAWDeNy3RRQ_KwloMfePQwY6tfdpsyVsNa-c5yWgDctdLaGNxbPM7KYHXoU8JhQF9qRCghnlv6FqfMMpiP8S14iV4Dh_lBfZ5lPytaEep0nZ4g0JgIm60NkI3oC3bAq0cWXOJADJz2lYRuIL-g3820uUikwAunOFnxVEx1RAj0jaHTXO8F420Ngg-KeyuC-LMPggADSBXa65bjIo1EQWkJld6wztyfUiTVJkXs22g2QXaSK8maXMjFhjrKcMYPf25efpQFTEB6FxW2RSDxH-tO4nR8gvSfzQWrKQsgPyjWOwqc7nJsAgNUM57h0BLiof4zx5TkuaKY-OOe5oTMt3CLujrKXEXoBBk3cWiOHXgA_oQJ2iPm6a0TgM3N8Jq5QvB1ApmWsrLwAmc4xLeX79jzD6JpBrrNjo1pFQstr25GC62uPDfKK1864Yhv0Y5w1DDaMG4lVq1ZCNdVtdqulJ62HXsEJfKBXUEt4YrC_U3dbiBNl4LIzDm2-mEY7W35HMCr7L-MednJLqOgUyfmxXed6H3IXbi-m9nNgJSTq0uV_0vcYVJ7W63tgZjeEJrA7Q-x5hlbzHv-FZPnQYOxeWw-ENj6R6XHrt8fm5Vp53cbbK77ervaferz6bgCPQR7Kt0_scwITFbCzIgvKfjDq0b73ikfXOfHsmJzCS4gfwV0WYRvjybXqlYLjRb_JEdTErTaLCMSNt6CXsPoH9WsH8QXwJFP6V_HfOj0AQ57qnXOFcH1Qx7N7T8Qo3eoheRrfcv5T-qvxsEbBk7WofkHuk-Lmec6CRoj9hCrF2CR3ocHFKMlZOYV6FpYTiwwG-CepIxO0B7tnpD5hCjfDk86RighRqE9FSYwRjgIdmrUMLzwoPigzlbyBqpUJ9hPpwn_izgdXKgJUpqHo7be8LnrnVHroF_SGeSux0GEBGfIP-WzkIJaDEuxg-d91c6SiYxvaVf4meRX8K_6pUPTbirRib6JPOL7-gH4RRmtMgwOWUQg7qknOCh8DBJkxRHwdhl9Y_JUHCuISBvEvO5cQX7iDl0cmORfGLLZrbI_qs9vJ9WPOtxPkD58ON-2cyZAAULH2aoi-U5Fpld4sPsMDfrH9SYsBpLljPY4g_uLOLJAJqujpBLh9SDpDBD_WTCf8tHsBnprFcdOovvnxQBPKo5zIKvvXHbwxrqQmbmGxg_t7EZ2Wkaxb-ZsRAH3JzWQox7qXEwxIgYMl6HTqb0BlHEQCdkIWFuKbcfJtP2J31AfirkeOPy9sI3LZAkGD8ROiFhe3MXQzmqBAMggu36_QhuViffFbwfePSAu9MQip7qEKfigaCoj8HzGIj0cb5_YtoJW50QyzS61UumZ6Oa-_x8OhdUYtcJANH2MZO42OAdm4gcYse6ieU2FIIvn4cn3rv5iv1MV9rZV4c7dUAL2gFXo8_QGTCq2rJ_HE8YxXCuTez_J-FosKRgfI-9LOVL9V8kxtdnKxAhgrs3egK9SC_f36AbxGrbQLfdgL5aQIdAheBLcRbS8l32p-eaq_ofyWmFbuhPojypNAnnys3KO2YT0w5jBF4lI_VZJkGOttbJC6RASZxC04jIkOO6DKvIwQUAjEeNCNZ5gGLdJLESoQNKHzKomErzz_MevrLkKckHYI5qjyzguoYTntZcSZ2QxT0qAkejXRIsb3HtFqtrOXzq3FCiDGA_5g6oaIU4Kfu7JQlXSuci-EPQ_383jxGqSZNAdZdOzkInzaJXoJiYsWJtPCLNxTJpYy9gCh_1dPIxNwCCgQzQGirwGV6GoQXORduFQ6imEILdRU_VMLiPdcW_PsM6ruGtnhIqz4El5ksyAcclBMt-xQG1d8Wpk3mcL_SqDCwzjDeUUJ2dtpTkrmg8ccWkqvR5FWt7R1sbP8QesztJDMrVI4hIukTKTlJSM7U7Aku86tqT1ymkP2CGtxLzrqp9WKaHPgFsG8MkgS131_Oy0_wlP_morYN8hTTLLOefSg_GN9plZZfcd9_ifNJloPEMID24di4BngjPcYGzGwfivM35vCb1OOhJ4NF9ek_60louARLBbb1eeHvtkDaLtgDIzcldT8yg9sXGZrK91mmT3iqZrQ-ZJBksk-yUQHI-5IpRnVDPslyk9KJ6kVTV4jHRj3PUYq5zXaCkzeTAapRsikgbCZFnW7-hS_RNr7zxVnPmLrKbI9U6bZDOgV38oSNh4lLv0YKudMeli5nTi56oxpS6imd_BL4Q4ZE6GCBCYbbuHG_icG2dU5_9Z8ET1drFCy5vkS1IMWVhCJu4z7mCS8QUKIqbO-vevz0jNnUnao4c4nfAlmm83ELgDTGyDjhWBCWHQrba3iWdAwux1vR68DyfVQsKYgfyx4yoZY1s4Y39erAtPPg1NGaTbfJnIcB-a9BSnbQLCrYZ1nZDjXP4wP5wE5uGrUGayqNv0dOp-Q1he2WWduK0IYl2sl7Qr-qNkcnQDdj7UuyHa78GBupWcOKt7DxxGHeO2u2vWiHxknhhhvF-oDsVxt2ui-wfmv5RjPXQi-2xintl8gfOxP0VFVXcU2n5r0Jzt3fld4nkNyNPhX9l8_0eMcxMahEebdYBKuDx43CcBK_wj59ipda5o4WxDnuxjKgt1ZHVQLmKsxzW877M95Ad8bjoHxWU-dywhtoiuCO_DeVeuHmxJ6bsDzEpd809aG3hH0G0iWfBEz_vg_q3RnFf0a0lRHmUQAM2iK3BsMWmVfK5RThxZiQRjbFaUDcyVRx64uhchFkuHjtrdgfrRiKfQ504K2hvGGw1gF-kAzLRni3ea_YTKYgKXEueqXXnrGOcwX10w7y58K6nVokMgsecX9TZD6j8RcrH8PRBMGq1NlQkW2eXB8eZ9HJWN_kth0Kw_E6rfL5jmFbDTyabGo8eviSpthb9OUtMnd1VxoJlfRWSmYZYuhGRtQaNk0WQQpy7F7iSoHcRKdrgsMt7k8p50ba42J25P551wSBNcy7mzWaE-tQNJNI8LTwWVDI3__8pBeNeyQPcy3MRD8fb3d746KJ9x_5-KXujisfQ0thUsG-nUh_NCvgMNoUZ_2dE5ypmfC7B7ihSGqv2QohfdfX61zovsY3e3D06X1i-mMmS4fFEhDIK0uXV9szB5N8ul3kozz4nKRyDTep_yjnHiEhWLo-h2gZ5DSCX5CTyp1vsR5q8nNp1NFv1ujUS2Q28DiXTDkmd9nvY82RQafjVwAcW4sMcJwFfAbDViGSMRgwtMLvi9C6MagVEN1OIP0XHdp4yy-b8wVhoODDgj7LtyoNAJvwNwYWF0OYU-DO1nGW8v7en7wsWY54yeOfudVj6xR4BAS4RftFAyRsoMPIcxFBvr5AYCRqf0L0Bdep2CVBG_k-Rl2dEBX2JmyNX6cDmLLN4BdPV1nqnNLwCEaHEo9mCYYhicW8SiOhNuxxgLK1VcqFGRCTUZfpU8tRQxS1KwR0TNMw4Aq9ZMl1CZqPTrBI6lkilgO3oOOM4otFqypjX59N_cnNmTJK9S4NVAo-_ynJsaWcgosfsJat5ulfsZXd-wWtSJkZSuh-pI7heMKBEF44h-j-FZGL9j3v0uy-HNZM6GPQ3DrhfXEIxh1-35Pf0rDJkMhAbLevcKfdTU_coPjZhR95s82LvY7ldwQmFZ80zYIyIgzZd6_8klV4Lzn5PcDEtI4-RlmBYX2zAR4KPsqhgyvhYd3z5QBjK_WAVBS5dWw7na7hd6NK4LUw2UiVwMGMMV7-MBhlAyc5X8NTJSAuhf8k4fTWy9eyRgdrv93DUYwbPYbUNuZ2nI6AJIZsTZzsB2dnHQkDzNhSS7xAdEzQoSfV7j0EQVy0hW9GY0Y_5lwcZAtacGqrwgCNmM8753jbkvQ_txIePcX9EtMRVzljqeEWMH9hesUoT6YXdwQ0SSNppP19L3mlB2PfqAmsRgAz3-DREar2TdbcNSoPEExORYNDZrABbPb9WJ11JbKB0rk9MBfcJpJJ44_gJagj34-B43gCq-Klu9pNoRfGzWxr-keZmbmqec91BNILuHPul4IkGsdfbc7saMk4TGpxfRiMk1p0eP7fwiKWFy2STWHbmZzXoV5R6xlL3o1wQRiDBrE9BGw4f0IxB0iVr4ovTxfmGsNANGPE8eGcGIRMg6VO45d94iheAzxHv5pHA6YBHDVmyXGGZ2Kb5Se6zcTmgFZ4ZEjZy33y1OqWBm65GploRlfQ0cbzxtu7E5IH5Pq_wF5bQsRbiCU8zS1MnaZJBfAgKol_ZUFTkBlLO7yq54JKzXSw1LcIkEP4cqWbpbgbBSWqQ6wWZNmzDj3tKM8K4mB6EGHl6jU4un1Mwtedztks7WQ9MoqOHrZwelT6rWLGGgtR4BlIpvuMHwjtgl0UT8FuS_C_u8XL447dNYB5DF700ZznGdc6DiGRjJY-gmXguk0kA2h2uLjqQe1BDGO48TDGP3h8dkzKkTSCawbHd6pKLo4qqNkDmXjOmG7-vZRY02h3R8KJ2tCsVSkaPW8rAKjPiLzUCk1maLvKPP5Wholib5qhWQZMzYTaA.eyJlbmRwb2ludF9zbHVnIjoibWV0YS9tdXNlLWVtYmVyLTEuMS0yMDI2MTIwODpmcmVlfG1ldGEifQ",
+              "format": "unknown",
+              "id": "rs_6b20d610c6152b46df4147fc:rs_01a2784431fc70f1a1c7e603228ea2bc",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 6453,
+      "completion_tokens": 1259,
+      "total_tokens": 7712,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 587,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "raw_text": null
+}

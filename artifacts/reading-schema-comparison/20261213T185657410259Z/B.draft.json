@@ -1,0 +1,269 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. Please use the machines between 8 a.m. and 9 p.m. Put your clothes in one machine only, and do not leave them there after the wash ends."
+        },
+        {
+          "ref": "b",
+          "text": "Before you start, check the pockets of your clothes. Take out coins, tissues, and pens. These small things can damage the machine. Use only the soap powder in the blue box."
+        },
+        {
+          "ref": "c",
+          "text": "When your wash is finished, clean the filter and wipe the top of the machine. Put wet clothes in your basket and take them home. If something is broken, write the problem on the sheet by the door. Thank you for keeping this room clean for everyone."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "Maya's Return",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "After ten years in another city, Maya came back to her street for a weekend. The bakery where she bought bread as a child was closed, and its windows were covered with paper. For a moment, she felt she had arrived in the wrong place. Then she heard children laughing in the park across the road."
+        },
+        {
+          "ref": "b",
+          "text": "Mr Ellis, who lived next door, invited her for tea. He explained that the bakery had become a community library, run by volunteers. New trees had been planted along the pavement, and the park now had a stage for music on Sundays. Maya listened, surprised by how much had changed, yet pleased that neighbours still knew her name."
+        },
+        {
+          "ref": "c",
+          "text": "Before she left, Maya helped the volunteers put chairs in the library for a story afternoon. She chose a seat by the window and read to three children, just as someone had once read to her. The street looked different, but it still felt like home. She decided to visit in spring, when the trees would be green."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A street that has changed"
+            },
+            {
+              "ref": "b",
+              "text": "A journey to another city"
+            },
+            {
+              "ref": "c",
+              "text": "A new bakery opens"
+            },
+            {
+              "ref": "d",
+              "text": "Music lessons for children"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "R01 gist: identify overall purpose of instructions.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain how to use the shared laundry room correctly"
+        },
+        {
+          "ref": "b",
+          "text": "To advertise new washing machines for sale"
+        },
+        {
+          "ref": "c",
+          "text": "To ask residents to buy soap powder"
+        },
+        {
+          "ref": "d",
+          "text": "To describe the history of the building"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room."
+          },
+          {
+            "paragraph": "c",
+            "text": "Thank you for keeping this room clean for everyone."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "Coins and pens left in pockets cannot damage the machine.",
+      "justification": "R03 vocabulary in context: damage is contradicted by explicit statement about small things.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "These small things can damage the machine."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "Wet clothes should be left in the machine after washing.",
+      "justification": "R06 cohesion: them refers to clothes and instruction prohibits leaving them.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "do not leave them there after the wash ends"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "If something is broken, write the problem on the ______.",
+      "justification": "R06 reference/cohesion: locate the sheet mentioned as destination for the problem.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "sheet"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "write the problem on the sheet by the door"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-1",
+      "prompt": "The bakery was turned into a shop selling bread.",
+      "justification": "R03 vocabulary in context: become a community library contradicts shop selling bread.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "the bakery had become a community library"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-2",
+      "prompt": "Choose the best heading for paragraph b.",
+      "justification": "R03/R05 text organization: paragraph b mainly explains changes to the street.",
+      "family": "MATCHING_HEADINGS",
+      "group": "g1",
+      "paragraph": "b",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "New trees had been planted along the pavement, and the park now had a stage for music on Sundays."
+          },
+          {
+            "paragraph": "b",
+            "text": "surprised by how much had changed"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-3",
+      "prompt": "Where did Maya read to the children?",
+      "justification": "R04 inference: chairs put in library for story afternoon, then she chose a seat and read there.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "library"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "put chairs in the library for a story afternoon"
+          },
+          {
+            "paragraph": "c",
+            "text": "read to three children"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-4",
+      "prompt": "What does 'it' refer to in 'but it still felt like home'?",
+      "justification": "R05 text organization/reference: resolve it to the street in the same sentence.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The street"
+        },
+        {
+          "ref": "b",
+          "text": "The library"
+        },
+        {
+          "ref": "c",
+          "text": "The window"
+        },
+        {
+          "ref": "d",
+          "text": "The park"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "c",
+        "text": "but it still felt like home"
+      },
+      "referent": {
+        "paragraph": "c",
+        "text": "The street"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "c",
+          "text": "The street looked different, but it still felt like home."
+        }
+      ]
+    }
+  ],
+  "rationale": "Two independent passages at A2 and B1 with varied families, exact evidence anchors, extractive answers within word limits, and a reusable heading group for passage B."
+}

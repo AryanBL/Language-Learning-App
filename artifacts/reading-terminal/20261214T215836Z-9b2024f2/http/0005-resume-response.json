@@ -1,0 +1,284 @@
+{
+  "status": 200,
+  "elapsed_seconds": 0.014861831998132402,
+  "body": {
+    "id": "d287b7c4-4e57-46aa-b810-b374d6fff500",
+    "skill": "reading",
+    "state": "awaiting_answer",
+    "result_level": null,
+    "created_at": "2026-12-14T21:08:20.597944Z",
+    "archived_at": null,
+    "reading": {
+      "stage": 2,
+      "state": "in_progress",
+      "completed_units": 8,
+      "max_units": 32,
+      "delivery_id": "f86694e5-51e9-4353-a5a0-ed6fa24a7edb",
+      "module": {
+        "language": "en",
+        "target_band": "B2",
+        "blueprint_id": "B2",
+        "blueprint_version": "1.0.0",
+        "passages": [
+          {
+            "id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "ordinal": 1,
+            "target_band": "B2",
+            "genre": "reflective_narrative",
+            "topic": "public services",
+            "reading_purpose": "leisure",
+            "title": "A Shared Front Room",
+            "word_count": 358,
+            "paragraphs": [
+              {
+                "id": "para-c33aae253648691dedd92e1bf075dc40",
+                "text": "I had not visited our public library for almost ten years when, last autumn, a broken heating pipe forced the council offices next door to close and sent a stream of neighbours through its doors. I went in mainly to escape the cold, expecting rows of silent shelves and a desk where nobody would look up. Instead, I found a warm room full of conversation, where children were reading aloud in one corner and older residents were arguing cheerfully about a chess game. The place felt less like an institution and more like a shared front room."
+              },
+              {
+                "id": "para-3d5f096e373aadd5080801b2efa3beee",
+                "text": "Mrs Patel, who has worked there for twenty years, recognised me at once and asked about my mother, although I had only borrowed books as a teenager. She showed me a small exhibition of photographs from our street in the 1960s, then helped me trace the house where my grandparents had lived. When I asked for information about local history records, she brought out folders, maps and newspaper cuttings that no website had ever shown me. I left with copies in my bag and a surprising sense of being known."
+              },
+              {
+                "id": "para-30f00b41c23c23cceb63a312ae145c94",
+                "text": "Over the following weeks I returned for reasons I had not planned. On Tuesday evenings, the library offered beginner computer classes for people who wanted to send emails or apply for jobs online. A retired bus driver taught me how to attach a photograph to a message, while a young mother beside me learned to book a doctor's appointment. The classes were free, patient and practical, and nobody was made to feel foolish for asking a basic question twice. Slowly, the building became part of my weekly routine."
+              },
+              {
+                "id": "para-4ead2237f363a89f60f389ee21907d93",
+                "text": "Now I understand that a public service is not only a counter, a form or a timetable. It can also be a place where strangers become neighbours and where memory is kept alive by ordinary acts of help. The library has not solved every problem in our area, and its opening hours are still too short. Yet it has changed how I see the town: not as a collection of separate houses, but as a community that occasionally gathers, learns and remembers together."
+              }
+            ]
+          },
+          {
+            "id": "passage-46941e857b1576d87577ba8664606f7d",
+            "ordinal": 2,
+            "target_band": "B2",
+            "genre": "feature_article",
+            "topic": "community decisions",
+            "reading_purpose": "information_and_argument",
+            "title": "A Square for People or Cars?",
+            "word_count": 350,
+            "paragraphs": [
+              {
+                "id": "para-f316ee557ee17cd352a989d4a664ad5d",
+                "text": "Every Saturday morning, the market square in Milltown fills before eight o'clock. Stallholders unload vans, bakers arrange loaves in the windows of nearby shops, and the first customers arrive carrying bags for fruit, flowers and cheese. For several years, however, the square has also been crowded with parked cars, making it difficult for people to move between stalls. Last month, the town council proposed closing the centre to traffic on Saturdays, arguing that pedestrians would have more space and that the historic square would become safer and more pleasant."
+              },
+              {
+                "id": "para-2ef3e2b68b953494ce4952dfe8643abb",
+                "text": "Not everyone welcomed the idea. Several traders warned that customers who drove into town might stay away if they could no longer park beside the market. One café owner said deliveries would become slower and more expensive. The council therefore published a survey of shoppers on previous Saturdays. The survey was not used to predict future income; it simply recorded how much different visitors had spent on those days. It showed that people arriving by bus often stayed longer and spent slightly more per visit than drivers who made a quick purchase and left."
+              },
+              {
+                "id": "para-9babe4559cca46174de655ccdc336c8b",
+                "text": "Residents expressed a wider range of views at a public meeting. An elderly woman supported the proposal because new benches and trees would give older people somewhere to rest in the shade. Teenagers asked for a space where they could meet without being moved on by shopkeepers. Parents of young children welcomed the removal of cars but worried about cyclists riding through the crowds. Others questioned whether buses would be frequent enough for people travelling from villages outside Milltown, especially in bad weather."
+              },
+              {
+                "id": "para-f6f33101aa375d48c4347ada452f5f8f",
+                "text": "After listening to these competing concerns, the council voted for a trial lasting three months rather than a permanent change. During the trial, delivery vans will have access before eight in the morning, and a temporary car park will open behind the station. I would not yet argue for a permanent ban, because the evidence about spending is limited and the needs of traders are real. A trial, though, allows the town to learn from experience instead of arguing only from fear or hope."
+              }
+            ]
+          }
+        ],
+        "scoring_units": [
+          {
+            "id": "unit-a184303fed30cdaea448e25194967d48",
+            "passage_id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "target_band": "B2",
+            "competency": "R05",
+            "prompt": "Choose the heading for paragraph b.",
+            "family": "MATCHING_HEADINGS",
+            "response": {
+              "group_id": "group-cd9dec7cf52d8fadca6660998a2e62aa",
+              "paragraph_id": "para-3d5f096e373aadd5080801b2efa3beee"
+            }
+          },
+          {
+            "id": "unit-213a49b504de82e3f587b9a1f5bd9ac9",
+            "passage_id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "target_band": "B2",
+            "competency": "R05",
+            "prompt": "Choose the heading for paragraph c.",
+            "family": "MATCHING_HEADINGS",
+            "response": {
+              "group_id": "group-cd9dec7cf52d8fadca6660998a2e62aa",
+              "paragraph_id": "para-30f00b41c23c23cceb63a312ae145c94"
+            }
+          },
+          {
+            "id": "unit-aec2f8d874a95130bb87dbd47cd800bd",
+            "passage_id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "target_band": "B2",
+            "competency": "R02",
+            "prompt": "Mrs Patel helped the narrator find information about ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 4
+            }
+          },
+          {
+            "id": "unit-2182020072ecb57f05f3f464f5762535",
+            "passage_id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "target_band": "B2",
+            "competency": "R02",
+            "prompt": "On Tuesday evenings, the library offered ___.",
+            "family": "SENTENCE_COMPLETION",
+            "response": {
+              "max_words": 4
+            }
+          },
+          {
+            "id": "unit-7d74a72a2a6b42544fc6287cb726b842",
+            "passage_id": "passage-46941e857b1576d87577ba8664606f7d",
+            "target_band": "B2",
+            "competency": "R04",
+            "prompt": "What can be inferred about the council's decision to hold a trial?",
+            "family": "MULTIPLE_CHOICE",
+            "response": {
+              "options": [
+                {
+                  "id": "option-232d7eff1ca01e9c878b43f0150b9fcb",
+                  "text": "It had already decided to ban cars permanently"
+                },
+                {
+                  "id": "option-9bf96c219a4fcce82ac775300f381110",
+                  "text": "It wanted evidence before making a permanent decision"
+                },
+                {
+                  "id": "option-6b0ed53f319420685127572272d764ce",
+                  "text": "It wanted to avoid consulting local residents"
+                },
+                {
+                  "id": "option-a1308e057530b716e55ebf6277e361e6",
+                  "text": "It believed traders would certainly lose income"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-1eceb0242d3e4339555a72da81f7f077",
+            "passage_id": "passage-46941e857b1576d87577ba8664606f7d",
+            "target_band": "B2",
+            "competency": "R08",
+            "prompt": "The council presented the survey of spending as proof that closing the square would increase traders' income.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-3be1a7c593632d44f78af56ac9ba2f4d",
+            "passage_id": "passage-46941e857b1576d87577ba8664606f7d",
+            "target_band": "B2",
+            "competency": "R07",
+            "prompt": "The author believes the council should immediately make the closure permanent.",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "response": {
+              "options": [
+                {
+                  "id": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "id": "FALSE",
+                  "text": "False"
+                },
+                {
+                  "id": "NOT_GIVEN",
+                  "text": "Not given"
+                }
+              ]
+            }
+          },
+          {
+            "id": "unit-3e16510c5871cf8dbc75fabdc73f03a1",
+            "passage_id": "passage-46941e857b1576d87577ba8664606f7d",
+            "target_band": "B2",
+            "competency": "R02",
+            "prompt": "How long will the trial last?",
+            "family": "SHORT_ANSWER",
+            "response": {
+              "max_words": 4
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-cd9dec7cf52d8fadca6660998a2e62aa",
+            "passage_id": "passage-3617fc98f231011827b3acae43bd17ce",
+            "reuse_headings": true,
+            "options": [
+              {
+                "id": "option-614f11507b37c0180b57cbb65404dacd",
+                "text": "A place that felt like home"
+              },
+              {
+                "id": "option-eb51470b65dacb43efda07167a56091c",
+                "text": "Help from someone who remembered me"
+              },
+              {
+                "id": "option-e7dd5e0f6f007d38621a1123819a63a0",
+                "text": "Learning new skills together"
+              },
+              {
+                "id": "option-949297ef3ef4c8a10fb28d9ac2075291",
+                "text": "Why public services matter beyond books"
+              },
+              {
+                "id": "option-fcaabb023b598cd5133b0a541582fdbc",
+                "text": "A building in need of repair"
+              },
+              {
+                "id": "option-75713eba16741c74e8364ec8916329f6",
+                "text": "Quiet shelves and silent readers"
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "profile_id": "cf563335-f50e-44c8-84f7-de7e9d7b20e7",
+    "language": "en",
+    "support_language": "en",
+    "rubric_version": "reading-module-1",
+    "history": [],
+    "current": null,
+    "operations": [],
+    "max_tasks": 32,
+    "unassessed_skills": [
+      "listening",
+      "speaking"
+    ]
+  },
+  "request_id": "cfb3fbab20f8",
+  "footprints": [
+    "main.browser_safety",
+    "main.route_dispatch",
+    "auth.router.current_account",
+    "auth.session.acquire_database",
+    "auth.service.account_for_session",
+    "auth.router.learner",
+    "db.acquire_connection",
+    "db.connection_ready",
+    "assessment.router.detail",
+    "assessment.repository.snapshot",
+    "assessment.repository.owned",
+    "assessment.reading.stages.view",
+    "assessment.reading.stages._active",
+    "assessment.reading.stages._route",
+    "assessment.reading.stages._runtime",
+    "assessment.reading.configuration.resolve",
+    "main.response:200"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the Riverside Community Centre. This guide explains how to use our shared kitchen and laundry room safely. Please read these instructions before your first visit."
+        },
+        {
+          "ref": "b",
+          "text": "In the kitchen, wash your hands first. You may use the large tables, but please clean them after you finish. Put dirty dishes in the sink and wash them with soap. Do not leave food in the fridge for more than two days."
+        },
+        {
+          "ref": "c",
+          "text": "In the laundry room, machines are free for members. Book a time on the sheet by the door. When your clothes are ready, take them out promptly. This helps other people start their washing on time."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Using Shared Facilities"
+    },
+    {
+      "heading_groups": [
+        {
+          "headings": [
+            {
+              "ref": "a",
+              "text": "A garden that brings neighbours together"
+            },
+            {
+              "ref": "b",
+              "text": "How a grant started a shared project"
+            },
+            {
+              "ref": "c",
+              "text": "Complaints about Saturday noise"
+            },
+            {
+              "ref": "d",
+              "text": "Vegetables for sale at the market"
+            },
+            {
+              "ref": "e",
+              "text": "A quiet corner behind the library"
+            },
+            {
+              "ref": "f",
+              "text": "Rules for using library computers"
+            }
+          ],
+          "ref": "headings-b",
+          "reuse": true
+        }
+      ],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Maple Street library garden, once a quiet corner behind the building, has become the neighbourhood's busiest meeting place on Saturday mornings. Volunteers arrive early with tools, seeds and coffee, and by nine o'clock the beds are full of families planting vegetables together. Last month the group harvested enough tomatoes to fill twenty boxes for the food bank."
+        },
+        {
+          "ref": "b",
+          "text": "The change began two years ago, when the council offered grants for unused land. Residents formed a committee, agreed rules for sharing water and tools, and invited older neighbours to teach younger ones about soil and seasons. The committee now meets monthly, but most decisions are made informally among the beds while people work."
+        },
+        {
+          "ref": "c",
+          "text": "Not everyone is pleased. A few residents complain about noise early on Saturdays, and the committee has promised to start later in winter. Still, attendance keeps rising, and two streets have asked for help to start gardens of their own. For many participants, the garden is less about vegetables than about having a reason to meet neighbours each week."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "A Garden for the Neighbourhood"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "This guide explains how to use our shared kitchen and laundry room safely"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "The opening states the guide's overall purpose.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain how to use the shared kitchen and laundry room safely"
+        },
+        {
+          "ref": "b",
+          "text": "To announce the opening date of a new community centre"
+        },
+        {
+          "ref": "c",
+          "text": "To describe the history of the Riverside Community Centre"
+        },
+        {
+          "ref": "d",
+          "text": "To list the prices for using the centre's facilities"
+        }
+      ],
+      "prompt": "What is this guide mainly for?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "please clean them after you finish"
+          },
+          {
+            "paragraph": "c",
+            "text": "This helps other people start their washing on time"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Cleaning tables, washing dishes and removing clothes promptly all show consideration for other users.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To avoid using the shared facilities at busy times"
+        },
+        {
+          "ref": "b",
+          "text": "To use shared spaces carefully and leave them ready for others"
+        },
+        {
+          "ref": "c",
+          "text": "To book every facility before visiting the centre"
+        },
+        {
+          "ref": "d",
+          "text": "To keep all food and clothes at the centre"
+        }
+      ],
+      "prompt": "What is the main message about using these shared spaces?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": [
+        "days"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Do not leave food in the fridge for more than two days"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SENTENCE_COMPLETION",
+      "justification": "The kitchen instructions explicitly limit how long food may be left in the fridge to more than two days, and the one-word extract fits the gap grammatically.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "Do not leave food in the fridge for more than two ___.",
+      "slot": "q-a-3"
+    },
+    {
+      "additional_anchors": [
+        {
+          "paragraph": "c",
+          "text": "When your clothes are ready"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "c",
+        "text": "them"
+      },
+      "family": "REFERENCE_IDENTIFICATION",
+      "justification": "In context, 'take them out' refers to the clothes that are ready.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "your clothes"
+        },
+        {
+          "ref": "b",
+          "text": "the machines"
+        },
+        {
+          "ref": "c",
+          "text": "the sheet"
+        },
+        {
+          "ref": "d",
+          "text": "other people"
+        }
+      ],
+      "prompt": "What does 'them' refer to in paragraph c?",
+      "referent": {
+        "paragraph": "c",
+        "text": "your clothes"
+      },
+      "slot": "q-a-4"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "attendance keeps rising"
+          },
+          {
+            "paragraph": "c",
+            "text": "less about vegetables than about having a reason to meet neighbours each week"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Rising attendance together with the statement that meeting neighbours matters more than vegetables supports the inference that the garden's social value is central.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It is valued mainly as a place for neighbours to meet"
+        },
+        {
+          "ref": "b",
+          "text": "It will close when the weather becomes colder"
+        },
+        {
+          "ref": "c",
+          "text": "It earns money by selling tomatoes at a market"
+        },
+        {
+          "ref": "d",
+          "text": "Most residents want the garden to be removed"
+        }
+      ],
+      "prompt": "What can be inferred about why the garden is successful?",
+      "slot": "q-b-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "has become the neighbourhood's busiest meeting place on Saturday mornings"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph a describes the garden as a busy meeting place where families work together.",
+      "paragraph": "a",
+      "prompt": "Choose the best heading for paragraph a.",
+      "slot": "q-b-2"
+    },
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "when the council offered grants for unused land"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "justification": "Paragraph b explains that council grants for unused land started the project.",
+      "paragraph": "b",
+      "prompt": "Choose the best heading for paragraph b.",
+      "slot": "q-b-3"
+    },
+    {
+      "answer": [
+        "twenty boxes"
+      ],
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "fill twenty boxes for the food bank"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "SHORT_ANSWER",
+      "justification": "The passage states that last month's tomato harvest filled twenty boxes.",
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "prompt": "How many boxes of tomatoes did the group harvest last month?",
+      "slot": "q-b-4"
+    }
+  ],
+  "rationale": "Two independent passages with eight scoring units covering gist, explicit detail, inference, text organization and reference."
+}

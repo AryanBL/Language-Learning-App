@@ -1,0 +1,66 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 604B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 422B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 116B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 ...
+
+#6 [1/7] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#6 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 17.66kB 1.0s done
+#5 DONE 1.0s
+
+#7 [2/7] WORKDIR /srv
+#7 CACHED
+
+#8 [3/7] RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/7] COPY requirements.txt constraints-linux-py312.txt ./
+#9 CACHED
+
+#10 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [6/7] COPY migrations ./migrations
+#11 CACHED
+
+#12 [7/7] COPY app ./app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:f09ad878be3ad7d3da48d523a14c0836f86c78661b1a9387b713b2c0c0c687f3 done
+#13 exporting config sha256:c6a783baa0c023cda001905e826b79f0a2d6b33feae73d9529799af286d14026
+#13 exporting config sha256:c6a783baa0c023cda001905e826b79f0a2d6b33feae73d9529799af286d14026 done
+#13 exporting attestation manifest sha256:228cfdb9b6a65426aadc9dae89d11f68c63d9798bc8064e5a3e2ce1267031449 0.0s done
+#13 exporting manifest list sha256:a0ac2044ad60b89b3966232d694fa9d2b9abfaf3ac12345f393d0e606fa0c8d5 0.0s done
+#13 naming to docker.io/library/language-learning-app-api:local done
+#13 unpacking to docker.io/library/language-learning-app-api:local done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+
+--- stderr ---
+ Image language-learning-app-api:local Building 
+ Image language-learning-app-api:local Built 
+ Container language-learning-app-mailpit-1 Running 
+ Container language-learning-app-api-1 Running 
+ Container language-learning-app-db-1 Running 
+ Container language-learning-app-db-1 Waiting 
+ Container language-learning-app-db-1 Healthy 

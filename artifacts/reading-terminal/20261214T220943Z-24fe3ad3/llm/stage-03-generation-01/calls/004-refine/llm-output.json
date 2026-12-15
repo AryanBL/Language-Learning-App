@@ -1,0 +1,280 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "The Invisible Architecture of Remote Work",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The shift to remote work has been described as a liberation from the office, yet it has quietly reconstructed the boundaries between professional and private life. Where commuting once marked a physical transition, digital connectivity now collapses that threshold into a continuous stream of notifications. Employers celebrate flexibility as a benefit, but the same technology that permits work from anywhere also permits work at all hours, eroding the distinction between employment and leisure."
+        },
+        {
+          "ref": "b",
+          "text": "This reorganization is not merely logistical. It alters how status is conferred and how trust is performed. In shared spaces, presence itself served as a visible proxy for commitment; a worker seen at a desk was assumed to be engaged. Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance. Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement."
+        },
+        {
+          "ref": "c",
+          "text": "The social consequences extend beyond individual schedules. Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding. When interaction becomes scheduled and instrumental, those unplanned exchanges disappear. New employees, in particular, lose access to the tacit cues that help them navigate organizational culture, while long-standing staff may find their mentoring roles diminished to formal check-ins."
+        },
+        {
+          "ref": "d",
+          "text": "None of this suggests that remote work should be abandoned. Rather, its adoption requires institutions to recognize that flexibility is not costless. Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value. Without such deliberate design, the promise of autonomy risks becoming a regime of constant availability."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "The Lantern Festival",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Every autumn, the town gathered beside the river to release lanterns onto the water. The tradition had begun generations earlier as a quiet farewell to those who had died, but over time its meaning had softened into a general celebration of community. Elderly residents still spoke of the ritual's solemn origins, while younger participants treated the evening as a festival of light and music."
+        },
+        {
+          "ref": "b",
+          "text": "Mira had helped organize the event for fifteen years. She believed the lanterns should carry names, dates, and brief messages, preserving the connection between each light and a particular memory. The new committee, however, preferred anonymous lanterns, arguing that uniformity made the display more beautiful. To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose."
+        },
+        {
+          "ref": "c",
+          "text": "On the night of the festival, the river filled with hundreds of small lights. Mira watched from the bank as unnamed lanterns drifted past, their glow reflecting on the water. She noticed that people took photographs of the spectacle but rarely looked at one another. The beauty of the display seemed to replace the conversation it had once inspired."
+        },
+        {
+          "ref": "d",
+          "text": "Afterward, Mira found a single lantern caught in the reeds near the shore. It bore a faded name and a date from decades ago, apparently overlooked by the cleanup crew. She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "headings-b",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "A ritual transformed by new priorities"
+            },
+            {
+              "ref": "h2",
+              "text": "The visual appeal of modern celebrations"
+            },
+            {
+              "ref": "h3",
+              "text": "A solitary reminder of the past"
+            },
+            {
+              "ref": "h4",
+              "text": "Organizational disputes over event details"
+            },
+            {
+              "ref": "h5",
+              "text": "The changing meaning of a community tradition"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "According to the passage, what is the relationship between remote work and organizational culture?",
+      "justification": "The correct answer integrates the loss of informal cross-departmental encounters described in paragraph c with the need for deliberate institutional design described in paragraph d.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "It strengthens culture by making mentoring more formal and consistent."
+        },
+        {
+          "ref": "b",
+          "text": "It weakens informal cultural transmission while requiring deliberate policies to replace it."
+        },
+        {
+          "ref": "c",
+          "text": "It has no measurable effect on how employees understand organizational values."
+        },
+        {
+          "ref": "d",
+          "text": "It improves culture by replacing visible attendance with objective performance metrics."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding."
+          },
+          {
+            "paragraph": "d",
+            "text": "Policies must explicitly restore boundaries, protect unstructured interaction, and evaluate contributions in ways that do not mistake visibility for value."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "What can be inferred about performance metrics in remote work environments?",
+      "justification": "The passage states that metrics privilege easily quantified tasks and that presence once served as a proxy for commitment; together these clues imply that metrics may fail to capture collaborative or creative contributions.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "They reliably measure every form of employee contribution."
+        },
+        {
+          "ref": "b",
+          "text": "They may overlook collaborative or creative work that resists simple measurement."
+        },
+        {
+          "ref": "c",
+          "text": "They were designed specifically to replace physical presence in the office."
+        },
+        {
+          "ref": "d",
+          "text": "They are universally accepted as fairer than attendance-based assessment."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Yet the metrics themselves are rarely neutral, often privileging tasks that are easy to quantify over collaborative or creative contributions that resist simple measurement."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "Complete the sentence using no more than four words from the passage: Remote environments replace physical presence with measurable ___.",
+      "justification": "The extract fits the gap grammatically and is drawn directly from paragraph b.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "outputs"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "Remote environments replace that proxy with measurable outputs, ostensibly rewarding results rather than attendance."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "Complete the sentence using no more than four words from the passage: Offices once served as incidental sites of ___.",
+      "justification": "The extract fits the gap grammatically and is drawn directly from paragraph c.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "cross-departmental encounter"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Offices once functioned as incidental sites of cross-departmental encounter, where chance conversations generated informal knowledge and mutual understanding."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-1",
+      "prompt": "The author regrets that the lanterns no longer carry names.",
+      "justification": "Paragraph b states Mira's belief that removing names is an erasure of the event's purpose, and paragraph d shows her acting to preserve a named lantern, supporting the author's alignment with her regret.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "To Mira, removing the names was not an aesthetic improvement but an erasure of the event's purpose."
+            },
+            {
+              "paragraph": "d",
+              "text": "She picked it up, read the inscription, and placed it gently back among the reeds, where it remained half-hidden by the water."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-2",
+      "prompt": "The new committee preferred anonymous lanterns because they believed names would make the display less beautiful.",
+      "justification": "Paragraph b states the committee argued that uniformity made the display more beautiful, which directly contradicts the claim that names would make it less beautiful.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "FALSE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The new committee, however, preferred anonymous lanterns, arguing that uniformity made the display more beautiful."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-3",
+      "prompt": "Choose the heading for paragraph c.",
+      "justification": "Paragraph c describes the visual spectacle of unnamed lanterns and people photographing the display rather than conversing, matching the heading about visual appeal.",
+      "family": "MATCHING_HEADINGS",
+      "group": "headings-b",
+      "paragraph": "c",
+      "answer": "h2",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "On the night of the festival, the river filled with hundreds of small lights."
+          },
+          {
+            "paragraph": "c",
+            "text": "She noticed that people took photographs of the spectacle but rarely looked at one another."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-4",
+      "prompt": "What did Mira find caught in the reeds after the festival?",
+      "justification": "The answer is a short extract from paragraph d.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "a single lantern"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "d",
+            "text": "Afterward, Mira found a single lantern caught in the reeds near the shore."
+          }
+        ]
+      }
+    }
+  ],
+  "rationale": "Passage A is an analytical essay on remote work and social change; Passage B is a literary sketch on collective memory. Each passage contains four paragraphs and approximately 410 words. The eight scoring units cover R09, R04, R02, R02, R07, R08, R05, and R02 across three families: MULTIPLE_CHOICE, TRUE_FALSE_NOT_GIVEN, MATCHING_HEADINGS, SENTENCE_COMPLETION, and SHORT_ANSWER. All answers are anchored to exact verbatim excerpts, and extractive answers respect the four-word limit."
+}

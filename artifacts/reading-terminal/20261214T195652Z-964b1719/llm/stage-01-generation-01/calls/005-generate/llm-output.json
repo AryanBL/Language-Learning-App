@@ -1,0 +1,249 @@
+{
+  "passages": [
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. Please book a time on the sheet by the door before you wash clothes. Each booking lasts one hour, and you may book only one time each day. If you need more time, ask the building manager."
+        },
+        {
+          "ref": "b",
+          "text": "Put your clothes in a machine and add soap. Do not leave clothes in a machine after your hour ends. Take them out quickly, because other residents need the machines. If you forget, staff will put your clothes in the basket by the window."
+        },
+        {
+          "ref": "c",
+          "text": "When you finish, wipe the machines and turn off the lights. Please keep the room clean for the next person. Thank you for helping everyone share this space fairly."
+        }
+      ],
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room"
+    },
+    {
+      "heading_groups": [],
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Riverside Community Centre will open a Saturday market next month, after months of planning. Stallholders will sell food, books and gifts in the main hall. Organisers say it will give small businesses a regular place to meet customers and bring neighbours together."
+        },
+        {
+          "ref": "b",
+          "text": "The centre has changed its evening classes. Instead of short courses, it now offers longer sessions in cooking, languages and repair skills. Teachers noticed that residents wanted time to practise and ask questions, so the timetable was extended. Waiting lists have formed for cooking."
+        },
+        {
+          "ref": "c",
+          "text": "Some residents worry that the market will make parking harder on streets. The centre replied that visitors can use the car park behind the library and volunteers will guide cars on busy mornings. It has promised to review the arrangement after the first month."
+        },
+        {
+          "ref": "d",
+          "text": "Despite these worries, the centre hopes the changes will make daily life easier and sociable. Manager Ana Ruiz said the aim is to help people share skills and support one another. The first market opens on Saturday at nine, and everyone is invited."
+        }
+      ],
+      "slot": "passage-b",
+      "title": "New Market and Classes at Riverside"
+    }
+  ],
+  "questions": [
+    {
+      "answer": "b",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Each booking lasts one hour"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a states the booking length directly.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Thirty minutes"
+        },
+        {
+          "ref": "b",
+          "text": "One hour"
+        },
+        {
+          "ref": "c",
+          "text": "Two hours"
+        },
+        {
+          "ref": "d",
+          "text": "All day"
+        }
+      ],
+      "prompt": "How long does each booking last?",
+      "slot": "q-a-1"
+    },
+    {
+      "answer": "a",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "staff will put your clothes in the basket by the window"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph b states where staff put forgotten clothes.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "In the basket by the window"
+        },
+        {
+          "ref": "b",
+          "text": "On the sheet by the door"
+        },
+        {
+          "ref": "c",
+          "text": "In a machine for the next resident"
+        },
+        {
+          "ref": "d",
+          "text": "In the building manager's office"
+        }
+      ],
+      "prompt": "Where will staff put clothes that a resident forgets?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    },
+    {
+      "answer": "building manager",
+      "evidence": {
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "ask the building manager"
+          }
+        ],
+        "kind": "text"
+      },
+      "family": "MULTIPLE_CHOICE",
+      "justification": "Paragraph a identifies the person to ask for more time.",
+      "options": [
+        {
+          "ref": "a",
+          "text": "building manager"
+        }
+      ],
+      "prompt": "Who should you ask if you need more time?",
+      "slot": "q-a-2"
+    }
+  ],
+  "rationale": "placeholder"
+}

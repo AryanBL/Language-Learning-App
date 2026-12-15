@@ -1,0 +1,37 @@
+{
+  "method": "POST",
+  "path": "/api/attempts/d287b7c4-4e57-46aa-b810-b374d6fff500/reading/stages/4/submit",
+  "body": {
+    "delivery_id": "2a0f10e9-8774-425f-b753-59d7799d80ac",
+    "responses": {
+      "unit-8bca4b2f9df5d5ffd51fef9e58193537": {
+        "status": "answered",
+        "answer": "FALSE"
+      },
+      "unit-f7a68b39d383f4edc54dc9f3840a629b": {
+        "status": "answered",
+        "answer": "a broken gate"
+      },
+      "unit-c7bdee0f46fa817b276d855fe1b15839": {
+        "status": "answered",
+        "answer": "face down"
+      },
+      "unit-364cb5699d331219a003dfb089e2a200": {
+        "status": "answered",
+        "answer": "option-fd6d3670c1fb882400cfed07badd3702"
+      },
+      "unit-ecec3beae84750cf0b95271329bb64ce": {
+        "status": "answered",
+        "answer": "FALSE"
+      },
+      "unit-0689efa43841ffd3712d0450c9eaa2bb": {
+        "status": "answered",
+        "answer": "near the centre"
+      },
+      "unit-4a5acd74f298c0249c5efc7ba559fa08": {
+        "status": "answered",
+        "answer": "option-73586f42aaf8276898a856498ab92eb9"
+      }
+    }
+  }
+}

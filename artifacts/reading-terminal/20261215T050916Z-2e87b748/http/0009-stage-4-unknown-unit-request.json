@@ -1,0 +1,41 @@
+{
+  "method": "POST",
+  "path": "/api/attempts/e354c024-662e-4141-9b32-9c3cea35db96/reading/stages/4/submit",
+  "body": {
+    "delivery_id": "172c8a34-8351-485f-ac97-34be6fb28179",
+    "responses": {
+      "unit-ed271bc82ff0458e4ec7d2afd97d58a5": {
+        "status": "answered",
+        "answer": "FALSE"
+      },
+      "unit-f20e5c025d04f5598dd73398039cdb01": {
+        "status": "answered",
+        "answer": "la cérémonie d'inauguration"
+      },
+      "unit-896cc88e20e8a1134440e598fb09cd4d": {
+        "status": "answered",
+        "answer": "le repos pour tous"
+      },
+      "unit-55586176ebf31b9f09cf93b9ee1cff11": {
+        "status": "answered",
+        "answer": "option-f75c6b18b7cab6120b61cfa779d1f4d2"
+      },
+      "unit-013789947b4be60b49901708b8c5832f": {
+        "status": "answered",
+        "answer": "option-0c1eec778bf9ad30df5a40453159132a"
+      },
+      "unit-543b5bfd9ef2705c43da93186bf9d8ca": {
+        "status": "answered",
+        "answer": "Douze"
+      },
+      "unit-e755f1d63f17a360c5653fab8a9f8428": {
+        "status": "answered",
+        "answer": "option-f622f9d129b7725ebc3b83ab8c90e453"
+      },
+      "unknown-test-unit": {
+        "status": "answered",
+        "answer": "TRUE"
+      }
+    }
+  }
+}

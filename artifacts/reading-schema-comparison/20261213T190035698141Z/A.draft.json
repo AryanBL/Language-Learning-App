@@ -1,0 +1,268 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Using the Shared Laundry Room",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Welcome to the shared laundry room. It is open every day from 7 a.m. to 9 p.m. Please bring your own soap and remove your clothes when the wash ends."
+        },
+        {
+          "ref": "b",
+          "text": "Put dirty clothes in the large basket by the door. Do not leave wet clothes in the machines overnight, because other residents need them in the morning. If a machine is broken, tell the manager and do not use it."
+        },
+        {
+          "ref": "c",
+          "text": "Clean the filter once a week. Wipe the tables after you fold clothes. Thank you for keeping this room tidy and ready for everyone."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "Maya's New Flat",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Maya moved to a small flat near the station last spring. At first she missed her old street, where neighbours chatted outside their doors. Her new building was quiet, and the stairs felt unfamiliar. She carried boxes up slowly and wondered if she would ever feel at home there."
+        },
+        {
+          "ref": "b",
+          "text": "Each morning she bought bread from Mr Ellis at the corner shop. He remembered her name after a week and asked about her work. Soon she stopped rushing past the other flats. She learned the names of two neighbours on her landing and began to leave her door open while she watered her plants."
+        },
+        {
+          "ref": "c",
+          "text": "By autumn, the change felt ordinary. Maya still missed her old street sometimes, but she now knew where to borrow a ladder and who could help when a tap leaked. The quiet building no longer seemed empty; it seemed calm. She invited Mr Ellis and her neighbours for tea in her small kitchen."
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "g1",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "h1",
+              "text": "Missing the old street"
+            },
+            {
+              "ref": "h2",
+              "text": "Getting to know neighbours"
+            },
+            {
+              "ref": "h3",
+              "text": "A calm new home"
+            },
+            {
+              "ref": "h4",
+              "text": "Moving boxes upstairs"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the main purpose of this guide?",
+      "justification": "R01 gist: the whole guide gives instructions for using the shared laundry room correctly.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "To explain how to use the shared laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "To advertise a new laundry service"
+        },
+        {
+          "ref": "c",
+          "text": "To describe the history of the building"
+        },
+        {
+          "ref": "d",
+          "text": "To ask residents to buy new machines"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Welcome to the shared laundry room."
+          },
+          {
+            "paragraph": "c",
+            "text": "Thank you for keeping this room tidy and ready for everyone."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "A broken machine is not working.",
+      "justification": "R03 vocabulary in context: broken is clarified by the instruction not to use it and to tell the manager.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "If a machine is broken, tell the manager and do not use it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "The manager washes clothes for residents on Fridays.",
+      "justification": "R06 reference and cohesion: the manager is mentioned only as the person to tell about a broken machine; no Friday washing service is stated or contradicted.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "NOT_GIVEN",
+        "evidence": {
+          "kind": "not_given",
+          "searched": [
+            "a",
+            "b",
+            "c"
+          ],
+          "support_absent": "No paragraph says the manager washes clothes or mentions Fridays.",
+          "contradiction_absent": "No paragraph says the manager does not wash clothes on Fridays or gives a different Friday arrangement.",
+          "nearby": [
+            {
+              "paragraph": "b",
+              "text": "If a machine is broken, tell the manager and do not use it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "Please remove your clothes when the wash ______.",
+      "justification": "R06 cohesion: the completion is linked directly to the wash ending in the instruction sequence.",
+      "family": "SENTENCE_COMPLETION",
+      "answer": [
+        "ends"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "remove your clothes when the wash ends"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-1",
+      "prompt": "In paragraph c, 'ordinary' means usual or normal.",
+      "justification": "R03 vocabulary in context: by autumn the change felt ordinary after Maya had settled, indicating it had become usual.",
+      "family": "TRUE_FALSE_NOT_GIVEN",
+      "judgment": {
+        "answer": "TRUE",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "By autumn, the change felt ordinary."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "q-b-2",
+      "prompt": "Choose the best heading for paragraph b.",
+      "justification": "R03 vocabulary and main idea: paragraph b focuses on Maya learning neighbours' names and becoming familiar with people in the building.",
+      "family": "MATCHING_HEADINGS",
+      "group": "g1",
+      "paragraph": "b",
+      "answer": "h2",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "b",
+            "text": "She learned the names of two neighbours on her landing"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-3",
+      "prompt": "What did Maya know where to borrow by autumn?",
+      "justification": "R04 inference: from knowing who could help and where to borrow, the reader infers a practical support she had gained by autumn.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "a ladder"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": "none"
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "she now knew where to borrow a ladder"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "q-b-4",
+      "prompt": "What does 'it' refer to in 'it seemed calm' in paragraph c?",
+      "justification": "R05 text organization and reference: the pronoun links back to the subject of the preceding clause in the same sentence.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The quiet building"
+        },
+        {
+          "ref": "b",
+          "text": "her old street"
+        },
+        {
+          "ref": "c",
+          "text": "a tap"
+        },
+        {
+          "ref": "d",
+          "text": "her small kitchen"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "c",
+        "text": "it seemed calm"
+      },
+      "referent": {
+        "paragraph": "c",
+        "text": "The quiet building"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "c",
+          "text": "The quiet building no longer seemed empty; it seemed calm."
+        }
+      ]
+    }
+  ],
+  "rationale": "Two independent passages meet the A2 and B1 length and genre specifications. Passage A uses a practical guide for gist, vocabulary, absence judgement and sentence completion. Passage B uses a short narrative for vocabulary judgement, heading matching, short-answer inference and reference identification, with exact evidence anchors for every key."
+}
