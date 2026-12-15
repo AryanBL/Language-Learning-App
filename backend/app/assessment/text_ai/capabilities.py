@@ -52,6 +52,7 @@ PROBABILITY = Bounds(0, 1)
 PENALTY = Bounds(-2, 2)
 OPENAI_USAGE = ("tokens", "cache_read", "reasoning")
 ROUTER_USAGE = (*OPENAI_USAGE, "cache_write", "cost")
+GENERIC_CHAT = Capability(usage_fields=(*ROUTER_USAGE, "cache_miss", "legacy_cached_tokens"))
 OPENAI_CHAT = Capability(
     temperature=SAMPLING,
     default_temperature=1.0,
@@ -228,7 +229,7 @@ MODELS = {
 }
 
 CUSTOM_PROFILES = {
-    "chat": Capability(),
+    "chat": GENERIC_CHAT,
     "json_object": Capability(output_modes=("json_object", "prompt_json")),
     "json_schema": Capability(output_modes=("json_schema", "json_object", "prompt_json")),
     "strict": replace(
@@ -257,6 +258,8 @@ CUSTOM_PROFILES = {
         context_window=1000000,
         max_output_tokens=131072,
         temperature=SAMPLING,
+        accepts_thinking_toggle=True,
+        can_disable_thinking=True,
         output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
         function_strict=True,
         usage_fields=("tokens",),
@@ -266,6 +269,7 @@ CUSTOM_PROFILES = {
 # Kilo profiles are specific to its gateway, since "custom" can use other endpoints.
 KILO_BASE_URLS = frozenset({"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"})
 KILO_FREE_MODELS = {
+    "meta/muse-ember-1.1:free": MODELS["openrouter"]["meta/muse-ember-1.1:free"],
     "nvidia/nemotron-3.5-lightning:free": CUSTOM_PROFILES["kilo-nemotron-lightning-free"],
     "nvidia/nemotron-3.5-super-vl:free": CUSTOM_PROFILES["kilo-nemotron-super-vl-free"],
     "nvidia/nemotron-3-ultra-550b-a55b:free": Capability(
@@ -284,6 +288,7 @@ KILO_FREE_MODELS = {
 BASE_URLS: dict[str, str] = {
     "openai": "https://api.openai.com/v1",
     "deepseek": "https://api.deepseek.com",
+    "qwen": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
     "zai": "https://api.z.ai/api/paas/v4",
     "moonshot": "https://api.moonshot.ai/v1",
     "openrouter": "https://openrouter.ai/api/v1",

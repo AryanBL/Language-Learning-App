@@ -209,6 +209,9 @@ def test_http_adapter(monkeypatch):
         "model": "configured-snapshot",
         "usage": {"total_tokens": 40},
     }
+    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "openai")
+    monkeypatch.setenv("AI_DEFAULT_MODEL", "")
+    monkeypatch.setenv("AI_OUTPUT_MODE", "strict_json_schema")
     monkeypatch.setenv("OPENAI_MODEL", "configured")
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-test-only")
     get_settings.cache_clear()

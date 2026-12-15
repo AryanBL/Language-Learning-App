@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
@@ -245,14 +245,18 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
   const [error, setError] = useState<"unavailable" | "technical" | "network" | null>(null);
   const [archiving, setArchiving] = useState(false);
   const path = "/api/attempts/" + attempt;
+  const [checks, setChecks] = useState(0);
+  const waiting = error === "unavailable" && checks < 20;
 
-  async function send(url: string, body?: object, moveFocus = true) {
+  const send = useCallback(async (url: string, body?: object, moveFocus = true) => {
     if (acting.current) return false;
     acting.current = true;
     setBusy(true);
-    setError(null);
+    if (url !== "/reading/stage") setError(null);
     try {
       const updated = await api<T>(path + url, body === undefined ? undefined : post(body));
+      setError(null);
+      setChecks(0);
       await onChange(updated);
       if (moveFocus) focus.current?.focus();
       return true;
@@ -261,7 +265,17 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
         "unavailable" : cause instanceof ApiError && cause.status === 409 ? "technical" : "network");
       return false;
     } finally { acting.current = false; setBusy(false); }
-  }
+  }, [path, onChange]);
+
+  useEffect(() => {
+    if (!waiting || busy || archiving || readOnly || reading.module ||
+        !["ready_to_assign", "technically_missing"].includes(reading.state)) return;
+    const timer = window.setTimeout(() => {
+      setChecks(n => n + 1);
+      void send("/reading/stage", { stage: reading.stage });
+    }, 15000);
+    return () => window.clearTimeout(timer);
+  }, [waiting, busy, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
 
   if (reading.result) return <ReadingReport result={reading.result} locale={locale}/>;
   if (reading.state === "complete") return <Notice tone="success">{l(
@@ -276,9 +290,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
       <progress aria-label={l("Submitted responses", "پاسخ‌های ثبت‌شده")}
         value={reading.completed_units} max={reading.stage === 4 ? reading.max_units : 24}/>
     </div>
-    {error && <Notice tone="error">{error === "unavailable" ?
-      l("No reading material is available for this stage. Try again later.", "برای این مرحله متنی در دسترس نیست. بعداً دوباره تلاش کنید.") :
-      error === "technical" ?
+    {error === "unavailable" && <p role="status">{waiting ?
+      l("Waiting for new passages. Your place is saved. Checking again every 15 seconds.",
+        "در انتظار متن‌های تازه. جای شما ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌شود.") :
+      l("New passages are not ready yet. Your place is saved. Try again later.",
+        "متن‌های تازه هنوز آماده نیستند. جای شما ذخیره شد. بعداً دوباره تلاش کنید.")}</p>}
+    {error && error !== "unavailable" && <Notice tone="error">{error === "technical" ?
         l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، مرحله را دوباره بارگیری کنید.") :
         l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید.")}{" "}
       <button type="button" className="secondary" disabled={busy} onClick={() => void send("", undefined, false)}>
@@ -297,8 +314,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
             ])),
           })}/> :
         <div className="profile-actions">
-          <button type="button" disabled={busy} onClick={() => void send("/reading/stage", { stage: reading.stage })}>
-            {reading.state === "technically_missing" ?
+          <button type="button" disabled={busy} onClick={() => {
+            setChecks(0);
+            void send("/reading/stage", { stage: reading.stage });
+          }}>
+            {error === "unavailable" ? l("Check for new passages", "بررسی متن‌های تازه") :
+              reading.state === "technically_missing" ?
               l("Recover reading stage", "بازیابی مرحله") : l("Open reading stage", "باز کردن مرحله")}
           </button>
         </div>}

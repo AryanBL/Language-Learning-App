@@ -4,11 +4,11 @@ A scoring unit has one independently answerable response. A group can share a he
 
 ## MULTIPLE_CHOICE
 
-Use four options by default, with unique local option references and exactly one defensible answer. Make distractors plausible before reading, then demonstrably wrong or unsupported given the passage. Keep phrasing parallel and avoid grammatical, length, position or formatting cues, duplicate meanings, and catch-all choices such as “all of the above.” Return the selected option reference and anchor the distinction in the passage.
+Use exactly four options, with unique local option references `a`–`d` and exactly one defensible answer. The `options` array always holds those four entries and `answer` is always one of their references; an empty or short `options` array, or an `answer` of `TRUE`, `FALSE` or `NOT_GIVEN`, is invalid for this family because those codes belong to TRUE_FALSE_NOT_GIVEN. Make distractors plausible before reading, then demonstrably wrong or unsupported given the passage. Keep phrasing parallel and avoid grammatical, length, position or formatting cues, duplicate meanings, and catch-all choices such as “all of the above.” Return the selected option reference and anchor the distinction in the passage.
 
 ## TRUE_FALSE_NOT_GIVEN
 
-Use the stable response codes `TRUE`, `FALSE` and `NOT_GIVEN`, with display labels supplied by Python. TRUE requires passage support. FALSE requires passage contradiction. NOT_GIVEN requires that the complete passage supplies neither. Preserve the proposition's subject, scope, time and qualifiers when checking. Record every searched paragraph reference and explain why neither relation holds for NOT_GIVEN. A missing quote or one isolated paragraph cannot justify absence. Outside knowledge supplies neither support nor contradiction.
+Use the stable response codes `TRUE`, `FALSE` and `NOT_GIVEN`, with display labels supplied by Python. This family carries only `judgment`; it never carries `options` or `answer`. TRUE requires passage support. FALSE requires passage contradiction. NOT_GIVEN requires that the complete passage supplies neither. Preserve the proposition's subject, scope, time and qualifiers when checking. Record every searched paragraph reference and explain why neither relation holds for NOT_GIVEN. A missing quote or one isolated paragraph cannot justify absence. Outside knowledge supplies neither support nor contradiction.
 
 ## MATCHING_HEADINGS
 

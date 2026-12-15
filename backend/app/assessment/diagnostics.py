@@ -10,6 +10,7 @@ from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC, ReadingResult
 from app.assessment.repository import evidence
 from app.config import get_settings
+from app.footprints import traced
 from app.profiles.service import owned_profile
 
 SKILLS = ("reading", "writing", "listening")
@@ -55,6 +56,7 @@ class Placement(Contract):
     fixture: bool
 
 
+@traced
 def placement(db, attempts, *, review_available=True) -> Placement:
     skills = {}
     fixture = False
@@ -161,6 +163,7 @@ def children(db, diagnostic):
     ).fetchall()
 
 
+@traced
 def finalize(db, diagnostic):
     if diagnostic is None:
         return
@@ -187,6 +190,7 @@ def attempt_rubric(skill):
     return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
 
 
+@traced
 def start(db, owner, profile, request_id):
     with db.transaction():
         db.execute(
@@ -233,6 +237,7 @@ def start(db, owner, profile, request_id):
         return diagnostic
 
 
+@traced
 def list_sessions(db, owner, profile):
     owned_profile(db, owner, profile)
     return db.execute(
@@ -246,6 +251,7 @@ def list_sessions(db, owner, profile):
     ).fetchall()
 
 
+@traced
 def detail(db, owner, diagnostic):
     with db.transaction():
         session = db.execute(
@@ -277,6 +283,7 @@ def detail(db, owner, diagnostic):
         return {**session, "attempts": attempts, "result": current, "revisions": reports}
 
 
+@traced
 def abandon(db, owner, diagnostic):
     with db.transaction():
         updated = db.execute(

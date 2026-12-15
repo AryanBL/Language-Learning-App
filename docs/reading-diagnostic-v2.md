@@ -66,7 +66,42 @@ Malformed reviewer responses can receive one retry against the same public proje
 
 Skill `1.1.0` is active. The runtime can load the exact archived `1.0.0` assets under their original logical paths. Existing pins, canonical contracts, blueprints, taxonomy, scores, and frozen reports retain their original versions. New material uses the new skill hashes. An older pinned attempt continues with eligible older inventory. If it runs out, archive the attempt and start a new one using the current pin.
 
-Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Set the provider and model independently in the generation, review and refinement blocks. Each operation uses the selected provider’s endpoint and key. Reading V2 scoring and adaptive routing run in the backend without model calls. Host processes read that file relative to the project. Compose forwards it to the API service and supplies container-local database, SMTP and audio storage settings. Recreate the API container after editing it and restart host-run APIs or long-lived generation processes. There is no separate reading worker service in this Compose project.
+Edit the root `.env` using [`.env.example`](../.env.example) as the reference. Set a shared provider and model. Generation, review and refinement can override either value and use the selected provider’s endpoint and credentials. See the [provider configuration and migration guide](llm-provider-configuration.md). Reading V2 scoring and adaptive routing run in the backend without model calls. Recreate the API and worker containers after editing settings.
+
+### Bank operations
+
+The worker checks compatible counts again before each generation because an operator or
+the terminal harness may have filled the gap during an earlier request. Each cycle takes
+a fresh configuration snapshot. After a provider outage the next cycle resumes from
+the stored inventory. Kilo's `PROMOTION_MODEL_LIMIT_REACHED` response ends the batch
+with `promotion_quota_exhausted` rather than spending retries on the anonymous quota.
+Use `inventory --language fr` to check remaining gaps; `replenish --language fr --limit 6`
+limits a cycle to six jobs, each with its own attempt and deadline limits.
+
+Migration 010 adds shared provider cooldown state. The allocator checks family and competency pairs jointly across both passages. On strict Muse Ember and Kilo routes, refinements return only the scoped slots. Python merges these into the validated source draft before normal validation and independent review. Other adapters retain the complete replacement contract.
+
+```sh
+docker compose up -d --build api
+docker compose exec -T api python -m app.assessment.reading inventory
+docker compose exec -T api python -m app.assessment.reading metrics
+# One bounded top-up for a waiting learner or low stock:
+docker compose exec -T -e RUN_LIVE_AI_TESTS=1 api python -m app.assessment.reading replenish --language en --blueprint B2 --limit 1
+# Optional ongoing generation, at most two jobs per cycle:
+RUN_LIVE_AI_TESTS=1 docker compose --profile reading-bank up -d reading-worker
+# Alternatively, only serve unmet English learner demand:
+RUN_LIVE_AI_TESTS=1 READING_WORKER_LANGUAGE=en READING_WAITING_ONLY=1 docker compose --profile reading-bank up -d reading-worker
+docker compose --profile reading-bank stop reading-worker
+```
+
+`waiting: true` means at least one active, current-configuration attempt needs a
+stage for which the profile has no eligible module. These stages take priority
+even above the shared target. `replenish --waiting-only` skips ordinary top-ups.
+The worker checks demand every 30 seconds between jobs and checks shared targets
+every 30 cycles, with a five-minute backoff after failed batches. The browser
+retries assignment of the same stage every 15 seconds for up to five minutes,
+then offers a manual retry. Reopening the attempt also works after replenishment.
+
+The worker shares the API image and requires the database migrations to be applied. It counts non-fixture, accepted, current-snapshot inventory (five screening, three per band, per language by default). These are shared totals, not a guarantee of eligibility for a particular learner: previous exposure still excludes a module. Overlapping workers skip the cycle via a PostgreSQL session lock. A failed job never publishes a candidate. Metrics are grouped by language, blueprint and requested routes; missing cost is unknown, not zero. The terminal harness reports the request and content limits and checks the attempt pin before requesting new content. `--reuse-backend` skips Compose rebuilds while other operators are running.
 
 ```sh
 docker compose up -d --build --force-recreate api
@@ -88,16 +123,19 @@ The validator prints effective generation, review and refinement settings and cr
 | Variables | Behavior |
 | --- | --- |
 | `AI_DEFAULT_PROVIDER`, `AI_PROVIDER` | `AI_DEFAULT_PROVIDER` selects the default text provider. A blank default inherits the legacy `AI_PROVIDER`, which defaults to `openai`. The fixture provider requires `APP_ENVIRONMENT=development` or `test`. |
-| `AI_DEFAULT_MODEL`, `<PROVIDER>_MODEL` | The default provider uses `AI_DEFAULT_MODEL` then its own model variable. An operation that selects another provider uses that provider's model variable. Each operation can override its model explicitly. With legacy OpenAI settings and no new provider/model default, refinement can inherit `READING_GENERATION_MODEL` before `OPENAI_MODEL`. |
-| `<PROVIDER>_API_KEY`, `<PROVIDER>_BASE_URL` | Provider key and versioned API base path. Use the template defaults or the endpoint for your account. For Qwen and generic custom endpoints, supply the base path. Custom endpoints require a key. Use HTTPS for credentials outside a trusted local network. |
+| `AI_DEFAULT_MODEL`, `<PROVIDER>_MODEL` | The default provider uses `AI_DEFAULT_MODEL` then its own model default. A stage that selects a different provider uses that provider’s model default or its explicit stage model. |
+| `<PROVIDER>_API_KEY`, `CUSTOM_BASE_URL`, `AI_CUSTOM_PROVIDERS` | Built-in providers use internal endpoints and require a key. Custom endpoints can use a key or run anonymously. Configure a custom endpoint for any regional or workspace URL. |
 | `AI_CREDENTIALS`, `READING_<OP>_CREDENTIAL_ALIAS` | The optional JSON map has shape `{"qwen":{"review_account":"API_KEY_VALUE"}}`. Set the operation's alias to `review_account`. A named alias must exist for that provider. A blank alias uses its standard key. |
 | `AI_MODEL_PROFILES` | Optional JSON map from `provider:model` to a registered model of that provider or to a custom preset. Use `{}` when unused. |
 | `READING_<OP>_PROVIDER`, `READING_<OP>_MODEL` | Highest precedence for provider/model selection. Replace `<OP>` with `GENERATION`, `REVIEW` or `REFINEMENT`. |
 | `READING_<OP>_TEMPERATURE`, `TOP_P`, `TOP_K`, `FREQUENCY_PENALTY`, `PRESENCE_PENALTY` | Use the full operation prefix for each suffix. A blank value leaves sampling to the selected model. Capability inspection reports bounds, including exclusive endpoints and restrictions in thinking mode. |
 | `READING_<OP>_THINKING`, `REASONING_EFFORT`, `THINKING_BUDGET` | Optional boolean toggle, named effort and positive token budget. Blank fields leave defaults to the model. A fixed mode can omit the toggle and use its documented effort setting. Unsupported effort names, including DeepSeek compatibility names that remap effort, fail validation. A thinking budget must leave room for the visible answer within the completion limit. |
 | `READING_<OP>_MAX_COMPLETION_TOKENS`, `TIMEOUT_SECONDS`, `DEADLINE_SECONDS` | Max tokens inherit `READING_MAX_COMPLETION_TOKENS` (9000). The request timeout inherits `READING_CALL_TIMEOUT_SECONDS` (30 s) and limits HTTP phases, with at most 5 s for connect. The overall request deadline inherits the operation's effective timeout and limits the entire exchange even if chunks keep arriving. Operation times support fractional seconds up to 1800. |
-| `READING_<OP>_OUTPUT_MODE` | Blank and `auto` use the selected profile's first applicable mode. Explicit values are `strict_json_schema`, `json_schema`, `json_object`, `function` and `prompt_json`. The fixture selects its local mode automatically. |
-| `READING_GENERATION_ATTEMPTS`, `READING_MAX_CALLS_PER_MODULE` | Three attempts and six calls by default. Local validation remains bounded by the same attempt limit. The bank reserves capacity for independent review and ends the trace on permanent configuration, model, parameter or credential errors. |
+| `READING_<OP>_OUTPUT_MODE` | Blank inherits `AI_OUTPUT_MODE`. In `auto`, known capabilities select the first applicable mode and unknown models use `prompt_json`. Explicit modes are available to unknown models. Explicit values are `strict_json_schema`, `json_schema`, `json_object`, `function` and `prompt_json`. The fixture selects its local mode automatically. |
+| `AI_REQUEST_PARAMETERS`, `READING_<OP>_REQUEST_PARAMETERS` | Optional JSON objects of additional wire parameters. Stage keys override global keys. |
+| `READING_GENERATION_ATTEMPTS`, `READING_MAX_CALLS_PER_MODULE` | Three candidates and six content operations by default. Timeouts and connection failures count conservatively; an explicit rate limit does not use a content operation. A new draft or patch reserves room for blind review. |
+| `READING_MAX_HTTP_ATTEMPTS`, `READING_MODULE_DEADLINE_SECONDS` | Separate hard attempt cap (defaults to the content cap if omitted, example 12) and wall-clock request budget (default 900 seconds, including waits). Blocked circuit attempts also count against the attempt cap. |
+| `READING_FREE_SPACING_SECONDS`, `READING_KILO_FALLBACK` | Shared database pacing for Muse and Kilo strict routes (15 seconds by default). Two consecutive outages open a cooldown before a probe. Opt-in fallback switches the trace to the anonymous Kilo Nemotron Super VL free route on repeated OpenRouter outages. No primary credentials are forwarded. |
 | `AI_PRICING`, `AI_LOG_USAGE`, `AI_LOG_COST`, `AI_LOG_REQUEST_METADATA` | Optional explicit flat prices, plus INFO log switches (all true by default). Private bank provenance retains available usage regardless of switches. Use `{}` when pricing overrides are unused. Logs omit prompts, responses, key aliases and authorization data. |
 | `AUDIO_PROVIDER`, `OPENAI_AUDIO_API_KEY`, `OPENAI_AUDIO_MODEL`, `OPENAI_AUDIO_VOICE` | Audio has its own selector and optional key, with `OPENAI_API_KEY` as the legacy fallback. A blank audio selector preserves legacy fixture audio when `AI_PROVIDER=fixture`; otherwise it selects OpenAI Realtime. |
 | `READING_DIAGNOSTIC_V2_ENABLED` | Defaults to `false`. This controls new learner attempts. The operator CLI can stock the bank before rollout. |
@@ -120,7 +158,7 @@ The table describes registered profiles. The CLI shows exact model IDs, limits a
 | Moonshot `kimi-k3.1-pro` | 1,000,000 / provider-selected maximum | Strict schema | Always thinking, `low/high/max` | Implicit prefix caching and cache-write details |
 | OpenRouter `openai/gpt-4.1-mini`, `openai/gpt-5-mini` | See the corresponding OpenAI profiles | Strict schema | Profile-specific OpenAI sampling settings or nested reasoning effort | Routed caching, reasoning and reported account cost when returned |
 | OpenRouter `meta/muse-ember-1.1:free` | 1,048,576 / 524,288 | Strict schema | Temperature 0–2 and nested reasoning effort. Leave thinking and budget blank. | Routed caching, reasoning and reported cost when returned |
-| Custom | Endpoint-specific | Prompt JSON with the default `chat` preset | Use a known endpoint preset to enable more parameters | Aggregate tokens and compatible usage fields when returned |
+| Custom | Endpoint-specific | Prompt JSON with the default `chat` preset | Explicit sampling, reasoning and output options are sent to the endpoint | Aggregate tokens and compatible usage fields when returned |
 | Fixture `synthetic-v1` | Local | Synthetic candidate and review | All three reading operations must use fixture mode together. | Zero HTTP requests. A fixture module is identified in provenance. |
 
 Wire references for the matrix are the [OpenAI Chat Completions reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [OpenAI GPT-4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini), [OpenAI GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini), [DeepSeek reasoning controls](https://api-docs.deepseek.com/guides/thinking_mode/), and [DeepSeek models and limits](https://api-docs.deepseek.com/quick_start/pricing/).
@@ -129,7 +167,7 @@ Additional wire references are [Model Studio Chat Completions](https://www.aliba
 
 ### Example configurations
 
-Apply one row at a time. Clear the template’s stage provider and model values and any incompatible stage settings when using a shared default from this table. Set the required credential variables in `.env`. For Qwen, set `QWEN_BASE_URL` to the compatible-mode base URL shown for your Alibaba Model Studio region and workspace. For example, the international Singapore endpoint is `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` where available. [Model Studio endpoint reference](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)
+Apply one row at a time and clear any stage settings inherited from a previous experiment. The built-in Qwen adapter uses the shared Singapore endpoint. Configure a named custom endpoint with `adapter: "qwen"` if your workspace or region requires a dedicated URL. [Model Studio endpoint reference](https://www.alibabacloud.com/help/en/model-studio/regions)
 
 | Experiment | Settings to paste, one assignment per line |
 | --- | --- |
@@ -140,6 +178,7 @@ Apply one row at a time. Clear the template’s stage provider and model values 
 | Qwen generation + DeepSeek review | Use Qwen-only, then set `READING_REVIEW_PROVIDER=deepseek` and `READING_REVIEW_MODEL=deepseek-flash`. |
 | Independent refinement | Use OpenAI-only, then set `READING_REFINEMENT_MODEL=gpt-5-mini` <br> `READING_REFINEMENT_REASONING_EFFORT=low` <br> `READING_REFINEMENT_MAX_COMPLETION_TOKENS=16000` <br> `READING_REFINEMENT_TIMEOUT_SECONDS=120` <br> `READING_REFINEMENT_DEADLINE_SECONDS=150`. |
 | OpenRouter | `AI_DEFAULT_PROVIDER=openrouter` <br> `AI_DEFAULT_MODEL=openai/gpt-4.1-mini` |
+| Kilo Auto Free | `AI_DEFAULT_PROVIDER=custom` <br> `AI_DEFAULT_MODEL=kilo-auto/free` <br> `CUSTOM_BASE_URL=https://api.kilo.ai/api/gateway` <br> `CUSTOM_API_KEY=`. Use synthetic data. |
 | Generic Chat Completions | `AI_DEFAULT_PROVIDER=custom` <br> `CUSTOM_BASE_URL=http://127.0.0.1:8001/v1` <br> `CUSTOM_MODEL=local-instruct`. Use the actual model ID and a network address reachable from the API container. For a compatible vLLM model, optionally set `AI_MODEL_PROFILES={"custom:local-instruct":"vllm"}`. |
 | Offline fixtures | `APP_ENVIRONMENT=development` <br> `AI_DEFAULT_PROVIDER=fixture` <br> `AUDIO_PROVIDER=fixture` if testing listening too. Use a disposable database for synthetic bank content. |
 | Z.ai | `AI_DEFAULT_PROVIDER=zai` <br> `AI_DEFAULT_MODEL=glm-5.3` <br> `READING_GENERATION_REASONING_EFFORT=low` <br> `READING_REVIEW_REASONING_EFFORT=low` <br> `READING_REFINEMENT_REASONING_EFFORT=low` |

@@ -17,6 +17,7 @@ from yaml.nodes import MappingNode  # type: ignore[import-untyped]
 from app.assessment.contracts import BANDS, Band, Contract, Language
 from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveFamily, Family
 from app.assessment.reading.text import ReadingError, require
+from app.footprints import traced
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 LEGACY_SKILL = "1.0.0"
@@ -226,6 +227,27 @@ class Allocation(Contract):
     competencies: list[Competency]
 
 
+COMPATIBLE: dict[str, tuple[Competency, ...]] = {
+    "MULTIPLE_CHOICE": ("R01", "R03", "R04", "R07", "R08", "R09"),
+    "TRUE_FALSE_NOT_GIVEN": ("R02", "R07", "R08"),
+    "REFERENCE_IDENTIFICATION": ("R06",),
+    "MATCHING_HEADINGS": ("R05",),
+    "SHORT_ANSWER": ("R02",),
+    "SENTENCE_COMPLETION": ("R02",),
+}
+
+
+def _assign_skills(row, spec, blueprint):
+    choices = [[c for c in COMPATIBLE[f] if c in spec.allowed_competencies] for f in row]
+    return [
+        values
+        for values in product(*choices)
+        if all(n == 1 or c in {"R02", "R05", "R06"} for c, n in Counter(values).items())
+        and covers(values, blueprint.groups(spec.band))
+    ]
+
+
+@traced
 def select_allocations(blueprint: Blueprint, *, randomize=False) -> list[Allocation]:
     """Choose feasible passage and unit quotas before any model request."""
     specs = blueprint.specs
@@ -237,38 +259,40 @@ def select_allocations(blueprint: Blueprint, *, randomize=False) -> list[Allocat
         ]
         for spec in specs
     ]
-    competencies = [
-        [
-            values
-            for values in combinations_with_replacement(spec.allowed_competencies, 4)
-            if covers(values, blueprint.groups(spec.band))
-        ]
-        for spec in specs
-    ]
     genres_topics = [list(product(spec.genre_purposes, spec.allowed_topics)) for spec in specs]
+    rng = SystemRandom()
     if randomize:
-        rng = SystemRandom()
-        for family_choices, competency_choices, text_choices in zip(
-            families, competencies, genres_topics, strict=True
-        ):
-            rng.shuffle(family_choices)
-            rng.shuffle(competency_choices)
-            rng.shuffle(text_choices)
-    chosen_families = next(
-        (p for p in product(*families) if family_mix(sum(p, ()), blueprint)), None
-    )
-    chosen_competencies = next(
-        (
-            p
-            for p in product(*competencies)
-            if covers(sum(p, ()), blueprint.module_competency_groups)
-        ),
-        None,
-    )
+        for rows, texts in zip(families, genres_topics, strict=True):
+            rng.shuffle(rows)
+            rng.shuffle(texts)
+    options: dict[tuple, list] = {}
+    for chosen_families in product(*families):
+        if not family_mix(sum(chosen_families, ()), blueprint):
+            continue
+        matches = []
+        for index, row in enumerate(chosen_families):
+            key = (index, row)
+            if key not in options:
+                options[key] = _assign_skills(row, specs[index], blueprint)
+                if randomize:
+                    rng.shuffle(options[key])
+            matches.append(options[key])
+        chosen_competencies = next(
+            (
+                p
+                for p in product(*matches)
+                if covers(sum(p, ()), blueprint.module_competency_groups)
+            ),
+            None,
+        )
+        if chosen_competencies:
+            break
+    else:
+        raise ReadingError("invalid_blueprint")
     chosen_text = next(
         (p for p in product(*genres_topics) if p[0][0] != p[1][0] and p[0][1] != p[1][1]), None
     )
-    if chosen_families is None or chosen_competencies is None or chosen_text is None:
+    if chosen_text is None or chosen_competencies is None:
         raise ReadingError("invalid_blueprint")
     return [
         Allocation(genre=genre, topic=topic, families=list(family), competencies=list(competency))
@@ -423,6 +447,7 @@ def load_reading_skill(
     )
 
 
+@traced
 def load_blueprint_contexts(
     language: Language, blueprint_id: str, version: str, *, skill_version: str | None = None
 ):

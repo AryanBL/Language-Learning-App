@@ -1,6 +1,7 @@
+import json
 import logging
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -13,6 +14,7 @@ from app.assessment.router import router as assessment_router
 from app.auth.router import router
 from app.config import get_settings
 from app.db import get_pool
+from app.footprints import capture, footprint, footprint_exception, traced
 from app.learning.router import router as learning_router
 from app.profiles.router import router as profiles_router
 
@@ -45,28 +47,57 @@ app.add_middleware(
 
 @app.middleware("http")
 async def browser_safety(request: Request, call_next):
+    request_id = uuid.uuid4().hex[:12]
+    trace_requested = (
+        settings.app_environment in {"development", "test"}
+        and request.headers.get("X-Reading-Trace") == "1"
+    )
+    with capture() if trace_requested else nullcontext() as steps:
+        footprint("main.browser_safety")
+        response = await request_response(request, call_next, request_id)
+        response.headers["X-Request-ID"] = request_id
+        response.headers["Cache-Control"] = "no-store"
+        if steps is not None:
+            footprint(f"main.response:{response.status_code}")
+            footprints = list(steps)
+            response.headers["X-Reading-Footprints"] = json.dumps(footprints, separators=(",", ":"))
+            logger.info(
+                "reading_request %s",
+                json.dumps({
+                    "request_id": request_id,
+                    "method": request.method,
+                    "route": getattr(request.scope.get("route"), "path", None),
+                    "status": response.status_code,
+                    "footprints": footprints,
+                }, separators=(",", ":")),
+            )
+        return response
+
+
+async def request_response(request: Request, call_next, request_id: str):
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         origin = request.headers.get("origin")
         if origin != settings.frontend_origin:
+            footprint("main.origin_rejected")
             return JSONResponse({"detail": "Invalid request origin"}, status_code=403)
         if (
             request.url.path != "/api/auth/logout"
             and request.headers.get("content-type", "").split(";")[0] != "application/json"
         ):
+            footprint("main.content_type_rejected")
             return JSONResponse({"detail": "JSON content type required"}, status_code=415)
-    request_id = uuid.uuid4().hex[:12]
+    footprint("main.route_dispatch")
     try:
-        response = await call_next(request)
-    except (OperationalError, PoolTimeout):
+        return await call_next(request)
+    except (OperationalError, PoolTimeout) as exc:
+        footprint_exception("main.database_unavailable", exc)
         return JSONResponse({"detail": "Database unavailable"}, status_code=503)
-    except Exception:
+    except Exception as exc:
+        footprint_exception("main.unhandled", exc)
         logger.error("Unhandled error request_id=%s", request_id)
         return JSONResponse(
             {"detail": "Internal server error", "request_id": request_id}, status_code=500
         )
-    response.headers["X-Request-ID"] = request_id
-    response.headers["Cache-Control"] = "no-store"
-    return response
 
 
 app.include_router(router)
@@ -81,6 +112,7 @@ def health() -> dict[str, str]:
 
 
 @app.get("/health/ready")
+@traced
 def readiness() -> dict[str, str]:
     with get_pool().connection() as db:
         db.execute("SELECT 1")
@@ -89,5 +121,6 @@ def readiness() -> dict[str, str]:
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request, exc):
+    footprint("main.request_validation_failed")
     # FastAPI's default validation response includes the original password/token/answer.
     return JSONResponse(status_code=422, content={"detail": "Invalid request fields"})

@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from app.footprints import traced
 from app.profiles.schemas import Preferences, ProfileResponse, WorkspaceResponse
 
 PROFILE = """SELECT p.id,p.learning_language,p.support_language,p.created_at,
@@ -10,6 +11,7 @@ PROFILE = """SELECT p.id,p.learning_language,p.support_language,p.created_at,
     WHERE p.archived_at IS NULL AND p.owner_id=%s"""
 
 
+@traced
 def owned_profile(db, owner_id, profile_id):
     row = db.execute(PROFILE + " AND p.id=%s", (owner_id, profile_id)).fetchone()
     if not row:
@@ -17,6 +19,7 @@ def owned_profile(db, owner_id, profile_id):
     return ProfileResponse.model_validate(row)
 
 
+@traced
 def workspace(db, owner_id):
     settings = (
         db.execute("SELECT * FROM learner_settings WHERE owner_id=%s", (owner_id,)).fetchone() or {}

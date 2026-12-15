@@ -13,6 +13,7 @@ from app.assessment.reading.contracts import (
     ReadingResult,
 )
 from app.assessment.reading.text import SCORING_VERSION
+from app.footprints import traced
 
 VERSION = "reading-routing-2"
 PASSAGE_UNITS = 4
@@ -46,6 +47,7 @@ def screening_route(module: ModuleEvidence) -> tuple[Band, bool]:
     return screening(a2, b1, module.passage_answered[0] if module.passage_answered else 0)
 
 
+@traced
 def evidence(
     public: PublicModule,
     stage: int,
@@ -198,6 +200,7 @@ def _below_a1(modules: list[ModuleEvidence]) -> bool:
     )
 
 
+@traced
 def next_stage(modules: list[ModuleEvidence], replaced: set[Band]) -> Decision | None:
     current = modules[-1]
     if current.stage == 1:
@@ -237,6 +240,7 @@ def next_stage(modules: list[ModuleEvidence], replaced: set[Band]) -> Decision |
     return Decision(band, "resolve_indeterminate")
 
 
+@traced
 def report(
     modules: list[ModuleEvidence],
     replaced: set[Band],

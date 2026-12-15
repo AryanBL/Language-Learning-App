@@ -21,7 +21,7 @@ from reading_fixtures import (
 )
 
 from app.assessment.contracts import BANDS
-from app.assessment.reading import bank, configuration, policy, stages
+from app.assessment.reading import bank, configuration, inventory, policy, stages
 from app.assessment.reading.contracts import RUBRIC, ModuleEvidence, Normalization, Review
 from app.assessment.reading.duplicates import SemanticResult, SemanticUnavailable, check_duplicates
 from app.assessment.reading.skill import ROOT, load_reading_skill, parse, select_allocations
@@ -620,8 +620,14 @@ def test_missing_competency_prefers_eligible_same_band_content(reading_site, dat
     def choose(blueprint, **_):
         allocations = select_allocations(blueprint)
         if blueprint.id == "B1":
-            allocations[0].competencies = ["R01", "R02", "R04", "R05"]
-            allocations[1].competencies = ["R01", "R02", "R03", "R06"]
+            allocations[0].families = [
+                "MULTIPLE_CHOICE", "TRUE_FALSE_NOT_GIVEN", "SHORT_ANSWER", "MATCHING_HEADINGS"
+            ]
+            allocations[0].competencies = ["R04", "R02", "R02", "R05"]
+            allocations[1].families = [
+                "MULTIPLE_CHOICE", "SHORT_ANSWER", "SENTENCE_COMPLETION", "REFERENCE_IDENTIFICATION"
+            ]
+            allocations[1].competencies = ["R01", "R02", "R02", "R06"]
         return allocations
 
     monkeypatch.setattr(bank, "select_allocations", choose)
@@ -655,7 +661,9 @@ def test_missing_competency_prefers_eligible_same_band_content(reading_site, dat
 
         def targeted(blueprint, **kwargs):
             allocations = choose(blueprint, **kwargs)
-            allocations[1].competencies = ["R06", "R06", "R06", "R06"]
+            # B1 permits one reference item per passage. Increase coverage from one to two.
+            allocations[0].families[1] = "REFERENCE_IDENTIFICATION"
+            allocations[0].competencies[1] = "R06"
             return allocations
 
         monkeypatch.setattr(bank, "select_allocations", targeted)
@@ -806,6 +814,30 @@ def test_assignment_scoring_resume_and_reporting(reading_site, database):
             .fetchone()["scores"]
             .values()
         )
+
+
+def test_retake_recovers_at_full_global_target(reading_site, database, monkeypatch):
+    client, _, _ = reading_site
+    profile = make_profile(client)
+    first = start(client, profile)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        generate = bank.generate
+        assert generate(db, "en", "screening", FakeProvider(seed=17)).module_id
+        original = assign(client, first, 1).json()["reading"]
+        assert client.post(f"/api/attempts/{first}/reading/archive", json={}).status_code == 200
+        args = (db, ["en"], ["screening"], 1, 1, 2)
+        assert not list(inventory.replenish(*args))
+        retake = start(client, profile)
+        assert assign(client, retake, 1).status_code == 503
+        monkeypatch.setattr(
+            bank, "generate", lambda db, lang, bp, _: generate(db, lang, bp, FakeProvider(seed=92))
+        )
+        job, = inventory.replenish(*args, waiting_only=True)
+        assert job["waiting"] and job["compatible"] == job["target"] == 1
+        assert job["module_id"] and not list(inventory.replenish(*args))
+        recovered = assign(client, retake, 1).json()["reading"]
+        assert recovered["module"] != original["module"]
+        assert assign(client, retake, 1).json()["reading"] == recovered
 
 
 def test_exposure_archive_authorization_and_recovery(reading_site, database):

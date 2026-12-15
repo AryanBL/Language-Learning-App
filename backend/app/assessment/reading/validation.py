@@ -19,6 +19,7 @@ from app.assessment.reading.contracts import (
     TrueFalseNotGiven,
 )
 from app.assessment.reading.skill import (
+    COMPATIBLE,
     Allocation,
     ReadingSkillContext,
     covers,
@@ -36,12 +37,19 @@ from app.assessment.reading.text import (
     validation_entity,
     word_count,
 )
+from app.footprints import traced
 
 LEAKAGE = re.compile(
     r"(?im)(?:^|[\[{])\s*[\"']?(?:answer_key|accepted_variants|reviewer_answers|"
     r"private_answers|correct_answer|generation_rationale)[\"']?\s*[:=]"
 )
 MODEL_DIRECTIVE = re.compile(r"(?im)^\s*(?:system|developer|assistant):\s+ignore\b")
+COUNT_QUESTION = re.compile(r"\b(?:combien d(?:e (?!temps\b)|')|how many )")
+SIMPLE_COUNT = re.compile(
+    r"(?:[0-9]+|zéro|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|"
+    r"treize|quatorze|quinze|seize|zero|one|two|three|four|five|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)"
+)
 
 
 def distinct(values):
@@ -178,6 +186,17 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                     "allocation",
                 )
             for unit in units:
+                with validation_entity(unit.id):
+                    require(
+                        not re.fullmatch(
+                            r"[\W_]*(?:placeholder|todo|tbd|lorem ipsum|à compléter)[\W_\d]*",
+                            unit.prompt,
+                            re.I,
+                        ),
+                        "placeholder_prompt",
+                    )
+                    if allocations:
+                        require(unit.competency in COMPATIBLE[unit.family], "incompatible_task")
                 require(
                     unit.target_band == spec.band and bool(unit.prompt.strip()), "invalid_prompt"
                 )
@@ -258,6 +277,7 @@ def _visible_strings(public: PublicModule):
             yield option.text
 
 
+@traced
 def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocations=None):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
     public = candidate.public
@@ -304,6 +324,13 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
                     "normalization_rules",
                 )
                 require(distinct(key.answer), "duplicate_variant")
+                if isinstance(unit, ShortAnswer) and COUNT_QUESTION.search(normal(unit.prompt)):
+                    # A quantity question must not require copying the accompanying noun.
+                    # Reject for revision rather than guessing a shorter key (e.g. "two dozen").
+                    for value in key.answer:
+                        first, space, _ = value.partition(" ")
+                        if space and SIMPLE_COUNT.fullmatch(normal(first)):
+                            require(first in key.answer, "count_variant")
                 for value in key.answer:
                     require(
                         value == normalization(value, rules)
@@ -342,6 +369,7 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
                         used.add(key.answer)
 
 
+@traced
 def validate_review(candidate: Candidate, review: Review):
     keys = {k.unit_id: k for k in candidate.private_answers}
     public = candidate.public
@@ -366,7 +394,9 @@ def validate_review(candidate: Candidate, review: Review):
                 require(
                     any(
                         contains_extract(
-                            normalization(span.text, rules), normalization(result.answer, rules)
+                            normalization(span.text, rules),
+                            normalization(result.answer, rules),
+                            french=public.language == "fr",
                         )
                         for span in result.evidence.anchors
                     ),

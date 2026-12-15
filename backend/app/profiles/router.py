@@ -7,6 +7,7 @@ from psycopg import Connection
 from app.auth.router import learner
 from app.auth.schemas import AccountResponse as Account
 from app.db import get_db
+from app.footprints import traced
 from app.profiles import service
 from app.profiles.schemas import (
     ActiveUpdate,
@@ -25,6 +26,7 @@ DB = Annotated[Connection, Depends(get_db)]
 
 
 @router.get("/profiles")
+@traced
 def list_profiles(account: Learner, db: DB) -> WorkspaceResponse:
     """List the learner's profiles and restore their workspace settings."""
     return service.workspace(db, account.id)

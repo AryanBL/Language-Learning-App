@@ -6,6 +6,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from app.config import get_settings
+from app.footprints import footprint
 
 
 def configure(db: Connection) -> None:
@@ -27,5 +28,7 @@ def get_pool() -> ConnectionPool:
 
 
 def get_db() -> Iterator[Connection]:
+    footprint("db.acquire_connection")
     with get_pool().connection() as db:
+        footprint("db.connection_ready")
         yield db

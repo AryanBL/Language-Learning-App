@@ -12,6 +12,7 @@ from app.assessment.reading.contracts import (
     PublicModule,
     ScoringUnit,
 )
+from app.footprints import traced
 
 SCORING_VERSION = "reading-objective-1"
 
@@ -79,6 +80,7 @@ def response_valid(unit: ScoringUnit, response: Answered, groups: dict[str, Head
     return response.answer in {option.id for option in options_for(unit, groups)}
 
 
+@traced
 def score(
     public: PublicModule, keys: dict[str, PrivateAnswer], responses: dict[str, LearnerResponse]
 ) -> dict[str, str]:

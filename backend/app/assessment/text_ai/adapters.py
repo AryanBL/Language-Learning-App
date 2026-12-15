@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from app.assessment.text_ai.configuration import RequestConfig
+from app.assessment.text_ai.configuration import ProviderError, RequestConfig
 
 
 @dataclass(frozen=True)
@@ -16,11 +16,7 @@ class ChatAdapter:
     budget_field: str | None = None
 
     def body(self, config: RequestConfig, messages, name, full_schema, strict_schema):
-        token_field = (
-            config.settings.custom_max_tokens_field
-            if config.provider == "custom"
-            else self.token_field
-        )
+        token_field = config.token_field or self.token_field
         body = {
             "model": config.model,
             token_field: config.max_completion_tokens,
@@ -28,25 +24,28 @@ class ChatAdapter:
             **self.fixed_fields,
             **config.sampling,
         }
-        if self.thinking_field == "reasoning":
+        thinking_field = self.thinking_field or "thinking"
+        reasoning_field = self.reasoning_field or "reasoning_effort"
+        if thinking_field == "reasoning":
             if config.explicit_thinking is False:
-                body["reasoning"] = {"effort": "none"}
-            elif config.explicit_thinking is True and not config.reasoning_effort:
+                body["reasoning"] = (
+                    {"enabled": False} if config.reasoning_effort else {"effort": "none"}
+                )
+            elif config.explicit_thinking is True:
                 body["reasoning"] = {"enabled": True}
-        elif self.thinking_field and config.explicit_thinking is not None:
-            body[self.thinking_field] = (
-                config.explicit_thinking
-                if self.thinking_field == "enable_thinking"
-                else {"type": "enabled" if config.explicit_thinking else "disabled"}
+        elif config.explicit_thinking is not None:
+            body[thinking_field] = (
+                {"type": "enabled" if config.explicit_thinking else "disabled"}
+                if self.thinking_field == "thinking"
+                else config.explicit_thinking
             )
-        if self.reasoning_field and config.reasoning_effort:
-            body[self.reasoning_field] = (
-                {"effort": config.reasoning_effort}
-                if self.reasoning_field == "reasoning"
-                else config.reasoning_effort
-            )
-        if self.budget_field and config.thinking_budget is not None:
-            body[self.budget_field] = config.thinking_budget
+        if config.reasoning_effort:
+            if reasoning_field == "reasoning":
+                body.setdefault("reasoning", {})["effort"] = config.reasoning_effort
+            else:
+                body[reasoning_field] = config.reasoning_effort
+        if config.thinking_budget is not None:
+            body[self.budget_field or "thinking_budget"] = config.thinking_budget
         if config.output_mode in ("strict_json_schema", "json_schema"):
             strict = config.output_mode == "strict_json_schema"
             spec = {"name": name, "schema": strict_schema if strict else full_schema}
@@ -64,7 +63,7 @@ class ChatAdapter:
                 function["strict"] = True
             body["tools"] = [{"type": "function", "function": function}]
             body["tool_choice"] = {"type": "function", "function": {"name": name}}
-            if config.provider in ("openai", "openrouter"):
+            if config.adapter in ("openai", "openrouter"):
                 body["parallel_tool_calls"] = False
         else:
             if config.output_mode == "json_object":
@@ -81,7 +80,21 @@ class ChatAdapter:
                 },
                 *messages[1:],
             ]
-        return body
+        extras = config.extra_parameters.copy()
+        if config.adapter == "openrouter" and "provider" in extras:
+            routing = extras.pop("provider")
+            routing_defaults = self.fixed_fields["provider"]
+            if not isinstance(routing, dict) or routing_defaults.keys() & routing.keys():
+                raise ProviderError("configuration", "request_parameters")
+            body["provider"] = {**routing, **routing_defaults}
+        reserved = {
+            "model", "models", "messages", "stream", "n", "fallbacks", "route",
+            "max_tokens", "max_completion_tokens", "response_format", "tools", "tool_choice",
+            "parallel_tool_calls", "functions", "function_call",
+        }
+        if (body.keys() | reserved) & extras.keys():
+            raise ProviderError("configuration", "request_parameters")
+        return {**body, **extras}
 
 
 ADAPTERS = {
@@ -108,7 +121,6 @@ ADAPTERS = {
         },
         reasoning_field="reasoning",
     ),
-    "custom": ChatAdapter(
-        "max_tokens", {}, thinking_field="reasoning", reasoning_field="reasoning"
-    ),
+    "custom": ChatAdapter("max_tokens", {}),
+    "kilo": ChatAdapter("max_tokens", {}, thinking_field="reasoning", reasoning_field="reasoning"),
 }

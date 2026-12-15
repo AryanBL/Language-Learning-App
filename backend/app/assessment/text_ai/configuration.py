@@ -1,8 +1,10 @@
 """Resolve operation settings and validate capabilities before starting a request."""
 
+import json
 import re
-from dataclasses import dataclass, field, replace
-from typing import Any, cast
+from dataclasses import dataclass, field
+from math import isfinite
+from typing import Any
 from urllib.parse import urlsplit
 
 from pydantic import SecretStr
@@ -10,22 +12,23 @@ from pydantic import SecretStr
 from app.assessment.text_ai.capabilities import (
     BASE_URLS,
     CUSTOM_PROFILES,
+    GENERIC_CHAT,
     KILO_BASE_URLS,
     KILO_FREE_MODELS,
     MODELS,
-    OPENAI_CHAT,
     Capability,
 )
 from app.assessment.text_ai.usage import Pricing, pricing_for
-from app.config import PROVIDERS, Settings
+from app.config import Settings
+from app.footprints import traced
 
-MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_./:@+\-]{0,159}")
 OPERATIONS = {"generate": "generation", "review": "review", "refine": "refinement"}
 SAMPLERS = ("temperature", "top_p", "top_k", "frequency_penalty", "presence_penalty")
 PERMANENT_ERRORS = frozenset(
     {
         "configuration",
         "invalid_credentials",
+        "promotion_quota_exhausted",
         "unsupported_model",
         "unsupported_parameters",
     }
@@ -57,19 +60,26 @@ class RequestConfig:
     settings: Settings = field(repr=False)
     output_mode: str
     max_completion_tokens: int
+    adapter: str
+    token_field: str | None
+    extra_parameters: dict[str, Any] = field(repr=False)
     timeout_seconds: float
     deadline_seconds: float
     sampling: dict[str, float | int]
     thinking: bool | None
     explicit_thinking: bool | None
-    reasoning_effort: str | None
+    reasoning_effort: str | None = field(repr=False)
     thinking_budget: int | None
     pricing: Pricing | None
 
     def metadata(self) -> dict[str, Any]:
+        effort = self.reasoning_effort or (
+            self.capability.default_reasoning_effort if self.thinking else None
+        )
         return {
             "configuration_version": 1,
-            "provider": self.provider,
+            "provider": redact_model(self.settings, self.provider),
+            "adapter": self.adapter,
             "transport": self.capability.transport,
             "requested_model": redact_model(self.settings, self.model),
             "model_alias_for": self.capability.model_alias_for,
@@ -81,34 +91,44 @@ class RequestConfig:
             "temperature": self.capability.default_temperature,
             **self.sampling,
             "thinking": self.thinking,
-            "reasoning_effort": self.reasoning_effort
-            or (self.capability.default_reasoning_effort if self.thinking else None),
+            "reasoning_effort": redact_model(self.settings, effort) if effort else None,
             "thinking_budget": self.thinking_budget,
         }
 
 
-def redact_model(settings: Settings, model: str) -> str:
-    secrets = [
-        *(getattr(settings, f"{provider}_api_key", None) for provider in MODELS),
+def credential_secrets(settings: Settings) -> tuple[str, ...]:
+    keys = (
+        *(getattr(settings, f"{provider}_api_key") for provider in (*BASE_URLS, "custom")),
         settings.openai_audio_api_key,
+        *(provider.api_key for provider in settings.ai_custom_providers.values()),
         *(key for aliases in settings.ai_credentials.values() for key in aliases.values()),
-    ]
-    if any(
-        key in model for secret in secrets if secret if (key := secret.get_secret_value().strip())
-    ):
-        return "redacted"
-    return model
+    )
+    return tuple(value for key in keys if key and (value := key.get_secret_value().strip()))
+
+
+def redact_model(settings: Settings, model: str) -> str:
+    return "redacted" if any(key in model for key in credential_secrets(settings)) else model
+
+
+def valid_model_id(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and value.isprintable()
+
+
+def _provider_model(settings: Settings, provider: str) -> str:
+    if provider == "fixture":
+        return "synthetic-v1"
+    if provider in BASE_URLS or provider == "custom":
+        return getattr(settings, f"{provider}_model").strip()
+    custom = settings.ai_custom_providers.get(provider)
+    return custom.model.strip() if custom else ""
 
 
 def default_identity(settings: Settings) -> tuple[str, str]:
     provider = settings.ai_default_provider or settings.ai_provider
-    return provider, (
-        "synthetic-v1"
-        if provider == "fixture"
-        else settings.ai_default_model.strip()
-        or getattr(settings, f"{provider}_model").strip()
-        or "unconfigured"
-    )
+    model = _provider_model(settings, provider)
+    if provider != "fixture":
+        model = settings.ai_default_model.strip() or model
+    return provider, model
 
 
 def reading_providers(settings: Settings) -> set[str]:
@@ -119,48 +139,51 @@ def reading_providers(settings: Settings) -> set[str]:
     }
 
 
-def model_capability(settings: Settings, provider: str, model: str, *, legacy_openai=False):
-    key = f"{provider}:{model}"
-    entries = MODELS[provider]
+def _base_url(settings: Settings, provider: str) -> str:
+    if provider in BASE_URLS:
+        return BASE_URLS[provider]
+    if provider == "custom":
+        base = settings.custom_base_url
+    elif custom := settings.ai_custom_providers.get(provider):
+        base = custom.base_url
+    else:
+        return ""
+    return base.strip().rstrip("/").removesuffix("/chat/completions")
+
+
+def model_capability(settings: Settings, provider: str, model: str) -> Capability:
+    custom = settings.ai_custom_providers.get(provider) if provider not in MODELS else None
+    adapter = custom.adapter if custom else provider
+    entries = MODELS.get(adapter, {})
+    if profile := settings.ai_model_profiles.get(f"{provider}:{model}"):
+        preset = entries.get(profile) or CUSTOM_PROFILES.get(profile)
+        if preset is None or preset.transport != "chat_completions":
+            raise ProviderError("configuration", "model_profile")
+        return preset
     if model in entries:
         return entries[model]
-    if profile := settings.ai_model_profiles.get(key):
-        if profile in entries:
-            return entries[profile]
-        if provider == "custom" and profile in CUSTOM_PROFILES:
-            return CUSTOM_PROFILES[profile]
-        raise ProviderError("configuration", "model_profile")
-    if provider == "custom":
-        return _kilo_capability(settings, model) or CUSTOM_PROFILES["chat"]
-    if legacy_openai:
-        # Legacy deployments supplied arbitrary OpenAI structured-output model IDs.
-        return replace(
-            OPENAI_CHAT,
-            temperature=None,
-            default_temperature=None,
-            top_p=None,
-            frequency_penalty=None,
-            presence_penalty=None,
-        )
-    raise ProviderError("unsupported_model", "model")
+    if _base_url(settings, provider) in KILO_BASE_URLS:
+        return KILO_FREE_MODELS.get(model, GENERIC_CHAT)
+    return GENERIC_CHAT
 
 
 def _endpoint(settings: Settings, provider: str) -> str:
-    base = getattr(settings, f"{provider}_base_url").strip().rstrip("/") or BASE_URLS.get(provider)
+    base = _base_url(settings, provider)
     try:
-        parts = urlsplit(base or "")
+        parts = urlsplit(base)
         valid = (
-            (parts.scheme == "https" or (provider == "custom" and parts.scheme == "http"))
+            parts.scheme in {"http", "https"}
             and parts.hostname
-            and not (parts.username or parts.password or parts.query or parts.fragment)
+            and parts.username is None
+            and parts.password is None
+            and not (parts.query or parts.fragment or "?" in base or "#" in base)
             and (parts.port is None or parts.port > 0)
-            and base is not None
-            and not parts.path.endswith("/chat/completions")
-            and not any(c.isspace() for c in base)
+            and not any(c.isspace() or not c.isprintable() for c in base)
+            and "\\" not in base
         )
     except ValueError:
         valid = False
-    if not valid or (base is not None and redact_model(settings, base) != base):
+    if not valid or redact_model(settings, base) != base:
         raise ProviderError("configuration", "base_url")
     return f"{base}/chat/completions"
 
@@ -169,40 +192,36 @@ def _credential(settings: Settings, provider: str, alias: str) -> SecretStr | No
     if alias:
         if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", alias):
             raise ProviderError("configuration", "credential_alias")
-        return settings.ai_credentials.get(cast(PROVIDERS, provider), {}).get(alias)
-    return getattr(settings, f"{provider}_api_key")
+        key = settings.ai_credentials.get(provider, {}).get(alias)
+    elif provider in BASE_URLS or provider == "custom":
+        key = getattr(settings, f"{provider}_api_key")
+    else:
+        custom = settings.ai_custom_providers.get(provider)
+        key = custom.api_key if custom else None
+    return SecretStr(value) if key and (value := key.get_secret_value().strip()) else None
 
 
-def _kilo_capability(settings: Settings, model: str) -> Capability | None:
-    if settings.custom_base_url.strip().rstrip("/") in KILO_BASE_URLS:
-        return KILO_FREE_MODELS.get(model)
-    return None
-
-
-def _anonymous_kilo_allowed(settings: Settings, model: str, alias: str) -> bool:
-    return (
-        not alias
-        and settings.app_environment in ("development", "test")
-        and _kilo_capability(settings, model) is not None
-    )
-
-
-def credential_status(
-    settings: Settings, provider: str, alias: str, model: str = ""
-) -> dict[str, bool]:
-    required = provider != "fixture"
+def credential_status(settings: Settings, provider: str, alias: str) -> dict[str, bool]:
+    alias = alias.strip()
+    required = provider in BASE_URLS or bool(alias)
     try:
-        key = _credential(settings, provider, alias.strip()) if provider != "fixture" else None
-        present = bool(key and key.get_secret_value().strip())
+        present = provider != "fixture" and bool(_credential(settings, provider, alias))
     except ProviderError:
         present = False
-    if (
-        provider == "custom"
-        and not present
-        and _anonymous_kilo_allowed(settings, model, alias.strip())
-    ):
-        required = False
     return {"credential_required": required, "credential_present": present}
+
+
+def _request_parameters(settings: Settings, overrides) -> dict[str, Any]:
+    params = {
+        key: value
+        for key, value in (settings.ai_request_parameters | (overrides or {})).items()
+        if value is not None and not (isinstance(value, str) and not value.strip())
+    }
+    try:
+        json.dumps(params, allow_nan=False)
+    except (ValueError, TypeError, RecursionError):
+        raise ProviderError("configuration", "request_parameters") from None
+    return params
 
 
 def _sampling(cap, options, thinking):
@@ -210,6 +229,15 @@ def _sampling(cap, options, thinking):
     for name in SAMPLERS:
         value = options(name)
         if value is None:
+            continue
+        if cap is GENERIC_CHAT:
+            if (
+                not isfinite(value)
+                or (name in {"temperature", "top_p", "top_k"} and value < 0)
+                or (name == "top_p" and value > 1)
+            ):
+                raise ProviderError("unsupported_parameters", name)
+            result[name] = value
             continue
         limits = getattr(cap, name)
         if thinking and name == "top_p" and cap.top_p_in_thinking is not None:
@@ -230,34 +258,44 @@ def _resolve(
     model: str,
     options,
     *,
-    legacy_openai: bool,
     max_tokens: int,
     timeout: float,
     deadline: float,
     require_credentials: bool,
 ) -> RequestConfig:
-    if model == "unconfigured" or not MODEL_ID.fullmatch(model):
+    token_field = None
+    if provider == "custom":
+        adapter, token_field = provider, settings.custom_max_tokens_field
+    elif provider in MODELS:
+        adapter = provider
+    elif named := settings.ai_custom_providers.get(provider):
+        adapter, token_field = named.adapter, named.max_tokens_field
+        if adapter not in {*BASE_URLS, "custom"}:
+            raise ProviderError("configuration", "adapter")
+    else:
+        raise ProviderError("configuration", "provider")
+    if not valid_model_id(model):
         raise ProviderError("configuration", "model")
     if redact_model(settings, model) != model:
         raise ProviderError("configuration", "model")
-    cap = model_capability(settings, provider, model, legacy_openai=legacy_openai)
-    if (
-        provider == "custom"
-        and _kilo_capability(settings, model) is not None
-        and settings.custom_max_tokens_field != "max_tokens"
-    ):
-        raise ProviderError("unsupported_parameters", "custom_max_tokens_field")
+    cap = model_capability(settings, provider, model)
+    known = cap is not GENERIC_CHAT
+    if adapter == "custom" and _base_url(settings, provider) in KILO_BASE_URLS:
+        adapter = "kilo"
+
     explicit_thinking = options("thinking")
     thinking = cap.thinking_default if explicit_thinking is None else explicit_thinking
-    if explicit_thinking is not None and (
+    if known and explicit_thinking is not None and (
         not cap.accepts_thinking_toggle or (not explicit_thinking and not cap.can_disable_thinking)
     ):
         raise ProviderError("unsupported_parameters", "thinking")
-    effort = (options("reasoning_effort") or "").strip().lower() or None
-    if effort is not None and (not thinking or effort not in cap.reasoning_efforts):
-        raise ProviderError("unsupported_parameters", "reasoning_effort")
+    effort = (options("reasoning_effort") or "").strip() or None
+    if known and effort is not None:
+        effort = effort.lower()
+        if not thinking or effort not in cap.reasoning_efforts:
+            raise ProviderError("unsupported_parameters", "reasoning_effort")
     budget = options("thinking_budget")
-    if budget is not None and (
+    if known and budget is not None and (
         not thinking
         or cap.thinking_budget_max is None
         or budget > cap.thinking_budget_max
@@ -270,25 +308,22 @@ def _resolve(
         or (cap.context_window is not None and max_tokens >= cap.context_window)
     ):
         raise ProviderError("unsupported_parameters", "max_completion_tokens")
-    mode = options("output_mode")
+    mode = options("output_mode") or (settings.ai_output_mode if provider != "fixture" else None)
     modes = (cap.thinking_output_modes if thinking else None) or cap.output_modes
-    if mode in (None, "auto"):
+    if mode is None or mode == "auto":
         mode = modes[0]
-    if mode not in modes:
+    if known and mode not in modes:
         raise ProviderError("unsupported_parameters", "output_mode")
     sampling = _sampling(cap, options, thinking)
+    params = _request_parameters(settings, options("request_parameters"))
     alias = (options("credential_alias") or "").strip()
-    credential_required = provider != "fixture"
+    credential_required = provider in BASE_URLS or bool(alias)
     if provider == "fixture":
-        if alias or settings.app_environment == "production":
+        if alias or model != "synthetic-v1" or settings.app_environment == "production":
             raise ProviderError("configuration", "fixture")
         endpoint, credential = "", None
     else:
         endpoint, credential = _endpoint(settings, provider), _credential(settings, provider, alias)
-        credential = credential if credential and credential.get_secret_value().strip() else None
-        if provider == "custom" and not credential:
-            if _anonymous_kilo_allowed(settings, model, alias):
-                credential_required = False
         if require_credentials and credential_required and not credential:
             raise ProviderError("configuration", "credential")
     try:
@@ -305,6 +340,9 @@ def _resolve(
         settings,
         mode,
         max_tokens,
+        adapter,
+        token_field,
+        params,
         timeout,
         deadline,
         sampling,
@@ -316,6 +354,7 @@ def _resolve(
     )
 
 
+@traced
 def resolve_reading(
     settings: Settings, operation: str, *, require_credentials=True
 ) -> RequestConfig:
@@ -327,34 +366,14 @@ def resolve_reading(
     default_provider, default_model = default_identity(settings)
     provider = options("provider") or default_provider
     model = options("model").strip()
-    if not model and provider == "fixture":
-        model = "synthetic-v1"
-    if (
-        not model
-        and provider == default_provider == "openai"
-        and operation == "refine"
-        and not options("provider")
-        and not settings.ai_default_model.strip()
-        and settings.reading_generation_provider in (None, "openai")
-    ):
-        model = settings.reading_generation_model.strip()
-    model = model or (
-        default_model
-        if provider == default_provider
-        else getattr(settings, f"{provider}_model").strip() or "unconfigured"
-    )
-    legacy = provider == "openai" and not any(
-        (
-            settings.ai_default_provider,
-            settings.ai_default_model.strip(),
-            options("provider"),
-            settings.reading_refinement_model.strip() if operation == "refine" else False,
+    if not model:
+        model = (
+            default_model if provider == default_provider else _provider_model(settings, provider)
         )
-    )
     safe = {
         "configuration_version": 1,
-        "provider": provider,
-        "requested_model": redact_model(settings, model) if MODEL_ID.fullmatch(model) else None,
+        "provider": redact_model(settings, provider),
+        "requested_model": redact_model(settings, model) if valid_model_id(model) else None,
     }
     try:
         timeout = options("timeout_seconds") or settings.reading_call_timeout_seconds
@@ -365,7 +384,6 @@ def resolve_reading(
             provider,
             model,
             options,
-            legacy_openai=legacy,
             max_tokens=options("max_completion_tokens") or settings.reading_max_completion_tokens,
             timeout=timeout,
             deadline=deadline,
@@ -376,6 +394,10 @@ def resolve_reading(
             raise ProviderError("configuration", "credential")
         return config
     except ProviderError as exc:
+        if exc.parameter == "model" and safe["requested_model"] is None:
+            safe["hint"] = (
+                f"Set {prefix.upper()}MODEL or configure a default model for the selected provider."
+            )
         exc.metadata.update(safe, request_attempted=False)
         raise
 
@@ -387,14 +409,19 @@ def resolve_legacy(
     max_tokens: int,
     timeout: float,
     deadline: float,
+    output_mode: str | None = None,
 ) -> RequestConfig:
-    provider, _ = default_identity(settings)
+    provider, default_model = default_identity(settings)
+    if (
+        model == "redacted" and model != default_model
+        and redact_model(settings, default_model) == model
+    ):
+        raise ProviderError("configuration", "model")
     return _resolve(
         settings,
         provider,
         model,
-        lambda _: None,
-        legacy_openai=provider == "openai" and not settings.ai_default_model.strip(),
+        lambda name: output_mode if name == "output_mode" else None,
         max_tokens=max_tokens,
         timeout=timeout,
         deadline=deadline,

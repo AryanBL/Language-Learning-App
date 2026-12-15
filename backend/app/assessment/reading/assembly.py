@@ -1,5 +1,6 @@
 """Resolve a typed reading draft without changing its educational decisions."""
 
+import re
 from dataclasses import dataclass, field
 from hashlib import sha256
 from typing import Any
@@ -25,8 +26,9 @@ from app.assessment.reading.draft_contracts import (
     UnsolvedQuestion,
 )
 from app.assessment.reading.skill import Allocation, ReadingSkillContext
-from app.assessment.reading.text import ReadingError, word_count
+from app.assessment.reading.text import ReadingError, normalization, word_count
 from app.assessment.reading.validation import validate_evidence
+from app.footprints import traced
 
 TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
@@ -42,6 +44,7 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
             "genre": allocation.genre,
             "topic": allocation.topic,
             "purpose": spec.genre_purposes[allocation.genre],
+            "words": spec.words.model_dump(),
             "questions": [
                 {"slot": f"q-{letter}-{index}", "family": family, "competency": competency}
                 for index, (family, competency) in enumerate(
@@ -75,6 +78,11 @@ def exact_offset(text: str, excerpt: str) -> tuple[int, int]:
     if start < 0:
         raise failure("excerpt_not_found")
     if text.find(excerpt, start + 1) >= 0:
+        # A standalone pronoun can also occur inside another word ("visit it").
+        if excerpt.isalpha():
+            matches = list(re.finditer(rf"\b{re.escape(excerpt)}\b", text))
+            if len(matches) == 1:
+                return matches[0].span()
         raise failure("excerpt_ambiguous")
     return start, start + len(excerpt)
 
@@ -294,7 +302,7 @@ def _reference_expression(draft, passage, namespace, slot, old):
 def _build_question(draft, slot, passage, passage_spec, namespace, language, old):
     ref = draft.slot
     options: dict[str, dict] = {}
-    normalization = None
+    rules = None
     if isinstance(draft, DraftTFNG):
         answer: str | list[str] = draft.judgment.answer
         options = {
@@ -303,9 +311,10 @@ def _build_question(draft, slot, passage, passage_spec, namespace, language, old
         response: dict = {"options": list(options.values())}
         evidence = _evidence(draft.judgment.evidence, passage, namespace, ref)
     elif isinstance(draft, DraftExtractive):
-        answer = draft.answer
+        # Freeze keys using the same declared rules as learner and reviewer responses.
+        answer = [normalization(value, draft.normalization) for value in draft.answer]
         response = {"max_words": passage_spec.extractive_max_words[draft.family]}
-        normalization = draft.normalization.model_dump()
+        rules = draft.normalization.model_dump()
         evidence = _evidence(draft.evidence, passage, namespace, ref)
     elif isinstance(draft, DraftMatching):
         options = lookup(passage.headings, draft.group)
@@ -355,10 +364,11 @@ def _build_question(draft, slot, passage, passage_spec, namespace, language, old
         "answer": answer,
         "justification": draft.justification,
         "evidence": evidence,
-        "normalization": normalization,
+        "normalization": rules,
     }
 
 
+@traced
 def assemble(
     draft: GenerationDraft,
     ctx: ReadingSkillContext,
@@ -395,6 +405,17 @@ def assemble(
             defects.extend(exc.at(ref).defects)
             continue
         passages[ref] = passage
+        count = passage.public["word_count"]
+        if not spec.words.includes(count):
+            defects.append(
+                Defect(
+                    "educational_validation",
+                    "passage_length",
+                    ref,
+                    observed=f"{count} words; target {spec.words.target} "
+                    f"({spec.words.min}-{spec.words.max})",
+                )
+            )
         for definition in slot["questions"]:
             qref = definition["slot"]
             try:
@@ -461,6 +482,7 @@ def _review_reference(evidence, question, answer):
     targets[0]["id"] = answer["id"]
 
 
+@traced
 def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
     by_slot = indexed(draft.units, "question")
     if by_slot.keys() != assembly.questions.keys():
@@ -532,6 +554,7 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
     )
 
 
+@traced
 def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
     affected = {defect.entity for defect in defects}
     return {
@@ -542,6 +565,7 @@ def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
     }
 
 
+@traced
 def enforce_preservation(previous: GenerationDraft, successor: GenerationDraft, scope: set[str]):
     for old, new in (
         (previous.passages, successor.passages),

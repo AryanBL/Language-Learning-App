@@ -19,6 +19,7 @@ from app.assessment.reading.contracts import (
     PublicModule,
 )
 from app.assessment.reading.skill import Blueprint, load_blueprint_contexts
+from app.footprints import traced
 
 CONFIGURATION_UNAVAILABLE = "Reading assessment configuration unavailable"
 BLUEPRINT_IDS = ("screening", *BANDS)
@@ -65,6 +66,7 @@ SCORING_POLICIES = {"reading-objective-1": text}
 OUTPUT_CONTRACTS = {"1.0.0": OutputContract(PublicModule, TypeAdapter(list[PrivateAnswer]))}
 
 
+@traced
 def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
     blueprints = {}
     manifest: dict[str, str] = {}
@@ -101,6 +103,7 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
     )
 
 
+@traced
 def resolve(snapshot, language, rubric) -> Runtime:
     try:
         config = AssessmentConfig.model_validate(snapshot)
@@ -126,6 +129,7 @@ def resolve(snapshot, language, rubric) -> Runtime:
     return Runtime(config, routing, scoring, output)
 
 
+@traced
 def snapshot_for_start(rubric: str, language: Language) -> Jsonb | None:
     if rubric != RUBRIC:
         return None

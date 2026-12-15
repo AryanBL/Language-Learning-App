@@ -9,9 +9,11 @@ from app.assessment.reading.configuration import snapshot_for_start
 from app.assessment.reading.contracts import RUBRIC
 from app.assessment.repository import evidence, owned
 from app.db import get_pool
+from app.footprints import footprint, traced
 from app.profiles.service import owned_profile
 
 
+@traced
 def start(db, owner, profile, body):
     with db.transaction():
         # Serialize starts per profile, including different idempotency keys from two tabs.
@@ -26,6 +28,7 @@ def start(db, owner, profile, body):
             (profile, body.request_id),
         ).fetchone()
         if old:
+            footprint("assessment.start.idempotency_key_found")
             if old["skill"] != body.skill:
                 raise HTTPException(409, "Request already used for another skill")
             return old["id"]
@@ -36,9 +39,11 @@ def start(db, owner, profile, body):
             (profile, body.skill),
         ).fetchone()
         if active:
+            footprint("assessment.start.open_attempt_conflict")
             raise HTTPException(409, "An open attempt already exists for this skill")
         attempt = uuid4()
         rubric = diagnostics.attempt_rubric(body.skill)
+        footprint("assessment.start.prepare_attempt_insert")
         db.execute(
             """INSERT INTO assessment_attempts
             (id,profile_id,request_id,skill,language,support_language,rubric_version,state,

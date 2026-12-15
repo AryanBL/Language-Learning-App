@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+import re
 from time import monotonic
 from typing import Any
 
@@ -10,12 +11,13 @@ import httpx
 
 from app.assessment.text_ai.adapters import ADAPTERS
 from app.assessment.text_ai.configuration import (
-    MODEL_ID,
     ProviderError,
     RequestConfig,
     redact_model,
+    valid_model_id,
 )
 from app.assessment.text_ai.usage import as_object, normalize
+from app.footprints import footprint, traced
 
 LOG = logging.getLogger(__name__)
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
@@ -27,6 +29,8 @@ def _elapsed(start):
 
 def _error_code(status, error):
     code = error.get("code")
+    if status == 429 and code == "PROMOTION_MODEL_LIMIT_REACHED":
+        return "promotion_quota_exhausted"
     if status in (401, 403) or code in ("invalid_api_key", "authentication_error", 1002, 1004):
         return "invalid_credentials"
     if status == 429 or code in ("rate_limit_exceeded", 1302, 1305):
@@ -37,7 +41,10 @@ def _error_code(status, error):
         return "oversize"
     if code in ("model_not_found", "invalid_model", "unsupported_model", 1211):
         return "unsupported_model"
-    if code in ("unsupported_parameter", "unsupported_value", "context_length_exceeded", 1210):
+    if (
+        code in ("unsupported_parameter", "unsupported_value", "context_length_exceeded", 1210)
+        or (status in (400, 422) and isinstance(error.get("param"), str) and error["param"])
+    ):
         return "unsupported_parameters"
     if status in (400, 402, 404, 422):
         return "configuration"
@@ -71,6 +78,8 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                 ) as res:
                     metadata["request_latency_ms"] = _elapsed(started)
                     metadata["http_status"] = res.status_code
+                    if res.status_code in (429, 503) and (delay := res.headers.get("retry-after")):
+                        metadata["retry_after"] = delay.strip()[:64]
                     raw = bytearray()
                     async for chunk in res.aiter_bytes():
                         if len(raw) + len(chunk) > max_bytes:
@@ -87,15 +96,16 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
         raise ProviderError("connection") from None
 
 
+@traced
 def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     try:
         data = _decode(raw)
     except ProviderError:
         if status != 200:
             raise ProviderError(_error_code(status, {})) from None
-        raise
+        raise ProviderError("invalid_response") from None
     if not isinstance(data, dict):
-        raise ProviderError(_error_code(status, {}) if status != 200 else "invalid_output")
+        raise ProviderError(_error_code(status, {}) if status != 200 else "invalid_response")
     if reading_metadata:
         upstream = data.get("provider")
         if isinstance(upstream, str) and valid_model_id(upstream.replace(" ", "-")):
@@ -107,7 +117,17 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     )
     metadata["usage"] = usage
     if status != 200 or data.get("error"):
-        raise ProviderError(_error_code(status, as_object(data.get("error")) or data))
+        error = as_object(data.get("error")) or data
+        code = _error_code(status, error)
+        param = error.get("param")
+        safe_param = (
+            param if code == "unsupported_parameters"
+            and isinstance(param, str)
+            and re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_.-]{0,79}", param)
+            and redact_model(config.settings, param) == param
+            else None
+        )
+        raise ProviderError(code, safe_param)
     actual_model = data.get("model")
     if not valid_model_id(actual_model):
         raise ProviderError("invalid_output")
@@ -164,10 +184,7 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     return value, metadata["actual_model"], usage
 
 
-def valid_model_id(value):
-    return isinstance(value, str) and MODEL_ID.fullmatch(value) is not None
-
-
+@traced
 def complete(
     schema,
     operation,
@@ -202,14 +219,15 @@ def complete(
         )
         if needs_strict and adapt_schema is not None and strict_schema is None:
             strict_schema = adapt_schema(full_schema)
-        body = ADAPTERS[config.provider].body(
+        body = ADAPTERS[config.adapter].body(
             config,
             messages,
             schema.__name__,
             full_schema,
             strict_schema or full_schema,
         )
-        if reading_metadata:
+        effort = config.reasoning_effort
+        if reading_metadata and (effort is None or redact_model(config.settings, effort) == effort):
             metadata["wire_reasoning"] = {
                 key: body[key]
                 for key in (
@@ -219,11 +237,12 @@ def complete(
                     "thinking_budget",
                     "enable_thinking",
                 )
-                if key in body
+                if key in body and key not in config.extra_parameters
             }
         deadline = started + config.deadline_seconds
         if monotonic() >= deadline:
             raise ProviderError("timeout")
+        footprint("text_ai.transport.exchange")
         status, raw = asyncio.run(_exchange(config, body, metadata, max_bytes, deadline))
         result = _response(
             config, raw, status, metadata, schema.__name__, reading_metadata=reading_metadata
@@ -233,6 +252,11 @@ def complete(
         return result
     except ProviderError as exc:
         outcome = exc.code
+        exc.metadata.update({
+            name: metadata[name]
+            for name in ("request_attempted", "http_status", "retry_after")
+            if name in metadata
+        })
         raise
     finally:
         metadata["time_to_complete_ms"] = _elapsed(started)

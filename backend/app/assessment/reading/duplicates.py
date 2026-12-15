@@ -8,6 +8,7 @@ from typing import Protocol
 
 from app.assessment.reading.contracts import PublicModule
 from app.assessment.reading.text import ReadingError, normal
+from app.footprints import traced
 
 
 class DuplicateRejection(ReadingError):
@@ -61,6 +62,7 @@ class DuplicateChecks:
     compared_modules: int
 
 
+@traced
 def check_duplicates(
     module: PublicModule,
     originals: list[PublicModule],

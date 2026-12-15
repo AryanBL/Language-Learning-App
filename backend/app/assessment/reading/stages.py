@@ -16,11 +16,13 @@ from app.assessment.reading.contracts import (
     StageSubmission,
 )
 from app.assessment.reading.text import ReadingError
+from app.footprints import footprint, traced
 
 BANK_UNAVAILABLE = "Reading content unavailable"
 TECHNICALLY_MISSING = "Reading responses technically missing"
 
 
+@traced
 def _owned(db, owner, attempt, *, writable=False):
     from app.assessment.repository import owned
 
@@ -32,6 +34,7 @@ def _owned(db, owner, attempt, *, writable=False):
     return row
 
 
+@traced
 def _active(db, attempt, *, lock_modules=False):
     return db.execute(
         """SELECT d.*, m.invalidated_at, m.public_module, m.provenance,
@@ -49,6 +52,7 @@ def _active(db, attempt, *, lock_modules=False):
     ).fetchall()
 
 
+@traced
 def _route(rows):
     if not rows:
         return 1, "screening", "initial_screening"
@@ -62,6 +66,7 @@ def _previous_invalid(rows):
     return next((row["stage"] for row in rows if row["invalidated_at"]), None)
 
 
+@traced
 def _runtime(a, rows):
     runtime = resolve(a["reading_config"], a["language"], a["rubric_version"])
     if any(not row["compatible"] for row in rows):
@@ -69,6 +74,7 @@ def _runtime(a, rows):
     return runtime
 
 
+@traced
 def view(db, a, *, review_available, group_archived=False):
     if a["state"] == "complete":
         result = ReadingResult.model_validate(a["reading_result"])
@@ -94,10 +100,12 @@ def view(db, a, *, review_available, group_archived=False):
     try:
         runtime = _runtime(a, rows)
     except HTTPException:
+        footprint("reading.view.configuration_unavailable")
         return ReadingView(
             stage=min(stage, 4), state="configuration_unavailable", completed_units=scored
         )
     if invalid is not None:
+        footprint("reading.view.technically_missing")
         return ReadingView(stage=invalid, state="technically_missing", completed_units=scored)
     if current:
         return ReadingView(
@@ -110,6 +118,7 @@ def view(db, a, *, review_available, group_archived=False):
     return ReadingView(stage=stage, state="ready_to_assign", completed_units=scored)
 
 
+@traced
 def archived(db, owner, attempt):
     with db.transaction():
         a = _owned(db, owner, attempt)
@@ -121,14 +130,16 @@ def archived(db, owner, attempt):
             )
 
 
-def _pick(db, a, blueprint_id, previous, missing_groups):
+@traced
+def _pick(db, a, blueprint_id, previous, missing_groups, *, real_only=False):
     prior_genres = [p["genre"] for row in previous for p in row["public_module"]["passages"]]
     prior_topics = [p["topic"] for row in previous for p in row["public_module"]["passages"]]
     return db.execute(
         """SELECT m.id,m.passage_hashes,m.semantic_clusters,m.public_module
            FROM reading_modules m
            WHERE m.language=%s AND m.blueprint_id=%s AND m.blueprint_version=%s
-             AND m.status='accepted' AND reading_module_compatible(m, %s)
+              AND m.status='accepted' AND reading_module_compatible(m, %s)
+              AND (NOT %s OR NOT coalesce((m.provenance->>'fixture')::boolean,false))
              AND NOT EXISTS (
                  SELECT 1 FROM reading_deliveries e WHERE e.profile_id=%s AND e.language=m.language
                  AND (e.module_id=m.id OR e.passage_hashes && m.passage_hashes
@@ -138,12 +149,13 @@ def _pick(db, a, blueprint_id, previous, missing_groups):
                WHERE u->>'competency'=ANY(%s::text[])) DESC,
                (SELECT count(*) FROM jsonb_array_elements(m.public_module->'passages') p
                WHERE p->>'genre'=ANY(%s::text[]) OR p->>'topic'=ANY(%s::text[])), random()
-           LIMIT 1 FOR SHARE OF m""",
+            LIMIT 1""" + ("" if real_only else " FOR SHARE OF m"),
         (
             a["language"],
             blueprint_id,
             a["reading_config"]["blueprint_version"],
             Jsonb(a["reading_config"]),
+            real_only,
             a["profile_id"],
             sorted({competency for group in missing_groups for competency in group}),
             prior_genres,
@@ -152,6 +164,31 @@ def _pick(db, a, blueprint_id, previous, missing_groups):
     ).fetchone()
 
 
+def waiting_blueprints(db, language, snapshot):
+    """Unassigned stages are durable demand, including after a worker restart."""
+    waiting = db.execute(
+        """SELECT DISTINCT a.profile_id, a.language, a.reading_config,
+                  coalesce(last_stage.next_blueprint, 'screening') AS blueprint
+           FROM assessment_attempts a
+           LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
+           LEFT JOIN LATERAL (
+               SELECT next_blueprint FROM reading_deliveries
+               WHERE attempt_id=a.id AND voided_at IS NULL ORDER BY stage DESC LIMIT 1
+           ) last_stage ON true
+           WHERE a.language=%s AND a.reading_config=%s AND a.state='generating'
+             AND a.reading_abandoned_at IS NULL AND g.abandoned_at IS NULL
+             AND g.completed_at IS NULL""",
+        (language, snapshot),
+    ).fetchall()
+    gaps = set()
+    for attempt in waiting:
+        blueprint = attempt["blueprint"]
+        if blueprint not in gaps and not _pick(db, attempt, blueprint, [], [], real_only=True):
+            gaps.add(blueprint)
+    return gaps
+
+
+@traced
 def assign(db, owner, attempt, stage):
     unavailable = False
     with db.transaction():
@@ -162,6 +199,7 @@ def assign(db, owner, attempt, stage):
         runtime = _runtime(a, rows)
         invalid = _previous_invalid(rows)
         if invalid is not None:
+            footprint("reading.assign.void_invalid_deliveries")
             # Keep all old exposures and answers. A replacement gets a new immutable delivery.
             db.execute(
                 """UPDATE reading_deliveries SET voided_at=now(),void_reason=%s
@@ -172,6 +210,7 @@ def assign(db, owner, attempt, stage):
             rows = [r for r in rows if r["stage"] < invalid]
         expected, blueprint, reason = _route(rows)
         if stage != expected or blueprint is None or any(r["stage"] == stage for r in rows):
+            footprint("reading.assign.noop")
             return
         missing_groups = next(
             (
@@ -188,8 +227,10 @@ def assign(db, owner, attempt, stage):
         )
         chosen = _pick(db, a, blueprint, rows, missing_groups)
         if chosen is None:
+            footprint("reading.assign.bank_exhausted")
             unavailable = True
         else:
+            footprint("reading.assign.persist_delivery")
             public = runtime.output.public.model_validate(chosen["public_module"])
             db.execute(
                 """INSERT INTO reading_deliveries(
@@ -219,6 +260,7 @@ def assign(db, owner, attempt, stage):
         raise HTTPException(503, BANK_UNAVAILABLE)
 
 
+@traced
 def _changed_boundary(db, attempt, modules, routing):
     current = {module.stage: module for module in modules}
     replaced = set()
@@ -244,6 +286,7 @@ def _changed_boundary(db, attempt, modules, routing):
     return replaced
 
 
+@traced
 def submit(db, owner, attempt, stage, body: StageSubmission):
     from app.assessment.diagnostics import finalize
 
@@ -255,21 +298,28 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
             raise HTTPException(409, TECHNICALLY_MISSING)
         row = next((r for r in rows if r["stage"] == stage and r["id"] == body.delivery_id), None)
         if row is None:
+            footprint("reading.submit.delivery_changed")
             raise HTTPException(409, "Reading assignment changed. Reload the attempt")
         responses = body.model_dump(mode="json")["responses"]
         if row["submitted_at"] is not None:
             if row["responses"] != responses:
+                footprint("reading.submit.replay_conflict")
                 raise HTTPException(409, "Submitted answers are immutable")
+            footprint("reading.submit.identical_replay")
             return
         if runtime is None or row != rows[-1] or a["state"] != "awaiting_answer":
+            footprint("reading.submit.stage_closed")
             raise HTTPException(409, "Reading stage is not accepting responses")
         unit_ids = set(row["unit_ids"])
         if set(responses) - unit_ids:
+            footprint("reading.submit.unknown_unit")
             raise HTTPException(422, "Unknown reading scoring unit")
         if unit_ids - set(responses) or any(
             isinstance(v, Missing) for v in body.responses.values()
         ):
+            footprint("reading.submit.incomplete_responses")
             raise HTTPException(409, TECHNICALLY_MISSING)
+        footprint("reading.submit.load_scoring_keys")
         public = runtime.output.public.model_validate(row["public_module"])
         key_row = db.execute(
             "SELECT frozen_keys FROM reading_modules WHERE id=%s", (row["module_id"],)
@@ -289,6 +339,7 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
         modules = [ModuleEvidence.model_validate(r["evidence"]) for r in rows[:-1]] + [current]
         replaced = _changed_boundary(db, attempt, modules, runtime.routing)
         next_step = runtime.routing.next_stage(modules, replaced)
+        footprint("reading.submit.persist_evidence")
         db.execute(
             """UPDATE reading_deliveries SET responses=%s,scores=%s,evidence=%s,submitted_at=now(),
                next_blueprint=%s,next_reason=%s,routing_policy=%s,scoring_policy=%s WHERE id=%s""",
@@ -306,6 +357,7 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
         if next_step:
             db.execute("UPDATE assessment_attempts SET state='generating' WHERE id=%s", (attempt,))
         else:
+            footprint("reading.submit.finalize_result")
             result = runtime.routing.report(
                 modules,
                 replaced,

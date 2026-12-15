@@ -9,6 +9,7 @@ from app.auth.email import send_verification
 from app.auth.schemas import AccountResponse
 from app.auth.security import check_password, hash_password, hash_token, new_token
 from app.config import get_settings
+from app.footprints import footprint, traced
 
 
 def issue(db, account_id):
@@ -74,13 +75,18 @@ def verify(db, token):
             raise HTTPException(400, "Verification link invalid or expired")
 
 
+@traced
 def login(db, email, password):
+    footprint("auth.login.lookup_account")
     row = db.execute("SELECT * FROM accounts WHERE email=%s", (email.strip().lower(),)).fetchone()
     if not row or not check_password(row["password_hash"], password):
+        footprint("auth.login.credentials_rejected")
         raise HTTPException(401, "Invalid email or password")
     account = AccountResponse.model_validate(row)
     if not account.verified_at:
+        footprint("auth.login.email_unverified")
         raise HTTPException(403, "Verify your email before signing in")
+    footprint("auth.login.create_session")
     token = new_token()
     db.execute(
         """INSERT INTO login_sessions(id,account_id,token_hash,expires_at)
@@ -90,6 +96,7 @@ def login(db, email, password):
     return account, token
 
 
+@traced
 def account_for_session(db, token):
     if not token:
         raise HTTPException(401, "Authentication required")
@@ -100,10 +107,12 @@ def account_for_session(db, token):
         (hash_token(token),),
     ).fetchone()
     if not row:
+        footprint("auth.session.invalid_or_expired")
         raise HTTPException(401, "Session expired or invalid")
     return AccountResponse.model_validate(row)
 
 
+@traced
 def logout(db, token):
     if token:
         db.execute(

@@ -174,6 +174,7 @@ def completion(
         max_tokens=2600 if limit is None else limit,
         timeout=timeout,
         deadline=deadline,
+        output_mode="strict_json_schema" if output_schema is not None else None,
     )
     try:
         return transport.complete(
@@ -190,11 +191,12 @@ def completion(
         # Keep legacy error codes used in diagnostic/roadmap retry records.
         aliases = {
             "invalid_json": "invalid_output",
+            "invalid_response": "invalid_output",
             "model_refusal": "incomplete_output",
             "truncated": "incomplete_output",
             "invalid_credentials": "configuration",
         }
         code = aliases.get(exc.code, exc.code)
         if code != exc.code:
-            raise ProviderError(code) from None
+            raise ProviderError(code, exc.parameter, metadata=exc.metadata) from None
         raise

@@ -5,8 +5,10 @@ from fastapi import HTTPException
 from app.assessment.policy import MAX_TASKS
 from app.assessment.reading import stages
 from app.assessment.reading.contracts import RUBRIC
+from app.footprints import traced
 
 
+@traced
 def owned(db, owner, attempt, *, lock=False, writable=False):
     query = """SELECT a.* FROM assessment_attempts a JOIN language_profiles p ON a.profile_id=p.id
                WHERE a.id=%s AND p.owner_id=%s AND p.archived_at IS NULL"""
@@ -36,6 +38,7 @@ def evidence(db, attempt):
     ).fetchall()
 
 
+@traced
 def snapshot(db, owner, attempt):
     with db.transaction():
         a = owned(db, owner, attempt, lock=True)
@@ -106,6 +109,7 @@ def snapshot(db, owner, attempt):
         }
 
 
+@traced
 def list_attempts(db, owner, profile):
     from app.profiles.service import owned_profile
 

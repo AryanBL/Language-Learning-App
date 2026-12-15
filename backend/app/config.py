@@ -1,9 +1,20 @@
+import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
-from pydantic import BeforeValidator, Field, SecretStr, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    FiniteFloat,
+    JsonValue,
+    SecretStr,
+    StringConstraints,
+    model_validator,
+)
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PROVIDERS = Literal[
     "openai", "deepseek", "qwen", "zai", "moonshot", "openrouter", "custom", "fixture"
@@ -24,13 +35,36 @@ def inherit_blank(value):
 OptionalSeconds = Annotated[Seconds | None, BeforeValidator(inherit_blank)]
 OptionalInt = Annotated[PositiveInt | None, BeforeValidator(inherit_blank)]
 OptionalTopK = Annotated[NonnegativeInt | None, BeforeValidator(inherit_blank)]
-OptionalFloat = Annotated[float | None, BeforeValidator(inherit_blank)]
+OptionalFloat = Annotated[FiniteFloat | None, BeforeValidator(inherit_blank)]
 OptionalBool = Annotated[bool | None, BeforeValidator(inherit_blank)]
 OptionalAudioProvider = Annotated[
     Literal["openai", "fixture"] | None, BeforeValidator(inherit_blank)
 ]
-OptionalProvider = Annotated[PROVIDERS | None, BeforeValidator(inherit_blank)]
+ProviderName = Annotated[
+    str, StringConstraints(strip_whitespace=True, pattern=r"^[a-z][a-z0-9_-]*$")
+]
+OptionalProvider = Annotated[ProviderName | None, BeforeValidator(inherit_blank)]
 OptionalOutputMode = Annotated[OUTPUT_MODES | None, BeforeValidator(inherit_blank)]
+
+
+def parse_parameters(value):
+    if isinstance(value, str):
+        return json.loads(value) if value.strip() else {}
+    return value
+
+
+RequestParameters = Annotated[dict[str, JsonValue], NoDecode, BeforeValidator(parse_parameters)]
+TokenField = Literal["max_tokens", "max_completion_tokens"]
+
+
+class CustomProvider(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+    base_url: str
+    model: str = ""
+    api_key: SecretStr | None = Field(default=None, repr=False)
+    adapter: ProviderName = "custom"
+    max_tokens_field: TokenField | None = None
 
 
 class Settings(BaseSettings):
@@ -43,37 +77,38 @@ class Settings(BaseSettings):
         return self.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
 
     app_environment: Literal["development", "test", "production"] = "production"
-    ai_provider: PROVIDERS = "openai"
+    ai_provider: ProviderName = "openai"
     ai_default_provider: OptionalProvider = None
     ai_default_model: str = ""
-    ai_credentials: dict[PROVIDERS, dict[str, SecretStr]] = Field(default_factory=dict, repr=False)
+    ai_output_mode: OptionalOutputMode = None
+    ai_request_parameters: RequestParameters = Field(default_factory=dict, repr=False)
+    ai_custom_providers: dict[ProviderName, CustomProvider] = Field(
+        default_factory=dict, repr=False
+    )
+    ai_credentials: dict[ProviderName, dict[str, SecretStr]] = Field(
+        default_factory=dict, repr=False
+    )
     ai_model_profiles: dict[str, str] = Field(default_factory=dict)
     ai_pricing: dict[str, dict[str, float]] = Field(default_factory=dict)
     ai_log_usage: bool = True
     ai_log_cost: bool = True
     ai_log_request_metadata: bool = True
     openai_api_key: SecretStr | None = None
-    openai_base_url: str = ""
     openai_model: str = ""
     deepseek_api_key: SecretStr | None = None
-    deepseek_base_url: str = ""
     deepseek_model: str = ""
     qwen_api_key: SecretStr | None = None
-    qwen_base_url: str = ""
     qwen_model: str = ""
     zai_api_key: SecretStr | None = None
-    zai_base_url: str = ""
     zai_model: str = ""
     moonshot_api_key: SecretStr | None = None
-    moonshot_base_url: str = ""
     moonshot_model: str = ""
     openrouter_api_key: SecretStr | None = None
-    openrouter_base_url: str = ""
     openrouter_model: str = ""
     custom_api_key: SecretStr | None = None
     custom_base_url: str = ""
     custom_model: str = ""
-    custom_max_tokens_field: Literal["max_tokens", "max_completion_tokens"] = "max_tokens"
+    custom_max_tokens_field: TokenField = "max_tokens"
 
     reading_diagnostic_v2_enabled: bool = False
 
@@ -92,6 +127,9 @@ class Settings(BaseSettings):
     reading_generation_timeout_seconds: OptionalSeconds = None
     reading_generation_deadline_seconds: OptionalSeconds = None
     reading_generation_output_mode: OptionalOutputMode = None
+    reading_generation_request_parameters: RequestParameters = Field(
+        default_factory=dict, repr=False
+    )
 
     reading_review_provider: OptionalProvider = None
     reading_review_model: str = ""
@@ -108,6 +146,7 @@ class Settings(BaseSettings):
     reading_review_timeout_seconds: OptionalSeconds = None
     reading_review_deadline_seconds: OptionalSeconds = None
     reading_review_output_mode: OptionalOutputMode = None
+    reading_review_request_parameters: RequestParameters = Field(default_factory=dict, repr=False)
 
     reading_refinement_provider: OptionalProvider = None
     reading_refinement_model: str = ""
@@ -124,17 +163,30 @@ class Settings(BaseSettings):
     reading_refinement_timeout_seconds: OptionalSeconds = None
     reading_refinement_deadline_seconds: OptionalSeconds = None
     reading_refinement_output_mode: OptionalOutputMode = None
+    reading_refinement_request_parameters: RequestParameters = Field(
+        default_factory=dict, repr=False
+    )
 
-    reading_call_timeout_seconds: int = Field(default=30, ge=1, le=120)
+    reading_call_timeout_seconds: Seconds = 30
     reading_generation_attempts: int = Field(default=3, ge=1, le=3)
     reading_max_calls_per_module: int = Field(default=6, ge=2, le=6)
-    reading_max_completion_tokens: int = Field(default=9000, ge=1000, le=20000)
+    reading_max_http_attempts: int | None = Field(default=None, ge=2, le=24)
+    reading_module_deadline_seconds: Seconds = 900
+    reading_free_spacing_seconds: float = Field(default=15, ge=0, le=120)
+    reading_kilo_fallback: bool = False
+    reading_max_completion_tokens: PositiveInt = 9000
     audio_provider: OptionalAudioProvider = None
     openai_audio_api_key: SecretStr | None = None
     openai_audio_model: str = "gpt-realtime-2.1-mini"
     openai_audio_voice: str = "marin"
     audio_directory: Path = Path("private-audio")
     fixture_speech_command: str = "espeak-ng"
+
+    @model_validator(mode="after")
+    def custom_provider_names(self):
+        if self.ai_custom_providers.keys() & set(get_args(PROVIDERS)):
+            raise ValueError("Custom provider names must differ from built-in provider names")
+        return self
 
     @model_validator(mode="after")
     def fixture_scope(self):

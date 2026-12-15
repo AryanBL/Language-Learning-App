@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from pydantic_settings import SettingsError
 
 from app.assessment.contracts import BANDS
+from app.assessment.reading import inventory
 from app.assessment.reading.bank import ConfiguredContent, generate
 from app.assessment.reading.text import ReadingError
 from app.assessment.text_ai.capabilities import CUSTOM_PROFILES, MODELS, PROVIDER_NAMES
@@ -26,8 +27,10 @@ from app.assessment.text_ai.configuration import (
     resolve_reading,
 )
 from app.config import get_settings
+from app.footprints import traced
 
 
+@traced
 def inspect_operations(settings):
     output = {}
     valid = True
@@ -47,7 +50,6 @@ def inspect_operations(settings):
                 settings,
                 exc.metadata["provider"],
                 getattr(settings, f"reading_{label}_credential_alias"),
-                exc.metadata.get("requested_model") or "",
             )
             output[label] = {
                 **exc.metadata,
@@ -69,24 +71,35 @@ def main():
     stock = commands.add_parser("generate", help="Generate and independently review one module")
     stock.add_argument("language", choices=("en", "fr"))
     stock.add_argument("blueprint", choices=("screening", *BANDS))
+    commands.add_parser("metrics", help="Aggregate real generation traces by route and band")
+    for command in ("inventory", "replenish"):
+        job = commands.add_parser(command)
+        job.add_argument("--language", choices=("en", "fr"))
+        job.add_argument("--blueprint", choices=("screening", *BANDS))
+        job.add_argument("--screening", type=int, default=5)
+        job.add_argument("--per-band", type=int, default=3)
+        if command == "replenish":
+            job.add_argument("--waiting-only", action="store_true")
+            job.add_argument("--limit", type=int, choices=range(1, 21), default=1)
     retire = commands.add_parser("retire")
     retire.add_argument("module_id", type=UUID)
     retire.add_argument("--invalidate", action="store_true", help="Replace in unfinished attempts")
-    commands.add_parser("providers", help="List supported text providers")
+    commands.add_parser("providers", help="List built-in and configured text providers")
     caps = commands.add_parser("capabilities", help="Inspect model profiles without calling an API")
-    caps.add_argument("provider", choices=PROVIDER_NAMES)
+    caps.add_argument("provider")
     caps.add_argument("model", nargs="?")
     commands.add_parser("validate", help="Display and validate effective reading settings")
     trace = commands.add_parser("trace", help="Display private operation provenance for a trace")
     trace.add_argument("trace_id", type=UUID)
     args = parser.parse_args()
-    if args.command == "providers":
-        print(json.dumps(PROVIDER_NAMES, indent=2))
-        return 0
     try:
         settings = get_settings()
     except (ValidationError, SettingsError):
         parser.exit(2, "Invalid backend settings. Check the root environment configuration.\n")
+    if args.command == "providers":
+        names = dict.fromkeys((*PROVIDER_NAMES, *settings.ai_custom_providers))
+        print(json.dumps([redact_model(settings, name) for name in names], indent=2))
+        return 0
     if args.command == "capabilities":
         if args.model is not None:
             if redact_model(settings, args.model) != args.model:
@@ -96,21 +109,55 @@ def main():
             except ProviderError as exc:
                 parser.exit(2, f"{exc.code} ({exc.parameter})\n")
         else:
-            result = {key: asdict(value) for key, value in MODELS[args.provider].items()}
+            result = {key: asdict(value) for key, value in MODELS.get(args.provider, {}).items()}
             if args.provider == "custom":
                 result = {key: asdict(value) for key, value in CUSTOM_PROFILES.items()}
         print(json.dumps(result, indent=2))
         return 0
-    if args.command in ("validate", "generate"):
+    if args.command in ("validate", "generate", "replenish"):
         effective, valid = inspect_operations(settings)
         if args.command == "validate" or not valid:
             print(json.dumps(effective, indent=2))
             return 0 if valid else 2
         if reading_providers(settings) != {"fixture"} and os.getenv("RUN_LIVE_AI_TESTS") != "1":
             parser.error("Live generation requires explicit opt-in via RUN_LIVE_AI_TESTS=1")
+        if args.command == "replenish" and "fixture" in reading_providers(settings):
+            parser.error("Replenishment requires real providers")
         logging.basicConfig(level=logging.INFO)
         logging.getLogger("httpx").setLevel(logging.WARNING)
     with psycopg.connect(settings.dsn, autocommit=True, row_factory=dict_row) as db:
+        if args.command == "metrics":
+            print(json.dumps(inventory.metrics(db), default=str, indent=2))
+            return 0
+        if args.command in ("inventory", "replenish"):
+            languages = [args.language] if args.language else ["en", "fr"]
+            blueprints = (
+                [args.blueprint]
+                if args.blueprint
+                else ["screening", "B2", *(b for b in BANDS if b != "B2")]
+            )
+            if args.command == "inventory":
+                print(
+                    json.dumps(
+                        [
+                            row
+                            for lang in languages
+                            for row in inventory.inventory(
+                                db, lang, blueprints, args.screening, args.per_band
+                            )
+                        ],
+                        indent=2,
+                    )
+                )
+                return 0
+            failed = False
+            for row in inventory.replenish(
+                db, languages, blueprints, args.screening, args.per_band, args.limit,
+                waiting_only=args.waiting_only,
+            ):
+                print(json.dumps(row), flush=True)
+                failed |= "module_id" in row and not row["module_id"]
+            return int(failed)
         if args.command == "trace":
             rows = db.execute(
                 """SELECT id, status, provenance FROM reading_modules

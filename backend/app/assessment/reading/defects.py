@@ -10,6 +10,11 @@ from app.assessment.reading.text import ReadingError
 MAX_DEFECTS = 8
 
 GUIDANCE = {
+    "placeholder_prompt": "Replace the placeholder with a complete, answerable question.",
+    "review_competency": "Test the assigned reading operation, not a simpler lookup.",
+    "review_clarity": "Narrow the prompt to one defensible answer from the passage.",
+    "review_leakage": "Use independent facts without revealing answers in other prompts.",
+    "synthesis_span": "Cite exact evidence in two different paragraphs for synthesis.",
     "allocation": "Use each supplied slot and its assigned question family exactly once.",
     "invalid_reference": "Select a reference owned by this passage, group, or question.",
     "duplicate_reference": "Give each entity in this scope a distinct reference.",
@@ -18,6 +23,9 @@ GUIDANCE = {
     "reference_target": "Cite the public expression and the exact text of the chosen option.",
     "not_given_scope": "Record all paragraph references in order and explain both absences.",
     "passage_length": "Rewrite the affected passage within the blueprint word range.",
+    "extractive_key": "Use a nonempty passage extract within the item's word limit.",
+    "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
+    "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",
     "review_disagreement": "Recheck the answer and grounding for the affected question.",
     "review_ambiguous": "Revise the item so only one answer is defensible.",
     "review_unanswerable": "Make the question answerable from its assigned passage.",
