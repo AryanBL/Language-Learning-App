@@ -1,7 +1,7 @@
 import type { Interface } from "@/lib/profiles";
 
 export const copy = {
-  workspace: ["Your learner space", "فضای یادگیری شما"],
+  workspace: ["Today’s study", "مطالعهٔ امروز"],
   overview: ["Overview", "نمای کلی"],
   diagnostic: ["Diagnostic & history", "ارزیابی و تاریخچه"],
   roadmap: ["Roadmap", "نقشهٔ یادگیری"],
@@ -9,7 +9,6 @@ export const copy = {
   settings: ["Profile settings", "تنظیمات نمایه"],
   sections: ["Learning sections", "بخش‌های یادگیری"],
   skip: ["Skip to learning content", "رفتن به محتوای یادگیری"],
-  workspaceIntro: ["Review your placement and find the next step in your study plan.", "سطح پیشنهادی خود را مرور کنید و گام بعدی برنامهٔ مطالعه را پیدا کنید."],
   onboarding: ["Learning setup", "تنظیم یادگیری"],
   languageStep: ["Languages", "زبان‌ها"],
   goalsStep: ["Goals & preferences", "هدف‌ها و ترجیحات"],

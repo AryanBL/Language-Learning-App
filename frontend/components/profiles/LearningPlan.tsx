@@ -7,6 +7,7 @@ import { api, API, ApiError } from "@/lib/api";
 import { interests, purposes, skills, type Interface, type Language } from "@/lib/profiles";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
+import { showSection } from "./sections";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
 type PublicPractice = { id: string; skill: Skill; state: string; study_day: string; roadmap_id: string };
@@ -28,8 +29,9 @@ type Version = { id: string; version: number; accepted_at: string | null; retire
 type Workspace = { versions: Version[]; practice: PublicPractice[] };
 const post = (body: object = {}) => ({ method: "POST", body: JSON.stringify(body) });
 
-export default function LearningPlan({ profile, locale, refresh }: {
+export default function LearningPlan({ profile, locale, refresh, section, hasReport, onPlan }: {
   profile: string; locale: Interface; refresh: number;
+  section: string; hasReport: boolean; onPlan: (ready: boolean) => void;
 }) {
   const fa = locale === "fa";
   const local = (en: string, ir: string) => fa ? ir : en;
@@ -71,10 +73,11 @@ export default function LearningPlan({ profile, locale, refresh }: {
   async function begin(version: Version, skill: Skill) {
     setAnswer("");
     await advance(await api<Activity>(`${path}/${version.id}/practice`, post({ skill })));
-    document.getElementById("practice")?.focus();
+    showSection("practice");
   }
 
   const active = workspace.versions.find(v => v.accepted_at && !v.retired_at);
+  useEffect(() => { onPlan(!!active); }, [active, onPlan]);
   const suggestion = workspace.versions.find(v => !v.accepted_at && (!active || v.plan.previous_version === active.version));
   const view = workspace.versions.find(v => v.id === selected) ?? active;
   const plan = view?.plan;
@@ -88,21 +91,27 @@ export default function LearningPlan({ profile, locale, refresh }: {
   const processing = activity && (activity.state.endsWith("_failed") ||
     ["generating", "evaluating"].includes(activity.state));
   const startLabel = local("Start daily practice", "شروع تمرین روزانه");
-  return <section className="workspace-card diagnostic learning-plan" id="roadmap"
-    tabIndex={-1} aria-labelledby="plan-title" aria-busy={busy}>
+  const home = section === "#overview";
+  const practice = section === "#practice";
+  const pending = active && workspace.practice.find(row => row.roadmap_id === active.id &&
+    row.study_day === utcDay && row.state !== "complete");
+  return <section hidden={section !== "#roadmap" && !practice && !(home && active)}
+    className="workspace-card diagnostic learning-plan" id="roadmap"
+    tabIndex={-1} aria-labelledby={practice || home ? "practice-title" : "plan-title"} aria-busy={busy}>
+    <div hidden={practice || home}>
     <div className="section-heading">
       <span className="icon-tile"><Map size={21} aria-hidden="true" /></span>
       <h2 id="plan-title">{local("Learning roadmap", "نقشهٔ یادگیری")}</h2>
     </div>
-    {!active && !busy && <p>{local("Complete a diagnostic with supported skill evidence to build a roadmap.",
-      "برای ساخت نقشهٔ یادگیری، یک ارزیابی با شواهد کافی کامل کنید.")}</p>}
+    {!active && !busy && !hasReport && <p>{local("Complete an assessment to build your study plan.",
+      "برای ساخت برنامهٔ مطالعه، ارزیابی را کامل کنید.")} <a href="#diagnostic">{local("Open assessment", "رفتن به ارزیابی")}</a></p>}
     <div className="profile-actions">
-      <button id="generate-roadmap" disabled={busy} onClick={() => void run(async () => {
+      {(active || hasReport) && <button id="generate-roadmap" className={active ? "secondary" : undefined} disabled={busy} onClick={() => void run(async () => {
         setWorkspace(await api<Workspace>(path, post())); setSelected(null);
       }, "roadmap")}>
         {active ? local("Check for a roadmap adjustment", "بررسی پیشنهاد تغییر نقشه") :
           local("Generate my roadmap", "ساخت نقشهٔ یادگیری")}
-      </button>
+      </button>}
       {workspace.versions.length > 1 && <label className="profile-fields">
         {local("Roadmap versions", "نسخه‌های نقشه")}
         <select value={view?.id ?? ""} onChange={e => setSelected(e.target.value)}>
@@ -113,6 +122,7 @@ export default function LearningPlan({ profile, locale, refresh }: {
         </select>
       </label>}
     </div>
+    </div>
     {busy && <Skeleton label={local("Loading your learning plan…", "در حال بارگیری نقشهٔ یادگیری…")} />}
     {error && <Notice tone="error">{error === "roadmap" ?
       local("Roadmap unavailable. Finish a diagnostic or retry shortly.", "نقشه آماده نیست. ارزیابی را کامل کنید یا دوباره تلاش کنید.") :
@@ -121,6 +131,7 @@ export default function LearningPlan({ profile, locale, refresh }: {
         onClick={() => void run(async () => setWorkspace(await api<Workspace>(path)))}>
         {local("Reload saved plan", "بارگیری نقشهٔ ذخیره‌شده")}
       </button></Notice>}
+    <div hidden={practice || home}>
     {suggestion && <div className="placement-panel">
       <h3>{local("Suggested roadmap adjustment", "پیشنهاد تغییر نقشه")}</h3>
       <p dir="ltr" lang={suggestion.plan.support_language}>{suggestion.plan.summary}</p>
@@ -168,18 +179,28 @@ export default function LearningPlan({ profile, locale, refresh }: {
         })}
       </ol>
     </>}
-    <section className="daily-practice" id="practice" tabIndex={-1} aria-labelledby="practice-title">
+    </div>
+    <section hidden={!practice && !home} className="daily-practice" id="practice" tabIndex={-1} aria-labelledby="practice-title">
       <div className="section-heading">
         <span className="icon-tile"><Target size={21} aria-hidden="true" /></span>
-        <h3 id="practice-title">{local("Daily practice", "تمرین روزانه")}</h3>
+        <h2 id="practice-title">{local("Daily practice", "تمرین روزانه")}</h2>
       </div>
       {!active && !busy && <p>{local("Your recommended activities will appear here after you generate a roadmap.",
-        "پس از ساخت نقشهٔ یادگیری، تمرین‌های پیشنهادی اینجا نمایش داده می‌شوند.")}</p>}
-      {active && next && <button disabled={busy} onClick={() => void run(() => begin(active, next))}>
-        {local("Start next recommended practice", "شروع تمرین پیشنهادی بعدی")} · {name(next)}
+        "پس از ساخت نقشهٔ یادگیری، تمرین‌های پیشنهادی اینجا نمایش داده می‌شوند.")} <a href="#roadmap">{local("Open roadmap", "مشاهدهٔ نقشه")}</a></p>}
+      {active && next && !(practice && activity && activity.state !== "complete") && <button disabled={busy} onClick={() => void run(async () => {
+        if (!pending) return begin(active, next);
+        if (activity?.id !== pending.id) {
+          setActivity(await api<Activity>(`/api/practice/${pending.id}`));
+          setAnswer("");
+        }
+        showSection("practice");
+      })}>
+        {pending ? local("Resume practice", "ادامهٔ تمرین") : local("Start next recommended practice", "شروع تمرین پیشنهادی بعدی")} · {name(pending?.skill ?? next)}
       </button>}
       {active && !next && <Notice tone="success">{local("Today's planned practice is complete.",
         "تمرین‌های برنامه‌ریزی‌شدهٔ امروز انجام شد.")}</Notice>}
+      {home && <p><a href="#roadmap">{local("View study plan", "مشاهدهٔ برنامه")}</a> · <a href="#diagnostic">{local("Assessment history", "تاریخچهٔ ارزیابی")}</a></p>}
+      <div hidden={home}>
       {workspace.practice.length > 0 && <label className="profile-fields">
         {local("Saved practice", "تمرین‌های ذخیره‌شده")}
         <select value={activity?.id ?? ""} disabled={busy} onChange={e => {
@@ -253,6 +274,7 @@ export default function LearningPlan({ profile, locale, refresh }: {
           </details>}
         </div>}
       </div>}
+      </div>
     </section>
   </section>;
 }

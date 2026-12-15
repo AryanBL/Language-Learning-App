@@ -17,24 +17,22 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow"><span aria-hidden="true" />{t("English & French assessment", "تعیین سطح انگلیسی و فرانسوی")}</p>
-        <h1>{t("Find your level.", "سطحت را بشناس.")}<br/>
-          <em>{t("Know what to ", "قدم بعدی را ")}<br/><span>{t("practice next.", "پیدا کن.")}</span></em>
-        </h1>
-        <p>{t("Assess your reading, writing and listening. Get a provisional CEFR placement and a study plan shaped by your results.", "خواندن، نوشتن و شنیدن را بسنجید. برآورد اولیهٔ سطح CEFR و برنامهٔ مطالعهٔ متناسب با نتیجهٔ خود را دریافت کنید.")}</p>
+        <h1>{t("What should you practice next?", "در گام بعد چه چیزی تمرین کنید؟")}</h1>
+        <p>{t("Check your reading, writing and listening in English or French. Your results give you an estimated CEFR level and a daily study plan.", "خواندن، نوشتن و شنیدن را به انگلیسی یا فرانسوی بسنجید. برآورد اولیهٔ سطح CEFR و برنامهٔ روزانهٔ متناسب با نتیجهٔ خود را دریافت کنید.")}</p>
         <div className="actions">
           <Link className="button" href="/register">{t("Start your assessment", "شروع تعیین سطح")} <ArrowRight size={17} className="direction-arrow" /></Link>
-          <a className="text-action" href="#how-it-works">{t("How it works", "روش یادگیری")} <ArrowDown size={16}/></a>
+          <a className="text-action" href="#sample-question">{t("Try a question", "یک سؤال را امتحان کنید")} <ArrowDown size={16}/></a>
         </div>
       </div>
       <SampleReport />
     </section>
+    <ReadingSample />
     <section className="home-steps" id="how-it-works" aria-labelledby="how-title">
       <h2 id="how-title">{t("From placement to practice", "از تعیین سطح تا تمرین")}</h2>
       <ol className="process-list">{steps.map(([title, copy], i) => <li key={i}>
         <span className="step-number" aria-hidden="true">{new Intl.NumberFormat(locale,{minimumIntegerDigits:2}).format(i+1)}</span>
         <h3>{title}</h3><p>{copy}</p>
       </li>)}</ol>
-      <ReadingSample />
     </section>
   </div>;
 }

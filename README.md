@@ -8,6 +8,8 @@ The Sprint 01 local candidate passed fixture-based verification. The live privat
 
 Use Python 3.12, Node 22, PostgreSQL 16 and an SMTP inbox. Compose provides PostgreSQL, Mailpit and the API. Copy the settings file and choose a provider before starting the stack.
 
+The Compose database listens on host port `6432` by default, avoiding a conflict with local PostgreSQL on `5432`. Set `POSTGRES_HOST_PORT` in `.env` to another free port if needed; the API connects to the database through Compose's internal network and does not use this host port.
+
 ```bash
 cp .env.example .env
 docker compose up -d --build api

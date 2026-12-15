@@ -121,7 +121,7 @@ summary { display: list-item; cursor: pointer; padding-block: .65rem; min-block-
 .milestones h4 { font-size: 1.05rem; }
 .milestones :is(button, .status-pill) { margin-block-start: .65rem; }
 .status-pill { width: fit-content; color: var(--teal); background: var(--teal-soft); border-radius: var(--radius-sm); padding: .38rem .55rem; font-size: .84rem; font-weight: 700; }
-.daily-practice { border-block-start: 1px solid var(--line); margin-block-start: 1.2rem; padding-block-start: 1rem; }
+.daily-practice .profile-fields { margin-block: 1rem; }
 .daily-practice > button { margin-block-start: .8rem; }
 .practice-task { border-block-start: 1px solid var(--line); padding-block-start: .8rem; }
 .practice-feedback { background: var(--teal-soft); }
@@ -205,3 +205,39 @@ details summary::marker { color: var(--primary); }
 .reading-module fieldset > p { margin: 0; }
 .reading-module button[aria-current="step"] { border-color: var(--primary); }
 .reading-module > .profile-actions { margin-block: .75rem; }
+.learner-workspace [hidden] { display: none; }
+.screen-reader { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.workspace-content { grid-template-columns: minmax(0,1fr); }
+.workspace-nav a[aria-current] { background: var(--soft); color: var(--primary-hover); box-shadow: inset 3px 0 var(--primary); }
+[dir="rtl"] .workspace-nav a[aria-current] { box-shadow: inset -3px 0 var(--primary); }
+.workspace-intro h1 { font-size: clamp(1.8rem,3vw,2.6rem); }
+.workspace-content > .diagnostic { padding: 0; border: 0; background: transparent; }
+.diagnostic-overview > .profile-actions { align-items: center; }
+.attempt-options { max-inline-size: 100%; color: var(--primary); }
+.attempt-options .profile-fields { color: var(--ink); margin-block: .75rem; }
+.attempt-options select { max-inline-size: 100%; }
+.diagnostic-overview:has(.skill-step) .section-kicker { display: none; }
+.diagnostic-overview:has(.skill-step) .diagnostic-banner { padding: 0; border: 0; }
+.diagnostic-overview:has(.skill-step) .diagnostic-banner h2 { font-size: 1.55rem; }
+.diagnostic-overview .result-panel { background: transparent; border: 0; padding-inline: 0; }
+.milestones .evidence { border: 0; padding: 0; color: var(--muted); }
+.reading-spread { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; align-items: start; }
+.reading-module .task-passage p { font: 1.15rem/1.75 Georgia, serif; }
+.reading-module .reading-questions fieldset:first-child { margin-block-start: 0; }
+.reading-module button[aria-current="step"] { background: var(--soft); }
+@media (min-width: 70rem) {
+  .reading-spread { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+  .reading-spread .task-passage { position: sticky; inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); overflow: auto; }
+}
+@media (max-width: 57rem) {
+  .workspace-sidebar { padding: 0; border: 0; }
+  .workspace-sidebar .profile-selector { display: none; }
+  .workspace-sidebar:has(.sections-toggle[aria-expanded="true"]) .profile-selector { display: flex; }
+  .workspace-grid { padding-block-start: .8rem; gap: 1rem; }
+}
+@media (max-width: 39rem) {
+  .diagnostic-stepper { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+  .diagnostic-stepper button.secondary { padding: .5rem .2rem; justify-content: center; text-align: center; font-size: .82rem; }
+  .diagnostic-stepper button .icon-tile { display: none; }
+  .reading-module > .profile-actions:last-of-type button { flex: 1 1 100%; }
+}

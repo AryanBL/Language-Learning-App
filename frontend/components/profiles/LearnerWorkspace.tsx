@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronDown, ClipboardCheck, LayoutGrid, Map, Settings2, Target } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Appearance, { useDocumentLocale } from "@/components/Appearance";
 import Brand from "@/components/Brand";
 import SignOut from "@/components/SignOut";
@@ -16,6 +16,8 @@ import ThreeSkill from "./ThreeSkill";
 import ProfileForm from "./ProfileForm";
 import type { FormValues } from "./ProfileForm";
 import { strings } from "./copy";
+
+import { showSection, watchSection } from "./sections";
 
 export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
   const [state, setState] = useState(initial);
@@ -37,6 +39,17 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
     { href: "#practice", label: t("practice"), icon: Target },
     { href: "#settings", label: t("settings"), icon: Settings2 },
   ];
+  const hash = useSyncExternalStore(watchSection, () => location.hash, () => "");
+  const section = nav.find(item => item.href === hash) ?? nav[0];
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!hash) return;
+    main.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    document.querySelectorAll<HTMLAudioElement>("audio").forEach(audio => {
+      if (audio.closest("[hidden]")) audio.pause();
+    });
+  }, [hash]);
 
   async function change(operation: () => Promise<void>) {
     if (saving.current) return;
@@ -78,6 +91,7 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
         setState((previous) => ({
           ...previous, profiles: [...previous.profiles, profile], active_profile_id: profile.id,
         }));
+        showSection("overview");
       } else if (active) {
         const path = `/api/profiles/${active.id}`;
         let updated: Profile;
@@ -105,7 +119,10 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
   }
 
   return <div className="learner-workspace" lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
-    <a className="skip-link" href="#overview">{t("skip")}</a>
+    <a className="skip-link" href="#learning-content" onClick={event => {
+      event.preventDefault();
+      main.current?.focus();
+    }}>{t("skip")}</a>
     <header className="workspace-header">
       <div className="workspace-frame workspace-bar">
         <Brand href="/dashboard" />
@@ -140,24 +157,26 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
           {state.profiles.length < Object.keys(languages).length && <button type="button" className="secondary"
             disabled={pending || !!mode} onClick={() => {
               open("create");
-              document.getElementById("settings")?.scrollIntoView();
+              showSection("settings");
+              setSectionsOpen(false);
             }}>{t("add")}</button>}
         </div>
         <button type="button" className="sections-toggle secondary" aria-expanded={sectionsOpen}
           aria-controls="workspace-nav" onClick={() => setSectionsOpen(open => !open)}>
-          {t("sections")}<ChevronDown size={16} aria-hidden="true" />
+          {section.label}<ChevronDown size={16} aria-hidden="true" />
         </button>
         <nav id="workspace-nav" data-open={sectionsOpen} className="workspace-nav" aria-label={t("sections")}>
-          {nav.map(({ href, label, icon: Icon }) => <a key={href} href={href} onClick={() => setSectionsOpen(false)}>
+          {nav.map(({ href, label, icon: Icon }) => <a key={href} href={href}
+            aria-current={section.href === href ? "page" : undefined} onClick={() => setSectionsOpen(false)}>
             <Icon size={19} aria-hidden="true" />{label}
           </a>)}
         </nav>
       </aside>}
-      <main id="overview" tabIndex={-1} data-learning-language={active?.learning_language} className="workspace-content">
-        <div className="workspace-intro">
+      <main ref={main} id="learning-content" tabIndex={-1} data-learning-language={active?.learning_language} className="workspace-content">
+        <div className={active && section.href !== "#overview" ? "screen-reader" : "workspace-intro"}>
           {active && <p className="eyebrow"><span /> {languages[active.learning_language][display]}</p>}
-          <h1>{active ? t("workspace") : t("first")}</h1>
-          <p>{active ? t("workspaceIntro") : t("choose")}</p>
+          <h1>{active ? section.href === "#overview" ? t("workspace") : section.label : t("first")}</h1>
+          {!active && <p>{t("choose")}</p>}
         </div>
         <div className="workspace-notice">
           {pending && <Notice>{t("saving")}</Notice>}
@@ -165,8 +184,8 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
             {t(notice)} {notice === "session" && <Link href="/login">{t("login")}</Link>}
           </Notice>}
         </div>
-        {active && <LearningWorkspace key={active.id} profile={active.id} locale={locale} />}
-        <section className="workspace-card settings-card" id="settings" tabIndex={-1} aria-labelledby="settings-title">
+        {active && <LearningWorkspace key={active.id} profile={active.id} locale={locale} section={section.href} />}
+        <section hidden={!!active && section.href !== "#settings"} className="workspace-card settings-card" id="settings" tabIndex={-1} aria-labelledby="settings-title">
           <h2 id="settings-title">{view === "create" ? t(active ? "add" : "onboarding") :
             view ? t(view === "support" ? "editSupport" : "editStudy") : t("settings")}</h2>
           {view ? <ProfileForm key={`${view}:${active?.id ?? ""}`} locale={locale} mode={view}
@@ -180,13 +199,17 @@ export default function LearnerWorkspace({ initial }: { initial: Workspace }) {
   </div>;
 }
 
-function LearningWorkspace({ profile, locale }: { profile: string; locale: Interface }) {
+function LearningWorkspace({ profile, locale, section }: { profile: string; locale: Interface; section: string }) {
   const [refresh, setRefresh] = useState(0);
   const [opened, setOpened] = useState(false);
+  const [hasReport, setHasReport] = useState(false);
+  const [planReady, setPlanReady] = useState(false);
   return <>
-    <ThreeSkill profile={profile} locale={locale} onReport={() => setRefresh(count => count + 1)} />
-    <LearningPlan profile={profile} locale={locale} refresh={refresh} />
-    <details className="workspace-card previous-diagnostics" onToggle={event => {
+    <ThreeSkill profile={profile} locale={locale} section={section} planReady={planReady}
+      onHistory={setHasReport} onReport={() => setRefresh(count => count + 1)} />
+    <LearningPlan profile={profile} locale={locale} refresh={refresh} section={section}
+      hasReport={hasReport} onPlan={setPlanReady} />
+    <details hidden={section !== "#diagnostic"} className="workspace-card previous-diagnostics" onToggle={event => {
       if (event.currentTarget.open) setOpened(true);
     }}>
       <summary>{locale === "fa" ? "ارزیابی‌های مستقل" : "Individual skill diagnostics"}</summary>

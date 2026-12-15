@@ -157,12 +157,14 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
           u.passage_id === row.id && drafts[u.id]?.trim()).length}/4</bdi>
       </button>)}
     </div>
+    <div className="reading-spread">
     <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
       <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
       {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
         {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
       </p>)}
     </article>
+    <div className="reading-questions">
     {units.map(unit => {
       const answer = drafts[unit.id] ?? "";
       const status = answer.trim() ? l("Answered", "پاسخ داده شد") : l("Unanswered", "بدون پاسخ");
@@ -174,7 +176,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         aria-describedby={control + "-status"}>
         <legend>{unit.prompt}</legend>
         {"expression" in response && response.expression && <p><q>{response.expression.text}</q></p>}
-        <p id={control + "-status"} lang={locale} dir={fa ? "rtl" : "ltr"}>{status}</p>
+        <p className="screen-reader" id={control + "-status"} lang={locale} dir={fa ? "rtl" : "ltr"}>{status}</p>
         {"group_id" in response && <>
           <label htmlFor={control}>{fr ? "Paragraphe" : "Paragraph"} {" "}
             {passage.paragraphs.findIndex(row => row.id === response.paragraph_id) + 1}</label>
@@ -205,8 +207,14 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         </div>}
       </fieldset>;
     })}
+    </div>
+    </div>
     <div className="profile-actions">
-      <button type="button" disabled={busy || overLimit} onClick={() => setConfirm(true)}>
+      {page < module.passages.length - 1 && <button type="button" disabled={busy} onClick={() => {
+        setPage(page + 1);
+        requestAnimationFrame(() => title.current?.focus());
+      }}>{l("Next passage", "متن بعدی")}</button>}
+      <button className={page < module.passages.length - 1 ? "secondary" : undefined} type="button" disabled={busy || overLimit} onClick={() => setConfirm(true)}>
         {l("Review and submit stage", "بازبینی و ثبت مرحله")}
       </button>
     </div>

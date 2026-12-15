@@ -10,6 +10,7 @@ import { skills, type Interface } from "@/lib/profiles";
 import Diagnostics from "./Diagnostics";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
+import { showSection } from "./sections";
 import WritingDiagnostic from "./writing/WritingDiagnostic";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
@@ -22,8 +23,9 @@ type Session = Row & {
     limitations: string[] };
 };
 
-export default function ThreeSkill({ profile, locale, onReport }: {
+export default function ThreeSkill({ profile, locale, onReport, section, planReady, onHistory }: {
   profile: string; locale: Interface; onReport: () => void;
+  section: string; planReady: boolean; onHistory: (completed: boolean) => void;
 }) {
   const local = (en: string, fa: string) => locale === "fa" ? fa : en;
   const name = (skill: keyof typeof skills) => skills[skill][locale === "fa" ? 1 : 0];
@@ -90,20 +92,28 @@ export default function ThreeSkill({ profile, locale, onReport }: {
   const usesWritingV2 = session?.attempts.some(step => step.writing_v2);
   const open = rows.find(row => !row.completed_at && !row.abandoned_at);
   const latest = rows.find(row => row.completed_at);
+  useEffect(() => { onHistory(!!latest); }, [latest, onHistory]);
   const reviewed = !!(session?.completed_at || session?.abandoned_at);
   const completedSkills = session?.attempts.filter(step => step.state === "complete").length ?? 0;
-  return <section className="workspace-card diagnostic diagnostic-overview" id="diagnostic"
+  const studying = !!open && open.id === session?.id;
+  const home = section === "#overview";
+  return <section hidden={section !== "#diagnostic" && !(home && !planReady)}
+    className="workspace-card diagnostic diagnostic-overview" id="diagnostic"
     tabIndex={-1} aria-labelledby="three-skill-title" aria-busy={busy}>
     <div className="diagnostic-banner">
       <div>
         <p className="section-kicker"><ClipboardCheck size={18} aria-hidden="true" />{local("Placement diagnostic", "ارزیابی تعیین سطح")}</p>
-        <h2 id="three-skill-title">{open ? local("Continue your diagnostic", "ارزیابی خود را ادامه دهید") :
-          latest ? local("Your diagnostic results", "نتایج ارزیابی شما") :
+        <h2 id="three-skill-title">{home && open ? local("Continue your assessment", "ادامهٔ ارزیابی") :
+          home && latest ? local("Plan your practice", "برای تمرین برنامه‌ریزی کنید") :
+          studying ? local("Your assessment", "ارزیابی شما") :
+          session?.abandoned_at ? local("Archived assessment", "ارزیابی بایگانی‌شده") :
+          session?.completed_at ? local("Your diagnostic results", "نتایج ارزیابی شما") :
           local("Find your starting point", "نقطهٔ شروع خود را پیدا کنید")}</h2>
-        <p>{local("Complete reading, writing and listening to receive a provisional CEFR placement.",
-          "برای دریافت سطح پیشنهادی CEFR، بخش‌های خواندن، نوشتن و شنیدن را کامل کنید.")}</p>
+        {!session && <p>{local("Complete reading, writing and listening to receive a provisional CEFR placement.",
+          "برای دریافت سطح پیشنهادی CEFR، بخش‌های خواندن، نوشتن و شنیدن را کامل کنید.")}</p>}
+        {home && studying && current && <p>{name(current.skill)} · {completedSkills} / 3 {local("sections complete", "بخش تکمیل شده")}</p>}
       </div>
-      {latest && <div className="banner-result">
+      {home && !open && latest && <div className="banner-result">
         <span>{local("Latest provisional placement", "آخرین سطح پیشنهادی")}</span>
         <strong><bdi>{latest.overall ?? local("Withheld", "تعیین نشده")}</bdi></strong>
         <time dateTime={latest.completed_at!}>{new Date(latest.completed_at!).toLocaleDateString(locale)}</time>
@@ -116,17 +126,19 @@ export default function ThreeSkill({ profile, locale, onReport }: {
       })}
     </ul>}
     <div className="profile-actions">
-      {!open && <button disabled={busy || error}
-        onClick={() => void run(start)}>
+      {latest && !open && <a className="button" href="#roadmap">{local("Go to your roadmap", "رفتن به نقشهٔ یادگیری")}</a>}
+      {home && latest && !open && <a href="#diagnostic">{local("View results", "مشاهدهٔ نتایج")}</a>}
+      {!open && !(home && latest) && <button className={latest ? "secondary" : undefined} disabled={busy || error}
+        onClick={() => { showSection("diagnostic"); void run(start); }}>
         {rows.length ? local("Start a fresh diagnostic", "شروع ارزیابی تازه") : local("Start diagnostic", "شروع ارزیابی")}
         <ArrowRight size={17} className="direction-arrow" aria-hidden="true" />
       </button>}
-      {open && <button disabled={busy} onClick={() => {
+      {open && (home || !studying) && <button disabled={busy} onClick={() => {
         if (session?.id !== open.id) void run(() => api<Session>(`/api/diagnostics/${open.id}`));
-        else setSelected(null);
-        document.getElementById("diagnostic-progress")?.focus();
+        showSection("diagnostic");
       }}>{local("Resume diagnostic", "ادامهٔ ارزیابی")}</button>}
-      {latest && !open && <a className="button secondary" href="#roadmap">{local("Go to your roadmap", "رفتن به نقشهٔ یادگیری")}</a>}
+      {!home && rows.length > 0 && <details className="attempt-options">
+        <summary>{local("History and options", "تاریخچه و گزینه‌ها")}</summary>
       {open && session?.id === open.id && !confirmArchive &&
         <button className="secondary" disabled={busy} onClick={() => setConfirmArchive(true)}>
           {local("Archive this diagnostic", "بایگانی این ارزیابی")}
@@ -138,7 +150,8 @@ export default function ThreeSkill({ profile, locale, onReport }: {
             {new Date(row.created_at).toLocaleString(locale)} · {row.overall ??
               (row.completed_at ? local("Placement withheld", "سطح تعیین نشد") : row.abandoned_at ?
                 local("Archived", "بایگانی‌شده") : local("In progress", "در حال انجام"))}</option>)}
-        </select></label>}
+      </select></label>}
+      </details>}
     </div>
     {confirmArchive && open && <ConfirmDialog title={local("Archive this diagnostic?", "این ارزیابی بایگانی شود؟")}
       onCancel={() => { if (!busy) setConfirmArchive(false); }}>
@@ -156,7 +169,7 @@ export default function ThreeSkill({ profile, locale, onReport }: {
     {busy && <Skeleton label={local("Loading saved diagnostic…", "در حال بارگیری ارزیابی…")} />}
     {error && !confirmArchive && <Notice tone="error">{local("The diagnostic could not be loaded.", "بارگیری ارزیابی ناموفق بود.")}{" "}
       <button className="secondary" onClick={() => { setBusy(true); setReload(x => x + 1); }}>{local("Reload", "بارگیری دوباره")}</button></Notice>}
-    {session && result && <>
+    {session && result && <div hidden={home}>
       <div id="diagnostic-progress" tabIndex={-1}>
         {!reviewed && <div className="section-progress">
           <label htmlFor="skill-progress">{local("Sections completed", "بخش‌های تکمیل‌شده")}{" "}
@@ -203,8 +216,11 @@ export default function ThreeSkill({ profile, locale, onReport }: {
           <div><dt>{local("Learning priorities", "اولویت‌های یادگیری")}</dt><dd>{result.priorities.map(name).join(locale === "fa" ? " ← " : " → ")}</dd></div>
           <div><dt>{local("Speaking", "گفتن")}</dt><dd>{local("Unassessed", "ارزیابی نشده")}</dd></div>
         </dl>}
-        {session.completed_at && <small>{local("Policy", "سیاست")} <bdi>{result.policy_version}</bdi> ·
-          {" "}{local("Rubric", "روبریک")} <bdi>{[...new Set(Object.values(result.skills).map(skill => skill.rubric_version))].join(" · ")}</bdi></small>}
+        {session.completed_at && <details>
+          <summary>{local("Assessment details", "جزئیات ارزیابی")}</summary>
+          <small>{local("Policy", "سیاست")} <bdi>{result.policy_version}</bdi> ·
+          {" "}{local("Rubric", "روبریک")} <bdi>{[...new Set(Object.values(result.skills).map(skill => skill.rubric_version))].join(" · ")}</bdi></small>
+        </details>}
       </div>}
       {current && (current.writing_v2
         ? <WritingDiagnostic key={current.id} profile={profile} locale={locale} attemptId={current.id}
@@ -213,6 +229,6 @@ export default function ThreeSkill({ profile, locale, onReport }: {
         : <Diagnostics key={current.id} profile={profile} locale={locale} attemptId={current.id}
             readOnly={!!session.abandoned_at} outcome={reviewed ? result.skills[current.skill] : undefined}
             onUpdate={() => updateSection(session, current.id)} />)}
-    </>}
+    </div>}
   </section>;
 }
