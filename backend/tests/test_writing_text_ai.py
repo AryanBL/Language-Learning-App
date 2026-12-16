@@ -13,6 +13,7 @@ from app.assessment.writing.text_ai.configuration import (
     ConfigurationError,
     Operation,
     bind,
+    effective_operation,
     resolve_operation,
 )
 from app.config import get_settings
@@ -69,6 +70,34 @@ def test_kilo_anonymous_access_is_limited_to_the_free_model_and_gateway(configur
         bind(other, op)
     with pytest.raises(ConfigurationError, match="credential"):
         bind(other, resolve_operation(other, "review"))
+
+
+def test_retired_kilo_pin_requires_same_gateway_and_configured_successor(configure):
+    settings = configure(
+        AI_DEFAULT_PROVIDER="custom",
+        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        CUSTOM_BASE_URL="https://api.kilo.ai/api/gateway",
+        WRITING_EVALUATION_REASONING_EFFORT="low",
+        WRITING_EVALUATION_MAX_COMPLETION_TOKENS=12000,
+    )
+    old = resolve_operation(settings, "evaluate")
+    assert effective_operation(settings, "evaluate", old) == old
+    settings = configure(
+        AI_DEFAULT_MODEL="nvidia/nemotron-3.5-super-vl:free",
+        WRITING_EVALUATION_REASONING_EFFORT="none",
+        WRITING_EVALUATION_MAX_COMPLETION_TOKENS=6000,
+    )
+    recovered = effective_operation(settings, "evaluate", old)
+    assert recovered.model == settings.ai_default_model
+    assert recovered.max_completion_tokens == 12000
+    assert not bind(settings, recovered)[1]
+    body = transport.request_body(recovered, [], "evaluate", {})
+    assert body["reasoning_effort"] == "none"
+    assert body["response_format"]["type"] == "json_schema"
+    other = configure(CUSTOM_BASE_URL="https://ai-gateway.kilo.ai/api/v1")
+    assert effective_operation(other, "evaluate", old) == old
+    with pytest.raises(ConfigurationError, match="endpoint"):
+        bind(other, old)
 
 
 @pytest.mark.parametrize("model", ["meta/muse-ember-1.1:free", "z-ai/glm-5.3:free"])

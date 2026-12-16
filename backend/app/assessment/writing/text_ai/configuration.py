@@ -106,6 +106,7 @@ class Operation(Inference):
 
 KILO_ENDPOINTS = {"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"}
 KILO_MUSE = "meta/muse-ember-1.1:free"
+KILO_NEMOTRON = "nvidia/nemotron-3.5-super-vl:free"
 
 
 def capabilities(settings: Settings, provider: str, model: str) -> Capabilities:
@@ -131,6 +132,22 @@ def capabilities(settings: Settings, provider: str, model: str) -> Capabilities:
         base = Capabilities(token_field="max_completion_tokens")
     if provider == "custom":
         base = variant(base, token_field=settings.custom_max_tokens_field)
+        if (
+            model == KILO_NEMOTRON
+            and not profile
+            and endpoint(settings, provider) in KILO_ENDPOINTS
+        ):
+            return variant(
+                base,
+                temperature=(0, 2),
+                context_window=1_000_000,
+                max_completion_tokens=131072,
+                thinking="effort",
+                thinking_default=False,
+                can_disable_thinking=True,
+                reasoning_efforts=("none",),
+                output_modes=("json_schema", "json_object", "prompt_json"),
+            )
         if model == KILO_MUSE and endpoint(settings, provider) in KILO_ENDPOINTS and not profile:
             return variant(
                 base,
@@ -395,6 +412,35 @@ def resolve_operation(settings: Settings, operation: str) -> Operation:
         raise ConfigurationError("Invalid inference or pricing configuration") from None
 
 
+def effective_operation(settings: Settings, operation: str, pinned: Operation) -> Operation:
+    """Allow the configured successor only for retired Muse pins on the same Kilo gateway."""
+    if (
+        pinned.provider != "custom"
+        or pinned.model != KILO_MUSE
+        or endpoint(settings, "custom") not in KILO_ENDPOINTS
+    ):
+        return pinned
+    replacement = resolve_operation(settings, operation)
+    if (
+        replacement.provider != pinned.provider
+        or replacement.model != KILO_NEMOTRON
+        or replacement.endpoint_hash != pinned.endpoint_hash
+        or replacement.credential_alias != pinned.credential_alias
+    ):
+        return pinned
+    return validate(
+        pinned.model_copy(
+            update={
+                "model": replacement.model,
+                "capabilities": replacement.capabilities,
+                "thinking": None,
+                "reasoning_effort": "none",
+                "price": replacement.price,
+            }
+        )
+    )
+
+
 def bind(settings: Settings, config: Operation) -> tuple[str, SecretStr] | None:
     if config.provider == "fixture":
         if settings.app_environment == "production":
@@ -407,7 +453,7 @@ def bind(settings: Settings, config: Operation) -> tuple[str, SecretStr] | None:
     if (
         key is None
         and config.provider == "custom"
-        and config.model == KILO_MUSE
+        and config.model in (KILO_MUSE, KILO_NEMOTRON)
         and url in KILO_ENDPOINTS
         and config.credential_alias == "default"
     ):

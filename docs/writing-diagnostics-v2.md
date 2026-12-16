@@ -131,7 +131,8 @@ Operators can run `python -m app.assessment.writing failures`, `check --attempt 
 
 ### Local Kilo development
 
-The following settings select the free Muse model for all seven writing operations.
+The following settings select free Nemotron for all seven writing operations.
+Clear any `WRITING_*_MODEL` overrides or set them to the same model.
 The legacy text and audio engines in this example use their development fixtures.
 The writing operations use live calls, including learner submissions for rating.
 Use synthetic accounts and responses when testing. Only the exact Kilo gateway
@@ -142,34 +143,44 @@ APP_ENVIRONMENT=development
 AI_PROVIDER=fixture
 AUDIO_PROVIDER=fixture
 AI_DEFAULT_PROVIDER=custom
-AI_DEFAULT_MODEL=meta/muse-ember-1.1:free
+AI_DEFAULT_MODEL=nvidia/nemotron-3.5-super-vl:free
 CUSTOM_BASE_URL=https://api.kilo.ai/api/gateway
 WRITING_DIAGNOSTIC_V2_ENABLED=true
 WRITING_REPLENISH_ON_DEMAND=true
-WRITING_MAX_COMPLETION_TOKENS=6000
+WRITING_MAX_COMPLETION_TOKENS=12000
 WRITING_GENERATION_MAX_COMPLETION_TOKENS=3500
 WRITING_REVIEW_MAX_COMPLETION_TOKENS=2200
 WRITING_REFINEMENT_MAX_COMPLETION_TOKENS=4200
 WRITING_FEEDBACK_MAX_COMPLETION_TOKENS=2400
 WRITING_CALL_TIMEOUT_SECONDS=360
 WRITING_CALL_DEADLINE_SECONDS=360
-WRITING_GENERATION_REASONING_EFFORT=low
-WRITING_REVIEW_REASONING_EFFORT=low
-WRITING_REFINEMENT_REASONING_EFFORT=low
-WRITING_EVALUATION_REASONING_EFFORT=low
-WRITING_INDEPENDENT_EVALUATION_REASONING_EFFORT=low
-WRITING_ADJUDICATION_REASONING_EFFORT=low
-WRITING_FEEDBACK_REASONING_EFFORT=low
+WRITING_GENERATION_REASONING_EFFORT=none
+WRITING_REVIEW_REASONING_EFFORT=none
+WRITING_REFINEMENT_REASONING_EFFORT=none
+WRITING_EVALUATION_REASONING_EFFORT=none
+WRITING_INDEPENDENT_EVALUATION_REASONING_EFFORT=none
+WRITING_ADJUDICATION_REASONING_EFFORT=none
+WRITING_FEEDBACK_REASONING_EFFORT=none
 ```
 
 For OpenRouter, set `AI_DEFAULT_PROVIDER=openrouter` and provide `OPENROUTER_API_KEY`
-in the untracked `.env`. The same explicit `meta/muse-ember-1.1:free` model and
-reasoning settings work with OpenRouter. Automatic model aliases remain disabled.
+in the untracked `.env`. Select a registered model compatible with the privacy policy.
+Automatic model aliases remain disabled.
 For registered free models, OpenRouter may try another upstream serving the
 same model with the same required parameters and `data_collection=deny`.
 HTTP 429 retries respect `Retry-After` or use exponential backoff within the
 operation's attempt and deadline limits. Exhaustion leaves the submission retryable.
 Switching providers applies to new attempts; in-progress attempts retain their pins.
+For retired Kilo Muse pins, configuring the Nemotron model above on the same
+endpoint and credential alias enables recovery. The audit records both model IDs.
+After migration 013, learners who exhausted retries on that model error can
+select **Retry evaluation** once more without retyping the submission.
+
+For Kilo Nemotron structured ratings, the server sends numbered excerpts of
+up to 160 characters. Both raters cite excerpt IDs rather than copying text.
+The backend reconstructs cited quotations from the original, links findings
+to dimensions using the competency taxonomy, and validates the resulting
+rating against the same schema and evidence rules as other providers.
 
 Run `python -m app.assessment.writing check` from `backend` to inspect the effective
 settings. `WRITING_REPLENISH_ON_DEMAND` defaults to false. When enabled, a bank
