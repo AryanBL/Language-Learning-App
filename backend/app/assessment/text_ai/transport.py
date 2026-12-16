@@ -119,6 +119,12 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     if status != 200 or data.get("error"):
         error = as_object(data.get("error")) or data
         code = _error_code(status, error)
+        # OpenRouter wraps upstream 429s. Never retry a shared account/quota
+        # limit on another model, or retain provider-supplied error text.
+        if status == 429 and config.provider == "openrouter":
+            details = as_object(error.get("metadata")) or {}
+            if "temporarily rate-limited upstream" in str(details.get("raw", "")):
+                metadata["upstream_throttle"] = True
         param = error.get("param")
         safe_param = (
             param if code == "unsupported_parameters"
@@ -254,7 +260,7 @@ def complete(
         outcome = exc.code
         exc.metadata.update({
             name: metadata[name]
-            for name in ("request_attempted", "http_status", "retry_after")
+            for name in ("request_attempted", "http_status", "retry_after", "upstream_throttle")
             if name in metadata
         })
         raise

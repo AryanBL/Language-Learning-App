@@ -99,7 +99,7 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
       }}
     />
     <div className="audio-intro"><Headphones size={20} aria-hidden="true" />
-      <p>{local("Listen before answering. You can pause and resume the current play.", "پیش از پاسخ دادن گوش کنید. می‌توانید پخش را متوقف کنید و از همان‌جا ادامه دهید.")}</p>
+      <p>{local("Listen before answering. You can pause and resume the current play.", "قبل از جواب دادن گوش بده. می‌تونی پخش رو متوقف کنی و از همون‌جا ادامه بدی.")}</p>
     </div>
     <div className="audio-controls">
       <button type="button" disabled={busy || (!loaded && !remaining)} onClick={() => void toggle()}>
@@ -114,6 +114,6 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
     {(busy || buffering) && <span role="status">{busy ? local("Loading audio…", "در حال بارگیری صدا…") :
       local("Buffering audio…", "در حال آماده‌سازی پخش…")}</span>}
     {error && <span role="alert">{local("Audio playback failed. Try the play control again or reload saved state.",
-      "پخش ناموفق بود. دوباره تلاش کنید یا وضعیت ذخیره‌شده را بارگیری کنید.")}</span>}
+      "پخش ناموفق بود. دوباره امتحان کن یا از آخرین نقطهٔ ذخیره‌شده ادامه بده.")}</span>}
   </div>;
 }

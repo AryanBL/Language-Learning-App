@@ -83,15 +83,18 @@ const answers = {
     await page.setViewport({width: 390, height: 844});
     await page.screenshot({path: path.join(assets, 'landing-mobile.png'), fullPage: true});
     await page.click('.locale-control');
+    await page.waitForSelector('#language-picker button[lang="en"]:focus');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     await page.waitForSelector('html[lang="fa"][dir="rtl"]');
+    await page.waitForSelector('.locale-control:focus');
     await page.click('.theme-control');
     await page.waitForSelector('html[data-theme="dark"]');
     await page.click('.report-skills button:nth-child(2)');
     await page.waitForFunction(() => document.querySelector('.report-score strong').textContent === 'A2');
-    await page.click('.reading-sample summary');
     await page.waitForSelector('.sample-question > div[lang="fr"][dir="ltr"]', {visible: true});
     await page.click('.sample-choice:last-child input');
-    await page.waitForFunction(() => document.querySelector('.sample-feedback').textContent.includes('درست است'));
+    await page.waitForFunction(() => document.querySelector('.sample-feedback').textContent.includes('درسته!'));
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.fonts.check('16px Geist', 'À bientôt, cœur et français !')
       && document.fonts.check('16px Vazirmatn', 'تمرین‌های امروز، ۱۲۳')));
@@ -100,12 +103,12 @@ const answers = {
     await page.select('.sample-question select','en');
     await page.waitForSelector('.sample-question > div[lang="en"][dir="ltr"]');
     await audit('Persian sample, dark');
-    await page.click('.reading-sample summary');
     await page.evaluate(() => window.scrollTo(0,0));
     await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running'));
     await page.screenshot({path: path.join(assets, 'landing-persian-dark.png'), fullPage: true});
     await page.click('.theme-control');
     await page.click('.locale-control');
+    await page.click('#language-picker button[lang="en"]');
     await page.waitForSelector('html[lang="en"][dir="ltr"]');
     await page.setViewport({width: 390, height: 844});
     await noOverflow();
@@ -158,7 +161,7 @@ const answers = {
         await page.setViewport({width: 390, height: 844});
         await page.select('#interface-language', 'fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
-        await button('.profile-selector', 'افزودن نمایه');
+        await button('.profile-selector', 'افزودن پروفایل');
         await page.waitForSelector('input[name="learning"][value="fr"]');
         await createProfile('fr', 'en', true);
         assert.equal(await page.$('#diagnostic .banner-result'), null);

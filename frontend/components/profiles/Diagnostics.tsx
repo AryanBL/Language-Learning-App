@@ -20,7 +20,42 @@ type Feedback = { selected?: string; anchor?: string; criterion?: string;
   strengths?: string[]; weaknesses?: string[]; limitation?: string };
 type Attempt = Summary & { language: Language; support_language: Language; rubric_version: string;
   reading: ReadingView | null; max_tasks: number; current: Task | null; history: (Task & { verdict: string | null; feedback: Feedback })[];
-  operations: { status: string; provider: string; model: string; error_code: string | null }[] };
+  operations: { status: string; provider: string; model: string; error_code: string | null;
+    operation: string; ordinal: number; started_at: string; finished_at: string | null }[] };
+
+function RetryAction({ attempt, locale, retry }: {
+  attempt: Attempt; locale: Interface; retry: () => void;
+}) {
+  const fa = locale === "fa";
+  const last = attempt.operations.at(-1);
+  const throttled = last?.error_code === "rate_limit";
+  const recent = attempt.operations.filter(op =>
+    op.ordinal === last?.ordinal && op.operation === last.operation);
+  // Match the server's three operations per question in a rolling five-minute window.
+  const third = recent.at(-3);
+  const unlock = Math.max(
+    third ? Date.parse(third.started_at) + 300_000 : 0,
+    throttled && last.finished_at ? Date.parse(last.finished_at) + 30_000 : 0,
+  );
+  const [now, setNow] = useState(() => Date.now());
+  const seconds = Math.ceil((unlock - now) / 1000);
+  const waiting = seconds > 0;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [waiting]);
+  return <div>
+    <p role="status">{throttled || waiting
+      ? (fa ? "سرویس فعلاً شلوغه. پیشرفتت ذخیره شده و لازم نیست از اول شروع کنی."
+        : "The service is busy. Your progress is saved. You can retry here without starting over.")
+      : (fa ? "پردازش کامل نشد. پیشرفتت ذخیره شده. دوباره امتحان کن."
+        : "Processing stopped. Your work is saved. Try again.")}</p>
+    <button disabled={waiting} onClick={retry}>{waiting
+      ? (fa ? `تلاش دوباره تا ${new Intl.NumberFormat("fa").format(seconds)} ثانیهٔ دیگه` : `Retry in ${seconds}s`)
+      : (fa ? "تلاش دوباره" : "Retry processing")}</button>
+  </div>;
+}
 
 const post = (body: object) => ({ method: "POST", body: JSON.stringify(body) });
 
@@ -80,7 +115,9 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       if (onUpdate) await onUpdate();
       else setList(await api<Summary[]>(path));
     } catch (cause) {
-      setError(true);
+      if (cause instanceof ApiError && cause.status === 429 && attempt?.state.endsWith("_failed")) {
+        setReload(x => x + 1);
+      } else setError(true);
       if (cause instanceof ApiError && cause.status === 503) setReload(x => x + 1);
     }
     finally { acting.current = false; setBusy(false); }
@@ -157,7 +194,11 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       }}>{list.map(row => <option key={row.id} value={row.id}>
         {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : row.archived_at ? label("Archived", "بایگانی‌شده") : label("In progress", "در حال انجام"))}
       </option>)}</select></label>}
-    {busy && <Skeleton label={label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")} />}
+    {busy && <Skeleton
+      mode={attempt?.state === "evaluating" ? "review" : attempt?.skill === "listening" ? "audio" : "prepare"}
+      label={attempt?.state === "evaluating" ? label("Reviewing your answer…", "داریم جوابت رو بررسی می‌کنیم…")
+        : attempt?.state === "generating" ? label("Preparing your next question…", "داریم سؤال بعدی رو آماده می‌کنیم…")
+        : label("Loading your diagnostic…", "داریم ارزیابی‌ات رو باز می‌کنیم…")} />}
     {error && <Notice tone="error">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
       <button className="secondary" disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>
         {label("Reload saved state", "بارگیری دوباره")}</button></Notice>}
@@ -182,14 +223,12 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
           label("Provisional skill estimate", "برآورد اولیهٔ مهارت")} · {outcome ?
           evidenceLabel(outcome.status, outcome.level, locale) : attempt.result_level ?? verdict("insufficient")}</strong> :
         label("Section completed. You can review your evidence when the diagnostic is complete.",
-          "این بخش کامل شد. پس از پایان ارزیابی می‌توانید شواهد خود را مرور کنید.")}</Notice>}
-      {needsWork && !busy && !readOnly && <div role="status"><p>{failed ?
-        label("Processing failed. Your saved work is available for retry.", "پردازش ناموفق بود. پاسخ‌های ذخیره‌شده قابل پردازش دوباره‌اند.") :
-        label("Processing pending.", "در انتظار پردازش.")} {failed && <code dir="ltr">{attempt.operations.at(-1)?.error_code}</code>}</p>
-        <button onClick={() => act(() => api<Attempt>("/api/attempts/" + attempt.id + "/process",
-          post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}>
-          {failed ? label("Retry processing", "تلاش دوباره") : label("Continue", "ادامه")}
-        </button></div>}
+          "این بخش تموم شد. بعد از ارزیابی می‌تونی جزئیات نتیجه‌ات رو ببینی.")}</Notice>}
+      {needsWork && !busy && !readOnly && (failed
+        ? <RetryAction attempt={attempt} locale={locale} retry={() => void act(() =>
+          api<Attempt>("/api/attempts/" + attempt.id + "/process",
+            post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}/>
+        : <button onClick={() => void act(() => Promise.resolve(attempt))}>{label("Continue", "ادامه")}</button>)}
       {task && !readOnly && <div className="diagnostic-task" data-skill={attempt.skill} key={task.id}>
         {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
           <ListeningPlayer key={task.id} path={audioPath + "/audio"} remaining={remaining} locale={locale}
@@ -200,7 +239,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
         {attempt.skill === "reading" && <p className="reading-instruction">
-          {label("Read the passage, then choose one answer.", "متن را بخوانید، سپس یک پاسخ انتخاب کنید.")}
+          {label("Read the passage, then choose one answer.", "متن رو بخون و یه جواب انتخاب کن.")}
         </p>}
         <div className="task-passage" dir="ltr" lang={attempt.language}>
           <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>

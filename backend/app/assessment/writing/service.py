@@ -95,7 +95,15 @@ def replenish_once():
                         "local walking group",
                     )
                 )
-                bank.generate(db, config, key, choice(families), current["language"], topic)
+                family = choice(families)
+                # A supported pair needs at least one sample without source material.
+                # Reserve production tasks for that role; correspondence can include a note.
+                if key != "screening" and skill.families[family]["mode"] == "production":
+                    topic += (
+                        ". Make this a self-contained task. Put instructions in the prompt "
+                        "and leave the materials array empty."
+                    )
+                bank.generate(db, config, key, family, current["language"], topic)
             deliver(db, owner, attempt, allow_request=False)
         except (provider.ProviderError, SkillError, HTTPException) as exc:
             LOG.warning("Writing replenishment unavailable: %s", type(exc).__name__)
@@ -493,6 +501,7 @@ def process_once():
             in (
                 "configuration",
                 "invalid_credentials",
+                "data_policy_unavailable",
                 "unsupported_model",
                 "unsupported_parameter",
             )

@@ -24,6 +24,14 @@ Deploy packaged resources as immutable releases. Compatible historical resources
 
 ### Bank and exposure
 
+Stock each target band in both interaction and production modes. At least one task
+in a supporting pair must have an empty `public.materials` array. Put directions
+in `instructions`: a notice or even repeated instructions in `materials` counts
+as source material. A bank containing only source-based tasks can yield an
+inconclusive report even when every individual sample is strong. The on-demand
+generator asks for self-contained production tasks; check the approved revisions
+when stocking the bank manually.
+
 Version 2 requests only authored draft fields for generation and refinement. The
 backend supplies identity, versions and length guidance, projects the ordered
 requirement actions as learner instructions and validates the complete canonical

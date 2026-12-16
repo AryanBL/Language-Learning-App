@@ -104,13 +104,13 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
       <div>
         <p className="section-kicker"><ClipboardCheck size={18} aria-hidden="true" />{local("Placement diagnostic", "ارزیابی تعیین سطح")}</p>
         <h2 id="three-skill-title">{home && open ? local("Continue your assessment", "ادامهٔ ارزیابی") :
-          home && latest ? local("Plan your practice", "برای تمرین برنامه‌ریزی کنید") :
-          studying ? local("Your assessment", "ارزیابی شما") :
+          home && latest ? local("Plan your practice", "برای تمرینت برنامه بچین") :
+          studying ? local("Your assessment", "ارزیابی‌ات") :
           session?.abandoned_at ? local("Archived assessment", "ارزیابی بایگانی‌شده") :
-          session?.completed_at ? local("Your diagnostic results", "نتایج ارزیابی شما") :
-          local("Find your starting point", "نقطهٔ شروع خود را پیدا کنید")}</h2>
+          session?.completed_at ? local("Your diagnostic results", "نتیجهٔ ارزیابی‌ات") :
+          local("Find your starting point", "از کجا شروع کنیم؟")}</h2>
         {!session && <p>{local("Complete reading, writing and listening to receive a provisional CEFR placement.",
-          "برای دریافت سطح پیشنهادی CEFR، بخش‌های خواندن، نوشتن و شنیدن را کامل کنید.")}</p>}
+          "برای اینکه سطح تقریبی‌ات رو در CEFR ببینی، بخش‌های خواندن، نوشتن و شنیدن رو کامل کن.")}</p>}
         {home && studying && current && <p>{name(current.skill)} · {completedSkills} / 3 {local("sections complete", "بخش تکمیل شده")}</p>}
       </div>
       {home && !open && latest && <div className="banner-result">
@@ -164,7 +164,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
           { method: "POST", body: "{}" }))}>{local("Archive attempt", "بایگانی ارزیابی")}</button>
       </div>
       {busy && <p role="status">{local("Archiving…", "در حال بایگانی…")}</p>}
-      {error && <Notice tone="error">{local("Archiving failed. Try again.", "بایگانی ناموفق بود. دوباره تلاش کنید.")}</Notice>}
+      {error && <Notice tone="error">{local("Archiving failed. Try again.", "بایگانی ناموفق بود. دوباره امتحان کن.")}</Notice>}
     </ConfirmDialog>}
     {busy && <Skeleton label={local("Loading saved diagnostic…", "در حال بارگیری ارزیابی…")} />}
     {error && !confirmArchive && <Notice tone="error">{local("The diagnostic could not be loaded.", "بارگیری ارزیابی ناموفق بود.")}{" "}
@@ -206,7 +206,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
           "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : result.skills.reading.rubric_version === "reading-module-1" ?
           local("Reading uses staged passages. Writing and listening use five tasks each. These samples provide limited coverage.",
             "ارزیابی خواندن در چند مرحله انجام می‌شود. نوشتن و شنیدن هر کدام پنج تکلیف دارند. این نمونه‌ها پوشش محدودی فراهم می‌کنند.") : local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
-          "پنج تکلیف برای هر مهارت پوشش محدودی فراهم می‌کند. از این برآورد برای برنامه‌ریزی مطالعه استفاده کنید. گواهی به ارزیابی جداگانه نیاز دارد.")}</p>
+          "پنج تکلیف برای هر مهارت پوشش محدودی فراهم می‌کند. از این برآورد برای برنامه‌ریزی مطالعه‌ات استفاده کن. گواهی به ارزیابی جداگانه نیاز دارد.")}</p>
         {!result.overall && <p>{local("A provisional placement requires supported estimates in all three skills.",
           "برای تعیین سطح اولیه، شواهد کافی در هر سه مهارت لازم است.")}</p>}
         {result.fixture && <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}

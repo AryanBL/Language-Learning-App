@@ -128,10 +128,33 @@ small,.hint,.switch { color: var(--muted); font-size: var(--small); }
 .notice svg { flex: none; margin-block-start: .15rem; }
 .notice.error,.error { background: var(--danger-soft); color: var(--danger); }
 .notice.success,.success { background: var(--teal-soft); color: var(--teal); }
-.loading-state { display: grid; gap: .45rem; margin-block: .6rem; color: var(--muted); }
-.skeleton-line { block-size: .35rem; max-inline-size: 15rem; border-radius: var(--radius-sm); background: var(--control); animation: pulse 1.25s ease-in-out infinite alternate; }
+.loading-state { display: flex; align-items: center; gap: .9rem; margin-block: .8rem; color: var(--muted); }
+.study-mark {
+  position: relative; display: flex; flex: none; flex-direction: column; justify-content: space-between;
+  width: 3.25rem; height: 2.75rem; padding: .65rem; border-radius: var(--radius-sm);
+  color: var(--report-muted); background: var(--report); direction: ltr;
+}
+.study-mark i { height: 2px; border-radius: 2px; background: currentColor; transform-origin: left; }
+.study-mark i:nth-child(2) { width: 75%; animation-delay: 80ms; }
+.study-mark i:nth-child(3) { animation-delay: 160ms; }
+.study-mark i:nth-child(4) { width: 90%; animation-delay: 240ms; }
+.study-mark i:last-child { width: 55%; animation-delay: 320ms; }
+.study-mark.review::after {
+  content: ""; position: absolute; inset: .55rem .5rem auto; height: .36rem;
+  background: var(--highlight); border-radius: 1px; animation: scan 1.6s ease-in-out infinite alternate;
+}
+.study-mark.prepare i { animation-name: compose; animation-duration: 1.6s; animation-iteration-count: infinite; }
+.study-mark:is(.audio,.plan) { flex-direction: row; align-items: center; color: var(--highlight); }
+.study-mark:is(.audio,.plan) i {
+  width: 3px; height: 100%; transform-origin: center; animation-name: wave;
+  animation-duration: 1s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
+}
+.study-mark.plan { align-items: end; }
+.study-mark.plan i { transform-origin: bottom; animation-duration: 1.6s; }
+@keyframes compose { 0%,100% { transform: scaleX(.3); opacity: .35 } 40%,80% { transform: none; opacity: 1 } }
+@keyframes scan { to { transform: translateY(360%); } }
+@keyframes wave { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 @keyframes rise { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes pulse { to { opacity: .4; } }
 @media (hover: hover) and (pointer: fine) {
   :is(button,.button):not(:disabled):hover { background-color: var(--primary-hover); color: var(--on-primary); }
   :is(.secondary,.icon-button,.theme-control,.locale-control):not(:disabled):hover { background-color: var(--soft); color: var(--ink); }

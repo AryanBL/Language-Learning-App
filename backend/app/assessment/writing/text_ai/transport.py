@@ -269,6 +269,19 @@ def parse_chat_reply(
     if status != 200 or error:
         code = error.get("code", data.get("code"))
         error_status = code if status == 200 and type(code) is int else status
+        if (
+            provider == "openrouter" and error_status == 429
+            and "free-models-per-day" in str(error.get("message"))
+        ):
+            # A daily quota cannot recover within this evaluation's retry window.
+            return Reply(None, actual, usage, "daily_quota_exhausted", latency)
+        if (
+            provider == "openrouter" and error_status == 404
+            and "no endpoints found matching your data policy" in str(error.get("message")).lower()
+        ):
+            # Keep the privacy requirement and report the routing issue without
+            # storing the upstream message or retrying with weaker constraints.
+            return Reply(None, actual, usage, "data_policy_unavailable", latency)
         return Reply(None, actual, usage, http_error(error_status, code), latency)
     try:
         choice = data["choices"][0]

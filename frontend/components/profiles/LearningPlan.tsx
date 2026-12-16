@@ -41,6 +41,7 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
   const [activity, setActivity] = useState<Activity | null>(null);
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(true);
+  const [planning, setPlanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const working = useRef(false);
   const path = `/api/profiles/${profile}/roadmaps`;
@@ -57,10 +58,11 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
   async function run(action: () => Promise<void>, errorCode = "action") {
     if (working.current) return;
     working.current = true;
+    setPlanning(errorCode === "roadmap");
     setBusy(true); setError(null);
     try { await action(); }
     catch { setError(errorCode); }
-    finally { working.current = false; setBusy(false); }
+    finally { working.current = false; setBusy(false); setPlanning(false); }
   }
 
   async function advance(value: Activity) {
@@ -104,7 +106,7 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
       <h2 id="plan-title">{local("Learning roadmap", "نقشهٔ یادگیری")}</h2>
     </div>
     {!active && !busy && !hasReport && <p>{local("Complete an assessment to build your study plan.",
-      "برای ساخت برنامهٔ مطالعه، ارزیابی را کامل کنید.")} <a href="#diagnostic">{local("Open assessment", "رفتن به ارزیابی")}</a></p>}
+      "برای ساخت برنامه‌ات، اول ارزیابی رو کامل کن.")} <a href="#diagnostic">{local("Open assessment", "رفتن به ارزیابی")}</a></p>}
     <div className="profile-actions">
       {(active || hasReport) && <button id="generate-roadmap" className={active ? "secondary" : undefined} disabled={busy} onClick={() => void run(async () => {
         setWorkspace(await api<Workspace>(path, post())); setSelected(null);
@@ -123,10 +125,12 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
       </label>}
     </div>
     </div>
-    {busy && <Skeleton label={local("Loading your learning plan…", "در حال بارگیری نقشهٔ یادگیری…")} />}
+    {busy && !processing && <Skeleton mode="plan" label={planning
+      ? local("Preparing your roadmap…", "داریم برنامه‌ات رو آماده می‌کنیم…")
+      : local("Loading your learning plan…", "داریم برنامه‌ات رو می‌گیریم…")} />}
     {error && <Notice tone="error">{error === "roadmap" ?
-      local("Roadmap unavailable. Finish a diagnostic or retry shortly.", "نقشه آماده نیست. ارزیابی را کامل کنید یا دوباره تلاش کنید.") :
-      local("The request failed. Retry or reopen your saved activity.", "درخواست ناموفق بود. دوباره تلاش کنید یا تمرین ذخیره‌شده را باز کنید.")}
+      local("Roadmap unavailable. Finish a diagnostic or retry shortly.", "برنامه هنوز آماده نیست. ارزیابی رو کامل کن یا دوباره امتحان کن.") :
+      local("The request failed. Retry or reopen your saved activity.", "درخواست ناموفق بود. دوباره امتحان کن یا تمرین ذخیره‌شده‌ات رو باز کن.")}
       {" "}<button className="secondary" disabled={busy}
         onClick={() => void run(async () => setWorkspace(await api<Workspace>(path)))}>
         {local("Reload saved plan", "بارگیری نقشهٔ ذخیره‌شده")}
@@ -220,9 +224,12 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
         <h3>{local("Practice", "تمرین")} · {name(activity.skill)}</h3>
         {activity.operations.some(op => op.provider === "fixture") &&
           <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
-        {processing && <div role="status">
+        {processing && busy && <Skeleton mode={activity.state.startsWith("evaluat") ? "review" : activity.skill === "listening" ? "audio" : "prepare"}
+          label={activity.state.startsWith("evaluat") ? local("Reviewing your answer…", "داریم جوابت رو بررسی می‌کنیم…")
+            : local("Preparing your practice…", "داریم تمرینت رو آماده می‌کنیم…")}/>}
+        {processing && !busy && <div role="status">
           <p>{activity.state.endsWith("_failed") && local("Processing failed. Saved work can be retried.",
-            "پردازش ناموفق بود. می‌توانید دوباره تلاش کنید.")}</p>
+            "پردازش ناموفق بود. می‌تونی دوباره امتحان کنی.")}</p>
           <button disabled={busy} onClick={() => void run(async () => {
             setActivity(await api<Activity>(activityPath + "/process", post()));
             setWorkspace(await api<Workspace>(path));

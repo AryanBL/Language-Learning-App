@@ -82,6 +82,7 @@ class Settings(BaseSettings):
     ai_provider: ProviderName = "openai"
     ai_default_provider: OptionalProvider = None
     ai_default_model: str = ""
+    diagnostic_fallback_model: str = ""
     ai_output_mode: OptionalOutputMode = None
     ai_request_parameters: RequestParameters = Field(default_factory=dict, repr=False)
     ai_custom_providers: dict[ProviderName, CustomProvider] = Field(

@@ -12,9 +12,17 @@ export function Notice({ children, tone = "info" }: {
   </div>;
 }
 
-export function Skeleton({ label }: { label: string }) {
+type StudyMode = "review" | "audio" | "plan" | "prepare";
+
+export function StudyMark({ mode = "review" }: { mode?: StudyMode }) {
+  return <span aria-hidden="true" className={`study-mark ${mode}`}>
+    <i/><i/><i/><i/><i/>
+  </span>;
+}
+
+export function Skeleton({ label, mode = "prepare" }: { label: string; mode?: StudyMode }) {
   return <div className="loading-state" role="status">
-    <span className="skeleton-line" aria-hidden="true" />
+    <StudyMark mode={mode}/>
     <span>{label}</span>
   </div>;
 }

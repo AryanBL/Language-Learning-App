@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import "./tokens.css";
 import "./styles.css";
+import "./notebook.css";
 
 export const metadata: Metadata = {
   title: "Lingo Current",

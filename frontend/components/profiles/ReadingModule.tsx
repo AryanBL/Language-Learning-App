@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import ConfirmDialog from "@/components/ConfirmDialog";
-import { Notice } from "@/components/Status";
+import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import type { Interface, Language } from "@/lib/profiles";
 
@@ -148,7 +148,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
   }
 
   return <div className="diagnostic-task reading-module" data-skill="reading">
-    <p>{l("Read both passages before submitting this stage.", "پیش از ثبت مرحله، هر دو متن را بخوانید.")}</p>
+    <p>{l("Read both passages before submitting this stage.", "قبل از ثبت جواب‌ها، هر دو متن رو بخون.")}</p>
     <div className="profile-actions" role="group" aria-label={l("Passages", "متن‌ها")}>
       {module.passages.map((row, i) => <button key={row.id} type="button" className="secondary"
         aria-current={i === page ? "step" : undefined} disabled={busy}
@@ -219,7 +219,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
       </button>
     </div>
     {overLimit && <p role="status">{l("Shorten the response that exceeds its word limit.",
-      "پاسخی را که از حد واژه‌ها بیشتر است کوتاه کنید.")}</p>}
+      "جوابی رو که از حد مجاز طولانی‌تره کوتاه کن.")}</p>}
     {confirm && <ConfirmDialog title={l("Submit this reading stage?", "این مرحله از خواندن ثبت شود؟")}
       onCancel={() => { if (!busy) setConfirm(false); }}>
       <p>{l("Submitting locks the answers for this stage.", "پس از ثبت، پاسخ‌های این مرحله قفل می‌شوند.")}</p>
@@ -298,20 +298,24 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
       <progress aria-label={l("Submitted responses", "پاسخ‌های ثبت‌شده")}
         value={reading.completed_units} max={reading.stage === 4 ? reading.max_units : 24}/>
     </div>
-    {error === "unavailable" && <p role="status">{waiting ?
+    {busy && !archiving && !waiting && <Skeleton mode={reading.module ? "review" : "prepare"}
+      label={reading.module ? l("Checking your reading stage…", "داریم این مرحله رو بررسی می‌کنیم…")
+        : l("Loading your passages…", "داریم متن‌ها رو می‌گیریم…")} />}
+    {waiting && <Skeleton label={
       l("Waiting for new passages. Your place is saved. Checking again every 15 seconds.",
-        "در انتظار متن‌های تازه. جای شما ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌شود.") :
+        "منتظر متن‌های جدیدیم. پیشرفتت ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌کنیم.")} />}
+    {error === "unavailable" && !waiting && <p role="status">{
       l("New passages are not ready yet. Your place is saved. Try again later.",
-        "متن‌های تازه هنوز آماده نیستند. جای شما ذخیره شد. بعداً دوباره تلاش کنید.")}</p>}
+        "متن‌های جدید هنوز آماده نیستن. پیشرفتت ذخیره شد. بعداً دوباره امتحان کن.")}</p>}
     {error && error !== "unavailable" && <Notice tone="error">{error === "technical" ?
-        l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، مرحله را دوباره بارگیری کنید.") :
-        l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید.")}{" "}
+        l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، این مرحله رو دوباره باز کن.") :
+        l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال اینترنتت رو چک کن و دوباره امتحان کن.")}{" "}
       <button type="button" className="secondary" disabled={busy} onClick={() => void send("", undefined, false)}>
         {l("Reload saved stage", "بارگیری مرحلهٔ ذخیره‌شده")}</button></Notice>}
     {reading.state === "archived" || readOnly ? <p>{l("This reading attempt is archived.", "این ارزیابی خواندن بایگانی شده است.")}</p> :
       reading.state === "configuration_unavailable" ? <Notice tone="error">{l(
         "The assessment configuration for this attempt is unavailable. Archive the assessment to start again.",
-        "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی را بایگانی کنید.")}</Notice> :
+        "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی رو بایگانی کن.")}</Notice> :
       reading.module && reading.delivery_id ?
         <PassageStage key={reading.delivery_id} module={reading.module} delivery={reading.delivery_id} locale={locale}
           busy={busy} onSubmit={drafts => send("/reading/stages/" + reading.stage + "/submit", {
@@ -338,7 +342,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     {archiving && <ConfirmDialog title={l("Archive this reading attempt?", "ارزیابی خواندن بایگانی شود؟")}
       onCancel={() => { if (!busy) setArchiving(false); }}>
       {error && <Notice tone="error">{l("The archive request failed. Try again.",
-        "بایگانی ناموفق بود. دوباره تلاش کنید.")}</Notice>}
+        "بایگانی ناموفق بود. دوباره امتحان کن.")}</Notice>}
       <p>{l("A future attempt will use different passages.", "در ارزیابی بعدی متن‌های دیگری ارائه می‌شود.")}</p>
       <div className="profile-actions">
         <button type="button" className="secondary" disabled={busy} onClick={() => setArchiving(false)}>
