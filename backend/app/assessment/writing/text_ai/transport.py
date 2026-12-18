@@ -12,6 +12,7 @@ from time import monotonic
 import httpx
 from pydantic import SecretStr
 
+from app.assessment import llm_log
 from app.assessment.text_ai.configuration import ProviderError as ProviderError
 from app.assessment.writing.text_ai.capabilities import SAMPLING
 from app.assessment.writing.text_ai.configuration import NAME, Operation, Price
@@ -323,16 +324,22 @@ async def exchange(
             json=body,
         ) as response,
     ):
-        if response.status_code == 429 and "retry-after" in response.headers:
+        raw = bytearray()
+        capture = llm_log.receiving(response.status_code, raw)
+        limited = response.status_code == 429 and "retry-after" in response.headers
+        if not limited or capture:
+            async for part in response.aiter_bytes(chunk_size=8192):
+                if len(raw) + len(part) > MAX_RESPONSE_BYTES:
+                    raw.extend(part[:MAX_RESPONSE_BYTES - len(raw)])
+                    if limited:
+                        break
+                    raise ProviderError("oversize")
+                raw.extend(part)
+        if limited:
             raise ProviderError(
                 "rate_limit",
                 provenance={"retry_after": retry_seconds(response.headers["retry-after"])},
             )
-        raw = bytearray()
-        async for part in response.aiter_bytes(chunk_size=8192):
-            raw.extend(part)
-            if len(raw) > MAX_RESPONSE_BYTES:
-                raise ProviderError("oversize")
         return response.status_code, bytes(raw)
 
 
@@ -386,10 +393,19 @@ def send(
     log_response: bool = False,
     name: str = "",
 ) -> Reply:
+    with llm_log.exchange(name, provider, body, key, timeout, deadline) as log:
+        reply = _send(url, key, body, timeout, deadline, provider, price, log_response, name, log)
+        log.update(parsed=reply.value, error=reply.error, actual_model=reply.actual_model,
+                   usage=reply.usage, retry_after=reply.retry_after)
+        return reply
+
+
+def _send(url, key, body, timeout, deadline, provider, price, log_response, name, log):
     started = monotonic()
     retry_after = None
     try:
         status, raw = asyncio.run(exchange(url, key, body, timeout, deadline))
+        log.update(http_status=status, raw=raw)
     except (TimeoutError, httpx.TimeoutException):
         code = "timeout"
     except httpx.HTTPError:

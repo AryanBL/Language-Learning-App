@@ -365,12 +365,12 @@ def draft_from_candidate(candidate: Candidate, slots: list[dict]) -> GenerationD
     )
 
 
-def blind_draft(draft: GenerationDraft, *, disagreement=False):
+def blind_draft(draft, *, disagreement=False):
     reviews = []
     for question in draft.model_dump()["questions"]:
         family = question["family"]
         review = {"family": family, "question": question["slot"]}
-        if family == "TRUE_FALSE_NOT_GIVEN":
+        if family in ("TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"):
             review["judgment"] = question["judgment"]
         elif family == "REFERENCE_IDENTIFICATION":
             review.update(
@@ -413,17 +413,141 @@ def blind_draft(draft: GenerationDraft, *, disagreement=False):
     }
 
 
+def timed_draft(data):
+    """Local schema exercise only. Unique records keep technical fixtures distinct."""
+    from .contracts import EXTRACTIVE, MATCHING
+    from .draft_contracts_v2 import Generation
+
+    fr = data["language"] == "fr"
+    rng = Random(data["_candidate_id"])
+    passages = []
+    questions = []
+    for slot in data["slots"]:
+        count = slot["paragraphs"]["max"]
+        refs = ascii_lowercase[:count]
+        prefix = f"site-{rng.randrange(10**8)}"
+
+        def fragment(i):
+            return f"{prefix}-{i}"
+
+        paragraphs = []
+        for j, ref in enumerate(refs):
+            words = [f"{fragment(i)}" for i in range(len(slot["questions"])) if i % count == j]
+            start = "Le registre indique " if fr else "The register lists "
+            if j == 1:
+                start = (
+                    "Le registre est ouvert. Il indique "
+                    if fr
+                    else "The register is open. It lists "
+                )
+            text = start + ", ".join(words or [fragment(j)]) + "."
+            target = round(slot["words"]["target"] / count)
+            sentences = FRENCH if fr else ENGLISH
+            if j == 1:
+                pronoun = "il" if fr else "it"
+                sentences = tuple(
+                    s for s in sentences if pronoun not in s.lower().rstrip(".").split()
+                )
+            while word_count(text) + 18 <= target:
+                num = rng.randrange(10000000)
+                sentence = rng.choice(sentences)
+                text += f" {num}: {sentence}"
+            remaining = target - word_count(text)
+            if remaining > 0:
+                text += " " + " ".join(str(rng.randrange(10000000)) for _ in range(remaining))
+            paragraphs.append(dict(ref=ref, text=text))
+        groups = []
+        for g in slot["groups"]:
+            options = []
+            if g["family"] == "MATCHING_INFORMATION":
+                options = [dict(ref=r, text=r.upper()) for r in refs]
+            elif g["family"] in MATCHING:
+                options = [dict(ref=r, text=f"Option {r}") for r in "abcd"]
+            groups.append(
+                dict(
+                    ref=g["ref"],
+                    options=options,
+                    reuse=True,
+                    instructions="Complétez la tâche." if fr else "Complete the task.",
+                    headers=["Site", "Code"] if g["family"] == "TABLE_COMPLETION" else [],
+                )
+            )
+        passages.append(dict(slot=slot["slot"], title=prefix, paragraphs=paragraphs, groups=groups))
+        for i, q in enumerate(slot["questions"]):
+            family = q["family"]
+            ref = refs[i % count]
+            anchor = dict(paragraph=ref, text=fragment(i))
+            anchors = [anchor]
+            if q["competency"] == "R09":
+                other = paragraphs[(i + 2) % count]
+                anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
+            evidence = dict(kind="text", anchors=anchors)
+            prompt = (
+                f"Quel est le détail du texte numéro {i + 1} ?"
+                if fr
+                else f"What detail is given in the text at number {i + 1}?"
+            )
+            item: dict[str, Any] = dict(
+                slot=q["slot"], family=family, prompt=prompt, justification="Fixture"
+            )
+            if family in ("YES_NO_NOT_GIVEN", "TRUE_FALSE_NOT_GIVEN"):
+                item.update(
+                    judgment=dict(
+                        answer="YES" if family.startswith("YES") else "TRUE", evidence=evidence
+                    )
+                )
+            elif family == "REFERENCE_IDENTIFICATION":
+                item.update(
+                    expression=dict(paragraph="b", text="Il" if fr else "It"),
+                    referent=anchor,
+                    additional_anchors=[],
+                    answer="a",
+                    options=[dict(ref="a", text=fragment(i)), dict(ref="b", text="B")],
+                )
+            elif family in EXTRACTIVE:
+                if family != "SHORT_ANSWER":
+                    item["prompt"] += (" | " if family == "TABLE_COMPLETION" else " ") + "___"
+                item.update(
+                    answer=[fragment(i)],
+                    normalization=dict(ignore_case=True, surrounding_punctuation=""),
+                    evidence=evidence,
+                )
+            elif family in MATCHING:
+                item.update(
+                    group=q["group"],
+                    answer=ref if family == "MATCHING_INFORMATION" else "a",
+                    evidence=evidence,
+                )
+                if family == "MATCHING_HEADINGS":
+                    item.update(paragraph=ref)
+            else:
+                item.update(
+                    options=[dict(ref=r, text=f"Option {r}") for r in "abcd"],
+                    answer="a",
+                    evidence=evidence,
+                )
+            questions.append(item)
+    return Generation.model_validate(
+        dict(passages=passages, questions=questions, rationale="Offline fixture")
+    )
+
+
 class ReadingFixture:
     """Pair a deterministic synthetic draft with its synthetic test review."""
 
     def __init__(self) -> None:
-        self.draft: GenerationDraft | None = None
+        self.draft: Any = None
 
     def complete(self, operation, data):
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
             return blind_draft(self.draft)
+        if data.get("draft_version") == "2.0.0":
+            if operation == "refine":
+                return data["previous_draft"]
+            self.draft = timed_draft(data)
+            return self.draft.model_dump()
         if operation == "refine":
             self.draft = GenerationDraft.model_validate(data["previous_draft"])
             return self.draft.model_dump()

@@ -1,0 +1,51 @@
+# Each row is a set of interchangeable task blocks. A colon separates
+# the choice of families from one competency per individually scored unit.
+screening:
+  - words: [160, 190, 220]
+    paragraphs: [3, 5]
+    blocks: ["note/table:02,02", "gist:01", "vocab:03", "ref:06"]
+  - words: [240, 280, 320]
+    paragraphs: [4, 6]
+    blocks: ["info/heads:05,05", "tf:02,02", "choice:04"]
+A1:
+  - words: [100, 125, 150]
+    paragraphs: [3, 4]
+    blocks: ["sentence/short:02", "short:02", "gist:01", "vocab:03", "ref:06"]
+  - words: [100, 125, 150]
+    paragraphs: [3, 4]
+    blocks: ["short/sentence:02", "sentence:02", "gist:01", "ref:06", "vocab:03"]
+A2:
+  - words: [160, 200, 240]
+    paragraphs: [3, 5]
+    blocks: ["note/table:02,02", "gist:01", "vocab:03", "ref:06"]
+  - words: [160, 200, 240]
+    paragraphs: [3, 5]
+    blocks: ["features/tf:02,02", "short/sentence:02", "ref:06", "gist:01"]
+B1:
+  - words: [270, 330, 390]
+    paragraphs: [4, 6]
+    blocks: ["heads/info:05,05", "summary/note:02,02", "choice:04", "vocab:03"]
+  - words: [270, 330, 390]
+    paragraphs: [4, 6]
+    blocks: ["endings/features:04,04", "short/sentence:02", "gist:01", "ref:06", "sentence:02"]
+B2:
+  - words: [380, 460, 540]
+    paragraphs: [5, 7]
+    blocks: ["heads/info:05,05", "flow/table/note:02,02", "choice:04", "vocab:03"]
+  - words: [380, 460, 540]
+    paragraphs: [5, 7]
+    blocks: ["yn/features:07,07", "endings:08,08", "summary/sentence:02,02"]
+C1:
+  - words: [500, 600, 700]
+    paragraphs: [6, 9]
+    blocks: ["heads/info:05,05", "summary/flow:02,02", "choice:09", "ref:06", "vocab:03"]
+  - words: [500, 600, 700]
+    paragraphs: [6, 9]
+    blocks: ["yn/features:07,07", "endings:08,08", "short/sentence:02", "choice:04", "choice:09"]
+C2:
+  - words: [600, 720, 840]
+    paragraphs: [7, 10]
+    blocks: ["endings:08,08", "summary/note:02,02", "choice:09", "vocab:03", "ref:06"]
+  - words: [600, 720, 840]
+    paragraphs: [7, 10]
+    blocks: ["info/heads:05,05", "yn/features:07,07", "short/sentence:02", "choice:04", "choice:09"]

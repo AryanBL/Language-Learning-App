@@ -10,6 +10,19 @@ from app.assessment.reading.text import ReadingError
 MAX_DEFECTS = 8
 
 GUIDANCE = {
+    "reference_context": (
+        "Edit paragraph b. Start sentence two with the target pronoun. Replace all other "
+        "occurrences with explicit nouns, and refresh citations that depended on those words."
+    ),
+    "placeholder_option": "Replace each placeholder with a plausible unused matching option.",
+    "paragraph_evidence_mismatch": (
+        "Your quotation occurs in a different paragraph. Locate it again, correct the "
+        "paragraph letter and answer together, and update the justification."
+    ),
+    "answer_leakage": "Remove the answer from the prompt, including any label before the gap.",
+    "table_shape": "Provide two headers and rows like 'Opening time | Doors open at ___.'",
+    "paragraph_choice": "Use letter options A, B, ... for all paragraphs. Cite the chosen one.",
+    "cross_question_leakage": "Choose a unique extract absent from all other prompts and options.",
     "placeholder_prompt": "Replace the placeholder with a complete, answerable question.",
     "review_competency": "Test the assigned reading operation, not a simpler lookup.",
     "review_clarity": "Narrow the prompt to one defensible answer from the passage.",

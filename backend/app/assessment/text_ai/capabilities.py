@@ -269,6 +269,15 @@ CUSTOM_PROFILES = {
 # Kilo profiles are specific to its gateway, since "custom" can use other endpoints.
 KILO_BASE_URLS = frozenset({"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"})
 KILO_FREE_MODELS = {
+    "z-ai/glm-5.3:free": Capability(
+        context_window=1048576,
+        max_output_tokens=943718,
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        reasoning_efforts=("low", "high", "max"),
+        output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
+        usage_fields=ROUTER_USAGE,
+    ),
     "meta/muse-ember-1.1:free": MODELS["openrouter"]["meta/muse-ember-1.1:free"],
     "nvidia/nemotron-3.5-lightning:free": CUSTOM_PROFILES["kilo-nemotron-lightning-free"],
     "nvidia/nemotron-3.5-super-vl:free": CUSTOM_PROFILES["kilo-nemotron-super-vl-free"],

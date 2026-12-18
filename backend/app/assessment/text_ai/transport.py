@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 
+from app.assessment import llm_log
 from app.assessment.text_ai.adapters import ADAPTERS
 from app.assessment.text_ai.configuration import (
     ProviderError,
@@ -61,9 +62,57 @@ def _decode(raw):
         raise ProviderError("invalid_json") from None
 
 
+def _chat_events(raw, max_bytes):
+    """Reassemble one Kilo chat completion, requiring an explicit stream terminator."""
+    data: dict[str, Any] = {}
+    parts = []
+    reason = None
+    for line in raw.splitlines():
+        if not line or line.startswith(b":"):
+            continue
+        if not line.startswith(b"data:"):
+            raise ProviderError("invalid_response")
+        payload = line[5:].strip()
+        if payload == b"[DONE]":
+            break
+        event = _decode(payload)
+        if not isinstance(event, dict):
+            raise ProviderError("invalid_response")
+        if event.get("error"):
+            error = as_object(event["error"]) or {}
+            raise ProviderError(_error_code(error.get("code"), error))
+        for field in ("model", "provider", "usage"):
+            if event.get(field) is not None:
+                data[field] = event[field]
+        choices = event.get("choices", [])
+        if not isinstance(choices, list):
+            raise ProviderError("invalid_response")
+        for choice in choices:
+            if not isinstance(choice, dict) or choice.get("index", 0) != 0:
+                raise ProviderError("invalid_response")
+            delta = choice.get("delta", {})
+            if not isinstance(delta, dict) or delta.get("tool_calls"):
+                raise ProviderError("invalid_output")
+            if delta.get("refusal"):
+                raise ProviderError("model_refusal")
+            if delta.get("content") is not None:
+                if not isinstance(delta["content"], str) or (reason and delta["content"]):
+                    raise ProviderError("invalid_output")
+                parts.append(delta["content"])
+            if choice.get("finish_reason"):
+                reason = choice["finish_reason"]
+    else:
+        raise ProviderError("connection")
+    data["choices"] = [{"message": {"content": "".join(parts)}, "finish_reason": reason}]
+    result = json.dumps(data, ensure_ascii=False).encode()
+    if len(result) > max_bytes:
+        raise ProviderError("oversize")
+    return result
+
+
 async def _exchange(config, body, metadata, max_bytes, deadline):
     timeout = httpx.Timeout(config.timeout_seconds, connect=min(5, config.timeout_seconds))
-    headers = {"Accept": "application/json"}
+    headers = {"Accept": "text/event-stream" if body.get("stream") else "application/json"}
     if config.credential:
         headers["Authorization"] = "Bearer " + config.credential.get_secret_value()
     started = monotonic()
@@ -81,8 +130,15 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                     if res.status_code in (429, 503) and (delay := res.headers.get("retry-after")):
                         metadata["retry_after"] = delay.strip()[:64]
                     raw = bytearray()
+                    llm_log.receiving(res.status_code, raw)
+                    if body.get("stream") and res.headers.get("content-type", "").startswith(
+                        "text/event-stream"
+                    ):
+                        # Token frames carry much more metadata than the decoded answer.
+                        max_bytes *= 8
                     async for chunk in res.aiter_bytes():
                         if len(raw) + len(chunk) > max_bytes:
+                            raw.extend(chunk[:max_bytes - len(raw)])
                             if not res.is_success:
                                 raise ProviderError(_error_code(res.status_code, {}))
                             raise ProviderError("oversize")
@@ -232,6 +288,13 @@ def complete(
             full_schema,
             strict_schema or full_schema,
         )
+        # Long free-route calls otherwise disconnect before the first response byte.
+        if (
+            reading_metadata
+            and config.adapter == "kilo"
+            and config.output_mode == "strict_json_schema"
+        ):
+            body.update(stream=True, stream_options={"include_usage": True})
         effort = config.reasoning_effort
         if reading_metadata and (effort is None or redact_model(config.settings, effort) == effort):
             metadata["wire_reasoning"] = {
@@ -249,13 +312,30 @@ def complete(
         if monotonic() >= deadline:
             raise ProviderError("timeout")
         footprint("text_ai.transport.exchange")
-        status, raw = asyncio.run(_exchange(config, body, metadata, max_bytes, deadline))
-        result = _response(
-            config, raw, status, metadata, schema.__name__, reading_metadata=reading_metadata
-        )
-        if monotonic() >= deadline:
-            raise ProviderError("timeout")
-        return result
+        with llm_log.exchange(operation, config.provider, body, config.credential,
+                              config.timeout_seconds, config.deadline_seconds) as log:
+            try:
+                status, raw = asyncio.run(_exchange(config, body, metadata, max_bytes, deadline))
+                log.update(raw=raw, http_status=status)
+                if (
+                    status == 200
+                    and body.get("stream")
+                    and raw.lstrip().startswith((b":", b"data:"))
+                ):
+                    raw = _chat_events(raw, max_bytes)
+                result = _response(
+                    config, raw, status, metadata, schema.__name__,
+                    reading_metadata=reading_metadata,
+                )
+                log.update(parsed=result[0])
+                if monotonic() >= deadline:
+                    raise ProviderError("timeout")
+                return result
+            finally:
+                for field in ("http_status", "request_latency_ms", "retry_after", "usage",
+                              "actual_model", "finish_reason"):
+                    if field in metadata:
+                        log[field] = metadata[field]
     except ProviderError as exc:
         outcome = exc.code
         exc.metadata.update({

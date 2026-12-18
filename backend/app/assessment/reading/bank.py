@@ -1,5 +1,6 @@
 """Pre-generate, independently review, and freeze modules outside learner requests."""
 
+import re
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
 from random import uniform
@@ -11,6 +12,7 @@ from psycopg import Error as DatabaseError
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
+from app.assessment import llm_log
 from app.assessment.reading import configuration, reliability
 from app.assessment.reading.assembly import (
     Assembly,
@@ -22,14 +24,13 @@ from app.assessment.reading.assembly import (
 )
 from app.assessment.reading.contracts import (
     BLUEPRINT_VERSION,
-    CONTRACT_VERSION,
+    MATCHING,
     Candidate,
     PublicModule,
     Review,
 )
 from app.assessment.reading.defects import Defect, DraftFailure, schema_defects
 from app.assessment.reading.draft_contracts import (
-    DRAFT_VERSION,
     GenerationDraft,
     RefinementDraft,
     ReviewDraft,
@@ -40,7 +41,12 @@ from app.assessment.reading.duplicates import (
     check_duplicates,
 )
 from app.assessment.reading.fixtures import ReadingFixture
-from app.assessment.reading.skill import Operation, load_blueprint_contexts, select_allocations
+from app.assessment.reading.skill import (
+    Allocation,
+    Operation,
+    load_blueprint_contexts,
+    select_allocations,
+)
 from app.assessment.reading.text import ReadingError, require
 from app.assessment.reading.validation import validate_candidate, validate_review
 from app.assessment.text_ai import transport
@@ -53,6 +59,8 @@ from app.assessment.text_ai.configuration import (
 from app.assessment.text_ai.usage import summarize
 from app.config import get_settings
 from app.footprints import footprint, traced
+
+from . import draft_contracts_v2 as timed
 
 SCHEMA_IDS = dict(
     generate="reading-module-candidate",
@@ -155,6 +163,11 @@ def _slot_schema(schema, questions, *, review, passages=()):
         slot = q["slot"]
         item = branch(q["family"], slot)
         if review:
+            if q.get("options"):
+                item["properties"]["answer"] = {
+                    "type": "string",
+                    "enum": [o["ref"] for o in q["options"]],
+                }
             item = {"anyOf": [item, branch("UNSOLVED", slot)]}
         fields[slot] = item
     schema["properties"][field] = {
@@ -167,12 +180,99 @@ def _slot_schema(schema, questions, *, review, passages=()):
         del definitions[ref.split("/")[-1]]
     if passages:
         passage_fields = {}
-        template = definitions.pop("DraftPassage")
+        v3 = "PassageDraft" in definitions
+        if v3:
+            definitions["Normalization"]["properties"]["surrounding_punctuation"] = {
+                "type": "string",
+                "enum": [""],
+            }
+            # A citation belongs to one paragraph. Ranges such as "a-d" cannot
+            # be resolved, even when a main-idea question spans the whole text.
+            longest = max(p["paragraphs"]["max"] for p in passages)
+            letters = list("abcdefghijklmnopqrstuvwxyz"[:longest])
+            definitions["Excerpt"]["properties"]["paragraph"] = {"type": "string", "enum": letters}
+        template = definitions.pop("PassageDraft" if v3 else "DraftPassage")
         for passage in passages:
             slot = passage["slot"]
             item = deepcopy(template)
             props = item["properties"]
             props["slot"] = {"type": "string", "enum": [slot]}
+            if v3:
+                limits = passage["paragraphs"]
+                count = limits["max"]
+                words = passage["words"]
+                low = (words["min"] + count - 1) // count
+                # Leave room to finish the last sentence. A hard per-paragraph
+                # ceiling at the average maximum caused the decoder to join
+                # words or stop mid-sentence. The passage limit remains binding.
+                high = words["max"] // count + 16
+                paragraph = deepcopy(definitions["DraftParagraph"])
+                paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
+                # Bound whitespace-delimited tokens during decoding. The canonical
+                # validator still counts actual words and checks the whole passage.
+                paragraph["properties"]["text"] = {
+                    "type": "string",
+                    "pattern": rf"^\S+( \S+){{{low - 1},{high - 1}}}$",
+                }
+                props["paragraphs"].update(minItems=count, maxItems=count, items=paragraph)
+                for q in passage["questions"]:
+                    question_props = fields[q["slot"]]["properties"]
+                    if "options" in question_props:
+                        question_props["answer"] = {"type": "string", "enum": list("abcd")}
+                    if "max_words" in q:
+                        question_props["answer"]["items"] = {
+                            "type": "string",
+                            "pattern": rf"^\S+( \S+){{0,{q['max_words'] - 1}}}$",
+                        }
+                    if "group" in question_props:
+                        question_props["group"] = {"type": "string", "enum": [q["group"]]}
+                    if q["family"].endswith("_COMPLETION"):
+                        label = r"[^|_]{1,60}[|]" if q["family"] == "TABLE_COMPLETION" else ""
+                        question_props["prompt"] = {
+                            "type": "string",
+                            "pattern": "^" + label + r"[^|_]{0,180}___[^|_]{0,180}$",
+                        }
+                    if q.get("competency") == "R09":
+                        evidence = deepcopy(definitions["TextEvidence"])
+                        evidence["properties"]["anchors"]["minItems"] = 2
+                        question_props["evidence"] = evidence
+                    if q["family"] == "REFERENCE_IDENTIFICATION":
+                        fields[q["slot"]]["properties"]["expression"] = {
+                            "type": "object",
+                            "properties": {
+                                "paragraph": {"type": "string", "enum": ["b"]},
+                                "text": {"type": "string", "enum": ["It", "Il", "Elle"]},
+                            },
+                            "additionalProperties": False,
+                        }
+                groups = {}
+                for spec in passage["groups"]:
+                    group = deepcopy(definitions["Group"])
+                    group_props = group["properties"]
+                    group_props["ref"] = {"type": "string", "enum": [spec["ref"]]}
+                    family = spec["family"]
+                    headers = 2 if family == "TABLE_COMPLETION" else 0
+                    group_props["headers"].update(minItems=headers, maxItems=headers)
+                    options = group_props["options"]
+                    if family == "MATCHING_INFORMATION":
+                        group_props["reuse"] = {"type": "boolean", "enum": [True]}
+                        options.update(minItems=count, maxItems=count)
+                    elif family in MATCHING:
+                        options.update(minItems=len(spec["questions"]) + 1)
+                    else:
+                        options.update(minItems=0, maxItems=0)
+                    groups[spec["ref"]] = group
+                if groups:
+                    props["groups"] = {
+                        "type": "object",
+                        "properties": groups,
+                        "required": list(groups),
+                        "additionalProperties": False,
+                    }
+                else:
+                    props["groups"].update(minItems=0, maxItems=0)
+                passage_fields[slot] = item
+                continue
             if target := passage.get("words", {}).get("target"):
                 count, _ = _paragraph_plan(target)
                 props["paragraphs"].update(minItems=count, maxItems=count)
@@ -248,6 +348,134 @@ def _merge_patch(raw, previous, scope):
     return result
 
 
+def _extract_choices(source, slot, sentences, limit):
+    """Offer verbatim spans that don't appear in other learner-visible text."""
+    visible = [
+        text
+        for q in source["questions"]
+        if q["slot"] != slot
+        for text in [q["prompt"], *(o["text"] for o in q.get("options", []))]
+    ]
+    visible.extend(
+        text
+        for passage in source["passages"]
+        for group in passage["groups"]
+        for text in [
+            group["instructions"],
+            *group["headers"],
+            *(o["text"] for o in group["options"]),
+        ]
+    )
+    excluded = "\n".join(visible).casefold()
+    choices: dict[str, None] = {}
+    for sentence in sentences:
+        words = sentence.split()
+        for i in range(len(words)):
+            for size in range(1, min(limit, len(words) - i) + 1):
+                value = " ".join(words[i : i + size]).strip('.,!?;:"“”()')
+                if value and value in sentence and value.casefold() not in excluded:
+                    choices[value] = None
+    # Keep strict schemas bounded even on long advanced passages.
+    return list(choices)[:400]
+
+
+def _available_matches(questions, source, slots, scope):
+    """Reserve non-reusable choices already assigned outside a scoped patch."""
+    previous = {q["slot"]: q for q in source["questions"]}
+    passages = {p["slot"]: p for p in source["passages"]}
+    for spec in slots:
+        if spec["slot"] in scope:
+            continue
+        for group in passages[spec["slot"]]["groups"]:
+            members = [
+                q["slot"]
+                for q in spec["questions"]
+                if q.get("group") == group["ref"] and q["family"] in MATCHING
+            ]
+            reserved = {
+                previous[k]["answer"] for k in members if k not in scope and not group["reuse"]
+            }
+            refs = [o["ref"] for o in group["options"] if o["ref"] not in reserved]
+            for key in members:
+                if key in questions and refs:
+                    questions[key]["properties"]["answer"] = {"type": "string", "enum": refs}
+
+
+def _ground_retry(schema, data):
+    """Constrain failed quotations to sentences from the unchanged public passage."""
+    review = "public" in data
+    source = data["public"] if review else data["previous_draft"]
+    passages = {p["slot"]: p for p in source["passages"]}
+    questions = (
+        schema["properties"].get("units" if review else "questions", {}).get("properties", {})
+    )
+    if not review:
+        _available_matches(questions, source, data["slots"], data["repair_scope"])
+    for defect in data.get("defects", ()):
+        if defect["code"] not in {
+            "excerpt_not_found",
+            "invalid_reference",
+            "extract_not_in_passage",
+            "cross_question_leakage",
+            "answer_leakage",
+            "extractive_key",
+            "review_extract_evidence",
+            "paragraph_evidence_mismatch",
+            "synthesis_span",
+        }:
+            continue
+        slot = defect["entity"]
+        if slot not in questions:
+            continue
+        if review:
+            question = next(q for q in source["questions"] if q["slot"] == slot)
+            owner = question["passage"]
+            branch = questions[slot]["anyOf"][0]
+        else:
+            owner = next(
+                p["slot"] for p in data["slots"] if any(q["slot"] == slot for q in p["questions"])
+            )
+            if owner in data["repair_scope"]:
+                continue
+            branch = questions[slot]
+        props = branch["properties"]
+        if "evidence" not in props or props["family"]["enum"] == ["REFERENCE_IDENTIFICATION"]:
+            continue
+        paragraphs = passages[owner]["paragraphs"]
+        choices = list(
+            dict.fromkeys(
+                sentence
+                for p in paragraphs
+                for sentence in re.split(r"(?<=[.!?])\s+", p["text"].strip())
+                if sentence and p["text"].count(sentence) == 1
+            )
+        )
+        if not choices:
+            continue
+        if not review and props.get("answer", {}).get("type") == "array":
+            spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
+            if limit := spec.get("max_words"):
+                spans = _extract_choices(source, slot, choices, limit)
+                if spans:
+                    props["answer"].update(maxItems=1, items={"type": "string", "enum": spans})
+        evidence = deepcopy(schema["$defs"]["TextEvidence"])
+        if defect["code"] == "synthesis_span":
+            evidence["properties"]["anchors"]["minItems"] = 2
+        evidence["properties"]["anchors"]["items"] = {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "paragraph": {"type": "string", "enum": [p["ref"] for p in paragraphs]},
+                "text": {"type": "string", "enum": choices},
+            },
+        }
+        name = "Evidence_" + owner.replace("-", "_")
+        if defect["code"] == "synthesis_span":
+            name += "_synthesis"
+        schema["$defs"][name] = evidence
+        props["evidence"] = {"$ref": f"#/$defs/{name}"}
+
+
 def _repair_draft(raw, public=None):
     """Recover the content defects guidance cannot prevent.
 
@@ -280,7 +508,17 @@ def _repair_draft(raw, public=None):
     for question in questions:
         if not isinstance(question, dict):
             continue
-        if question.get("family") in ("MULTIPLE_CHOICE", "REFERENCE_IDENTIFICATION"):
+        prompt = question.get("prompt")
+        if isinstance(prompt, str) and question.get("family") in (
+            "REFERENCE_IDENTIFICATION",
+            "VOCABULARY_IN_CONTEXT",
+        ):
+            question["prompt"] = re.sub(r"\x00([\w’'-]+)\x00", r"“\1”", prompt)
+        if question.get("family") in (
+            "MULTIPLE_CHOICE",
+            "REFERENCE_IDENTIFICATION",
+            "VOCABULARY_IN_CONTEXT",
+        ):
             _repair_choice_answer(question, question.get("options"))
         rules = question.get("normalization")
         if isinstance(rules, dict) and isinstance(rules.get("surrounding_punctuation"), str):
@@ -348,6 +586,8 @@ def _strict_schema(schema, *, keep_constraints=False):
             result["properties"] = {
                 field: adapt(child, strip) for field, child in value["properties"].items()
             }
+            if value.get("type") == "object":
+                result["required"] = list(result["properties"])
         if "$defs" in value:
             result["$defs"] = {
                 name: adapt(child, strip or name in union_defs)
@@ -408,7 +648,9 @@ class ConfiguredContent:
                 raise ProviderError("configuration", "mixed_fixture_operations")
             if config.provider == "fixture":
                 self.metadata["actual_model"] = config.model
-                return self.fixture.complete(operation, data), config.model, {}
+                value = self.fixture.complete(operation, data)
+                llm_log.event("fixture", payload={"system": system, "input": data, "output": value})
+                return value, config.model, {}
             keyed = config.output_mode == "strict_json_schema" and (
                 (config.provider == "openrouter" and config.model == "meta/muse-ember-1.1:free")
                 or config.adapter == "kilo"
@@ -422,6 +664,12 @@ class ConfiguredContent:
                 )
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
+                if data.get("draft_version") == "2.0.0":
+                    system += (
+                        "\nLabel paragraphs a, b, c, ... in sequence. Each anchor quotes one "
+                        "continuous verbatim excerpt from ONE paragraph. Never use ellipses "
+                        "or ranges. For main ideas cite short excerpts as distinct anchors."
+                    )
                 if review:
                     synthesis = [q["slot"] for q in questions if q.get("competency") == "R09"]
                     if synthesis:
@@ -439,6 +687,110 @@ class ConfiguredContent:
                         " For all items, "
                         "quote enough context so each evidence excerpt matches once."
                     )
+                    if data.get("draft_version") == "2.0.0":
+                        system += (
+                            "\nEvery anchor must be copied character-for-character from the "
+                            "cited paragraph of the public text. Never paraphrase, shorten, "
+                            "reorder, or join distant words. If an exact quote cannot support "
+                            "the answer, report UNSOLVED instead of rewriting it. Findings "
+                            "are blocking defects: report every actual issue, not confirmations "
+                            "of correctness. In affected use only question or passage slots. "
+                            "Group letters are local: cite their member questions instead."
+                            "\nFor each gap insert only the missing words, NEVER words already "
+                            "printed next to the gap. Read the resulting sentence back before "
+                            "answering. For 'arrived in ___' and text 'arrived in 1990', "
+                            "return '1990', not 'in 1990'. Respect each max_words limit. "
+                            "R02 tests locating a specific detail; direct textual support is "
+                            "expected. For inference and stance items evaluate the writer's "
+                            "argument from the text, not whether you agree with its claims."
+                        )
+                    for defect in data.get("defects", ()):
+                        system += (
+                            f"\nRETRY {defect.get('entity') or 'unit'}: {defect['code']}. "
+                            f"{defect['expected']} Recheck every field of this unit against "
+                            "the public text."
+                        )
+                elif data.get("draft_version") == "2.0.0":
+                    system += (
+                        "\nReturn passages keyed by passage slot. Within each passage key groups "
+                        "by their allocated ref, or [] when none. Headers=[] except for tables. "
+                        "No separate greeting, signature or one-sentence paragraphs. "
+                        "For vocabulary ask about ONE quoted word actually in the text, "
+                        "give its paragraph letter but NEVER include the whole sentence. "
+                        "Choose gap answers from a DIFFERENT paragraph from vocabulary. "
+                        "Never include internal slot or group codes in visible content. "
+                        "Use a, b, c, d for four-option refs and select one letter as answer. "
+                        "For all extracts set surrounding_punctuation to the empty string. "
+                        "Only TABLE_COMPLETION uses a pipe: 'Opening time | Doors open at ___.' "
+                        "Each completion prompt has exactly one ___ and no explanation. "
+                        "Omit directions, word limits and headings from individual prompts. "
+                        "Reserve facts for each extract before writing other items. Prefer "
+                        "a distinctive number, date or named object not mentioned elsewhere. "
+                        "A gap must have a unique boundary. If the passage lists A and B, "
+                        "write '___ and B', never leave an open gap for a partial list. "
+                        "One answer array entry is one COMPLETE phrase, not one word per entry. "
+                        "For notes use plain sentences. A matching option must name exactly "
+                        "the person, object or idea described, not a broader category. "
+                        "MATCHING_INFORMATION allows reuse; set reuse=true. "
+                        "Develop each paragraph with specific connected details and examples. "
+                        "For REFERENCE_IDENTIFICATION use a pronoun ONCE in its paragraph. "
+                        "expression.text is ONLY that pronoun. referent.text and the correct "
+                        "option must be identical, copied exactly from the passage, including "
+                        "articles and case. Example: 'The blue bus stopped. It was full.' "
+                        "expression='It', referent='The blue bus', option='The blue bus'. "
+                        "Use different facts and anchors per question. Never include a gap "
+                        "answer in its own label or prompt. For matching tasks, write the "
+                        "correct options first, then real plausible distractors. Never use "
+                        "placeholder options like 'Spare'. For sentence endings, concatenate "
+                        "each stem and selected ending: it must be grammatical, supported by "
+                        "the passage, and not repeat a conjunction such as 'because'. "
+                        "Never include a gap "
+                        "answer in another question or option. "
+                        "For SHORT_ANSWER ask for a named object, place, time or number, "
+                        "never a definition or an explanation. Choose a short literal answer "
+                        "first, then write the question. Never merge words to fit the limit. "
+                        "Extractive answers must be copied word-for-word from the cited "
+                        "anchor; never paraphrase, add an article the text does not contain, "
+                        "or replace a pronoun with its referent. "
+                        'For matching information use only {"ref":"a","text":"A"} etc., one '
+                        "per paragraph. "
+                        "Quote verbatim from the correct paragraph. For R09 anchor two "
+                        "different paragraphs. Write full-length passages before questions:"
+                    )
+                    for passage in data["slots"]:
+                        n = passage["paragraphs"]["max"]
+                        for item in passage["questions"]:
+                            if item.get("competency") == "R09":
+                                system += (
+                                    f"\n{item['slot']} must explicitly NAME TWO paragraphs "
+                                    "in its prompt. Ask how an example in one qualifies or "
+                                    "contrasts with a claim in the other. The answer must "
+                                    "require BOTH paragraphs. Cite each separately."
+                                )
+                        words = passage["words"]["target"]
+                        each = round(words / n)
+                        sentence_words = {"A1": 6, "A2": 7, "B1": 8, "B2": 11}.get(
+                            passage["band"], 14
+                        )
+                        sentences = max(3, round(each / sentence_words))
+                        system += (
+                            f"\n{passage['slot']}: EXACTLY {n} paragraphs of {each} words EACH "
+                            f"({sentences} full sentences each, around {sentence_words} words "
+                            f"per sentence), {words} words total. "
+                            f"Under {passage['words']['min']} words will be rejected."
+                        )
+                        if any(
+                            q["family"] == "REFERENCE_IDENTIFICATION" for q in passage["questions"]
+                        ):
+                            pronoun = "Il or Elle" if data["language"] == "fr" else "It"
+                            system += (
+                                f"\nMANDATORY for {passage['slot']}: start paragraph b with a "
+                                "concrete singular noun phrase as subject. The SECOND sentence "
+                                f"starts with {pronoun} referring to this subject. Use this "
+                                "pronoun only once. The reference question must use that exact "
+                                "pronoun in b. Copy the subject verbatim as both option and "
+                                "referent. No inferred or composite referents."
+                            )
                 else:
                     for passage in data["slots"]:
                         target = passage.get("words", {}).get("target", 0)
@@ -480,6 +832,38 @@ class ConfiguredContent:
                         "of each passage's word range. Use exact, unique verbatim anchors."
                     )
                 if operation == "refine":
+                    if data.get("draft_version") == "2.0.0":
+                        old = {q["slot"]: q for q in data["previous_draft"]["questions"]}
+                        for defect in data.get("defects", []):
+                            slot = defect.get("entity")
+                            if slot in old:
+                                if defect["code"] == "reference_context":
+                                    system += f"\nFor {slot}: {defect['expected']}"
+                                    continue
+                                group = old[slot].get("group")
+                                if group and defect["code"] in (
+                                    "review_disagreement",
+                                    "reused_heading",
+                                ):
+                                    system += (
+                                        f"\nFor {slot} select a DIFFERENT supported option from "
+                                        f"{group}. Write a new stem specifically for its exact "
+                                        "text, then cite the supporting sentence verbatim."
+                                    )
+                                if defect["code"] == "review_disagreement" and old[slot][
+                                    "family"
+                                ].endswith("_COMPLETION"):
+                                    system += (
+                                        f"\nFor {slot} rewrite the gap so its boundaries are "
+                                        "explicit. Include the words immediately BEFORE and "
+                                        "AFTER the intended extract. Avoid partial lists."
+                                    )
+                                    continue
+                                system += (
+                                    f"\nREPLACE {slot} completely: {defect['code']}. "
+                                    f"{defect['expected']} Do NOT copy the rejected prompt. "
+                                    "Select a different fact with fresh evidence from the text."
+                                )
                     for defect in data.get("defects", []):
                         if defect["code"] == "passage_length":
                             system += (
@@ -502,6 +886,8 @@ class ConfiguredContent:
                     full = _slot_schema(full, questions, review=review, passages=data.get("slots"))
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
+                    if data.get("draft_version") == "2.0.0" and operation in ("review", "refine"):
+                        _ground_retry(full, data)
                 return _strict_schema(full, keep_constraints=keyed)
 
             route = f"{config.adapter}:{config.model}"
@@ -528,12 +914,24 @@ class ConfiguredContent:
             except ProviderError as exc:
                 if paced:
                     reliability.report(
-                        self.db, route, spacing, reservation,
+                        self.db,
+                        route,
+                        spacing,
+                        reservation,
                         exc if exc.code in TRANSIENT_ERRORS else None,
                     )
                 raise
             if paced:
                 reliability.report(self.db, route, spacing, reservation)
+            if keyed and not review and data.get("draft_version") == "2.0.0":
+                passages = raw.get("passages") if isinstance(raw, dict) else None
+                for spec in data["slots"]:
+                    if not isinstance(passages, dict) or spec["slot"] not in passages:
+                        continue
+                    passage = passages[spec["slot"]]
+                    if isinstance(passage, dict) and spec["groups"]:
+                        refs = [{"slot": g["ref"]} for g in spec["groups"]]
+                        passages[spec["slot"]] = _unpack_slots(passage, "groups", refs, "ref")
             if keyed and operation == "refine":
                 raw = _merge_patch(raw, data["previous_draft"], data["repair_scope"])
             elif keyed and isinstance(raw, dict):
@@ -567,7 +965,7 @@ def _config(ctx):
         "skill_version": ctx.skill_version,
         "blueprint_id": ctx.blueprint_id,
         "blueprint_version": ctx.blueprint_version,
-        "draft_version": DRAFT_VERSION,
+        "draft_version": ctx.blueprint_version,
     }
 
 
@@ -582,8 +980,8 @@ def _trace(ctx):
         "blueprint_hash": ctx.source_manifest[f"blueprints/{ctx.blueprint_id}.yaml"],
         "competency_version": ctx.blueprint.competency_version,
         "contract_id": SCHEMA_IDS[ctx.operation],
-        "contract_version": CONTRACT_VERSION,
-        "draft_contract_version": DRAFT_VERSION,
+        "contract_version": ctx.blueprint_version,
+        "draft_contract_version": ctx.blueprint_version,
         "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
 
@@ -686,6 +1084,7 @@ def _approve(db, assembly, sample, semantic, provenance, config, module_id):
 
 
 @traced
+@llm_log.workflow("reading")
 def generate(
     db,
     language,
@@ -695,11 +1094,33 @@ def generate(
     semantic: SemanticProvider | None = None,
     previous_content: tuple[str, ...] = (),
     fixture=False,
+    allocations: list[Allocation] | None = None,
 ):
+    llm_log.bind(language=language, blueprint=blueprint_id)
+    llm_log.event("started")
     settings = get_settings()
-    contexts = load_blueprint_contexts(language, blueprint_id, BLUEPRINT_VERSION)
+    v3 = settings.reading_diagnostic_v3_enabled
+    version = "2.0.0" if v3 else BLUEPRINT_VERSION
+    contexts = load_blueprint_contexts(language, blueprint_id, version)
+    if v3 and not previous_content:
+        previous_content = tuple(
+            r["title"]
+            for r in db.execute(
+                """SELECT p->>'title' title FROM reading_modules m,
+               jsonb_array_elements(m.public_module->'passages') p
+               WHERE language=%s AND accepted_at IS NOT NULL AND p->>'title' IS NOT NULL
+               ORDER BY accepted_at DESC LIMIT 12""",
+                (language,),
+            ).fetchall()
+        )
     ctx = contexts["generate"]
-    allocations = select_allocations(ctx.blueprint, randomize=True)
+    if allocations is None:
+        allocations = select_allocations(ctx.blueprint, randomize=True)
+    else:
+        # A revision of a previously generated module keeps its original slots.
+        from .allocation import validate_revision
+
+        validate_revision(ctx.blueprint, allocations)
     slots = slot_table(ctx, allocations)
     snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
     archived_example = next(
@@ -716,7 +1137,7 @@ def generate(
         if archived_example
         else None
     )
-    trace_id = str(uuid4())
+    trace_id = llm_log.trace_id()
     reasons: list[str] = []
     feedback: list[Defect] = []
     previous: GenerationDraft | None = None
@@ -749,12 +1170,14 @@ def generate(
         scope = permitted_scope
         op: Operation = "refine" if scope else "generate"
         module_id = str(uuid4())
+        llm_log.bind(module_id=module_id, candidate=attempt + 1, operation=op, call_id=None)
+        llm_log.event("candidate")
         provenance = {
             "trace_id": trace_id,
             "retry_count": attempt,
             "fixture": fixture,
-            "routing_policy": configuration.CURRENT_ROUTING,
-            "scoring_policy": configuration.CURRENT_SCORING,
+            "routing_policy": snapshot.obj["routing_policy"],
+            "scoring_policy": snapshot.obj["scoring_policy"],
             "competency_groups": ctx.blueprint.module_competency_groups,
             "calls": [],
             "stages": {},
@@ -767,7 +1190,7 @@ def generate(
                 module_id,
                 language,
                 blueprint_id,
-                BLUEPRINT_VERSION,
+                version,
                 ctx.skill_version,
                 ctx.source_manifest[f"blueprints/{blueprint_id}.yaml"],
                 Jsonb(provenance),
@@ -777,17 +1200,20 @@ def generate(
         def ask(schema, operation, data):
             nonlocal calls, requests, carry_delay
             footprint(f"reading.bank.provider_operation:{operation}")
+            llm_log.bind(operation=operation, call_id=None)
             if carry_delay:
                 # The previous request ended on a provider outage; give the
                 # shared pool a window to recover instead of firing again at once.
-                sleep(min(carry_delay, max(0, deadline - monotonic())))
+                with llm_log.phase("retry_wait", seconds=carry_delay):
+                    sleep(min(carry_delay, max(0, deadline - monotonic())))
                 carry_delay = 0.0
                 footprint("reading.bank.transient_retry")
             context = contexts[operation]
             delay = 0.0
             for retry in range(TRANSIENT_RETRIES + 1):
                 if retry:
-                    sleep(min(delay, max(0, deadline - monotonic())))
+                    with llm_log.phase("retry_wait", seconds=delay):
+                        sleep(min(delay, max(0, deadline - monotonic())))
                     footprint("reading.bank.transient_retry")
                 calls += 1
                 requests += 1
@@ -798,6 +1224,8 @@ def generate(
                 }
                 provenance["calls"].append(call)
                 trace_calls.append(call)
+                llm_log.bind(attempt=call["retry_count"] + 1, call_id=None)
+                llm_log.event("attempt")
                 start = monotonic()
                 try:
                     if monotonic() >= deadline:
@@ -823,7 +1251,11 @@ def generate(
                         )
                         footprint("reading.bank.draft_schema_rejected")
                         raise DraftFailure(*errors) from None
+                    # PostgreSQL JSONB cannot store NUL, including escaped JSON NULs.
+                    if re.search(r"\\u00(?:0[0-8bef]|1[0-9a-f])", output.model_dump_json()):
+                        raise DraftFailure(Defect("draft_schema", "invalid_control_character"))
                     provenance["stages"][f"{operation}_draft"] = "passed"
+                    llm_log.event("validated", payload=output.model_dump())
                     return output
                 except ProviderError as exc:
                     call.update(exc.metadata, outcome=exc.code)
@@ -871,6 +1303,14 @@ def generate(
                     if call.get("provider") == "fixture":
                         provenance["fixture"] = True
                     call["latency_ms"] = round((monotonic() - start) * 1000)
+                    llm_log.event(
+                        "attempt_end",
+                        duration_ms=call["latency_ms"],
+                        outcome=call.get("outcome"),
+                        failed=call.get("outcome") != "returned",
+                        fallback=call.get("fallback"),
+                        retry_after=call.get("retry_after"),
+                    )
                     if not db.closed:
                         db.execute(
                             "UPDATE reading_modules SET provenance=%s WHERE id=%s",
@@ -883,6 +1323,13 @@ def generate(
             call["defects"] = items
             call["failure_stage"] = exc.defects[0].stage
             call["validation_failure"] = str(exc)
+            llm_log.event(
+                "rejection",
+                failed=True,
+                stage=call["failure_stage"],
+                reason=str(exc),
+                payload=items,
+            )
             if terminal:
                 provenance["stages"][exc.defects[0].stage] = "failed"
 
@@ -914,7 +1361,9 @@ def generate(
                     repair_scope=sorted(scope),
                     blind_findings=review_findings,
                 )
-            schema = RefinementDraft if op == "refine" else GenerationDraft
+            schema: type = RefinementDraft if op == "refine" else GenerationDraft
+            if v3:
+                schema = timed.Refinement if op == "refine" else timed.Generation
             draft = ask(schema, op, details)
             if op == "refine":
                 assert previous is not None
@@ -952,9 +1401,10 @@ def generate(
             if op == "refine":
                 provenance["stages"]["refinement"] = "validated"
             projection = result.public_projection()
+            review_data: dict[str, Any] = {"public": projection}
             for review_attempt in range(2):
                 try:
-                    review_draft = ask(ReviewDraft, "review", {"public": projection})
+                    review_draft = ask(timed.Review if v3 else ReviewDraft, "review", review_data)
                     try:
                         review = assemble_review(review_draft, result)
                     except ValidationError as exc:
@@ -970,6 +1420,11 @@ def generate(
                     ):
                         # Keep retry evidence on the call, not the final candidate verdict.
                         record_failure(exc, terminal=False)
+                        if v3:
+                            review_data = {
+                                "public": projection,
+                                "defects": [defect.record() for defect in exc.defects],
+                            }
                         continue
                     reviewer_response_failed = True
                     raise
@@ -993,7 +1448,8 @@ def generate(
                 raise _review_defects(review, result, exc) from None
             provenance["stages"]["review"] = "passed"
             finalize("accepted")
-            _approve(db, result, sample, semantic, provenance, snapshot, module_id)
+            with llm_log.phase("bank_acceptance"):
+                _approve(db, result, sample, semantic, provenance, snapshot, module_id)
             footprint("reading.bank.candidate_accepted")
             return GenerationResult(trace_id, module_id, tuple(reasons))
         except (DraftFailure, DuplicateRejection) as exc:
@@ -1021,9 +1477,11 @@ def generate(
                     module_id,
                 ),
             )
-            if reviewer_response_failed or str(exc) in PERMANENT_ERRORS or str(exc) in {
-                "module_deadline", "circuit_open"
-            }:
+            if (
+                reviewer_response_failed
+                or str(exc) in PERMANENT_ERRORS
+                or str(exc) in {"module_deadline", "circuit_open"}
+            ):
                 break
             if str(exc) == "incompatible_task":
                 # The assignment, not the wording, needs to change. Start a new lineage.

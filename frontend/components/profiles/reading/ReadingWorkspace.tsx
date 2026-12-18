@@ -1,0 +1,562 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Bookmark, Check } from "lucide-react";
+import ConfirmDialog from "@/components/ConfirmDialog";
+import type { Interface, Language } from "@/lib/profiles";
+import type { ReadingView } from "../ReadingModule";
+import { useReadingSession } from "./useReadingSession";
+
+type Option = { id: string; text: string };
+type Group = {
+  id: string;
+  instructions: string;
+  headers?: string[];
+  options: Option[];
+  reuse_headings: boolean;
+};
+type Unit = {
+  id: string;
+  passage_id: string;
+  task_id?: string;
+  family: string;
+  prompt: string;
+  response: {
+    options?: Option[];
+    paragraph_id?: string;
+    max_words?: number;
+    expression?: { text: string };
+  };
+};
+export type TimedSession = {
+  stage: number;
+  delivery_id: string;
+  server_now: string;
+  deadline_at: string;
+  passage_count: number;
+  question_count: number;
+  duration_seconds: number;
+  revision: number;
+  responses: Record<string, string>;
+  flagged_unit_ids: string[];
+  module: {
+    language: Language;
+    passages: {
+      id: string;
+      title: string;
+      paragraphs: { id: string; text: string }[];
+    }[];
+    scoring_units: Unit[];
+    groups: Group[];
+  };
+};
+
+const local = (locale: Interface) => (en: string, fa: string) =>
+  locale === "fa" ? fa : en;
+
+export function ReadingReady({
+  locale,
+  reading,
+  busy,
+  start,
+}: {
+  locale: Interface;
+  reading: ReadingView;
+  busy: boolean;
+  start: () => void;
+}) {
+  const t = local(locale);
+  return (
+    <section className="reading-ready">
+      <h4>
+        {t("Your reading assessment is ready", "آزمون خواندن شما آماده است")}
+      </h4>
+      <strong>
+        {reading.passage_count} {t("passages", "متن")} ·{" "}
+        {reading.question_count} {t("questions", "پرسش")} ·{" "}
+        {(reading.duration_seconds ?? 0) / 60} {t("minutes", "دقیقه")}
+      </strong>
+      <p>
+        {t(
+          "Read both passages. Use Previous, Next or the question numbers to move freely. You can skip, flag and change answers before submitting.",
+          "هر دو متن را بخوانید. با قبلی، بعدی یا شمارهٔ پرسش‌ها جابه‌جا شوید. تا پیش از ثبت می‌توانید پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
+        )}
+      </p>
+      <p>
+        {t(
+          "Once you start, the timer cannot be paused, even if you leave. Answers save automatically. When time runs out, only saved answers are submitted. Unanswered questions receive no credit.",
+          "پس از شروع، حتی با خروج از صفحه زمان متوقف نمی‌شود. پاسخ‌ها خودکار ذخیره می‌شوند. در پایان زمان فقط پاسخ‌های ذخیره‌شده ثبت می‌شوند. پرسش‌های بی‌پاسخ امتیازی ندارند.",
+        )}
+      </p>
+      <p>
+        {t(
+          "You cannot change answers after submission or expiration.",
+          "پس از ثبت یا پایان زمان، پاسخ‌ها قابل تغییر نیستند.",
+        )}
+      </p>
+      <button type="button" disabled={busy} onClick={start}>
+        {t("Start assessment", "شروع آزمون")}
+      </button>
+    </section>
+  );
+}
+
+export function QuestionNavigation({
+  index,
+  total,
+  go,
+  locale,
+}: {
+  index: number;
+  total: number;
+  go: (n: number) => void;
+  locale: Interface;
+}) {
+  const t = local(locale);
+  return (
+    <>
+      <button
+        type="button"
+        className="secondary"
+        disabled={!index}
+        onClick={() => go(index - 1)}
+      >
+        {t("Previous", "قبلی")}
+      </button>
+      <button
+        type="button"
+        className="secondary"
+        disabled={index === total - 1}
+        onClick={() => go(index + 1)}
+      >
+        {t("Next", "بعدی")}
+      </button>
+    </>
+  );
+}
+
+export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
+  session,
+  path,
+  onChange,
+  locale,
+}: {
+  session: TimedSession;
+  path: string;
+  onChange: (updated: T) => Promise<void>;
+  locale: Interface;
+}) {
+  const {
+    answers,
+    flags,
+    status,
+    seconds,
+    closing,
+    update,
+    flush,
+    refresh,
+    submit,
+  } = useReadingSession(path, session, onChange);
+  const { passages, scoring_units: units, groups, language } = session.module;
+  const positionKey = `reading-position:${session.delivery_id}`;
+  const [index, setIndex] = useState(() => {
+    try {
+      const saved = Number(sessionStorage.getItem(positionKey));
+      return units[saved] ? saved : 0;
+    } catch {
+      return 0;
+    }
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(positionKey, String(index));
+    } catch {
+      // Storage is optional; the server retains answers and flags.
+    }
+  }, [index, positionKey]);
+  const [passageMode, setPassageMode] = useState(false);
+  const [review, setReview] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const active = units[index];
+  const passage = passages.find((p) => p.id === active.passage_id)!;
+  const group = groups.find((g) => g.id === active.task_id);
+  const members = group
+    ? units.filter((u) => u.task_id === group.id)
+    : [active];
+  const t = local(locale);
+  const fr = language === "fr";
+  const unanswered = units.filter((u) => !answers[u.id]?.trim()).length;
+  const locked =
+    seconds === 0 || status === "locked" || closing || status === "conflict";
+  const messages = {
+    saved: t("Saved", "ذخیره شد"),
+    saving: t("Saving…", "در حال ذخیره…"),
+    offline: t(
+      "Connection lost. Changes may not be saved.",
+      "اتصال قطع شد. ممکن است تغییرات ذخیره نشده باشند.",
+    ),
+    conflict: t(
+      "Another tab changed this stage. Reload to discard local changes.",
+      "تغییر در برگهٔ دیگر. برای کنار گذاشتن تغییرات محلی بارگیری مجدد کنید.",
+    ),
+    locked: t(
+      "Time is up. Checking submission…",
+      "زمان تمام شد. در حال بررسی ثبت…",
+    ),
+  };
+  function go(n: number) {
+    void flush();
+    setReview(false);
+    setIndex(n);
+    setPassageMode(false);
+    requestAnimationFrame(() =>
+      panel.current
+        ?.querySelector<HTMLElement>(`[data-number="${n + 1}"]`)
+        ?.focus(),
+    );
+  }
+  function navigator() {
+    return (
+      <nav
+        className="reading-numbers"
+        aria-label={t("Question navigator", "فهرست پرسش‌ها")}
+      >
+        {units.map((u, n) => {
+          const done = !!answers[u.id]?.trim();
+          const flagged = flags.includes(u.id);
+          return (
+            <button
+              type="button"
+              key={u.id}
+              aria-current={n === index ? "step" : undefined}
+              className="secondary"
+              data-done={done}
+              onClick={() => go(n)}
+              aria-label={`${t("Question", "پرسش")} ${n + 1}, ${done ? t("Answered", "پاسخ داده شده") : t("Unanswered", "بدون پاسخ")}${flagged ? t(", flagged", "، نشانه‌دار") : ""}`}
+            >
+              {n + 1}
+              {flagged ? (
+                <Bookmark size={13} aria-hidden />
+              ) : done ? (
+                <Check size={14} aria-hidden />
+              ) : null}
+            </button>
+          );
+        })}
+      </nav>
+    );
+  }
+  function control(u: Unit) {
+    const number = units.indexOf(u) + 1;
+    const value = answers[u.id] ?? "";
+    const { response: r } = u;
+    const words = value
+      .split(/\s+/)
+      .filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    const over = r.max_words && words > r.max_words;
+    return (
+      <fieldset
+        key={u.id}
+        data-number={number}
+        tabIndex={-1}
+        disabled={locked}
+        data-active={u.id === active.id}
+        onFocus={() => setIndex(number - 1)}
+      >
+        <legend>
+          {number}.{" "}
+          {u.family === "TABLE_COMPLETION" ? u.prompt.split("|")[1] : u.prompt}
+        </legend>
+        {r.expression && <q>{r.expression.text}</q>}
+        {r.max_words ? (
+          <label>
+            {fr
+              ? `Réponse tirée du texte · ${r.max_words} mots maximum`
+              : `From the passage · up to ${r.max_words} words`}
+            <input
+              type="text"
+              maxLength={300}
+              autoComplete="off"
+              spellCheck={false}
+              value={value}
+              onChange={(e) => update(u.id, e.target.value, false)}
+            />
+          </label>
+        ) : r.options ? (
+          <div className="answer-field">
+            {r.options.map((o) => (
+              <label key={o.id} className="diagnostic-choice">
+                <input
+                  type="radio"
+                  name={u.id}
+                  checked={value === o.id}
+                  value={o.id}
+                  onChange={() => update(u.id, o.id, true)}
+                />
+                {o.text}
+              </label>
+            ))}
+            {value && (
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => update(u.id, "", true)}
+              >
+                {fr ? "Effacer" : "Clear answer"}
+              </button>
+            )}
+          </div>
+        ) : (
+          <label>
+            {r.paragraph_id
+              ? (fr ? "Paragraphe " : "Paragraph ") +
+                String.fromCharCode(
+                  65 +
+                    passage.paragraphs.findIndex(
+                      (p) => p.id === r.paragraph_id,
+                    ),
+                )
+              : fr
+                ? "Réponse"
+                : "Answer"}
+            <select
+              value={value}
+              onChange={(e) => update(u.id, e.target.value, true)}
+            >
+              <option value="">{fr ? "Choisir" : "Select"}</option>
+              {group?.options.map((o) => (
+                <option
+                  key={o.id}
+                  value={o.id}
+                  disabled={
+                    !group.reuse_headings &&
+                    members.some((m) => m.id !== u.id && answers[m.id] === o.id)
+                  }
+                >
+                  {o.text}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {over && (
+          <span role="alert">
+            {fr
+              ? "Limite dépassée : aucun point."
+              : "Over the word limit: no credit."}
+          </span>
+        )}
+      </fieldset>
+    );
+  }
+  return (
+    <section
+      className="timed-reading diagnostic-task"
+      data-skill="reading"
+      data-pane={passageMode ? "text" : "questions"}
+    >
+      <header className="reading-clock">
+        <strong>
+          {t(
+            `Question ${index + 1} of ${units.length}`,
+            `پرسش ${index + 1} از ${units.length}`,
+          )}
+        </strong>
+        <span role="status">{messages[status]}</span>
+        {(status === "offline" || status === "conflict") && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => void refresh(status === "conflict")}
+          >
+            {status === "conflict"
+              ? t("Reload saved answers", "بارگیری پاسخ‌ها")
+              : t("Retry", "تلاش مجدد")}
+          </button>
+        )}
+        <strong role="timer" dir="ltr" data-low={seconds <= 60}>
+          {String(Math.floor(seconds / 60)).padStart(2, "0")}:
+          {String(seconds % 60).padStart(2, "0")}
+        </strong>
+        <span className="screen-reader" aria-live="polite">
+          {seconds <= 60
+            ? t("One minute or less remaining", "یک دقیقه یا کمتر باقی مانده")
+            : seconds <= 300
+              ? t(
+                  "Five minutes or less remaining",
+                  "پنج دقیقه یا کمتر باقی مانده",
+                )
+              : ""}
+        </span>
+      </header>
+      <div className="reading-tools">
+        {passages.map((p, n) => (
+          <button
+            type="button"
+            className="secondary"
+            key={p.id}
+            aria-current={passage.id === p.id ? "step" : undefined}
+            onClick={() => {
+              go(units.findIndex((u) => u.passage_id === p.id));
+              setPassageMode(true);
+            }}
+          >
+            {t("Passage", "متن")} {n + 1}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="secondary pane-toggle"
+          onClick={() => {
+            void flush();
+            setPassageMode(!passageMode);
+          }}
+        >
+          {passageMode
+            ? t("Questions", "پرسش‌ها")
+            : t("View passage", "نمایش متن")}
+        </button>
+      </div>
+      <div className="reading-spread" dir="ltr" lang={language}>
+        {passages.map((p) => (
+          <article
+            className="task-passage"
+            hidden={p.id !== passage.id}
+            tabIndex={0}
+            key={p.id}
+            aria-label={p.title}
+          >
+            <h3>{p.title}</h3>
+            {p.paragraphs.map((para, i) => (
+              <p key={para.id}>
+                <strong>{String.fromCharCode(65 + i)} </strong>
+                {para.text}
+              </p>
+            ))}
+          </article>
+        ))}
+        <div className="reading-questions" ref={panel}>
+          {group && (
+            <>
+              <p>
+                <strong>{group.instructions}</strong>
+              </p>
+              {!!group.options.length && (
+                <p>
+                  {group.reuse_headings
+                    ? fr
+                      ? "Réutilisation possible."
+                      : "Options may be reused."
+                    : fr
+                      ? "Une seule utilisation par option."
+                      : "Use each option only once."}
+                </p>
+              )}
+            </>
+          )}
+          {active.family === "TABLE_COMPLETION" ? (
+            <table>
+              <thead>
+                <tr>
+                  {group?.headers?.map((h, i) => (
+                    <th key={i} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {members.map((u) => (
+                  <tr key={u.id}>
+                    <th scope="row">{u.prompt.split("|")[0]}</th>
+                    <td>{control(u)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            members.map((u, i) => (
+              <div key={u.id}>
+                {i > 0 && active.family === "FLOWCHART_COMPLETION" && (
+                  <span aria-hidden>↓</span>
+                )}
+                {control(u)}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+      <footer>
+        {navigator()}
+        <div className="reading-tools">
+          <QuestionNavigation
+            index={index}
+            total={units.length}
+            go={go}
+            locale={locale}
+          />
+          <button
+            type="button"
+            className="secondary"
+            aria-pressed={flags.includes(active.id)}
+            disabled={locked}
+            onClick={() => update(active.id, "", true, true)}
+          >
+            <Bookmark size={16} aria-hidden />
+            {flags.includes(active.id)
+              ? t("Unflag", "حذف نشان")
+              : t("Flag", "نشانه‌گذاری")}
+          </button>
+          <button
+            type="button"
+            disabled={locked}
+            onClick={() => {
+              void flush();
+              setReview(true);
+            }}
+          >
+            {t("Review and submit", "بازبینی و ثبت")}
+          </button>
+        </div>
+      </footer>
+      {review && !locked && (
+        <ConfirmDialog
+          title={t("Submit this stage?", "این مرحله ثبت شود؟")}
+          onCancel={() => setReview(false)}
+        >
+          <p>
+            {t(
+              `${unanswered} unanswered · ${flags.length} flagged`,
+              `${unanswered} بدون پاسخ · ${flags.length} نشانه‌دار`,
+            )}
+          </p>
+          {navigator()}
+          <p>
+            {t(
+              "Unanswered questions will be skipped. You cannot edit answers after submission.",
+              "پرسش‌های بی‌پاسخ رد می‌شوند. پس از ثبت نمی‌توانید پاسخ‌ها را تغییر دهید.",
+            )}
+          </p>
+          <div className="profile-actions">
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => setReview(false)}
+            >
+              {t("Keep working", "ادامه")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setReview(false);
+                void submit();
+              }}
+            >
+              {t("Submit stage", "ثبت مرحله")}
+            </button>
+          </div>
+        </ConfirmDialog>
+      )}
+    </section>
+  );
+}

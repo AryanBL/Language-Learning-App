@@ -64,7 +64,13 @@ def replenish(db, languages, blueprints, screening, per_band, limit, *, waiting_
 
         def priority(item):
             latest = last.get((item["language"], item["blueprint"]))
-            return not item["waiting"], item["compatible"], latest is not None, latest
+            return (
+                not item["waiting"],
+                item["compatible"],
+                latest is not None,
+                item["blueprint"] != "screening" if latest is None else False,
+                latest,
+            )
 
         pending.sort(key=priority)
         while pending and limit > 0:

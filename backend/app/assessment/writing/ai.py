@@ -11,7 +11,7 @@ from time import monotonic, sleep
 import httpx
 from jsonschema.exceptions import ValidationError
 
-from app.assessment import provider
+from app.assessment import llm_log, provider
 from app.assessment.writing import validation
 from app.assessment.writing.skill import Bundle, SkillError, digest
 from app.assessment.writing.text_ai import transport
@@ -280,7 +280,10 @@ def record_attempt(settings, audit, operation, provenance, attempt, reply, statu
         LOG.info("Writing AI usage operation=%s attempt=%s %s", operation, attempt + 1, fields)
 
 
+@llm_log.workflow("writing")
 def run(skill, config, operation, projection, data, check, *, fixture=None):
+    llm_log.bind(operation=operation)
+    llm_log.event("started")
     settings = get_settings()
     legacy = config.get("snapshot_version", 1) == 1
     provider_name = selected_provider(config, operation)
@@ -410,6 +413,7 @@ def run(skill, config, operation, projection, data, check, *, fixture=None):
     if pinned and pinned.model != config["operations"][operation]["model"]:
         provenance["retired_model"] = config["operations"][operation]["model"]
     for attempt in range(limit):
+        llm_log.bind(attempt=attempt+1)
         remaining = deadline if legacy else deadline - (monotonic() - started)
         if remaining <= 0:
             break
@@ -440,6 +444,8 @@ def run(skill, config, operation, projection, data, check, *, fixture=None):
                 wire_schema,
                 config["model_settings"] if legacy else None,
             )
+        if provider_name == "fixture":
+            llm_log.event("fixture", payload={"input":data, "output":reply.value})
         provenance.pop("validation_rule", None)
         error = reply.error
         if error is None:
@@ -485,13 +491,16 @@ def run(skill, config, operation, projection, data, check, *, fixture=None):
             ]
         provenance["latency_ms"] = round((monotonic() - started) * 1000)
         record_attempt(settings, audit, operation, provenance, attempt, reply, error or "accepted")
+        llm_log.event("validation", failed=bool(error), error=error,
+                      payload={"rule":provenance.get("validation_rule"), "output":reply.value})
         if error is None:
             return Result(reply.value, provenance)
         if error == "rate_limit" and not legacy and attempt + 1 < limit:
             delay = reply.retry_after if reply.retry_after is not None else 5 * (2**attempt)
             if delay + 1 >= deadline - (monotonic() - started):
                 break
-            sleep(max(delay, 1))
+            with llm_log.phase("retry_wait", seconds=max(delay, 1)):
+                sleep(max(delay, 1))
             continue
         if error not in RETRYABLE:
             break

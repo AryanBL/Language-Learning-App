@@ -395,7 +395,9 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     configure,
     caplog,
     mode,
+    tmp_path,
 ):
+    configure(DIAGNOSTIC_LLM_LOG="full", DIAGNOSTIC_LLM_LOG_DIR=tmp_path)
     configure(WRITING_GENERATION_OUTPUT_MODE=mode, WRITING_GENERATION_MAX_ATTEMPTS=2)
     skill = bundle()
     snapshot = ai.snapshot(skill)
@@ -440,6 +442,12 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     assert result.provenance["output_mode"] == mode
     assert "privacy_marker" not in caplog.text
     assert "synthetic-key-one" not in json.dumps(result.provenance)
+    raw_log = (tmp_path / "writing/calls.jsonl").read_text()
+    assert "synthetic-key-one" not in raw_log and "privacy_marker" in raw_log
+    assert "privacy_marker" not in (tmp_path / "errors.jsonl").read_text()
+    events = [json.loads(line) for line in raw_log.splitlines()]
+    assert [e["failed"] for e in events if e["event"] == "validation"] == [True, False]
+    assert [e["payload"]["messages"] for e in events if e["event"] == "request"] == messages
 
 
 def test_rate_limit_respects_retry_after_without_exceeding_budget(monkeypatch, configure):

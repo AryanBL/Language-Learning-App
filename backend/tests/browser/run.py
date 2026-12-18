@@ -104,6 +104,8 @@ def seed_reading(db):
                 "SHORT_ANSWER",
                 "REFERENCE_IDENTIFICATION",
             ]
+            allocation[0].competencies = ["R01","R02","R02","R06"]
+            allocation[1].competencies = ["R05","R02","R02","R04"]
         return allocation
 
     with patch.object(bank, "select_allocations", choose):
@@ -142,7 +144,13 @@ def run(workdir, scripts, writing):
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
         "AI_DEFAULT_PROVIDER": "fixture",
+        # Local live routes can set thinking toggles unsupported by fixtures.
+        # Empty strings fall through to .env; whitespace resolves to None.
+        "READING_GENERATION_THINKING": " ",
+        "READING_REVIEW_THINKING": " ",
+        "READING_REFINEMENT_THINKING": " ",
         "AUDIO_PROVIDER": "fixture",
+        "READING_DIAGNOSTIC_V3_ENABLED": "true" if scripts=="reading_v3.cjs" else "false",
         "READING_DIAGNOSTIC_V2_ENABLED": "true"
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",
@@ -179,6 +187,14 @@ def run(workdir, scripts, writing):
                     )
                 if os.getenv("BROWSER_READING_V2") == "1":
                     seed_reading(db)
+                if scripts=="reading_v3.cjs":
+                    from app.assessment.reading import bank
+                    with patch.dict(os.environ,env):
+                        get_settings.cache_clear()
+                        for band in ("screening","A2","A2","A2"):
+                            result=bank.generate(db,"fr",band,bank.ConfiguredContent())
+                            assert result.module_id,result.reasons
+                    get_settings.cache_clear()
             processes.append(
                 subprocess.Popen(
                     [sys.executable, __file__, "serve"], env=env, start_new_session=True

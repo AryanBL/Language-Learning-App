@@ -225,7 +225,9 @@ def finalize(db, diagnostic):
 
 
 def attempt_rubric(skill):
-    if skill == "reading" and get_settings().reading_diagnostic_v2_enabled:
+    if skill == "reading" and (
+        get_settings().reading_diagnostic_v2_enabled or get_settings().reading_diagnostic_v3_enabled
+    ):
         return RUBRIC
     return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
 

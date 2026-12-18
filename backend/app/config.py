@@ -96,6 +96,10 @@ class Settings(BaseSettings):
     ai_log_usage: bool = True
     ai_log_cost: bool = True
     ai_log_request_metadata: bool = True
+    diagnostic_llm_log: Literal["off", "metadata", "full"] = "off"
+    diagnostic_llm_log_dir: str = "logs/diagnostics"
+    diagnostic_llm_log_bytes: int = Field(default=25_000_000, ge=1024)
+    diagnostic_llm_log_backups: int = Field(default=4, ge=1, le=50)
     openai_api_key: SecretStr | None = None
     openai_model: str = ""
     deepseek_api_key: SecretStr | None = None
@@ -132,6 +136,8 @@ class Settings(BaseSettings):
     writing_max_attempts_per_operation: int = Field(default=2, ge=1, le=3)
 
     reading_diagnostic_v2_enabled: bool = False
+    reading_diagnostic_v3_enabled: bool = False
+    reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
     reading_generation_provider: OptionalProvider = None
     reading_generation_model: str = ""

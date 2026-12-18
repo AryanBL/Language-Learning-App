@@ -5,6 +5,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import type { Interface, Language } from "@/lib/profiles";
+import { ReadingReady, ReadingWorkspace, type TimedSession } from "./reading/ReadingWorkspace";
 
 type Option = { id: string; text: string };
 type Unit = { id: string; passage_id: string; prompt: string } & (
@@ -21,6 +22,8 @@ type Module = {
 };
 
 type Evidence = {
+  passage_totals?: number[];
+  outcomes?: Record<string,number>;
   stage: number;
   band: string | null;
   passage_bands: string[];
@@ -42,9 +45,11 @@ type Result = {
   fixture: boolean;
 };
 
-export type ReadingView = {
+export type ReadingView = Partial<Omit<TimedSession,"module"|"delivery_id">> & {
+  version?: number;
+  submission_reason?: string;
   stage: number;
-  state: "ready_to_assign" | "in_progress" | "technically_missing" |
+  state: "ready_to_assign" | "ready_to_start" | "evaluating" | "in_progress" | "technically_missing" |
     "configuration_unavailable" | "complete" | "archived";
   completed_units: number;
   max_units: number;
@@ -63,6 +68,7 @@ const competency: Record<string, [string, string]> = {
 };
 
 const reasons: Record<string, [string, string]> = {
+  timeout_insufficient: ["Time ran out before enough evidence was collected.", "زمان پیش از جمع‌آوری شواهد کافی تمام شد."],
   same_band_conflict: ["Results at the same band conflict.", "نتایج در یک سطح ناسازگارند."],
   higher_supported_lower_weak: ["Results at lower and higher bands conflict.", "نتایج سطح‌های پایین‌تر و بالاتر ناسازگارند."],
   screening_conflict: ["Later stages did not resolve inconsistent screening results.", "مراحل بعدی ناسازگاری غربالگری را برطرف نکردند."],
@@ -91,10 +97,11 @@ function ReadingReport({ result, locale }: { result: Result; locale: Interface }
       <li key={reason}>{reasons[reason]?.[fa ? 1 : 0] ?? reason}</li>)}</ul>}
     {result.modules.map(module => <details className="evidence" key={module.stage}>
       <summary>{l("Stage", "مرحله")} {module.stage} · <bdi>{module.band ??
-        l("Screening", "غربالگری")}</bdi> · <bdi>{module.total_correct}/8</bdi></summary>
+        l("Screening", "غربالگری")}</bdi> · <bdi>{module.total_correct}/{module.passage_totals?.reduce((a,b)=>a+b,0) ?? 8}</bdi></summary>
+      {module.outcomes && <p>{l("Skipped","رد شده")}: {module.outcomes.learner_skipped ?? 0} · {l("Unanswered at timeout","بی‌پاسخ در پایان زمان")}: {module.outcomes.timeout_unanswered ?? 0} · {l("Invalid answers","پاسخ‌های نامعتبر")}: {module.outcomes.invalid_answer ?? 0}</p>}
       <dl className="profile-details">
         <div><dt>{l("Passage scores", "امتیاز متن‌ها")}</dt><dd>{module.passage_scores.map((score, i) =>
-          <bdi key={i}>{i > 0 && " · "}{module.passage_bands[i]} {score}/4</bdi>)}</dd></div>
+          <bdi key={i}>{i > 0 && " · "}{module.passage_bands[i]} {score}/{module.passage_totals?.[i] ?? 4}</bdi>)}</dd></div>
         <div><dt>{l("Competencies sampled", "مهارت‌های ارزیابی‌شده")}</dt><dd>{names(module.competencies_sampled)}</dd></div>
         <div><dt>{l("Competencies with correct responses", "مهارت‌های دارای پاسخ درست")}</dt><dd>{names(module.competencies_correct) || "—"}</dd></div>
         {module.band && <>
@@ -285,6 +292,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     return () => window.clearTimeout(timer);
   }, [waiting, busy, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
 
+  useEffect(()=>{
+    if(reading.state!=="evaluating") return;
+    const timer=window.setInterval(()=>void send("",undefined,false),2500);
+    return ()=>window.clearInterval(timer);
+  },[reading.state,send]);
+
   if (reading.result) return <ReadingReport result={reading.result} locale={locale}/>;
   if (reading.state === "complete") return <Notice tone="success">{l(
     "Reading completed. Your evidence will be available when the diagnostic is complete.",
@@ -293,11 +306,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
   return <div className="reading-module" aria-busy={busy}>
     <h3 ref={focus} tabIndex={-1}>{l("Reading stage", "مرحلهٔ خواندن")} {reading.stage}
       {reading.stage === 4 && " · " + l("Confirmation", "تأیید")}</h3>
-    <div className="task-progress">
+    {reading.version!==3 && <div className="task-progress">
       <span>{l("Responses completed", "پاسخ‌های ثبت‌شده")} <bdi>{reading.completed_units}</bdi></span>
       <progress aria-label={l("Submitted responses", "پاسخ‌های ثبت‌شده")}
         value={reading.completed_units} max={reading.stage === 4 ? reading.max_units : 24}/>
-    </div>
+    </div>}
+    {reading.submission_reason==="timeout" && <Notice tone="success">{l("Time expired. Your saved answers were submitted.","زمان تمام شد. پاسخ‌های ذخیره‌شده ثبت شدند.")}</Notice>}
     {busy && !archiving && !waiting && <Skeleton mode={reading.module ? "review" : "prepare"}
       label={reading.module ? l("Checking your reading stage…", "داریم این مرحله رو بررسی می‌کنیم…")
         : l("Loading your passages…", "داریم متن‌ها رو می‌گیریم…")} />}
@@ -316,6 +330,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
       reading.state === "configuration_unavailable" ? <Notice tone="error">{l(
         "The assessment configuration for this attempt is unavailable. Archive the assessment to start again.",
         "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی رو بایگانی کن.")}</Notice> :
+      reading.state==="evaluating" ? <p role="status">{l("Answers locked. Evaluating…","پاسخ‌ها ثبت شدند. در حال ارزیابی…")}</p> :
+      reading.state==="ready_to_start" ? <ReadingReady locale={locale} reading={reading} busy={busy}
+        start={()=>void send(`/reading/stages/${reading.stage}/start`,{delivery_id:reading.delivery_id,confirmed:true})}/> :
+      reading.version===3 && reading.module && reading.delivery_id ?
+        <ReadingWorkspace key={reading.delivery_id} locale={locale} path={path}
+          session={reading as unknown as TimedSession} onChange={onChange}/> :
       reading.module && reading.delivery_id ?
         <PassageStage key={reading.delivery_id} module={reading.module} delivery={reading.delivery_id} locale={locale}
           busy={busy} onSubmit={drafts => send("/reading/stages/" + reading.stage + "/submit", {

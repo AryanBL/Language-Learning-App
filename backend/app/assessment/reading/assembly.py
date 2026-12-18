@@ -6,7 +6,6 @@ from hashlib import sha256
 from typing import Any
 
 from app.assessment.reading.contracts import (
-    CONTRACT_VERSION,
     Candidate,
     Evidence,
     Review,
@@ -30,6 +29,10 @@ from app.assessment.reading.text import ReadingError, normalization, word_count
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
+from . import draft_contracts_v2 as timed
+from .allocation import expand_slots
+from .contracts import MATCHING
+
 TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
     "fr": {"TRUE": "Vrai", "FALSE": "Faux", "NOT_GIVEN": "Non indiqué"},
@@ -37,7 +40,7 @@ TFNG_LABELS = {
 
 
 def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[dict]:
-    return [
+    slots = [
         {
             "slot": f"passage-{letter}",
             "band": spec.band,
@@ -54,6 +57,7 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
         }
         for letter, spec, allocation in zip("ab", ctx.blueprint.specs, allocations, strict=True)
     ]
+    return expand_slots(slots, ctx.blueprint) if ctx.blueprint_version == "2.0.0" else slots
 
 
 def failure(code, *, stage="reference_resolution"):
@@ -98,10 +102,32 @@ class PassageRefs:
     paragraphs: dict[str, dict]
     groups: dict[str, dict] = field(default_factory=dict)
     headings: dict[str, dict[str, dict]] = field(default_factory=dict)
+    timed: bool = False
 
     def span(self, excerpt: Excerpt, span_id: str) -> dict:
         paragraph = lookup(self.paragraphs, excerpt.paragraph)
-        start, end = exact_offset(paragraph["text"], excerpt.text)
+        if self.timed and word_count(excerpt.text) >= 4 and excerpt.text not in paragraph["text"]:
+            # A verbatim sentence can uniquely identify its source even if the
+            # model miscounted paragraph letters. Never guess or edit the quote.
+            matches = [p for p in self.paragraphs.values() if excerpt.text in p["text"]]
+            if len(matches) == 1:
+                paragraph = matches[0]
+        text = paragraph["text"]
+        try:
+            start, end = exact_offset(text, excerpt.text)
+        except DraftFailure as exc:
+            if not self.timed or str(exc) != "excerpt_not_found":
+                raise
+            # A reviewer may quote an option using its display capitalization
+            # while the passage has it mid-sentence. Accept only one exact,
+            # whole-word match and store the passage's own casing.
+            found = list(
+                re.finditer(rf"(?<!\w){re.escape(excerpt.text)}(?!\w)", text, re.IGNORECASE)
+            )
+            if len(found) != 1:
+                raise
+            start, end = found[0].span()
+            excerpt = Excerpt(paragraph=excerpt.paragraph, text=text[start:end])
         return {
             "id": span_id,
             "passage_id": self.public["id"],
@@ -165,14 +191,22 @@ class Assembly:
                 "competency": public["competency"],
                 "passage": next(ref for ref, row in self.passages.items() if row is passage),
             }
+            if "task_id" in public:
+                unit["group"] = next(
+                    ref for ref, g in passage.groups.items() if g["id"] == public["task_id"]
+                )
             if "group_id" in response:
                 unit["group"] = next(
                     ref
                     for ref, group in passage.groups.items()
                     if group["id"] == response["group_id"]
                 )
-                unit["paragraph"] = self._paragraph_ref(passage, response["paragraph_id"])
-            elif "options" in response and public["family"] != "TRUE_FALSE_NOT_GIVEN":
+                if "paragraph_id" in response:
+                    unit["paragraph"] = self._paragraph_ref(passage, response["paragraph_id"])
+            elif "options" in response and public["family"] not in (
+                "TRUE_FALSE_NOT_GIVEN",
+                "YES_NO_NOT_GIVEN",
+            ):
                 unit["options"] = [
                     {"ref": ref, "text": item["text"]} for ref, item in question.options.items()
                 ]
@@ -185,6 +219,16 @@ class Assembly:
             if "max_words" in response:
                 unit["max_words"] = response["max_words"]
             questions.append(unit)
+        if self.candidate.contract_version == "2.0.0":
+            for row in passages:
+                row["groups"] = row.pop("heading_groups")
+                for group in row["groups"]:
+                    source = self.passages[row["slot"]].groups[group["ref"]]
+                    group.update(
+                        options=group.pop("headings"),
+                        instructions=source["instructions"],
+                        headers=source["headers"],
+                    )
         return {"passages": passages, "questions": questions}
 
     @staticmethod
@@ -243,10 +287,14 @@ def _build_passage(draft, slot, ordinal, namespace, previous):
         },
         previous.public if previous else None,
     )
-    refs = PassageRefs(passage, paragraphs)
-    for label, group in indexed(draft.heading_groups, "ref").items():
+    v3 = isinstance(draft, timed.PassageDraft)
+    refs = PassageRefs(passage, paragraphs, timed=v3)
+    groups = indexed(draft.groups if v3 else draft.heading_groups, "ref")
+    if v3 and groups.keys() != {g["ref"] for g in slot["groups"]}:
+        raise failure("group_coverage")
+    for label, group in groups.items():
         headings = _options(
-            group.headings,
+            group.options if v3 else group.headings,
             namespace,
             f"{ref}:{label}",
             previous.headings.get(label, {}) if previous else {},
@@ -257,6 +305,7 @@ def _build_passage(draft, slot, ordinal, namespace, previous):
                 "id": identifier(namespace, "group", ref, label),
                 "passage_id": passage["id"],
                 "reuse_headings": group.reuse,
+                **({"instructions": group.instructions, "headers": group.headers} if v3 else {}),
                 "options": list(headings.values()),
             },
             previous.groups.get(label) if previous else None,
@@ -264,7 +313,36 @@ def _build_passage(draft, slot, ordinal, namespace, previous):
     return refs
 
 
-def _evidence(draft: TextEvidence | AbsenceEvidence, passage, namespace, label):
+def _citation_parts(excerpt, passage):
+    """Resolve an abbreviated quote only if each part is exact and in order."""
+    if not passage.timed or not re.search(r"\.{3}|…", excerpt.text):
+        return [excerpt]
+    source = lookup(passage.paragraphs, excerpt.paragraph)["text"]
+    if excerpt.text in source:
+        return [excerpt]
+    end = 0
+    result = []
+    # A leading/trailing omission marker is not itself a citation.
+    fragments = re.split(r"\.{3}|…", excerpt.text)
+    if not fragments[0].strip():
+        fragments.pop(0)
+    if fragments and not fragments[-1].strip():
+        fragments.pop()
+    if not fragments:
+        raise failure("excerpt_not_found")
+    for part in fragments:
+        part = part.strip()
+        if word_count(part) < 3:
+            raise failure("excerpt_not_found")
+        start, stop = exact_offset(source, part)
+        if start < end:
+            raise failure("excerpt_not_found")
+        result.append(Excerpt(paragraph=excerpt.paragraph, text=part))
+        end = stop
+    return result
+
+
+def _evidence(draft: TextEvidence | AbsenceEvidence, passage, namespace, label, *, expression=None):
     if isinstance(draft, AbsenceEvidence):
         return {
             "anchors": [
@@ -277,10 +355,15 @@ def _evidence(draft: TextEvidence | AbsenceEvidence, passage, namespace, label):
             "support_absent": draft.support_absent,
             "contradiction_absent": draft.contradiction_absent,
         }
+    quotes = [part for anchor in draft.anchors for part in _citation_parts(anchor, passage)]
     return _positive(
         [
-            passage.span(excerpt, identifier(namespace, "span", label, str(i)))
-            for i, excerpt in enumerate(draft.anchors)
+            dict(expression)
+            if expression
+            and excerpt.text == expression["text"]
+            and lookup(passage.paragraphs, excerpt.paragraph)["id"] == expression["paragraph_id"]
+            else passage.span(excerpt, identifier(namespace, "span", label, str(i)))
+            for i, excerpt in enumerate(quotes)
         ]
     )
 
@@ -294,45 +377,106 @@ def _positive(anchors):
     }
 
 
-def _reference_expression(draft, passage, namespace, slot, old):
-    expression = passage.span(draft.expression, identifier(namespace, "expression", slot))
-    return retained_id(expression, old.public["response"]["expression"] if old else None)
+def _reference_expression(draft, passage, namespace, slot, old, language):
+    span_id = identifier(namespace, "expression", slot)
+    previous = old.public["response"]["expression"] if old else None
+    if passage.timed:
+        paragraph = lookup(passage.paragraphs, draft.expression.paragraph)
+        source = paragraph["text"]
+        occurrences = re.findall(
+            rf"(?<!\w){re.escape(draft.expression.text)}(?!\w)", source, re.IGNORECASE
+        )
+        if len(occurrences) != 1:
+            # The English authoring contract targets the start of sentence two.
+            # Only resolve repetitions when we can name that position publicly.
+            match = re.match(r"^[^.!?]+[.!?]\s+(It)\b", source)
+            if language == "en" and match and draft.expression.text == "It":
+                expression = {
+                    "id": span_id,
+                    "passage_id": passage.public["id"],
+                    "paragraph_id": paragraph["id"],
+                    "start": match.start(1),
+                    "end": match.end(1),
+                    "text": match.group(1),
+                }
+                prompt = (
+                    f"In paragraph {draft.expression.paragraph.upper()}, what does “It” "
+                    "at the start of the second sentence refer to?"
+                )
+                return retained_id(expression, previous), prompt
+            raise failure("reference_context")
+    return retained_id(passage.span(draft.expression, span_id), previous), draft.prompt
 
 
 def _build_question(draft, slot, passage, passage_spec, namespace, language, old):
     ref = draft.slot
+    prompt = draft.prompt
     options: dict[str, dict] = {}
     rules = None
-    if isinstance(draft, DraftTFNG):
+    if isinstance(draft, DraftTFNG | timed.WriterClaim):
         answer: str | list[str] = draft.judgment.answer
-        options = {
-            code: {"id": code, "text": title} for code, title in TFNG_LABELS[language].items()
-        }
+        labels = TFNG_LABELS[language]
+        if isinstance(draft, timed.WriterClaim):
+            labels = (
+                {"YES": "Yes", "NO": "No", "NOT_GIVEN": "Not given"}
+                if language == "en"
+                else {"YES": "Oui", "NO": "Non", "NOT_GIVEN": "Non indiqué"}
+            )
+        options = {code: {"id": code, "text": title} for code, title in labels.items()}
         response: dict = {"options": list(options.values())}
         evidence = _evidence(draft.judgment.evidence, passage, namespace, ref)
-    elif isinstance(draft, DraftExtractive):
+    elif isinstance(draft, DraftExtractive | timed.Gap):
         # Freeze keys using the same declared rules as learner and reviewer responses.
         answer = [normalization(value, draft.normalization) for value in draft.answer]
         response = {"max_words": passage_spec.extractive_max_words[draft.family]}
         rules = draft.normalization.model_dump()
         evidence = _evidence(draft.evidence, passage, namespace, ref)
-    elif isinstance(draft, DraftMatching):
+    elif isinstance(draft, DraftMatching | timed.Match):
+        if "group" in slot and draft.group != slot["group"]:
+            raise failure("allocation")
+        if passage.timed and language == "en":
+            # Some providers append the wire identifier to the learner's prompt.
+            prompt = re.sub(rf"\s*\(Group {re.escape(draft.group)}\)$", "", prompt)
         options = lookup(passage.headings, draft.group)
         answer = lookup(options, draft.answer)["id"]
         response = {
             "group_id": lookup(passage.groups, draft.group)["id"],
-            "paragraph_id": lookup(passage.paragraphs, draft.paragraph)["id"],
         }
+        if isinstance(draft, DraftMatching):
+            response["paragraph_id"] = lookup(passage.paragraphs, draft.paragraph)["id"]
+        if draft.family == "MATCHING_INFORMATION":
+            if list(options) != list(passage.paragraphs) or not any(
+                a.paragraph == draft.answer for a in draft.evidence.anchors
+            ):
+                raise failure("paragraph_choice")
+            for label, option in options.items():
+                letter = label.upper()
+                if option["text"] not in (
+                    label,
+                    letter,
+                    f"Paragraph {letter}",
+                    f"Paragraphe {letter}",
+                ):
+                    raise failure("paragraph_choice")
+                option["text"] = letter
         evidence = _evidence(draft.evidence, passage, namespace, ref)
+        if draft.family == "MATCHING_INFORMATION" and not any(
+            a["paragraph_id"] == passage.paragraphs[draft.answer]["id"] for a in evidence["anchors"]
+        ):
+            raise failure("paragraph_evidence_mismatch")
     else:
         options = _options(draft.options, namespace, ref, old.options if old else {})
         selected = lookup(options, draft.answer)
         answer = selected["id"]
         response = {"options": list(options.values())}
         if isinstance(draft, DraftReference):
-            expression = _reference_expression(draft, passage, namespace, ref, old)
+            expression, prompt = _reference_expression(
+                draft, passage, namespace, ref, old, language
+            )
             referent = passage.span(draft.referent, answer)
-            if selected["text"] != referent["text"]:
+            if selected["text"] != referent["text"] and (
+                not passage.timed or selected["text"].casefold() != referent["text"].casefold()
+            ):
                 raise failure("reference_target")
             response["expression"] = expression
             evidence = _positive(
@@ -353,8 +497,9 @@ def _build_question(draft, slot, passage, passage_spec, namespace, language, old
             "passage_id": passage.public["id"],
             "target_band": passage.public["target_band"],
             "family": draft.family,
+            **({"task_id": lookup(passage.groups, slot["group"])["id"]} if "group" in slot else {}),
             "competency": slot["competency"],
-            "prompt": draft.prompt,
+            "prompt": prompt,
             "response": response,
         },
         old.public if old else None,
@@ -447,7 +592,7 @@ def assemble(
             "candidate_id": candidate_id,
             "skill_version": ctx.skill_version,
             "contract_id": "reading-module-candidate",
-            "contract_version": CONTRACT_VERSION,
+            "contract_version": ctx.blueprint_version,
             "public": {
                 "language": ctx.language,
                 "target_band": ctx.blueprint.target_band,
@@ -467,6 +612,32 @@ def assemble(
 def _review_reference(evidence, question, answer):
     anchors = evidence["anchors"]
     expression = question.public["response"]["expression"]
+    if question.passage.timed:
+        # A reviewer may quote a whole sentence containing both spans. Narrow
+        # only within their exact citations, using their selected public option.
+        spans = []
+        for text, expected in ((expression["text"], expression), (answer["text"], None)):
+            found = {}
+            for anchor in anchors:
+                for match in re.finditer(
+                    rf"(?<!\w){re.escape(text)}(?!\w)", anchor["text"], re.IGNORECASE
+                ):
+                    start = anchor["start"] + match.start()
+                    if expected and (anchor["paragraph_id"], start) != (
+                        expected["paragraph_id"],
+                        expected["start"],
+                    ):
+                        continue
+                    found[anchor["paragraph_id"], start] = {
+                        **anchor,
+                        "start": start,
+                        "end": anchor["start"] + match.end(),
+                        "text": anchor["text"][match.start() : match.end()],
+                    }
+            if len(found) != 1:
+                raise failure("reference_target")
+            spans.append(next(iter(found.values())))
+        anchors[:] = spans
     same_span = expression.keys() - {"id"}
     expressions = [
         anchor for anchor in anchors if all(anchor[key] == expression[key] for key in same_span)
@@ -474,7 +645,12 @@ def _review_reference(evidence, question, answer):
     targets = [
         anchor
         for anchor in anchors
-        if anchor not in expressions and anchor["text"] == answer["text"]
+        if anchor not in expressions
+        and (
+            anchor["text"] == answer["text"]
+            or question.passage.timed
+            and anchor["text"].casefold() == answer["text"].casefold()
+        )
     ]
     if len(expressions) != 1 or len(targets) != 1:
         raise failure("reference_target")
@@ -507,14 +683,26 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
             else:
                 if item.family != question.public["family"]:
                     raise failure("allocation")
-                answer = item.judgment.answer if isinstance(item, ReviewedTFNG) else item.answer
+                answer = (
+                    item.judgment.answer
+                    if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
+                    else item.answer
+                )
                 evidence = _evidence(
-                    item.judgment.evidence if isinstance(item, ReviewedTFNG) else item.evidence,
+                    item.judgment.evidence
+                    if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
+                    else item.evidence,
                     question.passage,
                     assembly.candidate.candidate_id,
                     "review:" + ref,
+                    expression=(
+                        question.public["response"].get("expression")
+                        if question.passage.timed
+                        else None
+                    ),
                 )
-                if item.family in {
+                if item.family in MATCHING | {
+                    "VOCABULARY_IN_CONTEXT",
                     "MULTIPLE_CHOICE",
                     "MATCHING_HEADINGS",
                     "REFERENCE_IDENTIFICATION",
@@ -539,7 +727,7 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
     return Review.model_validate(
         {
             "contract_id": "reading-module-review",
-            "contract_version": CONTRACT_VERSION,
+            "contract_version": assembly.candidate.contract_version,
             "units": reviewed,
             "quality": draft.quality.model_dump(),
             "findings": [
@@ -557,6 +745,12 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
 @traced
 def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
     affected = {defect.entity for defect in defects}
+    # A missing or repeated pronoun cannot be fixed by regenerating a question
+    # bound to that same pronoun. Include only its passage and dependants.
+    contexts = {d.entity for d in defects if d.code == "reference_context"}
+    for passage in slots:
+        if any(q["slot"] in contexts for q in passage["questions"]):
+            affected.add(passage["slot"])
     return {
         ref
         for passage in slots

@@ -8,6 +8,7 @@ from time import monotonic
 import httpx
 from pydantic import ValidationError
 
+from app.assessment import llm_log
 from app.assessment.contracts import (
     LISTENING_WORDS,
     Evaluation,
@@ -67,7 +68,10 @@ def identity():
     return source, redact_model(settings, model)
 
 
+@llm_log.workflow(None)
 def request(op, ctx):
+    llm_log.bind(operation=op, language=ctx.get("language"), band=ctx.get("band"))
+    llm_log.event("started")
     schema = (
         Evaluation
         if op == "evaluate"
@@ -87,6 +91,7 @@ def request(op, ctx):
             from app.assessment.fixtures import simulate
 
             value, usage = simulate(op, ctx), {}
+            llm_log.event("fixture", payload={"input": ctx, "output": value})
         else:
             # The support language is for feedback only. Supplying two languages
             # while generating a task can produce a mixed-language script.
@@ -105,6 +110,7 @@ def request(op, ctx):
         try:
             output, review = checked(value)
         except (ValueError, ProviderError) as exc:
+            llm_log.event("validation", failed=True, error=getattr(exc, "code", "invalid_output"))
             if isinstance(exc, ProviderError) and exc.code != "listening_review_failed":
                 raise
             # A syntactically valid response can still repeat a previous passage
@@ -126,6 +132,7 @@ def request(op, ctx):
             )
             output, review = checked(value)
             usage = {**usage, "rejected_generation": rejected}
+        llm_log.event("validated", payload=output.model_dump())
         return output, model, {**usage, **review}
     except (ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError):
         raise ProviderError("invalid_output") from None
@@ -299,7 +306,8 @@ def writing_completion(
         },
     }
     reply = writing_transport.send(
-        "https://api.openai.com/v1", key, body, httpx.Timeout(20, connect=5), deadline, "openai"
+        "https://api.openai.com/v1", key, body, httpx.Timeout(20, connect=5), deadline, "openai",
+        name=op,
     )
     if reply.error:
         raise ProviderError(
