@@ -73,23 +73,23 @@ python scripts/diagnostics.py --trace TRACE_UUID --call 1
 python scripts/diagnostics.py --log-dir backend/logs/diagnostics --attempts
 ```
 
-Run `python scripts/reading_diagnostics.py` from the repository root with Compose
-already running. It connects to the backend automatically (API on port 8000,
-Mailpit on 8025, database on 6432), registers and verifies a learner, signs in,
-creates a profile, starts a reading attempt and runs `bank.generate()` so the
-readable per-attempt artifacts are written. It prints the trace id and leaves
-the artifacts for inspection. All Compose ports can be overridden with
-`--api-url`, `--mailpit-url` and `--database-url` (or `API_BASE_URL`,
-`MAILPIT_BASE_URL`, `PROFILE_TEST_DATABASE_URL`).
+Run `python scripts/reading_diagnostics.py` from the repository root with
+Compose PostgreSQL already running. It does not sign in or contact the
+frontend/API. It creates a disposable schema, generates a C2 reading module
+with the latest reading skill (`2.1.0`), then saves the accepted passages and
+questions as readable Markdown at
+`backend/logs/diagnostics/c2-reading-output.md`. The file contains public
+learner content only, without the answer key. The database can be overridden
+with `--database-url` (or `PROFILE_TEST_DATABASE_URL`), and the output path
+with `--output`. If the model produces a module that fails validation or
+review, the script retries with a fresh allocation up to three times by
+default (`--attempts N`) and only writes the Markdown for an accepted module.
 
 ```sh
 python scripts/reading_diagnostics.py
-python scripts/reading_diagnostics.py --language fr --blueprint B2
-python scripts/reading_diagnostics.py --skip-generation   # sign in and start an attempt only
+python scripts/reading_diagnostics.py --language fr
+python scripts/reading_diagnostics.py --attempts 5 --output /tmp/c2-reading.md
 ```
-All Compose ports and the expected request origin can be overridden:
-`--api-url`, `--mailpit-url`, `--database-url`, `--origin` (or `API_BASE_URL`,
-`MAILPIT_BASE_URL`, `PROFILE_TEST_DATABASE_URL`, `FRONTEND_ORIGIN`).
 
 ## Offline verification
 

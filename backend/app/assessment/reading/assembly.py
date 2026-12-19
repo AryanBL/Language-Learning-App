@@ -37,7 +37,9 @@ TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
     "fr": {"TRUE": "Vrai", "FALSE": "Faux", "NOT_GIVEN": "Non indiqué"},
 }
-LEADING_ARTICLE = re.compile(r"^(?:a|an|the|le|la|les|un|une|des|l['’]|d['’])\s*", re.IGNORECASE)
+LEADING_ARTICLE = re.compile(
+    r"^(?:(?:a|an|the|le|la|les|un|une|des)\s+|[ld]['’]\s*)", re.IGNORECASE
+)
 
 
 def same_referent(first: str, second: str) -> bool:

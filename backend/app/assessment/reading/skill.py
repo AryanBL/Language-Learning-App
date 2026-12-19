@@ -374,6 +374,28 @@ def _validate_blueprint(blueprint: Blueprint, taxonomy: Taxonomy, identifier, ve
     select_allocations(blueprint)
 
 
+class SkillSources:
+    """Share immutable file contents only while building one configuration snapshot."""
+
+    def __init__(self, skill_version: str | None):
+        root = ROOT / "versions" / LEGACY_SKILL if skill_version == LEGACY_SKILL else ROOT
+        self.root = root.resolve()
+        self.files: dict[str, tuple[str, str]] = {}
+
+    def read(self, name: str) -> tuple[str, str]:
+        if name not in self.files:
+            path = (self.root / name).resolve()
+            require(path.is_relative_to(self.root), "unsafe_path")
+            try:
+                raw = path.read_bytes()
+                content = raw.decode("utf-8").strip()
+            except (OSError, UnicodeError):
+                raise ReadingError("missing_file") from None
+            require(bool(content), "missing_file")
+            self.files[name] = content, sha256(raw).hexdigest()
+        return self.files[name]
+
+
 def load_reading_skill(
     operation: Operation,
     language: Language,
@@ -381,28 +403,17 @@ def load_reading_skill(
     blueprint_version: str,
     *,
     skill_version: str | None = None,
+    sources: SkillSources | None = None,
 ) -> ReadingSkillContext:
     require(operation in OPERATIONS, "operation")
     require(language in LANGUAGES, "language")
     require(blueprint_id in (*BANDS, "screening"), "blueprint")
-    root = ROOT.resolve()
-    if skill_version == LEGACY_SKILL:
-        root = (root / "versions" / LEGACY_SKILL).resolve()
-    assets: dict[str, str] = {}
+    files = sources or SkillSources(skill_version)
     manifest: dict[str, str] = {}
 
     def read(name: str):
-        if name not in assets:
-            path = (root / name).resolve()
-            require(path.is_relative_to(root), "unsafe_path")
-            try:
-                raw = path.read_bytes()
-                assets[name] = raw.decode("utf-8").strip()
-            except (OSError, UnicodeError):
-                raise ReadingError("missing_file") from None
-            require(bool(assets[name]), "missing_file")
-            manifest[name] = sha256(raw).hexdigest()
-        return assets[name]
+        content, manifest[name] = files.read(name)
+        return content
 
     if blueprint_version == "2.0.0":
         from .allocation import timed_blueprint
@@ -530,11 +541,19 @@ def load_reading_skill(
 
 @traced
 def load_blueprint_contexts(
-    language: Language, blueprint_id: str, version: str, *, skill_version: str | None = None
+    language: Language,
+    blueprint_id: str,
+    version: str,
+    *,
+    skill_version: str | None = None,
+    sources: SkillSources | None = None,
 ):
+    sources = sources or SkillSources(skill_version)
     operations: tuple[Operation, ...] = ("generate", "review", "refine")
     contexts = {
-        op: load_reading_skill(op, language, blueprint_id, version, skill_version=skill_version)
+        op: load_reading_skill(
+            op, language, blueprint_id, version, skill_version=skill_version, sources=sources
+        )
         for op in operations
     }
     operation_assets = {*OPERATIONS.values(), *DRAFT_EXAMPLES.values()}

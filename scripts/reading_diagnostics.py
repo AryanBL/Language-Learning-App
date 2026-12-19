@@ -1,60 +1,47 @@
 #!/usr/bin/env python3
-"""End-to-end reading diagnostics through a running Compose backend.
+"""Generate a C2 reading module with the latest reading skill.
 
-Connects to the backend started by ``docker compose`` without any manual
-configuration, registers and verifies a learner, signs in, creates a profile,
-starts a reading attempt and runs reading diagnostics so the readable
-per-attempt artifacts are written. Prints the trace id so the artifacts can be
-inspected with ``scripts/diagnostics.py --attempts``.
-
-Defaults point at Compose's published ports (API 8000, Mailpit 8025, DB 6432)
-and can be overridden with command-line options or environment variables.
+Connects to the Compose PostgreSQL database, creates a disposable schema,
+runs ``bank.generate()`` for the C2 blueprint using reading skill 2.1.0 and
+writes the accepted passages and questions as readable Markdown. No frontend,
+API sign-in or learner profile is required; the configured model provider is
+called directly.
 """
 
 import argparse
-import json
 import os
-import re
 import sys
+import tempfile
 import time
 import uuid
+from string import ascii_lowercase
+from dataclasses import dataclass
 from pathlib import Path
 
-import httpx
 import psycopg
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from psycopg.rows import dict_row
 
-DEFAULT_API_URL = "http://127.0.0.1:8000"
-DEFAULT_MAILPIT_URL = "http://127.0.0.1:8025"
 DEFAULT_DB_URL = "postgresql://language:language_dev_only@127.0.0.1:6432/language"
-DEFAULT_ORIGIN = "http://localhost:3000"
-TOKEN_RE = re.compile(r"token=([A-Za-z0-9_-]{6,})")
+BLUEPRINT = "C2"
+LATEST_SKILL = "2.1.0"
 WAIT_FOR = 60
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
+DEFAULT_OUTPUT = BACKEND / "logs" / "diagnostics" / "c2-reading-output.md"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 # Keep host-run artifacts with the backend logs documented in the guide.
 os.environ.setdefault("DIAGNOSTIC_LLM_LOG_DIR", str(BACKEND / "logs" / "diagnostics"))
 
 
-def env(name, default):
-    return os.environ.get(name) or default
-
-
-def wait_for_url(url, client, label, timeout=WAIT_FOR):
-    deadline = time.monotonic() + timeout
-    last = None
-    while time.monotonic() < deadline:
-        try:
-            response = client.get(url, timeout=3)
-            if response.status_code < 500:
-                return
-        except Exception as exc:  # service not up yet
-            last = exc
-        time.sleep(1)
-    raise SystemExit(f"{label} at {url} did not become ready: {last}")
+@dataclass(frozen=True)
+class GeneratedModule:
+    trace_id: str
+    module_id: str | None
+    reasons: tuple[str, ...]
+    public_module: dict | None
+    skill_version: str | None
 
 
 def wait_for_db(db_url, timeout=WAIT_FOR):
@@ -71,116 +58,27 @@ def wait_for_db(db_url, timeout=WAIT_FOR):
     raise SystemExit(f"Database at {db_url} did not become ready: {last}")
 
 
-def extract_token(mailpit_url, origin, email, timeout=WAIT_FOR):
-    """Poll Mailpit for the verification email and extract the token."""
-    client = httpx.Client(base_url=mailpit_url, timeout=10, headers={"Origin": origin})
-    deadline = time.monotonic() + timeout
-    last = None
-    while time.monotonic() < deadline:
-        try:
-            response = client.get("/api/v1/messages", params={"kind": "to", "query": email}, timeout=5)
-            messages = response.json().get("messages", [])
-            for message in messages:
-                match = TOKEN_RE.search(message.get("Snippet") or "")
-                if not match and message.get("ID"):
-                    detail = client.get(f"/api/v1/message/{message['ID']}", timeout=5).json()
-                    body = detail.get("Text") or detail.get("HTML") or ""
-                    match = TOKEN_RE.search(body)
-                if match:
-                    return match.group(1)
-        except Exception as exc:
-            last = exc
-        time.sleep(1)
-    raise SystemExit(f"Could not find a verification email for {email}: {last}")
+def enforce_latest_skill():
+    """Force the latest reading skill regardless of ambient settings."""
+    os.environ["READING_TIMED_SKILL"] = LATEST_SKILL
+    os.environ["READING_DIAGNOSTIC_V3_ENABLED"] = "true"
 
 
-def sign_in(client, api, mailpit, language, origin):
-    """Register, verify via Mailpit, log in and return an authenticated client."""
-    email = f"reading-diag-{uuid.uuid4().hex}@example.com"
-    password = "ReadingDiagnostics!2026"
-
-    response = client.post(f"{api}/api/auth/register", json={"email": email, "password": password})
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Register failed ({response.status_code}): {response.text}")
-
-    token = extract_token(mailpit, origin, email)
-
-    response = client.post(f"{api}/api/auth/verify", json={"token": token})
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Verify failed ({response.status_code}): {response.text}")
-
-    response = client.post(f"{api}/api/auth/login", json={"email": email, "password": password})
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Login failed ({response.status_code}): {response.text}")
-
-    session = httpx.Client(base_url=api, cookies=client.cookies, timeout=30, headers={"Origin": origin})
-    me = session.get("/api/auth/me")
-    if me.status_code != 200:
-        raise SystemExit(f"Authenticated session check failed ({me.status_code}): {me.text}")
-    account = me.json()
-    print(f"signed in as {email} (account {account.get('id')})")
-    return session, email
-
-
-def create_profile(session, language):
-    response = session.post(
-        "/api/profiles",
-        json={"learning_language": language, "support_language": "fr" if language == "en" else "en"},
-    )
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Create profile failed ({response.status_code}): {response.text}")
-    profile = response.json()
-    profile_id = profile["id"]
-
-    response = session.patch("/api/me/active-profile", json={"profile_id": profile_id})
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Select active profile failed ({response.status_code}): {response.text}")
-    print(f"profile {profile_id} ({language}) active")
-    return profile_id
-
-
-def start_attempt(session, profile_id):
-    response = session.post(
-        f"/api/profiles/{profile_id}/attempts",
-        json={"skill": "reading", "request_id": str(uuid.uuid4())},
-    )
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Start attempt failed ({response.status_code}): {response.text}")
-    attempt = response.json()
-    attempt_id = attempt["id"]
-    print(f"attempt {attempt_id} started")
-    return attempt_id
-
-
-def assign_and_begin_reading(session, attempt_id):
-    """Assign stage 1 and begin it, which runs the reading generation pipeline."""
-    response = session.post(f"/api/attempts/{attempt_id}/reading/stage", json={"stage": 1})
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Assign reading stage failed ({response.status_code}): {response.text}")
-    reading = response.json().get("reading") or {}
-    delivery_id = reading.get("delivery_id")
-    if not delivery_id:
-        raise SystemExit(f"No delivery returned for stage 1: {response.text}")
-    print(f"stage 1 assigned (delivery {delivery_id})")
-
-    response = session.post(
-        f"/api/attempts/{attempt_id}/reading/stages/1/start",
-        json={"delivery_id": delivery_id, "confirmed": True},
-    )
-    if response.status_code not in (200, 201):
-        raise SystemExit(f"Begin reading stage failed ({response.status_code}): {response.text}")
-    print("stage 1 begun")
-
-
-def run_generation(db_url, language, blueprint="screening"):
-    """Run bank.generate() in an isolated disposable schema so diagnostic
-    logs are written deterministically, then clean up the schema."""
+def run_generation(db_url, language, blueprint=BLUEPRINT):
+    """Run bank.generate() in an isolated disposable schema."""
     from app.assessment.reading import bank
     from app.assessment.reading.text import ReadingError
     from app.config import get_settings
     from app.migrate import migrate
 
     get_settings.cache_clear()
+    settings = get_settings()
+    if settings.reading_timed_skill != LATEST_SKILL or not settings.reading_diagnostic_v3_enabled:
+        raise SystemExit(
+            f"Expected reading skill {LATEST_SKILL} with diagnostics v3 enabled, "
+            f"got {settings.reading_timed_skill!r} (v3={settings.reading_diagnostic_v3_enabled})"
+        )
+
     schema = "reading_diag_" + uuid.uuid4().hex
     with psycopg.connect(db_url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
@@ -189,93 +87,250 @@ def run_generation(db_url, language, blueprint="screening"):
             migrate(url)
             with psycopg.connect(url, autocommit=True, row_factory=dict_row) as db:
                 result = bank.generate(db, language, blueprint, bank.ConfiguredContent())
-            return result
+                row = None
+                if result.module_id:
+                    row = db.execute(
+                        """SELECT public_module, skill_version, blueprint_id
+                           FROM reading_modules WHERE id=%s""",
+                        (result.module_id,),
+                    ).fetchone()
+            return GeneratedModule(
+                trace_id=result.trace_id,
+                module_id=result.module_id,
+                reasons=tuple(result.reasons),
+                public_module=row["public_module"] if row else None,
+                skill_version=row["skill_version"] if row else None,
+            )
         except ReadingError as exc:
             raise SystemExit(f"Reading skill could not be loaded: {exc}") from None
         finally:
             admin.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
 
 
-def discover_trace(api, session):
-    """Best-effort: ask the API container to list the latest diagnostic attempt."""
-    try:
-        import subprocess
+def _paragraph_letter(passage, paragraph_id):
+    for index, paragraph in enumerate(passage.get("paragraphs", [])):
+        if paragraph.get("id") == paragraph_id:
+            return chr(65 + index)
+    return None
 
-        code = (
-            "import json,glob,os\n"
-            "root='/srv/logs/diagnostics/reading/attempts'\n"
-            "rows=[]\n"
-            "for d in glob.glob(root+'/*'):\n"
-            "    p=os.path.join(d,'summary.json')\n"
-            "    if os.path.exists(p):\n"
-            "        try: rows.append(json.load(open(p)))\n"
-            "        except Exception: pass\n"
-            "rows.sort(key=lambda r:r.get('finished_at') or r.get('started_at') or '')\n"
-            "print(json.dumps(rows[-5:]))\n"
-        )
-        output = subprocess.check_output(
-            ["docker", "compose", "exec", "-T", "api", "python", "-c", code],
-            cwd=Path(__file__).resolve().parents[1],
-            text=True,
-            timeout=30,
-        )
-        return json.loads(output)
+
+def _option_label(index):
+    return ascii_lowercase[index] if index < len(ascii_lowercase) else str(index + 1)
+
+
+def _option_lines(options, indent=""):
+    lines = []
+    for index, option in enumerate(options):
+        text = str(option.get("text") or "").strip()
+        if not text:
+            continue
+        label = text if len(text) == 1 and text.isalpha() else _option_label(index)
+        lines.append(f"{indent}- **{label}.** {text}")
+    return lines
+
+
+def _append_group(lines, group):
+    instructions = str(group.get("instructions") or "").strip()
+    if instructions:
+        lines.append(f"**{instructions}**")
+        lines.append("")
+    headers = group.get("headers") or []
+    if headers:
+        lines.append("**Table headings:** " + " | ".join(headers))
+        lines.append("")
+    options = group.get("options") or []
+    if options:
+        reuse = " *(options may be reused)*" if group.get("reuse_headings") else " *(use each option once)*"
+        lines.append(f"**Options**{reuse}:")
+        lines.extend(_option_lines(options))
+        lines.append("")
+
+
+def render_markdown(
+    public,
+    *,
+    trace_id,
+    module_id,
+    skill_version,
+):
+    """Render the public reading module (passages and questions, no answers)."""
+    passages = public.get("passages") or []
+    units = public.get("scoring_units") or []
+    groups = {group["id"]: group for group in public.get("groups") or []}
+    band = public.get("target_band") or BLUEPRINT
+
+    lines = [
+        f"# {band} Reading Module",
+        "",
+        f"- **Language:** {public.get('language')}",
+        f"- **Target band:** {band}",
+        f"- **Blueprint:** {public.get('blueprint_id')} ({public.get('blueprint_version')})",
+        f"- **Reading skill:** {skill_version}",
+        f"- **Passages:** {len(passages)}",
+        f"- **Questions:** {len(units)}",
+        f"- **Module ID:** {module_id}",
+        f"- **Trace ID:** {trace_id}",
+        "",
+    ]
+
+    for passage in passages:
+        ordinal = passage.get("ordinal", 1)
+        title = passage.get("title") or f"Passage {ordinal}"
+        details = []
+        if passage.get("topic"):
+            details.append(str(passage["topic"]))
+        if passage.get("genre"):
+            details.append(str(passage["genre"]).replace("_", " "))
+        if passage.get("word_count"):
+            details.append(f"{passage['word_count']} words")
+        lines.append(f"## Passage {ordinal}: {title}")
+        lines.append("")
+        if details:
+            lines.append("*" + " · ".join(details) + "*")
+            lines.append("")
+        for index, paragraph in enumerate(passage.get("paragraphs") or []):
+            lines.append(f"**{chr(65 + index)}.** {paragraph['text']}")
+            lines.append("")
+
+    lines.append("## Questions")
+    lines.append("")
+    number = 1
+    for passage in passages:
+        ordinal = passage.get("ordinal", 1)
+        title = passage.get("title") or f"Passage {ordinal}"
+        passage_units = [unit for unit in units if unit.get("passage_id") == passage.get("id")]
+        if not passage_units:
+            continue
+        lines.append(f"### Questions for Passage {ordinal}: {title}")
+        lines.append("")
+        shown_groups = set()
+        for unit in passage_units:
+            response = unit.get("response") or {}
+            group_id = unit.get("task_id") or response.get("group_id")
+            group = groups.get(group_id) if group_id else None
+            if group and group_id not in shown_groups:
+                shown_groups.add(group_id)
+                _append_group(lines, group)
+
+            prompt = str(unit.get("prompt") or "").strip()
+            if unit.get("family") == "TABLE_COMPLETION" and "|" in prompt:
+                prompt = " | ".join(cell.strip() for cell in prompt.split("|"))
+            lines.append(f"{number}. {prompt}")
+
+            paragraph_id = response.get("paragraph_id")
+            letter = _paragraph_letter(passage, paragraph_id) if paragraph_id else None
+            if letter:
+                lines.append(f"    _Paragraph: {letter}_")
+
+            expression = response.get("expression")
+            if isinstance(expression, dict) and expression.get("text"):
+                lines.append(f"    _Reference expression: “{expression['text']}”_")
+
+            max_words = response.get("max_words")
+            if max_words:
+                lines.append(f"    _From the passage · up to {max_words} words_")
+
+            options = response.get("options") or []
+            if unit.get("family") in ("TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"):
+                for option in options:
+                    text = str(option.get("text") or "").strip()
+                    if text:
+                        lines.append(f"    - {text}")
+            else:
+                lines.extend(_option_lines(options, "    "))
+            lines.append("")
+            number += 1
+
+    if not units:
+        lines.append("No questions were returned.")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_private(path, content):
+    """Write atomically with a private file mode and newly created private parent."""
+    if not path.parent.exists():
+        path.parent.mkdir(mode=0o700, parents=True)
+        try:
+            os.chmod(path.parent, 0o700)
+        except OSError:
+            pass
+    fd, temporary = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(content)
+        os.replace(temporary, path)
     except Exception:
-        return None
+        try:
+            os.unlink(temporary)
+        except OSError:
+            pass
+        raise
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--api-url", default=env("API_BASE_URL", DEFAULT_API_URL))
-    parser.add_argument("--mailpit-url", default=env("MAILPIT_BASE_URL", DEFAULT_MAILPIT_URL))
-    parser.add_argument("--database-url", default=env("PROFILE_TEST_DATABASE_URL", DEFAULT_DB_URL))
     parser.add_argument(
-        "--origin",
-        default=env("FRONTEND_ORIGIN", DEFAULT_ORIGIN),
-        help="Origin header the backend expects (default: http://localhost:3000)",
+        "--database-url",
+        default=os.environ.get("PROFILE_TEST_DATABASE_URL") or DEFAULT_DB_URL,
+        help="PostgreSQL database for the disposable generation schema",
     )
     parser.add_argument("--language", choices=("en", "fr"), default="en")
     parser.add_argument(
-        "--blueprint",
-        choices=("screening", "A1", "A2", "B1", "B2", "C1", "C2"),
-        default="screening",
+        "--attempts",
+        type=int,
+        default=3,
+        metavar="N",
+        help="Generation attempts before giving up (default: 3)",
     )
     parser.add_argument(
-        "--skip-generation",
-        action="store_true",
-        help="Only sign in and start an attempt; do not run bank.generate()",
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help=f"Markdown output file (default: {DEFAULT_OUTPUT})",
     )
     args = parser.parse_args()
+    if args.attempts < 1:
+        parser.error("--attempts must be at least 1")
 
-    client = httpx.Client(timeout=10, headers={"Origin": args.origin})
-    wait_for_url(f"{args.api_url}/health", client, "API")
-    wait_for_url(f"{args.mailpit_url}/api/v1/messages", client, "Mailpit")
+    enforce_latest_skill()
     wait_for_db(args.database_url)
+    generated = None
+    for attempt in range(1, args.attempts + 1):
+        print(f"generation attempt {attempt}/{args.attempts}", flush=True)
+        generated = run_generation(args.database_url, args.language)
+        print(f"trace_id: {generated.trace_id}", flush=True)
+        print(f"module_id: {generated.module_id}", flush=True)
+        print(f"accepted: {bool(generated.module_id)}", flush=True)
+        if generated.module_id and generated.public_module is not None:
+            break
+        print(f"reasons: {', '.join(generated.reasons) or 'unknown'}", file=sys.stderr, flush=True)
+        if attempt < args.attempts:
+            print("Rejected; retrying with a fresh allocation.", flush=True)
+    if generated is None or not generated.module_id or generated.public_module is None:
+        print(f"No accepted C2 module after {args.attempts} attempt(s).", file=sys.stderr)
+        return 1
+    if generated.skill_version != LATEST_SKILL:
+        raise SystemExit(
+            f"Expected accepted module with reading skill {LATEST_SKILL}, "
+            f"got {generated.skill_version!r}"
+        )
+    if generated.public_module.get("blueprint_id") != BLUEPRINT:
+        raise SystemExit(
+            f"Expected accepted C2 blueprint, got {generated.public_module.get('blueprint_id')!r}"
+        )
 
-    session, email = sign_in(client, args.api_url, args.mailpit_url, args.language, args.origin)
-    profile_id = create_profile(session, args.language)
-    attempt_id = start_attempt(session, profile_id)
-
-    if not args.skip_generation:
-        result = run_generation(args.database_url, args.language, args.blueprint)
-        assign_and_begin_reading(session, attempt_id)
-        print(f"trace_id: {result.trace_id}")
-        print(f"module_id: {result.module_id}")
-        print(f"accepted: {bool(result.module_id)}")
-        if not result.module_id:
-            print(f"reasons: {', '.join(result.reasons) or 'unknown'}", file=sys.stderr)
-            return 1
-    else:
-        print(f"attempt {attempt_id} ready; generation skipped")
-
-    traces = discover_trace(args.api_url, session)
-    if traces:
-        print("latest diagnostic attempts:")
-        for row in traces:
-            print(" ", row.get("trace_id"), row.get("status"), f"calls={row.get('totals',{}).get('api_calls',0)}")
-
-    print("Inspect artifacts: python scripts/diagnostics.py --attempts")
-    print("Inspect a trace:   python scripts/diagnostics.py --attempts --trace <TRACE_ID>")
+    markdown = render_markdown(
+        generated.public_module,
+        trace_id=generated.trace_id,
+        module_id=generated.module_id,
+        skill_version=generated.skill_version,
+    )
+    output = args.output.expanduser().resolve()
+    write_private(output, markdown)
+    print(f"skill_version: {generated.skill_version}")
+    print(f"output: {output}")
     return 0
 
 

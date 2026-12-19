@@ -36,7 +36,7 @@ def status():
         waiting = [r["blueprint"] for r in bands if r["waiting"]]
         if waiting:
             print("  Waiting for new content:", ", ".join(waiting))
-        if not worker and any(not r["compatible"] for r in bands):
+        if not worker and (waiting or any(not r["compatible"] for r in bands)):
             print("  Missing stock will not replenish automatically.")
     return True
 

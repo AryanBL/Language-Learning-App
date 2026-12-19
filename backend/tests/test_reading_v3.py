@@ -17,6 +17,7 @@ from app.assessment.reading.assembly import (
     _evidence,
     _reference_expression,
     _review_reference,
+    same_referent,
 )
 from app.assessment.reading.defects import DraftFailure
 from app.assessment.reading.draft_contracts import DraftReference, Excerpt, TextEvidence
@@ -314,6 +315,26 @@ def test_matching_information_bank_is_synthesized_from_paragraphs():
     assert [option["text"] for option in refs.headings["g-a"].values()] == ["A", "B"]
 
 
+def test_referent_articles_must_be_whole_words_or_elisions():
+    assert same_referent("An office", "office")
+    assert same_referent("the apartment", "apartment")
+    assert same_referent("l’école", "école")
+    assert not same_referent("a board", "aboard")
+    assert not same_referent("apple", "pple")
+
+
+def test_malformed_group_collection_reaches_schema_validation():
+    from pydantic import ValidationError
+
+    from app.assessment.reading.draft_contracts_v2 import PassageDraft
+
+    passage = dict(slot="passage-a", title="Opening hours", paragraphs=[], groups=5)
+    repaired = bank._repair_draft({"passages": [passage]})
+    with pytest.raises(ValidationError) as error:
+        PassageDraft.model_validate(repaired["passages"][0])
+    assert error.value.errors()[0]["loc"] == ("groups",)
+
+
 def test_reference_referent_may_drop_a_leading_article():
     from app.assessment.reading.assembly import _build_question
     from app.assessment.reading.draft_contracts import DraftOption, DraftReference
@@ -476,6 +497,46 @@ def test_full_path(timed, monkeypatch, language, version):
     assert final["result"]["routing_policy"] == "reading-routing-3"
 
 
+def test_timed_retake_resumes_after_waiting_only_replenishment(timed, monkeypatch):
+    from app.assessment.reading import inventory
+
+    client, db = timed
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.1.0")
+    get_settings.cache_clear()
+
+    # Simulate the provider boundary in this disposable schema. Inventory deliberately
+    # excludes modules marked as fixtures, including when the overall target is met.
+    def complete(self, schema, operation, data, system):
+        self.metadata = {"provider": "offline-test"}
+        return self.fixture.complete(operation, data), "offline-test", {}
+
+    monkeypatch.setattr(bank.ConfiguredContent, "complete", complete)
+    original = stock(db, "screening")
+    profile = make_profile(client, "en")
+    first = start(client, profile)
+    assert assign(client, first, 1).status_code == 200
+    assert client.post(f"/api/attempts/{first}/reading/archive", json={}).status_code == 200
+    retake = start(client, profile)
+    for _ in range(2):
+        assert assign(client, retake, 1).status_code == 503
+    assert db.execute(
+        "SELECT id FROM reading_deliveries WHERE attempt_id=%s", (retake,)
+    ).fetchone() is None
+
+    def replenish():
+        return list(inventory.replenish(db, ["en"], ["screening"], 1, 1, 1, waiting_only=True))
+
+    job, = replenish()
+    assert job["compatible"] == job["target"] == 1
+    assert job["waiting"] and job["module_id"] and not replenish()
+    ready = assign(client, retake, 1).json()["reading"]
+    assert ready["state"] == "ready_to_start" and ready["deadline_at"] is None
+    _, body, reading = begin(client, retake)
+    assert body["delivery_id"] == ready["delivery_id"]
+    original_ids = {p["id"] for p in original["public_module"]["passages"]}
+    assert original_ids.isdisjoint(p["id"] for p in reading["module"]["passages"])
+
+
 def test_timeout_and_concurrent_save(timed, monkeypatch, database):
     client, db = timed
     monkeypatch.setitem(policy_v3.DURATIONS, "screening", 2)
@@ -531,6 +592,29 @@ def test_generation_matrix(timed, monkeypatch, version):
             assert module["status"] == "accepted"
             assert module["skill_version"] == version
             assert [c["operation"] for c in module["provenance"]["calls"]] == ["generate", "review"]
+
+
+def test_snapshot_reads_shared_assets_once_and_reloads_for_new_attempts(monkeypatch):
+    from pathlib import Path
+
+    original = Path.read_bytes
+    reads = []
+
+    def read(path):
+        data = original(path)
+        if path.name == "design.yaml":
+            reads.append(path)
+            if len(reads) > 1:
+                return data + b"\n# revised design\n"
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", read)
+    first = configuration.current_config("en", skill_version="2.1.0")
+    assert len(reads) == 1
+    second = configuration.current_config("en", skill_version="2.1.0")
+    assert len(reads) == 2
+    assert first.source_manifest != second.source_manifest
+    assert first.blueprint_hashes == second.blueprint_hashes
 
 
 def test_flexible_wire_and_pinned_snapshot():

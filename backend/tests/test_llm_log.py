@@ -218,10 +218,12 @@ def test_reading_attempt_streams_and_bounded_text_are_readable(monkeypatch, tmp_
     def generate():
         seen["trace_id"] = llm_log.trace_id()
         llm_log.bind(operation="generate", attempt=1)
-        with llm_log.exchange("generate", "custom", {"model": "m", "stream": True}, None, 10, 20) as log:
+        request = {"model": "m", "stream": True}
+        with llm_log.exchange("generate", "custom", request, None, 10, 20) as log:
             raw = (
                 b'data: {"model":"m","choices":[{"index":0,"delta":{"content":"{\\"a\\":1}"}}]}\n\n'
-                b'data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"total_tokens":9}}\n\n'
+                b'data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}],'
+                b'"usage":{"total_tokens":9}}\n\n'
                 b"data: [DONE]\n\n"
             )
             log.update(
@@ -367,6 +369,25 @@ def test_reading_attempt_write_failure_does_not_affect_generation(monkeypatch, t
 
     monkeypatch.setattr(attempt_log, "_write_json", lambda *args: 1 / 0)
     assert generate().module_id == "module-1"
+
+
+def test_diagnostics_warns_when_compatible_stock_is_exhausted_for_a_learner(capsys, monkeypatch):
+    import runpy
+    import subprocess
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[2] / "scripts" / "diagnostics.py"
+    status = runpy.run_path(str(script))["status"]
+    row = dict(language="en", blueprint="screening", compatible=4, target=5, waiting=True)
+
+    def compose(command, **kwargs):
+        return "api\ndb\n" if "ps" in command else json.dumps([row])
+
+    monkeypatch.setattr(subprocess, "check_output", compose)
+    assert status()
+    output = capsys.readouterr().out
+    assert "Waiting for new content: screening" in output
+    assert "will not replenish automatically" in output
 
 
 def test_diagnostics_lists_and_prints_attempt_artifacts(tmp_path):

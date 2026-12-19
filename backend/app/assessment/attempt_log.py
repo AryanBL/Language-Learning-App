@@ -158,7 +158,8 @@ def _reconstruct_stream(frames):
     for frame in frames:
         if not isinstance(frame, dict):
             continue
-        for field in ("id", "object", "created", "model", "provider", "system_fingerprint", "usage"):
+        fields = ("id", "object", "created", "model", "provider", "system_fingerprint", "usage")
+        for field in fields:
             if frame.get(field) is not None:
                 data[field] = frame[field]
         choices = frame.get("choices")

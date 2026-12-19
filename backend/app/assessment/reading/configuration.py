@@ -18,7 +18,7 @@ from app.assessment.reading.contracts import (
     PrivateAnswer,
     PublicModule,
 )
-from app.assessment.reading.skill import Blueprint, load_blueprint_contexts
+from app.assessment.reading.skill import Blueprint, SkillSources, load_blueprint_contexts
 from app.config import get_settings
 from app.footprints import traced
 
@@ -78,9 +78,10 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
         skill_version = get_settings().reading_timed_skill
     blueprints = {}
     manifest: dict[str, str] = {}
+    sources = SkillSources(skill_version)
     for identifier in BLUEPRINT_IDS:
         contexts = load_blueprint_contexts(
-            language, identifier, version, skill_version=skill_version
+            language, identifier, version, skill_version=skill_version, sources=sources
         )
         for ctx in contexts.values():
             if any(

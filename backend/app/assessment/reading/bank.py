@@ -731,9 +731,11 @@ def _repair_draft(raw, public=None):
                 paragraphs = passage["paragraphs"]
             if not isinstance(paragraphs, list):
                 continue
-            for group in passage.get("groups") or ():
-                if isinstance(group, dict):
-                    group.pop("family", None)
+            groups = passage.get("groups")
+            if isinstance(groups, list):
+                for group in groups:
+                    if isinstance(group, dict):
+                        group.pop("family", None)
             seen: set[str] = set()
             for index, paragraph in enumerate(paragraphs):
                 if not isinstance(paragraph, dict) or index >= len(ascii_lowercase):
