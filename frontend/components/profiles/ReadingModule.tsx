@@ -255,6 +255,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
 }) {
   const l = (en: string, persian: string) => locale === "fa" ? persian : en;
   const acting = useRef(false);
+  const startUncertain = useRef<string | null>(null);
   const focus = useRef<HTMLHeadingElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<"unavailable" | "technical" | "network" | null>(null);
@@ -268,19 +269,45 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     acting.current = true;
     setBusy(true);
     if (url !== "/reading/stage") setError(null);
+    const starting = url.endsWith("/start");
+    const startDelivery = reading.delivery_id;
     try {
-      const updated = await api<T>(path + url, body === undefined ? undefined : post(body));
+      if (starting && startUncertain.current === startDelivery) {
+        const saved = await api<T>(path, { signal: AbortSignal.timeout(8000) });
+        if (saved.reading?.state !== "ready_to_start" || saved.reading.delivery_id !== startDelivery) {
+          startUncertain.current = null;
+          void onChange(saved);
+          return true;
+        }
+      }
+      if (starting) startUncertain.current = startDelivery;
+      const updated = await api<T>(path + url, {
+        ...(body === undefined ? {} : post(body)),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (starting) startUncertain.current = null;
       setError(null);
       setChecks(0);
-      await onChange(updated);
+      void onChange(updated);
       if (moveFocus) focus.current?.focus();
       return true;
     } catch (cause) {
+      if (starting) {
+        const saved = await api<T>(path, { signal: AbortSignal.timeout(8000) }).catch(() => null);
+        if (saved) {
+          startUncertain.current = null;
+          if (saved.reading?.state !== "ready_to_start" || saved.reading.delivery_id !== startDelivery) {
+            setError(null);
+            void onChange(saved);
+            return true;
+          }
+        }
+      }
       setError(cause instanceof ApiError && cause.message === "Reading content unavailable" ?
         "unavailable" : cause instanceof ApiError && cause.status === 409 ? "technical" : "network");
       return false;
     } finally { acting.current = false; setBusy(false); }
-  }, [path, onChange]);
+  }, [path, onChange, reading.delivery_id]);
 
   useEffect(() => {
     if (!waiting || busy || archiving || readOnly || reading.module ||

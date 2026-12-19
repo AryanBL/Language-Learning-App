@@ -68,7 +68,7 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
   async function advance(value: Activity) {
     setActivity(value);
     if (["generating", "evaluating"].includes(value.state)) {
-      setActivity(await api<Activity>(`/api/practice/${value.id}/process`, post()));
+      setActivity(await api<Activity>(`/api/practice/${value.id}/process`, { ...post(), timeoutMs: 180000 }));
     }
     setWorkspace(await api<Workspace>(path));
   }
@@ -231,7 +231,7 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
           <p>{activity.state.endsWith("_failed") && local("Processing failed. Saved work can be retried.",
             "پردازش ناموفق بود. می‌تونی دوباره امتحان کنی.")}</p>
           <button disabled={busy} onClick={() => void run(async () => {
-            setActivity(await api<Activity>(activityPath + "/process", post()));
+            setActivity(await api<Activity>(activityPath + "/process", { ...post(), timeoutMs: 180000 }));
             setWorkspace(await api<Workspace>(path));
           })}>{local("Continue or retry practice", "ادامه یا تلاش دوباره")}</button>
         </div>}

@@ -195,13 +195,17 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       "Connection lost. Changes may not be saved.",
       "اتصال قطع شد. ممکن است تغییرات ذخیره نشده باشند.",
     ),
+    invalid: t(
+      "The server rejected a draft answer. Correct or clear it before submitting.",
+      "سرور یکی از پاسخ‌ها را نپذیرفت. پیش از ثبت، آن را اصلاح یا پاک کنید.",
+    ),
     conflict: t(
       "Another tab changed this stage. Reload to discard local changes.",
       "تغییر در برگهٔ دیگر. برای کنار گذاشتن تغییرات محلی بارگیری مجدد کنید.",
     ),
     locked: t(
-      "Time is up. Checking submission…",
-      "زمان تمام شد. در حال بررسی ثبت…",
+      "Checking the saved stage…",
+      "در حال بررسی مرحلهٔ ذخیره‌شده…",
     ),
   };
   function go(n: number) {

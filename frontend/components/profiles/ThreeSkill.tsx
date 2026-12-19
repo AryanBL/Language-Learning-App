@@ -37,6 +37,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState<Failure | null>(null);
   const [reload, setReload] = useState(0);
+  const [historyError, setHistoryError] = useState(false);
   const path = `/api/profiles/${profile}/diagnostics`;
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         const all = await api<Row[]>(path);
         const first = all.find(x => !x.completed_at && !x.abandoned_at) ?? all[0];
         const found = first ? await api<Session>(`/api/diagnostics/${first.id}`) : null;
-        if (mounted) { setRows(all); setSession(found); setError(null); }
+        if (mounted) { setRows(all); setSession(found); setError(null); setHistoryError(false); }
       } catch { if (mounted) setError("load"); }
       finally { if (mounted) setBusy(false); }
     }
@@ -73,7 +74,16 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
       setSelected(null);
     }
     if (!previous.completed_at && updated.completed_at) onReport();
-    if (updated.completed_at) setRows(await api<Row[]>(path));
+    if (updated.completed_at) await refreshHistory();
+  }
+
+  async function refreshHistory() {
+    try {
+      setRows(await api<Row[]>(path));
+      setHistoryError(false);
+    } catch {
+      setHistoryError(true);
+    }
   }
 
   function begin(requestId: string = crypto.randomUUID()) {
@@ -182,6 +192,13 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
     </Notice>}
     {error === "load" && !confirmArchive && <Notice tone="error">{local("The diagnostic could not be loaded.", "بارگیری ارزیابی ناموفق بود.")}{" "}
       <button className="secondary" onClick={() => { setBusy(true); setError(null); setReload(x => x + 1); }}>{local("Reload", "بارگیری دوباره")}</button></Notice>}
+    {historyError && <Notice tone="error">
+      {local("The result was saved. Diagnostic history could not be refreshed.",
+        "نتیجه ذخیره شد. تاریخچهٔ ارزیابی به‌روز نشد.")}{" "}
+      <button type="button" className="secondary" onClick={() => void refreshHistory()}>
+        {local("Refresh history", "به‌روزرسانی تاریخچه")}
+      </button>
+    </Notice>}
     {session && result && <div hidden={home}>
       <div id="diagnostic-progress" tabIndex={-1}>
         {!reviewed && <div className="section-progress">

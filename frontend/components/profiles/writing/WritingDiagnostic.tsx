@@ -101,7 +101,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
       setAttempt(value);
     }
     return value.state === "awaiting_task"
-      ? api<Attempt>(pathFor(value.id) + "/next", post()) : value;
+      ? api<Attempt>(pathFor(value.id) + "/next", { ...post(), timeoutMs: 180000 }) : value;
   }
 
   const intro = !attempt || (state === "awaiting_task" && attempt.completed_tasks === 0 && !attempt.error);
@@ -197,7 +197,7 @@ export default function WritingDiagnostic({ profile, locale, attemptId, canStart
       </details>}
       {state === "evaluation_failed" && !archived && <div className="writing-actions">
         {attempt.retry_available && <button disabled={busy} onClick={() =>
-          void run(() => api<Attempt>(pathFor(attempt.id) + "/retry", post()))}>
+          void run(() => api<Attempt>(pathFor(attempt.id) + "/retry", { ...post(), timeoutMs: 180000 }))}>
           {local("Retry evaluation", "تلاش دوباره برای ارزیابی")}
         </button>}
         <button className="secondary" disabled={busy} onClick={() => setConfirm(true)}>

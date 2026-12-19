@@ -1,7 +1,7 @@
 "use client";
 
 import { BookmarkCheck } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import { skills, type Interface, type Language } from "@/lib/profiles";
@@ -67,12 +67,15 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const fa = locale === "fa";
   const label = (english: string, persian: string) => fa ? persian : english;
   const [writing, setWriting] = useState<Availability | null>(null);
+  const [writingError, setWritingError] = useState(false);
+  const [writingReload, setWritingReload] = useState(0);
   const [showWriting, setShowWriting] = useState(false);
   const [writingReport, setWritingReport] = useState<string | null>(null);
   const [list, setList] = useState<Summary[]>([]);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(false);
+  const [progressError, setProgressError] = useState(false);
   const [reload, setReload] = useState(0);
   const [answer, setAnswer] = useState("");
   const acting = useRef(false);
@@ -82,18 +85,49 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     let live = true;
     async function restore() {
       try {
-        const [rows, available] = attemptId ? [[], null] : await Promise.all([
-          api<Summary[]>(path), api<Availability>(`/api/profiles/${profile}/writing-v2`),
-        ]);
+        const rows = attemptId ? [] : await api<Summary[]>(path);
         const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete" && !row.archived_at) ?? rows[0];
         const saved = first ? await api<Attempt>("/api/attempts/" + first.id) : null;
-        if (live) { setList(rows); setAttempt(saved); setWriting(available); setError(false); }
+        if (live) { setList(rows); setAttempt(saved); setError(false); }
       } catch { if (live) setError(true); }
       finally { if (live) setBusy(false); }
     }
     void restore();
     return () => { live = false; };
   }, [attemptId, path, profile, reload]);
+
+  useEffect(() => {
+    if (attemptId) return;
+    const request = new AbortController();
+    api<Availability>(`/api/profiles/${profile}/writing-v2`, {
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
+    }).then(available => {
+      if (!request.signal.aborted) {
+        setWriting(available);
+        setWritingError(false);
+      }
+    }).catch(() => {
+      if (!request.signal.aborted) setWritingError(true);
+    });
+    return () => request.abort();
+  }, [attemptId, profile, reload, writingReload]);
+
+  const refreshProgress = useCallback(async () => {
+    try {
+      if (onUpdate) await onUpdate();
+      else setList(await api<Summary[]>(path));
+      setProgressError(false);
+    } catch {
+      setProgressError(true);
+    }
+  }, [onUpdate, path]);
+
+  const updateReading = useCallback(async (updated: Attempt) => {
+    setAttempt(updated);
+    if (updated.state === "complete" || (!onUpdate && updated.archived_at)) {
+      await refreshProgress();
+    }
+  }, [onUpdate, refreshProgress]);
 
   async function act(request: () => Promise<Attempt>, advance = true) {
     if (acting.current) return;
@@ -107,7 +141,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
         const operation = value.state === "generating" ? "generate" : "evaluate";
         const prior = value.state;
         value = await api<Attempt>("/api/attempts/" + value.id + "/process",
-          post({ operation, ordinal: value.history.length + 1 }));
+          { ...post({ operation, ordinal: value.history.length + 1 }), timeoutMs: 180000 });
         setAttempt(value);
         if (value.state === prior) break;
       }
@@ -178,7 +212,8 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     aria-labelledby={heading} aria-busy={busy}>
     <h2 id={heading}>{attemptId && attempt ? name(attempt.skill) : label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
     {!attemptId && <div className="profile-actions">
-      {(["reading", "writing"] as const).map(skill => <button key={skill} disabled={busy}
+      {(["reading", "writing"] as const).map(skill => <button key={skill}
+        disabled={busy || (skill === "writing" && (!writing || writingError))}
         onClick={() => {
           if (skill === "writing" && writing?.enabled) setShowWriting(true);
           else { setShowWriting(false); void act(() => openSkill(skill)); }
@@ -188,6 +223,19 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       {!writing?.enabled && writing?.latest && <button className="secondary" disabled={busy}
         onClick={() => setShowWriting(true)}>{label("Saved writing diagnostic", "ارزیابی نوشتن ذخیره‌شده")}</button>}
     </div>}
+    {!attemptId && writingError && <Notice tone="error">
+      {label("Writing availability could not be loaded.", "وضعیت ارزیابی نوشتن بارگیری نشد.")}{" "}
+      <button type="button" className="secondary" onClick={() => setWritingReload(n => n + 1)}>
+        {label("Retry writing availability", "بررسی دوبارهٔ وضعیت نوشتن")}
+      </button>
+    </Notice>}
+    {progressError && <Notice tone="error">
+      {label("Reading was saved. The diagnostic summary could not be refreshed.",
+        "مرحلهٔ خواندن ذخیره شد. خلاصهٔ ارزیابی به‌روز نشد.")}{" "}
+      <button type="button" className="secondary" onClick={() => void refreshProgress()}>
+        {label("Refresh summary", "به‌روزرسانی خلاصه")}
+      </button>
+    </Notice>}
     {!!list.length && <label className="profile-fields">{label("Saved attempts", "ارزیابی‌های ذخیره‌شده")}
       <select value={attempt?.id ?? ""} disabled={busy} onChange={event => {
         const id = event.target.value; void act(() => api<Attempt>("/api/attempts/" + id), false);
@@ -204,13 +252,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
         {label("Reload saved state", "بارگیری دوباره")}</button></Notice>}
     {attempt?.reading && <ReadingModule<Attempt> key={attempt.id} reading={attempt.reading}
       attempt={attempt.id} locale={locale} standalone={!attemptId} readOnly={readOnly}
-      onChange={async updated => {
-        setAttempt(updated);
-        if (onUpdate && updated.state === "complete") await onUpdate();
-        else if (!onUpdate && (updated.state === "complete" || updated.archived_at)) {
-          setList(await api<Summary[]>(path));
-        }
-      }}/>}
+      onChange={updateReading}/>}
     {attempt && !attempt.reading && <>
       <div className="task-progress">
         <span>{label("Tasks completed", "تکالیف انجام‌شده")}{" "}
@@ -227,7 +269,8 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       {needsWork && !busy && !readOnly && (failed
         ? <RetryAction attempt={attempt} locale={locale} retry={() => void act(() =>
           api<Attempt>("/api/attempts/" + attempt.id + "/process",
-            post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}/>
+            { ...post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 }),
+              timeoutMs: 180000 }))}/>
         : <button onClick={() => void act(() => Promise.resolve(attempt))}>{label("Continue", "ادامه")}</button>)}
       {task && !readOnly && <div className="diagnostic-task" data-skill={attempt.skill} key={task.id}>
         {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
@@ -235,7 +278,10 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
             onPlayed={() => setAttempt(previous => previous?.current ? {
               ...previous, current: { ...previous.current, plays_remaining: Math.max(0, (previous.current.plays_remaining ?? 0) - 1) },
             } : previous)}
-            onUnavailable={() => void act(() => api<Attempt>("/api/attempts/" + attempt.id), false)}
+            onUnavailable={async () => {
+              const saved = await api<Attempt>("/api/attempts/" + attempt.id);
+              setAttempt(previous => previous?.id === saved.id && previous.current?.id === task.id ? saved : previous);
+            }}
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
         {attempt.skill === "reading" && <p className="reading-instruction">

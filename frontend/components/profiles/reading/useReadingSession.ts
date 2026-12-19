@@ -8,7 +8,11 @@ type Snapshot = {
   flagged_unit_ids: string[];
   revision: number;
 };
-type SaveState = "saved" | "saving" | "offline" | "conflict" | "locked";
+type SaveState = "saved" | "saving" | "offline" | "invalid" | "conflict" | "locked";
+
+const isRevisionConflict = (error: unknown) =>
+  error instanceof ApiError && error.status === 409 &&
+  error.message === "reading_revision_conflict";
 
 export function useReadingSession<T extends { reading: ReadingView | null }>(
   path: string,
@@ -32,12 +36,18 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
   const [closing, setClosing] = useState(false);
   const latest = useRef<Snapshot>(session);
   const saved = useRef<Snapshot>(session);
+  const rejected = useRef<Snapshot | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const end = useRef<number | null>(null);
   const closed = useRef(false);
   const conflict = useRef(false);
   const flight = useRef<Promise<boolean> | null>(null);
-  const pending = useRef<{ request_id: string; snapshot: Snapshot } | null>(
+  const refreshing = useRef<Promise<boolean> | null>(null);
+  const submitting = useRef(false);
+  const submitUncertain = useRef(false);
+  const finalized = useRef(false);
+  const syncRef = useRef<() => Promise<boolean>>(async () => false);
+  const pending = useRef<{ body: string; snapshot: Snapshot } | null>(
     null,
   );
   const syncTime = useCallback(
@@ -54,19 +64,27 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
     if (flight.current) return flight.current;
     const run = async () => {
       while (latest.current !== saved.current && !closed.current) {
-        const request = pending.current ?? {
-          request_id: crypto.randomUUID(),
-          snapshot: latest.current,
-        };
-        pending.current = request;
-        const current = request.snapshot;
-        const changes: Record<string, string | null> = {};
-        for (const key of new Set([
-          ...Object.keys(saved.current.responses),
-          ...Object.keys(current.responses),
-        ])) {
-          if (current.responses[key] !== saved.current.responses[key])
-            changes[key] = current.responses[key] ?? null;
+        if (latest.current === rejected.current) return false;
+        const current = pending.current?.snapshot ?? latest.current;
+        if (!pending.current) {
+          const changes: Record<string, string | null> = {};
+          for (const key of new Set([
+            ...Object.keys(saved.current.responses),
+            ...Object.keys(current.responses),
+          ])) {
+            if (current.responses[key] !== saved.current.responses[key])
+              changes[key] = current.responses[key] ?? null;
+          }
+          pending.current = {
+            snapshot: current,
+            body: JSON.stringify({
+              delivery_id: id,
+              request_id: crypto.randomUUID(),
+              base_revision: saved.current.revision,
+              changes,
+              flags: current.flagged_unit_ids,
+            }),
+          };
         }
         try {
           setStatus("saving");
@@ -75,13 +93,7 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
             {
               method: "PATCH",
               signal: AbortSignal.timeout(8000),
-              body: JSON.stringify({
-                delivery_id: id,
-                request_id: request.request_id,
-                base_revision: saved.current.revision,
-                changes,
-                flags: current.flagged_unit_ids,
-              }),
+              body: pending.current.body,
             },
           );
           pending.current = null;
@@ -89,9 +101,18 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
           saved.current = current;
           syncTime(result.server_now);
         } catch (error) {
-          if (error instanceof ApiError && error.status === 409) {
+          if (isRevisionConflict(error)) {
             conflict.current = true;
             setStatus("conflict");
+          } else if (error instanceof ApiError && error.status === 422) {
+            pending.current = null;
+            rejected.current = current;
+            if (latest.current !== current) continue;
+            setStatus("invalid");
+          } else if (error instanceof ApiError && error.status === 409) {
+            closed.current = true;
+            setStatus("locked");
+            void syncRef.current();
           } else setStatus("offline");
           return false;
         }
@@ -108,45 +129,67 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
   }, [route, id, syncTime]);
 
   const refresh = useCallback(
-    async (discard = false) => {
-      try {
-        const attempt = await api<T>(path, {
-          signal: AbortSignal.timeout(8000),
-        });
-        const r = attempt.reading;
-        if (r?.delivery_id !== id || r.state !== "in_progress") {
-          closed.current = true;
-          setStatus("locked");
-          await onChange(attempt);
-          return;
+    async (discard = false): Promise<boolean> => {
+      while (refreshing.current) {
+        const active = await refreshing.current;
+        if (!discard || !active) return active;
+      }
+      if (finalized.current) return false;
+      const read = async () => {
+        try {
+          const attempt = await api<T>(path, {
+            signal: AbortSignal.timeout(8000),
+          });
+          if (finalized.current) return false;
+          const r = attempt.reading;
+          if (r?.delivery_id !== id || r.state !== "in_progress") {
+            closed.current = true;
+            finalized.current = true;
+            setStatus("locked");
+            void onChange(attempt);
+            return false;
+          }
+          const data = r as unknown as TimedSession;
+          syncTime(data.server_now);
+          closed.current = false;
+          if (
+            discard ||
+            (latest.current === saved.current &&
+              data.revision > saved.current.revision)
+          ) {
+            pending.current = null;
+            conflict.current = false;
+            saved.current = latest.current = data;
+            setAnswers(data.responses);
+            setFlags(data.flagged_unit_ids);
+            setStatus("saved");
+          }
+          return true;
+        } catch {
+          if (finalized.current) return false;
+          setStatus(conflict.current ? "conflict" :
+            latest.current === rejected.current ? "invalid" : "offline");
+          return false;
         }
-        const data = r as unknown as TimedSession;
-        syncTime(data.server_now);
-        if (
-          discard ||
-          (latest.current === saved.current &&
-            data.revision > saved.current.revision)
-        ) {
-          pending.current = null;
-          conflict.current = false;
-          saved.current = latest.current = data;
-          setAnswers(data.responses);
-          setFlags(data.flagged_unit_ids);
-          setStatus("saved");
-        } else if (!flight.current && !conflict.current) await flush();
-      } catch {
-        setStatus(conflict.current ? "conflict" : "offline");
+      };
+      refreshing.current = read();
+      try {
+        return await refreshing.current;
+      } finally {
+        refreshing.current = null;
       }
     },
-    [path, id, onChange, flush, syncTime],
+    [path, id, onChange, syncTime],
   );
-  const syncRef = useRef(refresh);
   useEffect(() => {
     syncRef.current = refresh;
   }, [refresh]);
+  const recover = useCallback(async (discard = false) => {
+    if (await refresh(discard) && !submitting.current) await flush();
+  }, [refresh, flush]);
   useEffect(() => {
     function sync() {
-      void syncRef.current();
+      void recover();
     }
     syncTime(session.server_now);
     let retry = 0;
@@ -189,7 +232,7 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
       window.removeEventListener("beforeunload", beforeUnload);
       document.removeEventListener("visibilitychange", resume);
     };
-  }, [session.server_now, syncTime, flush]);
+  }, [session.server_now, syncTime, flush, recover]);
   function update(
     key: string,
     value: string,
@@ -218,8 +261,15 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
     else timer.current = window.setTimeout(() => void flush(), 450);
   }
   async function submit() {
+    if (submitting.current) return;
+    submitting.current = true;
     setClosing(true);
     try {
+      if (submitUncertain.current) {
+        await refreshing.current;
+        if (!(await refresh())) return;
+        submitUncertain.current = false;
+      }
       if (!(await flush())) return;
       const result = await api<T>(route + "/submit", {
         method: "POST",
@@ -231,13 +281,22 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
         }),
       });
       closed.current = true;
-      await onChange(result);
+      finalized.current = true;
+      void onChange(result);
     } catch (error) {
-      if (error instanceof ApiError && error.status === 409) {
+      if (isRevisionConflict(error)) {
         conflict.current = true;
         setStatus("conflict");
-      } else setStatus("offline");
+      } else if (error instanceof ApiError && error.status === 422) {
+        setStatus("invalid");
+      } else {
+        submitUncertain.current = true;
+        setStatus("offline");
+        await refreshing.current;
+        if (await refresh()) submitUncertain.current = false;
+      }
     } finally {
+      submitting.current = false;
       setClosing(false);
     }
   }
@@ -249,7 +308,7 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
     closing,
     update,
     flush,
-    refresh,
+    refresh: recover,
     submit,
   };
 }

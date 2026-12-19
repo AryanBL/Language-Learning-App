@@ -60,13 +60,6 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, title="Language Learning API", version="0.2.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH", "PUT"],
-    allow_headers=["Content-Type"],
-)
 
 
 @app.middleware("http")
@@ -96,6 +89,16 @@ async def browser_safety(request: Request, call_next):
                 }, separators=(",", ":")),
             )
         return response
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_origin],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "PUT"],
+    allow_headers=["Content-Type"],
+    expose_headers=["X-Request-ID"],
+)
 
 
 async def request_response(request: Request, call_next, request_id: str):
