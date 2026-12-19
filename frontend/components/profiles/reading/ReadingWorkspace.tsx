@@ -265,7 +265,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       >
         <legend>
           {number}.{" "}
-          {u.family === "TABLE_COMPLETION" ? u.prompt.split("|")[1] : u.prompt}
+          {u.family === "TABLE_COMPLETION" ? u.prompt.split("|").at(-1) : u.prompt}
         </legend>
         {r.expression && <q>{r.expression.text}</q>}
         {r.max_words ? (
@@ -466,24 +466,54 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 </tr>
               </thead>
               <tbody>
-                {members.map((u) => (
-                  <tr key={u.id}>
-                    <th scope="row">{u.prompt.split("|")[0]}</th>
-                    <td>{control(u)}</td>
-                  </tr>
-                ))}
+                {members.map((u) => {
+                  const cells = u.prompt.split("|");
+                  return (
+                    <tr key={u.id}>
+                      <th scope="row">{cells[0]}</th>
+                      {cells.slice(1, -1).map((text, i) => <td key={i}>{text}</td>)}
+                      <td>{control(u)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
-          ) : (
-            members.map((u, i) => (
-              <div key={u.id}>
-                {i > 0 && active.family === "FLOWCHART_COMPLETION" && (
-                  <span aria-hidden>↓</span>
-                )}
-                {control(u)}
-              </div>
-            ))
-          )}
+          ) : active.family === "SUMMARY_COMPLETION" ? (
+            <p className="reading-summary">
+              {members.map((u) => {
+                const number = units.indexOf(u) + 1;
+                const [before, after] = u.prompt.split(/_{2,}|\[blank\]/i);
+                const limit = u.response.max_words!;
+                const value = answers[u.id] ?? "";
+                const over = value.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length > limit;
+                return (
+                  <label key={u.id}>
+                    {before}
+                    <span>({number})</span>{" "}
+                    <input type="text" data-number={number} maxLength={300}
+                      disabled={locked} value={value} spellCheck={false} autoComplete="off"
+                      onFocus={() => setIndex(number - 1)}
+                      onChange={e => update(u.id, e.target.value, false)}
+                      aria-invalid={over} />
+                    {after}{" "}
+                    <small>{fr ? `${limit} mots maximum` : `${limit} words maximum`}</small>{" "}
+                    {over && <span role="alert">{fr ? "Limite dépassée." : "Over the word limit."}</span>}
+                  </label>
+                );
+              })}
+            </p>
+          ) : active.family === "NOTE_COMPLETION" ? (
+            <ul>{members.map(u => <li key={u.id}>{control(u)}</li>)}</ul>
+          ) : active.family === "FLOWCHART_COMPLETION" ? (
+            <ol>
+              {members.map((u, i) => (
+                <li key={u.id}>
+                  {i > 0 && <span aria-hidden>↓</span>}
+                  {control(u)}
+                </li>
+              ))}
+            </ol>
+          ) : members.map(control)}
         </div>
       </div>
       <footer>

@@ -100,6 +100,7 @@ class Settings(BaseSettings):
     diagnostic_llm_log_dir: str = "logs/diagnostics"
     diagnostic_llm_log_bytes: int = Field(default=25_000_000, ge=1024)
     diagnostic_llm_log_backups: int = Field(default=4, ge=1, le=50)
+    diagnostic_llm_log_attempts: int = Field(default=50, ge=1, le=1000)
     openai_api_key: SecretStr | None = None
     openai_model: str = ""
     deepseek_api_key: SecretStr | None = None
@@ -137,6 +138,7 @@ class Settings(BaseSettings):
 
     reading_diagnostic_v2_enabled: bool = False
     reading_diagnostic_v3_enabled: bool = False
+    reading_timed_skill: Literal["2.0.0", "2.1.0"] = "2.0.0"
     reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
     reading_generation_provider: OptionalProvider = None

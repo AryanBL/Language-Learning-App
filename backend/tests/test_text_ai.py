@@ -144,6 +144,17 @@ def test_legacy_defaults_and_named_profiles():
     assert resolve_reading(s, "generate").metadata()["model_alias_for"] == "deepseek-flash"
 
 
+def test_kilo_lightning_prefers_prompt_json_with_schema():
+    cfg = resolve_reading(settings(
+        custom_base_url="https://api.kilo.ai/api/gateway",
+        reading_generation_provider="custom",
+        reading_generation_model="nvidia/nemotron-3.5-lightning:free",
+        reading_generation_thinking=False,
+    ), "generate")
+    assert cfg.output_mode == "prompt_json"
+    assert cfg.capability.output_modes == ("prompt_json", "json_object")
+
+
 def test_kilo_presets_remain_available_for_anonymous_requests(http_mock):
     kilo_url = "https://api.kilo.ai/api/gateway"
     allowed = settings(
@@ -492,6 +503,25 @@ def test_extra_parameters_cannot_override_a_managed_field(extra, http_mock):
                 "reasoning": {"effort": "low"},
             },
         ),
+        (
+            "openrouter",
+            "recursive/flint-v1.1:free",
+            {"reasoning_effort": "high"},
+            "strict_json_schema",
+            "max_tokens",
+            {
+                "provider": {"require_parameters": False, "allow_fallbacks": False},
+                "reasoning": {"effort": "high"},
+            },
+        ),
+        (
+            "openrouter",
+            "z-ai/glm-5.3:free",
+            {"temperature": 0.1, "reasoning_effort": "low", "thinking": True},
+            "strict_json_schema",
+            "max_tokens",
+            {"temperature": 0.1, "reasoning": {"enabled": True, "effort": "low"}},
+        ),
         ("custom", "test-model", {}, "prompt_json", "max_tokens", {}),
     ],
 )
@@ -574,6 +604,14 @@ def test_provider_serialization(http_mock, provider, model, extra, mode, token_f
         ("zai", "glm-5.3", {"thinking": False}, "thinking"),
         ("moonshot", "kimi-k3.1-pro", {"temperature": 1}, "temperature"),
         ("moonshot", "kimi-k3.1-pro", {"reasoning_effort": "medium"}, "reasoning_effort"),
+        ("openrouter", "recursive/flint-v1.1:free", {"thinking": False}, "thinking"),
+        (
+            "openrouter",
+            "recursive/flint-v1.1:free",
+            {"reasoning_effort": "medium"},
+            "reasoning_effort",
+        ),
+        ("openrouter", "recursive/flint-v1.1:free", {"temperature": 2.01}, "temperature"),
     ],
 )
 def test_reject_unsupported_before_any_http(provider, model, options, parameter, monkeypatch):
@@ -667,6 +705,7 @@ def test_usage_cache_and_reasoning_and_cost():
 @pytest.mark.parametrize(
     ("status", "data", "code"),
     [
+        (403, {"error": {"code": "pre_consume_token_quota_failed"}}, "quota_exhausted"),
         (401, {"error": {"message": "test-openai-key"}}, "invalid_credentials"),
         (400, {"error": {"code": "model_not_found"}}, "unsupported_model"),
         (400, {"error": {"code": "unsupported_parameter"}}, "unsupported_parameters"),
@@ -789,15 +828,22 @@ def test_openrouter_outage_falls_back_to_anonymous_kilo(
 
 
 @pytest.mark.parametrize("band", ["C2", "A1", "A2"])
-def test_timed_reading_wire_roundtrip(database, http_mock, monkeypatch, tmp_path, band):
+@pytest.mark.parametrize(
+    ("version", "router"), [("2.0.0", False), ("2.1.0", False), ("2.1.0", True)]
+)
+def test_timed_reading_wire_roundtrip(
+    database, http_mock, monkeypatch, tmp_path, band, version, router
+):
     """Run strict slot schemas including a real merge/re-review, without network I/O."""
     from jsonschema import validate
+    from pydantic import SecretStr
 
     from app.assessment.reading.fixtures import blind_draft, timed_draft
     from app.config import get_settings
 
     migrate(database)
     monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
+    monkeypatch.setenv("READING_TIMED_SKILL", version)
     monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "full")
     monkeypatch.setenv("DIAGNOSTIC_LLM_LOG_DIR", str(tmp_path))
     get_settings.cache_clear()
@@ -810,6 +856,20 @@ def test_timed_reading_wire_roundtrip(database, http_mock, monkeypatch, tmp_path
     )
     operations = []
     draft = None
+    if router:
+        s = s.model_copy(update={
+            "openrouter_api_key": SecretStr("test-router-secret"),
+            **{
+                f"reading_{op}_{key}": value
+                for op in ("generation", "refinement")
+                for key, value in {
+                    "provider": "openrouter",
+                    "model": "z-ai/glm-5.3:free",
+                    "thinking": True,
+                    "reasoning_effort": "low",
+                }.items()
+            },
+        })
 
     def exchange(req):
         nonlocal draft
@@ -817,15 +877,31 @@ def test_timed_reading_wire_roundtrip(database, http_mock, monkeypatch, tmp_path
         system, user = body["messages"]
         data = json.loads(user["content"])
         op = data["operation"]
+        if router and op != "review":
+            assert req.url.host == "openrouter.ai"
+            assert body["reasoning"] == {"enabled": True, "effort": "low"}
+            assert req.headers["authorization"] == "Bearer test-router-secret"
+        elif router:
+            assert req.url.host == "api.kilo.ai"
+            assert "test-router-secret" not in req.headers.get("authorization", "")
         operations.append(op)
         schema = body["response_format"]["json_schema"]["schema"]
         assert "_candidate_id" not in data
+        assert data["skill_version"] == version
+        if version == "2.1.0":
+            assert "MANDATORY for" not in system["content"]
+            assert "words EACH" not in system["content"]
+            if op == "review":
+                assert "Independently solve" in system["content"]
+                assert "previous_content" not in data
+                assert "blind_findings" not in data
         if op == "generate":
             draft = timed_draft(dict(data, _candidate_id="demonstration"))
             value = draft.model_dump()
             if band != "C2":
                 paragraph = value["passages"][1]["paragraphs"][1]
-                paragraph["text"] += " Il est utile."
+                # Keep both occurrences away from the resolvable second-sentence start.
+                paragraph["text"] = "Bonjour. " + paragraph["text"] + " Il est utile."
             for name in ("passages", "questions"):
                 value[name] = {q["slot"]: q for q in value[name]}
         elif op == "refine":
@@ -868,6 +944,7 @@ def test_timed_reading_wire_roundtrip(database, http_mock, monkeypatch, tmp_path
     expected = ["generate", "review"] if band == "C2" else ["generate"]
     assert operations == [*expected, "refine", "review"]
     path = tmp_path / "reading/calls.jsonl"
+    assert "test-router-secret" not in path.read_text()
     events = [json.loads(line) for line in path.read_text().splitlines()]
     assert {e["trace_id"] for e in events} == {result.trace_id}
     requests = [e for e in events if e["event"] == "request"]

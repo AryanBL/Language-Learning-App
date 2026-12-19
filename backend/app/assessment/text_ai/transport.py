@@ -32,6 +32,8 @@ def _error_code(status, error):
     code = error.get("code")
     if status == 429 and code == "PROMOTION_MODEL_LIMIT_REACHED":
         return "promotion_quota_exhausted"
+    if code == "pre_consume_token_quota_failed":
+        return "quota_exhausted"
     if status in (401, 403) or code in ("invalid_api_key", "authentication_error", 1002, 1004):
         return "invalid_credentials"
     if status == 429 or code in ("rate_limit_exceeded", 1302, 1305):
@@ -279,13 +281,21 @@ def complete(
         needs_strict = config.output_mode == "strict_json_schema" or (
             config.output_mode == "function" and config.capability.function_strict
         )
-        if needs_strict and adapt_schema is not None and strict_schema is None:
+        prompt_modes = ("json_object", "prompt_json")
+        if (
+            needs_strict or (reading_metadata and config.output_mode in prompt_modes)
+        ) and adapt_schema is not None and strict_schema is None:
             strict_schema = adapt_schema(full_schema)
+        prompt_schema = (
+            strict_schema
+            if reading_metadata and config.output_mode in prompt_modes and strict_schema
+            else full_schema
+        )
         body = ADAPTERS[config.adapter].body(
             config,
             messages,
             schema.__name__,
-            full_schema,
+            prompt_schema,
             strict_schema or full_schema,
         )
         # Long free-route calls otherwise disconnect before the first response byte.

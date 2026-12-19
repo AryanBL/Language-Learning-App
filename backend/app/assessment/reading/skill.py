@@ -166,6 +166,10 @@ class ReadingSkillContext:
     def compile(self, *, omit_example=False, families=()):
         compiled = []
         for fragment in self.instruction_fragments:
+            if fragment.role == "families":
+                rules = parse(fragment.content)
+                compiled.extend(f"{f}: {rules[f]}" for f in sorted(set(families)))
+                continue
             if fragment.role == "duplicate_reference" or (
                 fragment.role == "example" and omit_example
             ):
@@ -403,10 +407,11 @@ def load_reading_skill(
     if blueprint_version == "2.0.0":
         from .allocation import timed_blueprint
 
-        require(skill_version in (None, "2.0.0"), "unsupported_skill_version")
+        require(skill_version in (None, "2.0.0", "2.1.0"), "unsupported_skill_version")
         base = f"blueprints/{blueprint_id}.yaml"
-        prefix = "versions/2.0.0/"
-        design = prefix + "design.yaml"
+        selected = skill_version or "2.0.0"
+        prefix = f"versions/{selected}/"
+        design = "versions/2.0.0/design.yaml"
         bp = timed_blueprint(parse(read(base)), parse(read(design))[blueprint_id])
         paths = [
             prefix + "SKILL.md",
@@ -417,14 +422,36 @@ def load_reading_skill(
             "references/cefr-reading-framework.md",
             f"references/{LANGUAGES[language]}-guidelines.md",
         ]
+        if selected == "2.1.0":
+            paths = [*paths[:2], paths[-1]]
         parts = [Fragment("instruction", (path,), read(path)) for path in paths]
+        if selected == "2.1.0":
+            taxonomy = parse(read("references/competencies.yaml"))
+            competencies = {c for s in bp.specs for c in s.allowed_competencies}
+            parts.append(
+                Fragment(
+                    "instruction",
+                    ("references/competencies.yaml",),
+                    "\n".join(
+                        f"{c['id']}: {c['operation']}"
+                        for c in taxonomy["competencies"]
+                        if c["id"] in competencies
+                    ),
+                )
+            )
+            levels = prefix + "levels.yaml"
+            descriptors = parse(read(levels))
+            for band in dict.fromkeys(s.band for s in bp.specs):
+                parts.append(Fragment("instruction", (levels,), f"{band}: {descriptors[band]}"))
+            families = prefix + "families.yaml"
+            parts.append(Fragment("families", (families,), read(families)))
         # Pin the effective, expanded blueprint (including its inherited genre rules).
         manifest[base] = sha256(bp.model_dump_json().encode()).hexdigest()
         manifest["SKILL.md"] = manifest[paths[0]]
         digest = sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
         return ReadingSkillContext(
             "reading-diagnostic",
-            "2.0.0",
+            selected,
             operation,
             language,
             blueprint_id,
@@ -511,7 +538,7 @@ def load_blueprint_contexts(
         for op in operations
     }
     operation_assets = {*OPERATIONS.values(), *DRAFT_EXAMPLES.values()}
-    operation_assets.update(f"versions/2.0.0/{op}.md" for op in operations)
+    operation_assets.update(f"versions/{contexts[op].skill_version}/{op}.md" for op in operations)
     generation = contexts["generate"]
     require(
         all(

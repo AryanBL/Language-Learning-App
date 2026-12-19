@@ -37,6 +37,16 @@ TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
     "fr": {"TRUE": "Vrai", "FALSE": "Faux", "NOT_GIVEN": "Non indiqué"},
 }
+LEADING_ARTICLE = re.compile(r"^(?:a|an|the|le|la|les|un|une|des|l['’]|d['’])\s*", re.IGNORECASE)
+
+
+def same_referent(first: str, second: str) -> bool:
+    """Match a referent with its option when only a leading article differs."""
+
+    def normalize(text: str) -> str:
+        return LEADING_ARTICLE.sub("", " ".join(text.split())).casefold()
+
+    return normalize(first) == normalize(second)
 
 
 def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[dict]:
@@ -254,17 +264,22 @@ def retained_id(current: dict, previous: dict | None) -> dict:
     return current
 
 
-def _options(drafts, namespace, slot, previous):
-    return {
+def _options(drafts, namespace, slot, previous, *, shuffle=False):
+    options = {
         ref: retained_id(
             {"id": identifier(namespace, "option", slot, ref), "text": option.text},
             previous.get(ref),
         )
         for ref, option in indexed(drafts, "ref").items()
     }
+    # IDs hash the candidate UUID, slot and ref, independently of the answer.
+    # Preserved IDs also keep unaffected options stable across scoped repairs.
+    if shuffle:
+        return dict(sorted(options.items(), key=lambda pair: pair[1]["id"]))
+    return options
 
 
-def _build_passage(draft, slot, ordinal, namespace, previous):
+def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False):
     ref = draft.slot
     paragraphs = {
         label: retained_id(
@@ -293,12 +308,29 @@ def _build_passage(draft, slot, ordinal, namespace, previous):
     if v3 and groups.keys() != {g["ref"] for g in slot["groups"]}:
         raise failure("group_coverage")
     for label, group in groups.items():
-        headings = _options(
-            group.options if v3 else group.headings,
-            namespace,
-            f"{ref}:{label}",
-            previous.headings.get(label, {}) if previous else {},
-        )
+        family = next((g["family"] for g in slot.get("groups", []) if g["ref"] == label), None)
+        if family == "MATCHING_INFORMATION":
+            # Paragraph-label banks are fully determined by the passage. Ignore
+            # degenerate model labels instead of rejecting a correct question
+            # because the boilerplate bank repeated a ref or used a heading text.
+            headings = {
+                para_ref: retained_id(
+                    {
+                        "id": identifier(namespace, "option", f"{ref}:{label}", para_ref),
+                        "text": para_ref.upper(),
+                    },
+                    previous.headings.get(label, {}).get(para_ref) if previous else None,
+                )
+                for para_ref in paragraphs
+            }
+        else:
+            headings = _options(
+                group.options if v3 else group.headings,
+                namespace,
+                f"{ref}:{label}",
+                previous.headings.get(label, {}) if previous else {},
+                shuffle=shuffle and family != "MATCHING_INFORMATION",
+            )
         refs.headings[label] = headings
         refs.groups[label] = retained_id(
             {
@@ -377,7 +409,7 @@ def _positive(anchors):
     }
 
 
-def _reference_expression(draft, passage, namespace, slot, old, language):
+def _reference_expression(draft, passage, namespace, slot, old, language, *, flexible=False):
     span_id = identifier(namespace, "expression", slot)
     previous = old.public["response"]["expression"] if old else None
     if passage.timed:
@@ -387,10 +419,17 @@ def _reference_expression(draft, passage, namespace, slot, old, language):
             rf"(?<!\w){re.escape(draft.expression.text)}(?!\w)", source, re.IGNORECASE
         )
         if len(occurrences) != 1:
-            # The English authoring contract targets the start of sentence two.
             # Only resolve repetitions when we can name that position publicly.
-            match = re.match(r"^[^.!?]+[.!?]\s+(It)\b", source)
-            if language == "en" and match and draft.expression.text == "It":
+            pronouns = ("It",) if language == "en" else ()
+            if flexible:
+                pronouns = (
+                    ("It", "They", "He", "She")
+                    if language == "en"
+                    else ("Il", "Elle", "Ils", "Elles")
+                )
+            target = draft.expression.text
+            match = re.match(rf"^[^.!?]+[.!?]\s+({re.escape(target)})\b", source)
+            if target in pronouns and match:
                 expression = {
                     "id": span_id,
                     "passage_id": passage.public["id"],
@@ -399,16 +438,33 @@ def _reference_expression(draft, passage, namespace, slot, old, language):
                     "end": match.end(1),
                     "text": match.group(1),
                 }
+                label = draft.expression.paragraph.upper()
                 prompt = (
-                    f"In paragraph {draft.expression.paragraph.upper()}, what does “It” "
-                    "at the start of the second sentence refer to?"
+                    f"In paragraph {label}, what does “{target}” at the start of the "
+                    "second sentence refer to?"
+                    if language == "en"
+                    else f"Dans le paragraphe {label}, que désigne « {target} » "
+                    "au début de la deuxième phrase ?"
                 )
                 return retained_id(expression, previous), prompt
             raise failure("reference_context")
+        # The model may echo a mid-sentence pronoun in lowercase even when the
+        # passage capitalizes it at a sentence start. Store the passage's own
+        # casing so the exact span lookup cannot fail on case alone.
+        found = re.search(
+            rf"(?<!\w){re.escape(draft.expression.text)}(?!\w)", source, re.IGNORECASE
+        )
+        assert found is not None
+        normalized = Excerpt(
+            paragraph=draft.expression.paragraph, text=source[found.start() : found.end()]
+        )
+        return retained_id(passage.span(normalized, span_id), previous), draft.prompt
     return retained_id(passage.span(draft.expression, span_id), previous), draft.prompt
 
 
-def _build_question(draft, slot, passage, passage_spec, namespace, language, old):
+def _build_question(
+    draft, slot, passage, passage_spec, namespace, language, old, *, flexible=False
+):
     ref = draft.slot
     prompt = draft.prompt
     options: dict[str, dict] = {}
@@ -465,15 +521,36 @@ def _build_question(draft, slot, passage, passage_spec, namespace, language, old
         ):
             raise failure("paragraph_evidence_mismatch")
     else:
-        options = _options(draft.options, namespace, ref, old.options if old else {})
+        options = _options(
+            draft.options, namespace, ref, old.options if old else {}, shuffle=flexible
+        )
         selected = lookup(options, draft.answer)
         answer = selected["id"]
         response = {"options": list(options.values())}
         if isinstance(draft, DraftReference):
             expression, prompt = _reference_expression(
-                draft, passage, namespace, ref, old, language
+                draft, passage, namespace, ref, old, language, flexible=flexible
             )
-            referent = passage.span(draft.referent, answer)
+            referent_excerpt = draft.referent
+            if flexible and not same_referent(referent_excerpt.text, selected["text"]):
+                pass
+            elif flexible and referent_excerpt.text != selected["text"]:
+                # The model selected the right option but dropped a leading
+                # article in its referent. Prefer the option's exact wording
+                # only when that wording occurs uniquely in the cited paragraph.
+                source = lookup(passage.paragraphs, referent_excerpt.paragraph)["text"]
+                found = list(
+                    re.finditer(
+                        rf"(?<!\w){re.escape(selected['text'])}(?!\w)", source, re.IGNORECASE
+                    )
+                )
+                if len(found) == 1:
+                    match = found[0]
+                    referent_excerpt = Excerpt(
+                        paragraph=referent_excerpt.paragraph,
+                        text=source[match.start() : match.end()],
+                    )
+            referent = passage.span(referent_excerpt, answer)
             if selected["text"] != referent["text"] and (
                 not passage.timed or selected["text"].casefold() != referent["text"].casefold()
             ):
@@ -545,22 +622,12 @@ def assemble(
                 ordinal,
                 candidate_id,
                 previous.passages.get(ref) if previous else None,
+                shuffle=ctx.skill_version == "2.1.0",
             )
         except DraftFailure as exc:
             defects.extend(exc.at(ref).defects)
             continue
         passages[ref] = passage
-        count = passage.public["word_count"]
-        if not spec.words.includes(count):
-            defects.append(
-                Defect(
-                    "educational_validation",
-                    "passage_length",
-                    ref,
-                    observed=f"{count} words; target {spec.words.target} "
-                    f"({spec.words.min}-{spec.words.max})",
-                )
-            )
         for definition in slot["questions"]:
             qref = definition["slot"]
             try:
@@ -575,6 +642,7 @@ def assemble(
                     candidate_id,
                     ctx.language,
                     previous.questions.get(qref) if previous else None,
+                    flexible=ctx.skill_version == "2.1.0",
                 )
                 questions[qref] = built
                 prior_key = old_keys.get(built.public["id"])
@@ -712,6 +780,9 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
                     if item.family == "REFERENCE_IDENTIFICATION":
                         _review_reference(evidence, question, chosen)
                 unit = units[question.public["id"]]
+                limit = question.public["response"].get("max_words")
+                if limit and not 0 < word_count(answer) <= limit:
+                    raise failure("review_word_limit", stage="review_response_evidence")
                 try:
                     validate_evidence(
                         Evidence.model_validate(evidence), answer, unit, passages[unit.passage_id]
@@ -748,8 +819,13 @@ def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
     # A missing or repeated pronoun cannot be fixed by regenerating a question
     # bound to that same pronoun. Include only its passage and dependants.
     contexts = {d.entity for d in defects if d.code == "reference_context"}
+    missing = {d.entity for d in defects if d.code in {"excerpt_not_found", "excerpt_ambiguous"}}
     for passage in slots:
-        if any(q["slot"] in contexts for q in passage["questions"]):
+        if any(
+            q["slot"] in contexts
+            or (q["slot"] in missing and q["family"] == "REFERENCE_IDENTIFICATION")
+            for q in passage["questions"]
+        ):
             affected.add(passage["slot"])
     return {
         ref

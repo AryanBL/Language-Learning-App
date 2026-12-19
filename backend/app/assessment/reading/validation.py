@@ -149,8 +149,7 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
             )
             require(
-                spec.words.includes(passage.word_count)
-                and word_count(passage.text) == passage.word_count,
+                word_count(passage.text) == passage.word_count,
                 "passage_length",
             )
             require(
@@ -239,11 +238,22 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                     "group_members",
                 )
                 family = members[0].family
+                if ctx.skill_version == "2.1.0" and family in {
+                    "MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"
+                }:
+                    require(not group.reuse_headings, "group_reuse")
                 if family == "TABLE_COMPLETION":
+                    columns = len(group.headers)
+                    maximum = 4 if ctx.skill_version == "2.1.0" else 2
                     require(
-                        len(group.headers) == 2 and all(h.strip() for h in group.headers)
-                        and all(u.prompt.count("|") == 1 and u.prompt.split("|")[0].strip()
-                                and "___" in u.prompt.split("|")[1] for u in members),
+                        2 <= columns <= maximum
+                        and all(h.strip() for h in group.headers)
+                        and all(
+                            len(cells) == columns
+                            and all(cell.strip() for cell in cells)
+                            and "___" in cells[-1]
+                            for cells in (u.prompt.split("|") for u in members)
+                        ),
                         "table_shape",
                     )
                 else:

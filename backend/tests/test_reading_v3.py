@@ -36,7 +36,8 @@ def test_revision_must_preserve_legal_pairings_even_when_counts_match():
         validate_revision(bp, plans)
 
 
-def test_retry_citations_are_limited_to_the_questions_own_public_passage():
+@pytest.mark.parametrize("code", ["excerpt_not_found", "excerpt_ambiguous"])
+def test_retry_citations_are_limited_to_the_questions_own_public_passage(code):
     from jsonschema import Draft202012Validator
 
     q = dict(slot="q-a-1", family="VOCABULARY_IN_CONTEXT", passage="passage-a")
@@ -44,7 +45,10 @@ def test_retry_citations_are_limited_to_the_questions_own_public_passage():
     public = {
         "passages": [
             dict(
-                slot="passage-a", paragraphs=[dict(ref="a", text="The letter cited projections.")]
+                slot="passage-a", paragraphs=[
+                    dict(ref="a", text="The letter cited projections."),
+                    dict(ref="b", text="The second paragraph."),
+                ]
             ),
             dict(slot="passage-b", paragraphs=[dict(ref="a", text="The other passage.")]),
         ],
@@ -55,7 +59,7 @@ def test_retry_citations_are_limited_to_the_questions_own_public_passage():
         {
             "operation": "review",
             "public": public,
-            "defects": [dict(entity=q["slot"], code="excerpt_not_found")],
+            "defects": [dict(entity=q["slot"], code=code)],
         },
     )
     wire = bank._strict_schema(schema, keep_constraints=True)
@@ -69,8 +73,84 @@ def test_retry_citations_are_limited_to_the_questions_own_public_passage():
         evidence=dict(kind="text", anchors=[anchor]),
     )
     validator.validate(unit)
-    for anchor["text"] in ("It cited projections.", "The other passage."):
+    for anchor["text"] in ("It cited projections.", "The other passage.", "The second paragraph."):
         assert not validator.is_valid(unit)
+
+
+def test_missing_referent_reopens_only_its_passage_and_dependants():
+    from app.assessment.reading.assembly import repair_scope
+    from app.assessment.reading.defects import Defect
+
+    slots = [
+        dict(slot="a", questions=[
+            dict(slot="a1", family="REFERENCE_IDENTIFICATION"),
+            dict(slot="a2", family="SHORT_ANSWER"),
+        ]),
+        dict(slot="b", questions=[dict(slot="b1", family="MULTIPLE_CHOICE")]),
+    ]
+    error = Defect("reference_resolution", "excerpt_not_found", entity="a1")
+    assert repair_scope([error], slots) == {"a", "a1", "a2"}
+
+
+def test_only_paired_gap_markers_are_repaired():
+    items = [
+        dict(family="SUMMARY_COMPLETION", prompt="Use \x01___\x01."),
+        dict(family="SUMMARY_COMPLETION", prompt="Use \x01___."),
+        dict(family="SHORT_ANSWER", prompt="Use \x01___\x01."),
+        dict(family="SUMMARY_COMPLETION", prompt="Ali\x19s ___"),
+    ]
+    assert [q["prompt"] for q in bank._repair_draft({"questions": items})["questions"]] == [
+        "Use ___.", "Use \x01___.", "Use \x01___\x01.", "Ali\x19s ___",
+    ]
+
+
+def test_duplicate_paragraph_ref_gets_the_next_missing_letter():
+    raw = {
+        "passages": [
+            {
+                "paragraphs": [
+                    {"ref": "a"},
+                    {"ref": "b"},
+                    {"ref": "c"},
+                    {"ref": "c"},
+                    {"ref": "e"},
+                    {"ref": "f"},
+                ]
+            },
+            {"paragraphs": [{"ref": "a"}, {"ref": "d"}]},
+        ]
+    }
+    out = bank._repair_draft(raw)
+    assert [p["ref"] for p in out["passages"][0]["paragraphs"]] == list("abcdef")
+    assert [p["ref"] for p in out["passages"][1]["paragraphs"]] == ["a", "d"]
+
+
+def test_repair_strips_authoring_metadata_and_orders_paragraphs():
+    raw = {
+        "passages": [
+            {
+                "slot": "passage-a",
+                "paragraphs": {
+                    "b": {"ref": "b", "text": "Second."},
+                    "a": {"ref": "a", "text": "First."},
+                },
+                "groups": [{"ref": "g-a", "family": "TABLE_COMPLETION"}],
+            }
+        ],
+        "questions": [
+            {"slot": "q-a-1", "family": "TABLE_COMPLETION", "competency": "R02",
+             "group": "g-a", "max_words": 2},
+            {"slot": "q-a-2", "family": "MATCHING_HEADINGS", "competency": "R05",
+             "group": "g-a"},
+        ],
+    }
+    out = bank._repair_draft(raw)
+    assert [p["ref"] for p in out["passages"][0]["paragraphs"]] == ["a", "b"]
+    assert "family" not in out["passages"][0]["groups"][0]
+    assert out["questions"][0] == {"slot": "q-a-1", "family": "TABLE_COMPLETION"}
+    assert out["questions"][1] == {
+        "slot": "q-a-2", "family": "MATCHING_HEADINGS", "group": "g-a",
+    }
 
 
 def test_quoted_extract_is_distinct_from_an_elision_or_possessive():
@@ -156,6 +236,128 @@ def test_repeated_pronoun_is_located_publicly_and_blind_review_still_needs_a_tar
         _reference_expression(draft, passage, "test", "q-a-1", None, "en")
 
 
+@pytest.mark.parametrize("language,target,label", [
+    ("en", "They", "second sentence"), ("fr", "Elles", "deuxième phrase"),
+])
+def test_repeated_plural_pronoun_has_a_public_position(language, target, label):
+    source = f"Anna et Mia. {target} … . {target} … ."
+    passage = PassageRefs({"id": "p"}, {"d": {"id": "pd", "text": source}}, timed=True)
+    draft = DraftReference.model_construct(expression=Excerpt(paragraph="d", text=target))
+    span, prompt = _reference_expression(
+        draft, passage, "test", "q", None, language, flexible=True
+    )
+    assert span["start"] == source.index(target)
+    assert label in prompt and target in prompt and "D" in prompt
+
+
+def test_echoed_lowercase_pronoun_uses_the_passage_own_casing():
+    source = (
+        "Sam will meet you in the hall at nine forty-five. "
+        "He will show you the way. Please arrive early."
+    )
+    passage = PassageRefs({"id": "p"}, {"b": {"id": "pb", "text": source}}, timed=True)
+    draft = DraftReference.model_construct(
+        expression=Excerpt(paragraph="b", text="he"), prompt="What does “he” refer to?"
+    )
+    span, _ = _reference_expression(
+        draft, passage, "test", "q-a-2", None, "en", flexible=True
+    )
+    assert span["text"] == "He"
+    assert source[span["start"] : span["end"]] == "He"
+
+
+def test_ambiguous_lowercase_pronoun_still_requires_revision():
+    source = "Sam said he would come. Later he called."
+    passage = PassageRefs({"id": "p"}, {"b": {"id": "pb", "text": source}}, timed=True)
+    draft = DraftReference.model_construct(
+        expression=Excerpt(paragraph="b", text="he"), prompt="Who?"
+    )
+    with pytest.raises(DraftFailure, match="reference_context"):
+        _reference_expression(draft, passage, "test", "q", None, "en", flexible=True)
+
+
+def test_matching_information_bank_is_synthesized_from_paragraphs():
+    from app.assessment.reading.assembly import _build_passage
+    from app.assessment.reading.draft_contracts import DraftOption, DraftParagraph
+    from app.assessment.reading.draft_contracts_v2 import Group, PassageDraft
+
+    slot = {
+        "slot": "passage-a",
+        "band": "B1",
+        "genre": "article",
+        "topic": "x",
+        "purpose": "y",
+        "groups": [{"ref": "g-a", "family": "MATCHING_INFORMATION", "questions": ["q-a-1"]}],
+    }
+    draft = PassageDraft(
+        slot="passage-a",
+        title="Title",
+        paragraphs=[
+            DraftParagraph(ref="a", text="One paragraph."),
+            DraftParagraph(ref="b", text="Two paragraphs."),
+        ],
+        groups=[
+            Group(
+                ref="g-a",
+                instructions="Match each statement.",
+                headers=[],
+                reuse=True,
+                options=[
+                    DraftOption(ref="x", text="Wrong"),
+                    DraftOption(ref="x", text="Also wrong"),
+                ],
+            )
+        ],
+    )
+    refs = _build_passage(draft, slot, 1, "test", None, shuffle=True)
+    assert list(refs.headings["g-a"]) == ["a", "b"]
+    assert [option["text"] for option in refs.headings["g-a"].values()] == ["A", "B"]
+
+
+def test_reference_referent_may_drop_a_leading_article():
+    from app.assessment.reading.assembly import _build_question
+    from app.assessment.reading.draft_contracts import DraftOption, DraftReference
+
+    source = "A settled arrangement emerged slowly. Later the committee approved it."
+    passage = PassageRefs(
+        {"id": "p", "passage": "p", "target_band": "C2"},
+        {"d": {"id": "pd", "text": source}},
+        timed=True,
+    )
+    slot = {"slot": "q-a-1", "family": "REFERENCE_IDENTIFICATION", "competency": "R06"}
+    draft = DraftReference(
+        slot="q-a-1",
+        prompt="What does “it” refer to?",
+        justification="The sentence names the arrangement.",
+        family="REFERENCE_IDENTIFICATION",
+        options=[
+            DraftOption(ref="a", text="a settled arrangement"),
+            DraftOption(ref="b", text="the committee"),
+        ],
+        answer="a",
+        expression=Excerpt(paragraph="d", text="it"),
+        referent=Excerpt(paragraph="d", text="settled arrangement"),
+        additional_anchors=[],
+    )
+    built, key = _build_question(
+        draft, slot, passage, {"extractive_max_words": {}}, "test", "en", None, flexible=True
+    )
+    assert built.public["response"]["expression"]["text"] == "it"
+    anchors = key["evidence"]["anchors"]
+    assert any(anchor["text"] == "A settled arrangement" for anchor in anchors)
+    unrelated = draft.model_copy(
+        update={
+            "answer": "b",
+            "referent": Excerpt(paragraph="d", text="settled arrangement"),
+        }
+    )
+    with pytest.raises(DraftFailure, match="reference_target"):
+        _build_question(
+            unrelated, slot, passage, {"extractive_max_words": {}}, "test", "en", None,
+            flexible=True,
+        )
+
+
 def test_display_capitalization_resolves_to_the_passage_span():
     passage = PassageRefs(
         {"id": "p"},
@@ -229,12 +431,17 @@ def begin(client, attempt, stage=1):
     return path, body, reading
 
 
-@pytest.mark.parametrize("language", ["en", "fr"])
-def test_full_path(timed, language):
+@pytest.mark.parametrize(
+    ("language", "version"), [("en", "2.0.0"), ("fr", "2.0.0"), ("en", "2.1.0")]
+)
+def test_full_path(timed, monkeypatch, language, version):
     client, db = timed
+    monkeypatch.setenv("READING_TIMED_SKILL", version)
+    get_settings.cache_clear()
     attempt = start(client, make_profile(client, language))
     for stage, band in enumerate(("screening", "B2", "C1", "C2"), 1):
         module = stock(db, band, language)
+        assert module["skill_version"] == version
         path, body, reading = begin(client, attempt, stage)
         answers = {
             k["unit_id"]: k["answer"][0] if isinstance(k["answer"], list) else k["answer"]
@@ -313,13 +520,141 @@ def test_timeout_and_concurrent_save(timed, monkeypatch, database):
             db.execute(sql)
 
 
-def test_generation_matrix(timed):
+@pytest.mark.parametrize("version", ["2.0.0", "2.1.0"])
+def test_generation_matrix(timed, monkeypatch, version):
+    monkeypatch.setenv("READING_TIMED_SKILL", version)
+    get_settings.cache_clear()
     _, db = timed
     for lang in ("fr", "en"):
         for band in configuration.BLUEPRINT_IDS:
             module = stock(db, band, lang)
             assert module["status"] == "accepted"
+            assert module["skill_version"] == version
             assert [c["operation"] for c in module["provenance"]["calls"]] == ["generate", "review"]
+
+
+def test_flexible_wire_and_pinned_snapshot():
+    from app.assessment.reading import assembly, draft_contracts_v2
+    from app.assessment.reading.skill import load_blueprint_contexts
+
+    info = {"slot": "q-a-1", "family": "MATCHING_INFORMATION", "competency": "R05", "group": "g-a"}
+    info_slots = [
+        {
+            "slot": "passage-a",
+            "band": "B1",
+            "genre": "article",
+            "topic": "x",
+            "purpose": "y",
+            "words": {"min": 100, "max": 200, "target": 150},
+            "paragraphs": {"min": 3, "max": 5},
+            "questions": [info],
+            "groups": [
+                {"ref": "g-a", "family": "MATCHING_INFORMATION", "questions": ["q-a-1"]}
+            ],
+        }
+    ]
+    info_schema = bank._slot_schema(
+        draft_contracts_v2.Generation.model_json_schema(),
+        [info], review=False, passages=info_slots, flexible=True,
+    )["properties"]
+    group = info_schema["passages"]["properties"]["passage-a"]["properties"]["groups"][
+        "properties"
+    ]["g-a"]
+    assert group["properties"]["options"]["minItems"] == 0
+    assert group["properties"]["options"]["maxItems"] == 5
+    assert info_schema["questions"]["properties"]["q-a-1"]["properties"]["answer"]["enum"] == list(
+        "abcde"
+    )
+
+    old = configuration.current_config("en", skill_version="2.0.0")
+    new = configuration.current_config("en", skill_version="2.1.0")
+    assert old.skill_hash != new.skill_hash
+    for snapshot in (old, new):
+        assert configuration.resolve(
+            snapshot.model_dump(), "en", snapshot.rubric_version
+        ).config == snapshot
+    ctx = load_blueprint_contexts("en", "screening", "2.0.0", skill_version="2.1.0")
+    gen = ctx["generate"]
+    slots = assembly.slot_table(gen, allocate(gen.blueprint, False))
+    questions = [q for p in slots for q in p["questions"]]
+    families = {q["family"] for q in questions}
+    system = gen.compile(families=families)
+    assert "REFERENCE_IDENTIFICATION:" in system and "FLOWCHART_COMPLETION:" not in system
+    assert "identical to the correct option's text" in system
+    assert "FALSE/NO needs evidence incompatible" in ctx["review"].compile(families=families)
+    schema = bank._slot_schema(
+        draft_contracts_v2.Generation.model_json_schema(),
+        questions, review=False, passages=slots, flexible=True,
+    )
+    props = schema["properties"]
+    searched = schema["$defs"]["AbsenceEvidence"]["properties"]["searched"]
+    assert searched["items"]["enum"] == list("abcdef")
+    paragraphs = props["passages"]["properties"]["passage-a"]["properties"]["paragraphs"]
+    assert "minItems" not in paragraphs and "maxItems" not in paragraphs
+    assert "pattern" not in paragraphs["items"]["properties"]["text"]
+    ref = next(q["slot"] for q in questions if q["family"] == "REFERENCE_IDENTIFICATION")
+    expr = props["questions"]["properties"][ref]["properties"]["expression"]
+    assert expr["properties"]["paragraph"]["enum"] == list("abcde")
+    assert "It" in expr["properties"]["text"]["enum"]
+    assert "I" not in expr["properties"]["text"]["enum"]
+    french = bank._slot_schema(
+        draft_contracts_v2.Generation.model_json_schema(),
+        questions, review=False, passages=slots, flexible=True, language="fr",
+    )["properties"]["questions"]["properties"][ref]["properties"]["expression"]
+    assert "Elle" in french["properties"]["text"]["enum"]
+    assert "I" not in french["properties"]["text"]["enum"]
+    unbounded = bank._slot_schema(
+        draft_contracts_v2.Generation.model_json_schema(),
+        questions, review=False, passages=slots, flexible=True,
+    )["properties"]
+    paragraphs = unbounded["passages"]["properties"]["passage-a"]["properties"]["paragraphs"]
+    assert "minItems" not in paragraphs and "maxItems" not in paragraphs
+    assert "pattern" not in paragraphs["items"]["properties"]["text"]
+
+
+def test_no_partial_answer_enum_for_long_passage():
+    passage = " ".join(f"item{i}" for i in range(500)) + " another lot."
+    assert not bank._extract_choices({"questions": [], "passages": []}, "q", [passage], 2)
+
+
+def test_option_order_is_stable_and_independent_of_correct_ref():
+    from app.assessment.reading.assembly import _options
+    from app.assessment.reading.draft_contracts import DraftOption
+
+    choices = [DraftOption(ref=r, text=r.upper()) for r in "abcd"]
+    positions = set()
+    for i in range(60):
+        before = _options(choices, str(i), "q", {}, shuffle=True)
+        after = _options(choices, "repair", "q", before, shuffle=True)
+        assert list(before.items()) == list(after.items())
+        assert before["a"]["text"] == "A"
+        positions.add(list(before).index("a"))
+    assert positions == set(range(4))
+
+
+def test_table_column_count_and_heading_policy():
+    from app.assessment.reading import assembly, fixtures, validation
+
+    ctx = load_reading_skill("generate", "en", "screening", "2.0.0", skill_version="2.1.0")
+    plans = allocate(ctx.blueprint, False)
+    plans[0].families[:2] = ["TABLE_COMPLETION"] * 2
+    plans[1].families[:2] = ["MATCHING_HEADINGS"] * 2
+    validate_revision(ctx.blueprint, plans)
+    slots = assembly.slot_table(ctx, plans)
+    draft = fixtures.timed_draft(dict(slots=slots, _candidate_id="table", language="en"))
+    draft.passages[0].groups[0].headers = ["Site", "Day", "Code"]
+    for q in draft.questions[:2]:
+        q.prompt = q.prompt.replace("|", "| Tuesday |")
+    candidate = assembly.assemble(draft, ctx, slots, "table").candidate
+    validation.validate_candidate(candidate, ctx, plans)
+    table, headings = candidate.public.groups[:2]
+    headings.reuse_headings = True
+    with pytest.raises(ReadingError, match="group_reuse"):
+        validation.validate_candidate(candidate, ctx, plans)
+    headings.reuse_headings = False
+    table.headers.pop()
+    with pytest.raises(ReadingError, match="table_shape"):
+        validation.validate_candidate(candidate, ctx, plans)
 
 
 def test_evaluation_retry_uses_the_locked_submission(timed, monkeypatch):
@@ -384,3 +719,35 @@ def test_closed_browser_worker_and_combined_report(timed, monkeypatch):
     ).fetchone()["reading_result"]
     assert report["status"] == "inconclusive"
     assert "timeout_insufficient" in report["reasons"]
+
+
+def test_english_authoring_guidance_tracks_allocated_families():
+    text = bank._english_slot_guidance([
+        {"family": "MATCHING_INFORMATION", "competency": "R05"},
+        {"family": "SHORT_ANSWER", "competency": "R02"},
+        {"family": "NOTE_COMPLETION", "competency": "R02"},
+    ])
+    assert "text organization" in text
+    assert text.count("separate fact") == 1
+    assert "heading letter" not in text
+    assert "antecedent" not in text
+    assert not bank._english_slot_guidance([{"family": "MULTIPLE_CHOICE", "competency": "R01"}])
+
+
+def test_blind_matching_answers_use_only_public_refs_from_their_passage():
+    passages = [
+        {"slot": passage, "groups": [{"ref": "g", "options": [{"ref": r} for r in refs]}]}
+        for passage, refs in (("passage-a", "ab"), ("passage-b", "cba"))
+    ]
+    questions = [
+        {"slot": "q-b-1", "family": "MATCHING_FEATURES", "passage": "passage-b", "group": "g"},
+        {"slot": "q-a-1", "family": "MATCHING_HEADINGS", "passage": "passage-a", "group": "g"},
+    ]
+    schema = bank._slot_schema(
+        Review.model_json_schema(), questions, review=True, flexible=True, public_passages=passages
+    )
+    fields = bank._strict_schema(schema, keep_constraints=True)["properties"]["units"]["properties"]
+    for slot, refs in (("q-b-1", "cba"), ("q-a-1", "ab")):
+        solved, unsolved = fields[slot]["anyOf"]
+        assert solved["properties"]["answer"]["enum"] == list(refs)
+        assert unsolved["properties"]["family"]["enum"] == ["UNSOLVED"]

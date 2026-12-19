@@ -70,10 +70,12 @@ OUTPUT_CONTRACTS["2.0.0"] = OutputContract(PublicModule, TypeAdapter(list[Privat
 
 @traced
 def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
-    timed = skill_version == "2.0.0" or (
+    timed = skill_version in ("2.0.0", "2.1.0") or (
         skill_version is None and get_settings().reading_diagnostic_v3_enabled
     )
     version = "2.0.0" if timed else BLUEPRINT_VERSION
+    if timed and skill_version is None:
+        skill_version = get_settings().reading_timed_skill
     blueprints = {}
     manifest: dict[str, str] = {}
     for identifier in BLUEPRINT_IDS:
@@ -122,7 +124,6 @@ def resolve(snapshot, language, rubric) -> Runtime:
                     config.scoring_policy,
                     config.output_contract_version,
                     config.blueprint_version,
-                    config.skill_version,
                 )
                 == (
                     policy_v3.TIMING,
@@ -130,10 +131,10 @@ def resolve(snapshot, language, rubric) -> Runtime:
                     policy_v3.SCORING_VERSION,
                     "2.0.0",
                     "2.0.0",
-                    "2.0.0",
                 ),
                 "incompatible_snapshot",
             )
+            text.require(config.skill_version in ("2.0.0", "2.1.0"), "incompatible_snapshot")
         routing = ROUTING_POLICIES[config.routing_policy]
         scoring = SCORING_POLICIES[config.scoring_policy]
         output = OUTPUT_CONTRACTS[config.output_contract_version]

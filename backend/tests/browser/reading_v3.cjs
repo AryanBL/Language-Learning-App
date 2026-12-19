@@ -2,7 +2,11 @@ const assert = require("node:assert/strict");
 const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
 
 (async () => {
-  const browser = await puppeteer.launch({headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+  const browser = await puppeteer.launch({
+    executablePath: process.env.CHROMIUM,
+    headless: true,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  });
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -14,7 +18,7 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     await handle.asElement().click();
   }
   async function open(){
-    await page.waitForSelector('#learning-content[data-learning-language="fr"]');
+    await page.waitForSelector('#learning-content[data-learning-language="en"]');
     await page.evaluate(()=>location.hash="diagnostic");
     await (await page.waitForSelector(root+" summary",{visible:true})).click();
   }
@@ -25,8 +29,8 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     await page.type("#password",process.env.BROWSER_PASSWORD);
     await page.click('form button[type="submit"]');
     await page.waitForSelector("#active-profile");
-    const fr=await page.$eval("#active-profile",s=>[...s.options].find(o=>o.textContent.includes("French")).value);
-    await page.select("#active-profile",fr);
+    const en=await page.$eval("#active-profile",s=>[...s.options].find(o=>o.textContent.includes("English")).value);
+    await page.select("#active-profile",en);
     await open();
     await press("Reading");
     await press("Open reading stage");
@@ -52,7 +56,7 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
       await radio.focus();
       await page.keyboard.press("Space");
     }
-    else await page.type(question+" input[type=text]","école");
+    else await page.type(question+" input[type=text]","library");
     await page.waitForSelector('.reading-numbers button[data-done=true]');
     await page.waitForFunction(()=>document.querySelector(".reading-clock [role=status]").innerText==="Saved");
     await press("Next");

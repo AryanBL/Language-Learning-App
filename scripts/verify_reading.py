@@ -30,7 +30,9 @@ def verify(language, automatic=False):
                 (language, band, snapshot),
             ).fetchall()
             covered = False
-            ctx = load_reading_skill("generate", language, band, "2.0.0")
+            ctx = load_reading_skill(
+                "generate", language, band, "2.0.0", skill_version=snapshot.obj["skill_version"]
+            )
             for row in rows:
                 provenance = row["provenance"]
                 trace = provenance["trace_id"]

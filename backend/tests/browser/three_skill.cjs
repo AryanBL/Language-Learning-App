@@ -49,7 +49,7 @@ const answers = {
     await page.click(fa ? '#skill-listening' : '#skill-reading');
     await page.select('#correction', 'selective');
     await page.click('.profile-form button[type="submit"]');
-    await page.waitForSelector(`#overview[data-learning-language="${language}"]`);
+    await page.waitForSelector(`#learning-content[data-learning-language="${language}"]`);
     await page.waitForSelector('#diagnostic[aria-busy="false"]');
   }
   async function login() {
@@ -143,8 +143,16 @@ const answers = {
     await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'no-preference'}]);
     await page.setRequestInterception(true);
     let blocked = true;
+    let failRefresh = true;
+    const starts = [];
     const network = request => {
-      if (blocked && request.method() === 'POST' && request.url().endsWith('/diagnostics')) {
+      if (request.url().endsWith('/diagnostics') && request.method() === 'GET' && starts.length === 2 && failRefresh) {
+        failRefresh = false;
+        return request.abort('internetdisconnected');
+      }
+      if (request.method() === 'POST' && request.url().endsWith('/diagnostics')) {
+        starts.push(JSON.parse(request.postData()).request_id);
+        if (!blocked) return request.continue();
         return request.abort('internetdisconnected');
       }
       return request.continue();
@@ -153,7 +161,12 @@ const answers = {
     await button('#diagnostic', 'Start diagnostic');
     await page.waitForSelector('#diagnostic .notice.error');
     blocked = false;
+    await button('#diagnostic', 'Retry start');
     await button('#diagnostic', 'Reload');
+    await ready();
+    assert.equal(starts.length, 2);
+    assert.ok(starts[0]);
+    assert.equal(starts[0], starts[1]);
     await page.waitForSelector('#diagnostic[aria-busy="false"]');
     for (const language of ['en', 'fr']) {
       const fa = language === 'fr';
@@ -161,6 +174,7 @@ const answers = {
         await page.setViewport({width: 390, height: 844});
         await page.select('#interface-language', 'fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
+        await page.click('.sections-toggle[aria-expanded="false"]');
         await button('.profile-selector', 'افزودن پروفایل');
         await page.waitForSelector('input[name="learning"][value="fr"]');
         await createProfile('fr', 'en', true);
@@ -169,14 +183,17 @@ const answers = {
       } else {
         await page.setViewport({width: 1440, height: 900});
       }
-      await button('section[aria-labelledby="three-skill-title"]', fa ? 'شروع ارزیابی' : 'Start diagnostic');
+      if (fa) await button('section[aria-labelledby="three-skill-title"]', 'شروع ارزیابی');
       for (const skill of ['reading', 'writing', 'listening']) {
         await ready();
         await button(skillStep, fa ? 'ادامه' : 'Continue');
         for (let n = 1; n <= 5; n++) {
           await page.waitForFunction((sel, n) =>
             document.querySelector(sel + ' .diagnostic-task small')?.textContent.includes(' ' + n + ' ·'),
-          {}, skillStep, n);
+          {}, skillStep, n).catch(async error => {
+            const text = await page.$eval(skillStep, element => element.innerText);
+            throw new Error(`${language} ${skill} task ${n}: ${text}`, {cause: error});
+          });
           await ready();
           assert.equal(await page.$eval(skillStep + ' .answer-field', el => el.dir), 'ltr');
           assert.equal(await page.$(skillStep + ' details.evidence'), null);
@@ -225,6 +242,7 @@ const answers = {
       assert.equal(await page.$eval(skillStep + ' details.evidence', el => el.open), true);
       await page.evaluate(() => document.querySelector('#diagnostic').scrollIntoView());
       if (!fa) await screenshot('placement-english.png');
+      await page.evaluate(() => location.hash = 'roadmap');
       await page.locator('#generate-roadmap').click();
       await page.waitForSelector('.milestones');
       if (!fa) {
@@ -234,13 +252,14 @@ const answers = {
       await button('.milestones', fa ? 'شروع تمرین روزانه · خواندن' : 'Start daily practice · Reading');
       await page.waitForSelector('input[name="practice-answer"]');
       await page.click('input[name="practice-answer"]');
-      await button('section[aria-labelledby="plan-title"]', fa ? 'ثبت تمرین' : 'Submit practice');
-      await page.waitForSelector('section[aria-labelledby="plan-title"] [role="status"] h4');
+      await button('#practice', fa ? 'ثبت تمرین' : 'Submit practice');
+      await page.waitForSelector('#practice [role="status"] h4');
       if (!fa) {
         const feedback = await page.$('#practice');
         await feedback.screenshot({path: path.join(assets, 'practice-english.png')});
       }
       await page.reload();
+      await page.evaluate(() => location.hash = 'roadmap');
       await page.waitForFunction(() => document.querySelectorAll('section[aria-labelledby="plan-title"] select option').length >= 2);
       assert.equal(await page.$$eval('.milestones li', els => els.length), 3);
       console.log(language, 'diagnostic, audible playback, roadmap, persisted practice');
@@ -248,10 +267,13 @@ const answers = {
     await button('.account-controls', 'خروج');
     await page.waitForFunction(() => location.pathname === '/login');
     await login();
+    await page.evaluate(() => location.hash = 'roadmap');
     await page.waitForSelector('.milestones');
+    await page.evaluate(() => location.hash = 'diagnostic');
     assert.equal(await page.$eval('.learner-workspace', el => el.dir), 'rtl');
-    const history = '#diagnostic select';
-    await page.waitForSelector(history);
+    const history = '#diagnostic .attempt-options select';
+    await page.locator('#diagnostic .attempt-options summary').click();
+    await page.waitForSelector(history, {visible: true});
     const previous = await page.$eval(history, el => el.value);
     await button('#diagnostic', 'شروع ارزیابی تازه');
     await page.waitForFunction((selector, old) => document.querySelector(selector)?.value !== old, {}, history, previous);

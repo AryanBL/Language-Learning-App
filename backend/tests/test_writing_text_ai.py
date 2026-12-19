@@ -376,6 +376,8 @@ def test_usage_and_error_normalization(configure):
     assert reply.usage["non_reasoning_output_tokens"] == 60
     assert reply.usage["provider_reported_cost"] == 0.001
     assert reply.usage["estimated_cost"] is None
+    quota = b'{"error":{"code":"pre_consume_token_quota_failed"}}'
+    assert transport.parsed_reply(403, quota, config, 2).error == "quota_exhausted"
     for status, error in (
         (401, "invalid_credentials"),
         (404, "unsupported_model"),

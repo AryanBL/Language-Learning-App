@@ -501,6 +501,7 @@ def process_once():
             in (
                 "configuration",
                 "invalid_credentials",
+                "quota_exhausted",
                 "data_policy_unavailable",
                 "unsupported_model",
                 "unsupported_parameter",

@@ -144,19 +144,33 @@ def run(workdir, scripts, writing):
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
         "AI_DEFAULT_PROVIDER": "fixture",
+        # A developer's live model settings in .env must not leak into fixtures.
+        **{
+            f"READING_{operation}_{field}": value
+            for operation in ("GENERATION", "REVIEW", "REFINEMENT")
+            for field, value in (
+                ("PROVIDER", "fixture"), ("MODEL", "synthetic-v1"), ("OUTPUT_MODE", " ")
+            )
+        },
         # Local live routes can set thinking toggles unsupported by fixtures.
         # Empty strings fall through to .env; whitespace resolves to None.
         "READING_GENERATION_THINKING": " ",
         "READING_REVIEW_THINKING": " ",
         "READING_REFINEMENT_THINKING": " ",
+        "READING_GENERATION_REASONING_EFFORT": " ",
+        "READING_REVIEW_REASONING_EFFORT": " ",
+        "READING_REFINEMENT_REASONING_EFFORT": " ",
+        "READING_REVIEW_TEMPERATURE": " ",
         "AUDIO_PROVIDER": "fixture",
         "READING_DIAGNOSTIC_V3_ENABLED": "true" if scripts=="reading_v3.cjs" else "false",
+        "READING_TIMED_SKILL": "2.1.0",
         "READING_DIAGNOSTIC_V2_ENABLED": "true"
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",
         "APP_ENVIRONMENT": "test",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
+        "BROWSER_EXPECT_TIMEOUT": "1",
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
@@ -192,7 +206,7 @@ def run(workdir, scripts, writing):
                     with patch.dict(os.environ,env):
                         get_settings.cache_clear()
                         for band in ("screening","A2","A2","A2"):
-                            result=bank.generate(db,"fr",band,bank.ConfiguredContent())
+                            result = bank.generate(db, "en", band, bank.ConfiguredContent())
                             assert result.module_id,result.reasons
                     get_settings.cache_clear()
             processes.append(

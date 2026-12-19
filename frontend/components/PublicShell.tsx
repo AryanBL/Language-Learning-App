@@ -31,7 +31,7 @@ export default function PublicShell({ initial, children }: { initial: Interface;
       </nav>
       <nav className="account-nav" aria-label={fa ? "حساب کاربری" : "Account"}>
         <button ref={trigger} type="button" className="locale-control" popoverTarget="language-picker"
-          aria-label={fa ? "زبان سایت: فارسی" : "Site language: English"}
+          aria-label={fa ? "فارسی، زبان سایت" : "EN, site language: English"}
           onKeyDown={event => {
             if (event.key === "ArrowDown" || event.key === "ArrowUp") {
               event.preventDefault();

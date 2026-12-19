@@ -13,6 +13,7 @@ from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 
+from app.assessment import attempt_log
 from app.assessment.text_ai.configuration import credential_secrets
 from app.config import get_settings
 
@@ -91,6 +92,20 @@ def event(name, *, payload=None, failed=False, **fields):
         if failed:
             _append(root / "errors.jsonl", summary, settings)
         if mode == "full":
+            run = ctx.get("_reading_run")
+            if run is not None:
+                try:
+                    attempt_log.handle_event(
+                        run,
+                        data,
+                        payload,
+                        settings,
+                        lambda value: _clean(value, secrets),
+                    )
+                except Exception as exc:
+                    logging.getLogger(__name__).warning(
+                        "Diagnostic attempt log write failed: %s", type(exc).__name__
+                    )
             if payload is not None:
                 data["payload"] = payload
             _append(root / ctx["skill"] / "calls.jsonl", encode(data), settings)
@@ -109,6 +124,17 @@ def trace_id():
     return (_context.get() or {})["trace_id"]
 
 
+def _finish_attempt(run, **fields):
+    if run is None:
+        return
+    try:
+        attempt_log.finish(run, **fields)
+    except Exception as exc:
+        logging.getLogger(__name__).warning(
+            "Diagnostic attempt log write failed: %s", type(exc).__name__
+        )
+
+
 def workflow(skill):
     def decorate(fn):
         @wraps(fn)
@@ -121,14 +147,31 @@ def workflow(skill):
                 label = context["skill"]
             if label not in ("reading", "listening", "writing"):
                 return fn(*args, **kwargs)
-            token = _context.set({"skill": label, "trace_id": str(uuid4()), "_start": monotonic()})
+            trace_id = str(uuid4())
+            started = monotonic()
+            run = (
+                attempt_log.start_run(
+                    label,
+                    trace_id,
+                    datetime.now(UTC).isoformat(timespec="milliseconds"),
+                    started,
+                )
+                if label == "reading"
+                else None
+            )
+            context = {"skill": label, "trace_id": trace_id, "_start": started}
+            if run is not None:
+                context["_reading_run"] = run
+            token = _context.set(context)
             try:
                 result = fn(*args, **kwargs)
                 failed = getattr(result, "module_id", True) is None
                 event("finished", failed=failed, reasons=getattr(result, "reasons", ()))
+                _finish_attempt(run, result=result)
                 return result
             except Exception as exc:
                 event("failed", failed=True, error=getattr(exc, "code", type(exc).__name__))
+                _finish_attempt(run, error=exc)
                 raise
             finally:
                 _context.reset(token)

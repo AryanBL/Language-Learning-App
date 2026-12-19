@@ -4,6 +4,7 @@ import re
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
 from random import uniform
+from string import ascii_lowercase
 from time import monotonic, sleep
 from typing import Any, Protocol
 from uuid import uuid4
@@ -24,6 +25,7 @@ from app.assessment.reading.assembly import (
 )
 from app.assessment.reading.contracts import (
     BLUEPRINT_VERSION,
+    EXTRACTIVE,
     MATCHING,
     Candidate,
     PublicModule,
@@ -144,7 +146,9 @@ def _paragraph_plan(target):
     return count, round(target / count)
 
 
-def _slot_schema(schema, questions, *, review, passages=()):
+def _slot_schema(
+    schema, questions, *, review, passages=(), flexible=False, language="en", public_passages=()
+):
     """Require one object per allocated slot, including an independent UNSOLVED path."""
     schema = deepcopy(schema)
     field = "units" if review else "questions"
@@ -158,15 +162,24 @@ def _slot_schema(schema, questions, *, review, passages=()):
         props["family"] = {"type": "string", "enum": [family]}
         return item
 
+    # Matching options live on the public group. Group refs are local to a passage.
+    group_options = {
+        (p["slot"], group["ref"]): group["options"]
+        for p in public_passages
+        for group in p.get("groups", ())
+    }
     fields = {}
     for q in questions:
         slot = q["slot"]
         item = branch(q["family"], slot)
         if review:
-            if q.get("options"):
+            options = q.get("options")
+            if not options and q["family"] in MATCHING:
+                options = group_options.get((q.get("passage"), q.get("group")))
+            if options:
                 item["properties"]["answer"] = {
                     "type": "string",
-                    "enum": [o["ref"] for o in q["options"]],
+                    "enum": [o["ref"] for o in options],
                 }
             item = {"anyOf": [item, branch("UNSOLVED", slot)]}
         fields[slot] = item
@@ -191,6 +204,9 @@ def _slot_schema(schema, questions, *, review, passages=()):
             longest = max(p["paragraphs"]["max"] for p in passages)
             letters = list("abcdefghijklmnopqrstuvwxyz"[:longest])
             definitions["Excerpt"]["properties"]["paragraph"] = {"type": "string", "enum": letters}
+            if flexible:
+                searched = definitions["AbsenceEvidence"]["properties"]["searched"]
+                searched["items"] = {"type": "string", "enum": letters}
         template = definitions.pop("PassageDraft" if v3 else "DraftPassage")
         for passage in passages:
             slot = passage["slot"]
@@ -200,25 +216,20 @@ def _slot_schema(schema, questions, *, review, passages=()):
             if v3:
                 limits = passage["paragraphs"]
                 count = limits["max"]
-                words = passage["words"]
-                low = (words["min"] + count - 1) // count
-                # Leave room to finish the last sentence. A hard per-paragraph
-                # ceiling at the average maximum caused the decoder to join
-                # words or stop mid-sentence. The passage limit remains binding.
-                high = words["max"] // count + 16
+                minimum = 0
                 paragraph = deepcopy(definitions["DraftParagraph"])
                 paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
-                # Bound whitespace-delimited tokens during decoding. The canonical
-                # validator still counts actual words and checks the whole passage.
-                paragraph["properties"]["text"] = {
-                    "type": "string",
-                    "pattern": rf"^\S+( \S+){{{low - 1},{high - 1}}}$",
-                }
-                props["paragraphs"].update(minItems=count, maxItems=count, items=paragraph)
+                # No word-count bounds during decoding — the model writes freely.
+                props["paragraphs"].update(items=paragraph)
                 for q in passage["questions"]:
                     question_props = fields[q["slot"]]["properties"]
                     if "options" in question_props:
                         question_props["answer"] = {"type": "string", "enum": list("abcd")}
+                    elif flexible and q["family"] == "MATCHING_INFORMATION":
+                        question_props["answer"] = {
+                            "type": "string",
+                            "enum": letters[:count],
+                        }
                     if "max_words" in q:
                         question_props["answer"]["items"] = {
                             "type": "string",
@@ -228,6 +239,8 @@ def _slot_schema(schema, questions, *, review, passages=()):
                         question_props["group"] = {"type": "string", "enum": [q["group"]]}
                     if q["family"].endswith("_COMPLETION"):
                         label = r"[^|_]{1,60}[|]" if q["family"] == "TABLE_COMPLETION" else ""
+                        if flexible and label:
+                            label = r"([^|_]{1,60}[|]){1,3}"
                         question_props["prompt"] = {
                             "type": "string",
                             "pattern": "^" + label + r"[^|_]{0,180}___[^|_]{0,180}$",
@@ -236,7 +249,7 @@ def _slot_schema(schema, questions, *, review, passages=()):
                         evidence = deepcopy(definitions["TextEvidence"])
                         evidence["properties"]["anchors"]["minItems"] = 2
                         question_props["evidence"] = evidence
-                    if q["family"] == "REFERENCE_IDENTIFICATION":
+                    if not flexible and q["family"] == "REFERENCE_IDENTIFICATION":
                         fields[q["slot"]]["properties"]["expression"] = {
                             "type": "object",
                             "properties": {
@@ -245,6 +258,24 @@ def _slot_schema(schema, questions, *, review, passages=()):
                             },
                             "additionalProperties": False,
                         }
+                    elif flexible and q["family"] == "REFERENCE_IDENTIFICATION":
+                        # The expression is the pronoun itself. Constrain it to
+                        # third-person pronouns so a noun phrase or "I" cannot be
+                        # decoded into this slot, and let the assembler normalize
+                        # sentence-initial capitalization from the passage.
+                        pronouns = (
+                            ["It", "it", "They", "they", "He", "he", "She", "she"]
+                            if language == "en"
+                            else ["Il", "il", "Elle", "elle", "Ils", "ils", "Elles", "elles"]
+                        )
+                        question_props["expression"] = {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "properties": {
+                                "paragraph": {"type": "string", "enum": letters[:count]},
+                                "text": {"type": "string", "enum": pronouns},
+                            },
+                        }
                 groups = {}
                 for spec in passage["groups"]:
                     group = deepcopy(definitions["Group"])
@@ -252,13 +283,23 @@ def _slot_schema(schema, questions, *, review, passages=()):
                     group_props["ref"] = {"type": "string", "enum": [spec["ref"]]}
                     family = spec["family"]
                     headers = 2 if family == "TABLE_COMPLETION" else 0
-                    group_props["headers"].update(minItems=headers, maxItems=headers)
+                    group_props["headers"].update(
+                        minItems=headers, maxItems=4 if flexible and headers else headers
+                    )
                     options = group_props["options"]
                     if family == "MATCHING_INFORMATION":
                         group_props["reuse"] = {"type": "boolean", "enum": [True]}
-                        options.update(minItems=count, maxItems=count)
+                        if flexible:
+                            options.update(minItems=0, maxItems=count)
+                        else:
+                            options.update(minItems=minimum, maxItems=count)
                     elif family in MATCHING:
                         options.update(minItems=len(spec["questions"]) + 1)
+                        if flexible and family in {
+                            "MATCHING_HEADINGS",
+                            "MATCHING_SENTENCE_ENDINGS",
+                        }:
+                            group_props["reuse"] = {"type": "boolean", "enum": [False]}
                     else:
                         options.update(minItems=0, maxItems=0)
                     groups[spec["ref"]] = group
@@ -323,29 +364,185 @@ def _patch_schema(schema, scope):
     return schema
 
 
-def _merge_patch(raw, previous, scope):
-    result = deepcopy(previous)
+def _normalize_patch(raw):
+    """Coerce free-model replacement shapes into the keyed patch contract.
+
+    Strict schema routes already return the exact patch. Prompt-injected and
+    ``json_object`` routes sometimes echo the draft shape instead: passages at
+    the top level, lists instead of slot-keyed maps, or paragraph/group maps
+    instead of ordered lists. Every repair below is unambiguous because keys are
+    slot refs; scope filtering and preservation checks still decide what may
+    change.
+    """
     if not isinstance(raw, dict):
+        return raw
+    patch = deepcopy(raw)
+    patch.pop("rationale", None)
+    passages = patch.get("passages")
+    if passages is None:
+        lifted = {
+            key: value
+            for key, value in patch.items()
+            if key.startswith("passage-") and isinstance(value, dict)
+        }
+        for key in lifted:
+            patch.pop(key, None)
+        passages = lifted or None
+    if isinstance(passages, dict) and isinstance(passages.get("slot"), str):
+        passages = {passages["slot"]: passages}
+    if isinstance(passages, list):
+        passages = {
+            item["slot"]: item
+            for item in passages
+            if isinstance(item, dict) and isinstance(item.get("slot"), str)
+        }
+    if isinstance(passages, dict):
+        normalized = {}
+        for key, item in passages.items():
+            if not isinstance(item, dict):
+                continue
+            item = deepcopy(item)
+            item.setdefault("slot", key)
+            paragraphs = item.get("paragraphs")
+            if isinstance(paragraphs, dict):
+                converted = []
+                for ref, paragraph in paragraphs.items():
+                    if isinstance(paragraph, str):
+                        converted.append({"ref": ref, "text": paragraph})
+                    elif isinstance(paragraph, dict):
+                        paragraph = deepcopy(paragraph)
+                        paragraph.setdefault("ref", ref)
+                        converted.append(paragraph)
+                item["paragraphs"] = converted
+            groups = item.get("groups")
+            if isinstance(groups, dict):
+                converted = []
+                for ref, group in groups.items():
+                    if isinstance(group, dict):
+                        group = deepcopy(group)
+                        group.setdefault("ref", ref)
+                        converted.append(group)
+                item["groups"] = converted
+            normalized[key] = item
+        patch["passages"] = normalized
+    questions = patch.get("questions")
+    if isinstance(questions, dict) and isinstance(questions.get("slot"), str):
+        questions = {questions["slot"]: questions}
+    if isinstance(questions, list):
+        questions = {
+            item["slot"]: item
+            for item in questions
+            if isinstance(item, dict) and isinstance(item.get("slot"), str)
+        }
+    if isinstance(questions, dict):
+        normalized = {}
+        for key, item in questions.items():
+            if not isinstance(item, dict):
+                continue
+            item = deepcopy(item)
+            item.setdefault("slot", key)
+            normalized[key] = item
+        patch["questions"] = normalized
+    return patch
+
+
+def _merge_patch(raw, previous, scope):
+    """Apply only the replacements the repair scope allows.
+
+    A model may omit an affected slot or resend the whole draft; either way the
+    previous draft stays authoritative outside the replacements actually
+    supplied. Validation then reports any defect that remains.
+    """
+    result = deepcopy(previous)
+    patch = _normalize_patch(raw)
+    if not isinstance(patch, dict):
         raise DraftFailure(Defect("refinement", "refinement_scope"))
-    expected = set()
+    scope = set(scope)
+    replaced = 0
     for field in ("questions", "passages"):
-        keys = {item["slot"] for item in previous[field]} & set(scope)
+        keys = {item["slot"] for item in previous[field]} & scope
         if not keys:
             continue
-        expected.add(field)
-        patch = raw.get(field)
-        if (
-            not isinstance(patch, dict)
-            or patch.keys() != keys
-            or any(
-                not isinstance(item, dict) or item.get("slot") != key for key, item in patch.items()
-            )
-        ):
-            raise DraftFailure(Defect("refinement", "refinement_scope"))
-        result[field] = [patch.get(item["slot"], item) for item in result[field]]
-    if raw.keys() != expected:
+        items = patch.get(field)
+        if not isinstance(items, dict):
+            continue
+        selected = {
+            key: item
+            for key, item in items.items()
+            if key in keys and isinstance(item, dict) and item.get("slot") == key
+        }
+        if not selected:
+            continue
+        replaced += len(selected)
+        result[field] = [selected.get(item["slot"], item) for item in result[field]]
+    if not replaced:
         raise DraftFailure(Defect("refinement", "refinement_scope"))
     return result
+
+
+def _normalize_generate_shape(raw, slots):
+    """Lift draft-shaped free-model output into the keyed contract.
+
+    Prompt-injected routes sometimes return passages/questions at the top level
+    (passage-a, passage-b, q-a-1, ...) instead of nested under "passages"/"questions".
+    Lift them so the slot unpacking below can convert to ordered lists. Strict
+    schema routes already return the nested shape, so this is a no-op for them.
+    """
+    normalized = deepcopy(raw)
+    passage_slots = {s["slot"] for s in slots}
+    question_slots = {q["slot"] for s in slots for q in s["questions"]}
+
+    if "passages" not in normalized:
+        lifted = {
+            key: normalized.pop(key)
+            for key in list(normalized.keys())
+            if key in passage_slots and isinstance(normalized.get(key), dict)
+        }
+        if lifted:
+            normalized["passages"] = lifted
+
+    if "questions" not in normalized:
+        lifted = {
+            key: normalized.pop(key)
+            for key in list(normalized.keys())
+            if key in question_slots and isinstance(normalized.get(key), dict)
+        }
+        if lifted:
+            normalized["questions"] = lifted
+
+    for field in ("passages", "questions"):
+        items = normalized.get(field)
+        if isinstance(items, dict):
+            for slot, item in items.items():
+                if isinstance(item, dict):
+                    item.setdefault("slot", slot)
+
+    passages = normalized.get("passages")
+    if isinstance(passages, dict):
+        for passage in passages.values():
+            if not isinstance(passage, dict):
+                continue
+            paragraphs = passage.get("paragraphs")
+            if isinstance(paragraphs, dict):
+                converted = []
+                for ref, paragraph in paragraphs.items():
+                    if isinstance(paragraph, str):
+                        converted.append({"ref": ref, "text": paragraph})
+                    elif isinstance(paragraph, dict):
+                        paragraph = deepcopy(paragraph)
+                        paragraph.setdefault("ref", ref)
+                        converted.append(paragraph)
+                passage["paragraphs"] = converted
+            groups = passage.get("groups")
+            if isinstance(groups, dict):
+                converted = []
+                for ref, group in groups.items():
+                    if isinstance(group, dict):
+                        group = deepcopy(group)
+                        group.setdefault("ref", ref)
+                        converted.append(group)
+                passage["groups"] = converted
+    return normalized
 
 
 def _extract_choices(source, slot, sentences, limit):
@@ -376,7 +573,9 @@ def _extract_choices(source, slot, sentences, limit):
                 if value and value in sentence and value.casefold() not in excluded:
                     choices[value] = None
     # Keep strict schemas bounded even on long advanced passages.
-    return list(choices)[:400]
+    # An incomplete enum can force the decoder to choose an unrelated answer.
+    # Fall back to the bounded extract schema and validate passage membership.
+    return list(choices) if len(choices) <= 400 else []
 
 
 def _available_matches(questions, source, slots, scope):
@@ -414,6 +613,7 @@ def _ground_retry(schema, data):
     for defect in data.get("defects", ()):
         if defect["code"] not in {
             "excerpt_not_found",
+            "excerpt_ambiguous",
             "invalid_reference",
             "extract_not_in_passage",
             "cross_question_leakage",
@@ -452,7 +652,11 @@ def _ground_retry(schema, data):
         )
         if not choices:
             continue
-        if not review and props.get("answer", {}).get("type") == "array":
+        if (
+            not review
+            and data.get("skill_version") != "2.1.0"
+            and props.get("answer", {}).get("type") == "array"
+        ):
             spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
             if limit := spec.get("max_words"):
                 spans = _extract_choices(source, slot, choices, limit)
@@ -461,14 +665,22 @@ def _ground_retry(schema, data):
         evidence = deepcopy(schema["$defs"]["TextEvidence"])
         if defect["code"] == "synthesis_span":
             evidence["properties"]["anchors"]["minItems"] = 2
-        evidence["properties"]["anchors"]["items"] = {
-            "type": "object",
-            "additionalProperties": False,
-            "properties": {
-                "paragraph": {"type": "string", "enum": [p["ref"] for p in paragraphs]},
-                "text": {"type": "string", "enum": choices},
-            },
-        }
+        # Keep each quotation paired with its source paragraph during decoding.
+        branches = []
+        for paragraph in paragraphs:
+            local = [s for s in choices if paragraph["text"].count(s) == 1]
+            if local:
+                branches.append(
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "properties": {
+                            "paragraph": {"type": "string", "enum": [paragraph["ref"]]},
+                            "text": {"type": "string", "enum": local},
+                        },
+                    }
+                )
+        evidence["properties"]["anchors"]["items"] = {"anyOf": branches}
         name = "Evidence_" + owner.replace("-", "_")
         if defect["code"] == "synthesis_span":
             name += "_synthesis"
@@ -503,12 +715,69 @@ def _repair_draft(raw, public=None):
                 _repair_choice_answer(unit, item["options"])
         return raw
     questions = raw.get("questions")
+    passages = raw.get("passages")
+    if isinstance(passages, list):
+        for passage in passages:
+            if not isinstance(passage, dict):
+                continue
+            paragraphs = passage.get("paragraphs")
+            if isinstance(paragraphs, dict) and all(
+                isinstance(item, dict) and item.get("ref") == ref
+                for ref, item in paragraphs.items()
+            ):
+                # A prompt-injected schema occasionally returns paragraphs keyed
+                # by their ref even though the contract is an ordered list.
+                passage["paragraphs"] = [paragraphs[ref] for ref in sorted(paragraphs)]
+                paragraphs = passage["paragraphs"]
+            if not isinstance(paragraphs, list):
+                continue
+            for group in passage.get("groups") or ():
+                if isinstance(group, dict):
+                    group.pop("family", None)
+            seen: set[str] = set()
+            for index, paragraph in enumerate(paragraphs):
+                if not isinstance(paragraph, dict) or index >= len(ascii_lowercase):
+                    continue
+                expected = ascii_lowercase[index]
+                ref = paragraph.get("ref")
+                if not isinstance(ref, str):
+                    ref = paragraph["ref"] = expected
+                if ref in seen and expected not in seen:
+                    paragraph["ref"] = ref = expected
+                seen.add(ref)
     if not isinstance(questions, list):
         return raw
     for question in questions:
         if not isinstance(question, dict):
             continue
+        # Slot metadata supplied for authoring is not part of the draft contract.
+        question.pop("competency", None)
+        question.pop("max_words", None)
+        if (
+            question.get("family") == "MATCHING_INFORMATION"
+            and isinstance(question.get("answer"), str)
+            and question.get("paragraph") == question["answer"]
+        ):
+            question.pop("paragraph")
+        judgment = question.get("judgment")
+        if isinstance(judgment, dict) and judgment.get("answer") == "NOT_GIVEN":
+            evidence = judgment.get("evidence")
+            # Some models repeat the complete judgment inside its evidence field.
+            if (
+                isinstance(evidence, dict)
+                and evidence.keys() == {"answer", "evidence"}
+                and evidence["answer"] == "NOT_GIVEN"
+                and isinstance(evidence["evidence"], dict)
+                and evidence["evidence"].get("kind") == "not_given"
+            ):
+                judgment["evidence"] = evidence["evidence"]
+        if not str(question.get("family", "")).startswith("MATCHING_"):
+            question.pop("group", None)
         prompt = question.get("prompt")
+        # A decoder sometimes wraps the literal blank in paired SOH markers.
+        # Only unwrap that exact token; never guess missing letters or punctuation.
+        if isinstance(prompt, str) and str(question.get("family")).endswith("_COMPLETION"):
+            question["prompt"] = prompt.replace("\x01___\x01", "___")
         if isinstance(prompt, str) and question.get("family") in (
             "REFERENCE_IDENTIFICATION",
             "VOCABULARY_IN_CONTEXT",
@@ -629,6 +898,35 @@ def kilo_settings(settings):
     return settings.model_copy(update=updates)
 
 
+def _english_slot_guidance(questions):
+    """Keep authoring instructions specific to the allocated tasks."""
+    families = {q["family"] for q in questions}
+    lines = []
+    if "REFERENCE_IDENTIFICATION" in families:
+        lines.append(
+            "Introduce the antecedent as the subject of sentence one. Begin sentence two "
+            "with the pronoun. Use the same paragraph for both citations."
+        )
+    if any(q.get("competency") == "R05" for q in questions):
+        lines.append(
+            "R05 tests text organization. Ask where the writer introduces a problem, "
+            "contrasts explanations or qualifies a claim. Locating a fact alone tests R02."
+        )
+    if "MATCHING_HEADINGS" in families:
+        lines.append("Assign each section a different heading letter. Check for repeated keys.")
+    if "MATCHING_SENTENCE_ENDINGS" in families:
+        lines.append(
+            "Read each stem together with its keyed ending. Check grammar, attribution "
+            "and direct support for the entire resulting sentence."
+        )
+    if families & EXTRACTIVE:
+        lines.append(
+            "Reserve a separate fact for each extract. Copy the complete answer from "
+            "inside one cited excerpt. Keep it out of all question and option text."
+        )
+    return "".join("\n" + line for line in lines)
+
+
 class ConfiguredContent:
     def __init__(self) -> None:
         self.settings = get_settings()
@@ -651,9 +949,25 @@ class ConfiguredContent:
                 value = self.fixture.complete(operation, data)
                 llm_log.event("fixture", payload={"system": system, "input": data, "output": value})
                 return value, config.model, {}
-            keyed = config.output_mode == "strict_json_schema" and (
-                (config.provider == "openrouter" and config.model == "meta/muse-ember-1.1:free")
+            # Slot-keyed schemas work for providers that accept strict JSON Schema
+            # and for prompt-injected JSON routes whose slots are fixed by the
+            # blueprint (e.g. Kilo's free Lightning/Ultra models).
+            flexible = data.get("skill_version") == "2.1.0"
+            keyed = config.output_mode in ("strict_json_schema", "json_object", "prompt_json") and (
+                (
+                    config.provider == "openrouter"
+                    and config.model
+                    in {
+                        "meta/muse-ember-1.1:free",
+                        "z-ai/glm-5.3:free",
+                        "nvidia/nemotron-3.5-super-vl:free",
+                        "nvidia/nemotron-3.5-lightning:free",
+                        "nvidia/nemotron-3-ultra-550b-a55b:free",
+                        "recursive/flint-v1.1:free",
+                    }
+                )
                 or config.adapter == "kilo"
+                or (flexible and config.adapter == "custom")
             )
             review = operation == "review"
             if keyed:
@@ -664,13 +978,59 @@ class ConfiguredContent:
                 )
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
-                if data.get("draft_version") == "2.0.0":
+                if flexible:
+                    if review:
+                        system += (
+                            "\nFor findings, affected contains exact public question or passage "
+                            "slots. Cite member questions for a group finding; use [] for a "
+                            "module-wide finding."
+                        )
+                        for q in questions:
+                            if "expression" in q:
+                                system += (
+                                    f"\n{q['slot']}: supply two anchors: copy the public "
+                                    "expression object exactly, then quote the selected option "
+                                    "text at its antecedent in the passage."
+                                )
+                            if "max_words" in q:
+                                system += (
+                                    f"\n{q['slot']}: answer at most {q['max_words']} word(s). "
+                                    "Omit text already printed around the blank."
+                                )
+                    if not review:
+                        if data.get("language") == "en":
+                            system += _english_slot_guidance(questions)
+                        system += (
+                            "\nUse paragraph refs a, b, c, ... in exact sequence with no repeats "
+                            "or gaps. For REFERENCE_IDENTIFICATION expression.text is only "
+                            "He/She/It/They (never I/we/you), and it must occur exactly once in "
+                            "expression.paragraph; referent and the correct option must be "
+                            "identical verbatim text from that paragraph. Keep every excerpt "
+                            "unique in its paragraph. For MATCHING_INFORMATION answer with a "
+                            "paragraph letter and leave group options empty. Other matching "
+                            "banks use unique lowercase refs a, b, c, ... with no duplicates."
+                        )
+                        system += "\nKey passages by slot; key groups by ref or return [] if empty."
+                    if operation == "refine":
+                        system += "\nReturn only replacements listed in repair_scope."
+                        defects = data.get("defects") or []
+                        if defects:
+                            system += (
+                                "\nFix every defect below inside repair_scope; do not return "
+                                "unchanged rejected content:"
+                            )
+                            for defect in defects:
+                                system += (
+                                    f"\n- {defect.get('entity') or 'module'}: "
+                                    f"{defect['code']}. {defect['expected']}"
+                                )
+                elif data.get("draft_version") == "2.0.0":
                     system += (
                         "\nLabel paragraphs a, b, c, ... in sequence. Each anchor quotes one "
                         "continuous verbatim excerpt from ONE paragraph. Never use ellipses "
                         "or ranges. For main ideas cite short excerpts as distinct anchors."
                     )
-                if review:
+                if review and not flexible:
                     synthesis = [q["slot"] for q in questions if q.get("competency") == "R09"]
                     if synthesis:
                         system += (
@@ -710,7 +1070,7 @@ class ConfiguredContent:
                             f"{defect['expected']} Recheck every field of this unit against "
                             "the public text."
                         )
-                elif data.get("draft_version") == "2.0.0":
+                elif not flexible and data.get("draft_version") == "2.0.0":
                     system += (
                         "\nReturn passages keyed by passage slot. Within each passage key groups "
                         "by their allocated ref, or [] when none. Headers=[] except for tables. "
@@ -791,7 +1151,7 @@ class ConfiguredContent:
                                 "pronoun in b. Copy the subject verbatim as both option and "
                                 "referent. No inferred or composite referents."
                             )
-                else:
+                elif not flexible:
                     for passage in data["slots"]:
                         target = passage.get("words", {}).get("target", 0)
                         if target:
@@ -831,7 +1191,7 @@ class ConfiguredContent:
                         "Never output placeholders. Target the midpoint "
                         "of each passage's word range. Use exact, unique verbatim anchors."
                     )
-                if operation == "refine":
+                if operation == "refine" and not flexible:
                     if data.get("draft_version") == "2.0.0":
                         old = {q["slot"]: q for q in data["previous_draft"]["questions"]}
                         for defect in data.get("defects", []):
@@ -864,13 +1224,6 @@ class ConfiguredContent:
                                     f"{defect['expected']} Do NOT copy the rejected prompt. "
                                     "Select a different fact with fresh evidence from the text."
                                 )
-                    for defect in data.get("defects", []):
-                        if defect["code"] == "passage_length":
-                            system += (
-                                f"\nRewrite {defect['entity']}: {defect['observed']}. "
-                                "Change the length with substantive detail in every paragraph. "
-                                "Do not repeat the rejected text unchanged."
-                            )
                     system = system.replace(
                         "Return one complete replacement in the same slots.",
                         "Return only replacements listed in repair_scope.",
@@ -883,9 +1236,40 @@ class ConfiguredContent:
 
             def adapt(full):
                 if keyed:
-                    full = _slot_schema(full, questions, review=review, passages=data.get("slots"))
+                    full = _slot_schema(
+                        full,
+                        questions,
+                        review=review,
+                        passages=data.get("slots"),
+                        public_passages=data["public"]["passages"] if flexible and review else (),
+                        flexible=flexible,
+                        language=data.get("language") or "en",
+                    )
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
+                    if flexible and review:
+                        refs = sorted(
+                            {
+                                para["ref"]
+                                for p in data["public"]["passages"]
+                                for para in p["paragraphs"]
+                            }
+                        )
+                        definitions = full["$defs"]
+                        definitions["Excerpt"]["properties"]["paragraph"] = {
+                            "type": "string",
+                            "enum": refs,
+                        }
+                        searched = definitions["AbsenceEvidence"]["properties"]["searched"]
+                        searched["items"] = {"type": "string", "enum": refs}
+                        affected = definitions["DraftFinding"]["properties"]["affected"]
+                        affected["items"] = {
+                            "type": "string",
+                            "enum": [
+                                *(q["slot"] for q in questions),
+                                *(p["slot"] for p in data["public"]["passages"]),
+                            ],
+                        }
                     if data.get("draft_version") == "2.0.0" and operation in ("review", "refine"):
                         _ground_retry(full, data)
                 return _strict_schema(full, keep_constraints=keyed)
@@ -935,6 +1319,8 @@ class ConfiguredContent:
             if keyed and operation == "refine":
                 raw = _merge_patch(raw, data["previous_draft"], data["repair_scope"])
             elif keyed and isinstance(raw, dict):
+                if operation == "generate" and flexible:
+                    raw = _normalize_generate_shape(raw, data["slots"])
                 raw = _unpack_slots(raw, field, questions, "question" if review else "slot")
                 if not review:
                     raw = _unpack_slots(raw, "passages", data["slots"], "slot")
@@ -1101,7 +1487,9 @@ def generate(
     settings = get_settings()
     v3 = settings.reading_diagnostic_v3_enabled
     version = "2.0.0" if v3 else BLUEPRINT_VERSION
-    contexts = load_blueprint_contexts(language, blueprint_id, version)
+    contexts = load_blueprint_contexts(
+        language, blueprint_id, version, skill_version=settings.reading_timed_skill if v3 else None
+    )
     if v3 and not previous_content:
         previous_content = tuple(
             r["title"]
@@ -1267,7 +1655,9 @@ def generate(
                     ):
                         stage = "draft_schema"
                     # Ambiguous transport failures may have generated billable content.
-                    if exc.code in {"circuit_open", "promotion_quota_exhausted"} or (
+                    if exc.code in {
+                        "circuit_open", "promotion_quota_exhausted", "quota_exhausted"
+                    } or (
                         exc.code == "rate_limit" and exc.metadata.get("http_status", 429) == 429
                     ):
                         calls -= 1

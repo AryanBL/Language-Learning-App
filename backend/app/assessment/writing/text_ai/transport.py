@@ -206,6 +206,8 @@ def normalize_usage(raw, provider: str, price: Price | None) -> dict:
 
 
 def http_error(status: int, code) -> str:
+    if code == "pre_consume_token_quota_failed":
+        return "quota_exhausted"
     if status in (401, 403):
         return "invalid_credentials"
     if status in (402, 412):

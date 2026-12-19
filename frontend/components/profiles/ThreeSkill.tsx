@@ -14,6 +14,7 @@ import { showSection } from "./sections";
 import WritingDiagnostic from "./writing/WritingDiagnostic";
 
 type Skill = Exclude<keyof typeof skills, "speaking">;
+type Failure = "load" | "archive" | { requestId: string };
 type Row = { id: string; created_at: string; completed_at: string | null; abandoned_at: string | null; overall: string | null };
 type Session = Row & {
   attempts: { id: string; state: string; skill: Skill; writing_v2?: boolean }[];
@@ -34,7 +35,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
   const [confirmArchive, setConfirmArchive] = useState(false);
   const [selected, setSelected] = useState<Skill | null>(null);
   const [busy, setBusy] = useState(true);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<Failure | null>(null);
   const [reload, setReload] = useState(0);
   const path = `/api/profiles/${profile}/diagnostics`;
 
@@ -45,22 +46,23 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         const all = await api<Row[]>(path);
         const first = all.find(x => !x.completed_at && !x.abandoned_at) ?? all[0];
         const found = first ? await api<Session>(`/api/diagnostics/${first.id}`) : null;
-        if (mounted) { setRows(all); setSession(found); setError(false); }
-      } catch { if (mounted) setError(true); }
+        if (mounted) { setRows(all); setSession(found); setError(null); }
+      } catch { if (mounted) setError("load"); }
       finally { if (mounted) setBusy(false); }
     }
     void load();
     return () => { mounted = false; };
   }, [path, reload]);
 
-  async function run(action: () => Promise<Session>) {
-    setBusy(true); setError(false);
+  async function run(action: () => Promise<Session>, failure: Failure = "load") {
+    setBusy(true); setError(null);
     try {
       setSession(await action());
       setSelected(null);
       setConfirmArchive(false);
+      failure = "load";
       setRows(await api<Row[]>(path));
-    } catch { setError(true); }
+    } catch { setError(failure); }
     finally { setBusy(false); }
   }
 
@@ -74,9 +76,14 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
     if (updated.completed_at) setRows(await api<Row[]>(path));
   }
 
-  async function start() {
+  function begin(requestId: string = crypto.randomUUID()) {
+    showSection("diagnostic");
+    void run(() => start(requestId), { requestId });
+  }
+
+  async function start(requestId: string) {
     try {
-      return await api<Session>(path, { method: "POST", body: JSON.stringify({ request_id: crypto.randomUUID() }) });
+      return await api<Session>(path, { method: "POST", body: JSON.stringify({ request_id: requestId }) });
     } catch (cause) {
       if (cause instanceof ApiError && cause.status === 409) {
         const open = (await api<Row[]>(path)).find(row => !row.completed_at && !row.abandoned_at);
@@ -128,8 +135,8 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
     <div className="profile-actions">
       {latest && !open && <a className="button" href="#roadmap">{local("Go to your roadmap", "رفتن به نقشهٔ یادگیری")}</a>}
       {home && latest && !open && <a href="#diagnostic">{local("View results", "مشاهدهٔ نتایج")}</a>}
-      {!open && !(home && latest) && <button className={latest ? "secondary" : undefined} disabled={busy || error}
-        onClick={() => { showSection("diagnostic"); void run(start); }}>
+      {!open && !(home && latest) && <button className={latest ? "secondary" : undefined} disabled={busy || !!error}
+        onClick={() => begin()}>
         {rows.length ? local("Start a fresh diagnostic", "شروع ارزیابی تازه") : local("Start diagnostic", "شروع ارزیابی")}
         <ArrowRight size={17} className="direction-arrow" aria-hidden="true" />
       </button>}
@@ -154,21 +161,27 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
       </details>}
     </div>
     {confirmArchive && open && <ConfirmDialog title={local("Archive this diagnostic?", "این ارزیابی بایگانی شود؟")}
-      onCancel={() => { if (!busy) setConfirmArchive(false); }}>
+      onCancel={() => { if (!busy) { setConfirmArchive(false); setError(null); } }}>
       <p>{local("Archive this attempt and keep its saved answers in history?",
         "این ارزیابی بایگانی و پاسخ‌های ذخیره‌شده در تاریخچه نگه‌داری شوند؟")}</p>
       <div className="profile-actions">
-        <button autoFocus disabled={busy} className="secondary" onClick={() => setConfirmArchive(false)}>
+        <button autoFocus disabled={busy} className="secondary" onClick={() => { setConfirmArchive(false); setError(null); }}>
           {local("Cancel", "لغو")}</button>
         <button disabled={busy} onClick={() => void run(() => api<Session>(`/api/diagnostics/${open.id}/archive`,
-          { method: "POST", body: "{}" }))}>{local("Archive attempt", "بایگانی ارزیابی")}</button>
+          { method: "POST", body: "{}" }), "archive")}>{local("Archive attempt", "بایگانی ارزیابی")}</button>
       </div>
       {busy && <p role="status">{local("Archiving…", "در حال بایگانی…")}</p>}
-      {error && <Notice tone="error">{local("Archiving failed. Try again.", "بایگانی ناموفق بود. دوباره امتحان کن.")}</Notice>}
+      {error === "archive" && <Notice tone="error">{local("Archiving failed. Try again.", "بایگانی ناموفق بود. دوباره امتحان کن.")}</Notice>}
     </ConfirmDialog>}
     {busy && <Skeleton label={local("Loading saved diagnostic…", "در حال بارگیری ارزیابی…")} />}
-    {error && !confirmArchive && <Notice tone="error">{local("The diagnostic could not be loaded.", "بارگیری ارزیابی ناموفق بود.")}{" "}
-      <button className="secondary" onClick={() => { setBusy(true); setReload(x => x + 1); }}>{local("Reload", "بارگیری دوباره")}</button></Notice>}
+    {error && typeof error === "object" && <Notice tone="error">
+      {local("The diagnostic could not be started.", "شروع ارزیابی ناموفق بود.")}{" "}
+      <button className="secondary" disabled={busy} onClick={() => begin(error.requestId)}>
+        {local("Retry start", "تلاش دوباره برای شروع")}
+      </button>
+    </Notice>}
+    {error === "load" && !confirmArchive && <Notice tone="error">{local("The diagnostic could not be loaded.", "بارگیری ارزیابی ناموفق بود.")}{" "}
+      <button className="secondary" onClick={() => { setBusy(true); setError(null); setReload(x => x + 1); }}>{local("Reload", "بارگیری دوباره")}</button></Notice>}
     {session && result && <div hidden={home}>
       <div id="diagnostic-progress" tabIndex={-1}>
         {!reviewed && <div className="section-progress">

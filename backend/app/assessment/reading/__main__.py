@@ -130,7 +130,7 @@ def main():
             print(json.dumps(inventory.metrics(db), default=str, indent=2))
             return 0
         if args.command in ("inventory", "replenish"):
-            languages = [args.language] if args.language else ["en", "fr"]
+            languages = [args.language or "en"]
             blueprints = (
                 [args.blueprint]
                 if args.blueprint

@@ -467,7 +467,7 @@ def timed_draft(data):
                 dict(
                     ref=g["ref"],
                     options=options,
-                    reuse=True,
+                    reuse=g["family"] not in {"MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"},
                     instructions="Complétez la tâche." if fr else "Complete the task.",
                     headers=["Site", "Code"] if g["family"] == "TABLE_COMPLETION" else [],
                 )
@@ -515,7 +515,7 @@ def timed_draft(data):
             elif family in MATCHING:
                 item.update(
                     group=q["group"],
-                    answer=ref if family == "MATCHING_INFORMATION" else "a",
+                    answer=ref if family == "MATCHING_INFORMATION" else "abcd"[i % 4],
                     evidence=evidence,
                 )
                 if family == "MATCHING_HEADINGS":
