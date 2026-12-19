@@ -13,6 +13,7 @@ from app.assessment.writing.text_ai.configuration import (
     ConfigurationError,
     Operation,
     bind,
+    effective_operation,
     resolve_operation,
 )
 from app.config import get_settings
@@ -69,6 +70,34 @@ def test_kilo_anonymous_access_is_limited_to_the_free_model_and_gateway(configur
         bind(other, op)
     with pytest.raises(ConfigurationError, match="credential"):
         bind(other, resolve_operation(other, "review"))
+
+
+def test_retired_kilo_pin_requires_same_gateway_and_configured_successor(configure):
+    settings = configure(
+        AI_DEFAULT_PROVIDER="custom",
+        AI_DEFAULT_MODEL="meta/muse-ember-1.1:free",
+        CUSTOM_BASE_URL="https://api.kilo.ai/api/gateway",
+        WRITING_EVALUATION_REASONING_EFFORT="low",
+        WRITING_EVALUATION_MAX_COMPLETION_TOKENS=12000,
+    )
+    old = resolve_operation(settings, "evaluate")
+    assert effective_operation(settings, "evaluate", old) == old
+    settings = configure(
+        AI_DEFAULT_MODEL="nvidia/nemotron-3.5-super-vl:free",
+        WRITING_EVALUATION_REASONING_EFFORT="none",
+        WRITING_EVALUATION_MAX_COMPLETION_TOKENS=6000,
+    )
+    recovered = effective_operation(settings, "evaluate", old)
+    assert recovered.model == settings.ai_default_model
+    assert recovered.max_completion_tokens == 12000
+    assert not bind(settings, recovered)[1]
+    body = transport.request_body(recovered, [], "evaluate", {})
+    assert body["reasoning_effort"] == "none"
+    assert body["response_format"]["type"] == "json_schema"
+    other = configure(CUSTOM_BASE_URL="https://ai-gateway.kilo.ai/api/v1")
+    assert effective_operation(other, "evaluate", old) == old
+    with pytest.raises(ConfigurationError, match="endpoint"):
+        bind(other, old)
 
 
 @pytest.mark.parametrize("model", ["meta/muse-ember-1.1:free", "z-ai/glm-5.3:free"])
@@ -347,6 +376,8 @@ def test_usage_and_error_normalization(configure):
     assert reply.usage["non_reasoning_output_tokens"] == 60
     assert reply.usage["provider_reported_cost"] == 0.001
     assert reply.usage["estimated_cost"] is None
+    quota = b'{"error":{"code":"pre_consume_token_quota_failed"}}'
+    assert transport.parsed_reply(403, quota, config, 2).error == "quota_exhausted"
     for status, error in (
         (401, "invalid_credentials"),
         (404, "unsupported_model"),
@@ -366,7 +397,9 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     configure,
     caplog,
     mode,
+    tmp_path,
 ):
+    configure(DIAGNOSTIC_LLM_LOG="full", DIAGNOSTIC_LLM_LOG_DIR=tmp_path)
     configure(WRITING_GENERATION_OUTPUT_MODE=mode, WRITING_GENERATION_MAX_ATTEMPTS=2)
     skill = bundle()
     snapshot = ai.snapshot(skill)
@@ -411,6 +444,12 @@ def test_full_contract_rejects_strict_subset_violation_and_records_failure(
     assert result.provenance["output_mode"] == mode
     assert "privacy_marker" not in caplog.text
     assert "synthetic-key-one" not in json.dumps(result.provenance)
+    raw_log = (tmp_path / "writing/calls.jsonl").read_text()
+    assert "synthetic-key-one" not in raw_log and "privacy_marker" in raw_log
+    assert "privacy_marker" not in (tmp_path / "errors.jsonl").read_text()
+    events = [json.loads(line) for line in raw_log.splitlines()]
+    assert [e["failed"] for e in events if e["event"] == "validation"] == [True, False]
+    assert [e["payload"]["messages"] for e in events if e["event"] == "request"] == messages
 
 
 def test_rate_limit_respects_retry_after_without_exceeding_budget(monkeypatch, configure):

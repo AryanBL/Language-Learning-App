@@ -1,4 +1,5 @@
 .env
+/key.txt
 .venv/
 __pycache__/
 .pytest_cache/
@@ -18,3 +19,4 @@ docs/*.fdb_latexmk
 
 
 private-audio/
+backend/logs/

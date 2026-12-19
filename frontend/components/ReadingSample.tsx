@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { usePublicCopy } from "./PublicShell";
 import type { Language } from "@/lib/profiles";
 
@@ -24,8 +23,11 @@ export default function ReadingSample() {
   const [choice, setChoice] = useState<number | null>(null);
   const group = useId();
   const sample = questions[language];
-  return <details className="reading-sample">
-    <summary>{t("Try a sample reading question", "یک نمونه سؤال خواندن را امتحان کنید")} <ChevronDown size={17} aria-hidden="true" /></summary>
+  return <section className="reading-sample" id="sample-question" aria-labelledby="question-title">
+    <div>
+      <h2 id="question-title">{t("Try a reading question", "یه سؤال رو امتحان کن")}</h2>
+      <p>{t("Choose an answer for instant feedback. This example doesn’t affect your assessment.", "یه جواب انتخاب کن تا همون لحظه بازخورد بگیری. این سؤال روی نتیجهٔ تعیین سطحت اثری نداره.")}</p>
+    </div>
     <div className="sample-question">
       <label>{t("Exercise language", "زبان تمرین")}
         <select value={language} onChange={event => {
@@ -44,8 +46,8 @@ export default function ReadingSample() {
         </fieldset>
       </div>
       <p className="sample-feedback" role="status">{choice === null ? "" : choice === 1 ?
-        t("Correct. Friday has a later closing time.", "درست است. کتابخانه جمعه دیرتر بسته می‌شود.") :
-        t("That is the usual closing time. Read the second sentence and try again.", "این ساعتِ معمولِ تعطیلی است. جملهٔ دوم را بخوانید و دوباره تلاش کنید.")}</p>
+        t("Correct. Friday has a later closing time.", "درسته! کتابخونه جمعه دیرتر بسته می‌شه.") :
+        t("That is the usual closing time. Read the second sentence and try again.", "این ساعت همیشگیه. جملهٔ دوم رو دوباره بخون و یه بار دیگه امتحان کن.")}</p>
     </div>
-  </details>;
+  </section>;
 }

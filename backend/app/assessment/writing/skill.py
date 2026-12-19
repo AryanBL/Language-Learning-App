@@ -33,6 +33,9 @@ RUNTIME_FILES = (
     "fixtures.py",
 )
 LEGACY_RUNTIME_HASH = "364c9e53c9abdc3c630f6892a47ce85a0597385922e1cd1c835725957ece5f24"
+# Pre-Nemotron runtime: same assessment contracts, scoring and routing rules.
+PRE_NEMOTRON_RUNTIME_HASH = "11d423332ca78011392d3d6dae1e7ec20990a983603d21f55e88863f15a9c324"
+PRE_INDEXED_RUNTIME_HASH = "2eb083e5432f175cdc281e9f0313f1f3fe3c03567915699579dd13b250eff529"
 MODEL_SETTINGS = {"max_completion_tokens": 7200, "deadline_seconds": 35, "attempts": 2}
 SCHEMA_PREFIX = "https://schemas.language-learning-app.invalid/writing-diagnostic/v1/"
 
@@ -371,6 +374,9 @@ def resolve(snapshot) -> Bundle:
                 for name, value in snapshot["operations"].items()
             }
             expected = active.operation_snapshot(operations)
+            compatible = (PRE_NEMOTRON_RUNTIME_HASH, PRE_INDEXED_RUNTIME_HASH)
+            if snapshot.get("runtime_hash") in compatible:
+                expected["runtime_hash"] = snapshot["runtime_hash"]
         else:
             raise SkillError("Unknown writing snapshot version")
     except (ValueError, KeyError, TypeError, AttributeError):

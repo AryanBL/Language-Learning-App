@@ -79,6 +79,8 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
     console.log(label + ' axe WCAG A/AA: no violations');
   }
   async function standalone(fa = false) {
+    await page.waitForSelector('#learning-content');
+    await page.evaluate(() => location.hash = 'diagnostic');
     await page.waitForSelector('.previous-diagnostics summary', {visible: true});
     if (await page.$eval('.previous-diagnostics', element => !element.open)) {
       await page.click('.previous-diagnostics summary');
@@ -195,7 +197,7 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
         [...element.options].find(option => option.value !== element.value)?.value);
       assert.ok(french);
       await page.select('#active-profile', french);
-      await page.waitForSelector('#overview[data-learning-language="fr"]');
+      await page.waitForSelector('#learning-content[data-learning-language="fr"]');
       await standalone(true);
       await click('شروع نوشتن');
       await visible('textarea');
@@ -218,7 +220,7 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
         [...element.options].find(option => option.value !== element.value)?.value);
       assert.ok(english);
       await page.select('#active-profile', english);
-      await page.waitForSelector('#overview[data-learning-language="en"]');
+      await page.waitForSelector('#learning-content[data-learning-language="en"]');
       await standalone(true);
       await click('شروع ارزیابی نوشتن تازه');
       await click('شروع نوشتن');
@@ -226,7 +228,7 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
       await direction('en', 'rtl');
       await audit('English writing editor inside Persian RTL');
       await page.select('#active-profile', french);
-      await page.waitForSelector('#overview[data-learning-language="fr"]');
+      await page.waitForSelector('#learning-content[data-learning-language="fr"]');
       await page.select('#interface-language', 'en');
       await page.waitForSelector('.learner-workspace[dir="ltr"]');
       await page.setViewport({width: 1440, height: 900});

@@ -57,9 +57,7 @@ small,.hint,.switch { color: var(--muted); font-size: var(--small); }
 .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.2rem; color: var(--primary); }
 .eyebrow span { inline-size: 1.9rem; block-size: 2px; background: currentColor; }
 .hero h1 { font-size: var(--display); line-height: 1.03; font-weight: 540; letter-spacing: -.04em; }
-.hero h1 em { font-style: normal; color: var(--primary); }
 .hero h1:lang(fa) { letter-spacing: normal; font-size: clamp(2.8rem,4.7vw,4.3rem); line-height: 1.38; }
-.hero h1 em:lang(fa) { line-height: inherit; }
 .hero-copy > p:not(.eyebrow) { max-inline-size: 28rem; margin-block: 1.35rem 1.65rem; font-size: 1.065rem; color: var(--muted); }
 .actions { flex-wrap: wrap; gap: .65rem 1.35rem; }
 .text-action { font-size: .94rem; gap: .35rem; }
@@ -92,12 +90,10 @@ small,.hint,.switch { color: var(--muted); font-size: var(--small); }
 .step-number { align-self: center; color: var(--accent); font-variant-numeric: tabular-nums; }
 .process-list h3 { font-size: 1.19rem; }
 .process-list p { grid-column: 2; margin: 0; color: var(--muted); font-size: .94rem; }
-.reading-sample { margin-block-start: var(--space-4); border-block: 1px solid var(--line); }
-.reading-sample summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-block-size: 3.25rem; list-style: none; cursor: pointer; color: var(--primary); font-weight: 580; }
-.reading-sample summary::-webkit-details-marker { display: none; }
-.reading-sample summary svg { transition: transform var(--fast) var(--ease); }
-.reading-sample[open] summary svg { transform: rotate(180deg); }
-.sample-question { max-inline-size: 44rem; margin-inline: auto; padding-block: 1rem 1.5rem; }
+.reading-sample { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 7%; border-block-start: 1px solid var(--line); padding-block: clamp(2rem,4vw,4rem); }
+.reading-sample h2 { font-size: var(--title); }
+.reading-sample > div:first-child p { color: var(--muted); max-inline-size: 36ch; }
+.sample-question { min-inline-size: 0; }
 .sample-question > label { display: flex; align-items: center; gap: .8rem; font-size: var(--small); }
 .sample-question select { inline-size: auto; }
 .sample-question blockquote,.diagnostic blockquote { margin-inline: 0; }
@@ -132,10 +128,33 @@ small,.hint,.switch { color: var(--muted); font-size: var(--small); }
 .notice svg { flex: none; margin-block-start: .15rem; }
 .notice.error,.error { background: var(--danger-soft); color: var(--danger); }
 .notice.success,.success { background: var(--teal-soft); color: var(--teal); }
-.loading-state { display: grid; gap: .45rem; margin-block: .6rem; color: var(--muted); }
-.skeleton-line { block-size: .35rem; max-inline-size: 15rem; border-radius: var(--radius-sm); background: var(--control); animation: pulse 1.25s ease-in-out infinite alternate; }
+.loading-state { display: flex; align-items: center; gap: .9rem; margin-block: .8rem; color: var(--muted); }
+.study-mark {
+  position: relative; display: flex; flex: none; flex-direction: column; justify-content: space-between;
+  width: 3.25rem; height: 2.75rem; padding: .65rem; border-radius: var(--radius-sm);
+  color: var(--report-muted); background: var(--report); direction: ltr;
+}
+.study-mark i { height: 2px; border-radius: 2px; background: currentColor; transform-origin: left; }
+.study-mark i:nth-child(2) { width: 75%; animation-delay: 80ms; }
+.study-mark i:nth-child(3) { animation-delay: 160ms; }
+.study-mark i:nth-child(4) { width: 90%; animation-delay: 240ms; }
+.study-mark i:last-child { width: 55%; animation-delay: 320ms; }
+.study-mark.review::after {
+  content: ""; position: absolute; inset: .55rem .5rem auto; height: .36rem;
+  background: var(--highlight); border-radius: 1px; animation: scan 1.6s ease-in-out infinite alternate;
+}
+.study-mark.prepare i { animation-name: compose; animation-duration: 1.6s; animation-iteration-count: infinite; }
+.study-mark:is(.audio,.plan) { flex-direction: row; align-items: center; color: var(--highlight); }
+.study-mark:is(.audio,.plan) i {
+  width: 3px; height: 100%; transform-origin: center; animation-name: wave;
+  animation-duration: 1s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
+}
+.study-mark.plan { align-items: end; }
+.study-mark.plan i { transform-origin: bottom; animation-duration: 1.6s; }
+@keyframes compose { 0%,100% { transform: scaleX(.3); opacity: .35 } 40%,80% { transform: none; opacity: 1 } }
+@keyframes scan { to { transform: translateY(360%); } }
+@keyframes wave { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 @keyframes rise { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes pulse { to { opacity: .4; } }
 @media (hover: hover) and (pointer: fine) {
   :is(button,.button):not(:disabled):hover { background-color: var(--primary-hover); color: var(--on-primary); }
   :is(.secondary,.icon-button,.theme-control,.locale-control):not(:disabled):hover { background-color: var(--soft); color: var(--ink); }
@@ -145,14 +164,17 @@ small,.hint,.switch { color: var(--muted); font-size: var(--small); }
 }
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.4rem; }
-  .hero h1 em br { display: none; }
-  .hero h1 em span:lang(fa) { display: inline-block; }
+  .reading-sample { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .site-header .site-sections { display: none; }
   .process-list { gap: 1.2rem; }
   .report-score p { min-block-size: 1.65em; }
   .auth-shell { grid-template-columns: 1fr; max-inline-size: 32rem; margin-block: 2.5rem; }
 }
 @media (max-width: 39rem) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .hero h1 { font-size: clamp(2.55rem,12vw,3.2rem); }
+  .report-skills button { flex-direction: column; min-inline-size: 0; gap: .25rem; }
+  .report-heading { flex-wrap: wrap; }
   .header-inner { flex-wrap: wrap; gap: .2rem .4rem; padding-block: .55rem; }
   .site-header .account-nav { gap: .1rem; }
   .header-inner .brand { font-size: 1rem; gap: .35rem; }

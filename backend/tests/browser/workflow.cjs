@@ -15,6 +15,8 @@ const assets = process.env.BROWSER_ASSETS;
     await page.type('#password',process.env.BROWSER_PASSWORD);
     await page.click('form button[type="submit"]');
     async function openStandalone() {
+      await page.waitForSelector('#learning-content');
+      await page.evaluate(() => location.hash = 'diagnostic');
       await page.waitForSelector('.previous-diagnostics summary', {visible: true});
       await page.click('.previous-diagnostics summary');
       await ready();
@@ -32,7 +34,7 @@ const assets = process.env.BROWSER_ASSETS;
       if (language === 'fr') {
         const profile = await page.$eval('#active-profile', s => [...s.options].find(o => o.textContent.includes('French')).value);
         await page.select('#active-profile',profile);
-        await page.waitForSelector('#overview[data-learning-language="fr"]');
+        await page.waitForSelector('#learning-content[data-learning-language="fr"]');
         await page.select('#interface-language','fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
         await openStandalone();

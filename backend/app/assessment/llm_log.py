@@ -1,0 +1,250 @@
+"""Private diagnostic traces. No HTTP headers or payloads in application logs."""
+
+import json
+import logging
+import os
+import re
+import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
+from datetime import UTC, datetime
+from functools import wraps
+from pathlib import Path
+from time import monotonic
+from uuid import uuid4
+
+from app.assessment import attempt_log
+from app.assessment.text_ai.configuration import credential_secrets
+from app.config import get_settings
+
+if os.name == "posix":
+    import fcntl
+
+_context: ContextVar[dict | None] = ContextVar("diagnostic_trace", default=None)
+_lock = threading.Lock()
+_auth = re.compile(r"(?i)\bbearer\s+[^\s\"\\,]+")
+_sensitive = re.compile(r"(?i)(authorization|api[-_]?key|password|access_token|secret|cookie)$")
+_embedded = re.compile(
+    r'(?i)("(?:authorization|api[-_]?key|password|access_token|secret|cookie)"\s*:\s*")'
+    r'(?:\\.|[^"\\])*"'
+)
+
+
+def _clean(value, secrets):
+    if isinstance(value, dict):
+        return {
+            _clean(k, secrets): "[redacted]" if _sensitive.search(str(k)) else _clean(v, secrets)
+            for k, v in value.items()
+        }
+    if isinstance(value, list | tuple):
+        return [_clean(v, secrets) for v in value]
+    if isinstance(value, str):
+        for secret in secrets:
+            value = value.replace(secret, "[redacted]")
+            value = value.replace(json.dumps(secret, ensure_ascii=False)[1:-1], "[redacted]")
+        return _embedded.sub(r'\1[redacted]"', _auth.sub("Bearer [redacted]", value))
+    return value
+
+
+def _append(path, record, settings):
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    # The API and bank worker share a mount; lock across rotations as well as writes.
+    with _lock, (path.parent / ".lock").open("a") as lock:
+        if os.name == "posix":
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists() and path.stat().st_size + len(record) > settings.diagnostic_llm_log_bytes:
+            for i in range(settings.diagnostic_llm_log_backups, 0, -1):
+                old = path if i == 1 else Path(f"{path}.{i - 1}")
+                if old.exists():
+                    old.replace(f"{path}.{i}")
+        fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+        with os.fdopen(fd, "ab") as stream:
+            stream.write(record)
+
+
+def event(name, *, payload=None, failed=False, **fields):
+    ctx = _context.get()
+    if not ctx:
+        return
+    try:
+        settings = get_settings()
+        mode = settings.diagnostic_llm_log
+        if mode == "off":
+            return
+        root = Path(settings.diagnostic_llm_log_dir)
+        secrets = credential_secrets(settings) + ctx.get("_extra", ())
+        data = {
+            "timestamp": datetime.now(UTC).isoformat(timespec="milliseconds"),
+            **{k: v for k, v in ctx.items() if not k.startswith("_")},
+            "event": name,
+            "elapsed_ms": round((monotonic() - ctx["_start"]) * 1000),
+            "failed": failed,
+            **fields,
+        }
+
+        def encode(row):
+            return (
+                json.dumps(_clean(row, secrets), ensure_ascii=False, default=str) + "\n"
+            ).encode()
+
+        summary = encode(data)
+        _append(root / "performance.jsonl", summary, settings)
+        if failed:
+            _append(root / "errors.jsonl", summary, settings)
+        if mode == "full":
+            run = ctx.get("_reading_run")
+            if run is not None:
+                try:
+                    attempt_log.handle_event(
+                        run,
+                        data,
+                        payload,
+                        settings,
+                        lambda value: _clean(value, secrets),
+                    )
+                except Exception as exc:
+                    logging.getLogger(__name__).warning(
+                        "Diagnostic attempt log write failed: %s", type(exc).__name__
+                    )
+            if payload is not None:
+                data["payload"] = payload
+            _append(root / ctx["skill"] / "calls.jsonl", encode(data), settings)
+    except Exception as exc:
+        # A broken mount must never change scoring, retry logic or provider results.
+        logging.getLogger(__name__).warning("Diagnostic trace write failed: %s", type(exc).__name__)
+
+
+def bind(**fields):
+    ctx = _context.get()
+    if ctx is not None:
+        ctx.update(fields)
+
+
+def trace_id():
+    return (_context.get() or {})["trace_id"]
+
+
+def _finish_attempt(run, **fields):
+    if run is None:
+        return
+    try:
+        attempt_log.finish(run, **fields)
+    except Exception as exc:
+        logging.getLogger(__name__).warning(
+            "Diagnostic attempt log write failed: %s", type(exc).__name__
+        )
+
+
+def workflow(skill):
+    def decorate(fn):
+        @wraps(fn)
+        def wrapped(*args, **kwargs):
+            label = skill
+            if label is None:
+                context = kwargs["ctx"] if "ctx" in kwargs else args[1]
+                if context.get("purpose") == "practice":
+                    return fn(*args, **kwargs)
+                label = context["skill"]
+            if label not in ("reading", "listening", "writing"):
+                return fn(*args, **kwargs)
+            trace_id = str(uuid4())
+            started = monotonic()
+            run = (
+                attempt_log.start_run(
+                    label,
+                    trace_id,
+                    datetime.now(UTC).isoformat(timespec="milliseconds"),
+                    started,
+                )
+                if label == "reading"
+                else None
+            )
+            context = {"skill": label, "trace_id": trace_id, "_start": started}
+            if run is not None:
+                context["_reading_run"] = run
+            token = _context.set(context)
+            try:
+                result = fn(*args, **kwargs)
+                failed = getattr(result, "module_id", True) is None
+                event("finished", failed=failed, reasons=getattr(result, "reasons", ()))
+                _finish_attempt(run, result=result)
+                return result
+            except Exception as exc:
+                event("failed", failed=True, error=getattr(exc, "code", type(exc).__name__))
+                _finish_attempt(run, error=exc)
+                raise
+            finally:
+                _context.reset(token)
+
+        return wrapped
+
+    return decorate
+
+
+@contextmanager
+def phase(name, **fields):
+    start = monotonic()
+    event(name + "_start", **fields)
+    failed = False
+    try:
+        yield
+    except Exception:
+        failed = True
+        raise
+    finally:
+        event(
+            name + "_end", failed=failed, duration_ms=round((monotonic() - start) * 1000), **fields
+        )
+
+
+@contextmanager
+def exchange(operation, provider, body, key, timeout, deadline):
+    if _context.get() is None or get_settings().diagnostic_llm_log == "off":
+        yield {}
+        return
+    bind(
+        call_id=str(uuid4()),
+        operation=operation,
+        provider=provider,
+        model=body.get("model"),
+        _extra=(key.get_secret_value(),) if key else (),
+    )
+    event(
+        "request",
+        payload=body,
+        timeout_seconds=timeout,
+        deadline_seconds=deadline,
+        request_bytes=len(
+            json.dumps(body, ensure_ascii=False, default=str).encode(errors="replace")
+        ),
+    )
+    start = monotonic()
+    result = {}
+    bind(_response=result)
+    try:
+        yield result
+    except Exception as exc:
+        result["error"] = getattr(exc, "code", type(exc).__name__)
+        raise
+    finally:
+        bind(_response=None)
+        raw = result.pop("raw", b"")
+        parsed = result.pop("parsed", None)
+        event(
+            "response",
+            duration_ms=round((monotonic() - start) * 1000),
+            failed=bool(result.get("error")),
+            response_bytes=len(raw),
+            payload={"raw": raw.decode(errors="replace"), "parsed": parsed},
+            **result,
+        )
+
+
+def receiving(status, buffer):
+    """Keep the bounded prefix even if a streamed reply times out mid-body."""
+    ctx = _context.get()
+    result = ctx.get("_response") if ctx else None
+    if result is None:
+        return False
+    result.update(http_status=status, raw=buffer)
+    return get_settings().diagnostic_llm_log == "full"

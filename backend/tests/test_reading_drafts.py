@@ -92,7 +92,8 @@ def test_extractive_keys_follow_declared_case_rules_before_review(monkeypatch):
     result = assemble(draft, ctx, slots, "case-test")
     validate_candidate(result.candidate, ctx, allocations)
     key = next(
-        k for k in result.candidate.private_answers
+        k
+        for k in result.candidate.private_answers
         if k.unit_id == result.questions[item.slot].public["id"]
     )
     assert key.answer == [item.answer[0].casefold()]
@@ -102,16 +103,14 @@ def test_extractive_keys_follow_declared_case_rules_before_review(monkeypatch):
         validate_candidate(strict.candidate, ctx, allocations)
 
 
-def test_short_passages_report_both_counts_before_review(monkeypatch):
+def test_passage_assembles_at_any_length_without_length_limit(monkeypatch):
     ctx, _, slots, _, draft = investigation_fixture("en", "C1", 4, monkeypatch)
-    for passage in draft.passages:
-        passage.paragraphs = passage.paragraphs[:1]
-        passage.paragraphs[0].text = "A short paragraph."
-    with pytest.raises(DraftFailure) as failure:
-        assemble(draft, ctx, slots, "underlength")
-    short = [d for d in failure.value.defects if d.code == "passage_length"]
-    assert {d.entity for d in short} == {"passage-a", "passage-b"}
-    assert all("3 words" in d.observed and "410" in d.observed for d in short)
+    # A passage far above the blueprint max must still assemble — no upper limit.
+    draft.passages[0].paragraphs[0].text = (
+        draft.passages[0].paragraphs[0].text + " " + "Extra detail sentence added for length. " * 40
+    )
+    result = assemble(draft, ctx, slots, "any-length")
+    assert result.candidate is not None
 
 
 def test_scoped_patch_preserves_unrequested_content_and_rejects_drift(monkeypatch):
@@ -130,13 +129,102 @@ def test_scoped_patch_preserves_unrequested_content_and_rejects_drift(monkeypatc
     merged = GenerationDraft.model_validate(bank._merge_patch(patch, original, [key]))
     enforce_preservation(draft, merged, {key})
     assert merged.questions[0].prompt == "Replacement question?"
+    tolerated = bank._merge_patch({**patch, "passages": {}}, original, [key])
+    assert tolerated["questions"] == bank._merge_patch(patch, original, [key])["questions"]
     for bad in (
         {"questions": {}},
-        {**patch, "passages": {}},
         {"questions": {key: original["questions"][1]}},
+        {"passages": {"passage-b": original["passages"][1]}},
     ):
         with pytest.raises(DraftFailure, match="refinement_scope"):
             bank._merge_patch(bad, original, [key])
+
+
+def test_scoped_patch_normalizes_draft_shaped_free_model_replies(monkeypatch):
+    _, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
+    original = draft.model_dump()
+    key = original["questions"][0]["slot"]
+    passage_key = original["passages"][0]["slot"]
+    changed = deepcopy(original)
+    changed["questions"][0]["prompt"] = "Replacement question?"
+    changed["passages"][0]["paragraphs"][0]["text"] += " Extra detail."
+    for output in ("list", "top-level"):
+        if output == "list":
+            passage = {
+                **changed["passages"][0],
+                "paragraphs": {p["ref"]: p["text"] for p in changed["passages"][0]["paragraphs"]},
+            }
+            if "groups" in changed["passages"][0]:
+                passage["groups"] = {g["ref"]: g for g in changed["passages"][0]["groups"]}
+            raw = {
+                **changed,
+                "passages": [passage],
+                "rationale": "Rechecked the affected slots.",
+            }
+        else:
+            passage = {k: v for k, v in changed["passages"][0].items() if k != "slot"}
+            passage["paragraphs"] = {p["ref"]: p for p in passage["paragraphs"]}
+            raw = {
+                passage_key: passage,
+                "questions": {
+                    key: {k: v for k, v in changed["questions"][0].items() if k != "slot"}
+                },
+                "rationale": "Rechecked the affected slots.",
+            }
+        merged = bank._repair_draft(bank._merge_patch(raw, original, [passage_key, key]))
+        checked = GenerationDraft.model_validate(merged)
+        enforce_preservation(draft, checked, {passage_key, key})
+        assert checked.questions[0].prompt == "Replacement question?"
+        assert checked.passages[0].paragraphs[0].text.endswith("Extra detail.")
+
+
+def test_normalize_generate_shape_lifts_draft_shaped_free_model_output(monkeypatch):
+    _, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
+    original = draft.model_dump()
+    changed = deepcopy(original)
+    changed["passages"][0]["paragraphs"][0]["text"] += " Extra detail."
+    changed["questions"][0]["prompt"] = "Replacement question?"
+    # Draft-shaped output: top-level passage-* and q-*-* keys, map paragraphs/groups.
+    raw = {}
+    for ps in changed["passages"]:
+        raw[ps["slot"]] = {
+            k: v for k, v in ps.items() if k != "slot"
+        }
+        raw[ps["slot"]]["paragraphs"] = {
+            p["ref"]: p["text"] for p in ps["paragraphs"]
+        }
+        if ps.get("groups"):
+            raw[ps["slot"]]["groups"] = {g["ref"]: g for g in ps["groups"]}
+    for q in changed["questions"]:
+        raw[q["slot"]] = {k: v for k, v in q.items() if k != "slot"}
+    raw["rationale"] = "Rechecked."
+    normalized = bank._normalize_generate_shape(raw, slots)
+    normalized = bank._unpack_slots(normalized, "passages", slots, "slot")
+    questions = [question for passage in slots for question in passage["questions"]]
+    normalized = bank._unpack_slots(normalized, "questions", questions, "slot")
+    assert normalized == {**changed, "rationale": "Rechecked."}
+
+
+def test_normalize_generate_shape_is_noop_for_nested_keyed_output(monkeypatch):
+    _, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
+    raw = draft.model_dump()
+    assert bank._normalize_generate_shape(raw, slots) == raw
+
+
+def test_repairs_redundant_judgment_wrapper_and_matching_paragraph():
+    absence = {"kind": "not_given", "searched": ["a"]}
+    questions = [
+        {"judgment": {
+            "answer": "NOT_GIVEN",
+            "evidence": {"answer": "NOT_GIVEN", "evidence": absence},
+        }},
+        {"family": "MATCHING_INFORMATION", "answer": "a", "paragraph": "a"},
+        {"family": "MATCHING_INFORMATION", "answer": "a", "paragraph": "b"},
+    ]
+    bank._repair_draft({"questions": questions})
+    assert questions[0]["judgment"]["evidence"] == absence
+    assert "paragraph" not in questions[1]
+    assert questions[2]["paragraph"] == "b"
 
 
 def test_placeholder_rejected_before_review(monkeypatch):

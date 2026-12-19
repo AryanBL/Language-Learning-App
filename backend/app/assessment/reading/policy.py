@@ -43,6 +43,10 @@ def screening(a2: int, b1: int, a2_answered: int = PASSAGE_UNITS) -> tuple[Band,
 
 
 def screening_route(module: ModuleEvidence) -> tuple[Band, bool]:
+    if module.passage_totals:
+        from .policy_v3 import screening_route as timed_screening
+
+        return timed_screening(module)
     a2, b1 = module.passage_scores
     return screening(a2, b1, module.passage_answered[0] if module.passage_answered else 0)
 
@@ -121,6 +125,9 @@ class BandEvidence:
 
 
 def _balanced(module: ModuleEvidence) -> bool:
+    if module.passage_totals:
+        rates = [s / n for s, n in zip(module.passage_scores, module.passage_totals, strict=True)]
+        return max(rates) - min(rates) <= 0.200001
     return max(module.passage_scores) - min(module.passage_scores) <= 1
 
 
@@ -160,7 +167,8 @@ def _band_evidence(modules: list[ModuleEvidence], replaced: set[Band]) -> BandEv
         if (
             m.band is not None
             and m.classification == "weak"
-            and max(m.passage_scores) == PASSAGE_UNITS
+            and max(m.passage_scores)
+            == (max(m.passage_totals) if m.passage_totals else PASSAGE_UNITS)
             and min(m.passage_scores) <= LOW_PASSAGE
             and not (
                 confirmation
@@ -193,7 +201,9 @@ def _below_a1(modules: list[ModuleEvidence]) -> bool:
     return (
         all(m.classification == "weak" for m in full)
         and sum(
-            m.band == "A1" and m.passage_answered == [PASSAGE_UNITS, PASSAGE_UNITS] and _balanced(m)
+            m.band == "A1"
+            and m.passage_answered == (m.passage_totals or [PASSAGE_UNITS, PASSAGE_UNITS])
+            and _balanced(m)
             for m in full
         )
         >= 2

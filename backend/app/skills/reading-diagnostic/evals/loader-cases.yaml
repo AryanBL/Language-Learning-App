@@ -4,7 +4,7 @@
 - {id: unsupported-language, operation: generate, language: es, blueprint_id: B1, version: "1.0.0", expected: language}
 - {id: unsupported-operation, operation: accept, language: en, blueprint_id: B1, version: "1.0.0", expected: operation}
 - {id: unsupported-blueprint, operation: generate, language: en, blueprint_id: ../SKILL, version: "1.0.0", expected: blueprint}
-- {id: wrong-version, operation: generate, language: en, blueprint_id: B1, version: "2.0.0", expected: version}
+- {id: wrong-version, operation: generate, language: en, blueprint_id: B1, version: "99.0.0", expected: version}
 - id: missing-reference
   operation: generate
   language: en

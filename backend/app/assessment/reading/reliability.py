@@ -5,6 +5,7 @@ from email.utils import parsedate_to_datetime
 from math import isfinite
 from time import monotonic, sleep
 
+from app.assessment import llm_log
 from app.assessment.text_ai.configuration import ProviderError
 
 
@@ -39,7 +40,8 @@ def acquire(db, route, spacing, deadline):
         delay = max(0.01, float(state["delay"]))
         if state["failures"] >= 2 or monotonic() + delay >= deadline:
             raise ProviderError("circuit_open", metadata={"retry_after": delay})
-        sleep(delay)
+        with llm_log.phase("provider_cooldown", seconds=delay):
+            sleep(delay)
 
 
 def report(db, route, spacing, reservation, error=None):

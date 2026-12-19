@@ -95,7 +95,15 @@ def replenish_once():
                         "local walking group",
                     )
                 )
-                bank.generate(db, config, key, choice(families), current["language"], topic)
+                family = choice(families)
+                # A supported pair needs at least one sample without source material.
+                # Reserve production tasks for that role; correspondence can include a note.
+                if key != "screening" and skill.families[family]["mode"] == "production":
+                    topic += (
+                        ". Make this a self-contained task. Put instructions in the prompt "
+                        "and leave the materials array empty."
+                    )
+                bank.generate(db, config, key, family, current["language"], topic)
             deliver(db, owner, attempt, allow_request=False)
         except (provider.ProviderError, SkillError, HTTPException) as exc:
             LOG.warning("Writing replenishment unavailable: %s", type(exc).__name__)
@@ -117,7 +125,7 @@ def retry(db, owner, attempt):
         updated = db.execute(
             """UPDATE writing_v2_jobs j SET state='queued',error_code=NULL,updated_at=now()
                FROM writing_v2_submissions s WHERE s.id=j.submission_id AND s.assignment_id=%s
-               AND j.state='failed' AND j.tries<3 RETURNING j.submission_id""",
+               AND j.state='failed' AND j.tries<j.max_tries RETURNING j.submission_id""",
             (task["id"],),
         ).fetchone()
         if not updated:
@@ -189,7 +197,7 @@ def claim(db):
         row = db.execute(
             """UPDATE writing_v2_jobs SET state='running',tries=tries+1,lease=%s,
                  lease_until=now()+interval '4 minutes',updated_at=now()
-               WHERE submission_id=%s AND tries<3 AND
+               WHERE submission_id=%s AND tries<max_tries AND
                (state='queued' OR (state='running' AND lease_until<now()))
                RETURNING tries""",
             (lease, job["id"]),
@@ -198,7 +206,7 @@ def claim(db):
             db.execute(
                 """UPDATE writing_v2_jobs SET state='failed',lease=NULL,lease_until=NULL,
                    error_code='interrupted' WHERE submission_id=%s AND state='running'
-                   AND lease_until<now() AND tries>=3""",
+                   AND lease_until<now() AND tries>=max_tries""",
                 (job["id"],),
             )
             if db.execute(
@@ -493,6 +501,8 @@ def process_once():
             in (
                 "configuration",
                 "invalid_credentials",
+                "quota_exhausted",
+                "data_policy_unavailable",
                 "unsupported_model",
                 "unsupported_parameter",
             )

@@ -165,6 +165,31 @@ def verified_rating(text=RESPONSE, skipped=False, operation="evaluate"):
     return rating, ids, private
 
 
+def test_indexed_rating_reconstructs_only_cited_original_evidence():
+    sentence = "À la bibliothèque, on étudie mieux en groupe. "
+    text = sentence * 14
+    rating, ids, private = verified_rating(text)
+    spans = ai.evidence_index(text)
+    assert "".join(span["quote"] for span in spans.values()) == text
+    assert all(len(span["quote"]) <= 300 for span in spans.values())
+    # Simulate the compact provider response without server-owned fields.
+    for key in [*ids, "spans"]:
+        del rating[key]
+    for row in rating["competencies"]:
+        del row["schema_version"]
+        row["strengths"][0]["anchors"]["span_ids"] = ["s2"]
+    for row in rating["dimensions"]:
+        del row["strength_competencies"], row["weakness_competencies"]
+        if row["anchors"]["span_ids"]:
+            row["anchors"]["span_ids"] = ["s2"]
+    ai.expand_rating(rating, ids, spans, bundle().competencies)
+    verified = validation.rating(bundle(), "evaluate", rating, ids, private, text, False)
+    assert list(verified) == ["s2"]
+    assert verified["s2"]["start"] == len(sentence)
+    assert verified["s2"]["quote"] == sentence
+    assert any(row["strength_competencies"] for row in rating["dimensions"])
+
+
 def test_verified_unicode_anchors_and_fabrication():
     original = "📝 " + RESPONSE
     output, ids, private = verified_rating(original)

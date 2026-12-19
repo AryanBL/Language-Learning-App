@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: language
       POSTGRES_PASSWORD: language_dev_only
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-6432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -22,11 +22,14 @@ services:
     profiles: [reading-bank]
     image: language-learning-app-api:local
     env_file: .env
+    volumes:
+      - diagnostic_logs:/srv/logs
     environment:
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
       RUN_LIVE_AI_TESTS: ${RUN_LIVE_AI_TESTS:-0}
-      READING_WORKER_LANGUAGE: ${READING_WORKER_LANGUAGE:-}
+      READING_WORKER_LANGUAGE: ${READING_WORKER_LANGUAGE:-en}
       READING_WAITING_ONLY: ${READING_WAITING_ONLY:-0}
+      READING_STOCK_INTERVAL_CYCLES: ${READING_STOCK_INTERVAL_CYCLES:-30}
     depends_on:
       api:
         condition: service_started
@@ -45,7 +48,7 @@ services:
             mode="--waiting-only"
           fi
           python -m app.assessment.reading replenish "$$@" $$mode --limit 2 || sleep 300
-          cycle=$$(( (cycle + 1) % 30 ))
+          cycle=$$(( (cycle + 1) % READING_STOCK_INTERVAL_CYCLES ))
           sleep 30
         done
   api:
@@ -65,12 +68,14 @@ services:
       - "127.0.0.1:8000:8000"
     volumes:
       - assessment_audio:/srv/private-audio
+      - diagnostic_logs:/srv/logs
     depends_on:
       db:
         condition: service_healthy
       mailpit:
         condition: service_started
 volumes:
+  diagnostic_logs:
   pgdata:
   assessment_audio:
 

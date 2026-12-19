@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from psycopg import OperationalError
 from psycopg_pool import PoolTimeout
 
+from app.assessment.reading.sessions import worker as reading_worker
 from app.assessment.router import router as assessment_router
 from app.assessment.writing import ai
 from app.assessment.writing.router import router as writing_router
@@ -48,11 +49,12 @@ async def lifespan(app):
     pool.open()
     stop = asyncio.Event()
     writing = asyncio.create_task(writing_worker(stop))
+    reading = asyncio.create_task(reading_worker(stop))
     try:
         yield
     finally:
         stop.set()
-        await writing
+        await asyncio.gather(writing, reading)
         pool.close()
         get_pool.cache_clear()
 
