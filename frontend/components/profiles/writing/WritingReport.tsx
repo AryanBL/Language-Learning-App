@@ -10,7 +10,7 @@ const competencies: Record<string, [string, string]> = {
   W01: ["Completing the task", "انجام خواسته‌های تکلیف"],
   W02: ["Communicating clearly", "انتقال روشن منظور"],
   W03: ["Developing ideas", "پرورش ایده‌ها"], W04: ["Organization", "سازمان‌دهی"],
-  W05: ["Coherence", "انسجام"], W06: ["Linking ideas", "پیوند ایده‌ها"],
+  W05: ["Coherence", "انسجام"], W06: ["Linking ideas", "لینک ایده‌ها"],
   W07: ["Vocabulary range", "گسترهٔ واژگان"], W08: ["Word choice", "انتخاب واژه"],
   W09: ["Grammatical range", "گسترهٔ ساختارهای دستوری"],
   W10: ["Grammatical control", "تسلط بر دستور"],
@@ -36,7 +36,7 @@ export default function WritingReport({ report, attempt, local }: {
     : local("Writing result was inconclusive", "نتیجهٔ نوشتن نامشخص بود");
   const details = report.status === "supported"
     ? local("Your samples provided enough evidence for this learning estimate.",
-      "نمونه‌های شما برای این برآورد آموزشی شواهد کافی فراهم کردند.")
+      "نمونه‌هات برای این برآورد آموزشی شواهد کافی فراهم کردند.")
     : report.reason === "technical_failure" || report.reason === "bank_unavailable"
       ? local("A technical issue limited the samples we could assess.", "یک مشکل فنی تعداد نمونه‌های قابل ارزیابی را محدود کرد.")
       : report.status === "below_a1"
@@ -50,7 +50,7 @@ export default function WritingReport({ report, attempt, local }: {
       {report.level && <bdi dir="ltr" className="writing-band">{report.level}</bdi>}
     </header>
     <p className="writing-muted">{local("Use this diagnostic for study planning. It carries no official IELTS score or certification.",
-      "از این ارزیابی برای برنامه‌ریزی مطالعه استفاده کنید. نتیجه نمرهٔ رسمی آیلتس یا گواهی ندارد.")}</p>
+      "از این ارزیابی برای برنامه‌ریزی مطالعه‌ات استفاده کن. نتیجه نمرهٔ رسمی آیلتس یا گواهی ندارد.")}</p>
     {report.fixture && <p className="fixture">{local("Simulated provider · test data", "ارائه‌دهندهٔ شبیه‌سازی‌شده · دادهٔ آزمایشی")}</p>}
     {(["strength", "priority"] as const).map(kind => {
       const findings = report.findings.filter(f => f.kind === kind);
@@ -77,7 +77,7 @@ export default function WritingReport({ report, attempt, local }: {
         <div key={id}><dt>{local(...name)}</dt><dd>{display(report.competencies[id])}</dd></div>)}</dl>
     </details>
     {report.samples.length > 0 && <details className="writing-details">
-      <summary>{local("Your submitted writing", "نوشته‌های ارسال‌شدهٔ شما")}</summary>
+      <summary>{local("Your submitted writing", "نوشته‌هایی که فرستادی")}</summary>
       {report.samples.map(sample => <section key={sample.ordinal}>
         <h4 dir="ltr" lang={attempt.language}>{sample.title}</h4>
         {sample.skipped ? <p>{local("Skipped", "رد شد")}</p> : sample.original?.trim()

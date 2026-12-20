@@ -59,6 +59,8 @@ def contains_extract(haystack: str, needle: str, *, french: bool = False) -> boo
     # Hyphens and elisions belong to the word, even when matched without case.
     # French keys can explicitly accept a noun phrase with or without the elided article.
     article = "(?:[lL]')?" if french else ""
+    if not french and re.search(rf"(?<![\w'‐‑-])'{re.escape(needle)}'(?![\w'‐‑-])", haystack):
+        return True
     return bool(re.search(rf"(?<![\w'‐‑-]){article}{re.escape(needle)}(?![\w'‐‑-])", haystack))
 
 

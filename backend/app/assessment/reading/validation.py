@@ -5,6 +5,7 @@ from collections import Counter
 
 from app.assessment.contracts import check_language
 from app.assessment.reading.contracts import (
+    MATCHING,
     Candidate,
     Evidence,
     MatchingHeading,
@@ -103,7 +104,8 @@ def validate_evidence(
         )
         require(
             any(
-                option.id == answer and option.text == anchors[option.id].text
+                option.id == answer
+                and option.text.casefold() == anchors[option.id].text.casefold()
                 for option in unit.response.options
             ),
             "reference_target",
@@ -115,8 +117,8 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     require(public.language == ctx.language, "language_mismatch")
     require((public.blueprint_id, public.blueprint_version) == (bp.id, bp.version), "blueprint")
     require(public.target_band == bp.target_band, "band_mismatch")
-    require(len(public.passages) == 2, "passage_count")
-    require(len(public.scoring_units) == 8, "scoring_unit_count")
+    require(len(public.passages) == bp.passage_count, "passage_count")
+    require(len(public.scoring_units) == bp.scoring_unit_count, "scoring_unit_count")
     entities = [
         *public.passages,
         *public.scoring_units,
@@ -147,8 +149,7 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
             )
             require(
-                spec.words.includes(passage.word_count)
-                and word_count(passage.text) == passage.word_count,
+                word_count(passage.text) == passage.word_count,
                 "passage_length",
             )
             require(
@@ -166,7 +167,14 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
             except ValueError:
                 raise ReadingError("language_mismatch") from None
             units = [u for u in public.scoring_units if u.passage_id == passage.id]
-            require(len(units) == 4, "scoring_unit_count")
+            require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
+            if spec.paragraphs:
+                require(spec.paragraphs.includes(len(passage.paragraphs)), "paragraph_count")
+                require(distinct(normal(p.text) for p in passage.paragraphs), "repeated_paragraph")
+                sentences = [
+                    normal(s) for s in re.split(r"[.?!]\s+", passage.text) if word_count(s) > 7
+                ]
+                require(distinct(sentences), "repeated_sentence")
             require(distinct(normal(u.prompt).strip(" .?!") for u in units), "duplicate_prompt")
             families = [u.family for u in units]
             competencies = [u.competency for u in units]
@@ -206,10 +214,11 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                         "word_limit",
                     )
                 if isinstance(unit, SentenceCompletion):
-                    require(
-                        len(re.findall(r"_{2,}|\[blank\]", unit.prompt, flags=re.I)) == 1,
-                        "completion_gap",
-                    )
+                    with validation_entity(unit.id):
+                        require(
+                            len(re.findall(r"_{2,}|\[blank\]", unit.prompt, flags=re.I)) == 1,
+                            "completion_gap",
+                        )
     require(family_mix([u.family for u in public.scoring_units], bp), "invalid_family_mix")
     require(
         covers([u.competency for u in public.scoring_units], bp.module_competency_groups),
@@ -219,6 +228,53 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     groups = {g.id: g for g in public.groups}
     for group in public.groups:
         with validation_entity(group.id):
+            if bp.version == "2.0.0":
+                members = [u for u in public.scoring_units if u.task_id == group.id]
+                require(
+                    2 <= len(members) <= 4
+                    and bool((group.instructions or "").strip())
+                    and len({u.family for u in members}) == 1
+                    and all(u.passage_id == group.passage_id for u in members),
+                    "group_members",
+                )
+                family = members[0].family
+                if ctx.skill_version == "2.1.0" and family in {
+                    "MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"
+                }:
+                    require(not group.reuse_headings, "group_reuse")
+                if family == "TABLE_COMPLETION":
+                    columns = len(group.headers)
+                    maximum = 4 if ctx.skill_version == "2.1.0" else 2
+                    require(
+                        2 <= columns <= maximum
+                        and all(h.strip() for h in group.headers)
+                        and all(
+                            len(cells) == columns
+                            and all(cell.strip() for cell in cells)
+                            and "___" in cells[-1]
+                            for cells in (u.prompt.split("|") for u in members)
+                        ),
+                        "table_shape",
+                    )
+                else:
+                    require(not group.headers, "group_headers")
+                if family not in MATCHING:
+                    require(not group.options, "group_options")
+                    continue
+                if family == "MATCHING_INFORMATION":
+                    require(group.reuse_headings, "group_reuse")
+                    continue
+                require(len(group.options) > len(members), "missing_distractor")
+                require(
+                    all(
+                        option.text.strip(" .").casefold()
+                        not in {"spare", "distractor", "placeholder"}
+                        for option in group.options
+                    ),
+                    "placeholder_option",
+                )
+                if family != "MATCHING_HEADINGS":
+                    continue
             targets = [
                 u
                 for u in public.scoring_units
@@ -238,7 +294,10 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 require(
                     matching_group
                     and matching_group.passage_id == unit.passage_id
-                    and unit.response.paragraph_id in {p.id for p in passage.paragraphs},
+                    and (
+                        unit.family != "MATCHING_HEADINGS"
+                        or unit.response.paragraph_id in {p.id for p in passage.paragraphs}
+                    ),
                     "heading_target",
                 )
             if isinstance(unit, ReferenceIdentification):
@@ -251,8 +310,10 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 and all(o.text.strip() for o in options),
                 "duplicate_option",
             )
-            if unit.family == "MULTIPLE_CHOICE":
+            if unit.family in ("MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT"):
                 require(len(ids) == 4, "option_count")
+            elif unit.family == "YES_NO_NOT_GIVEN":
+                require(ids == {"YES", "NO", "NOT_GIVEN"}, "judgment_options")
             elif isinstance(unit, TrueFalseNotGiven):
                 expected = (
                     {"TRUE": "true", "FALSE": "false", "NOT_GIVEN": "not given"}
@@ -273,6 +334,8 @@ def _visible_strings(public: PublicModule):
         for option in getattr(unit.response, "options", []):
             yield option.text
     for group in public.groups:
+        yield group.instructions or ""
+        yield from group.headers
         for option in group.options:
             yield option.text
 
@@ -286,7 +349,7 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
     groups = {g.id: g for g in public.groups}
     keys = {k.unit_id: k for k in candidate.private_answers}
     require(
-        len(candidate.private_answers) == len(keys) == 8
+        len(candidate.private_answers) == len(keys) == len(public.scoring_units)
         and keys.keys() == {u.id for u in public.scoring_units},
         "answer_coverage",
     )
@@ -332,6 +395,31 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
                         if space and SIMPLE_COUNT.fullmatch(normal(first)):
                             require(first in key.answer, "count_variant")
                 for value in key.answer:
+                    if bp.version == "2.0.0" and (word_count(value) > 1 or len(value) >= 5):
+                        other = [
+                            s
+                            for u in public.scoring_units
+                            if u.id != unit.id
+                            for s in [
+                                u.prompt,
+                                *(o.text for o in getattr(u.response, "options", [])),
+                            ]
+                        ]
+                        other.extend(
+                            s
+                            for g in public.groups
+                            for s in [
+                                g.instructions or "",
+                                *g.headers,
+                                *(o.text for o in g.options),
+                            ]
+                        )
+                        require(
+                            not any(
+                                contains_extract(normalization(s, rules), value) for s in other
+                            ),
+                            "cross_question_leakage",
+                        )
                     require(
                         value == normalization(value, rules)
                         and 0 < word_count(value) <= unit.response.max_words,
@@ -376,7 +464,7 @@ def validate_review(candidate: Candidate, review: Review):
     passages = {p.id: p for p in public.passages}
     units = {u.id: u for u in public.scoring_units}
     require(
-        len(review.units) == 8 and {r.unit_id for r in review.units} == keys.keys(),
+        len(review.units) == len(keys) and {r.unit_id for r in review.units} == keys.keys(),
         "review_coverage",
     )
     for result in review.units:

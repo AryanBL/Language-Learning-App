@@ -37,6 +37,11 @@ def server():
         model.model_config["env_file"] = None
     get_settings.cache_clear()
     from app.main import app
+    trace_file = os.getenv("BROWSER_COMMUNICATION_TRACE_FILE")
+    if trace_file:
+        from app import communication_trace
+
+        communication_trace.TRACE_FILE = Path(trace_file)
     original = provider.request
     fail_once = True
 
@@ -104,6 +109,8 @@ def seed_reading(db):
                 "SHORT_ANSWER",
                 "REFERENCE_IDENTIFICATION",
             ]
+            allocation[0].competencies = ["R01","R02","R02","R06"]
+            allocation[1].competencies = ["R05","R02","R02","R04"]
         return allocation
 
     with patch.object(bank, "select_allocations", choose):
@@ -142,17 +149,41 @@ def run(workdir, scripts, writing):
         "DATABASE_URL": url,
         "AI_PROVIDER": "fixture",
         "AI_DEFAULT_PROVIDER": "fixture",
+        # A developer's live model settings in .env must not leak into fixtures.
+        **{
+            f"READING_{operation}_{field}": value
+            for operation in ("GENERATION", "REVIEW", "REFINEMENT")
+            for field, value in (
+                ("PROVIDER", "fixture"), ("MODEL", "synthetic-v1"), ("OUTPUT_MODE", " ")
+            )
+        },
+        # Local live routes can set thinking toggles unsupported by fixtures.
+        # Empty strings fall through to .env; whitespace resolves to None.
+        "READING_GENERATION_THINKING": " ",
+        "READING_REVIEW_THINKING": " ",
+        "READING_REFINEMENT_THINKING": " ",
+        "READING_GENERATION_REASONING_EFFORT": " ",
+        "READING_REVIEW_REASONING_EFFORT": " ",
+        "READING_REFINEMENT_REASONING_EFFORT": " ",
+        "READING_REVIEW_TEMPERATURE": " ",
         "AUDIO_PROVIDER": "fixture",
+        "READING_DIAGNOSTIC_V3_ENABLED": "true" if scripts=="reading_v3.cjs" else "false",
+        "READING_TIMED_SKILL": "2.1.0",
         "READING_DIAGNOSTIC_V2_ENABLED": "true"
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",
         "APP_ENVIRONMENT": "test",
+        "COMMUNICATION_TRACE": "false",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
+        "BROWSER_EXPECT_TIMEOUT": "1",
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
     }
+    if os.getenv("BROWSER_COMMUNICATION_TRACE") == "1":
+        env["COMMUNICATION_TRACE"] = "true"
+        env["BROWSER_COMMUNICATION_TRACE_FILE"] = str(workdir / "communication" / "traffic.jsonl")
     if writing:
         env["BROWSER_WRITING_RELEASE"] = str(workdir / "writing-release")
     with psycopg.connect(test_url, autocommit=True) as admin:
@@ -179,6 +210,14 @@ def run(workdir, scripts, writing):
                     )
                 if os.getenv("BROWSER_READING_V2") == "1":
                     seed_reading(db)
+                if scripts=="reading_v3.cjs":
+                    from app.assessment.reading import bank
+                    with patch.dict(os.environ,env):
+                        get_settings.cache_clear()
+                        for band in ("screening","A2","A2","A2"):
+                            result = bank.generate(db, "en", band, bank.ConfiguredContent())
+                            assert result.module_id,result.reasons
+                    get_settings.cache_clear()
             processes.append(
                 subprocess.Popen(
                     [sys.executable, __file__, "serve"], env=env, start_new_session=True

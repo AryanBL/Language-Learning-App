@@ -5,7 +5,8 @@ from uuid import uuid4
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
-from app.assessment.reading import policy
+from app.assessment import llm_log
+from app.assessment.reading import policy, policy_v3
 from app.assessment.reading.configuration import CONFIGURATION_UNAVAILABLE, resolve
 from app.assessment.reading.contracts import (
     RUBRIC,
@@ -76,24 +77,27 @@ def _runtime(a, rows):
 
 @traced
 def view(db, a, *, review_available, group_archived=False):
+    timed = (a["reading_config"] or {}).get("snapshot_version") == 2
+    meta = {"version": 3, "max_units": 50} if timed else {}
     if a["state"] == "complete":
         result = ReadingResult.model_validate(a["reading_result"])
         return ReadingView(
             stage=len(result.modules),
             state="archived" if group_archived else "complete",
-            completed_units=len(result.modules) * policy.STAGE_UNITS,
+            completed_units=sum(
+                sum(m.passage_totals or [policy.STAGE_UNITS]) for m in result.modules
+            ),
+            **meta,
             result=result if review_available else None,
         )
     rows = _active(db, a["id"])
     invalid = _previous_invalid(rows)
     current = rows[-1] if rows and rows[-1]["submitted_at"] is None else None
     stage, _, _ = _route(rows)
-    scored = (
-        sum(
-            r["submitted_at"] is not None and (invalid is None or r["stage"] < invalid)
-            for r in rows
-        )
-        * policy.STAGE_UNITS
+    scored = sum(
+        len(r["unit_ids"])
+        for r in rows
+        if r["submitted_at"] is not None and (invalid is None or r["stage"] < invalid)
     )
     if group_archived or a["reading_abandoned_at"]:
         return ReadingView(stage=min(stage, 4), state="archived", completed_units=scored)
@@ -108,6 +112,10 @@ def view(db, a, *, review_available, group_archived=False):
         footprint("reading.view.technically_missing")
         return ReadingView(stage=invalid, state="technically_missing", completed_units=scored)
     if current:
+        if timed:
+            from .sessions import session_view
+
+            return session_view(db, current, scored)
         return ReadingView(
             stage=stage,
             state="in_progress",
@@ -115,7 +123,13 @@ def view(db, a, *, review_available, group_archived=False):
             delivery_id=current["id"],
             module=runtime.output.public.model_validate(current["public_module"]),
         )
-    return ReadingView(stage=stage, state="ready_to_assign", completed_units=scored)
+    return ReadingView(
+        stage=stage,
+        state="ready_to_assign",
+        completed_units=scored,
+        **meta,
+        submission_reason=rows[-1]["submission_reason"] if rows else None,
+    )
 
 
 @traced
@@ -149,7 +163,8 @@ def _pick(db, a, blueprint_id, previous, missing_groups, *, real_only=False):
                WHERE u->>'competency'=ANY(%s::text[])) DESC,
                (SELECT count(*) FROM jsonb_array_elements(m.public_module->'passages') p
                WHERE p->>'genre'=ANY(%s::text[]) OR p->>'topic'=ANY(%s::text[])), random()
-            LIMIT 1""" + ("" if real_only else " FOR SHARE OF m"),
+            LIMIT 1"""
+        + ("" if real_only else " FOR SHARE OF m"),
         (
             a["language"],
             blueprint_id,
@@ -189,7 +204,9 @@ def waiting_blueprints(db, language, snapshot):
 
 
 @traced
+@llm_log.workflow("reading")
 def assign(db, owner, attempt, stage):
+    llm_log.bind(operation="assignment", stage=stage)
     unavailable = False
     with db.transaction():
         a = _owned(db, owner, attempt, writable=True)
@@ -225,18 +242,32 @@ def assign(db, owner, attempt, stage):
         db.execute(
             "SELECT id FROM language_profiles WHERE id=%s FOR NO KEY UPDATE", (a["profile_id"],)
         )
-        chosen = _pick(db, a, blueprint, rows, missing_groups)
+        llm_log.bind(blueprint=blueprint, language=runtime.config.language)
+        with llm_log.phase("bank_lookup"):
+            chosen = _pick(db, a, blueprint, rows, missing_groups)
         if chosen is None:
             footprint("reading.assign.bank_exhausted")
+            llm_log.event("bank_exhausted", failed=True)
             unavailable = True
         else:
             footprint("reading.assign.persist_delivery")
             public = runtime.output.public.model_validate(chosen["public_module"])
+            timing = runtime.config.timing_policy
+            duration = None
+            extra = 0
+            if timing:
+                accommodation = db.execute(
+                    "SELECT extra_percent FROM reading_accommodations WHERE profile_id=%s",
+                    (a["profile_id"],),
+                ).fetchone()
+                extra = accommodation["extra_percent"] if accommodation else 0
+                duration = policy_v3.DURATIONS[blueprint] * (100 + extra) // 100
             db.execute(
                 """INSERT INTO reading_deliveries(
                    id,attempt_id,profile_id,language,stage,module_id,blueprint_id,
-                   passage_ids,unit_ids,passage_hashes,semantic_clusters,routing_reason,prior_evidence)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                   passage_ids,unit_ids,passage_hashes,semantic_clusters,routing_reason,prior_evidence,
+                   timing_policy,duration_seconds,extra_percent)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                 (
                     uuid4(),
                     attempt,
@@ -251,6 +282,9 @@ def assign(db, owner, attempt, stage):
                     chosen["semantic_clusters"],
                     reason,
                     Jsonb([r["evidence"] for r in rows]),
+                    timing,
+                    duration,
+                    extra,
                 ),
             )
             db.execute(
@@ -287,7 +321,7 @@ def _changed_boundary(db, attempt, modules, routing):
 
 
 @traced
-def submit(db, owner, attempt, stage, body: StageSubmission):
+def submit(db, owner, attempt, stage, body: StageSubmission | None):
     from app.assessment.diagnostics import finalize
 
     with db.transaction():
@@ -296,11 +330,31 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
         runtime = _runtime(a, rows) if a["state"] != "complete" else None
         if _previous_invalid(rows) is not None and a["state"] != "complete":
             raise HTTPException(409, TECHNICALLY_MISSING)
-        row = next((r for r in rows if r["stage"] == stage and r["id"] == body.delivery_id), None)
+        row = next(
+            (
+                r
+                for r in rows
+                if r["stage"] == stage and (body is None or r["id"] == body.delivery_id)
+            ),
+            None,
+        )
         if row is None:
             footprint("reading.submit.delivery_changed")
             raise HTTPException(409, "Reading assignment changed. Reload the attempt")
-        responses = body.model_dump(mode="json")["responses"]
+        if bool(row["timing_policy"]) != (body is None):
+            raise HTTPException(409, "Use the assigned reading protocol")
+        if body is None:
+            frozen = db.execute(
+                "SELECT * FROM reading_submissions WHERE delivery_id=%s", (row["id"],)
+            ).fetchone()
+            if not frozen:
+                raise HTTPException(409, "No frozen reading submission")
+            responses = frozen["responses"]
+            reason = frozen["reason"]
+            submitted_at = frozen["submitted_at"]
+        else:
+            responses = body.model_dump(mode="json")["responses"]
+            reason = submitted_at = None
         if row["submitted_at"] is not None:
             if row["responses"] != responses:
                 footprint("reading.submit.replay_conflict")
@@ -315,7 +369,7 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
             footprint("reading.submit.unknown_unit")
             raise HTTPException(422, "Unknown reading scoring unit")
         if unit_ids - set(responses) or any(
-            isinstance(v, Missing) for v in body.responses.values()
+            isinstance(v, Missing) for v in (body.responses.values() if body else [])
         ):
             footprint("reading.submit.incomplete_responses")
             raise HTTPException(409, TECHNICALLY_MISSING)
@@ -327,31 +381,40 @@ def submit(db, owner, attempt, stage, body: StageSubmission):
         frozen_keys = runtime.output.keys.validate_python(key_row["frozen_keys"])
         keys = {key.unit_id: key for key in frozen_keys}
         try:
-            scores = runtime.scoring.score(public, keys, body.responses)
+            scores = runtime.scoring.score(public, keys, body.responses if body else responses)
         except ReadingError:
             raise HTTPException(422, "Invalid reading response") from None
         correct = {unit for unit, status in scores.items() if status == "answered_correctly"}
         answered = {unit for unit, status in scores.items() if status != "learner_skipped"}
         blueprint = runtime.config.blueprints[row["blueprint_id"]].definition
-        current = runtime.routing.evidence(
-            public, stage, correct, blueprint.module_competency_groups, answered
+        current = (
+            runtime.routing.evidence(
+                public, stage, scores, blueprint.module_competency_groups, reason
+            )
+            if not body
+            else runtime.routing.evidence(
+                public, stage, correct, blueprint.module_competency_groups, answered
+            )
         )
         modules = [ModuleEvidence.model_validate(r["evidence"]) for r in rows[:-1]] + [current]
         replaced = _changed_boundary(db, attempt, modules, runtime.routing)
         next_step = runtime.routing.next_stage(modules, replaced)
         footprint("reading.submit.persist_evidence")
         db.execute(
-            """UPDATE reading_deliveries SET responses=%s,scores=%s,evidence=%s,submitted_at=now(),
+            """UPDATE reading_deliveries SET responses=%s,scores=%s,evidence=%s,
+               submitted_at=coalesce(%s,now()),submission_reason=%s,
                next_blueprint=%s,next_reason=%s,routing_policy=%s,scoring_policy=%s WHERE id=%s""",
             (
                 Jsonb(responses),
                 Jsonb(scores),
                 Jsonb(current.model_dump()),
+                submitted_at,
+                reason,
                 next_step.band if next_step else None,
                 next_step.reason if next_step else None,
                 runtime.config.routing_policy,
                 runtime.config.scoring_policy,
-                body.delivery_id,
+                row["id"],
             ),
         )
         if next_step:

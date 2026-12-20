@@ -10,6 +10,24 @@ from app.assessment.reading.text import ReadingError
 MAX_DEFECTS = 8
 
 GUIDANCE = {
+    "reference_context": (
+        "Edit the expression's paragraph. Start sentence two with the pronoun. Replace other "
+        "occurrences with explicit nouns, and refresh citations that depended on those words. "
+        "The selected pronoun must appear exactly once in that paragraph; if it is absent, "
+        "add it with a concrete antecedent."
+    ),
+    "placeholder_option": "Replace each placeholder with a plausible unused matching option.",
+    "paragraph_evidence_mismatch": (
+        "Your quotation occurs in a different paragraph. Locate it again, correct the "
+        "paragraph letter and answer together, and update the justification."
+    ),
+    "answer_leakage": "Remove the answer from the prompt, including any label before the gap.",
+    "table_shape": "Provide two headers and rows like 'Opening time | Doors open at ___.'",
+    "paragraph_choice": "Use letter options A, B, ... for all paragraphs. Cite the chosen one.",
+    "cross_question_leakage": (
+        "Discard the previous answer. Ask about a different detail and cite its sentence. "
+        "Choose a unique extract absent from all other prompts and options."
+    ),
     "placeholder_prompt": "Replace the placeholder with a complete, answerable question.",
     "review_competency": "Test the assigned reading operation, not a simpler lookup.",
     "review_clarity": "Narrow the prompt to one defensible answer from the passage.",
@@ -22,7 +40,9 @@ GUIDANCE = {
     "excerpt_ambiguous": "Expand the excerpt until it has exactly one match in the paragraph.",
     "reference_target": "Cite the public expression and the exact text of the chosen option.",
     "not_given_scope": "Record all paragraph references in order and explain both absences.",
-    "passage_length": "Rewrite the affected passage within the blueprint word range.",
+    "passage_length": (
+        "The passage is acceptable at any length. No word-range limit applies."
+    ),
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
     "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
     "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",

@@ -1,5 +1,6 @@
 """Canonical model, storage and public contracts for module-based reading."""
 
+from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -20,9 +21,31 @@ Family = Literal[
     "SENTENCE_COMPLETION",
     "SHORT_ANSWER",
     "REFERENCE_IDENTIFICATION",
+    "VOCABULARY_IN_CONTEXT",
+    "YES_NO_NOT_GIVEN",
+    "MATCHING_INFORMATION",
+    "MATCHING_FEATURES",
+    "MATCHING_SENTENCE_ENDINGS",
+    "SUMMARY_COMPLETION",
+    "NOTE_COMPLETION",
+    "TABLE_COMPLETION",
+    "FLOWCHART_COMPLETION",
 ]
-ExtractiveFamily = Literal["SENTENCE_COMPLETION", "SHORT_ANSWER"]
-EXTRACTIVE = frozenset(("SENTENCE_COMPLETION", "SHORT_ANSWER"))
+ExtractiveFamily = Literal[
+    "SENTENCE_COMPLETION",
+    "SHORT_ANSWER",
+    "SUMMARY_COMPLETION",
+    "NOTE_COMPLETION",
+    "TABLE_COMPLETION",
+    "FLOWCHART_COMPLETION",
+]
+GROUP_GAPS = frozenset(
+    ("SUMMARY_COMPLETION", "NOTE_COMPLETION", "TABLE_COMPLETION", "FLOWCHART_COMPLETION")
+)
+MATCHING = frozenset(
+    ("MATCHING_HEADINGS", "MATCHING_INFORMATION", "MATCHING_FEATURES", "MATCHING_SENTENCE_ENDINGS")
+)
+EXTRACTIVE = GROUP_GAPS | {"SENTENCE_COMPLETION", "SHORT_ANSWER"}
 
 
 class Paragraph(Contract):
@@ -66,7 +89,7 @@ class Options(Contract):
 
 class MatchingResponse(Contract):
     group_id: Id
-    paragraph_id: Id
+    paragraph_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class ReferenceResponse(Options):
@@ -78,6 +101,7 @@ class ExtractiveResponse(Contract):
 
 
 class Unit(Contract):
+    task_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
     id: Id
     passage_id: Id
     target_band: Band
@@ -86,22 +110,33 @@ class Unit(Contract):
 
 
 class MultipleChoice(Unit):
-    family: Literal["MULTIPLE_CHOICE"]
+    family: Literal["MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT"]
     response: Options
 
 
 class TrueFalseNotGiven(Unit):
-    family: Literal["TRUE_FALSE_NOT_GIVEN"]
+    family: Literal["TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"]
     response: Options
 
 
 class MatchingHeading(Unit):
-    family: Literal["MATCHING_HEADINGS"]
+    family: Literal[
+        "MATCHING_HEADINGS",
+        "MATCHING_INFORMATION",
+        "MATCHING_FEATURES",
+        "MATCHING_SENTENCE_ENDINGS",
+    ]
     response: MatchingResponse
 
 
 class SentenceCompletion(Unit):
-    family: Literal["SENTENCE_COMPLETION"]
+    family: Literal[
+        "SENTENCE_COMPLETION",
+        "SUMMARY_COMPLETION",
+        "NOTE_COMPLETION",
+        "TABLE_COMPLETION",
+        "FLOWCHART_COMPLETION",
+    ]
     response: ExtractiveResponse
 
 
@@ -127,6 +162,8 @@ ScoringUnit = Annotated[
 
 
 class HeadingGroup(Contract):
+    instructions: Text | None = Field(default=None, exclude_if=lambda v: v is None)
+    headers: list[Text] = Field(default_factory=list, exclude_if=lambda v: not v)
     id: Id
     passage_id: Id
     reuse_headings: bool
@@ -172,7 +209,7 @@ class Candidate(Contract):
     candidate_id: Id
     skill_version: str
     contract_id: Literal["reading-module-candidate"]
-    contract_version: Literal["1.0.0"]
+    contract_version: Literal["1.0.0", "2.0.0"]
     public: PublicModule
     private_answers: list[PrivateAnswer]
     generation: GenerationMetadata
@@ -221,7 +258,7 @@ class ReviewQuality(Contract):
 
 class Review(Contract):
     contract_id: Literal["reading-module-review"]
-    contract_version: Literal["1.0.0"]
+    contract_version: Literal["1.0.0", "2.0.0"]
     units: list[ReviewedUnit]
     quality: ReviewQuality
     findings: list[ReviewFinding]
@@ -258,6 +295,9 @@ Classification = Literal[
 
 
 class ModuleEvidence(Contract):
+    passage_totals: list[int] | None = Field(default=None, exclude_if=lambda v: v is None)
+    outcomes: dict[str, int] | None = Field(default=None, exclude_if=lambda v: v is None)
+    submission_reason: str | None = Field(default=None, exclude_if=lambda v: v is None)
     stage: int
     band: Band | None
     passage_bands: list[Band]
@@ -273,6 +313,7 @@ class ModuleEvidence(Contract):
 
 
 class AssessmentVersions(Contract):
+    timing_policy: str | None = Field(default=None, exclude_if=lambda v: v is None)
     rubric_version: str
     skill_version: str
     skill_hash: str
@@ -301,9 +342,22 @@ class ReadingResult(Contract):
 
 
 class ReadingView(Contract):
+    version: int = 2
+    question_count: int = 0
+    passage_count: int = 0
+    duration_seconds: int | None = None
+    started_at: datetime | None = None
+    deadline_at: datetime | None = None
+    server_now: datetime | None = None
+    revision: int = 0
+    responses: dict[str, str] = Field(default_factory=dict)
+    flagged_unit_ids: list[str] = Field(default_factory=list)
+    submission_reason: str | None = None
     stage: int
     state: Literal[
         "ready_to_assign",
+        "ready_to_start",
+        "evaluating",
         "in_progress",
         "technically_missing",
         "configuration_unavailable",
@@ -311,7 +365,7 @@ class ReadingView(Contract):
         "archived",
     ]
     completed_units: int
-    max_units: Literal[32] = 32
+    max_units: int = 32
     delivery_id: UUID | None = None
-    module: PublicModule | None = None
+    module: PublicModule | dict | None = None
     result: ReadingResult | None = None

@@ -6,6 +6,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import type { Interface, Language } from "@/lib/profiles";
+import StudySplit from "../study/StudySplit";
 import { type Attempt, type Draft, type Local, pathFor, post, type Task } from "./model";
 
 type SaveState = "saved" | "unsaved" | "saving" | "error" | "conflict";
@@ -168,11 +169,27 @@ export default function DraftEditor({ attempt, task, initial, locale, local, rea
   }[saveState];
 
   return <>
-    <div className="writing-layout">
-      <TaskInstructions task={task} language={attempt.language} local={local} />
-      <div className="writing-editor">
+    <StudySplit
+      storageKey="writing-split:v1"
+      locale={locale}
+      className="writing-split"
+      primaryLabel={local("Task instructions", "دستور تکلیف")}
+      secondaryLabel={local("Your response", "جوابت")}
+      labels={{
+        resize: local("Resize instructions and response", "تغییر اندازهٔ دستور تکلیف و جواب"),
+        adjust: local("Adjust layout", "تنظیم چیدمان"),
+        reset: local("Reset size", "بازنشانی اندازه"),
+        width: local("Instructions width", "عرض دستور تکلیف"),
+        height: local("Instructions height", "ارتفاع دستور تکلیف"),
+      }}
+      defaultRatio={0.42}
+      defaultHeight={22}
+      minPrimaryRem={18}
+      minSecondaryRem={22}
+      primary={<TaskInstructions task={task} language={attempt.language} local={local} />}
+      secondary={<div className="writing-editor">
         <div className="writing-editor-heading">
-          <label htmlFor={field}>{local("Your response", "پاسخ شما")}</label>
+          <label htmlFor={field}>{local("Your response", "جوابت")}</label>
           <span className="writing-count" data-testid="writing-word-count">
             <bdi>{number.format(words)}</bdi> {local(words === 1 ? "word" : "words", "واژه")}
           </span>
@@ -209,11 +226,11 @@ export default function DraftEditor({ attempt, task, initial, locale, local, rea
             {local("Skip this task", "رد کردن این تکلیف")}
           </button>
         </div>}
-      </div>
-    </div>
+      </div>}
+    />
     {saveState === "conflict" && <Notice tone="error">
       <p>{local("Your current text is still in the editor. Compare it with the newer saved draft before choosing.",
-        "نوشتهٔ فعلی شما هنوز در کادر هست. پیش از انتخاب، آن را با پیش‌نویس تازه‌تر مقایسه کنید.")}</p>
+        "نوشته‌ات هنوز توی کادره. قبل از انتخاب، با پیش‌نویس جدیدتر مقایسه‌اش کن.")}</p>
       {conflict && <blockquote dir="ltr" lang={attempt.language}>{conflict.original}</blockquote>}
       <div className="profile-actions">
         {conflict ? <>
@@ -225,13 +242,13 @@ export default function DraftEditor({ attempt, task, initial, locale, local, rea
       </div>
     </Notice>}
     {submitError && <Notice tone="error">{local("Submission could not be confirmed. Your text is still here. Try again.",
-      "ارسال پاسخ تأیید نشد. نوشتهٔ شما هنوز اینجاست. دوباره تلاش کنید.")}</Notice>}
+      "ارسال پاسخ تأیید نشد. نوشته‌ات هنوز اینجاست. دوباره امتحان کن.")}</Notice>}
     {pending && <ConfirmDialog title={pending === "submit" ? local("Submit this response?", "این پاسخ ارسال شود؟")
       : local("Skip this task?", "این تکلیف رد شود؟")} onCancel={() => { if (!busy) setPending(null); }}>
       <p>{pending === "submit" ? local("You can review your response later. After submission, you cannot edit it.",
-        "بعداً می‌توانید پاسخ را مرور کنید. پس از ارسال، امکان ویرایش وجود ندارد.")
+        "بعداً می‌تونی جوابت رو ببینی، ولی بعد از ارسال نمی‌تونی تغییرش بدی.")
         : local("This task will be recorded as skipped. You may be asked for another sample.",
-          "این تکلیف به‌عنوان ردشده ثبت می‌شود. ممکن است نمونهٔ نوشتاری دیگری از شما خواسته شود.")}</p>
+          "این تمرین به‌عنوان ردشده ثبت می‌شه. ممکنه یه نمونهٔ دیگه ازت بخوایم.")}</p>
       <div className="profile-actions">
         <button className="secondary" autoFocus disabled={busy} onClick={() => setPending(null)}>{local("Cancel", "لغو")}</button>
         <button disabled={busy} onClick={() => void submit()}>{pending === "submit"

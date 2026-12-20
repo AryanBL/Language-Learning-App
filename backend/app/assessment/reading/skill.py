@@ -72,9 +72,11 @@ class Words(Bounds):
 
 
 class PassageSpec(Contract):
+    paragraphs: Bounds | None = Field(default=None, exclude_if=lambda v: v is None)
+    blocks: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     band: Band
     count: Literal[1, 2]
-    scoring_units_per_passage: Literal[4]
+    scoring_units_per_passage: Positive
     words: Words
     genre_purposes: dict[str, str]
     allowed_topics: list[str]
@@ -103,7 +105,7 @@ class Blueprint(Contract):
     intended_use: Literal["routing evidence only", "full module"]
     target_band: Band | None
     passage_count: Literal[2]
-    scoring_unit_count: Literal[8]
+    scoring_unit_count: Positive
     require_independent_passages: Literal[True]
     passage_specs: list[PassageSpec]
     module_competency_groups: list[list[Competency]]
@@ -164,6 +166,10 @@ class ReadingSkillContext:
     def compile(self, *, omit_example=False, families=()):
         compiled = []
         for fragment in self.instruction_fragments:
+            if fragment.role == "families":
+                rules = parse(fragment.content)
+                compiled.extend(f"{f}: {rules[f]}" for f in sorted(set(families)))
+                continue
             if fragment.role == "duplicate_reference" or (
                 fragment.role == "example" and omit_example
             ):
@@ -208,7 +214,7 @@ def family_mix(families, blueprint: Blueprint):
         len(counts) >= blueprint.min_distinct_families
         and counts["MULTIPLE_CHOICE"] <= blueprint.max_multiple_choice_units
         and blueprint.extractive_units.includes(extracts)
-        and blueprint.selected_units.includes(8 - extracts)
+        and blueprint.selected_units.includes(blueprint.scoring_unit_count - extracts)
     )
 
 
@@ -228,6 +234,15 @@ class Allocation(Contract):
 
 
 COMPATIBLE: dict[str, tuple[Competency, ...]] = {
+    "VOCABULARY_IN_CONTEXT": ("R03",),
+    "YES_NO_NOT_GIVEN": ("R07", "R08"),
+    "MATCHING_INFORMATION": ("R02", "R04", "R05"),
+    "MATCHING_FEATURES": ("R02", "R04", "R07"),
+    "MATCHING_SENTENCE_ENDINGS": ("R04", "R05", "R06", "R08"),
+    "SUMMARY_COMPLETION": ("R01", "R02", "R05", "R09"),
+    "NOTE_COMPLETION": ("R02", "R05"),
+    "TABLE_COMPLETION": ("R02", "R05"),
+    "FLOWCHART_COMPLETION": ("R02", "R05", "R08"),
     "MULTIPLE_CHOICE": ("R01", "R03", "R04", "R07", "R08", "R09"),
     "TRUE_FALSE_NOT_GIVEN": ("R02", "R07", "R08"),
     "REFERENCE_IDENTIFICATION": ("R06",),
@@ -250,6 +265,10 @@ def _assign_skills(row, spec, blueprint):
 @traced
 def select_allocations(blueprint: Blueprint, *, randomize=False) -> list[Allocation]:
     """Choose feasible passage and unit quotas before any model request."""
+    if blueprint.version == "2.0.0":
+        from .allocation import allocate
+
+        return allocate(blueprint, randomize)
     specs = blueprint.specs
     families = [
         [
@@ -303,6 +322,11 @@ def select_allocations(blueprint: Blueprint, *, randomize=False) -> list[Allocat
 
 
 def _validate_blueprint(blueprint: Blueprint, taxonomy: Taxonomy, identifier, version):
+    require(
+        blueprint.scoring_unit_count == 8
+        and all(s.scoring_units_per_passage == 4 for s in blueprint.specs),
+        "invalid_blueprint",
+    )
     ids = {row.id for row in taxonomy.competencies}
     require(len(ids) == len(taxonomy.competencies), "duplicate_competency")
     require(ids == set(get_args(Competency)), "invalid_competency")
@@ -350,6 +374,28 @@ def _validate_blueprint(blueprint: Blueprint, taxonomy: Taxonomy, identifier, ve
     select_allocations(blueprint)
 
 
+class SkillSources:
+    """Share immutable file contents only while building one configuration snapshot."""
+
+    def __init__(self, skill_version: str | None):
+        root = ROOT / "versions" / LEGACY_SKILL if skill_version == LEGACY_SKILL else ROOT
+        self.root = root.resolve()
+        self.files: dict[str, tuple[str, str]] = {}
+
+    def read(self, name: str) -> tuple[str, str]:
+        if name not in self.files:
+            path = (self.root / name).resolve()
+            require(path.is_relative_to(self.root), "unsafe_path")
+            try:
+                raw = path.read_bytes()
+                content = raw.decode("utf-8").strip()
+            except (OSError, UnicodeError):
+                raise ReadingError("missing_file") from None
+            require(bool(content), "missing_file")
+            self.files[name] = content, sha256(raw).hexdigest()
+        return self.files[name]
+
+
 def load_reading_skill(
     operation: Operation,
     language: Language,
@@ -357,29 +403,75 @@ def load_reading_skill(
     blueprint_version: str,
     *,
     skill_version: str | None = None,
+    sources: SkillSources | None = None,
 ) -> ReadingSkillContext:
     require(operation in OPERATIONS, "operation")
     require(language in LANGUAGES, "language")
     require(blueprint_id in (*BANDS, "screening"), "blueprint")
-    root = ROOT.resolve()
-    if skill_version == LEGACY_SKILL:
-        root = (root / "versions" / LEGACY_SKILL).resolve()
-    assets: dict[str, str] = {}
+    files = sources or SkillSources(skill_version)
     manifest: dict[str, str] = {}
 
     def read(name: str):
-        if name not in assets:
-            path = (root / name).resolve()
-            require(path.is_relative_to(root), "unsafe_path")
-            try:
-                raw = path.read_bytes()
-                assets[name] = raw.decode("utf-8").strip()
-            except (OSError, UnicodeError):
-                raise ReadingError("missing_file") from None
-            require(bool(assets[name]), "missing_file")
-            manifest[name] = sha256(raw).hexdigest()
-        return assets[name]
+        content, manifest[name] = files.read(name)
+        return content
 
+    if blueprint_version == "2.0.0":
+        from .allocation import timed_blueprint
+
+        require(skill_version in (None, "2.0.0", "2.1.0"), "unsupported_skill_version")
+        base = f"blueprints/{blueprint_id}.yaml"
+        selected = skill_version or "2.0.0"
+        prefix = f"versions/{selected}/"
+        design = "versions/2.0.0/design.yaml"
+        bp = timed_blueprint(parse(read(base)), parse(read(design))[blueprint_id])
+        paths = [
+            prefix + "SKILL.md",
+            prefix + operation + ".md",
+            "references/competencies.yaml",
+            "references/item-writing-rules.md",
+            "references/fairness-and-accessibility.md",
+            "references/cefr-reading-framework.md",
+            f"references/{LANGUAGES[language]}-guidelines.md",
+        ]
+        if selected == "2.1.0":
+            paths = [*paths[:2], paths[-1]]
+        parts = [Fragment("instruction", (path,), read(path)) for path in paths]
+        if selected == "2.1.0":
+            taxonomy = parse(read("references/competencies.yaml"))
+            competencies = {c for s in bp.specs for c in s.allowed_competencies}
+            parts.append(
+                Fragment(
+                    "instruction",
+                    ("references/competencies.yaml",),
+                    "\n".join(
+                        f"{c['id']}: {c['operation']}"
+                        for c in taxonomy["competencies"]
+                        if c["id"] in competencies
+                    ),
+                )
+            )
+            levels = prefix + "levels.yaml"
+            descriptors = parse(read(levels))
+            for band in dict.fromkeys(s.band for s in bp.specs):
+                parts.append(Fragment("instruction", (levels,), f"{band}: {descriptors[band]}"))
+            families = prefix + "families.yaml"
+            parts.append(Fragment("families", (families,), read(families)))
+        # Pin the effective, expanded blueprint (including its inherited genre rules).
+        manifest[base] = sha256(bp.model_dump_json().encode()).hexdigest()
+        manifest["SKILL.md"] = manifest[paths[0]]
+        digest = sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+        return ReadingSkillContext(
+            "reading-diagnostic",
+            selected,
+            operation,
+            language,
+            blueprint_id,
+            blueprint_version,
+            tuple(parts),
+            MappingProxyType(manifest),
+            digest,
+            bp.model_dump_json(),
+        )
     version = read("VERSION")
     require(skill_version is None or skill_version == version, "unsupported_skill_version")
     name = "reading-diagnostic"
@@ -449,14 +541,23 @@ def load_reading_skill(
 
 @traced
 def load_blueprint_contexts(
-    language: Language, blueprint_id: str, version: str, *, skill_version: str | None = None
+    language: Language,
+    blueprint_id: str,
+    version: str,
+    *,
+    skill_version: str | None = None,
+    sources: SkillSources | None = None,
 ):
+    sources = sources or SkillSources(skill_version)
     operations: tuple[Operation, ...] = ("generate", "review", "refine")
     contexts = {
-        op: load_reading_skill(op, language, blueprint_id, version, skill_version=skill_version)
+        op: load_reading_skill(
+            op, language, blueprint_id, version, skill_version=skill_version, sources=sources
+        )
         for op in operations
     }
     operation_assets = {*OPERATIONS.values(), *DRAFT_EXAMPLES.values()}
+    operation_assets.update(f"versions/{contexts[op].skill_version}/{op}.md" for op in operations)
     generation = contexts["generate"]
     require(
         all(

@@ -1,7 +1,7 @@
 "use client";
 
 import { BookmarkCheck } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import { skills, type Interface, type Language } from "@/lib/profiles";
@@ -20,7 +20,42 @@ type Feedback = { selected?: string; anchor?: string; criterion?: string;
   strengths?: string[]; weaknesses?: string[]; limitation?: string };
 type Attempt = Summary & { language: Language; support_language: Language; rubric_version: string;
   reading: ReadingView | null; max_tasks: number; current: Task | null; history: (Task & { verdict: string | null; feedback: Feedback })[];
-  operations: { status: string; provider: string; model: string; error_code: string | null }[] };
+  operations: { status: string; provider: string; model: string; error_code: string | null;
+    operation: string; ordinal: number; started_at: string; finished_at: string | null }[] };
+
+function RetryAction({ attempt, locale, retry }: {
+  attempt: Attempt; locale: Interface; retry: () => void;
+}) {
+  const fa = locale === "fa";
+  const last = attempt.operations.at(-1);
+  const throttled = last?.error_code === "rate_limit";
+  const recent = attempt.operations.filter(op =>
+    op.ordinal === last?.ordinal && op.operation === last.operation);
+  // Match the server's three operations per question in a rolling five-minute window.
+  const third = recent.at(-3);
+  const unlock = Math.max(
+    third ? Date.parse(third.started_at) + 300_000 : 0,
+    throttled && last.finished_at ? Date.parse(last.finished_at) + 30_000 : 0,
+  );
+  const [now, setNow] = useState(() => Date.now());
+  const seconds = Math.ceil((unlock - now) / 1000);
+  const waiting = seconds > 0;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [waiting]);
+  return <div>
+    <p role="status">{throttled || waiting
+      ? (fa ? "سرویس فعلاً شلوغه. پیشرفتت ذخیره شده و لازم نیست از اول شروع کنی."
+        : "The service is busy. Your progress is saved. You can retry here without starting over.")
+      : (fa ? "پردازش کامل نشد. پیشرفتت ذخیره شده. دوباره امتحان کن."
+        : "Processing stopped. Your work is saved. Try again.")}</p>
+    <button disabled={waiting} onClick={retry}>{waiting
+      ? (fa ? `تلاش دوباره تا ${new Intl.NumberFormat("fa").format(seconds)} ثانیهٔ دیگه` : `Retry in ${seconds}s`)
+      : (fa ? "تلاش دوباره" : "Retry processing")}</button>
+  </div>;
+}
 
 const post = (body: object) => ({ method: "POST", body: JSON.stringify(body) });
 
@@ -32,12 +67,15 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const fa = locale === "fa";
   const label = (english: string, persian: string) => fa ? persian : english;
   const [writing, setWriting] = useState<Availability | null>(null);
+  const [writingError, setWritingError] = useState(false);
+  const [writingReload, setWritingReload] = useState(0);
   const [showWriting, setShowWriting] = useState(false);
   const [writingReport, setWritingReport] = useState<string | null>(null);
   const [list, setList] = useState<Summary[]>([]);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(false);
+  const [progressError, setProgressError] = useState(false);
   const [reload, setReload] = useState(0);
   const [answer, setAnswer] = useState("");
   const acting = useRef(false);
@@ -47,18 +85,49 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     let live = true;
     async function restore() {
       try {
-        const [rows, available] = attemptId ? [[], null] : await Promise.all([
-          api<Summary[]>(path), api<Availability>(`/api/profiles/${profile}/writing-v2`),
-        ]);
+        const rows = attemptId ? [] : await api<Summary[]>(path);
         const first = attemptId ? { id: attemptId } : rows.find(row => row.state !== "complete" && !row.archived_at) ?? rows[0];
         const saved = first ? await api<Attempt>("/api/attempts/" + first.id) : null;
-        if (live) { setList(rows); setAttempt(saved); setWriting(available); setError(false); }
+        if (live) { setList(rows); setAttempt(saved); setError(false); }
       } catch { if (live) setError(true); }
       finally { if (live) setBusy(false); }
     }
     void restore();
     return () => { live = false; };
   }, [attemptId, path, profile, reload]);
+
+  useEffect(() => {
+    if (attemptId) return;
+    const request = new AbortController();
+    api<Availability>(`/api/profiles/${profile}/writing-v2`, {
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
+    }).then(available => {
+      if (!request.signal.aborted) {
+        setWriting(available);
+        setWritingError(false);
+      }
+    }).catch(() => {
+      if (!request.signal.aborted) setWritingError(true);
+    });
+    return () => request.abort();
+  }, [attemptId, profile, reload, writingReload]);
+
+  const refreshProgress = useCallback(async () => {
+    try {
+      if (onUpdate) await onUpdate();
+      else setList(await api<Summary[]>(path));
+      setProgressError(false);
+    } catch {
+      setProgressError(true);
+    }
+  }, [onUpdate, path]);
+
+  const updateReading = useCallback(async (updated: Attempt) => {
+    setAttempt(updated);
+    if (updated.state === "complete" || (!onUpdate && updated.archived_at)) {
+      await refreshProgress();
+    }
+  }, [onUpdate, refreshProgress]);
 
   async function act(request: () => Promise<Attempt>, advance = true) {
     if (acting.current) return;
@@ -72,7 +141,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
         const operation = value.state === "generating" ? "generate" : "evaluate";
         const prior = value.state;
         value = await api<Attempt>("/api/attempts/" + value.id + "/process",
-          post({ operation, ordinal: value.history.length + 1 }));
+          { ...post({ operation, ordinal: value.history.length + 1 }), timeoutMs: 180000 });
         setAttempt(value);
         if (value.state === prior) break;
       }
@@ -80,7 +149,9 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       if (onUpdate) await onUpdate();
       else setList(await api<Summary[]>(path));
     } catch (cause) {
-      setError(true);
+      if (cause instanceof ApiError && cause.status === 429 && attempt?.state.endsWith("_failed")) {
+        setReload(x => x + 1);
+      } else setError(true);
       if (cause instanceof ApiError && cause.status === 503) setReload(x => x + 1);
     }
     finally { acting.current = false; setBusy(false); }
@@ -112,6 +183,31 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const verdict = (v: string) => v === "meets" ? label("Demonstrated", "نشان داده شد") :
     v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
   const review = attempt?.history.filter(h => h.verdict !== null) ?? [];
+  const passageBlock = task ? <div className="task-passage" dir="ltr" lang={attempt?.language}>
+    <small>{attempt?.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
+    {task.passage && <blockquote>{task.passage}</blockquote>}
+  </div> : null;
+  const answerBlock = task && attempt ? <>
+    {task.answer !== null && <p className="saved-answer" role="status">
+      <BookmarkCheck size={17} aria-hidden="true" />{label("Response saved", "پاسخ ذخیره شد")}</p>}
+    <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
+      "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
+      <fieldset disabled={busy || attempt.state !== "awaiting_answer"}>
+        <legend dir="ltr" lang={attempt.language}>{task.prompt}</legend>
+        <div className="answer-field" dir="ltr" lang={attempt.language}>
+          {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
+            <input required type="radio" name="answer" value={i} checked={answer === String(i)}
+              onChange={e => setAnswer(e.target.value)} />{choice}</label>) :
+            <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer}
+              onChange={e => setAnswer(e.target.value)} />}
+        </div>
+        {attempt.state === "awaiting_answer" &&
+          <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>
+            {label("Submit answer", "ثبت پاسخ")}
+          </button>}
+      </fieldset>
+    </form>
+  </> : null;
   if (showWriting && writing) return <>
     <div className="profile-actions">
       <button className="secondary" onClick={() => {
@@ -141,7 +237,8 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     aria-labelledby={heading} aria-busy={busy}>
     <h2 id={heading}>{attemptId && attempt ? name(attempt.skill) : label("Skill diagnostics", "ارزیابی مهارت‌ها")}</h2>
     {!attemptId && <div className="profile-actions">
-      {(["reading", "writing"] as const).map(skill => <button key={skill} disabled={busy}
+      {(["reading", "writing"] as const).map(skill => <button key={skill}
+        disabled={busy || (skill === "writing" && (!writing || writingError))}
         onClick={() => {
           if (skill === "writing" && writing?.enabled) setShowWriting(true);
           else { setShowWriting(false); void act(() => openSkill(skill)); }
@@ -151,25 +248,36 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       {!writing?.enabled && writing?.latest && <button className="secondary" disabled={busy}
         onClick={() => setShowWriting(true)}>{label("Saved writing diagnostic", "ارزیابی نوشتن ذخیره‌شده")}</button>}
     </div>}
+    {!attemptId && writingError && <Notice tone="error">
+      {label("Writing availability could not be loaded.", "وضعیت ارزیابی نوشتن بارگیری نشد.")}{" "}
+      <button type="button" className="secondary" onClick={() => setWritingReload(n => n + 1)}>
+        {label("Retry writing availability", "بررسی دوبارهٔ وضعیت نوشتن")}
+      </button>
+    </Notice>}
+    {progressError && <Notice tone="error">
+      {label("Reading was saved. The diagnostic summary could not be refreshed.",
+        "مرحلهٔ خواندن ذخیره شد. خلاصهٔ ارزیابی به‌روز نشد.")}{" "}
+      <button type="button" className="secondary" onClick={() => void refreshProgress()}>
+        {label("Refresh summary", "به‌روزرسانی خلاصه")}
+      </button>
+    </Notice>}
     {!!list.length && <label className="profile-fields">{label("Saved attempts", "ارزیابی‌های ذخیره‌شده")}
       <select value={attempt?.id ?? ""} disabled={busy} onChange={event => {
         const id = event.target.value; void act(() => api<Attempt>("/api/attempts/" + id), false);
       }}>{list.map(row => <option key={row.id} value={row.id}>
         {name(row.skill)} · {new Date(row.created_at).toLocaleString(locale)} · {row.result_level ?? (row.state === "complete" ? label("Insufficient evidence", "شواهد ناکافی") : row.archived_at ? label("Archived", "بایگانی‌شده") : label("In progress", "در حال انجام"))}
       </option>)}</select></label>}
-    {busy && <Skeleton label={label("Loading your diagnostic…", "در حال بارگیری ارزیابی…")} />}
+    {busy && <Skeleton
+      mode={attempt?.state === "evaluating" ? "review" : attempt?.skill === "listening" ? "audio" : "prepare"}
+      label={attempt?.state === "evaluating" ? label("Reviewing your answer…", "داریم جوابت رو بررسی می‌کنیم…")
+        : attempt?.state === "generating" ? label("Preparing your next question…", "داریم سؤال بعدی رو آماده می‌کنیم…")
+        : label("Loading your diagnostic…", "داریم ارزیابی‌ات رو باز می‌کنیم…")} />}
     {error && <Notice tone="error">{label("Could not finish the request.", "درخواست انجام نشد.")}{" "}
       <button className="secondary" disabled={busy} onClick={() => { setBusy(true); setReload(x => x + 1); }}>
         {label("Reload saved state", "بارگیری دوباره")}</button></Notice>}
     {attempt?.reading && <ReadingModule<Attempt> key={attempt.id} reading={attempt.reading}
       attempt={attempt.id} locale={locale} standalone={!attemptId} readOnly={readOnly}
-      onChange={async updated => {
-        setAttempt(updated);
-        if (onUpdate && updated.state === "complete") await onUpdate();
-        else if (!onUpdate && (updated.state === "complete" || updated.archived_at)) {
-          setList(await api<Summary[]>(path));
-        }
-      }}/>}
+      onChange={updateReading}/>}
     {attempt && !attempt.reading && <>
       <div className="task-progress">
         <span>{label("Tasks completed", "تکالیف انجام‌شده")}{" "}
@@ -182,49 +290,36 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
           label("Provisional skill estimate", "برآورد اولیهٔ مهارت")} · {outcome ?
           evidenceLabel(outcome.status, outcome.level, locale) : attempt.result_level ?? verdict("insufficient")}</strong> :
         label("Section completed. You can review your evidence when the diagnostic is complete.",
-          "این بخش کامل شد. پس از پایان ارزیابی می‌توانید شواهد خود را مرور کنید.")}</Notice>}
-      {needsWork && !busy && !readOnly && <div role="status"><p>{failed ?
-        label("Processing failed. Your saved work is available for retry.", "پردازش ناموفق بود. پاسخ‌های ذخیره‌شده قابل پردازش دوباره‌اند.") :
-        label("Processing pending.", "در انتظار پردازش.")} {failed && <code dir="ltr">{attempt.operations.at(-1)?.error_code}</code>}</p>
-        <button onClick={() => act(() => api<Attempt>("/api/attempts/" + attempt.id + "/process",
-          post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 })))}>
-          {failed ? label("Retry processing", "تلاش دوباره") : label("Continue", "ادامه")}
-        </button></div>}
+          "این بخش تموم شد. بعد از ارزیابی می‌تونی جزئیات نتیجه‌ات رو ببینی.")}</Notice>}
+      {needsWork && !busy && !readOnly && (failed
+        ? <RetryAction attempt={attempt} locale={locale} retry={() => void act(() =>
+          api<Attempt>("/api/attempts/" + attempt.id + "/process",
+            { ...post({ operation: attempt.state.startsWith("generat") ? "generate" : "evaluate", ordinal: attempt.history.length + 1 }),
+              timeoutMs: 180000 }))}/>
+        : <button onClick={() => void act(() => Promise.resolve(attempt))}>{label("Continue", "ادامه")}</button>)}
       {task && !readOnly && <div className="diagnostic-task" data-skill={attempt.skill} key={task.id}>
         {attempt.skill === "listening" && attempt.state === "awaiting_answer" &&
           <ListeningPlayer key={task.id} path={audioPath + "/audio"} remaining={remaining} locale={locale}
             onPlayed={() => setAttempt(previous => previous?.current ? {
               ...previous, current: { ...previous.current, plays_remaining: Math.max(0, (previous.current.plays_remaining ?? 0) - 1) },
             } : previous)}
-            onUnavailable={() => void act(() => api<Attempt>("/api/attempts/" + attempt.id), false)}
+            onUnavailable={async () => {
+              const saved = await api<Attempt>("/api/attempts/" + attempt.id);
+              setAttempt(previous => previous?.id === saved.id && previous.current?.id === task.id ? saved : previous);
+            }}
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
         {attempt.skill === "reading" && <p className="reading-instruction">
-          {label("Read the passage, then choose one answer.", "متن را بخوانید، سپس یک پاسخ انتخاب کنید.")}
+          {label("Read the passage, then choose one answer.", "متن رو بخون و یه جواب انتخاب کن.")}
         </p>}
-        <div className="task-passage" dir="ltr" lang={attempt.language}>
-          <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
-          {task.passage && <blockquote>{task.passage}</blockquote>}
-        </div>
-        {task.answer !== null && <p className="saved-answer" role="status">
-          <BookmarkCheck size={17} aria-hidden="true" />{label("Response saved", "پاسخ ذخیره شد")}</p>}
-        <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
-          "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
-          <fieldset disabled={busy || attempt.state !== "awaiting_answer"}>
-            <legend dir="ltr" lang={attempt.language}>{task.prompt}</legend>
-            <div className="answer-field" dir="ltr" lang={attempt.language}>
-              {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
-                <input required type="radio" name="answer" value={i} checked={answer === String(i)}
-                  onChange={e => setAnswer(e.target.value)} />{choice}</label>) :
-                <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer}
-                  onChange={e => setAnswer(e.target.value)} />}
-            </div>
-            {attempt.state === "awaiting_answer" &&
-              <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>
-                {label("Submit answer", "ثبت پاسخ")}
-              </button>}
-          </fieldset>
-        </form></div>}
+        {attempt.skill === "reading" ? <div className="reading-study">
+          {passageBlock}
+          {answerBlock && <div className="reading-questions">{answerBlock}</div>}
+        </div> : <>
+          {passageBlock}
+          {answerBlock}
+        </>}
+      </div>}
       {review.map(h => <details className="evidence" key={h.ordinal}><summary>{label("Evidence", "شواهد")} {new Intl.NumberFormat(locale).format(h.ordinal)} · <bdi>{h.band}</bdi> · {verdict(h.verdict!)}</summary>
         <div dir="ltr" lang={attempt.language}><p>{h.prompt}</p><blockquote>{h.feedback.selected ?? h.answer}</blockquote>
           {h.feedback.criterion && <p>{h.feedback.criterion.replaceAll("_", " ")}

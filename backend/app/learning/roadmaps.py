@@ -222,11 +222,24 @@ def fixture_copy(ctx):
         "writing": ("la production écrite", "written communication"),
         "listening": ("la compréhension orale", "listening comprehension"),
     }
+    objectives = {
+        "reading": (
+            "Repérez la phrase qui justifie votre réponse.",
+            "Find the sentence that supports your answer.",
+        ),
+        "writing": (
+            "Rédigez une réponse courte, puis vérifiez que chaque phrase est claire.",
+            "Write a short response, then check each sentence for clarity.",
+        ),
+        "listening": (
+            "Écoutez le message et repérez le détail qui permet de répondre.",
+            "Listen for the detail that answers the question.",
+        ),
+    }
     milestones = []
     for entry in ctx["milestones"]:
         skill = entry["skill"]
         name = names[skill][0 if fr else 1]
-        theme = entry["theme"]
         milestones.append(
             {
                 "skill": skill,
@@ -236,11 +249,7 @@ def fixture_copy(ctx):
                     if fr
                     else "Review the evidence from the diagnostic in a fresh situation."
                 ),
-                "objective": (
-                    f"Développer une stratégie de compréhension autour du thème {theme}."
-                    if fr
-                    else f"Develop a strategy for {name} in a situation about {theme}."
-                ),
+                "objective": objectives[skill][0 if fr else 1],
                 "activity": "Pratiquer avec une courte situation" if fr else f"Practice {name}",
                 "completion": (
                     "Relever un indice précis ou appliquer une correction dans un nouvel exercice."
@@ -250,14 +259,13 @@ def fixture_copy(ctx):
             }
         )
     weakest = names[ctx["priorities"][0]][0 if fr else 1]
-    purpose = ctx["purpose"]
     return {
         "support_language": ctx["support_language"],
         "milestones": milestones,
         "summary": (
-            f"Commencez par {weakest} et choisissez une situation liée à votre objectif {purpose}."
+            f"Commencez par {weakest}, puis relisez vos réponses avec les commentaires."
             if fr
-            else f"Start with {weakest} and practice a situation related to {purpose}."
+            else f"Start with {weakest}, then review your answers alongside the feedback."
         ),
     }
 

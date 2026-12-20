@@ -222,7 +222,7 @@ def public_attempt(db, owner, attempt):
         job = None
         if submission:
             job = db.execute(
-                "SELECT tries,phase FROM writing_v2_jobs WHERE submission_id=%s",
+                "SELECT tries,max_tries,phase FROM writing_v2_jobs WHERE submission_id=%s",
                 (submission["id"],),
             ).fetchone()
         return views.Attempt(
@@ -238,7 +238,9 @@ def public_attempt(db, owner, attempt):
             completed_tasks=count,
             preparing_task=a["error_code"] == "writing_task_requested" and not a["archived_at"],
             error=ERRORS.get(a["error_code"]),
-            retry_available=bool(a["state"] == "evaluation_failed" and job and job["tries"] < 3),
+            retry_available=bool(
+                a["state"] == "evaluation_failed" and job and job["tries"] < job["max_tries"]
+            ),
             phase=job["phase"] if job else None,
             report=report["public"]
             if report and (not a["diagnostic_id"] or a["diagnostic_completed"] or a["archived_at"])

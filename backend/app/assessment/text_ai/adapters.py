@@ -81,9 +81,14 @@ class ChatAdapter:
                 *messages[1:],
             ]
         extras = config.extra_parameters.copy()
+        if config.adapter == "openrouter":
+            body["provider"] = {
+                **body.get("provider", {}),
+                "require_parameters": config.capability.provider_require_parameters,
+            }
         if config.adapter == "openrouter" and "provider" in extras:
             routing = extras.pop("provider")
-            routing_defaults = self.fixed_fields["provider"]
+            routing_defaults = body["provider"]
             if not isinstance(routing, dict) or routing_defaults.keys() & routing.keys():
                 raise ProviderError("configuration", "request_parameters")
             body["provider"] = {**routing, **routing_defaults}
@@ -119,6 +124,7 @@ ADAPTERS = {
         {
             "provider": {"require_parameters": True, "allow_fallbacks": False},
         },
+        thinking_field="reasoning",
         reasoning_field="reasoning",
     ),
     "custom": ChatAdapter("max_tokens", {}),

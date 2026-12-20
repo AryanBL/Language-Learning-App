@@ -2,12 +2,12 @@
 
 import { Headphones, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { API } from "@/lib/api";
+import { downloadAudio } from "@/lib/api";
 import type { Interface } from "@/lib/profiles";
 
 export default function ListeningPlayer({ path, remaining, locale, onUnavailable, onError, onPlayed }: {
   path: string; remaining: number; locale: Interface;
-  onUnavailable: () => void; onError: (grant: string) => void; onPlayed: () => void;
+  onUnavailable: () => Promise<void>; onError: (grant: string) => void; onPlayed: () => void;
 }) {
   const local = (en: string, fa: string) => locale === "fa" ? fa : en;
   const audio = useRef<HTMLAudioElement>(null);
@@ -21,15 +21,40 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState(false);
   const [buffering, setBuffering] = useState(false);
+  const [needsRefresh, setNeedsRefresh] = useState(false);
 
   useEffect(() => () => {
     request.current?.abort();
     if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
   }, []);
 
+  async function reconcile(current: AbortController) {
+    try {
+      await onUnavailable();
+      if (!current.signal.aborted) setNeedsRefresh(false);
+    } catch {
+      if (!current.signal.aborted) setNeedsRefresh(true);
+    }
+  }
+
+  async function retryRefresh() {
+    if (request.current) return;
+    const current = new AbortController();
+    request.current = current;
+    setBusy(true);
+    try {
+      await reconcile(current);
+    } finally {
+      if (!current.signal.aborted) {
+        request.current = null;
+        setBusy(false);
+      }
+    }
+  }
+
   async function toggle() {
     const player = audio.current;
-    if (!player || request.current) return;
+    if (!player || request.current || needsRefresh) return;
     if (!player.paused) { player.pause(); return; }
     setError(false);
     if (!objectUrl.current) {
@@ -38,23 +63,21 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
       grant.current = crypto.randomUUID();
       setBusy(true);
       try {
-        const response = await fetch(API + path, {
-          method: "POST", credentials: "include", cache: "no-store",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ request_id: grant.current }), signal: current.signal,
+        const blob = await downloadAudio(path, {
+          method: "POST",
+          body: JSON.stringify({ request_id: grant.current }),
+          signal: AbortSignal.any([current.signal, AbortSignal.timeout(30000)]),
         });
-        if (!response.ok) {
-          if (response.status === 503 || response.status === 409) onUnavailable();
-          throw new Error("Audio request failed");
-        }
-        const blob = await response.blob();
         if (current.signal.aborted) return;
         objectUrl.current = URL.createObjectURL(blob);
         player.src = objectUrl.current;
         setLoaded(true);
         onPlayed();
       } catch {
-        if (!current.signal.aborted) setError(true);
+        if (!current.signal.aborted) {
+          setError(true);
+          await reconcile(current);
+        }
         return;
       } finally {
         if (!current.signal.aborted) {
@@ -99,10 +122,10 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
       }}
     />
     <div className="audio-intro"><Headphones size={20} aria-hidden="true" />
-      <p>{local("Listen before answering. You can pause and resume the current play.", "پیش از پاسخ دادن گوش کنید. می‌توانید پخش را متوقف کنید و از همان‌جا ادامه دهید.")}</p>
+      <p>{local("Listen before answering. You can pause and resume the current play.", "قبل از جواب دادن گوش بده. می‌تونی پخش رو متوقف کنی و از همون‌جا ادامه بدی.")}</p>
     </div>
     <div className="audio-controls">
-      <button type="button" disabled={busy || (!loaded && !remaining)} onClick={() => void toggle()}>
+      <button type="button" disabled={busy || needsRefresh || (!loaded && !remaining)} onClick={() => void toggle()}>
         {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
         {playing ? local("Pause", "مکث") : loaded ? local("Resume audio", "ادامهٔ صدا") :
           local("Play recording", "پخش صدا")}
@@ -114,6 +137,10 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
     {(busy || buffering) && <span role="status">{busy ? local("Loading audio…", "در حال بارگیری صدا…") :
       local("Buffering audio…", "در حال آماده‌سازی پخش…")}</span>}
     {error && <span role="alert">{local("Audio playback failed. Try the play control again or reload saved state.",
-      "پخش ناموفق بود. دوباره تلاش کنید یا وضعیت ذخیره‌شده را بارگیری کنید.")}</span>}
+      "پخش ناموفق بود. دوباره امتحان کن یا از آخرین نقطهٔ ذخیره‌شده ادامه بده.")}</span>}
+    {needsRefresh && <button type="button" className="secondary" disabled={busy}
+      onClick={() => void retryRefresh()}>
+      {local("Refresh remaining plays", "به‌روزرسانی دفعات پخش باقی‌مانده")}
+    </button>}
   </div>;
 }

@@ -26,6 +26,28 @@ class Example(BaseModel):
     answer: str
 
 
+def test_stream_requires_complete_answer_and_keeps_final_usage():
+    events = [
+        {"model": "model", "choices": [{"delta": {"reasoning": "not the answer"}}]},
+        {"choices": [{"delta": {"content": '{"answer":'}}]},
+        {"choices": [{"delta": {"content": '"café"}'}, "finish_reason": "stop"}]},
+        {"choices": [], "usage": {"total_tokens": 123}},
+    ]
+    frames = b": keepalive\n\n" + b"".join(
+        b"data: " + json.dumps(event).encode() + b"\n\n" for event in events
+    )
+    complete = frames + b"data: [DONE]\n\n"
+    response = json.loads(transport._chat_events(complete, 1024))
+    assert response["usage"]["total_tokens"] == 123
+    assert response["choices"][0]["message"]["content"] == '{"answer":"café"}'
+    with pytest.raises(ProviderError, match="connection"):
+        transport._chat_events(frames, 1024)
+    with pytest.raises(ProviderError, match="oversize"):
+        transport._chat_events(complete, 10)
+    with pytest.raises(ProviderError, match="rate_limit"):
+        transport._chat_events(frames + b'data: {"error":{"code":429}}\n\n', 1024)
+
+
 def settings(**overrides):
     defaults = {
         "_env_file": None,
@@ -120,6 +142,17 @@ def test_legacy_defaults_and_named_profiles():
         deepseek_api_key="test-deepseek-key",
     )
     assert resolve_reading(s, "generate").metadata()["model_alias_for"] == "deepseek-flash"
+
+
+def test_kilo_lightning_prefers_prompt_json_with_schema():
+    cfg = resolve_reading(settings(
+        custom_base_url="https://api.kilo.ai/api/gateway",
+        reading_generation_provider="custom",
+        reading_generation_model="nvidia/nemotron-3.5-lightning:free",
+        reading_generation_thinking=False,
+    ), "generate")
+    assert cfg.output_mode == "prompt_json"
+    assert cfg.capability.output_modes == ("prompt_json", "json_object")
 
 
 def test_kilo_presets_remain_available_for_anonymous_requests(http_mock):
@@ -470,6 +503,25 @@ def test_extra_parameters_cannot_override_a_managed_field(extra, http_mock):
                 "reasoning": {"effort": "low"},
             },
         ),
+        (
+            "openrouter",
+            "recursive/flint-v1.1:free",
+            {"reasoning_effort": "high"},
+            "strict_json_schema",
+            "max_tokens",
+            {
+                "provider": {"require_parameters": False, "allow_fallbacks": False},
+                "reasoning": {"effort": "high"},
+            },
+        ),
+        (
+            "openrouter",
+            "z-ai/glm-5.3:free",
+            {"temperature": 0.1, "reasoning_effort": "low", "thinking": True},
+            "strict_json_schema",
+            "max_tokens",
+            {"temperature": 0.1, "reasoning": {"enabled": True, "effort": "low"}},
+        ),
         ("custom", "test-model", {}, "prompt_json", "max_tokens", {}),
     ],
 )
@@ -552,6 +604,14 @@ def test_provider_serialization(http_mock, provider, model, extra, mode, token_f
         ("zai", "glm-5.3", {"thinking": False}, "thinking"),
         ("moonshot", "kimi-k3.1-pro", {"temperature": 1}, "temperature"),
         ("moonshot", "kimi-k3.1-pro", {"reasoning_effort": "medium"}, "reasoning_effort"),
+        ("openrouter", "recursive/flint-v1.1:free", {"thinking": False}, "thinking"),
+        (
+            "openrouter",
+            "recursive/flint-v1.1:free",
+            {"reasoning_effort": "medium"},
+            "reasoning_effort",
+        ),
+        ("openrouter", "recursive/flint-v1.1:free", {"temperature": 2.01}, "temperature"),
     ],
 )
 def test_reject_unsupported_before_any_http(provider, model, options, parameter, monkeypatch):
@@ -645,6 +705,7 @@ def test_usage_cache_and_reasoning_and_cost():
 @pytest.mark.parametrize(
     ("status", "data", "code"),
     [
+        (403, {"error": {"code": "pre_consume_token_quota_failed"}}, "quota_exhausted"),
         (401, {"error": {"message": "test-openai-key"}}, "invalid_credentials"),
         (400, {"error": {"code": "model_not_found"}}, "unsupported_model"),
         (400, {"error": {"code": "unsupported_parameter"}}, "unsupported_parameters"),
@@ -764,6 +825,136 @@ def test_openrouter_outage_falls_back_to_anonymous_kilo(
         result = bank.generate(db, "en", "B2", bank.ConfiguredContent())
         assert result.module_id, result.reasons
     assert routes == ["openrouter.ai"] * primary_attempts + ["api.kilo.ai"] * 2
+
+
+@pytest.mark.parametrize("band", ["C2", "A1", "A2"])
+@pytest.mark.parametrize(
+    ("version", "router"), [("2.0.0", False), ("2.1.0", False), ("2.1.0", True)]
+)
+def test_timed_reading_wire_roundtrip(
+    database, http_mock, monkeypatch, tmp_path, band, version, router
+):
+    """Run strict slot schemas including a real merge/re-review, without network I/O."""
+    from jsonschema import validate
+    from pydantic import SecretStr
+
+    from app.assessment.reading.fixtures import blind_draft, timed_draft
+    from app.config import get_settings
+
+    migrate(database)
+    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
+    monkeypatch.setenv("READING_TIMED_SKILL", version)
+    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "full")
+    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG_DIR", str(tmp_path))
+    get_settings.cache_clear()
+    s = settings(
+        ai_default_provider="custom",
+        ai_default_model="nvidia/nemotron-3.5-super-vl:free",
+        custom_base_url="https://api.kilo.ai/api/gateway",
+        ai_output_mode="strict_json_schema",
+        reading_free_spacing_seconds=0,
+    )
+    operations = []
+    draft = None
+    if router:
+        s = s.model_copy(update={
+            "openrouter_api_key": SecretStr("test-router-secret"),
+            **{
+                f"reading_{op}_{key}": value
+                for op in ("generation", "refinement")
+                for key, value in {
+                    "provider": "openrouter",
+                    "model": "z-ai/glm-5.3:free",
+                    "thinking": True,
+                    "reasoning_effort": "low",
+                }.items()
+            },
+        })
+
+    def exchange(req):
+        nonlocal draft
+        body = json.loads(req.content)
+        system, user = body["messages"]
+        data = json.loads(user["content"])
+        op = data["operation"]
+        if router and op != "review":
+            assert req.url.host == "openrouter.ai"
+            assert body["reasoning"] == {"enabled": True, "effort": "low"}
+            assert req.headers["authorization"] == "Bearer test-router-secret"
+        elif router:
+            assert req.url.host == "api.kilo.ai"
+            assert "test-router-secret" not in req.headers.get("authorization", "")
+        operations.append(op)
+        schema = body["response_format"]["json_schema"]["schema"]
+        assert "_candidate_id" not in data
+        assert data["skill_version"] == version
+        if version == "2.1.0":
+            assert "MANDATORY for" not in system["content"]
+            assert "words EACH" not in system["content"]
+            if op == "review":
+                assert "Independently solve" in system["content"]
+                assert "previous_content" not in data
+                assert "blind_findings" not in data
+        if op == "generate":
+            draft = timed_draft(dict(data, _candidate_id="demonstration"))
+            value = draft.model_dump()
+            if band != "C2":
+                paragraph = value["passages"][1]["paragraphs"][1]
+                # Keep both occurrences away from the resolvable second-sentence start.
+                paragraph["text"] = "Bonjour. " + paragraph["text"] + " Il est utile."
+            for name in ("passages", "questions"):
+                value[name] = {q["slot"]: q for q in value[name]}
+        elif op == "refine":
+            assert "only replacements" in system["content"]
+            if band == "C2":
+                assert len(data["repair_scope"]) == 1
+                slot = data["repair_scope"][0]
+                q = next(q for q in draft.questions if q.slot == slot)
+                q.justification = "Rechecked the two independent excerpts."
+                value = {"questions": {slot: q.model_dump()}}
+            else:
+                assert data["defects"][0]["code"] == "reference_context"
+                affected = {
+                    q.slot: q.model_dump() for q in draft.questions if q.slot.startswith("q-b-")
+                }
+                assert set(data["repair_scope"]) == {"passage-b", *affected}
+                value = {
+                    "passages": {"passage-b": draft.passages[1].model_dump()},
+                    "questions": affected,
+                }
+        else:
+            assert "public" in data and "previous_draft" not in data
+            for key in ("answer", "anchors", "justification", "normalization", "evidence"):
+                assert f'"{key}":' not in user["content"]
+            value = blind_draft(draft, disagreement=len(operations) == 2)
+            value["units"] = {u["question"]: u for u in value["units"]}
+        if op != "review":
+            for passage in value.get("passages", {}).values():
+                if passage["groups"]:
+                    passage["groups"] = {g["ref"]: g for g in passage["groups"]}
+        validate(value, schema)
+        return httpx.Response(200, json=reply(body["model"], text=json.dumps(value)))
+
+    http_mock(exchange)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        provider = bank.ConfiguredContent()
+        provider.settings = s
+        result = bank.generate(db, "fr", band, provider)
+        assert result.module_id, result.reasons
+    expected = ["generate", "review"] if band == "C2" else ["generate"]
+    assert operations == [*expected, "refine", "review"]
+    path = tmp_path / "reading/calls.jsonl"
+    assert "test-router-secret" not in path.read_text()
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    assert {e["trace_id"] for e in events} == {result.trace_id}
+    requests = [e for e in events if e["event"] == "request"]
+    replies = [e for e in events if e["event"] == "response"]
+    assert [r["operation"] for r in requests] == operations
+    assert [r["call_id"] for r in requests] == [r["call_id"] for r in replies]
+    assert all(r["payload"]["response_format"] for r in requests)
+    assert all(r["payload"]["raw"] and r["payload"]["parsed"] for r in replies)
+    assert any(e["event"] == "rejection" for e in events)
+    assert "payload" not in (tmp_path / "performance.jsonl").read_text()
 
 
 def test_bank_mixed_providers_refinement_and_blind_review(database, http_mock, monkeypatch):

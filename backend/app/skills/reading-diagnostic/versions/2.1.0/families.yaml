@@ -1,0 +1,15 @@
+MULTIPLE_CHOICE: Four parallel options a–d. Distractors should misread an actual detail, attribution, cause or qualification. Match specificity and length. Avoid giveaway absolutes.
+TRUE_FALSE_NOT_GIVEN: "Decide whether the exact predicate is established. Example: the guide lent a bicycle; a statement that the borrower signed a form is NOT_GIVEN. Lending does not rule out paperwork. Only an explicit refusal or equivalent incompatibility would support FALSE. If the cited evidence concerns a different action, search for both support and contradiction elsewhere."
+YES_NO_NOT_GIVEN: Test the writer's position. Separate reported views from endorsed claims.
+MATCHING_HEADINGS: Match distinct sections in order to main ideas or functions. Include plausible narrower alternatives. No reuse.
+MATCHING_INFORMATION: Locate specific information. Answer with a paragraph letter from the passage. The paragraph-label bank is built automatically, so return an empty options list for this group. Allow reuse.
+MATCHING_FEATURES: Distinguish similar people, findings or objects. Make attribution clear and declare reuse.
+MATCHING_SENTENCE_ENDINGS: Parallel grammatical endings with one supported interpretation per stem. No reuse.
+SENTENCE_COMPLETION: Paraphrase a detail with a grammatical gap of unambiguous scope.
+SUMMARY_COMPLETION: Consecutive sentences form one connected paraphrase of a coherent section.
+NOTE_COMPLETION: Concise, logically grouped notes with parallel structure and useful labels.
+TABLE_COMPLETION: Compare attributes using 2–4 headers. Each prompt is one row with exactly that many nonempty cells separated by |. First cell is a row label. Only the last cell has a gap.
+FLOWCHART_COMPLETION: Reconstruct an actual sequence or causal process using consecutive steps.
+SHORT_ANSWER: Request one specific fact with a unique complete extract.
+VOCABULARY_IN_CONTEXT: Quote a word and identify its paragraph. Four grammatical alternatives a–d should distinguish contextual senses.
+REFERENCE_IDENTIFICATION: "While writing the passage, name a concrete person or object, then refer back to it with a third-person pronoun unique in that paragraph. Count occurrences in that paragraph: the pronoun must appear exactly once, counting uppercase and lowercase together. If it repeats or the passage uses I/we/you, revise the passage so exactly one third-person pronoun remains. Copy that pronoun alone as expression. The referent must be at most four words, copied verbatim from the passage, and identical to the correct option's text. Other options are different short noun phrases. Never use implied readers, speakers, you or your. Include credible competing referents."

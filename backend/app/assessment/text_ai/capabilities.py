@@ -44,6 +44,7 @@ class Capability:
     usage_fields: tuple[str, ...] = ("tokens",)
     model_alias_for: str | None = None
     function_strict: bool = False
+    provider_require_parameters: bool = True
 
 
 STRICT = ("strict_json_schema", "json_schema", "json_object", "function", "prompt_json")
@@ -159,6 +160,16 @@ MODELS = {
     "zai": {"glm-5.3": GLM53},
     "moonshot": {"kimi-k3.1-pro": KIMI, "kimi-k3.1-pro-highspeed": KIMI, "kimi-k3": KIMI},
     "openrouter": {
+        "z-ai/glm-5.3:free": Capability(
+            temperature=Bounds(0, 1),
+            default_temperature=1.0,
+            top_p=Bounds(0.01, 1),
+            thinking_default=True,
+            accepts_thinking_toggle=True,
+            reasoning_efforts=("low", "high", "max"),
+            output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
+            usage_fields=ROUTER_USAGE,
+        ),
         "meta/muse-ember-1.1:free": Capability(
             context_window=1048576,
             max_output_tokens=524288,
@@ -192,6 +203,8 @@ MODELS = {
         "nvidia/nemotron-3.5-super-vl:free": Capability(
             context_window=1000000,
             max_output_tokens=131072,
+            accepts_thinking_toggle=True,
+            can_disable_thinking=True,
             temperature=SAMPLING,
             output_modes=STRICT,
             prompt_caching="unknown",
@@ -202,9 +215,25 @@ MODELS = {
             context_window=1000000,
             max_output_tokens=65536,
             temperature=SAMPLING,
-            output_modes=("prompt_json",),
+            accepts_thinking_toggle=True,
+            can_disable_thinking=True,
+            output_modes=("prompt_json", "json_object"),
             prompt_caching="unknown",
             usage_fields=ROUTER_USAGE,
+        ),
+        "recursive/flint-v1.1:free": Capability(
+            context_window=262144,
+            max_output_tokens=235929,
+            temperature=SAMPLING,
+            thinking_default=True,
+            accepts_thinking_toggle=True,
+            reasoning_efforts=("low", "high"),
+            default_reasoning_effort="low",
+            output_modes=STRICT,
+            prompt_caching="unknown",
+            usage_fields=ROUTER_USAGE,
+            function_strict=True,
+            provider_require_parameters=False,
         ),
         "openai/gpt-4.1-mini": replace(
             GPT41,
@@ -251,7 +280,7 @@ CUSTOM_PROFILES = {
         thinking_default=True,
         accepts_thinking_toggle=True,
         can_disable_thinking=True,
-        output_modes=("prompt_json",),
+        output_modes=("prompt_json", "json_object"),
         usage_fields=("tokens",),
     ),
     "kilo-nemotron-super-vl-free": Capability(
@@ -269,6 +298,18 @@ CUSTOM_PROFILES = {
 # Kilo profiles are specific to its gateway, since "custom" can use other endpoints.
 KILO_BASE_URLS = frozenset({"https://api.kilo.ai/api/gateway", "https://ai-gateway.kilo.ai/api/v1"})
 KILO_FREE_MODELS = {
+    "z-ai/glm-5.3:free": Capability(
+        context_window=1048576,
+        max_output_tokens=943718,
+        temperature=Bounds(0, 1),
+        default_temperature=1.0,
+        top_p=Bounds(0.01, 1),
+        thinking_default=True,
+        accepts_thinking_toggle=True,
+        reasoning_efforts=("low", "high", "max"),
+        output_modes=("strict_json_schema", "json_schema", "json_object", "prompt_json"),
+        usage_fields=ROUTER_USAGE,
+    ),
     "meta/muse-ember-1.1:free": MODELS["openrouter"]["meta/muse-ember-1.1:free"],
     "nvidia/nemotron-3.5-lightning:free": CUSTOM_PROFILES["kilo-nemotron-lightning-free"],
     "nvidia/nemotron-3.5-super-vl:free": CUSTOM_PROFILES["kilo-nemotron-super-vl-free"],

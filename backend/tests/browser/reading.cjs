@@ -49,6 +49,7 @@ const stageView = diagnostic + ' .reading-module';
   // around the load event, so wait until the summary is actually rendered.
   // page.click() performs a single query with no visibility check of its own.
   async function openDiagnostics() {
+    await page.evaluate(()=>location.hash="diagnostic");
     const summary = await page.waitForSelector(diagnostic + ' summary', {visible: true});
     await summary.click();
   }
@@ -68,7 +69,7 @@ const stageView = diagnostic + ' .reading-module';
     const french = await page.$eval('#active-profile', select =>
       [...select.options].find(option => option.textContent.includes('French')).value);
     await page.select('#active-profile', french);
-    await page.waitForSelector('#overview[data-learning-language="fr"]');
+    await page.waitForSelector('#learning-content[data-learning-language="fr"]');
     await openDiagnostics();
     await press(diagnostic, 'Reading');
     await press(stageView, 'Open reading stage');
@@ -99,7 +100,7 @@ const stageView = diagnostic + ' .reading-module';
     await (await button(stageView, 'Passage 1', true)).click();
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);
     await page.reload();
-    await page.waitForSelector('#overview[data-learning-language="fr"]');
+    await page.waitForSelector('#learning-content[data-learning-language="fr"]');
     await openDiagnostics();
     await page.waitForSelector(stageView + ' article');
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);

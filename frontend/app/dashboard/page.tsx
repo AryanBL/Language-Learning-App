@@ -2,9 +2,11 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import LearnerWorkspace from "@/components/profiles/LearnerWorkspace";
-import { API } from "@/lib/api";
+import { ApiError } from "@/lib/api";
+import { serverApi } from "@/lib/server-api";
 import type { Workspace } from "@/lib/profiles";
 import "./workspace.css";
+import "./study-split.css";
 import "@/components/profiles/writing/writing.css";
 
 function WorkspaceUnavailable() {
@@ -18,19 +20,17 @@ function WorkspaceUnavailable() {
 export default async function Dashboard() {
   const token = (await cookies()).get("session")?.value;
   if (!token) redirect("/login");
-  let response: Response;
+  let workspace: Workspace;
   try {
-    response = await fetch(`${API}/api/profiles`, {
+    workspace = await serverApi<Workspace>("/api/profiles", {
       headers: { Cookie: `session=${token}` },
-      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof ApiError && [401, 403].includes(error.status)) redirect("/login");
     return <WorkspaceUnavailable />;
   }
-  if (response.status === 401 || response.status === 403) redirect("/login");
-  if (!response.ok) return <WorkspaceUnavailable />;
-  const workspace: Workspace = await response.json();
+  if (!Array.isArray(workspace.profiles)) return <WorkspaceUnavailable />;
   return <LearnerWorkspace initial={workspace} />;
 }
 

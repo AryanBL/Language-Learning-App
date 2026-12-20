@@ -28,6 +28,7 @@ PERMANENT_ERRORS = frozenset(
     {
         "configuration",
         "invalid_credentials",
+        "quota_exhausted",
         "promotion_quota_exhausted",
         "unsupported_model",
         "unsupported_parameters",

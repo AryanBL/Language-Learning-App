@@ -79,9 +79,11 @@ class Settings(BaseSettings):
         return self.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
 
     app_environment: Literal["development", "test", "production"] = "production"
+    communication_trace: bool = False
     ai_provider: ProviderName = "openai"
     ai_default_provider: OptionalProvider = None
     ai_default_model: str = ""
+    diagnostic_fallback_model: str = ""
     ai_output_mode: OptionalOutputMode = None
     ai_request_parameters: RequestParameters = Field(default_factory=dict, repr=False)
     ai_custom_providers: dict[ProviderName, CustomProvider] = Field(
@@ -95,6 +97,11 @@ class Settings(BaseSettings):
     ai_log_usage: bool = True
     ai_log_cost: bool = True
     ai_log_request_metadata: bool = True
+    diagnostic_llm_log: Literal["off", "metadata", "full"] = "off"
+    diagnostic_llm_log_dir: str = "logs/diagnostics"
+    diagnostic_llm_log_bytes: int = Field(default=25_000_000, ge=1024)
+    diagnostic_llm_log_backups: int = Field(default=4, ge=1, le=50)
+    diagnostic_llm_log_attempts: int = Field(default=50, ge=1, le=1000)
     openai_api_key: SecretStr | None = None
     openai_model: str = ""
     deepseek_api_key: SecretStr | None = None
@@ -131,6 +138,9 @@ class Settings(BaseSettings):
     writing_max_attempts_per_operation: int = Field(default=2, ge=1, le=3)
 
     reading_diagnostic_v2_enabled: bool = False
+    reading_diagnostic_v3_enabled: bool = False
+    reading_timed_skill: Literal["2.0.0", "2.1.0"] = "2.0.0"
+    reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
     reading_generation_provider: OptionalProvider = None
     reading_generation_model: str = ""

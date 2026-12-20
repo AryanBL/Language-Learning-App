@@ -8,6 +8,8 @@ The Sprint 01 local candidate passed fixture-based verification. The live privat
 
 Use Python 3.12, Node 22, PostgreSQL 16 and an SMTP inbox. Compose provides PostgreSQL, Mailpit and the API. Copy the settings file and choose a provider before starting the stack.
 
+The Compose database listens on host port `6432` by default, avoiding a conflict with local PostgreSQL on `5432`. Set `POSTGRES_HOST_PORT` in `.env` to another free port if needed; the API connects to the database through Compose's internal network and does not use this host port.
+
 ```bash
 cp .env.example .env
 docker compose up -d --build api
@@ -35,13 +37,34 @@ For a local production frontend build, run `npm run build` then `npm run start -
 
 For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing-diagnostics-v2.md) for no-key setup, learner flows, bank operations, testing and calibration.
 
+See [Timed reading diagnostics](docs/reading-diagnostic-v3.md) for Reading V3 rollout, bank preparation, expiration and offline tests.
+
+## Trace frontend API traffic locally
+
+Set `COMMUNICATION_TRACE=true` and `APP_ENVIRONMENT=development` in the root `.env`. Set `NEXT_PUBLIC_COMMUNICATION_TRACE=1` in `frontend/.env.local`. If you run Next.js on a custom origin, set `FRONTEND_ORIGIN` to that exact origin in both files. Restart the API and Next.js. Rebuild Next.js if you run a production frontend build locally.
+
+With a host-run API started from `backend`, the trace is at `backend/logs/communication/traffic.jsonl`. Compose writes the same file to its existing log volume. Follow live traffic with one of these commands from the repository root.
+
+```bash
+tail -F backend/logs/communication/traffic.jsonl
+docker compose exec api tail -F /srv/logs/communication/traffic.jsonl
+```
+
+Search for `client_trace_id` to join browser or Next.js events to FastAPI even if the response never reached the frontend. `request_id` matches the API's `X-Request-ID` response header and existing reading request logs. Each native practice audio player has one client trace ID that can match multiple HTTP requests. CORS preflights appear as separate FastAPI events.
+
+The logger keeps route templates, status, duration, and outcomes. It excludes payloads, learner answers, cookies, credentials, raw URLs, and query values. The file rotates at 10 MiB with three backups. Frontend events retry from bounded memory queues during outages. Closing a tab or stopping Next.js can discard pending events. The collector accepts records only in development and test environments.
+
+For new JSON calls, use `api()` in browser components and `serverApi()` in Next.js server components. Add new endpoints to the route patterns in `frontend/lib/communication.ts` so frontend events show a route template.
+
+To verify joined traces in the browser harness, build the frontend with `NEXT_PUBLIC_COMMUNICATION_TRACE=1` and run the three-skill journey with `BROWSER_WORKFLOWS=three_skill.cjs BROWSER_COMMUNICATION_TRACE=1`.
+
 ## Persistence and migrations
 
 Synchronous FastAPI routes borrow Psycopg 3 connections. Bind all values using `%s` or named placeholders and pass parameters separately. Explicit SQL shows the ownership predicates, joins, constraints, locks and conflict handling where they matter. Use a short `with db.transaction()` around each group of related writes. A raised exception rolls back the group. PostgreSQL-specific SQL makes support for a second database a separate engineering decision.
 
 Append a new numbered SQL file in `backend/migrations`. Run the migration command from `backend`. It takes a transaction-level advisory lock, validates the ordered history and SHA-256 digests, then commits the batch atomically. Keep deployed files immutable. Back up the target before deployment and rehearse an upgrade on a copy. The migrator needs schema creation privileges to verify a legacy catalog in a private reference schema.
 
-Fresh installations apply all twelve files. Migrations 008-010 cover Reading V2 and 011-012 cover Writing V2. Installations at either known historical revision undergo a catalog comparison of columns, defaults, constraints and indexes before adoption. Unexpected history or schema differences stop the transaction. Existing unsupported profiles keep their original UUID, language codes and plan. Active queries exclude them. A partial unique index allows a new supported profile without repurposing the archived identity. The six historical application tables and pre-existing login data survive adoption. The migration history for new deployments lives in `schema_migrations`. Migrations 006–007 append diagnostic groups, listening recordings and play grants, versioned reports, roadmaps and daily practice.
+Fresh installations apply all fourteen files. Migrations 008–010 cover Reading V2, 011–013 cover Writing V2 and 014 adds timed Reading V3. Installations at either known historical revision undergo a catalog comparison of columns, defaults, constraints and indexes before adoption. Unexpected history or schema differences stop the transaction. Existing unsupported profiles keep their original UUID, language codes and plan. Active queries exclude them. A partial unique index allows a new supported profile without repurposing the archived identity. The six historical application tables and pre-existing login data survive adoption. The migration history for new deployments lives in `schema_migrations`. Migrations 006–007 append diagnostic groups, listening recordings and play grants, versioned reports, roadmaps and daily practice.
 
 ## Verification
 

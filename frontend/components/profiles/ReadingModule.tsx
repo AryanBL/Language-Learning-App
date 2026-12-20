@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import ConfirmDialog from "@/components/ConfirmDialog";
-import { Notice } from "@/components/Status";
+import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import type { Interface, Language } from "@/lib/profiles";
+import { ReadingReady, ReadingWorkspace, type TimedSession } from "./reading/ReadingWorkspace";
 
 type Option = { id: string; text: string };
 type Unit = { id: string; passage_id: string; prompt: string } & (
@@ -21,6 +22,8 @@ type Module = {
 };
 
 type Evidence = {
+  passage_totals?: number[];
+  outcomes?: Record<string,number>;
   stage: number;
   band: string | null;
   passage_bands: string[];
@@ -42,9 +45,11 @@ type Result = {
   fixture: boolean;
 };
 
-export type ReadingView = {
+export type ReadingView = Partial<Omit<TimedSession,"module"|"delivery_id">> & {
+  version?: number;
+  submission_reason?: string;
   stage: number;
-  state: "ready_to_assign" | "in_progress" | "technically_missing" |
+  state: "ready_to_assign" | "ready_to_start" | "evaluating" | "in_progress" | "technically_missing" |
     "configuration_unavailable" | "complete" | "archived";
   completed_units: number;
   max_units: number;
@@ -63,6 +68,7 @@ const competency: Record<string, [string, string]> = {
 };
 
 const reasons: Record<string, [string, string]> = {
+  timeout_insufficient: ["Time ran out before enough evidence was collected.", "زمان پیش از جمع‌آوری شواهد کافی تمام شد."],
   same_band_conflict: ["Results at the same band conflict.", "نتایج در یک سطح ناسازگارند."],
   higher_supported_lower_weak: ["Results at lower and higher bands conflict.", "نتایج سطح‌های پایین‌تر و بالاتر ناسازگارند."],
   screening_conflict: ["Later stages did not resolve inconsistent screening results.", "مراحل بعدی ناسازگاری غربالگری را برطرف نکردند."],
@@ -91,10 +97,11 @@ function ReadingReport({ result, locale }: { result: Result; locale: Interface }
       <li key={reason}>{reasons[reason]?.[fa ? 1 : 0] ?? reason}</li>)}</ul>}
     {result.modules.map(module => <details className="evidence" key={module.stage}>
       <summary>{l("Stage", "مرحله")} {module.stage} · <bdi>{module.band ??
-        l("Screening", "غربالگری")}</bdi> · <bdi>{module.total_correct}/8</bdi></summary>
+        l("Screening", "غربالگری")}</bdi> · <bdi>{module.total_correct}/{module.passage_totals?.reduce((a,b)=>a+b,0) ?? 8}</bdi></summary>
+      {module.outcomes && <p>{l("Skipped","رد شده")}: {module.outcomes.learner_skipped ?? 0} · {l("Unanswered at timeout","بی‌پاسخ در پایان زمان")}: {module.outcomes.timeout_unanswered ?? 0} · {l("Invalid answers","پاسخ‌های نامعتبر")}: {module.outcomes.invalid_answer ?? 0}</p>}
       <dl className="profile-details">
         <div><dt>{l("Passage scores", "امتیاز متن‌ها")}</dt><dd>{module.passage_scores.map((score, i) =>
-          <bdi key={i}>{i > 0 && " · "}{module.passage_bands[i]} {score}/4</bdi>)}</dd></div>
+          <bdi key={i}>{i > 0 && " · "}{module.passage_bands[i]} {score}/{module.passage_totals?.[i] ?? 4}</bdi>)}</dd></div>
         <div><dt>{l("Competencies sampled", "مهارت‌های ارزیابی‌شده")}</dt><dd>{names(module.competencies_sampled)}</dd></div>
         <div><dt>{l("Competencies with correct responses", "مهارت‌های دارای پاسخ درست")}</dt><dd>{names(module.competencies_correct) || "—"}</dd></div>
         {module.band && <>
@@ -148,21 +155,29 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
   }
 
   return <div className="diagnostic-task reading-module" data-skill="reading">
-    <p>{l("Read both passages before submitting this stage.", "پیش از ثبت مرحله، هر دو متن را بخوانید.")}</p>
+    <p>{l("Read both passages before submitting this stage.", "قبل از ثبت جواب‌ها، هر دو متن رو بخون.")}</p>
     <div className="profile-actions" role="group" aria-label={l("Passages", "متن‌ها")}>
       {module.passages.map((row, i) => <button key={row.id} type="button" className="secondary"
         aria-current={i === page ? "step" : undefined} disabled={busy}
-        onClick={() => { setPage(i); requestAnimationFrame(() => title.current?.focus()); }}>
+        onClick={() => {
+          setPage(i);
+          requestAnimationFrame(() => {
+            title.current?.scrollIntoView({ block: "start" });
+            title.current?.focus({ preventScroll: true });
+          });
+        }}>
         {l("Passage", "متن")} {i + 1} · <bdi>{module.scoring_units.filter(u =>
           u.passage_id === row.id && drafts[u.id]?.trim()).length}/4</bdi>
       </button>)}
     </div>
-    <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
-      <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
-      {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
-        {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
-      </p>)}
-    </article>
+    <div className="reading-study">
+      <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
+        <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
+        {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
+          {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
+        </p>)}
+      </article>
+      <div className="reading-questions">
     {units.map(unit => {
       const answer = drafts[unit.id] ?? "";
       const status = answer.trim() ? l("Answered", "پاسخ داده شد") : l("Unanswered", "بدون پاسخ");
@@ -174,7 +189,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         aria-describedby={control + "-status"}>
         <legend>{unit.prompt}</legend>
         {"expression" in response && response.expression && <p><q>{response.expression.text}</q></p>}
-        <p id={control + "-status"} lang={locale} dir={fa ? "rtl" : "ltr"}>{status}</p>
+        <p className="screen-reader" id={control + "-status"} lang={locale} dir={fa ? "rtl" : "ltr"}>{status}</p>
         {"group_id" in response && <>
           <label htmlFor={control}>{fr ? "Paragraphe" : "Paragraph"} {" "}
             {passage.paragraphs.findIndex(row => row.id === response.paragraph_id) + 1}</label>
@@ -205,13 +220,22 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         </div>}
       </fieldset>;
     })}
+      </div>
+    </div>
     <div className="profile-actions">
-      <button type="button" disabled={busy || overLimit} onClick={() => setConfirm(true)}>
+      {page < module.passages.length - 1 && <button type="button" disabled={busy} onClick={() => {
+        setPage(page + 1);
+        requestAnimationFrame(() => {
+          title.current?.scrollIntoView({ block: "start" });
+          title.current?.focus({ preventScroll: true });
+        });
+      }}>{l("Next passage", "متن بعدی")}</button>}
+      <button className={page < module.passages.length - 1 ? "secondary" : undefined} type="button" disabled={busy || overLimit} onClick={() => setConfirm(true)}>
         {l("Review and submit stage", "بازبینی و ثبت مرحله")}
       </button>
     </div>
     {overLimit && <p role="status">{l("Shorten the response that exceeds its word limit.",
-      "پاسخی را که از حد واژه‌ها بیشتر است کوتاه کنید.")}</p>}
+      "جوابی رو که از حد مجاز طولانی‌تره کوتاه کن.")}</p>}
     {confirm && <ConfirmDialog title={l("Submit this reading stage?", "این مرحله از خواندن ثبت شود؟")}
       onCancel={() => { if (!busy) setConfirm(false); }}>
       <p>{l("Submitting locks the answers for this stage.", "پس از ثبت، پاسخ‌های این مرحله قفل می‌شوند.")}</p>
@@ -240,6 +264,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
 }) {
   const l = (en: string, persian: string) => locale === "fa" ? persian : en;
   const acting = useRef(false);
+  const startUncertain = useRef<string | null>(null);
   const focus = useRef<HTMLHeadingElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<"unavailable" | "technical" | "network" | null>(null);
@@ -253,19 +278,45 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     acting.current = true;
     setBusy(true);
     if (url !== "/reading/stage") setError(null);
+    const starting = url.endsWith("/start");
+    const startDelivery = reading.delivery_id;
     try {
-      const updated = await api<T>(path + url, body === undefined ? undefined : post(body));
+      if (starting && startUncertain.current === startDelivery) {
+        const saved = await api<T>(path, { signal: AbortSignal.timeout(8000) });
+        if (saved.reading?.state !== "ready_to_start" || saved.reading.delivery_id !== startDelivery) {
+          startUncertain.current = null;
+          void onChange(saved);
+          return true;
+        }
+      }
+      if (starting) startUncertain.current = startDelivery;
+      const updated = await api<T>(path + url, {
+        ...(body === undefined ? {} : post(body)),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (starting) startUncertain.current = null;
       setError(null);
       setChecks(0);
-      await onChange(updated);
+      void onChange(updated);
       if (moveFocus) focus.current?.focus();
       return true;
     } catch (cause) {
+      if (starting) {
+        const saved = await api<T>(path, { signal: AbortSignal.timeout(8000) }).catch(() => null);
+        if (saved) {
+          startUncertain.current = null;
+          if (saved.reading?.state !== "ready_to_start" || saved.reading.delivery_id !== startDelivery) {
+            setError(null);
+            void onChange(saved);
+            return true;
+          }
+        }
+      }
       setError(cause instanceof ApiError && cause.message === "Reading content unavailable" ?
         "unavailable" : cause instanceof ApiError && cause.status === 409 ? "technical" : "network");
       return false;
     } finally { acting.current = false; setBusy(false); }
-  }, [path, onChange]);
+  }, [path, onChange, reading.delivery_id]);
 
   useEffect(() => {
     if (!waiting || busy || archiving || readOnly || reading.module ||
@@ -277,6 +328,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     return () => window.clearTimeout(timer);
   }, [waiting, busy, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
 
+  useEffect(()=>{
+    if(reading.state!=="evaluating") return;
+    const timer=window.setInterval(()=>void send("",undefined,false),2500);
+    return ()=>window.clearInterval(timer);
+  },[reading.state,send]);
+
   if (reading.result) return <ReadingReport result={reading.result} locale={locale}/>;
   if (reading.state === "complete") return <Notice tone="success">{l(
     "Reading completed. Your evidence will be available when the diagnostic is complete.",
@@ -285,25 +342,36 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
   return <div className="reading-module" aria-busy={busy}>
     <h3 ref={focus} tabIndex={-1}>{l("Reading stage", "مرحلهٔ خواندن")} {reading.stage}
       {reading.stage === 4 && " · " + l("Confirmation", "تأیید")}</h3>
-    <div className="task-progress">
+    {reading.version!==3 && <div className="task-progress">
       <span>{l("Responses completed", "پاسخ‌های ثبت‌شده")} <bdi>{reading.completed_units}</bdi></span>
       <progress aria-label={l("Submitted responses", "پاسخ‌های ثبت‌شده")}
         value={reading.completed_units} max={reading.stage === 4 ? reading.max_units : 24}/>
-    </div>
-    {error === "unavailable" && <p role="status">{waiting ?
+    </div>}
+    {reading.submission_reason==="timeout" && <Notice tone="success">{l("Time expired. Your saved answers were submitted.","زمان تمام شد. پاسخ‌های ذخیره‌شده ثبت شدند.")}</Notice>}
+    {busy && !archiving && !waiting && <Skeleton mode={reading.module ? "review" : "prepare"}
+      label={reading.module ? l("Checking your reading stage…", "داریم این مرحله رو بررسی می‌کنیم…")
+        : l("Loading your passages…", "داریم متن‌ها رو می‌گیریم…")} />}
+    {waiting && <Skeleton label={
       l("Waiting for new passages. Your place is saved. Checking again every 15 seconds.",
-        "در انتظار متن‌های تازه. جای شما ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌شود.") :
+        "منتظر متن‌های جدیدیم. پیشرفتت ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌کنیم.")} />}
+    {error === "unavailable" && !waiting && <p role="status">{
       l("New passages are not ready yet. Your place is saved. Try again later.",
-        "متن‌های تازه هنوز آماده نیستند. جای شما ذخیره شد. بعداً دوباره تلاش کنید.")}</p>}
+        "متن‌های جدید هنوز آماده نیستن. پیشرفتت ذخیره شد. بعداً دوباره امتحان کن.")}</p>}
     {error && error !== "unavailable" && <Notice tone="error">{error === "technical" ?
-        l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، مرحله را دوباره بارگیری کنید.") :
-        l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید.")}{" "}
+        l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، این مرحله رو دوباره باز کن.") :
+        l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال اینترنتت رو چک کن و دوباره امتحان کن.")}{" "}
       <button type="button" className="secondary" disabled={busy} onClick={() => void send("", undefined, false)}>
         {l("Reload saved stage", "بارگیری مرحلهٔ ذخیره‌شده")}</button></Notice>}
     {reading.state === "archived" || readOnly ? <p>{l("This reading attempt is archived.", "این ارزیابی خواندن بایگانی شده است.")}</p> :
       reading.state === "configuration_unavailable" ? <Notice tone="error">{l(
         "The assessment configuration for this attempt is unavailable. Archive the assessment to start again.",
-        "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی را بایگانی کنید.")}</Notice> :
+        "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی رو بایگانی کن.")}</Notice> :
+      reading.state==="evaluating" ? <p role="status">{l("Answers locked. Evaluating…","پاسخ‌ها ثبت شدند. در حال ارزیابی…")}</p> :
+      reading.state==="ready_to_start" ? <ReadingReady locale={locale} reading={reading} busy={busy}
+        start={()=>void send(`/reading/stages/${reading.stage}/start`,{delivery_id:reading.delivery_id,confirmed:true})}/> :
+      reading.version===3 && reading.module && reading.delivery_id ?
+        <ReadingWorkspace key={reading.delivery_id} locale={locale} path={path}
+          session={reading as unknown as TimedSession} onChange={onChange}/> :
       reading.module && reading.delivery_id ?
         <PassageStage key={reading.delivery_id} module={reading.module} delivery={reading.delivery_id} locale={locale}
           busy={busy} onSubmit={drafts => send("/reading/stages/" + reading.stage + "/submit", {
@@ -330,7 +398,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     {archiving && <ConfirmDialog title={l("Archive this reading attempt?", "ارزیابی خواندن بایگانی شود؟")}
       onCancel={() => { if (!busy) setArchiving(false); }}>
       {error && <Notice tone="error">{l("The archive request failed. Try again.",
-        "بایگانی ناموفق بود. دوباره تلاش کنید.")}</Notice>}
+        "بایگانی ناموفق بود. دوباره امتحان کن.")}</Notice>}
       <p>{l("A future attempt will use different passages.", "در ارزیابی بعدی متن‌های دیگری ارائه می‌شود.")}</p>
       <div className="profile-actions">
         <button type="button" className="secondary" disabled={busy} onClick={() => setArchiving(false)}>

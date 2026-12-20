@@ -11,12 +11,19 @@ from fastapi.responses import JSONResponse
 from psycopg import OperationalError
 from psycopg_pool import PoolTimeout
 
+from app.assessment.reading.sessions import worker as reading_worker
 from app.assessment.router import router as assessment_router
 from app.assessment.writing import ai
 from app.assessment.writing.router import router as writing_router
 from app.assessment.writing.service import worker as writing_worker
 from app.assessment.writing.skill import SkillError, bundle
 from app.auth.router import router
+from app.communication_trace import (
+    COLLECTOR_PATH,
+    TRACE_HEADER,
+    CommunicationTraceMiddleware,
+    collect_events,
+)
 from app.config import get_settings
 from app.db import get_pool
 from app.footprints import capture, footprint, footprint_exception, traced
@@ -48,23 +55,17 @@ async def lifespan(app):
     pool.open()
     stop = asyncio.Event()
     writing = asyncio.create_task(writing_worker(stop))
+    reading = asyncio.create_task(reading_worker(stop))
     try:
         yield
     finally:
         stop.set()
-        await writing
+        await asyncio.gather(writing, reading)
         pool.close()
         get_pool.cache_clear()
 
 
 app = FastAPI(lifespan=lifespan, title="Language Learning API", version="0.2.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH", "PUT"],
-    allow_headers=["Content-Type"],
-)
 
 
 @app.middleware("http")
@@ -94,6 +95,18 @@ async def browser_safety(request: Request, call_next):
                 }, separators=(",", ":")),
             )
         return response
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_origin],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "PUT"],
+    allow_headers=["Content-Type", TRACE_HEADER],
+    expose_headers=["X-Request-ID"],
+)
+app.add_middleware(CommunicationTraceMiddleware)
+app.add_api_route(COLLECTOR_PATH, collect_events, methods=["POST"], include_in_schema=False)
 
 
 async def request_response(request: Request, call_next, request_id: str):

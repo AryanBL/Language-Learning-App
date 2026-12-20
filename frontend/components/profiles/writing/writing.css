@@ -28,18 +28,18 @@
 .writing-intro-details li { display: flex; align-items: start; gap: .65rem; }
 .writing-intro-details svg { color: var(--primary-hover); margin-block-start: .25rem; flex: none; }
 
-.writing-layout {
-  display: grid;
-  grid-template-columns: minmax(12rem, 3fr) minmax(0, 5fr);
-  align-items: start;
-  gap: clamp(1rem, 2.4vw, 1.75rem);
-}
-
-.writing-instructions {
+.writing-split .study-pane-primary {
   padding: clamp(.85rem, 2vw, 1.15rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--canvas);
+}
+
+.writing-instructions {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .writing-instructions :is(h3, h4, p), .writing-intro > p { margin: 0; }
@@ -65,9 +65,30 @@
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.75;
-  resize: vertical;
+  resize: none;
   text-align: start;
   caret-color: var(--primary-hover);
+}
+
+.writing-split[data-layout="wide"] .study-pane-secondary {
+  overflow: hidden;
+  padding: .35rem;
+  scrollbar-gutter: auto;
+}
+
+.writing-split[data-layout="wide"] .writing-editor {
+  block-size: 100%;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  align-items: stretch;
+}
+
+.writing-split[data-layout="wide"] .writing-editor textarea {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.writing-split[data-layout="narrow"] .writing-editor {
+  grid-template-rows: none;
 }
 
 .writing-v2 [dir="ltr"], .writing-v2 bdi { unicode-bidi: isolate; }
@@ -120,10 +141,6 @@
 
 .writing-v2 :lang(fa) { letter-spacing: normal; }
 .writing-v2 :lang(fa):where(p, li, dd) { line-height: 1.85; }
-
-@media (max-width: 56rem) {
-  .writing-layout { grid-template-columns: minmax(0, 1fr); }
-}
 
 @media (max-width: 30rem) {
   .writing-editor textarea { min-block-size: 15rem; }

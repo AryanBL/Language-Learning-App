@@ -121,7 +121,7 @@ summary { display: list-item; cursor: pointer; padding-block: .65rem; min-block-
 .milestones h4 { font-size: 1.05rem; }
 .milestones :is(button, .status-pill) { margin-block-start: .65rem; }
 .status-pill { width: fit-content; color: var(--teal); background: var(--teal-soft); border-radius: var(--radius-sm); padding: .38rem .55rem; font-size: .84rem; font-weight: 700; }
-.daily-practice { border-block-start: 1px solid var(--line); margin-block-start: 1.2rem; padding-block-start: 1rem; }
+.daily-practice .profile-fields { margin-block: 1rem; }
 .daily-practice > button { margin-block-start: .8rem; }
 .practice-task { border-block-start: 1px solid var(--line); padding-block-start: .8rem; }
 .practice-feedback { background: var(--teal-soft); }
@@ -205,3 +205,129 @@ details summary::marker { color: var(--primary); }
 .reading-module fieldset > p { margin: 0; }
 .reading-module button[aria-current="step"] { border-color: var(--primary); }
 .reading-module > .profile-actions { margin-block: .75rem; }
+.learner-workspace [hidden] { display: none; }
+.screen-reader { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.workspace-content { grid-template-columns: minmax(0,1fr); }
+.workspace-nav a[aria-current] { background: var(--soft); color: var(--primary-hover); box-shadow: inset 3px 0 var(--primary); }
+[dir="rtl"] .workspace-nav a[aria-current] { box-shadow: inset -3px 0 var(--primary); }
+.workspace-intro h1 { font-size: clamp(1.8rem,3vw,2.6rem); }
+.workspace-content > .diagnostic { padding: 0; border: 0; background: transparent; }
+.diagnostic-overview > .profile-actions { align-items: center; }
+.attempt-options { max-inline-size: 100%; color: var(--primary); }
+.attempt-options .profile-fields { color: var(--ink); margin-block: .75rem; }
+.attempt-options select { max-inline-size: 100%; }
+.diagnostic-overview:has(.skill-step) .section-kicker { display: none; }
+.diagnostic-overview:has(.skill-step) .diagnostic-banner { padding: 0; border: 0; }
+.diagnostic-overview:has(.skill-step) .diagnostic-banner h2 { font-size: 1.55rem; }
+.diagnostic-overview .result-panel { background: transparent; border: 0; padding-inline: 0; }
+.milestones .evidence { border: 0; padding: 0; color: var(--muted); }
+.diagnostic-task:has(.reading-study) { max-inline-size: 50rem; margin-inline: auto; }
+.reading-module .reading-questions fieldset:first-child { margin-block-start: 0; }
+.reading-module button[aria-current="step"] { background: var(--soft); }
+.reading-ready { max-inline-size: 64ch; line-height: 1.65; }
+.reading-ready h4 { font-size: 1.4rem; margin-block: 1rem .5rem; }
+.reading-study {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 1.9rem);
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+.reading-study .task-passage,
+.diagnostic-task[data-skill="reading"] .reading-study .task-passage {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.reading-study .task-passage h3 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.25;
+}
+.reading-study .task-passage p {
+  margin-block: 0 .85rem;
+  font: 1.15rem/1.8 Georgia, "Times New Roman", serif;
+}
+.reading-study .task-passage p:last-child { margin-block-end: 0; }
+.reading-study .task-passage p > strong:first-child {
+  margin-inline-end: .3em;
+  font-family: var(--font);
+  font-size: .82em;
+  font-weight: 700;
+  color: var(--primary-hover);
+}
+.reading-study .task-passage blockquote {
+  margin: .55rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 1.12rem/1.75 Georgia, "Times New Roman", serif;
+}
+.reading-study .reading-questions {
+  display: grid;
+  gap: 1.25rem;
+  min-inline-size: 0;
+  padding-block-start: clamp(1rem, 2vw, 1.4rem);
+  border-block-start: 1px solid var(--line);
+}
+.reading-study .reading-questions > * { margin-block-start: 0; }
+.reading-study .reading-questions fieldset { margin-block-start: 0; }
+.timed-reading { min-inline-size: 0; }
+.timed-reading :is(.reading-clock,.reading-tools,.reading-numbers) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .7rem;
+}
+.timed-reading .reading-clock { justify-content: space-between; font-size: .95rem; }
+.reading-clock [role="timer"] { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.reading-clock [data-low="true"] { text-decoration: underline double; }
+.timed-reading fieldset { min-inline-size: 0; padding: .7rem; border-inline-start: 3px solid transparent; }
+.timed-reading fieldset[data-active="true"] { border-inline-start-color: var(--primary); }
+.timed-reading :is(input[type="text"],select) { max-inline-size: 100%; inline-size: 100%; font-size: 1rem; }
+.timed-reading table { inline-size: 100%; text-align: start; border-collapse: collapse; }
+.timed-reading .reading-summary { line-height: 2; overflow-wrap: anywhere; }
+.timed-reading .reading-summary label { display: inline; }
+.timed-reading .reading-summary input[type="text"] { display: inline-block; inline-size: min(12rem, 100%); }
+.timed-reading .reading-questions :is(th,td) { overflow-wrap: anywhere; }
+.timed-reading .reading-questions td:last-child { min-inline-size: 9rem; }
+.timed-reading :is(th,td) { padding: .4rem; border: 1px solid var(--line); }
+.timed-reading .reading-numbers button { min-inline-size: 2.45rem; min-block-size: 2.6rem; padding: .4rem; gap: .15rem; }
+.timed-reading button[aria-current="step"] { box-shadow: inset 0 0 0 2px var(--primary); }
+.timed-reading button[data-done="true"] { background: var(--soft); }
+.timed-reading footer { border-block-start: 1px solid var(--line); margin-block-start: .7rem; }
+.timed-reading footer .reading-tools button:last-child { margin-inline-start: auto; }
+@media (max-width: 78rem) {
+  .workspace-grid:has(.study-split:not([hidden] *)) { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block-start: .8rem; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-sidebar { position: static; padding: 0; border: 0; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .sections-toggle { display: flex; justify-content: space-between; inline-size: 100%; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .sections-toggle svg { transition: transform var(--fast) var(--ease); }
+  .workspace-grid:has(.study-split:not([hidden] *)) .sections-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-nav { display: none; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-nav[data-open="true"] {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    animation: rise var(--enter) var(--ease) both;
+  }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-sidebar .profile-selector { display: none; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-sidebar:has(.sections-toggle[aria-expanded="true"]) .profile-selector {
+    display: flex; flex-wrap: wrap; gap: .55rem; align-items: end;
+  }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-sidebar .profile-selector .profile-fields { flex: 0 1 15rem; }
+  .workspace-grid:has(.study-split:not([hidden] *)) .workspace-sidebar .profile-selector button { margin: 0; }
+}
+@media (max-width: 57rem) {
+  .workspace-sidebar { padding: 0; border: 0; }
+  .workspace-sidebar .profile-selector { display: none; }
+  .workspace-sidebar:has(.sections-toggle[aria-expanded="true"]) .profile-selector { display: flex; }
+  .workspace-grid { padding-block-start: .8rem; gap: 1rem; }
+}
+@media (max-width: 39rem) {
+  .diagnostic-stepper { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+  .diagnostic-stepper button.secondary { padding: .5rem .2rem; justify-content: center; text-align: center; font-size: .82rem; }
+  .diagnostic-stepper button .icon-tile { display: none; }
+  .reading-module > .profile-actions:last-of-type button { flex: 1 1 100%; }
+  .timed-reading .reading-tools button { padding: .6rem; font-size: .88rem; }
+  .timed-reading .reading-numbers { flex-wrap: nowrap; overflow-x: auto; padding: .25rem; }
+  .timed-reading .reading-numbers button { flex-shrink: 0; }
+}
