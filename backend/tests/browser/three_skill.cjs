@@ -3,12 +3,41 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const assets = process.env.BROWSER_ASSETS;
+const traceFile = process.env.BROWSER_COMMUNICATION_TRACE_FILE;
 const diagnostic = '#three-skill-title';
 const skillStep = '.skill-step';
 const answers = {
   en: 'I would like to explain the new plan and give my reasons for making this change.',
   fr: 'Je voudrais expliquer ce nouveau projet et donner les raisons de ce changement.',
 };
+
+async function assertCommunicationTrace() {
+  const expected = [
+    ['browser', 'request_end', '/api/auth/login', 'ok'],
+    ['nextjs', 'request_end', '/api/profiles', 'ok'],
+    ['browser', 'request_end', '/api/profiles/{param}/diagnostics', 'ok'],
+    ['browser', 'request_end', '/api/attempts/{param}/items/{param}/response', 'ok'],
+    ['browser', 'request_end', '/api/attempts/{param}/items/{param}/audio', 'ok'],
+    ['browser', 'media_loaded', '/api/practice/{param}/audio', undefined],
+  ];
+  const joined = (rows, [source, event, route, outcome]) => rows.some(row =>
+    row.source === source && row.event === event && row.route === route &&
+    (row.outcome ?? undefined) === outcome && row.client_trace_id && rows.some(api =>
+      api.source === 'fastapi' && api.client_trace_id === row.client_trace_id && api.route === route &&
+      (row.request_id == null || api.request_id === row.request_id)));
+  let rows = [];
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const contents = await fs.readFile(traceFile, 'utf8');
+    rows = contents.split('\n').slice(0, -1).map(line => JSON.parse(line));
+    if (expected.every(event => joined(rows, event))) {
+      assert.ok(rows.some(row => row.source === 'browser' && row.outcome === 'network'));
+      assert.ok(!contents.includes(process.env.BROWSER_PASSWORD));
+      return;
+    }
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  assert.deepEqual(expected.filter(event => !joined(rows, event)), [], 'Missing joined trace records');
+}
 
 (async () => {
   const browser = await puppeteer.launch({
@@ -250,13 +279,19 @@ const answers = {
         await timeline.screenshot({path: path.join(assets, 'roadmap-english.png')});
       }
       await button('.milestones', fa ? 'شروع تمرین روزانه · خواندن' : 'Start daily practice · Reading');
-      await page.waitForSelector('input[name="practice-answer"]');
-      await page.click('input[name="practice-answer"]');
+      await page.locator('#practice label:has(input[name="practice-answer"])').click();
       await button('#practice', fa ? 'ثبت تمرین' : 'Submit practice');
       await page.waitForSelector('#practice [role="status"] h4');
       if (!fa) {
         const feedback = await page.$('#practice');
         await feedback.screenshot({path: path.join(assets, 'practice-english.png')});
+      }
+      if (traceFile && !fa) {
+        await page.evaluate(() => location.hash = 'roadmap');
+        await button('.milestones', 'Start daily practice · Listening');
+        const recording = await page.waitForSelector('#practice audio', {visible: true});
+        await recording.evaluate(player => player.play());
+        await assertCommunicationTrace();
       }
       await page.reload();
       await page.evaluate(() => location.hash = 'roadmap');

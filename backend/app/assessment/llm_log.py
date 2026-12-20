@@ -2,9 +2,7 @@
 
 import json
 import logging
-import os
 import re
-import threading
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
@@ -16,12 +14,9 @@ from uuid import uuid4
 from app.assessment import attempt_log
 from app.assessment.text_ai.configuration import credential_secrets
 from app.config import get_settings
-
-if os.name == "posix":
-    import fcntl
+from app.rotating_log import append_rotating
 
 _context: ContextVar[dict | None] = ContextVar("diagnostic_trace", default=None)
-_lock = threading.Lock()
 _auth = re.compile(r"(?i)\bbearer\s+[^\s\"\\,]+")
 _sensitive = re.compile(r"(?i)(authorization|api[-_]?key|password|access_token|secret|cookie)$")
 _embedded = re.compile(
@@ -47,19 +42,13 @@ def _clean(value, secrets):
 
 
 def _append(path, record, settings):
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     # The API and bank worker share a mount; lock across rotations as well as writes.
-    with _lock, (path.parent / ".lock").open("a") as lock:
-        if os.name == "posix":
-            fcntl.flock(lock, fcntl.LOCK_EX)
-        if path.exists() and path.stat().st_size + len(record) > settings.diagnostic_llm_log_bytes:
-            for i in range(settings.diagnostic_llm_log_backups, 0, -1):
-                old = path if i == 1 else Path(f"{path}.{i - 1}")
-                if old.exists():
-                    old.replace(f"{path}.{i}")
-        fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
-        with os.fdopen(fd, "ab") as stream:
-            stream.write(record)
+    append_rotating(
+        path,
+        record,
+        max_bytes=settings.diagnostic_llm_log_bytes,
+        backups=settings.diagnostic_llm_log_backups,
+    )
 
 
 def event(name, *, payload=None, failed=False, **fields):

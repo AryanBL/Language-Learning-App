@@ -39,6 +39,25 @@ For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing
 
 See [Timed reading diagnostics](docs/reading-diagnostic-v3.md) for Reading V3 rollout, bank preparation, expiration and offline tests.
 
+## Trace frontend API traffic locally
+
+Set `COMMUNICATION_TRACE=true` and `APP_ENVIRONMENT=development` in the root `.env`. Set `NEXT_PUBLIC_COMMUNICATION_TRACE=1` in `frontend/.env.local`. If you run Next.js on a custom origin, set `FRONTEND_ORIGIN` to that exact origin in both files. Restart the API and Next.js. Rebuild Next.js if you run a production frontend build locally.
+
+With a host-run API started from `backend`, the trace is at `backend/logs/communication/traffic.jsonl`. Compose writes the same file to its existing log volume. Follow live traffic with one of these commands from the repository root.
+
+```bash
+tail -F backend/logs/communication/traffic.jsonl
+docker compose exec api tail -F /srv/logs/communication/traffic.jsonl
+```
+
+Search for `client_trace_id` to join browser or Next.js events to FastAPI even if the response never reached the frontend. `request_id` matches the API's `X-Request-ID` response header and existing reading request logs. Each native practice audio player has one client trace ID that can match multiple HTTP requests. CORS preflights appear as separate FastAPI events.
+
+The logger keeps route templates, status, duration, and outcomes. It excludes payloads, learner answers, cookies, credentials, raw URLs, and query values. The file rotates at 10 MiB with three backups. Frontend events retry from bounded memory queues during outages. Closing a tab or stopping Next.js can discard pending events. The collector accepts records only in development and test environments.
+
+For new JSON calls, use `api()` in browser components and `serverApi()` in Next.js server components. Add new endpoints to the route patterns in `frontend/lib/communication.ts` so frontend events show a route template.
+
+To verify joined traces in the browser harness, build the frontend with `NEXT_PUBLIC_COMMUNICATION_TRACE=1` and run the three-skill journey with `BROWSER_WORKFLOWS=three_skill.cjs BROWSER_COMMUNICATION_TRACE=1`.
+
 ## Persistence and migrations
 
 Synchronous FastAPI routes borrow Psycopg 3 connections. Bind all values using `%s` or named placeholders and pass parameters separately. Explicit SQL shows the ownership predicates, joins, constraints, locks and conflict handling where they matter. Use a short `with db.transaction()` around each group of related writes. A raised exception rolls back the group. PostgreSQL-specific SQL makes support for a second database a separate engineering decision.

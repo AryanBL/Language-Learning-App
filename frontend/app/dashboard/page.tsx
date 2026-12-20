@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import LearnerWorkspace from "@/components/profiles/LearnerWorkspace";
-import { api, ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/api";
+import { serverApi } from "@/lib/server-api";
 import type { Workspace } from "@/lib/profiles";
 import "./workspace.css";
 import "@/components/profiles/writing/writing.css";
@@ -20,7 +21,7 @@ export default async function Dashboard() {
   if (!token) redirect("/login");
   let workspace: Workspace;
   try {
-    workspace = await api<Workspace>("/api/profiles", {
+    workspace = await serverApi<Workspace>("/api/profiles", {
       headers: { Cookie: `session=${token}` },
       signal: AbortSignal.timeout(8000),
     });

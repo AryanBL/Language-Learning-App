@@ -2,7 +2,7 @@
 
 import { Headphones, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { API } from "@/lib/api";
+import { downloadAudio } from "@/lib/api";
 import type { Interface } from "@/lib/profiles";
 
 export default function ListeningPlayer({ path, remaining, locale, onUnavailable, onError, onPlayed }: {
@@ -63,16 +63,11 @@ export default function ListeningPlayer({ path, remaining, locale, onUnavailable
       grant.current = crypto.randomUUID();
       setBusy(true);
       try {
-        const response = await fetch(API + path, {
-          method: "POST", credentials: "include", cache: "no-store",
-          headers: { "Content-Type": "application/json" },
+        const blob = await downloadAudio(path, {
+          method: "POST",
           body: JSON.stringify({ request_id: grant.current }),
           signal: AbortSignal.any([current.signal, AbortSignal.timeout(30000)]),
         });
-        if (!response.ok || !response.headers.get("Content-Type")?.startsWith("audio/"))
-          throw new Error("Audio request failed");
-        const blob = await response.blob();
-        if (!blob.size) throw new Error("The audio response was empty");
         if (current.signal.aborted) return;
         objectUrl.current = URL.createObjectURL(blob);
         player.src = objectUrl.current;

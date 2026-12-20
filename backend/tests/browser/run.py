@@ -37,6 +37,11 @@ def server():
         model.model_config["env_file"] = None
     get_settings.cache_clear()
     from app.main import app
+    trace_file = os.getenv("BROWSER_COMMUNICATION_TRACE_FILE")
+    if trace_file:
+        from app import communication_trace
+
+        communication_trace.TRACE_FILE = Path(trace_file)
     original = provider.request
     fail_once = True
 
@@ -168,6 +173,7 @@ def run(workdir, scripts, writing):
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",
         "APP_ENVIRONMENT": "test",
+        "COMMUNICATION_TRACE": "false",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
         "BROWSER_PASSWORD": secrets.token_urlsafe(24),
         "BROWSER_EXPECT_TIMEOUT": "1",
@@ -175,6 +181,9 @@ def run(workdir, scripts, writing):
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
     }
+    if os.getenv("BROWSER_COMMUNICATION_TRACE") == "1":
+        env["COMMUNICATION_TRACE"] = "true"
+        env["BROWSER_COMMUNICATION_TRACE_FILE"] = str(workdir / "communication" / "traffic.jsonl")
     if writing:
         env["BROWSER_WRITING_RELEASE"] = str(workdir / "writing-release")
     with psycopg.connect(test_url, autocommit=True) as admin:

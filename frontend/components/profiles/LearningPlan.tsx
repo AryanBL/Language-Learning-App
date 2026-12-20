@@ -4,6 +4,7 @@ import { BookmarkCheck, Check, Clock3, Map, Target } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, API, ApiError } from "@/lib/api";
+import { practiceAudioTrace } from "@/lib/communication";
 import { interests, purposes, skills, type Interface, type Language } from "@/lib/profiles";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
@@ -28,6 +29,14 @@ type Version = { id: string; version: number; accepted_at: string | null; retire
     priorities: Skill[]; limitations: string[]; fixture: boolean; purpose: keyof typeof purposes } };
 type Workspace = { versions: Version[]; practice: PublicPractice[] };
 const post = (body: object = {}) => ({ method: "POST", body: JSON.stringify(body) });
+
+function PracticeAudio({ path, label, onError }: { path: string; label: string; onError: () => void }) {
+  const [trace] = useState(() => practiceAudioTrace(API, path));
+  return <audio controls preload="none" src={trace.url} aria-label={label}
+    onLoadStart={() => trace.record("media_load_start")}
+    onLoadedData={() => trace.record("media_loaded")}
+    onError={() => { trace.record("media_error"); onError(); }} />;
+}
 
 export default function LearningPlan({ profile, locale, refresh, section, hasReport, onPlan }: {
   profile: string; locale: Interface; refresh: number;
@@ -237,9 +246,9 @@ export default function LearningPlan({ profile, locale, refresh, section, hasRep
         </div>}
         {activity.task && <div dir="ltr" lang={activity.language}>
           {activity.task.passage && <blockquote>{activity.task.passage}</blockquote>}
-          {activity.has_audio && <audio key={activity.id} controls preload="none" src={API + activityPath + "/audio"}
+          {activity.has_audio && <PracticeAudio key={activity.id} path={activityPath + "/audio"}
             onError={() => void run(async () => setActivity(await api<Activity>(activityPath)), "audio")}
-            aria-label={local("Practice recording", "صدای تمرین")}/>}
+            label={local("Practice recording", "صدای تمرین")}/>}
         </div>}
         {activity.task && <form onSubmit={event => {
           event.preventDefault();

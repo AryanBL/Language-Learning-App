@@ -79,6 +79,7 @@ class Settings(BaseSettings):
         return self.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
 
     app_environment: Literal["development", "test", "production"] = "production"
+    communication_trace: bool = False
     ai_provider: ProviderName = "openai"
     ai_default_provider: OptionalProvider = None
     ai_default_model: str = ""

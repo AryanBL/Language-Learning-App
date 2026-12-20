@@ -18,6 +18,12 @@ from app.assessment.writing.router import router as writing_router
 from app.assessment.writing.service import worker as writing_worker
 from app.assessment.writing.skill import SkillError, bundle
 from app.auth.router import router
+from app.communication_trace import (
+    COLLECTOR_PATH,
+    TRACE_HEADER,
+    CommunicationTraceMiddleware,
+    collect_events,
+)
 from app.config import get_settings
 from app.db import get_pool
 from app.footprints import capture, footprint, footprint_exception, traced
@@ -96,9 +102,11 @@ app.add_middleware(
     allow_origins=[settings.frontend_origin],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "PUT"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", TRACE_HEADER],
     expose_headers=["X-Request-ID"],
 )
+app.add_middleware(CommunicationTraceMiddleware)
+app.add_api_route(COLLECTOR_PATH, collect_events, methods=["POST"], include_in_schema=False)
 
 
 async def request_response(request: Request, call_next, request_id: str):
