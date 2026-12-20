@@ -174,7 +174,6 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       // Storage is optional; the server retains answers and flags.
     }
   }, [index, positionKey]);
-  const [passageMode, setPassageMode] = useState(false);
   const [review, setReview] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const active = units[index];
@@ -212,12 +211,25 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
     void flush();
     setReview(false);
     setIndex(n);
-    setPassageMode(false);
     requestAnimationFrame(() =>
       panel.current
         ?.querySelector<HTMLElement>(`[data-number="${n + 1}"]`)
         ?.focus(),
     );
+  }
+  function pickPassage(passageId: string) {
+    const n = units.findIndex((u) => u.passage_id === passageId);
+    if (n < 0) return;
+    void flush();
+    setReview(false);
+    setIndex(n);
+    requestAnimationFrame(() => {
+      const article = document.getElementById(
+        `reading-passage-${passages.findIndex((p) => p.id === passageId)}`,
+      );
+      article?.scrollIntoView({ block: "start" });
+      article?.focus({ preventScroll: true });
+    });
   }
   function navigator() {
     return (
@@ -354,11 +366,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
     );
   }
   return (
-    <section
-      className="timed-reading diagnostic-task"
-      data-skill="reading"
-      data-pane={passageMode ? "text" : "questions"}
-    >
+    <section className="timed-reading diagnostic-task" data-skill="reading">
       <header className="reading-clock">
         <strong>
           {t(
@@ -400,34 +408,20 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
             className="secondary"
             key={p.id}
             aria-current={passage.id === p.id ? "step" : undefined}
-            onClick={() => {
-              go(units.findIndex((u) => u.passage_id === p.id));
-              setPassageMode(true);
-            }}
+            onClick={() => pickPassage(p.id)}
           >
             {t("Passage", "متن")} {n + 1}
           </button>
         ))}
-        <button
-          type="button"
-          className="secondary pane-toggle"
-          onClick={() => {
-            void flush();
-            setPassageMode(!passageMode);
-          }}
-        >
-          {passageMode
-            ? t("Questions", "پرسش‌ها")
-            : t("View passage", "نمایش متن")}
-        </button>
       </div>
-      <div className="reading-spread" dir="ltr" lang={language}>
-        {passages.map((p) => (
+      <div className="reading-study" dir="ltr" lang={language}>
+        {passages.map((p, n) => (
           <article
             className="task-passage"
             hidden={p.id !== passage.id}
             tabIndex={0}
             key={p.id}
+            id={`reading-passage-${n}`}
             aria-label={p.title}
           >
             <h3>{p.title}</h3>

@@ -159,19 +159,25 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
     <div className="profile-actions" role="group" aria-label={l("Passages", "متن‌ها")}>
       {module.passages.map((row, i) => <button key={row.id} type="button" className="secondary"
         aria-current={i === page ? "step" : undefined} disabled={busy}
-        onClick={() => { setPage(i); requestAnimationFrame(() => title.current?.focus()); }}>
+        onClick={() => {
+          setPage(i);
+          requestAnimationFrame(() => {
+            title.current?.scrollIntoView({ block: "start" });
+            title.current?.focus({ preventScroll: true });
+          });
+        }}>
         {l("Passage", "متن")} {i + 1} · <bdi>{module.scoring_units.filter(u =>
           u.passage_id === row.id && drafts[u.id]?.trim()).length}/4</bdi>
       </button>)}
     </div>
-    <div className="reading-spread">
-    <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
-      <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
-      {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
-        {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
-      </p>)}
-    </article>
-    <div className="reading-questions">
+    <div className="reading-study">
+      <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
+        <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
+        {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
+          {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
+        </p>)}
+      </article>
+      <div className="reading-questions">
     {units.map(unit => {
       const answer = drafts[unit.id] ?? "";
       const status = answer.trim() ? l("Answered", "پاسخ داده شد") : l("Unanswered", "بدون پاسخ");
@@ -214,12 +220,15 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         </div>}
       </fieldset>;
     })}
-    </div>
+      </div>
     </div>
     <div className="profile-actions">
       {page < module.passages.length - 1 && <button type="button" disabled={busy} onClick={() => {
         setPage(page + 1);
-        requestAnimationFrame(() => title.current?.focus());
+        requestAnimationFrame(() => {
+          title.current?.scrollIntoView({ block: "start" });
+          title.current?.focus({ preventScroll: true });
+        });
       }}>{l("Next passage", "متن بعدی")}</button>}
       <button className={page < module.passages.length - 1 ? "secondary" : undefined} type="button" disabled={busy || overLimit} onClick={() => setConfirm(true)}>
         {l("Review and submit stage", "بازبینی و ثبت مرحله")}

@@ -183,6 +183,31 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
   const verdict = (v: string) => v === "meets" ? label("Demonstrated", "نشان داده شد") :
     v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
   const review = attempt?.history.filter(h => h.verdict !== null) ?? [];
+  const passageBlock = task ? <div className="task-passage" dir="ltr" lang={attempt?.language}>
+    <small>{attempt?.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
+    {task.passage && <blockquote>{task.passage}</blockquote>}
+  </div> : null;
+  const answerBlock = task && attempt ? <>
+    {task.answer !== null && <p className="saved-answer" role="status">
+      <BookmarkCheck size={17} aria-hidden="true" />{label("Response saved", "پاسخ ذخیره شد")}</p>}
+    <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
+      "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
+      <fieldset disabled={busy || attempt.state !== "awaiting_answer"}>
+        <legend dir="ltr" lang={attempt.language}>{task.prompt}</legend>
+        <div className="answer-field" dir="ltr" lang={attempt.language}>
+          {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
+            <input required type="radio" name="answer" value={i} checked={answer === String(i)}
+              onChange={e => setAnswer(e.target.value)} />{choice}</label>) :
+            <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer}
+              onChange={e => setAnswer(e.target.value)} />}
+        </div>
+        {attempt.state === "awaiting_answer" &&
+          <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>
+            {label("Submit answer", "ثبت پاسخ")}
+          </button>}
+      </fieldset>
+    </form>
+  </> : null;
   if (showWriting && writing) return <>
     <div className="profile-actions">
       <button className="secondary" onClick={() => {
@@ -287,29 +312,14 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
         {attempt.skill === "reading" && <p className="reading-instruction">
           {label("Read the passage, then choose one answer.", "متن رو بخون و یه جواب انتخاب کن.")}
         </p>}
-        <div className="task-passage" dir="ltr" lang={attempt.language}>
-          <small>{attempt.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
-          {task.passage && <blockquote>{task.passage}</blockquote>}
-        </div>
-        {task.answer !== null && <p className="saved-answer" role="status">
-          <BookmarkCheck size={17} aria-hidden="true" />{label("Response saved", "پاسخ ذخیره شد")}</p>}
-        <form onSubmit={event => { event.preventDefault(); void act(() => api<Attempt>(
-          "/api/attempts/" + attempt.id + "/items/" + task.id + "/response", post({ answer }))); }}>
-          <fieldset disabled={busy || attempt.state !== "awaiting_answer"}>
-            <legend dir="ltr" lang={attempt.language}>{task.prompt}</legend>
-            <div className="answer-field" dir="ltr" lang={attempt.language}>
-              {task.choices ? task.choices.map((choice, i) => <label key={choice} className="diagnostic-choice">
-                <input required type="radio" name="answer" value={i} checked={answer === String(i)}
-                  onChange={e => setAnswer(e.target.value)} />{choice}</label>) :
-                <textarea aria-label={task.prompt} required maxLength={6000} rows={6} value={task.answer ?? answer}
-                  onChange={e => setAnswer(e.target.value)} />}
-            </div>
-            {attempt.state === "awaiting_answer" &&
-              <button disabled={!answer.trim() || (attempt.skill === "listening" && remaining === 2)}>
-                {label("Submit answer", "ثبت پاسخ")}
-              </button>}
-          </fieldset>
-        </form></div>}
+        {attempt.skill === "reading" ? <div className="reading-study">
+          {passageBlock}
+          {answerBlock && <div className="reading-questions">{answerBlock}</div>}
+        </div> : <>
+          {passageBlock}
+          {answerBlock}
+        </>}
+      </div>}
       {review.map(h => <details className="evidence" key={h.ordinal}><summary>{label("Evidence", "شواهد")} {new Intl.NumberFormat(locale).format(h.ordinal)} · <bdi>{h.band}</bdi> · {verdict(h.verdict!)}</summary>
         <div dir="ltr" lang={attempt.language}><p>{h.prompt}</p><blockquote>{h.feedback.selected ?? h.answer}</blockquote>
           {h.feedback.criterion && <p>{h.feedback.criterion.replaceAll("_", " ")}

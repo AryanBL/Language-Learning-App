@@ -1,0 +1,196 @@
+.study-split {
+  display: grid;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+
+.study-adjust {
+  justify-self: end;
+  max-inline-size: 100%;
+}
+
+.study-adjust > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 2.75rem;
+  padding: .3rem .55rem;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 560;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+
+.study-adjust > summary::-webkit-details-marker {
+  display: none;
+}
+
+.study-adjust-chevron {
+  transition: transform var(--fast) var(--ease);
+}
+
+.study-adjust[open] .study-adjust-chevron {
+  transform: rotate(180deg);
+}
+
+.study-adjust-panel {
+  display: grid;
+  gap: .6rem;
+  justify-items: start;
+  min-inline-size: min(20rem, 68vw);
+  margin-block-start: .15rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.study-adjust-panel label {
+  display: grid;
+  gap: .2rem;
+  inline-size: 100%;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.study-split .study-adjust-panel input[type="range"] {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--primary);
+}
+
+.study-adjust-panel button {
+  justify-self: start;
+}
+
+.study-split-panes {
+  display: grid;
+  min-inline-size: 0;
+  align-items: start;
+}
+
+.study-pane {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.study-split[data-layout="wide"] .study-split-panes {
+  grid-template-columns: minmax(0, calc(var(--study-ratio, 56) * 1%)) 1.25rem minmax(0, 1fr);
+  align-items: stretch;
+  block-size: clamp(24rem, calc(100dvh - 18rem), 50rem);
+}
+
+.study-split[data-layout="wide"] .study-pane {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.study-split[data-layout="narrow"] .study-split-panes {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--study-height, 22rem) 1.75rem auto;
+}
+
+.study-split[data-layout="narrow"] .study-pane-primary {
+  block-size: var(--study-height, 22rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.study-split[data-layout="narrow"] .study-pane-secondary {
+  overflow: visible;
+}
+
+.study-divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  color: var(--muted);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.study-split[data-layout="narrow"] .study-divider {
+  cursor: row-resize;
+}
+
+.study-divider::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -.75rem;
+}
+
+.study-split[data-layout="narrow"] .study-divider::before {
+  inset-block: -.5rem;
+  inset-inline: 0;
+}
+
+.study-divider-grip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 1px 2px rgb(7 28 20 / 8%);
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.study-split[data-layout="narrow"] .study-divider-grip {
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+}
+
+.study-divider:focus-visible {
+  outline: none;
+}
+
+.study-divider:focus-visible .study-divider-grip {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.study-split[data-dragging="true"] .study-divider-grip {
+  border-color: var(--primary);
+  background: var(--soft);
+  color: var(--primary-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .study-adjust > summary:hover,
+  .study-divider:hover .study-divider-grip {
+    color: var(--primary-hover);
+  }
+
+  .study-divider:hover .study-divider-grip {
+    border-color: var(--primary);
+    background: var(--soft);
+  }
+}
+
+.study-split[data-dragging="true"] .study-pane {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-adjust-chevron,
+  .study-divider-grip,
+  .study-adjust > summary {
+    transition: none;
+  }
+}

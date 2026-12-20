@@ -6,6 +6,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
 import type { Interface, Language } from "@/lib/profiles";
+import StudySplit from "../study/StudySplit";
 import { type Attempt, type Draft, type Local, pathFor, post, type Task } from "./model";
 
 type SaveState = "saved" | "unsaved" | "saving" | "error" | "conflict";
@@ -168,9 +169,25 @@ export default function DraftEditor({ attempt, task, initial, locale, local, rea
   }[saveState];
 
   return <>
-    <div className="writing-layout">
-      <TaskInstructions task={task} language={attempt.language} local={local} />
-      <div className="writing-editor">
+    <StudySplit
+      storageKey="writing-split:v1"
+      locale={locale}
+      className="writing-split"
+      primaryLabel={local("Task instructions", "دستور تکلیف")}
+      secondaryLabel={local("Your response", "جوابت")}
+      labels={{
+        resize: local("Resize instructions and response", "تغییر اندازهٔ دستور تکلیف و جواب"),
+        adjust: local("Adjust layout", "تنظیم چیدمان"),
+        reset: local("Reset size", "بازنشانی اندازه"),
+        width: local("Instructions width", "عرض دستور تکلیف"),
+        height: local("Instructions height", "ارتفاع دستور تکلیف"),
+      }}
+      defaultRatio={0.42}
+      defaultHeight={22}
+      minPrimaryRem={18}
+      minSecondaryRem={22}
+      primary={<TaskInstructions task={task} language={attempt.language} local={local} />}
+      secondary={<div className="writing-editor">
         <div className="writing-editor-heading">
           <label htmlFor={field}>{local("Your response", "جوابت")}</label>
           <span className="writing-count" data-testid="writing-word-count">
@@ -209,8 +226,8 @@ export default function DraftEditor({ attempt, task, initial, locale, local, rea
             {local("Skip this task", "رد کردن این تکلیف")}
           </button>
         </div>}
-      </div>
-    </div>
+      </div>}
+    />
     {saveState === "conflict" && <Notice tone="error">
       <p>{local("Your current text is still in the editor. Compare it with the newer saved draft before choosing.",
         "نوشته‌ات هنوز توی کادره. قبل از انتخاب، با پیش‌نویس جدیدتر مقایسه‌اش کن.")}</p>

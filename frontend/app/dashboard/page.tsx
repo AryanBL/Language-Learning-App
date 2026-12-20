@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api";
 import { serverApi } from "@/lib/server-api";
 import type { Workspace } from "@/lib/profiles";
 import "./workspace.css";
+import "./study-split.css";
 import "@/components/profiles/writing/writing.css";
 
 function WorkspaceUnavailable() {
