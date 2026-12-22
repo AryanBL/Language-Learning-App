@@ -956,8 +956,10 @@ class ConfiguredContent:
                     config.provider == "openrouter"
                     and config.model
                     in {
+                        "deepseek/deepseek-v4.1-flash",
                         "meta/muse-ember-1.1:free",
                         "z-ai/glm-5.3:free",
+                        "nvidia/nemotron-3.5-super-vl",
                         "nvidia/nemotron-3.5-super-vl:free",
                         "nvidia/nemotron-3.5-lightning:free",
                         "nvidia/nemotron-3-ultra-550b-a55b:free",

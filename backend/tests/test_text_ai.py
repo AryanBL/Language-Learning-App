@@ -830,10 +830,16 @@ def test_openrouter_outage_falls_back_to_anonymous_kilo(
 
 @pytest.mark.parametrize("band", ["C2", "A1", "A2"])
 @pytest.mark.parametrize(
-    ("version", "router"), [("2.0.0", False), ("2.1.0", False), ("2.1.0", True)]
+    ("version", "router", "review_model"),
+    [
+        ("2.0.0", False, None),
+        ("2.1.0", False, None),
+        ("2.1.0", True, None),
+        ("2.1.0", False, "nvidia/nemotron-3.5-super-vl"),
+    ],
 )
 def test_timed_reading_wire_roundtrip(
-    database, http_mock, monkeypatch, tmp_path, band, version, router
+    database, http_mock, monkeypatch, tmp_path, band, version, router, review_model
 ):
     """Run strict slot schemas including a real merge/re-review, without network I/O."""
     from jsonschema import validate
@@ -871,6 +877,15 @@ def test_timed_reading_wire_roundtrip(
                 }.items()
             },
         })
+    if review_model:
+        s = s.model_copy(update={
+            "openrouter_api_key": SecretStr("test-router-secret"),
+            "reading_review_provider": "openrouter",
+            "reading_review_model": review_model,
+            "reading_refinement_provider": "openrouter",
+            "reading_refinement_model": "deepseek/deepseek-v4.1-flash",
+            "reading_refinement_output_mode": "json_object",
+        })
 
     def exchange(req):
         nonlocal draft
@@ -886,7 +901,12 @@ def test_timed_reading_wire_roundtrip(
             assert req.url.host == "api.kilo.ai"
             assert "test-router-secret" not in req.headers.get("authorization", "")
         operations.append(op)
-        schema = body["response_format"]["json_schema"]["schema"]
+        if review_model and op == "refine":
+            assert req.url.host == "openrouter.ai"
+            assert body["response_format"] == {"type": "json_object"}
+            schema = json.loads(system["content"].rsplit("\n", 1)[-1])
+        else:
+            schema = body["response_format"]["json_schema"]["schema"]
         assert "_candidate_id" not in data
         assert data["skill_version"] == version
         if version == "2.1.0":
@@ -927,6 +947,15 @@ def test_timed_reading_wire_roundtrip(
             assert "public" in data and "previous_draft" not in data
             for key in ("answer", "anchors", "justification", "normalization", "evidence"):
                 assert f'"{key}":' not in user["content"]
+            if review_model:
+                assert req.url.host == "openrouter.ai"
+                assert body["model"] == review_model
+                affected = schema["$defs"]["DraftFinding"]["properties"]["affected"]
+                assert set(affected["items"]["enum"]) == {
+                    item["slot"]
+                    for kind in ("questions", "passages")
+                    for item in data["public"][kind]
+                }
             value = blind_draft(draft, disagreement=len(operations) == 2)
             value["units"] = {u["question"]: u for u in value["units"]}
         if op != "review":

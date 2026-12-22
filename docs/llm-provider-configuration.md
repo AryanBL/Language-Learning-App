@@ -58,25 +58,28 @@ READING_KILO_FALLBACK=false
 
 Recreate the API after changing `.env`. Run `docker compose exec -T api python -m app.assessment.reading validate` to confirm `custom`, the pinned model and `credential_present: false` for each operation. `READING_KILO_FALLBACK` is for OpenRouter as primary; it switches to anonymous Kilo Nemotron with reasoning disabled when OpenRouter is unavailable.
 
-### Separate free providers for generation, review, and refinement
+### Separate providers for generation, review, and refinement
 
-Each reading operation can use a different provider. The example below pins generation to anonymous Kilo Gateway, review to OpenRouter, and refinement to an OpenCode free model reached through the local bridge in `scripts/opencode_bridge.py`. Put the real OpenRouter key in `OPENROUTER_API_KEY`; do not commit it.
+Each reading operation can use a different provider and API key. The example below pins generation to Kilo Gateway, review to OpenRouter, and refinement to OpenCode Console. Put the real keys in `AI_CREDENTIALS` and `OPENROUTER_API_KEY`; do not commit them. The `READING_*_CREDENTIAL_ALIAS` variables select the stage credential from `AI_CREDENTIALS`.
 
 ```dotenv
-AI_CUSTOM_PROVIDERS={"kilo":{"base_url":"https://api.kilo.ai/api/gateway","model":"nvidia/nemotron-3.5-super-vl:free","adapter":"custom","max_tokens_field":"max_tokens"},"opencode":{"base_url":"http://host.docker.internal:18090/v1","model":"deepseek-v4.1-flash-free","adapter":"custom","max_tokens_field":"max_tokens"}}
+AI_CUSTOM_PROVIDERS={"kilo":{"base_url":"https://api.kilo.ai/api/gateway","model":"nvidia/nemotron-3.5-super-vl:free","adapter":"custom","max_tokens_field":"max_tokens"},"opencode":{"base_url":"https://opencode.ai/inference/openai/v1","model":"deepseek-v4.1-flash","adapter":"custom","max_tokens_field":"max_tokens"}}
+AI_CREDENTIALS={"kilo":{"generate":"<kilo-key>"},"opencode":{"refine":"<opencode-key>"}}
 OPENROUTER_API_KEY=<openrouter-key>
 READING_GENERATION_PROVIDER=kilo
 READING_GENERATION_MODEL=nvidia/nemotron-3.5-super-vl:free
+READING_GENERATION_CREDENTIAL_ALIAS=generate
 READING_GENERATION_OUTPUT_MODE=strict_json_schema
 READING_REVIEW_PROVIDER=openrouter
 READING_REVIEW_MODEL=nvidia/nemotron-3.5-super-vl:free
 READING_REVIEW_OUTPUT_MODE=strict_json_schema
 READING_REFINEMENT_PROVIDER=opencode
-READING_REFINEMENT_MODEL=deepseek-v4.1-flash-free
+READING_REFINEMENT_MODEL=deepseek-v4.1-flash
+READING_REFINEMENT_CREDENTIAL_ALIAS=refine
 READING_REFINEMENT_OUTPUT_MODE=prompt_json
 ```
 
-The `opencode-bridge` Compose service uses host networking so it can reach the local OpenCode background service and mounts `~/.local/state/opencode` read-only for its URL and password. It turns one Chat Completions request into one tool-disabled OpenCode session and never logs prompts or credentials. `prompt_json` is used for refinement because the bridge returns assistant text rather than a provider-side structured-output response. OpenCode free-tier quota errors are returned as `FreeUsageLimitError`; the backend records them as permanent `quota_exhausted` failures instead of retrying a long `Retry-After`.
+All three stages use the provider’s public Chat Completions endpoint. OpenCode Console serves the OpenAI-compatible endpoint at `https://opencode.ai/inference/openai/v1`; free-tier OpenCode models require the OpenCode client, so direct API use selects a paid model ID such as `deepseek-v4.1-flash`. `prompt_json` is used for refinement to avoid assuming structured-output support for a model profile that is not registered in the backend; add a profile in `AI_MODEL_PROFILES` and use `strict_json_schema` when the selected model supports it.
 
 ## Configure a request
 
