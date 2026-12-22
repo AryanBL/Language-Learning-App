@@ -41,12 +41,13 @@ class Patch(Delivery):
     flags: list[Id] | None = Field(default=None, max_length=14)
 
 
-def session_view(db, row, scored):
+def session_view(db, row, scored, *, adaptive=False):
     data = dict(
         stage=row["stage"],
         delivery_id=row["id"],
         version=3,
-        max_units=50,
+        max_units=24 if adaptive else 50,
+        max_stages=3 if adaptive else 4,
         completed_units=scored,
         passage_count=len(row["passage_ids"]),
         question_count=len(row["unit_ids"]),
@@ -68,9 +69,21 @@ def session_view(db, row, scored):
         include={
             "language": True,
             "groups": True,
-            "passages": {"__all__": {"id", "title", "paragraphs"}},
+            "passages": {
+                "__all__": {"id", "title", "paragraphs", "target_band"}
+                if adaptive
+                else {"id", "title", "paragraphs"}
+            },
             "scoring_units": {
-                "__all__": {"id", "passage_id", "prompt", "family", "response", "task_id"}
+                "__all__": {
+                    "id",
+                    "passage_id",
+                    "prompt",
+                    "family",
+                    "response",
+                    "task_id",
+                    "difficulty",
+                }
             },
         }
     )

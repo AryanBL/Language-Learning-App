@@ -114,9 +114,9 @@ def seed_reading(db):
         return allocation
 
     with patch.object(bank, "select_allocations", choose):
-        stock(db, "fr", "screening", 71)
+        stock(db, "en", "screening", 71)
     for seed in (30, 42, 91):
-        stock(db, "fr", "A1", seed)
+        stock(db, "en", "A1", seed)
 
 
 def main():
@@ -168,7 +168,7 @@ def run(workdir, scripts, writing):
         "READING_REVIEW_TEMPERATURE": " ",
         "AUDIO_PROVIDER": "fixture",
         "READING_DIAGNOSTIC_V3_ENABLED": "true" if scripts=="reading_v3.cjs" else "false",
-        "READING_TIMED_SKILL": "2.1.0",
+        "READING_TIMED_SKILL": "2.2.0",
         "READING_DIAGNOSTIC_V2_ENABLED": "true"
         if os.getenv("BROWSER_READING_V2") == "1"
         else "false",
@@ -202,19 +202,21 @@ def run(workdir, scripts, writing):
                     auth.register(db, "browser@example.org", env["BROWSER_PASSWORD"])
                 auth.verify(db, mailbox.call_args.args[1])
                 owner = db.execute("SELECT id FROM accounts").fetchone()["id"]
-                for language, support in [("fr", "en"), ("en", "fr")]:
-                    profiles.create_profile(
-                        db,
-                        owner,
-                        ProfileCreate(learning_language=language, support_language=support),
-                    )
+                profiles.create_profile(
+                    db,
+                    owner,
+                    ProfileCreate(learning_language="en", support_language="en"),
+                )
                 if os.getenv("BROWSER_READING_V2") == "1":
-                    seed_reading(db)
+                    with patch.dict(os.environ, env):
+                        get_settings.cache_clear()
+                        seed_reading(db)
+                    get_settings.cache_clear()
                 if scripts=="reading_v3.cjs":
                     from app.assessment.reading import bank
                     with patch.dict(os.environ,env):
                         get_settings.cache_clear()
-                        for band in ("screening","A2","A2","A2"):
+                        for band in ("screening","B1","B1","A2"):
                             result = bank.generate(db, "en", band, bank.ConfiguredContent())
                             assert result.module_id,result.reasons
                     get_settings.cache_clear()

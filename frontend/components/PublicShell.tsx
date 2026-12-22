@@ -79,6 +79,6 @@ export default function PublicShell({ initial, children }: { initial: Interface;
       </nav>
     </div></header>
     <main id="main-content" tabIndex={-1}>{children}</main>
-    <footer className="site-frame site-footer"><Brand /><p>{fa ? "یادگیری مستقل انگلیسی و فرانسوی" : "Independent English and French study"}</p></footer>
+    <footer className="site-frame site-footer"><Brand /><p>{fa ? "یادگیری مستقل انگلیسی" : "Independent English study"}</p></footer>
   </LocaleContext.Provider>;
 }

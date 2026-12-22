@@ -7,6 +7,6 @@
 
 ## Extractive answer normalization
 
-For English and French, apply Unicode NFC, trim, and collapse repeated whitespace where harmless. Map ASCII and typographic apostrophes to the same form where harmless. Case-fold only when case does not change meaning, then preserve NFC in the result. Strip harmless surrounding punctuation only when the blueprint enables it and the frozen key permits the specific characters. Use the same comparison for the response and each accepted variant.
+For English, apply Unicode NFC, trim, and collapse repeated whitespace where harmless. Map ASCII and typographic apostrophes to the same form where harmless. Case-fold only when case does not change meaning, then preserve NFC in the result. Strip harmless surrounding punctuation only when the blueprint enables it and the frozen key permits the specific characters. Use the same comparison for the response and each accepted variant.
 
 Preserve accents, ligatures, internal punctuation and lexical hyphens. A contiguous apostrophized or hyphenated word counts as one word. Use whitespace-delimited tokens for passage lengths and response limits, excluding standalone punctuation tokens and the optional passage title. The same count applies to every accepted variant. Represent permitted orthographic variants explicitly in the frozen key. Spelling approximations, unspecified synonyms, edit distance and semantic grading are outside this extractive contract. Where writing mechanics are incidental, accommodate them in the frozen key or redesign the question to use selection.

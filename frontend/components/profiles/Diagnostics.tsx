@@ -184,7 +184,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     v === "below" ? label("Below task difficulty", "پایین‌تر از سطح تکلیف") : label("Insufficient evidence", "شواهد ناکافی");
   const review = attempt?.history.filter(h => h.verdict !== null) ?? [];
   const passageBlock = task ? <div className="task-passage" dir="ltr" lang={attempt?.language}>
-    <small>{attempt?.language === "fr" ? "Tâche" : "Task"} {task.ordinal} · <bdi>{task.band}</bdi></small>
+    <small>Task {task.ordinal} · <bdi>{task.band}</bdi></small>
     {task.passage && <blockquote>{task.passage}</blockquote>}
   </div> : null;
   const answerBlock = task && attempt ? <>

@@ -40,6 +40,8 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     const question=".timed-reading fieldset[data-active=true]";
     await page.waitForSelector(question,{visible:true});
     assert.equal(await page.$$eval(".reading-numbers button",b=>b.length),10);
+    assert.match(await page.$eval(".timed-reading article h3", h=>h.textContent), /B1/);
+    assert.match(await page.$eval(question+" legend", h=>h.textContent), /FOUNDATION|CORE|STRETCH/);
     await page.evaluate(()=>{Date.now=()=>0;});
     await page.setOfflineMode(true);
     await press("Flag");
@@ -73,9 +75,9 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
       assert.deepEqual(issues,[]);
     }
     await page.setViewport({width:390,height:844});
-    await press("View passage");
-    await page.waitForSelector(".timed-reading article:not([hidden])",{visible:true});
-    await press("Questions");
+    await press("Passage 2");
+    await page.waitForSelector("#reading-passage-1:not([hidden])",{visible:true});
+    await press("Passage 1");
     await press("Next");
     await page.waitForSelector('[data-number="2"][data-active=true]',{visible:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -85,8 +87,23 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     await press("Open reading stage");
     await page.waitForSelector(".reading-ready");
     assert.equal(await page.$("[role=timer]"),null);
+    for (const stage of [2,3]) {
+      await press("Start assessment");
+      await page.waitForSelector(".timed-reading article h3", {visible:true});
+      assert.equal(await page.$$eval(".timed-reading article", els=>els.length),1);
+      assert.equal(await page.$$eval(".reading-numbers button", els=>els.length),6);
+      await press("Review and submit");
+      await press("Submit stage","dialog[open]");
+      if(stage===2) {
+        await page.waitForFunction(()=>document.querySelector(".reading-module h3")?.textContent.includes("stage 3"));
+        await press("Open reading stage");
+        await page.waitForSelector(".reading-ready");
+      }
+    }
+    await page.waitForSelector(".previous-diagnostics .reading-feedback", {visible:true});
+    assert.equal(await page.$$eval(".previous-diagnostics details.evidence", els=>els.length),3);
     assert.deepEqual(errors,[]);
-    console.log("Timed reading: ready, start, offline recovery, flag, keyboard edit, save, position restore, mobile passage switch, navigation, axe and adaptive submission passed");
+    console.log("Timed reading: ready, start, offline recovery, flag, keyboard edit, save, position restore, mobile passage switch, navigation, axe, single-passage follow-ups and asynchronous feedback passed");
   }catch(error){
     console.error(await page.evaluate(()=>document.body.innerText.slice(-1200)),errors);
     throw error;

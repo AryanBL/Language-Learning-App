@@ -1,6 +1,6 @@
 ---
 name: reading-diagnostic
-description: Generate, blindly review and refine original CEFR-informed English and French reading modules (timed adaptive skill 2.1.0).
+description: Generate, blindly review and refine original CEFR-informed English reading modules (timed adaptive skill 2.1.0).
 metadata:
   version: "2.1.0"
 ---

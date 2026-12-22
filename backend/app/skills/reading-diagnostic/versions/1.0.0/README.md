@@ -1,6 +1,6 @@
 # Reading Diagnostic Skill
 
-This bundle specifies generation, blind review and refinement for English and French reading modules. The follow-up application integration will consume it using the [runtime loader contract](references/runtime-loader-contract.md).
+This bundle specifies generation, blind review and refinement for English reading modules. The follow-up application integration will consume it using the [runtime loader contract](references/runtime-loader-contract.md).
 
 ## Installation
 
@@ -43,7 +43,7 @@ Version the skill, each blueprint, competency taxonomy and application output co
 
 ## Examples
 
-The English B1 and French A2 examples each have public passages and items in a standalone JSON file. Their private companion files carry frozen answers, evidence and fixture metadata. [Advanced item excerpts](examples/valid/advanced-items.md) illustrate stance, argument and synthesis in smaller units. [Invalid examples](examples/invalid/cases.yaml) apply isolated mutations or use synthetic content, with an expected detection layer and reason for each failure.
+The English B1 example has public passages and items in standalone JSON files. Their private companion files carry frozen answers, evidence and fixture metadata. [Advanced item excerpts](examples/valid/advanced-items.md) illustrate stance, argument and synthesis in smaller units. [Invalid examples](examples/invalid/cases.yaml) apply isolated mutations or use synthetic content, with an expected detection layer and reason for each failure.
 
 ## Offline validation
 
@@ -61,7 +61,7 @@ The YAML files in `evals/` are reusable data for the follow-up integration. Gene
 
 Verified GitHub's default branch `master` and its HEAD `62c53d746ef9cfae0ddd4274b5987a30960e1590` through the repository connector. The local checkout and `origin/master` matched. Direct Git remote lookup could not resolve the host. [Verified commit](https://github.com/AryanBL/Language-Learning-App/commit/62c53d746ef9cfae0ddd4274b5987a30960e1590)
 
-At that commit, FastAPI uses Pydantic for private assessment contracts and Psycopg for PostgreSQL. The backend targets Python 3.12 and the local environment used 3.12.3, Pydantic 2.14.4, HTTPX 0.28.1 and pytest 8.3.5. The provider sends Chat Completions directly through HTTPX. There is no OpenAI SDK dependency. `backend/app/assessment/provider.py` has the shared `diagnostic-2` system prompt and a separate listening review prompt. Its reading provider returns a private English or French `Reading` item with one passage, four choices, a zero-based key, and a verbatim anchor. The current backend starts at B1 and routes a maximum of five tasks, stepping up after a correct response and down after an incorrect one, within A1–C2. The existing pytest suite uses synthetic provider outputs, mocked HTTP transport and isolated PostgreSQL schemas for integration tests.
+At that commit, FastAPI uses Pydantic for private assessment contracts and Psycopg for PostgreSQL. The backend targets Python 3.12 and the local environment used 3.12.3, Pydantic 2.14.4, HTTPX 0.28.1 and pytest 8.3.5. The provider sends Chat Completions directly through HTTPX. There is no OpenAI SDK dependency. `backend/app/assessment/provider.py` has the shared `diagnostic-2` system prompt and a separate listening review prompt. Its reading provider returns a private English `Reading` item with one passage, four choices, a zero-based key, and a verbatim anchor. The current backend starts at B1 and routes a maximum of five tasks, stepping up after a correct response and down after an incorrect one, within A1–C2. The existing pytest suite uses synthetic provider outputs, mocked HTTP transport and isolated PostgreSQL schemas for integration tests.
 
 Changes comprise this skill directory and `backend/tests/test_reading_skill.py`. The bundle uses the proposed directory layout, YAML blueprints and eval cases, and separate JSON public and private example files. Front matter stores the version in the skill validator's supported `metadata.version` field. The plan for production loading and schemas is documented in the runtime contract.
 
@@ -70,4 +70,4 @@ Changes comprise this skill directory and `backend/tests/test_reading_skill.py`.
 - `env -u OPENAI_API_KEY python -m pytest --noconftest -q tests/test_reading_skill.py` passed all 76 checks. The backend suite with its standard conftest reported 114 passed and 19 skipped with `env -u OPENAI_API_KEY PYTHONPATH=<temporary-overlay> python -m pytest -q`. The overlay provided system `idna` for the local virtual environment's missing module. The skipped tests require a configured PostgreSQL test database.
 - An independent offline blind pass solved all 16 example units. The examples were revised for cross-item cues, extractive ambiguity and contextual vocabulary, then blind-reviewed again. This is editorial review of examples. Model behavior and psychometric performance require separate evaluation.
 
-The passage lengths and complexity, competency group minima, family mix and extractive word limits are proposed educational decisions for approval and piloting in both languages. The two shorter screening passages supply routing evidence only. The future application must decide how to use that evidence. Punctuation stripping is disabled in the initial blueprints. Frozen answer variants and case folding should be checked for linguistic fairness before learner use.
+The passage lengths and complexity, competency group minima, family mix and extractive word limits are proposed educational decisions for approval and piloting in English. The two shorter screening passages supply routing evidence only. The future application must decide how to use that evidence. Punctuation stripping is disabled in the initial blueprints. Frozen answer variants and case folding should be checked for linguistic fairness before learner use.

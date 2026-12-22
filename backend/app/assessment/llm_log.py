@@ -113,6 +113,28 @@ def trace_id():
     return (_context.get() or {})["trace_id"]
 
 
+@contextmanager
+def capture(skill, *, trace_id=None, **fields):
+    """Trace a model workflow that is not a generated reading attempt.
+
+    The feedback report runs after scoring in its own worker and still needs a
+    correlation ID when full diagnostic logging is enabled. No run folder is
+    created; calls are retained in ``<skill>/calls.jsonl`` and performance logs.
+    """
+    token = _context.set(
+        {
+            "skill": skill,
+            "trace_id": trace_id or str(uuid4()),
+            "_start": monotonic(),
+            **fields,
+        }
+    )
+    try:
+        yield
+    finally:
+        _context.reset(token)
+
+
 def _finish_attempt(run, **fields):
     if run is None:
         return

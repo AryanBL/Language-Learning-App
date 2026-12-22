@@ -1,6 +1,6 @@
 ---
 name: reading-diagnostic
-description: Generate, blindly review and refine original CEFR-informed English and French reading modules.
+description: Generate, blindly review and refine original CEFR-informed English reading modules.
 metadata:
   version: "1.1.0"
 ---

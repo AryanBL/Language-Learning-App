@@ -1,6 +1,6 @@
 ---
 name: reading-diagnostic
-description: Generate, independently review, and refine original CEFR-informed English and French reading diagnostic modules against a versioned backend-supplied blueprint.
+description: Generate, independently review, and refine original CEFR-informed English reading diagnostic modules against a versioned backend-supplied blueprint.
 metadata:
   version: "1.0.0"
 ---

@@ -65,7 +65,7 @@ export default function AuthForm({ mode }: { mode: "register" | "login" }) {
     <div className="auth-intro">
       <p className="eyebrow"><span aria-hidden="true" />{t("Learner account", "حساب یادگیرنده")}</p>
       <h1>{register ? t("Start your learning plan.", "برنامهٔ یادگیری‌ات رو بساز.") : t("Welcome back.", "خوش برگشتی!")}</h1>
-      <p>{register ? t("Create your account to assess your English or French and save your study roadmap.", "یه حساب بساز تا سطح انگلیسی یا فرانسوی‌ات رو بسنجی و برنامه‌ات رو ذخیره کنی.") :
+      <p>{register ? t("Create your account to assess your English and save your study roadmap.", "یه حساب بساز تا سطح انگلیسی‌ات رو بسنجی و برنامه‌ات رو ذخیره کنی.") :
         t("Pick up your diagnostic, revisit your roadmap or continue today’s practice.", "از همون جایی که بودی ادامه بده، برنامه‌ات رو ببین یا تمرین امروز رو شروع کن.")}</p>
     </div>
     {registered ? <div className="panel auth-panel">

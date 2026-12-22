@@ -1,0 +1,31 @@
+screening:
+  - words: [220, 260, 300]
+    paragraphs: [4, 6]
+    blocks: ["note/table:02,02", "gist:01", "vocab:03", "choice:04"]
+  - words: [240, 280, 320]
+    paragraphs: [4, 6]
+    blocks: ["info/heads:05,05", "tf:02,02", "ref:06"]
+A1:
+  - words: [100, 125, 150]
+    paragraphs: [3, 4]
+    blocks: ["sentence/short:02", "short:02", "gist:01", "vocab:03", "ref:06"]
+A2:
+  - words: [160, 200, 240]
+    paragraphs: [3, 5]
+    blocks: ["note/table:02,02", "gist:01", "vocab:03", "ref:06"]
+B1:
+  - words: [270, 330, 390]
+    paragraphs: [4, 6]
+    blocks: ["heads/info:05,05", "summary/note:02,02", "choice:04", "ref:06"]
+B2:
+  - words: [380, 460, 540]
+    paragraphs: [4, 6]
+    blocks: ["yn/features:07,07", "endings:08,08", "short:02", "choice:04"]
+C1:
+  - words: [500, 570, 650]
+    paragraphs: [5, 7]
+    blocks: ["yn/features:07,07", "endings:08,05", "short:02", "choice:04", "choice:09"]
+C2:
+  - words: [600, 680, 760]
+    paragraphs: [5, 7]
+    blocks: ["yn/features:07,07", "endings:08,05", "short:02", "choice:04", "choice:09"]

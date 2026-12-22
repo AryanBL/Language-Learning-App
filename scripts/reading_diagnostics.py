@@ -2,7 +2,7 @@
 """Generate a C2 reading module with the latest reading skill.
 
 Connects to the Compose PostgreSQL database, creates a disposable schema,
-runs ``bank.generate()`` for the C2 blueprint using reading skill 2.1.0 and
+runs ``bank.generate()`` for the C2 blueprint using reading skill 2.2.0 and
 writes the accepted passages and questions as readable Markdown. No frontend,
 API sign-in or learner profile is required; the configured model provider is
 called directly.
@@ -25,7 +25,7 @@ from psycopg.rows import dict_row
 
 DEFAULT_DB_URL = "postgresql://language:language_dev_only@127.0.0.1:6432/language"
 BLUEPRINT = "C2"
-LATEST_SKILL = "2.1.0"
+LATEST_SKILL = "2.2.0"
 WAIT_FOR = 60
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 DEFAULT_OUTPUT = BACKEND / "logs" / "diagnostics" / "c2-reading-output.md"
@@ -183,7 +183,7 @@ def render_markdown(
             details.append(str(passage["genre"]).replace("_", " "))
         if passage.get("word_count"):
             details.append(f"{passage['word_count']} words")
-        lines.append(f"## Passage {ordinal}: {title}")
+        lines.append(f"## Passage {ordinal}: {title} · {passage['target_band']}")
         lines.append("")
         if details:
             lines.append("*" + " · ".join(details) + "*")
@@ -215,7 +215,7 @@ def render_markdown(
             prompt = str(unit.get("prompt") or "").strip()
             if unit.get("family") == "TABLE_COMPLETION" and "|" in prompt:
                 prompt = " | ".join(cell.strip() for cell in prompt.split("|"))
-            lines.append(f"{number}. {prompt}")
+            lines.append(f"{number}. **{unit['difficulty']}** · {prompt}")
 
             paragraph_id = response.get("paragraph_id")
             letter = _paragraph_letter(passage, paragraph_id) if paragraph_id else None
@@ -276,7 +276,7 @@ def main():
         default=os.environ.get("PROFILE_TEST_DATABASE_URL") or DEFAULT_DB_URL,
         help="PostgreSQL database for the disposable generation schema",
     )
-    parser.add_argument("--language", choices=("en", "fr"), default="en")
+    parser.add_argument("--language", choices=("en",), default="en")
     parser.add_argument(
         "--attempts",
         type=int,

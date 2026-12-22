@@ -28,8 +28,8 @@ OPERATIONS = {
     "review": "review-module.md",
     "refine": "refine-module.md",
 }
-LANGUAGES = {"en": "english-guidelines.md", "fr": "french-guidelines.md"}
-EXAMPLES = {("en", "B1"): "b1-en", ("fr", "A2"): "a2-fr"}
+LANGUAGES = {"en": "english-guidelines.md"}
+EXAMPLES = {("en", "B1"): "b1-en"}
 
 
 def read(path):
@@ -415,6 +415,7 @@ def test_front_matter_and_references():
         BUNDLE / "versions/1.0.0/SKILL.md",
         BUNDLE / "versions/2.0.0/SKILL.md",
         BUNDLE / "versions/2.1.0/SKILL.md",
+        BUNDLE / "versions/2.2.0/SKILL.md",
     }
     start, front_matter, body = read("SKILL.md").split("---", 2)
     assert not start and body.strip()

@@ -1,5 +1,4 @@
 - {id: valid-en, example: b1-en, expected: valid}
-- {id: valid-fr, example: a2-fr, expected: valid}
 - id: wrong-unit-count
   example: b1-en
   remove: [public, scoring_units, 7]
@@ -10,7 +9,7 @@
   expected: passage_count
 - id: incorrect-language
   example: b1-en
-  replace: {path: [public, language], value: fr}
+  replace: {path: [public, language], value: es}
   expected: language_mismatch
 - id: wrong-passage-language
   example: b1-en
@@ -18,7 +17,7 @@
     path: [public, passages, 0, paragraphs]
     value:
       - id: shed-p1
-        text: Le centre du quartier ouvre le samedi matin. Les voisins viennent pour emprunter des outils. Pendant la semaine, ils peuvent déposer les outils qu’ils ont utilisés dans une boîte près de la porte. Une équipe de bénévoles vérifie les outils et met de côté ceux qui sont abîmés.
+        text: El centro del barrio abre el sábado por la mañana. Los vecinos vienen a pedir prestadas herramientas. Durante la semana pueden depositar las herramientas usadas en una caja junto a la puerta.
   expected: language_mismatch
 - id: duplicate-ids
   example: b1-en

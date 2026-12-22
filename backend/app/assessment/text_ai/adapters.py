@@ -80,6 +80,8 @@ class ChatAdapter:
                 },
                 *messages[1:],
             ]
+        if config.web_search:
+            body["plugins"] = [{"id": "web"}]
         extras = config.extra_parameters.copy()
         if config.adapter == "openrouter":
             body["provider"] = {

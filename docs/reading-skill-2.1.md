@@ -1,3 +1,5 @@
+> For new adaptive sessions see [Reading 2.2.0](reading-diagnostic-v3.md#adaptive-reading-220). This document covers retained snapshot 2.
+
 # Reading skill 2.1.0: evaluation and compatibility
 
 This experimental skill shares the V3 scoring units, timing, blueprint 2.0.0,
@@ -42,7 +44,7 @@ PYTHONPATH=. READING_TIMED_SKILL=2.1.0 python tests/reading_evaluation.py \
 Budget is per invocation. Allocate within the remaining daily quota. Each
 successful generation needs at least two requests. Retries and repairs also
 consume the budget. The runner ends a batch after a rate-limited workflow and
-returns nonzero on incomplete coverage. Use `--language fr` for French and
+returns nonzero on incomplete coverage. Use
 `--samples 2` for independent repetitions. Resume missing bands in another
 directory when quota permits.
 

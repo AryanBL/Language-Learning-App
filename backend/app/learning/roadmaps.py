@@ -149,10 +149,7 @@ def draft_plan(report, prefs, recent, prior, language, support):
         "changes": changes,
         "previous_version": prior["version"] if prior else None,
         "limitations": [
-            "Les objectifs s’appuient sur un échantillon limité. "
-            "La production orale reste à évaluer."
-            if support == "fr"
-            else "Goals use a limited diagnostic sample. Speaking remains to be assessed."
+            "Goals use a limited diagnostic sample. Speaking remains to be assessed."
         ],
         "fixture": report.fixture,
     }
@@ -216,57 +213,35 @@ def plan_copy(draft, recent, prior, model):
 
 
 def fixture_copy(ctx):
-    fr = ctx["support_language"] == "fr"
     names = {
-        "reading": ("la compréhension écrite", "reading comprehension"),
-        "writing": ("la production écrite", "written communication"),
-        "listening": ("la compréhension orale", "listening comprehension"),
+        "reading": "reading comprehension",
+        "writing": "written communication",
+        "listening": "listening comprehension",
     }
     objectives = {
-        "reading": (
-            "Repérez la phrase qui justifie votre réponse.",
-            "Find the sentence that supports your answer.",
-        ),
-        "writing": (
-            "Rédigez une réponse courte, puis vérifiez que chaque phrase est claire.",
-            "Write a short response, then check each sentence for clarity.",
-        ),
-        "listening": (
-            "Écoutez le message et repérez le détail qui permet de répondre.",
-            "Listen for the detail that answers the question.",
-        ),
+        "reading": "Find the sentence that supports your answer.",
+        "writing": "Write a short response, then check each sentence for clarity.",
+        "listening": "Listen for the detail that answers the question.",
     }
     milestones = []
     for entry in ctx["milestones"]:
         skill = entry["skill"]
-        name = names[skill][0 if fr else 1]
+        name = names[skill]
         milestones.append(
             {
                 "skill": skill,
-                "title": f"Travailler {name}" if fr else f"Build {name}",
-                "reason": (
-                    "Cet exercice permet de revoir les indices observés pendant le diagnostic."
-                    if fr
-                    else "Review the evidence from the diagnostic in a fresh situation."
-                ),
-                "objective": objectives[skill][0 if fr else 1],
-                "activity": "Pratiquer avec une courte situation" if fr else f"Practice {name}",
-                "completion": (
-                    "Relever un indice précis ou appliquer une correction dans un nouvel exercice."
-                    if fr
-                    else "Use one specific clue or apply a correction in a new exercise."
-                ),
+                "title": f"Build {name}",
+                "reason": "Review the evidence from the diagnostic in a fresh situation.",
+                "objective": objectives[skill],
+                "activity": f"Practice {name}",
+                "completion": "Use one specific clue or apply a correction in a new exercise.",
             }
         )
-    weakest = names[ctx["priorities"][0]][0 if fr else 1]
+    weakest = names[ctx["priorities"][0]]
     return {
         "support_language": ctx["support_language"],
         "milestones": milestones,
-        "summary": (
-            f"Commencez par {weakest}, puis relisez vos réponses avec les commentaires."
-            if fr
-            else f"Start with {weakest}, then review your answers alongside the feedback."
-        ),
+        "summary": f"Start with {weakest}, then review your answers alongside the feedback.",
     }
 
 

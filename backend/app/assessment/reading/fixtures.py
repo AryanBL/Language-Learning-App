@@ -28,29 +28,6 @@ ENGLISH = (
     "Older visitors wanted a bench beside the water so they could rest during the walk.",
     "Before the holidays, the committee asked residents to write one observation on a postcard.",
 )
-FRENCH = (
-    "Au départ, la demande est arrivée dans une enveloppe que quelqu’un avait laissée "
-    "devant la porte.",
-    "Plusieurs voisins espéraient partager les outils, même si les horaires "
-    "compliquaient les choses.",
-    "Le personnel de nuit a contesté la décision et a demandé de laisser la grille ouverte.",
-    "Quand la pluie a cessé, les bénévoles ont rapporté les cartons au sous-sol du bâtiment.",
-    "Les habitants ont décidé de prendre des notes et de revenir avant la fin du mois.",
-    "Une directrice craignait que le changement ne rende la nouvelle entrée difficile à trouver.",
-    "Le groupe a choisi de se réunir sans présidence puisque personne ne "
-    "souhaitait mener le débat.",
-    "Après le déjeuner, les visiteurs ont consulté les dossiers près de la fenêtre du bureau.",
-    "Le responsable a annulé le rendez-vous et a remis les journaux sur leur étagère habituelle.",
-    "Une personne a proposé de placer la pancarte au coin de la rue, en plein soleil.",
-    "Lors de la deuxième visite, chaque enfant a reçu une carte avec une image du jardin.",
-    "Un mois plus tôt, ces modifications auraient semblé impossibles aux personnes présentes.",
-    "La nouvelle assistante écoutait avec patience chaque personne qui appelait "
-    "pour demander un conseil.",
-    "Dès que les rayons ont été vidés, les voisins ont emporté les ouvrages jusqu’au tramway.",
-    "Certains réclamaient un banc au bord de l’eau pour se reposer pendant la promenade.",
-    "Avant les vacances, le comité a invité les habitants à noter une remarque "
-    "sur une carte postale.",
-)
 
 
 def _span(passage, paragraph, fragment, name):
@@ -66,16 +43,11 @@ def _span(passage, paragraph, fragment, name):
 
 
 def _unit(passage, index, family, competency, spec, language, group):
-    french = language == "fr"
     paragraph = passage["paragraphs"][index]
-    stem = "armoire" if french else "cupboard"
+    stem = "cupboard"
     fragment = f"{stem}-{index + 1}"
     unit_id = paragraph["id"] + "-unit"
-    prompt = (
-        f"Dans le paragraphe {index + 1}, quel détail est indiqué ?"
-        if french
-        else f"What detail is given in paragraph {index + 1}?"
-    )
+    prompt = f"What detail is given in paragraph {index + 1}?"
     extract = _span(passage, paragraph, fragment, unit_id + "-extract")
     anchors = [extract]
     normalization = None
@@ -84,9 +56,9 @@ def _unit(passage, index, family, competency, spec, language, group):
         normalization = {"ignore_case": True, "surrounding_punctuation": ""}
         response = {"max_words": spec.extractive_max_words[family]}
         if family == "SENTENCE_COMPLETION":
-            prompt += " Inscrivez ___." if french else " Write ___ to complete the note."
+            prompt += " Write ___ to complete the note."
     elif family == "TRUE_FALSE_NOT_GIVEN":
-        labels = ("Vrai", "Faux", "Non indiqué") if french else ("True", "False", "Not given")
+        labels = ("True", "False", "Not given")
         answer = "TRUE"
         response = {
             "options": [
@@ -97,14 +69,14 @@ def _unit(passage, index, family, competency, spec, language, group):
     elif family == "REFERENCE_IDENTIFICATION":
         answer = extract["id"]
         expression = _span(
-            passage, paragraph, "étiquette" if french else "label", unit_id + "-expression"
+            passage, paragraph, "label", unit_id + "-expression"
         )
         anchors.append(expression)
         response = {
             "expression": expression,
             "options": [
                 {"id": answer, "text": fragment},
-                {"id": "other", "text": "abri" if french else "shed"},
+                {"id": "other", "text": "shed"},
             ],
         }
     elif family == "MATCHING_HEADINGS":
@@ -112,16 +84,7 @@ def _unit(passage, index, family, competency, spec, language, group):
         response = {"group_id": group["id"], "paragraph_id": paragraph["id"]}
     else:
         answer = "first"
-        labels = (
-            ("Fenêtre", "Porte", "Chaise", "Jardin")
-            if french
-            else (
-                "Window",
-                "Door",
-                "Chair",
-                "Garden",
-            )
-        )
+        labels = ("Window", "Door", "Chair", "Garden")
         response = {
             "options": [
                 {"id": name, "text": label}
@@ -130,7 +93,7 @@ def _unit(passage, index, family, competency, spec, language, group):
         }
     if competency == "R09":
         other = passage["paragraphs"][(index + 2) % 4]
-        anchors.append(_span(passage, other, "étiquette" if french else "label", unit_id + "-far"))
+        anchors.append(_span(passage, other, "label", unit_id + "-far"))
     unit = {
         "id": unit_id,
         "passage_id": passage["id"],
@@ -160,28 +123,21 @@ def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replac
     blueprint = ctx.blueprint
     allocations = allocations or select_allocations(blueprint)
     passages, units, groups, keys = [], [], [], []
-    french = ctx.language == "fr"
     for i, (spec, allocation) in enumerate(zip(blueprint.specs, allocations, strict=True), 1):
         passage_id = f"passage-{i}"
         paragraphs = []
         for j in range(4):
-            starter = (
-                f"L’étiquette indique armoire-{j + 1}."
-                if french
-                else f"The label reads cupboard-{j + 1}."
-            )
+            starter = f"The label reads cupboard-{j + 1}."
             sentences = [starter]
             goal = spec.words.target // 4
             while word_count(" ".join(sentences)) < goal:
-                sentence = rng.choice(FRENCH if french else ENGLISH)
+                sentence = rng.choice(ENGLISH)
                 if word_count(" ".join([*sentences, sentence])) > goal + 3:
                     break
                 sentences.append(sentence)
             while word_count(" ".join(sentences)) < goal:
                 sentences.append(
-                    rng.choice(
-                        ("hier", "ici", "ensemble") if french else ("finally", "later", "there")
-                    )
+                    rng.choice(("finally", "later", "there"))
                 )
             paragraphs.append({"id": f"{passage_id}-p{j + 1}", "text": " ".join(sentences)})
         passage = {
@@ -191,7 +147,7 @@ def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replac
             "genre": allocation.genre,
             "topic": allocation.topic,
             "reading_purpose": spec.genre_purposes[allocation.genre],
-            "title": f"Texte de test {i}" if french else f"Test passage {i}",
+            "title": f"Test passage {i}",
             "paragraphs": paragraphs,
             "word_count": sum(word_count(p["text"]) for p in paragraphs),
         }
@@ -201,7 +157,7 @@ def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replac
             "passage_id": passage_id,
             "reuse_headings": True,
             "options": [
-                {"id": f"h{k}", "text": f"Titre {k + 1}" if french else f"Heading {k + 1}"}
+                {"id": f"h{k}", "text": f"Heading {k + 1}"}
                 for k in range(5)
             ],
         }
@@ -418,7 +374,6 @@ def timed_draft(data):
     from .contracts import EXTRACTIVE, MATCHING
     from .draft_contracts_v2 import Generation
 
-    fr = data["language"] == "fr"
     rng = Random(data["_candidate_id"])
     passages = []
     questions = []
@@ -433,20 +388,15 @@ def timed_draft(data):
         paragraphs = []
         for j, ref in enumerate(refs):
             words = [f"{fragment(i)}" for i in range(len(slot["questions"])) if i % count == j]
-            start = "Le registre indique " if fr else "The register lists "
+            start = "The register lists "
             if j == 1:
-                start = (
-                    "Le registre est ouvert. Il indique "
-                    if fr
-                    else "The register is open. It lists "
-                )
+                start = "The register is open. It lists "
             text = start + ", ".join(words or [fragment(j)]) + "."
             target = round(slot["words"]["target"] / count)
-            sentences = FRENCH if fr else ENGLISH
+            sentences = ENGLISH
             if j == 1:
-                pronoun = "il" if fr else "it"
                 sentences = tuple(
-                    s for s in sentences if pronoun not in s.lower().rstrip(".").split()
+                    s for s in sentences if "it" not in s.lower().rstrip(".").split()
                 )
             while word_count(text) + 18 <= target:
                 num = rng.randrange(10000000)
@@ -468,7 +418,7 @@ def timed_draft(data):
                     ref=g["ref"],
                     options=options,
                     reuse=g["family"] not in {"MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"},
-                    instructions="Complétez la tâche." if fr else "Complete the task.",
+                    instructions="Complete the task.",
                     headers=["Site", "Code"] if g["family"] == "TABLE_COMPLETION" else [],
                 )
             )
@@ -482,11 +432,7 @@ def timed_draft(data):
                 other = paragraphs[(i + 2) % count]
                 anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
             evidence = dict(kind="text", anchors=anchors)
-            prompt = (
-                f"Quel est le détail du texte numéro {i + 1} ?"
-                if fr
-                else f"What detail is given in the text at number {i + 1}?"
-            )
+            prompt = f"What detail is given in the text at number {i + 1}?"
             item: dict[str, Any] = dict(
                 slot=q["slot"], family=family, prompt=prompt, justification="Fixture"
             )
@@ -498,7 +444,7 @@ def timed_draft(data):
                 )
             elif family == "REFERENCE_IDENTIFICATION":
                 item.update(
-                    expression=dict(paragraph="b", text="Il" if fr else "It"),
+                    expression=dict(paragraph="b", text="It"),
                     referent=anchor,
                     additional_anchors=[],
                     answer="a",

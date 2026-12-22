@@ -1,6 +1,14 @@
 # Timed reading diagnostics
 
-Run `python -m app.migrate` from `backend` before deploying the API. Migration 014 adds timing, drafts, save receipts, accommodations and immutable submissions. Keep the existing bank and skill versions in place. V3 uses the `reading-module-1` rubric with snapshot 2, skill and blueprint `2.0.0`, `reading-routing-3`, `reading-objective-2` and `reading-timing-1`.
+Run `python -m app.migrate` from `backend` before deploying the API. Migration 014 adds timing, drafts, save receipts, accommodations and immutable submissions. Keep the existing bank and skill versions in place. Older timed attempts use the `reading-module-1` rubric with snapshot 2, skill and blueprint `2.0.0`, `reading-routing-3`, `reading-objective-2` and `reading-timing-1`.
+
+## Adaptive reading 2.2.0
+
+Apply migrations through 016 before enabling `READING_TIMED_SKILL=2.2.0` on the bank worker and API. Back up existing data first. Migration 015 permanently removes French-learning profiles and their dependent learning records. English-learning profiles keep their history and switch to English support. Migration 016 adds version-specific guards and the feedback queue. Retain the old skill assets and bank stock for active attempts.
+
+Snapshot 3 pins `reading-routing-4`, `reading-objective-3`, `reading-timing-2` and candidate/review contract 2.2.0. The draft format remains 2.0.0. Screening uses two B1 passages with five questions each in 14 minutes. With at least four attempts per passage, 7–8 correct and at least three correct per passage establish B1. Unbalanced results or missing evidence prompt confirmation. Lower results route to A1 or A2 and higher results to B2 or C1. A third stage can confirm or adjust the estimate, including C2. Single-passage stages use 5, 6 or 7 questions and 5–10 minutes. Each correct answer earns one point. FOUNDATION, CORE and STRETCH describe difficulty within the passage level.
+
+The API commits placement and enqueues feedback together. A worker sends aggregate evidence to the configured OpenRouter report model. It accepts only cited HTTPS resources. The reading view returns `report_status` (pending, ready or failed), `report` and `report_error` once review is allowed. Each leased job has three attempts. A failed report leaves placement available. Check `SELECT status,count(*) FROM reading_reports GROUP BY status` for queue health.
 
 ## Rollout
 
@@ -9,7 +17,7 @@ opt-in while live evaluation is incomplete. See [evaluation and compatibility](r
 
 1. Set `READING_DIAGNOSTIC_V3_ENABLED=true` **on the generation process first**. Validate the [provider settings](reading-diagnostic-v2.md#stocking-the-bank-and-configuring-text-providers) with `python -m app.assessment.reading validate`. Use the token and timeout settings in `.env.example` as starting values.
 2. Stock the matching version using the Reading worker. Run `RUN_LIVE_AI_TESTS=1 docker compose --profile reading-bank up -d --build api reading-worker` to enable it locally. Check `python -m app.assessment.reading inventory` for compatible English screening and A1–C2 stock. Inventory excludes fixtures. Generation requires a complete module, validation and a separate review without keys. A repair must pass a fresh review. Rejected modules cannot be assigned.
-3. Enable the same flag on the API for new standalone and combined attempts. It takes precedence over V2. Disabling it affects new starts; ongoing attempts retain their configuration. Keep stock available for ongoing versions. An empty bank shows a retry state; no provider calls run on the learner request.
+3. Enable the same flag on the API for new standalone and combined attempts. It takes precedence over V2. Disabling it affects new starts; ongoing attempts retain their configuration. Keep stock available for ongoing versions. When matching stock is empty, the 2.2.0 stage endpoint returns HTTP 202 with `waiting_for_content=true` and `Retry-After: 15`. The client retries while the bank worker replenishes the requested band. No provider calls run on the learner request.
 
 For the anonymous Kilo Nemotron Super VL route, set `READING_CALL_TIMEOUT_SECONDS=180`,
 `READING_GENERATION_MAX_COMPLETION_TOKENS=18000`, `READING_REFINEMENT_MAX_COMPLETION_TOKENS=18000`
@@ -38,7 +46,7 @@ later refined them, and requires a live blind review on the accepted candidate.
 
 ## Timing and recovery
 
-Each stage has two passages. Screening has 10 questions in 12 minutes. A1/A2 have 10 in 10/12 minutes, B1/B2 have 12 in 14/16 minutes, and C1/C2 have 14 in 18/20 minutes. The adaptive route takes three or four stages. These are pilot thresholds, not a standardized exam score.
+In snapshot 2 each stage has two passages. Screening has 10 questions in 12 minutes. A1/A2 have 10 in 10/12 minutes, B1/B2 have 12 in 14/16 minutes, and C1/C2 have 14 in 18/20 minutes. The adaptive route takes three or four stages. These are pilot thresholds, not a standardized exam score.
 
 Assignment exposes counts and duration only. Starting sets a database deadline. `reading_accommodations` can add 25% or 50% per profile before assignment. The timer continues across reloads and closed tabs. Each draft update includes a unique request ID and base revision. A stale revision requires reloading the saved answers. At the deadline only the last committed answers count.
 
@@ -76,7 +84,7 @@ python scripts/diagnostics.py --log-dir backend/logs/diagnostics --attempts
 Run `python scripts/reading_diagnostics.py` from the repository root with
 Compose PostgreSQL already running. It does not sign in or contact the
 frontend/API. It creates a disposable schema, generates a C2 reading module
-with the latest reading skill (`2.1.0`), then saves the accepted passages and
+with the latest reading skill (`2.2.0`), then saves the accepted passages and
 questions as readable Markdown at
 `backend/logs/diagnostics/c2-reading-output.md`. The file contains public
 learner content only, without the answer key. The database can be overridden
@@ -87,7 +95,7 @@ default (`--attempts N`) and only writes the Markdown for an accepted module.
 
 ```sh
 python scripts/reading_diagnostics.py
-python scripts/reading_diagnostics.py --language fr
+python scripts/reading_diagnostics.py --language en
 python scripts/reading_diagnostics.py --attempts 5 --output /tmp/c2-reading.md
 ```
 

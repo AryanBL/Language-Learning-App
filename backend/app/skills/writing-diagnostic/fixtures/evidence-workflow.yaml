@@ -935,17 +935,17 @@ cases:
     feedback:
       schema_version: 1.0.0
       attempt_id: attempt-1
-      support_language: fr
+      support_language: en
       strengths:
         - competency_id: W05
           verified_evidence_ids:
             - e-primary-s1
-          text: Vous reliez clairement un horaire au problème des transports.
+          text: You clearly link a schedule to the transport problem.
       priorities:
         - competency_id: W03
           verified_evidence_ids:
             - e-primary-s1
-          text: Développez une solution concrète pour les personnes qui ne peuvent pas venir.
-          exercise: Ajoutez une phrase qui précise qui pourrait agir, quand et comment.
+          text: Develop a concrete solution for people who cannot come.
+          exercise: Add a sentence specifying who could act, when and how.
       limitations:
-        - Un nouvel exemple aiderait à préciser votre maîtrise des constructions grammaticales.
+        - A new example would help clarify your control of grammatical structures.

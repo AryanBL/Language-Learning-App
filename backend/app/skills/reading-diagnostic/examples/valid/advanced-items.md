@@ -2,21 +2,6 @@
 
 These original excerpts demonstrate individual reading operations. Each excerpt omits the surrounding full module and illustrates the task design, without asserting a calibrated level. The private notes are for maintainers.
 
-## B2 stance, R07, French
-
-Passage paragraph `fr-arrêt-p1`
-
-> Le nouveau plan promet de raccourcir les trajets en supprimant deux arrêts. Les calculs sont sans doute exacts pour le bus lui-même. J’aimerais toutefois voir la même précision dans le calcul des minutes que certains voyageurs devront désormais passer à marcher.
-
-Public item `fr-arrêt-u1` asks « Quelle est la position de l’autrice à l’égard du plan ? »
-
-- A. Elle doute que la suppression des arrêts accélère le bus.
-- B. Elle estime que le calcul ignore une partie du trajet.
-- C. Elle propose de supprimer davantage d’arrêts.
-- D. Elle souhaite que les voyageurs utilisent moins le bus.
-
-Private note. B. The concession about the calculation for the bus, followed by the request to count walking time, reveals a concern about the scope of the calculation.
-
 ## B2 argument, R08, English
 
 Passage paragraph `en-book-p1`

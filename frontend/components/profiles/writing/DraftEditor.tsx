@@ -14,13 +14,13 @@ type SaveState = "saved" | "unsaved" | "saving" | "error" | "conflict";
 function TaskInstructions({ task, language, local }: { task: Task; language: Language; local: Local }) {
   return <details className="writing-instructions" open>
     <summary>{local("Task instructions", "دستور تکلیف")}</summary>
-    {/* rtl-ignore-next: The assigned task is always in English or French. */}
+    {/* rtl-ignore-next: The assigned task is always in English. */}
     <div dir="ltr" lang={language} className="writing-task-language">
       <h3>{task.title}</h3>
       <p>{task.scenario}</p>
       <dl>
-        <div><dt>{language === "fr" ? "Destinataire" : "Audience"}</dt><dd>{task.audience}</dd></div>
-        <div><dt>{language === "fr" ? "Objectif" : "Purpose"}</dt><dd>{task.purpose}</dd></div>
+        <div><dt>Audience</dt><dd>{task.audience}</dd></div>
+        <div><dt>Purpose</dt><dd>{task.purpose}</dd></div>
       </dl>
       <ul>{task.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ul>
       {task.materials.map(material => <div key={material.id} className="writing-material">

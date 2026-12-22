@@ -7,22 +7,6 @@
   failure_reason: Two options express the defensible inference that more collection times are practical.
   expected_finding: ambiguity
   detector: model_review
-- id: outside-knowledge
-  example: a2-fr
-  unit_id: salle-u3
-  path: [public, scoring_units, 2, prompt]
-  value: Dans quelle ville se trouve la Maison des voisins ?
-  failure_reason: The announcement gives no city. A reader would have to know the place or guess.
-  expected_finding: external_knowledge
-  detector: model_review
-- id: fake-not-given
-  example: a2-fr
-  unit_id: salle-u2
-  path: [public, scoring_units, 1, prompt]
-  value: La salle a douze places.
-  failure_reason: The passage explicitly gives eight places, so the intended absence key conflicts with a contradiction.
-  expected_finding: answer_disagreement
-  detector: model_review
 - id: distractor-copies-key
   example: b1-en
   unit_id: shed-u1
@@ -67,14 +51,6 @@
   failure_reason: The prompt demands original writing instead of an extract.
   expected_finding: writing_burden
   detector: model_review
-- id: french-accent-trap
-  example: a2-fr
-  unit_id: salle-u3
-  path: [private_answers, 2, answer, 0]
-  value: boite bleue
-  failure_reason: The supplied key silently drops the accent from the sole extract. Under this blueprint there is no corresponding permitted spelling variant.
-  expected_finding: extract_not_in_passage
-  detector: deterministic
 - id: unsupported-band
   example: b1-en
   unit_id: shed-u1

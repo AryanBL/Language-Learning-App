@@ -46,7 +46,7 @@ def score(public, keys, responses):
     return scores
 
 
-def evidence(public, stage, scores, groups, reason):
+def evidence(public, stage, scores, groups, reason, *, cuts=CUTS):
     units = public.scoring_units
     correct = {u.competency for u in units if scores[u.id] == "answered_correctly"}
     missing = [g for g in groups if not correct.intersection(g)]
@@ -54,7 +54,7 @@ def evidence(public, stage, scores, groups, reason):
     points = [r.count("answered_correctly") for r in rows]
     attempted = [s + r.count("answered_incorrectly") for s, r in zip(points, rows, strict=True)]
     total = sum(points)
-    support, strong, floor, low, high = CUTS[len(units)]
+    support, strong, floor, low, high = cuts[len(units)]
     sufficient = min(attempted) >= floor
     supported = stage > 1 and sufficient and total >= support and min(points) >= low and not missing
     classification = "indeterminate"

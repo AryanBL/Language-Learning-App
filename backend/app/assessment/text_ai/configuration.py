@@ -74,6 +74,7 @@ class RequestConfig:
     reasoning_effort: str | None = field(repr=False)
     thinking_budget: int | None
     pricing: Pricing | None
+    web_search: bool = False
 
     def metadata(self) -> dict[str, Any]:
         effort = self.reasoning_effort or (
@@ -363,7 +364,7 @@ def _resolve(
 def resolve_reading(
     settings: Settings, operation: str, *, require_credentials=True
 ) -> RequestConfig:
-    prefix = f"reading_{OPERATIONS[operation]}_"
+    prefix = "reading_report_" if operation == "report" else f"reading_{OPERATIONS[operation]}_"
 
     def options(name):
         return getattr(settings, prefix + name)
@@ -394,6 +395,11 @@ def resolve_reading(
             deadline=deadline,
             require_credentials=False,
         )
+        if operation == "report":
+            from dataclasses import replace
+            if config.adapter not in {"openrouter", "custom"} or config.deadline_seconds >= 240:
+                raise ProviderError("configuration", "reading_report")
+            config = replace(config, web_search=config.adapter == "openrouter")
         safe.update(config.metadata())
         if require_credentials and config.credential_required and not config.credential:
             raise ProviderError("configuration", "credential")

@@ -27,8 +27,8 @@ OPERATIONS = {
     "review": "instructions/review-module.md",
     "refine": "instructions/refine-module.md",
 }
-LANGUAGES = {"en": "english", "fr": "french"}
-EXAMPLES = {("en", "B1"): "b1-en", ("fr", "A2"): "a2-fr"}
+LANGUAGES = {"en": "english"}
+EXAMPLES = {("en", "B1"): "b1-en"}
 REFERENCES = tuple(
     "references/" + name + ".md"
     for name in (
@@ -104,7 +104,7 @@ class Blueprint(Contract):
     competency_version: str
     intended_use: Literal["routing evidence only", "full module"]
     target_band: Band | None
-    passage_count: Literal[2]
+    passage_count: Literal[1, 2]
     scoring_unit_count: Positive
     require_independent_passages: Literal[True]
     passage_specs: list[PassageSpec]
@@ -418,12 +418,24 @@ def load_reading_skill(
     if blueprint_version == "2.0.0":
         from .allocation import timed_blueprint
 
-        require(skill_version in (None, "2.0.0", "2.1.0"), "unsupported_skill_version")
+        require(skill_version in (None, "2.0.0", "2.1.0", "2.2.0"), "unsupported_skill_version")
         base = f"blueprints/{blueprint_id}.yaml"
         selected = skill_version or "2.0.0"
         prefix = f"versions/{selected}/"
         design = "versions/2.0.0/design.yaml"
-        bp = timed_blueprint(parse(read(base)), parse(read(design))[blueprint_id])
+        adaptive = selected == "2.2.0"
+        definition = parse(read(base))
+        if adaptive:
+            design = prefix + "design.yaml"
+            require(read(prefix + "VERSION").strip() == selected, "unsupported_skill_version")
+            if blueprint_id == "screening":
+                definition["passage_specs"] = parse(files.read("blueprints/B1.yaml")[0])[
+                    "passage_specs"
+                ]
+                definition["band_requirements"] = []
+            else:
+                definition["passage_count"] = definition["passage_specs"][0]["count"] = 1
+        bp = timed_blueprint(definition, parse(read(design))[blueprint_id])
         paths = [
             prefix + "SKILL.md",
             prefix + operation + ".md",
@@ -433,10 +445,12 @@ def load_reading_skill(
             "references/cefr-reading-framework.md",
             f"references/{LANGUAGES[language]}-guidelines.md",
         ]
-        if selected == "2.1.0":
+        if selected in ("2.1.0", "2.2.0"):
             paths = [*paths[:2], paths[-1]]
+        if adaptive:
+            paths.append(prefix + "difficulty.md")
         parts = [Fragment("instruction", (path,), read(path)) for path in paths]
-        if selected == "2.1.0":
+        if selected in ("2.1.0", "2.2.0"):
             taxonomy = parse(read("references/competencies.yaml"))
             competencies = {c for s in bp.specs for c in s.allowed_competencies}
             parts.append(

@@ -6,7 +6,8 @@ import BandScale from "@/components/BandScale";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
-import { skills, type Interface } from "@/lib/profiles";
+import ReadingFeedback from "./reading/ReadingFeedback";
+import { skills, type Interface, type ReadingFeedbackView } from "@/lib/profiles";
 import Diagnostics from "./Diagnostics";
 import { evidenceLabel } from "./copy";
 import { skillIcons } from "./skillIcons";
@@ -20,7 +21,7 @@ type Session = Row & {
   attempts: { id: string; state: string; skill: Skill; writing_v2?: boolean }[];
   result: { overall: string | null; status: string; policy_version: string; fixture: boolean;
     strengths: Skill[]; weaknesses: Skill[]; priorities: Skill[];
-    skills: Record<Skill, { level: string | null; status: string; rubric_version: string }>;
+    skills: Record<Skill, ReadingFeedbackView & { attempt_id: string; level: string | null; status: string; rubric_version: string }>;
     limitations: string[] };
 };
 
@@ -226,6 +227,8 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         </ol>
       </div>
       {reviewed && <div className="placement-panel result-panel" key={session.id}>
+        <ReadingFeedback key={session.id} attempt={`/api/attempts/${result.skills.reading.attempt_id}`}
+          initial={result.skills.reading} locale={locale}/>
         <h3>{result.overall ? `${local("Provisional placement", "سطح پیشنهادی")} · ${result.overall}` :
           local("Placement withheld", "سطح تعیین نشد")}</h3>
         {session.completed_at && <time dateTime={session.completed_at}>{new Date(session.completed_at).toLocaleDateString(locale)}</time>}

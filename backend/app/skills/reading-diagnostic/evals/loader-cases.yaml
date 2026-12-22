@@ -1,6 +1,6 @@
 - {id: en-generate, operation: generate, language: en, blueprint_id: B1, version: "1.0.0", example: b1-en, expected: valid}
-- {id: fr-review, operation: review, language: fr, blueprint_id: A2, version: "1.0.0", example: a2-fr, expected: valid}
-- {id: screening-refine, operation: refine, language: fr, blueprint_id: screening, version: "1.0.0", expected: valid}
+- {id: en-review, operation: review, language: en, blueprint_id: B1, version: "1.0.0", example: b1-en, expected: valid}
+- {id: screening-refine, operation: refine, language: en, blueprint_id: screening, version: "1.0.0", expected: valid}
 - {id: unsupported-language, operation: generate, language: es, blueprint_id: B1, version: "1.0.0", expected: language}
 - {id: unsupported-operation, operation: accept, language: en, blueprint_id: B1, version: "1.0.0", expected: operation}
 - {id: unsupported-blueprint, operation: generate, language: en, blueprint_id: ../SKILL, version: "1.0.0", expected: blueprint}
@@ -10,7 +10,7 @@
   language: en
   blueprint_id: B1
   version: "1.0.0"
-  omit: references/french-guidelines.md
+  omit: references/runtime-loader-contract.md
   expected: valid
 - id: missing-selected-language
   operation: generate

@@ -219,19 +219,10 @@ def submit(db, owner, activity, answer):
                 return False
         task = ChoiceTask.model_validate({k: v for k, v in row["task"].items() if k != "criterion"})
         correct = int(answer) == task.answer_index
-        fr = row["support_language"] == "fr"
         note = (
-            (
-                "Réponse correcte. Repérez cet indice."
-                if correct
-                else "Revoyez cet indice pour comprendre la réponse attendue."
-            )
-            if fr
-            else (
-                "Correct. Review the clue that supports your answer."
-                if correct
-                else "Review this clue to see why the expected answer fits."
-            )
+            "Correct. Review the clue that supports your answer."
+            if correct
+            else "Review this clue to see why the expected answer fits."
         )
         complete(
             db,

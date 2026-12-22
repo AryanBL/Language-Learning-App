@@ -254,7 +254,7 @@ def _slot_schema(
                             "type": "object",
                             "properties": {
                                 "paragraph": {"type": "string", "enum": ["b"]},
-                                "text": {"type": "string", "enum": ["It", "Il", "Elle"]},
+                                "text": {"type": "string", "enum": ["It"]},
                             },
                             "additionalProperties": False,
                         }
@@ -263,11 +263,7 @@ def _slot_schema(
                         # third-person pronouns so a noun phrase or "I" cannot be
                         # decoded into this slot, and let the assembler normalize
                         # sentence-initial capitalization from the passage.
-                        pronouns = (
-                            ["It", "it", "They", "they", "He", "he", "She", "she"]
-                            if language == "en"
-                            else ["Il", "il", "Elle", "elle", "Ils", "ils", "Elles", "elles"]
-                        )
+                        pronouns = ["It", "it", "They", "they", "He", "he", "She", "she"]
                         question_props["expression"] = {
                             "type": "object",
                             "additionalProperties": False,
@@ -654,7 +650,7 @@ def _ground_retry(schema, data):
             continue
         if (
             not review
-            and data.get("skill_version") != "2.1.0"
+            and data.get("skill_version") not in ("2.1.0", "2.2.0")
             and props.get("answer", {}).get("type") == "array"
         ):
             spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
@@ -954,7 +950,7 @@ class ConfiguredContent:
             # Slot-keyed schemas work for providers that accept strict JSON Schema
             # and for prompt-injected JSON routes whose slots are fixed by the
             # blueprint (e.g. Kilo's free Lightning/Ultra models).
-            flexible = data.get("skill_version") == "2.1.0"
+            flexible = data.get("skill_version") in ("2.1.0", "2.2.0")
             keyed = config.output_mode in ("strict_json_schema", "json_object", "prompt_json") and (
                 (
                     config.provider == "openrouter"
@@ -981,6 +977,23 @@ class ConfiguredContent:
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
                 if flexible:
+                    if data.get("skill_version") == "2.2.0":
+                        for q in questions:
+                            if q.get("competency") == "R09":
+                                system += (
+                                    f"\n{q['slot']} must combine separate parts of the text. "
+                                    "Give one verbatim anchor from each of TWO DIFFERENT "
+                                    "paragraphs, with distinct paragraph letters."
+                                )
+                            if not review and q["family"] == "REFERENCE_IDENTIFICATION":
+                                system += (
+                                    f"\n{q['slot']}: plan the reference paragraph before "
+                                    "writing. Use a short concrete noun phrase ONCE in the "
+                                    "first sentence. Start the next sentence with It or They. "
+                                    "Do not repeat either the pronoun or the noun phrase "
+                                    "anywhere else in that paragraph. Copy the exact noun "
+                                    "phrase including any article into the keyed option."
+                                )
                     if review:
                         system += (
                             "\nFor findings, affected contains exact public question or passage "
@@ -1000,8 +1013,7 @@ class ConfiguredContent:
                                     "Omit text already printed around the blank."
                                 )
                     if not review:
-                        if data.get("language") == "en":
-                            system += _english_slot_guidance(questions)
+                        system += _english_slot_guidance(questions)
                         system += (
                             "\nUse paragraph refs a, b, c, ... in exact sequence with no repeats "
                             "or gaps. For REFERENCE_IDENTIFICATION expression.text is only "
@@ -1144,7 +1156,7 @@ class ConfiguredContent:
                         if any(
                             q["family"] == "REFERENCE_IDENTIFICATION" for q in passage["questions"]
                         ):
-                            pronoun = "Il or Elle" if data["language"] == "fr" else "It"
+                            pronoun = "It"
                             system += (
                                 f"\nMANDATORY for {passage['slot']}: start paragraph b with a "
                                 "concrete singular noun phrase as subject. The SECOND sentence "
@@ -1177,7 +1189,7 @@ class ConfiguredContent:
                         "evidence for each item. For TFNG avoid unstated assumptions: "
                         "absence alone is NOT_GIVEN, never FALSE. Make short-answer prompts "
                         "require one unique extract; list all valid exact variants within "
-                        "the word limit. For 'Combien de' or 'How many' ask for a simple "
+                        "the word limit. For 'How many' ask for a simple "
                         "count. Include both the number alone and the exact number plus "
                         "noun as variants when within the word limit. Cite the full phrase "
                         "as evidence. Use an empty string for no punctuation. "
@@ -1368,7 +1380,7 @@ def _trace(ctx):
         "blueprint_hash": ctx.source_manifest[f"blueprints/{ctx.blueprint_id}.yaml"],
         "competency_version": ctx.blueprint.competency_version,
         "contract_id": SCHEMA_IDS[ctx.operation],
-        "contract_version": ctx.blueprint_version,
+        "contract_version": "2.2.0" if ctx.skill_version == "2.2.0" else ctx.blueprint_version,
         "draft_contract_version": ctx.blueprint_version,
         "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
@@ -1434,7 +1446,7 @@ def _approve(db, assembly, sample, semantic, provenance, config, module_id):
             # Serialize acceptance per language so a concurrent candidate sees the same bank.
             db.execute(
                 "SELECT pg_advisory_xact_lock(%s,%s)",
-                (14270823, 1 if public.language == "en" else 2),
+                (14270823, 1),
             )
             originals = [
                 PublicModule.model_validate(row["public_module"])

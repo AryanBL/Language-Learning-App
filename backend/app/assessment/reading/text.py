@@ -55,13 +55,11 @@ def normalization(text: str, rules: Normalization) -> str:
     return normal(text, ignore_case=rules.ignore_case, punctuation=rules.surrounding_punctuation)
 
 
-def contains_extract(haystack: str, needle: str, *, french: bool = False) -> bool:
-    # Hyphens and elisions belong to the word, even when matched without case.
-    # French keys can explicitly accept a noun phrase with or without the elided article.
-    article = "(?:[lL]')?" if french else ""
-    if not french and re.search(rf"(?<![\w'‐‑-])'{re.escape(needle)}'(?![\w'‐‑-])", haystack):
+def contains_extract(haystack: str, needle: str) -> bool:
+    # Hyphens belong to the word, even when matched without case.
+    if re.search(rf"(?<![\w'‐‑-])'{re.escape(needle)}'(?![\w'‐‑-])", haystack):
         return True
-    return bool(re.search(rf"(?<![\w'‐‑-]){article}{re.escape(needle)}(?![\w'‐‑-])", haystack))
+    return bool(re.search(rf"(?<![\w'‐‑-]){re.escape(needle)}(?![\w'‐‑-])", haystack))
 
 
 def options_for(unit: ScoringUnit, groups: dict[str, HeadingGroup]):

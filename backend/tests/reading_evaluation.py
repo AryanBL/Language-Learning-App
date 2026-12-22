@@ -22,7 +22,7 @@ from app.migrate import migrate
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bands", nargs="+", choices=configuration.BLUEPRINT_IDS)
-    parser.add_argument("--language", choices=("en", "fr"), default="en")
+    parser.add_argument("--language", choices=("en",), default="en")
     parser.add_argument("--samples", type=int, default=1)
     parser.add_argument("--budget", type=int, default=6)
     parser.add_argument("--output", type=Path, required=True)

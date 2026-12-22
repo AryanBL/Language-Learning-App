@@ -8,7 +8,6 @@ const diagnostic = '#three-skill-title';
 const skillStep = '.skill-step';
 const answers = {
   en: 'I would like to explain the new plan and give my reasons for making this change.',
-  fr: 'Je voudrais expliquer ce nouveau projet et donner les raisons de ce changement.',
 };
 
 async function assertCommunicationTrace() {
@@ -121,15 +120,14 @@ async function assertCommunicationTrace() {
     await page.waitForSelector('html[data-theme="dark"]');
     await page.click('.report-skills button:nth-child(2)');
     await page.waitForFunction(() => document.querySelector('.report-score strong').textContent === 'A2');
-    await page.waitForSelector('.sample-question > div[lang="fr"][dir="ltr"]', {visible: true});
+    await page.waitForSelector('.sample-question > div[lang="en"][dir="ltr"]', {visible: true});
     await page.click('.sample-choice:last-child input');
     await page.waitForFunction(() => document.querySelector('.sample-feedback').textContent.includes('درسته!'));
     await page.evaluate(() => document.fonts.ready);
-    assert.ok(await page.evaluate(() => document.fonts.check('16px Geist', 'À bientôt, cœur et français !')
+    assert.ok(await page.evaluate(() => document.fonts.check('16px Geist', 'Library reading group')
       && document.fonts.check('16px Vazirmatn', 'تمرین‌های امروز، ۱۲۳')));
     await noOverflow();
-    await (await page.$('.reading-sample')).screenshot({path: path.join(assets, 'sample-fr-fa-dark.png')});
-    await page.select('.sample-question select','en');
+    await (await page.$('.reading-sample')).screenshot({path: path.join(assets, 'sample-en-fa-dark.png')});
     await page.waitForSelector('.sample-question > div[lang="en"][dir="ltr"]');
     await audit('Persian sample, dark');
     await page.evaluate(() => window.scrollTo(0,0));
@@ -163,7 +161,7 @@ async function assertCommunicationTrace() {
     await noOverflow();
     await page.screenshot({path: path.join(assets, 'onboarding-mobile.png'), fullPage: true});
     await audit('Onboarding mobile');
-    await createProfile('en', 'fr', false);
+    await createProfile('en', 'en', false);
     await page.waitForSelector(diagnostic);
     await page.setViewport({width: 820, height: 900});
     await noOverflow();
@@ -197,22 +195,17 @@ async function assertCommunicationTrace() {
     assert.ok(starts[0]);
     assert.equal(starts[0], starts[1]);
     await page.waitForSelector('#diagnostic[aria-busy="false"]');
-    for (const language of ['en', 'fr']) {
-      const fa = language === 'fr';
+    for (const language of ['en']) {
+      const fa = true;
       if (fa) {
         await page.setViewport({width: 390, height: 844});
         await page.select('#interface-language', 'fa');
         await page.waitForSelector('.learner-workspace[dir="rtl"]');
-        await page.click('.sections-toggle[aria-expanded="false"]');
-        await button('.profile-selector', 'افزودن پروفایل');
-        await page.waitForSelector('input[name="learning"][value="fr"]');
-        await createProfile('fr', 'en', true);
-        assert.equal(await page.$('#diagnostic .banner-result'), null);
         await noOverflow();
       } else {
         await page.setViewport({width: 1440, height: 900});
       }
-      if (fa) await button('section[aria-labelledby="three-skill-title"]', 'شروع ارزیابی');
+
       for (const skill of ['reading', 'writing', 'listening']) {
         await ready();
         await button(skillStep, fa ? 'ادامه' : 'Continue');

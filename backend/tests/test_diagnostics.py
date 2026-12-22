@@ -23,7 +23,7 @@ def fixture_site(site, monkeypatch):
 
 
 def start(client, language, skill):
-    support = "fr" if language == "en" else "en"
+    support = "en"
     profile = client.post(
         "/api/profiles", json={"learning_language": language, "support_language": support}
     ).json()["id"]
@@ -35,9 +35,9 @@ def start(client, language, skill):
     return "/api/attempts/" + a["id"]
 
 
-@pytest.mark.parametrize("lang", ["en", "fr"])
 @pytest.mark.parametrize("skill", ["reading", "writing"])
-def test_whole_attempt(fixture_site, site, database, lang, skill, monkeypatch):
+def test_whole_attempt(fixture_site, site, database, skill, monkeypatch):
+    lang = "en"
     c = fixture_site
     path = start(c, lang, skill)
     for n in range(1, 6):
@@ -51,10 +51,8 @@ def test_whole_attempt(fixture_site, site, database, lang, skill, monkeypatch):
         answer = (
             str((n - 1) % 4)
             if skill == "reading"
-            else "Lundi je suis allé à la bibliothèque pour y chercher un livre de cuisine."
+            else "I would like to explain the new plan and give my reasons for this change."
         )
-        if skill == "writing" and lang == "en":
-            answer = "I would like to explain the new plan and give my reasons for this change."
         body = {"answer": answer}
         a = c.post(route, json=body).json()
         assert c.post(route, json=body).status_code == 200
@@ -106,10 +104,9 @@ def ctx(skill, lang, band):
 
 
 @pytest.mark.parametrize("band", BANDS)
-@pytest.mark.parametrize("lang", ["en", "fr"])
-def test_contract_bands(band, lang):
+def test_contract_bands(band):
     for skill, schema in [("reading", Reading), ("writing", Writing)]:
-        c = ctx(skill, lang, band)
+        c = ctx(skill, "en", band)
         validate(schema.model_validate(simulate("generate", c)), c)
 
 
@@ -168,12 +165,12 @@ def test_provider_boundary(monkeypatch):
 
 def test_untrusted_text_and_insufficient_attempt(fixture_site):
     c = fixture_site
-    path = start(c, "fr", "writing")
+    path = start(c, "en", "writing")
     for n in range(1, 6):
         a = c.post(path + "/process", json={"operation": "generate", "ordinal": n}).json()
         item = a["current"]["id"]
         # Quotes and SQL punctuation must round-trip literally through bound parameters.
-        answer = "d'accord ; ' --"
+        answer = "I don't know ; ' --"
         a = c.post(f"{path}/items/{item}/response", json={"answer": answer}).json()
         assert a["current"]["answer"] == answer
         a = c.post(path + "/process", json={"operation": "evaluate", "ordinal": n}).json()

@@ -30,15 +30,7 @@ const assets = process.env.BROWSER_ASSETS;
     }
     const screenshot = async file => (await page.$('.previous-diagnostics .diagnostic')).screenshot({path:path.join(assets,file)});
     await openStandalone();
-    for (const language of ['en','fr']) {
-      if (language === 'fr') {
-        const profile = await page.$eval('#active-profile', s => [...s.options].find(o => o.textContent.includes('French')).value);
-        await page.select('#active-profile',profile);
-        await page.waitForSelector('#learning-content[data-learning-language="fr"]');
-        await page.select('#interface-language','fa');
-        await page.waitForSelector('.learner-workspace[dir="rtl"]');
-        await openStandalone();
-      }
+    for (const language of ['en']) {
       for (const skill of ['reading','writing']) {
         await button(language==='en' ? (skill==='reading'?'Reading':'Writing') : (skill==='reading'?'خواندن':'نوشتن'));
         for (let n=1;n<=5;n++) {
@@ -46,11 +38,13 @@ const assets = process.env.BROWSER_ASSETS;
           await ready();
           assert.equal(await page.$eval('.previous-diagnostics .answer-field',el=>el.dir),'ltr');
           if (skill === 'reading') {
-            if (n===1 && language==='fr') {
+            if (n===1) {
+              await page.select('#interface-language','fa');
+              await page.waitForSelector('.learner-workspace[dir="rtl"]');
               for (const width of [360, 390, 768, 1024, 1440]) {
                 await page.setViewport({width, height:844});
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-                  'French reading should fit at ' + width);
+                  'English reading should fit at ' + width);
               }
               await page.setViewport({width:390,height:844});
               assert.equal(await page.$eval('html', el => el.lang), 'fa');
@@ -58,7 +52,7 @@ const assets = process.env.BROWSER_ASSETS;
               for (const selector of ['blockquote', 'legend', '.answer-field']) {
                 const languageAndDirection = await page.$eval('.previous-diagnostics .diagnostic-task ' + selector, el =>
                   [el.closest('[lang]').lang, getComputedStyle(el).direction]);
-                assert.deepEqual(languageAndDirection, ['fr', 'ltr']);
+                assert.deepEqual(languageAndDirection, ['en', 'ltr']);
               }
               assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
               await page.evaluate(() => document.fonts.ready);
@@ -73,15 +67,16 @@ const assets = process.env.BROWSER_ASSETS;
                 const violations = await page.evaluate(async () => (await window.axe.run('.previous-diagnostics', {
                   runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']},
                 })).violations.map(issue => issue.id));
-                assert.deepEqual(violations, [], 'French reading in Persian dark mode');
+                assert.deepEqual(violations, [], 'English reading in Persian dark mode');
               }
-              await screenshot('reading-fa-fr-mobile-dark.png');
+              await screenshot('reading-fa-en-mobile-dark.png');
+              await page.select('#interface-language','en');
+              await page.waitForSelector('.learner-workspace[dir="ltr"]');
               await page.click('.theme-control');
             }
             await page.click('.previous-diagnostics .diagnostic input[value="'+((n-1)%4)+'"]');
           } else {
-            const answer = language==='en' ? 'I would like to explain the new plan and give my reasons for making this change.' :
-              'Je voudrais expliquer le nouveau projet et donner les raisons de ce changement important.';
+            const answer = 'I would like to explain the new plan and give my reasons for making this change.';
             await page.type('.previous-diagnostics .diagnostic textarea',answer);
           }
           await page.click('.previous-diagnostics .diagnostic form button');
@@ -98,7 +93,7 @@ const assets = process.env.BROWSER_ASSETS;
         assert.equal(await page.$eval('.previous-diagnostics .diagnostic progress',p=>p.value),5);
         assert.equal(await page.$$eval('.previous-diagnostics .diagnostic details',els=>els.length),5);
         await page.click('.previous-diagnostics .diagnostic details summary');
-        if (skill==='writing' && language==='fr') await screenshot('writing-result.png');
+        if (skill==='writing' && language==='en') await screenshot('writing-result.png');
         console.log(language,skill,'completed and restored');
       }
     }

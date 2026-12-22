@@ -1,6 +1,6 @@
 # Runtime loader contract
 
-The loader selects the skill version, operation, language and blueprint. It loads the shared educational references, the applicable language guide and compact examples for the chosen operation. Generation examples are selected by enabled families. The authored English B1 and French A2 public examples remain bank duplicate references. Complete example passages and private example keys stay outside the active model requests. Provenance records the logical paths and exact bytes used for each operation hash.
+The loader selects the skill version, operation, language and blueprint. It loads the shared educational references, the applicable language guide and compact examples for the chosen operation. Generation examples are selected by enabled families. The authored English B1 public example remains a bank duplicate reference. Complete example passages and private example keys stay outside the active model requests. Provenance records the logical paths and exact bytes used for each operation hash.
 
 ## Stocking workflow
 

@@ -94,7 +94,7 @@ class ResourceTests(unittest.TestCase):
         manifest = self.manifest
         self.assertEqual(self.version, manifest["skill_version"])
         self.assertEqual(set(manifest["blueprints"]), {*BANDS, "screening"})
-        self.assertEqual(set(manifest["supported_languages"]), {"en", "fr"})
+        self.assertEqual(set(manifest["supported_languages"]), {"en"})
         for key in ("blueprints", "supported_languages", "resources"):
             for path in manifest[key].values():
                 self.assertTrue((ROOT / path).is_file(), path)
@@ -297,7 +297,7 @@ class ResourceTests(unittest.TestCase):
             {example["blueprint"] for example in self.tasks.values()}, {*BANDS, "screening"}
         )
         self.assertEqual(
-            {example["task"]["public"]["language"] for example in self.tasks.values()}, {"en", "fr"}
+            {example["task"]["public"]["language"] for example in self.tasks.values()}, {"en"}
         )
         for example_id, example in self.tasks.items():
             with self.subTest(example=example_id):
@@ -460,7 +460,7 @@ class ResourceTests(unittest.TestCase):
                 self.assertEqual(summary["status"], "provisional")
                 feedback = case["feedback"]
                 self.assertEqual(feedback["attempt_id"], summary["attempt_id"])
-                self.assertNotEqual(feedback["support_language"], summary["language"])
+                self.assertEqual(feedback["support_language"], summary["language"])
                 public_evidence_ids = {
                     f"{evaluation_id}-{span_id}"
                     for evaluation_id, quotes in span_ids.items()
@@ -470,12 +470,12 @@ class ResourceTests(unittest.TestCase):
                     self.assertLessEqual(set(row["verified_evidence_ids"]), public_evidence_ids)
 
     def test_spans_are_exact_unique_and_unicode_safe(self):
-        self.assertEqual(literal_span("✉️ ça va, ça va", "ça va", 2), (10, 15))
+        self.assertEqual(literal_span("✉️ alpha beta, beta", "beta", 2), (15, 19))
         self.assertEqual(literal_span("aaaa", "aa", 2), (2, 4))
         for raw, quote, occurrence in [
-            ("Ça va", "ça va", None),
-            ("é", "e\N{COMBINING ACUTE ACCENT}", None),
-            ("ça va, ça va", "ça va", None),
+            ("Alpha", "alpha", None),
+            ("e\N{COMBINING ACUTE ACCENT}", "é", None),
+            ("beta beta", "beta", None),
             ("text", "t", 3),
             (" ", " ", 1),
         ]:

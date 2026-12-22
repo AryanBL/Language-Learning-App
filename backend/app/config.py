@@ -139,8 +139,27 @@ class Settings(BaseSettings):
 
     reading_diagnostic_v2_enabled: bool = False
     reading_diagnostic_v3_enabled: bool = False
-    reading_timed_skill: Literal["2.0.0", "2.1.0"] = "2.0.0"
+    reading_timed_skill: Literal["2.0.0", "2.1.0", "2.2.0"] = "2.0.0"
     reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
+
+    reading_report_provider: OptionalProvider = "openrouter"
+    reading_report_model: str = "nvidia/nemotron-3.5-super-vl:free"
+    reading_report_credential_alias: str = ""
+    reading_report_temperature: OptionalFloat = None
+    reading_report_top_p: OptionalFloat = None
+    reading_report_top_k: OptionalTopK = None
+    reading_report_frequency_penalty: OptionalFloat = None
+    reading_report_presence_penalty: OptionalFloat = None
+    reading_report_thinking: OptionalBool = None
+    reading_report_reasoning_effort: str = ""
+    reading_report_thinking_budget: OptionalInt = None
+    reading_report_max_completion_tokens: OptionalInt = 4096
+    reading_report_timeout_seconds: OptionalSeconds = 120
+    reading_report_deadline_seconds: OptionalSeconds = None
+    reading_report_output_mode: OptionalOutputMode = "strict_json_schema"
+    reading_report_request_parameters: RequestParameters = Field(
+        default_factory=dict, repr=False
+    )
 
     reading_generation_provider: OptionalProvider = None
     reading_generation_model: str = ""

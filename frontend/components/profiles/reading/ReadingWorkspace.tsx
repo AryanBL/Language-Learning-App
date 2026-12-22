@@ -20,6 +20,7 @@ type Unit = {
   passage_id: string;
   task_id?: string;
   family: string;
+  difficulty?: "FOUNDATION" | "CORE" | "STRETCH";
   prompt: string;
   response: {
     options?: Option[];
@@ -29,6 +30,7 @@ type Unit = {
   };
 };
 export type TimedSession = {
+  max_stages?: number;
   stage: number;
   delivery_id: string;
   server_now: string;
@@ -43,6 +45,7 @@ export type TimedSession = {
     language: Language;
     passages: {
       id: string;
+      target_band?: string;
       title: string;
       paragraphs: { id: string; text: string }[];
     }[];
@@ -72,14 +75,14 @@ export function ReadingReady({
         {t("Your reading assessment is ready", "آزمون خواندن شما آماده است")}
       </h4>
       <strong>
-        {reading.passage_count} {t("passages", "متن")} ·{" "}
+        {reading.passage_count} {t(reading.passage_count === 1 ? "passage" : "passages", "متن")} ·{" "}
         {reading.question_count} {t("questions", "پرسش")} ·{" "}
         {(reading.duration_seconds ?? 0) / 60} {t("minutes", "دقیقه")}
       </strong>
       <p>
         {t(
-          "Read both passages. Use Previous, Next or the question numbers to move freely. You can skip, flag and change answers before submitting.",
-          "هر دو متن را بخوانید. با قبلی، بعدی یا شمارهٔ پرسش‌ها جابه‌جا شوید. تا پیش از ثبت می‌توانید پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
+          "Read each passage. Use Previous, Next or the question numbers to move freely. You can skip, flag and change answers before submitting.",
+          "هر متن را بخوانید. با قبلی، بعدی یا شمارهٔ پرسش‌ها جابه‌جا شوید. تا پیش از ثبت می‌توانید پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
         )}
       </p>
       <p>
@@ -183,7 +186,6 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
     ? units.filter((u) => u.task_id === group.id)
     : [active];
   const t = local(locale);
-  const fr = language === "fr";
   const unanswered = units.filter((u) => !answers[u.id]?.trim()).length;
   const locked =
     seconds === 0 || status === "locked" || closing || status === "conflict";
@@ -280,15 +282,13 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
         onFocus={() => setIndex(number - 1)}
       >
         <legend>
-          {number}.{" "}
+          {number}.{" "}{u.difficulty && <small>{u.difficulty} · </small>}
           {u.family === "TABLE_COMPLETION" ? u.prompt.split("|").at(-1) : u.prompt}
         </legend>
         {r.expression && <q>{r.expression.text}</q>}
         {r.max_words ? (
           <label>
-            {fr
-              ? `Réponse tirée du texte · ${r.max_words} mots maximum`
-              : `From the passage · up to ${r.max_words} words`}
+            From the passage · up to {r.max_words} words
             <input
               type="text"
               maxLength={300}
@@ -318,28 +318,26 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 className="secondary"
                 onClick={() => update(u.id, "", true)}
               >
-                {fr ? "Effacer" : "Clear answer"}
+                Clear answer
               </button>
             )}
           </div>
         ) : (
           <label>
             {r.paragraph_id
-              ? (fr ? "Paragraphe " : "Paragraph ") +
+              ? "Paragraph " +
                 String.fromCharCode(
                   65 +
                     passage.paragraphs.findIndex(
                       (p) => p.id === r.paragraph_id,
                     ),
                 )
-              : fr
-                ? "Réponse"
-                : "Answer"}
+              : "Answer"}
             <select
               value={value}
               onChange={(e) => update(u.id, e.target.value, true)}
             >
-              <option value="">{fr ? "Choisir" : "Select"}</option>
+              <option value="">Select</option>
               {group?.options.map((o) => (
                 <option
                   key={o.id}
@@ -357,9 +355,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
         )}
         {over && (
           <span role="alert">
-            {fr
-              ? "Limite dépassée : aucun point."
-              : "Over the word limit: no credit."}
+            Over the word limit: no credit.
           </span>
         )}
       </fieldset>
@@ -424,7 +420,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
             id={`reading-passage-${n}`}
             aria-label={p.title}
           >
-            <h3>{p.title}</h3>
+            <h3>{p.title}{p.target_band && <small> · <bdi>{p.target_band}</bdi></small>}</h3>
             {p.paragraphs.map((para, i) => (
               <p key={para.id}>
                 <strong>{String.fromCharCode(65 + i)} </strong>
@@ -442,12 +438,8 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
               {!!group.options.length && (
                 <p>
                   {group.reuse_headings
-                    ? fr
-                      ? "Réutilisation possible."
-                      : "Options may be reused."
-                    : fr
-                      ? "Une seule utilisation par option."
-                      : "Use each option only once."}
+                    ? "Options may be reused."
+                    : "Use each option only once."}
                 </p>
               )}
             </>
@@ -487,15 +479,15 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 return (
                   <label key={u.id}>
                     {before}
-                    <span>({number})</span>{" "}
+                    <span>({number})</span>{u.difficulty && <small> {u.difficulty}</small>}{" "}
                     <input type="text" data-number={number} maxLength={300}
                       disabled={locked} value={value} spellCheck={false} autoComplete="off"
                       onFocus={() => setIndex(number - 1)}
                       onChange={e => update(u.id, e.target.value, false)}
                       aria-invalid={over} />
                     {after}{" "}
-                    <small>{fr ? `${limit} mots maximum` : `${limit} words maximum`}</small>{" "}
-                    {over && <span role="alert">{fr ? "Limite dépassée." : "Over the word limit."}</span>}
+                    <small>{limit} words maximum</small>{" "}
+                    {over && <span role="alert">Over the word limit.</span>}
                   </label>
                 );
               })}

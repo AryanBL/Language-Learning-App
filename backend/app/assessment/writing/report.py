@@ -210,9 +210,7 @@ def feedback(skill, attempt, decision, approved, language):
         strength = {
             "competency_id": evidence["competency_id"],
             "verified_evidence_ids": [eid],
-            "text": "The reader can identify a useful detail."
-            if language == "en"
-            else "Le lecteur peut repérer un détail utile.",
+            "text": "The reader can identify a useful detail.",
         }
         return {**identity, "strengths": [strength], "priorities": [], "limitations": []}
 

@@ -32,33 +32,8 @@ SCENARIOS = {
             "deciding how to organize the group",
         ),
     ],
-    "fr": [
-        (
-            "Un changement d’horaire",
-            "Tu aides à organiser un échange de livres. L’horaire change.",
-            "la personne qui organise l’échange",
-            "communiquer le nouveau programme",
-        ),
-        (
-            "La cour",
-            "Une cour peut servir d’espace calme ou accueillir des activités de groupe.",
-            "le groupe du quartier",
-            "expliquer un choix pour la cour",
-        ),
-        (
-            "Un atelier de réparation",
-            "Un groupe du quartier prépare un atelier de réparation.",
-            "la personne qui prépare l’atelier",
-            "faciliter la participation à l’atelier",
-        ),
-        (
-            "Un jardin partagé",
-            "Le groupe d’un jardin partagé hésite entre deux horaires.",
-            "le groupe du jardin",
-            "choisir une façon d’organiser le groupe",
-        ),
-    ],
 }
+
 MOVES = {
     "en": [
         ["Give two useful details.", "Say what you want the reader to know or do."],
@@ -79,27 +54,6 @@ MOVES = {
             "Develop a recommendation that preserves important distinctions between the options.",
             "Address a nuanced objection and qualify your recommendation "
             "where the reader’s priorities differ.",
-        ],
-    ],
-    "fr": [
-        ["Donne deux détails utiles.", "Dis ce que le lecteur doit savoir ou faire."],
-        ["Explique ce que tu proposes et pourquoi.", "Ajoute des détails utiles au lecteur."],
-        [
-            "Explique la situation et indique ta préférence.",
-            "Justifie ta proposition par une raison et un exemple.",
-        ],
-        [
-            "Compare deux approches possibles et leurs compromis.",
-            "Recommande une approche et explique comment limiter un inconvénient.",
-        ],
-        [
-            "Formule une recommandation qui concilie les besoins des lecteurs.",
-            "Réponds à une objection et précise quand ta proposition devrait changer.",
-        ],
-        [
-            "Formule une recommandation qui préserve les distinctions entre les options.",
-            "Réponds à une objection nuancée et adapte ta recommandation "
-            "aux priorités des lecteurs.",
         ],
     ],
 }
@@ -136,28 +90,14 @@ def seed(db, skill, config):
                         continue
                     ideas = MOVES[language][BANDS.index(blueprint["target_level"])]
                     command = (
-                        {
-                            "en": "Write a message for",
-                            "fr": "Écris un message pour",
-                        }
+                        "Write a message for"
                         if mode == "interaction"
-                        else {
-                            "en": "Write a short piece for",
-                            "fr": "Écris un court texte pour",
-                        }
-                    )[language]
+                        else "Write a short piece for"
+                    )
                     instructions = [f"{command} {audience}.", *ideas]
                     if key == "screening":
-                        instructions += [
-                            "Optional: suggest a different plan."
-                            if language == "en"
-                            else "Facultatif : propose un autre projet."
-                        ]
-                    fictional = (
-                        "You can invent details."
-                        if language == "en"
-                        else "Tu peux inventer les détails."
-                    )
+                        instructions += ["Optional: suggest a different plan."]
+                    fictional = "You can invent details."
                     goals = dict.fromkeys(blueprint["mandatory_competencies"], "mandatory")
                     if key == "A1" and "W06" in skill.families[family]["competencies"]:
                         goals["W06"] = "supporting"
@@ -261,11 +201,7 @@ def rate(skill, ids, private, text, skipped, *, fixture=False):
     anchors = {"span_ids": ["s1"] if first else [], "requirement_ids": []}
     dimensions = []
     competencies = []
-    details = (
-        "The sample includes relevant details."
-        if private["language"] == "en"
-        else "Le texte contient des détails pertinents."
-    )
+    details = "The sample includes relevant details."
     opportunities = {row["competency_id"] for row in private["opportunities"]}
     for cid in sorted(opportunities):
         competencies.append(

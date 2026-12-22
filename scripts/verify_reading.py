@@ -19,7 +19,7 @@ def verify(language, automatic=False):
     with psycopg.connect(get_settings().dsn, row_factory=dict_row) as db:
         db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         snapshot = inventory._snapshot(language)
-        if snapshot.obj["snapshot_version"] != 2:
+        if snapshot.obj["snapshot_version"] not in (2, 3):
             raise SystemExit("Timed reading is not active.")
         for band in configuration.BLUEPRINT_IDS:
             rows = db.execute(
@@ -94,7 +94,7 @@ def verify(language, automatic=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("language", choices=["en", "fr"])
+    parser.add_argument("language", choices=["en"])
     parser.add_argument(
         "--automatic", action="store_true", help="Require live unassisted generation and review"
     )

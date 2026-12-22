@@ -1,4 +1,3 @@
-# Synthetic illustrative fixtures. These are not human-rated calibration data.
 synthetic: true
 accepted:
   schema_version: 1.0.0
@@ -25,36 +24,36 @@ accepted:
     privacy_integrity: pass
   observed_level: A1
   observed_competencies:
-    - W01
-    - W02
-    - W07
-    - W09
-    - W10
+  - W01
+  - W02
+  - W07
+  - W09
+  - W10
   findings: []
 draft_for_revision:
   schema_version: 1.0.0
   public:
     schema_version: 1.0.0
-    task_id: a2-fr
+    task_id: a2-en
     revision_id: r1
-    language: fr
-    title: Changer un rendez-vous
-    scenario: Tu avais prévu de voir une amie demain. Tu dois changer le rendez-vous. Tu peux inventer les détails.
-    audience: Un destinataire de votre choix
-    purpose: Trouver un nouveau moment
+    language: en
+    title: Changing a plan
+    scenario: You planned to see a friend tomorrow. You need to change the meeting. You can invent the details.
+    audience: A recipient of your choice
+    purpose: Find a new time
     instructions:
-      - Explique simplement pourquoi tu ne peux pas venir.
-      - Propose un autre jour et une autre heure.
-      - Demande à quelqu’un de confirmer.
+    - Explain briefly why you cannot come.
+    - Suggest another day and another time.
+    - Ask someone to confirm.
     materials: []
     response_length_guidance:
       min_words: 35
       max_words: 75
   private_metadata:
     schema_version: 1.0.0
-    task_id: a2-fr
+    task_id: a2-en
     revision_id: r1
-    language: fr
+    language: en
     target_level: A2
     skill_version: 1.0.0
     blueprint_id: writing-a2
@@ -66,69 +65,68 @@ draft_for_revision:
     family_id: personal_correspondence
     intended_use: targeted
     requirements:
-      - id: move-1
-        kind: required
-        action: Explique simplement pourquoi tu ne peux pas venir.
-      - id: move-2
-        kind: required
-        action: Propose un autre jour et une autre heure.
-      - id: move-3
-        kind: required
-        action: Demande à quelqu’un de confirmer.
+    - id: move-1
+      kind: required
+      action: Explain briefly why you cannot come.
+    - id: move-2
+      kind: required
+      action: Suggest another day and another time.
+    - id: move-3
+      kind: required
+      action: Ask someone to confirm.
     opportunities:
-      - competency_id: W01
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Réalise les actions demandées avec des détails utiles.
-      - competency_id: W02
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
-      - competency_id: W06
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-        expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
-      - competency_id: W07
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
-      - competency_id: W09
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
-      - competency_id: W10
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Maîtrise les formes employées dans les actions demandées.
-      - competency_id: W12
-        priority: supporting
-        requirement_ids:
-          - move-3
-        expected_evidence: Utilise une convention d’échange adaptée à la relation.
-    expected_response: Un bref message relie la raison du changement et la nouvelle proposition, avec une demande compréhensible.
-    difficulty_justification: La coordination d'un rendez-vous demande des liens simples entre des éléments familiers
-      et une question adaptée à une proche.
+    - competency_id: W01
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Completes the requested moves with useful details.
+    - competency_id: W02
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Makes the purpose and practical next steps clear to the reader.
+    - competency_id: W06
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      expected_evidence: Clarifies links through referencing or connectors.
+    - competency_id: W07
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses vocabulary suited to the distinctions needed.
+    - competency_id: W09
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses structures suited to the actions to be completed.
+    - competency_id: W10
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Controls the forms used in the requested actions.
+    - competency_id: W12
+      priority: supporting
+      requirement_ids:
+      - move-3
+      expected_evidence: Uses an exchange convention suited to the relationship.
+    expected_response: A brief message links the reason for the change and the new proposal with a clear request.
+    difficulty_justification: Coordinating a meeting calls for simple links between familiar details and a question suited to a close friend.
     risk_notes: []
 revision_required:
   schema_version: 1.0.0
-  task_id: a2-fr
+  task_id: a2-en
   revision_id: r1
   review_id: revise
   decision: revision_required
@@ -152,21 +150,21 @@ revision_required:
   observed_level: null
   observed_competencies: []
   findings:
-    - id: audience
-      check: clarity
-      public_path: /audience
-      severity: major
-      explanation: The public audience is inconsistent with the scenario naming a friend.
-      recommended_correction: Specify the friend as the recipient throughout.
-    - id: recipient
-      check: ambiguity
-      public_path: /instructions/2
-      severity: major
-      explanation: The last move leaves the respondent unspecified.
-      recommended_correction: Ask whether the new time works for the friend.
+  - id: audience
+    check: clarity
+    public_path: /audience
+    severity: major
+    explanation: The public audience is inconsistent with the scenario naming a friend.
+    recommended_correction: Specify the friend as the recipient throughout.
+  - id: recipient
+    check: ambiguity
+    public_path: /instructions/2
+    severity: major
+    explanation: The last move leaves the respondent unspecified.
+    recommended_correction: Ask whether the new time works for the friend.
 refinement:
   schema_version: 1.0.0
-  task_id: a2-fr
+  task_id: a2-en
   previous_revision_id: r1
   new_revision_id: r2
   review_id: revise
@@ -175,26 +173,26 @@ refinement:
     schema_version: 1.0.0
     public:
       schema_version: 1.0.0
-      task_id: a2-fr
+      task_id: a2-en
       revision_id: r2
-      language: fr
-      title: Changer un rendez-vous
-      scenario: Tu avais prévu de voir une amie demain. Tu dois changer le rendez-vous. Tu peux inventer les détails.
-      audience: Une amie
-      purpose: Trouver un nouveau moment
+      language: en
+      title: Changing a plan
+      scenario: You planned to see a friend tomorrow. You need to change the meeting. You can invent the details.
+      audience: A friend
+      purpose: Find a new time
       instructions:
-        - Explique simplement pourquoi tu ne peux pas venir.
-        - Propose un autre jour et une autre heure.
-        - Demande si cela convient à ton amie.
+      - Explain briefly why you cannot come.
+      - Suggest another day and another time.
+      - Ask whether that works for your friend.
       materials: []
       response_length_guidance:
         min_words: 35
         max_words: 75
     private_metadata:
       schema_version: 1.0.0
-      task_id: a2-fr
+      task_id: a2-en
       revision_id: r2
-      language: fr
+      language: en
       target_level: A2
       skill_version: 1.0.0
       blueprint_id: writing-a2
@@ -206,76 +204,75 @@ refinement:
       family_id: personal_correspondence
       intended_use: targeted
       requirements:
-        - id: move-1
-          kind: required
-          action: Explique simplement pourquoi tu ne peux pas venir.
-        - id: move-2
-          kind: required
-          action: Propose un autre jour et une autre heure.
-        - id: move-3
-          kind: required
-          action: Demande si cela convient à ton amie.
+      - id: move-1
+        kind: required
+        action: Explain briefly why you cannot come.
+      - id: move-2
+        kind: required
+        action: Suggest another day and another time.
+      - id: move-3
+        kind: required
+        action: Ask whether that works for your friend.
       opportunities:
-        - competency_id: W01
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-            - move-3
-          expected_evidence: Réalise les actions demandées avec des détails utiles.
-        - competency_id: W02
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-            - move-3
-          expected_evidence: Rend le but et les suites pratiques clairs pour le destinataire.
-        - competency_id: W06
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-          expected_evidence: Clarifie les liens par des reprises ou des connecteurs.
-        - competency_id: W07
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-            - move-3
-          expected_evidence: Utilise un vocabulaire adapté aux distinctions nécessaires.
-        - competency_id: W09
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-            - move-3
-          expected_evidence: Utilise des constructions adaptées aux actions à réaliser.
-        - competency_id: W10
-          priority: mandatory
-          requirement_ids:
-            - move-1
-            - move-2
-            - move-3
-          expected_evidence: Maîtrise les formes employées dans les actions demandées.
-        - competency_id: W12
-          priority: supporting
-          requirement_ids:
-            - move-3
-          expected_evidence: Utilise une convention d’échange adaptée à la relation.
-      expected_response: Un bref message relie la raison du changement et la nouvelle proposition, avec une demande compréhensible.
-      difficulty_justification: La coordination d'un rendez-vous demande des liens simples entre des éléments familiers
-        et une question adaptée à une proche.
+      - competency_id: W01
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        - move-3
+        expected_evidence: Completes the requested moves with useful details.
+      - competency_id: W02
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        - move-3
+        expected_evidence: Makes the purpose and practical next steps clear to the reader.
+      - competency_id: W06
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        expected_evidence: Clarifies links through referencing or connectors.
+      - competency_id: W07
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        - move-3
+        expected_evidence: Uses vocabulary suited to the distinctions needed.
+      - competency_id: W09
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        - move-3
+        expected_evidence: Uses structures suited to the actions to be completed.
+      - competency_id: W10
+        priority: mandatory
+        requirement_ids:
+        - move-1
+        - move-2
+        - move-3
+        expected_evidence: Controls the forms used in the requested actions.
+      - competency_id: W12
+        priority: supporting
+        requirement_ids:
+        - move-3
+        expected_evidence: Uses an exchange convention suited to the relationship.
+      expected_response: A brief message links the reason for the change and the new proposal with a clear request.
+      difficulty_justification: Coordinating a meeting calls for simple links between familiar details and a question suited to a close friend.
       risk_notes: []
   changes:
-    - finding_id: audience
-      outcome: addressed
-      explanation: Specify the friend as the recipient throughout.
-    - finding_id: recipient
-      outcome: addressed
-      explanation: Ask whether the new time works for the friend.
+  - finding_id: audience
+    outcome: addressed
+    explanation: Specify the friend as the recipient throughout.
+  - finding_id: recipient
+    outcome: addressed
+    explanation: Ask whether the new time works for the friend.
 revision_re_review:
   schema_version: 1.0.0
-  task_id: a2-fr
+  task_id: a2-en
   revision_id: r2
   review_id: fresh-review
   decision: accepted
@@ -298,13 +295,13 @@ revision_re_review:
     privacy_integrity: pass
   observed_level: A2
   observed_competencies:
-    - W01
-    - W02
-    - W06
-    - W07
-    - W09
-    - W10
-    - W12
+  - W01
+  - W02
+  - W06
+  - W07
+  - W09
+  - W10
+  - W12
   findings: []
 bad_candidate:
   schema_version: 1.0.0
@@ -318,8 +315,8 @@ bad_candidate:
     audience: The council and community groups reading its public briefing
     purpose: Recommend an allocation rule both audiences can interpret accurately
     instructions:
-      - List sources of income, including names and amounts.
-      - Calculate the expected annual tax.
+    - List sources of income, including names and amounts.
+    - Calculate the expected annual tax.
     materials: []
     response_length_guidance:
       min_words: 200
@@ -340,97 +337,95 @@ bad_candidate:
     family_id: argument
     intended_use: targeted
     requirements:
-      - id: move-1
-        kind: required
-        action: Distinguish predictable access from an entitlement to scarce time.
-      - id: move-2
-        kind: required
-        action: Develop a proposal and qualify its trade-offs for different users.
-      - id: move-3
-        kind: required
-        action: Address a plausible misreading and define what would justify revising the trial.
+    - id: move-1
+      kind: required
+      action: Distinguish predictable access from an entitlement to scarce time.
+    - id: move-2
+      kind: required
+      action: Develop a proposal and qualify its trade-offs for different users.
+    - id: move-3
+      kind: required
+      action: Address a plausible misreading and define what would justify revising the trial.
     opportunities:
-      - competency_id: W01
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Addresses the specified moves with usable details.
-      - competency_id: W02
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Makes the purpose and practical implication clear to the reader.
-      - competency_id: W03
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Expands a point with relevant support or qualifications.
-      - competency_id: W04
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Arranges points in a clear progression for the genre.
-      - competency_id: W05
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Makes logical relationships between points recoverable.
-      - competency_id: W06
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Uses references and links that clarify relationships.
-      - competency_id: W07
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Uses vocabulary suited to the distinctions the moves require.
-      - competency_id: W08
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Chooses words whose meanings fit the context.
-      - competency_id: W09
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Uses patterns that express useful distinctions for the moves.
-      - competency_id: W10
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Controls the forms used for the moves.
-      - competency_id: W11
-        priority: mandatory
-        requirement_ids:
-          - move-1
-          - move-2
-          - move-3
-        expected_evidence: Uses a tone appropriate to the named reader.
-    expected_response: A public briefing anticipates plausible interpretations, articulates a nuanced rule and criteria
-      for revision, and remains clear for readers with differing interests.
-    difficulty_justification: The prompt makes subtle scope distinctions and public register consequential. The simple
-      facts leave room to explain competing notions of access and reliability.
+    - competency_id: W01
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Addresses the specified moves with usable details.
+    - competency_id: W02
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Makes the purpose and practical implication clear to the reader.
+    - competency_id: W03
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Expands a point with relevant support or qualifications.
+    - competency_id: W04
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Arranges points in a clear progression for the genre.
+    - competency_id: W05
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Makes logical relationships between points recoverable.
+    - competency_id: W06
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses references and links that clarify relationships.
+    - competency_id: W07
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses vocabulary suited to the distinctions the moves require.
+    - competency_id: W08
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Chooses words whose meanings fit the context.
+    - competency_id: W09
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses patterns that express useful distinctions for the moves.
+    - competency_id: W10
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Controls the forms used for the moves.
+    - competency_id: W11
+      priority: mandatory
+      requirement_ids:
+      - move-1
+      - move-2
+      - move-3
+      expected_evidence: Uses a tone appropriate to the named reader.
+    expected_response: A public briefing anticipates plausible interpretations, articulates a nuanced rule and criteria for revision, and remains clear for readers with differing interests.
+    difficulty_justification: The prompt makes subtle scope distinctions and public register consequential. The simple facts leave room to explain competing notions of access and reliability.
     risk_notes: []
 rejected:
   schema_version: 1.0.0
@@ -458,27 +453,27 @@ rejected:
   observed_level: null
   observed_competencies: []
   findings:
-    - id: disclosure
-      check: privacy_integrity
-      public_path: /scenario
-      severity: blocking
-      explanation: The central premise demands real financial data.
-      recommended_correction: Replace the premise with fictional public constraints.
-    - id: calculation
-      check: other_skill_load
-      public_path: /instructions/1
-      severity: blocking
-      explanation: Tax calculation controls success.
-      recommended_correction: Use explicit nonnumeric competing constraints.
-    - id: demand
-      check: difficulty
-      public_path: /instructions
-      severity: major
-      explanation: Listing and calculating fail to elicit nuanced justification.
-      recommended_correction: Replace with a layered communicative purpose.
-    - id: construct
-      check: blueprint
-      public_path: ''
-      severity: major
-      explanation: The draft does not sample the selected argument construct.
-      recommended_correction: Replace the task under the argument blueprint.
+  - id: disclosure
+    check: privacy_integrity
+    public_path: /scenario
+    severity: blocking
+    explanation: The central premise demands real financial data.
+    recommended_correction: Replace the premise with fictional public constraints.
+  - id: calculation
+    check: other_skill_load
+    public_path: /instructions/1
+    severity: blocking
+    explanation: Tax calculation controls success.
+    recommended_correction: Use explicit nonnumeric competing constraints.
+  - id: demand
+    check: difficulty
+    public_path: /instructions
+    severity: major
+    explanation: Listing and calculating fail to elicit nuanced justification.
+    recommended_correction: Replace with a layered communicative purpose.
+  - id: construct
+    check: blueprint
+    public_path: ''
+    severity: major
+    explanation: The draft does not sample the selected argument construct.
+    recommended_correction: Replace the task under the argument blueprint.

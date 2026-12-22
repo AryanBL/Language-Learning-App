@@ -101,6 +101,9 @@ class ExtractiveResponse(Contract):
 
 
 class Unit(Contract):
+    difficulty: Literal["FOUNDATION", "CORE", "STRETCH"] | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
     task_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
     id: Id
     passage_id: Id
@@ -175,7 +178,7 @@ class PublicModule(Contract):
     target_band: Band | None
     blueprint_id: Id
     blueprint_version: str
-    passages: list[Passage]
+    passages: list[Passage] = Field(min_length=1, max_length=2)
     scoring_units: list[ScoringUnit]
     groups: list[HeadingGroup]
 
@@ -209,7 +212,7 @@ class Candidate(Contract):
     candidate_id: Id
     skill_version: str
     contract_id: Literal["reading-module-candidate"]
-    contract_version: Literal["1.0.0", "2.0.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0"]
     public: PublicModule
     private_answers: list[PrivateAnswer]
     generation: GenerationMetadata
@@ -258,7 +261,7 @@ class ReviewQuality(Contract):
 
 class Review(Contract):
     contract_id: Literal["reading-module-review"]
-    contract_version: Literal["1.0.0", "2.0.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0"]
     units: list[ReviewedUnit]
     quality: ReviewQuality
     findings: list[ReviewFinding]
@@ -341,7 +344,28 @@ class ReadingResult(Contract):
     fixture: bool
 
 
-class ReadingView(Contract):
+class Resource(Contract):
+    title: Text
+    url: Text
+    practice: Text
+
+
+class Feedback(Contract):
+    summary: Text
+    strengths: list[Text] = Field(max_length=5)
+    next_steps: list[Text] = Field(min_length=1, max_length=5)
+    resources: list[Resource] = Field(max_length=3)
+
+
+class ReportView(Contract):
+    report_status: Literal["pending", "ready", "failed"] | None = None
+    report: Feedback | None = None
+    report_error: str | None = None
+
+
+class ReadingView(ReportView):
+    waiting_for_content: bool = False
+    max_stages: int = 4
     version: int = 2
     question_count: int = 0
     passage_count: int = 0

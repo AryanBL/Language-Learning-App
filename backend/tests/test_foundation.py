@@ -19,18 +19,15 @@ PLAN = dict(
 )
 
 
-@pytest.mark.parametrize("support", ["en", "fr"])
-def test_workspace(site, database, support):
+def test_workspace(site, database):
     client, sent = site
     assert client.get("/api/profiles").status_code == 401
     owner = signin(client, sent)
-    ids = []
-    for language in ["en", "fr"]:
-        payload = dict(learning_language=language, support_language=support, preferences=PLAN)
-        res = client.post("/api/profiles", json=payload)
-        assert res.status_code == 201, res.text
-        ids.append(res.json()["id"])
-        assert client.post("/api/profiles", json=payload).status_code == 409
+    payload = dict(learning_language="en", support_language="en", preferences=PLAN)
+    res = client.post("/api/profiles", json=payload)
+    assert res.status_code == 201, res.text
+    ids = [res.json()["id"]]
+    assert client.post("/api/profiles", json=payload).status_code == 409
     for invalid in ["fa", "de", "it", "xx"]:
         for field in ("learning_language", "support_language"):
             assert client.post("/api/profiles", json={**payload, field: invalid}).status_code == 422
@@ -88,7 +85,7 @@ def test_upgrade(database):
                VALUES (%s,%s,%s,now()+interval '1 hour')""",
             (uuid4(), owner, hash_token(session_token)),
         )
-        for pid, learn, support in [(valid, "fr", "en"), (archived, "en", "fa")]:
+        for pid, learn, support in [(valid, "en", "en"), (archived, "de", "fa")]:
             db.execute(
                 "INSERT INTO "
                 "language_profiles(id,owner_id,learning_language,support_language) "

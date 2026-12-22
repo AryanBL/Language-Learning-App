@@ -17,7 +17,7 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <h1>{t("What should you practice next?", "امروز چی تمرین کنیم؟")}</h1>
-        <p>{t("Find your level in English or French. Get a CEFR estimate for reading, writing and listening, then build a daily plan around the skills you need most.", "ببین توی خوندن، نوشتن و شنیدن به انگلیسی یا فرانسوی در چه سطحی هستی. بعد با توجه به سطح تقریبی‌ات در CEFR، برای هر روزت برنامه بچین.")}</p>
+        <p>{t("Find your level in English. Get a CEFR estimate for reading, writing and listening, then build a daily plan around the skills you need most.", "ببین توی خوندن، نوشتن و شنیدن به انگلیسی در چه سطحی هستی. بعد با توجه به سطح تقریبی‌ات در CEFR، برای هر روزت برنامه بچین.")}</p>
         <div className="actions">
           <Link className="button" href="/register">{t("Start your assessment", "شروع تعیین سطح")} <ArrowRight size={17} className="direction-arrow" /></Link>
           <a className="text-action" href="#sample-question">{t("Try a question", "یه سؤال امتحان کن")} <ArrowDown size={16}/></a>

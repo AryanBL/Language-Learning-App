@@ -7,7 +7,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 class Language(StrEnum):
     EN = "en"
-    FR = "fr"
 
 
 class InterfaceLanguage(StrEnum):

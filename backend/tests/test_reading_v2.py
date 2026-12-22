@@ -312,8 +312,9 @@ def test_enumerated_routing_paths():
     assert {status for _, status in completed} == {"supported", "below_a1", "inconclusive"}
 
 
-@pytest.mark.parametrize("language,blueprint", product(("en", "fr"), (*BANDS, "screening")))
-def test_all_language_band_contracts(language, blueprint):
+@pytest.mark.parametrize("blueprint", (*BANDS, "screening"))
+def test_all_language_band_contracts(blueprint):
+    language = "en"
     ctx = load_reading_skill("generate", language, blueprint, VERSION)
     candidate = synthetic(ctx)
     validate_candidate(candidate, ctx)
@@ -323,7 +324,7 @@ def test_all_language_band_contracts(language, blueprint):
 
 
 @pytest.mark.parametrize(
-    "example,language,blueprint", [("b1-en", "en", "B1"), ("a2-fr", "fr", "A2")]
+    "example,language,blueprint", [("b1-en", "en", "B1")]
 )
 def test_skill_examples_and_review(example, language, blueprint):
     candidate = authored(example)
@@ -418,7 +419,7 @@ def test_validation_rejects_bad_candidates(change, code):
     candidate = authored("b1-en")
     unit = candidate.public.scoring_units[0]
     if change == "language":
-        candidate.public.language = "fr"
+        candidate.public.language = "es"
     elif change == "band":
         candidate.public.target_band = "A2"
     elif change == "count":
@@ -456,7 +457,7 @@ def test_validation_rejects_bad_candidates(change, code):
     ],
 )
 def test_blind_review_rejects(defect):
-    candidate = authored("a2-fr")
+    candidate = authored("b1-en")
     value = blind_result(candidate)
     if defect == "answer":
         value["units"][0]["answer"] = "wrong"
@@ -512,11 +513,12 @@ def reading_site(site, database, monkeypatch):
 
 
 def make_profile(client, language="en"):
+    assert language == "en"
     return client.post(
         "/api/profiles",
         json={
-            "learning_language": language,
-            "support_language": "en" if language == "fr" else "fr",
+            "learning_language": "en",
+            "support_language": "en",
         },
     ).json()["id"]
 
@@ -875,9 +877,6 @@ def test_exposure_archive_authorization_and_recovery(reading_site, database):
         assert client.post(f"/api/attempts/{attempt}/reading/archive", json={}).status_code == 200
         retake = start(client, profile)
         assert assign(client, retake, 1).status_code == 503
-        french = make_profile(client, "fr")
-        stock(db, "fr", "screening", 69, semantic=SharedCluster())
-        assert assign(client, start(client, french), 1).status_code == 200
         client.post("/api/auth/logout", json={})
         signin(client, mail, email="different@example.org")
         other = start(client, make_profile(client))
@@ -1131,7 +1130,7 @@ def test_upgrade_preserves_unpinned_v2_history(database, tmp_path, monkeypatch):
         )
         db.execute(
             """INSERT INTO language_profiles(id,owner_id,learning_language,support_language)
-               VALUES (%s,%s,'en','fr')""",
+               VALUES (%s,%s,'en','en')""",
             (profile, account),
         )
 
@@ -1139,7 +1138,7 @@ def test_upgrade_preserves_unpinned_v2_history(database, tmp_path, monkeypatch):
             db.execute(
                 """INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
                    support_language,rubric_version,state)
-                   VALUES (%s,%s,%s,'reading','en','fr',%s,'generating')""",
+                   VALUES (%s,%s,%s,'reading','en','en',%s,'generating')""",
                 (id_, profile, uuid4(), RUBRIC),
             )
 
@@ -1254,13 +1253,13 @@ def test_upgrade_preserves_legacy_attempts(database, tmp_path):
         )
         db.execute(
             """INSERT INTO language_profiles(id,owner_id,learning_language,support_language)
-                      VALUES (%s,%s,'en','fr')""",
+                      VALUES (%s,%s,'en','en')""",
             (profile, account),
         )
         db.execute(
             """INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
                       support_language,rubric_version,state)
-                      VALUES (%s,%s,%s,'reading','en','fr','cefr-1','generating')""",
+                      VALUES (%s,%s,%s,'reading','en','en','cefr-1','generating')""",
             (attempt, profile, uuid4()),
         )
         before = db.execute("SELECT * FROM assessment_attempts WHERE id=%s", (attempt,)).fetchone()

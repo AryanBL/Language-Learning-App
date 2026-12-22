@@ -4,29 +4,10 @@
   unit_id: shed-u2
   blind: {status: answered, answer: d, evidence_quote: the log shows visits spread across all seven days}
   expected: continue
-- id: extractive-agreement
-  example: a2-fr
-  unit_id: sortie-u4
-  blind: {status: answered, answer: "L’ENTRÉE DU PARC", evidence_quote: "devant l’entrée du parc"}
-  expected: continue
 - id: answer-disagreement
   example: b1-en
   unit_id: shed-u2
   blind: {status: answered, answer: a, evidence_quote: the log shows visits spread across all seven days}
-  expected: reject_refine
-- id: verified-not-given
-  example: a2-fr
-  unit_id: salle-u2
-  blind:
-    status: answered
-    answer: NOT_GIVEN
-    searched_paragraph_ids: [salle-p1, salle-p2]
-    support_absent: No paragraph describes green chairs.
-    contradiction_absent: No paragraph gives a different color for the chairs.
-  expected: continue
-- id: invalid-not-given
-  invalid_case: fake-not-given
-  blind: {status: answered, answer: "FALSE", evidence_quote: La salle a huit places.}
   expected: reject_refine
 - id: ambiguity
   invalid_case: ambiguous-mcq
@@ -35,11 +16,6 @@
     alternatives: [a, d]
     evidence_quote: the log shows visits spread across all seven days
   expected_finding: ambiguity
-  expected: reject_refine
-- id: outside-knowledge
-  invalid_case: outside-knowledge
-  blind: {status: unanswerable}
-  expected_finding: external_knowledge
   expected: reject_refine
 - id: cross-item-cue
   invalid_case: answer-in-another-stem

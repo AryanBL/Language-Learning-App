@@ -1,27 +1,46 @@
 # Lingo Current · Diagnostics and personalized practice
 
-Verified learners can complete English or French reading, writing and listening diagnostics, view a provisional CEFR placement, and follow a saved roadmap with daily practice. English and French are available as both learning and support languages. English and Persian interface settings remain independent of the selected pair.
+Verified learners can complete English reading, writing and listening diagnostics, view a provisional CEFR placement, and follow a saved roadmap with daily practice. English is available as both learning and support languages. English and Persian interface settings remain independent of the selected pair.
 
-The Sprint 01 local candidate passed fixture-based verification. The live private release remains blocked on authorized English and French provider checks and representative rubric calibration.
+The Sprint 01 local candidate passed fixture-based verification. The live private release remains blocked on authorized English provider checks and representative rubric calibration.
 
 ## Run locally
 
-Use Python 3.12, Node 22, PostgreSQL 16 and an SMTP inbox. Compose provides PostgreSQL, Mailpit and the API. Copy the settings file and choose a provider before starting the stack.
+Install Docker with Docker Compose v2 and run the commands below from the repository root. Create the root `.env` only if it does not already exist, then configure the text provider and model before starting the app. Python and Node are provided by the containers.
 
 The Compose database listens on host port `6432` by default, avoiding a conflict with local PostgreSQL on `5432`. Set `POSTGRES_HOST_PORT` in `.env` to another free port if needed; the API connects to the database through Compose's internal network and does not use this host port.
 
 ```bash
-cp .env.example .env
-docker compose up -d --build api
-curl --fail --retry 8 --retry-connrefused http://localhost:8000/health/ready
-cd frontend
-npm ci
-npm run dev -- -H 127.0.0.1
+test -f .env || cp .env.example .env
 ```
+
+For live reading diagnostics, set `RUN_LIVE_AI_TESTS=1` in `.env` and configure reading generation, review, refinement and feedback to use your provider. The existing GapGPT configuration uses the `custom` adapter with `https://api.gapgpt.ir/v1`. The worker makes provider calls while stocking passages.
+
+Start the complete app with one command.
+
+```bash
+docker compose up --build
+```
+
+Compose starts all five services automatically. The API applies database migrations at startup. The frontend and reading worker wait for the API readiness check to pass.
+
+| Service | Purpose | Local address |
+| --- | --- | --- |
+| `frontend` | Learner interface | http://localhost:3000 |
+| `api` | Backend and diagnostic endpoints | http://localhost:8000 |
+| `db` | PostgreSQL storage | `localhost:6432` |
+| `mailpit` | Verification email inbox | http://localhost:8025 |
+| `reading-worker` | Generate, review and stock reading passages | Background service |
+
+The reading worker saves accepted passages in the database. If a reading stage needs new content, the page waits and checks every 15 seconds until a passage is available. Set `READING_WAITING_ONLY=0` to also stock passages ahead of demand, or `1` to generate for waiting attempts.
+
+Press Ctrl+C to stop the stack. Database, audio and diagnostic logs persist in Docker volumes. Rebuild with the same startup command after code changes. The first build downloads container images and frontend dependencies.
+
+The frontend server connects to the API at `http://api:8000` inside Docker. Browser requests use `http://localhost:8000` by default.
 
 Open the landing page at http://localhost:3000. Register and open the verification email at http://localhost:8025. Sign in and choose separate interface, learning and support languages, then save study preferences. Start or resume the three-skill diagnostic. Scored evidence becomes available when the diagnostic closes or is archived. Generate a learning roadmap from a completed diagnostic and choose a milestone or its next recommended activity. Saved diagnostics and practice can be reopened after refresh or sign-in. Retry keeps the submitted response. Standalone skill diagnostics are available from the dashboard.
 
-Configure a text provider and model in the root `.env`. Built-in providers use standard endpoints. You can also configure an OpenAI-compatible endpoint and select providers and models independently for Reading V2 generation, review and refinement. [Text provider configuration and migration](docs/llm-provider-configuration.md) · [Reading V2 provider setup](docs/reading-diagnostic-v2.md#stocking-the-bank-and-configuring-text-providers) An unconfigured provider leaves a recoverable failure. Set `OPENAI_AUDIO_MODEL` and `OPENAI_AUDIO_VOICE` for the server-only Realtime speech adapter. Compose persists WAV files in the private `assessment_audio` volume. For a fixture-based local demonstration, set `APP_ENVIRONMENT=development`, `AI_DEFAULT_PROVIDER=fixture` and `AUDIO_PROVIDER=fixture` before starting the API. Fixture mode uses synthetic tasks and audible English and French eSpeak NG recordings. Compose installs eSpeak NG. For a host-run backend, install eSpeak NG or point `FIXTURE_SPEECH_COMMAND` to an existing executable. Every fixture attempt identifies its source. Production settings reject fixture mode. The live provider and the educational accuracy of the estimates still require verification.
+Configure a text provider and model in the root `.env`. Built-in providers use standard endpoints. You can also configure an OpenAI-compatible endpoint and select providers and models independently for Reading V2 generation, review and refinement. [Text provider configuration and migration](docs/llm-provider-configuration.md) · [Reading V2 provider setup](docs/reading-diagnostic-v2.md#stocking-the-bank-and-configuring-text-providers) An unconfigured provider leaves a recoverable failure. Set `OPENAI_AUDIO_MODEL` and `OPENAI_AUDIO_VOICE` for the server-only Realtime speech adapter. Compose persists WAV files in the private `assessment_audio` volume. For a fixture-based local demonstration, set `APP_ENVIRONMENT=development`, `AI_DEFAULT_PROVIDER=fixture` and `AUDIO_PROVIDER=fixture` before starting the API. Fixture mode uses synthetic tasks and audible English eSpeak NG recordings. Compose installs eSpeak NG. For a host-run backend, install eSpeak NG or point `FIXTURE_SPEECH_COMMAND` to an existing executable. Every fixture attempt identifies its source. Production settings reject fixture mode. The live provider and the educational accuracy of the estimates still require verification.
 
 For a host API, start only the db and mailpit services and use the following commands. The container runs the same migration entry point. The browser and API must use the same hostname for cookies. Set `FRONTEND_ORIGIN` to the exact browser origin, and `NEXT_PUBLIC_API_URL` for a different API address. Enable secure cookies under HTTPS. Example Compose database credentials are for local development.
 
@@ -84,7 +103,7 @@ npm run build
 
 For browser verification, build the frontend, provide Chromium and install `puppeteer-core@23.11.1` and `axe-core@4.14.1` in a tooling directory. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` pointing to the installed package and `AXE_SCRIPT` pointing to axe’s `axe.min.js`. Ports 3000 and 8000 must be free. The runner uses a private schema, a synthetic verification mailbox and temporary audio. It exercises both learning languages, English/Persian layout, practice, refresh, re-login and reassessment. For retained screenshots, set `BROWSER_ASSETS` to an output directory. Alternate ports require `BROWSER_API_PORT`, `BROWSER_FRONTEND_PORT` and a matching build-time API URL.
 
-If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose up -d api` from the repository root. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
+If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose logs --tail=100 api db` from the repository root, then restart with `docker compose up --build`. For passage generation problems, check `docker compose logs --tail=100 reading-worker`. If the frontend image build fails while downloading npm packages, check access to the npm registry and retry the startup command. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
 
 The Mailpit inbox is at `http://localhost:8025`. For a host-run backend, Compose publishes SMTP on port `11025`. Set `MAILPIT_SMTP_HOST_PORT` to a free port if it is occupied and use that value for the host API's `SMTP_PORT`. The Compose API reaches Mailpit on its internal port `1025`. If signup saves your account but email delivery fails, request a new link after Mailpit is available.
 

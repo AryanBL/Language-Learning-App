@@ -7,7 +7,6 @@ const origin = process.env.BROWSER_ORIGIN || 'http://localhost:3000';
 const api = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 const writing = '[data-testid="writing-v2"]';
 const en = 'I can help at the library on Friday.\n\nCould we meet by the entrance at four?';
-const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous retrouver devant l’entrée à quatre heures ?';
 
 (async () => {
   const browser = await puppeteer.launch({
@@ -130,8 +129,11 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
     await page.setViewport({width: 1440, height: 900});
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'SUMMARY');
-    await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'TEXTAREA');
+    // The resizable study split also has a keyboard-focusable divider.
+    for (let i=0; i<5 && !await page.$(writing + ' textarea:focus'); i++) {
+      await page.keyboard.press('Tab');
+    }
+    assert.ok(await page.$(writing + ' textarea:focus'));
     holdNextDraft = true;
     await page.keyboard.sendCharacter(en);
     await textAt('.writing-count', '16 words');
@@ -188,51 +190,6 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
     await textAt('.writing-result', 'Provisional writing estimate');
     await capture('supported-report-desktop-ltr');
     await audit('Writing supported report');
-    const englishOnly = process.env.BROWSER_WRITING_EN_ONLY === '1';
-    if (!englishOnly) {
-      checkpoint = 'French writing in Persian';
-      await page.select('#interface-language', 'fa');
-      await page.waitForSelector('.learner-workspace[dir="rtl"]');
-      const french = await page.$eval('#active-profile', element =>
-        [...element.options].find(option => option.value !== element.value)?.value);
-      assert.ok(french);
-      await page.select('#active-profile', french);
-      await page.waitForSelector('#learning-content[data-learning-language="fr"]');
-      await standalone(true);
-      await click('شروع نوشتن');
-      await visible('textarea');
-      await direction('fr', 'rtl');
-      await type(fr);
-      await textAt('.writing-save', 'ذخیره شد');
-      await capture('workspace-desktop-rtl');
-      await audit('Writing workspace desktop RTL');
-      await page.setViewport({width: 375, height: 844});
-      await page.click('.theme-control');
-      await page.waitForSelector('html[data-theme="dark"]');
-      await capture('workspace-mobile-rtl');
-      await audit('Writing workspace mobile RTL dark');
-      await finish(true);
-      await textAt('.writing-result', 'نتیجهٔ نوشتن نامشخص بود');
-      await capture('inconclusive-report-mobile-rtl');
-      await audit('Writing inconclusive report mobile RTL');
-      checkpoint = 'English writing in Persian';
-      const english = await page.$eval('#active-profile', element =>
-        [...element.options].find(option => option.value !== element.value)?.value);
-      assert.ok(english);
-      await page.select('#active-profile', english);
-      await page.waitForSelector('#learning-content[data-learning-language="en"]');
-      await standalone(true);
-      await click('شروع ارزیابی نوشتن تازه');
-      await click('شروع نوشتن');
-      await visible('textarea');
-      await direction('en', 'rtl');
-      await audit('English writing editor inside Persian RTL');
-      await page.select('#active-profile', french);
-      await page.waitForSelector('#learning-content[data-learning-language="fr"]');
-      await page.select('#interface-language', 'en');
-      await page.waitForSelector('.learner-workspace[dir="ltr"]');
-      await page.setViewport({width: 1440, height: 900});
-    }
     console.log('Writing standalone, autosave, conflict, reload, keyboard, retry, and reports passed.');
     checkpoint = 'combined diagnostic';
     await click('Start diagnostic', '#diagnostic');
@@ -240,7 +197,7 @@ const fr = 'Je peux aider à la bibliothèque vendredi.\n\nPourrions-nous nous r
     await page.click('.diagnostic-stepper li:nth-child(2) button');
     await click('Start writing');
     await visible('textarea');
-    await direction(englishOnly ? 'en' : 'fr', 'ltr');
+    await direction('en', 'ltr');
     await click('Skip this task');
     await click('Confirm skip', writing + ' dialog');
     await button('Open next task');

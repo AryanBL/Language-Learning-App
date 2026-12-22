@@ -7,7 +7,8 @@ from psycopg.types.json import Jsonb
 
 from app.assessment.contracts import BANDS, LISTENING_RUBRIC, Band, Contract
 from app.assessment.reading.configuration import snapshot_for_start
-from app.assessment.reading.contracts import RUBRIC, ReadingResult
+from app.assessment.reading.contracts import RUBRIC, ReadingResult, ReportView
+from app.assessment.reading.reports import report_view
 from app.assessment.repository import evidence
 from app.assessment.writing import repository as writing
 from app.config import get_settings
@@ -33,7 +34,7 @@ class VerdictSummary(Contract):
     criterion: str | None
 
 
-class SkillReport(Contract):
+class SkillReport(ReportView):
     attempt_id: str
     level: Band | None
     status: str
@@ -93,6 +94,7 @@ def placement(db, attempts, *, review_available=True) -> Placement:
                 diverse_evidence=bool(reading and reading.level),
                 evidence=[],
                 reading=reading,
+                **(report_view(db, attempt["id"]) if reading else {}),
             )
             fixture |= bool(reading and reading.fixture)
             continue
@@ -322,10 +324,16 @@ def detail(db, owner, diagnostic):
                 if attempt["rubric_version"] == RUBRIC:
                     attempt["reading_result"] = None
         current = (
-            reports[0]["report"]
+            dict(reports[0]["report"])
             if reports
             else placement(db, attempts, review_available=review_available).model_dump()
         )
+        if reports and session["completed_at"] and "reading" in current["skills"]:
+            # Refresh asynchronous feedback without rewriting a frozen revision.
+            reading = current["skills"]["reading"]
+            current["skills"] = {**current["skills"], "reading": {
+                **reading, **report_view(db, reading["attempt_id"])
+            }}
         return {**session, "attempts": attempts, "result": current, "revisions": reports}
 
 

@@ -1,6 +1,5 @@
 export const languages = {
   en: ["English", "انگلیسی", "Hello! How are you?"],
-  fr: ["French", "فرانسوی", "Bonjour ! Comment vas-tu ?"],
 } as const;
 
 export const purposes = {
@@ -53,3 +52,14 @@ export type Workspace = Settings & { profiles: Profile[] };
 export function options<T extends string>(values: Record<T, readonly [string, string, ...string[]]>) {
   return Object.keys(values) as T[];
 }
+
+export type ReadingFeedbackView = {
+  report_status?: "pending" | "ready" | "failed" | null;
+  report_error?: string | null;
+  report?: {
+    summary: string;
+    strengths: string[];
+    next_steps: string[];
+    resources: { title: string; url: string; practice: string }[];
+  } | null;
+};

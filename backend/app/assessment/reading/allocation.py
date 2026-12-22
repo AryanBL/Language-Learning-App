@@ -56,14 +56,14 @@ def timed_blueprint(base, design):
             )
         )
     total = sum(s["scoring_units_per_passage"] for s in specs)
-    minimum = 2 if base["id"] == "screening" else 3
+    minimum = 1 if len(specs) == 1 else 2 if base["id"] == "screening" else 3
     bp = Blueprint.model_validate(
         dict(
             base,
             version="2.0.0",
             passage_specs=specs,
             scoring_unit_count=total,
-            min_distinct_families=4 if total == 10 else 5,
+            min_distinct_families=3 if len(specs) == 1 else 4 if total == 10 else 5,
             selected_units={"min": total - 5, "max": total - minimum},
             extractive_units={"min": minimum, "max": 5},
         )
@@ -147,7 +147,9 @@ def allocate(bp, randomize):
     texts = list(product(*(list(product(s.genre_purposes, s.allowed_topics)) for s in bp.specs)))
     if randomize:
         rng.shuffle(texts)
-    pair = next((p for p in texts if p[0][0] != p[1][0] and p[0][1] != p[1][1]), None)
+    pair = next(
+        (p for p in texts if len(p) == 1 or (p[0][0] != p[1][0] and p[0][1] != p[1][1])), None
+    )
     if not pair:
         raise ReadingError("invalid_blueprint")
     for combo in product(*pools):

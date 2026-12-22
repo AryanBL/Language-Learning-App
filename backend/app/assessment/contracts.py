@@ -7,7 +7,7 @@ from langdetect import DetectorFactory, LangDetectException, detect
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 DetectorFactory.seed = 0
-Language = Literal["en", "fr"]
+Language = Literal["en"]
 Skill = Literal["reading", "writing", "listening"]
 Band = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 Verdict = Literal["meets", "below", "insufficient"]

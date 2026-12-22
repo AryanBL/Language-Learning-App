@@ -37,7 +37,7 @@ Reading V2 stocks its private bank outside learner HTTP requests. Each generatio
 
 ### Drafts, deterministic assembly, and review
 
-The stocking CLI still generates one module at a time. Each passage and question has a backend-owned allocation slot. The draft supplies the passages, questions, distractors, answer choices, exact excerpts, and educational justifications. Python fills canonical IDs, metadata, word counts, offsets, fixed English and French TFNG labels, and required storage fields. References use short symbols scoped to their passage, question, or heading group. An excerpt must match exactly once in the named paragraph. A longer exact excerpt can resolve ambiguity.
+The stocking CLI still generates one module at a time. Each passage and question has a backend-owned allocation slot. The draft supplies the passages, questions, distractors, answer choices, exact excerpts, and educational justifications. Python fills canonical IDs, metadata, word counts, offsets, fixed English TFNG labels, and required storage fields. References use short symbols scoped to their passage, question, or heading group. An excerpt must match exactly once in the named paragraph. A longer exact excerpt can resolve ambiguity.
 
 ```mermaid
 flowchart LR
@@ -75,7 +75,7 @@ the terminal harness may have filled the gap during an earlier request. Each cyc
 a fresh configuration snapshot. After a provider outage the next cycle resumes from
 the stored inventory. Kilo's `PROMOTION_MODEL_LIMIT_REACHED` response ends the batch
 with `promotion_quota_exhausted` rather than spending retries on the anonymous quota.
-Use `inventory --language fr` to check remaining gaps; `replenish --language fr --limit 6`
+Use `inventory --language en` to check remaining gaps; `replenish --language en --limit 6`
 limits a cycle to six jobs, each with its own attempt and deadline limits.
 
 Migration 010 adds shared provider cooldown state. The allocator checks family and competency pairs jointly across both passages. On strict Muse Ember and Kilo routes, refinements return only the scoped slots. Python merges these into the validated source draft before normal validation and independent review. Other adapters retain the complete replacement contract.
@@ -210,7 +210,7 @@ BROWSER_READING_V2=1 PYTHONPATH=. python tests/browser/run.py
 PYTHONPATH=. python tests/browser/run.py
 ```
 
-After explicit authorization, run **one** controlled round from `backend` in the development environment. The probe creates its own schema, verifies the chosen OpenRouter endpoint, current zero prices, supported parameters and remaining quota, pins one route without fallback, and counts all inference POSTs against the lower of 12 or the remaining allowance. It stops upon a rate limit or a repeated defect. The default sequence is English screening, French screening, English A1, French B1, then English C2 if the prior samples were approved. Successful screening results exercise real assignment and the same-profile exposure restriction against a synthetic profile in the probe schema.
+After explicit authorization, run **one** controlled round from `backend` in the development environment. The probe creates its own schema, verifies the chosen OpenRouter endpoint, current zero prices, supported parameters and remaining quota, pins one route without fallback, and counts all inference POSTs against the lower of 12 or the remaining allowance. It stops upon a rate limit or a repeated defect. The default sequence is English screening, English A1, English B1, then English C2 if the prior samples were approved. Successful screening results exercise real assignment and the same-profile exposure restriction against a synthetic profile in the probe schema.
 
 ```sh
 PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta
@@ -220,7 +220,7 @@ For a single-language screening run, use one of the following **instead of** the
 
 ```sh
 PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta --screening en
-PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta --screening fr
+PYTHONPATH=. RUN_LIVE_AI_TESTS=1 python tests/reading_live_probe.py --authorized --route meta --screening en
 ```
 
 | Probe operation | Reasoning effort | Temperature | Completion limit | HTTP timeout / overall deadline |
@@ -300,7 +300,7 @@ The screening thresholds and the 6/8 and 7/8 cutoffs are provisional application
 2. Build large reviewed banks for each language and band with multiple independent modules.
 3. Recruit representative learners with external proficiency evidence when practical and ethical, using an approved collection and consent process.
 4. Collect performance and approved timing measurements.
-5. Analyze item facility, distractor selections, passage/testlet effects, competency coverage, routing paths, floor and ceiling effects, and fairness. Analyze English and French separately.
+5. Analyze item facility, distractor selections, passage/testlet effects, competency coverage, routing paths, floor and ceiling effects, and fairness.
 6. Revise blueprint ranges, question-family mix, routing cutoffs and support thresholds using the pilot evidence.
 7. Consider Rasch, IRT or testlet models only when sample size and specialist expertise warrant them.
 8. Version every policy revision and preserve the versions attached to prior evidence.

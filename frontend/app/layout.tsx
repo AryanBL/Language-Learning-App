@@ -6,7 +6,7 @@ import "./notebook.css";
 
 export const metadata: Metadata = {
   title: "Lingo Current",
-  description: "Find your starting point in English or French and follow a study plan built around your goals.",
+  description: "Find your starting point in English and follow a study plan built around your goals.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

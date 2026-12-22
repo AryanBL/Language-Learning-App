@@ -2,42 +2,25 @@
 
 import { useId, useState } from "react";
 import { usePublicCopy } from "./PublicShell";
-import type { Language } from "@/lib/profiles";
 
 const questions = {
-  en: {
-    passage: "The library usually closes at six. This Friday it will stay open until eight for a reading group.",
-    prompt: "When does the library close this Friday?",
-    choices: ["At six.", "At eight."],
-  },
-  fr: {
-    passage: "La bibliothèque ferme habituellement à dix-huit heures. Ce vendredi, elle restera ouverte jusqu’à vingt heures pour une soirée de lecture.",
-    prompt: "À quelle heure la bibliothèque fermera-t-elle ce vendredi ?",
-    choices: ["À dix-huit heures.", "À vingt heures."],
-  },
+  passage: "The library usually closes at six. This Friday it will stay open until eight for a reading group.",
+  prompt: "When does the library close this Friday?",
+  choices: ["At six.", "At eight."],
 };
 
 export default function ReadingSample() {
   const { t } = usePublicCopy();
-  const [language, setLanguage] = useState<Language>("fr");
   const [choice, setChoice] = useState<number | null>(null);
   const group = useId();
-  const sample = questions[language];
+  const sample = questions;
   return <section className="reading-sample" id="sample-question" aria-labelledby="question-title">
     <div>
       <h2 id="question-title">{t("Try a reading question", "یه سؤال رو امتحان کن")}</h2>
       <p>{t("Choose an answer for instant feedback. This example doesn’t affect your assessment.", "یه جواب انتخاب کن تا همون لحظه بازخورد بگیری. این سؤال روی نتیجهٔ تعیین سطحت اثری نداره.")}</p>
     </div>
     <div className="sample-question">
-      <label>{t("Exercise language", "زبان تمرین")}
-        <select value={language} onChange={event => {
-          setLanguage(event.target.value as Language);
-          setChoice(null);
-        }}>
-          <option value="fr" lang="fr" dir="ltr">Français</option><option value="en" lang="en" dir="ltr">English</option>
-        </select>
-      </label>
-      <div lang={language} dir="ltr">
+      <div lang="en" dir="ltr">
         <blockquote>{sample.passage}</blockquote>
         <fieldset><legend>{sample.prompt}</legend>
           {sample.choices.map((answer, index) => <label key={answer} className="sample-choice">

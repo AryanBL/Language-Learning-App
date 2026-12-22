@@ -35,7 +35,7 @@ def main():
     compatibility = sub.add_parser("check")
     compatibility.add_argument("--attempt")
     generate = sub.add_parser("generate")
-    generate.add_argument("--language", choices=["en", "fr"], required=True)
+    generate.add_argument("--language", choices=["en"], required=True)
     generate.add_argument("--blueprint", required=True)
     generate.add_argument("--family", required=True)
     generate.add_argument("--topic", required=True)

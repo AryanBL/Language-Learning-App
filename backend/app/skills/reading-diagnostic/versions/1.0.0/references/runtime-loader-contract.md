@@ -5,7 +5,7 @@ This is the handoff contract for the application integration. The future Python 
 ```python
 load_reading_skill(
     operation: Literal["generate", "review", "refine"],
-    language: Literal["en", "fr"],
+    language: Literal["en"],
     blueprint_id: str,
     blueprint_version: str,
 ) -> ReadingSkillContext
@@ -22,7 +22,7 @@ Use fixed mappings for the supported operations, languages and blueprint IDs. Th
 3. Selected blueprint YAML.
 4. [Competency taxonomy](competencies.yaml) YAML.
 5. [Question types](question-types.md), followed within that fragment by [item-writing rules](item-writing-rules.md), [fairness and accessibility](fairness-and-accessibility.md) and [CEFR reading framework](cefr-reading-framework.md). These documents supply the linked normative guidance without recursive link expansion.
-6. Only the matching language guide, [English](english-guidelines.md) or [French](french-guidelines.md).
+6. Only the matching language guide, [English](english-guidelines.md).
 7. Optional relevant curated examples according to the fixed allowlist below. Label them as illustrative data. Exclusions, other candidates, evals, and invalid examples stay outside the normative instruction block.
 
 Curated example allowlist for v1.0.0:
@@ -30,7 +30,6 @@ Curated example allowlist for v1.0.0:
 | Language | Blueprint | Operations | Files |
 | --- | --- | --- | --- |
 | en | B1 | generate, review, refine | [English public example](../examples/valid/b1-en-public.json) |
-| fr | A2 | generate, review, refine | [French public example](../examples/valid/a2-fr-public.json) |
 
 Other selections have no curated example. Reference examples never become learner assignments and do not supply a generator key to review. During review, omit an example entirely if it overlaps the candidate. Keep keys, evidence and justifications of the generated candidate outside both review passes.
 

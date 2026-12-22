@@ -11,7 +11,7 @@ from app.config import get_settings
 @pytest.mark.parametrize("accept_replacement", [True, False])
 def test_listening_replacement_requires_another_blind_review(monkeypatch, accept_replacement):
     context = dict(
-        skill="listening", band="A2", language="en", support_language="fr",
+        skill="listening", band="A2", language="en", support_language="en",
         rubric_version="cefr-listening-2", ordinal=1, previous=[],
         descriptor="Follow short predictable announcements",
     )
@@ -97,8 +97,8 @@ def test_diagnostic_fallback_only_for_model_throttle(monkeypatch, upstream, dela
         assert calls == [(primary, "none")]
 
 
-@pytest.mark.parametrize("language,support", [("en", "fr"), ("fr", "en")])
-def test_listening_prompt_has_only_the_learning_language(monkeypatch, language, support):
+def test_listening_prompt_has_only_the_learning_language(monkeypatch):
+    language, support = "en", "en"
     monkeypatch.setattr(provider, "identity", lambda: ("openrouter", "test"))
     sent = []
 

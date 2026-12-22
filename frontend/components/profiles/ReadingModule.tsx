@@ -4,7 +4,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { Notice, Skeleton } from "@/components/Status";
 import { api, ApiError } from "@/lib/api";
-import type { Interface, Language } from "@/lib/profiles";
+import ReadingFeedback from "./reading/ReadingFeedback";
+import type { Interface, Language, ReadingFeedbackView } from "@/lib/profiles";
 import { ReadingReady, ReadingWorkspace, type TimedSession } from "./reading/ReadingWorkspace";
 
 type Option = { id: string; text: string };
@@ -45,8 +46,9 @@ type Result = {
   fixture: boolean;
 };
 
-export type ReadingView = Partial<Omit<TimedSession,"module"|"delivery_id">> & {
+export type ReadingView = ReadingFeedbackView & Partial<Omit<TimedSession,"module"|"delivery_id">> & {
   version?: number;
+  waiting_for_content?: boolean;
   submission_reason?: string;
   stage: number;
   state: "ready_to_assign" | "ready_to_start" | "evaluating" | "in_progress" | "technically_missing" |
@@ -133,7 +135,6 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
 }) {
   const fa = locale === "fa";
   const l = (en: string, persian: string) => fa ? persian : en;
-  const fr = module.language === "fr";
   const heading = useId();
   const storage = "reading-draft:" + delivery;
   const [drafts, setDrafts] = useState<Drafts>(() => restoreDrafts(storage));
@@ -172,7 +173,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
     </div>
     <div className="reading-study">
       <article className="task-passage" dir="ltr" lang={module.language} aria-labelledby={heading}>
-        <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? (fr ? "Texte " : "Passage ") + (page + 1)}</h3>
+        <h3 ref={title} tabIndex={-1} id={heading}>{passage.title ?? "Passage " + (page + 1)}</h3>
         {passage.paragraphs.map((paragraph, i) => <p key={paragraph.id}>
           {numbered && <strong>{i + 1}. </strong>}{paragraph.text}
         </p>)}
@@ -191,23 +192,21 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
         {"expression" in response && response.expression && <p><q>{response.expression.text}</q></p>}
         <p className="screen-reader" id={control + "-status"} lang={locale} dir={fa ? "rtl" : "ltr"}>{status}</p>
         {"group_id" in response && <>
-          <label htmlFor={control}>{fr ? "Paragraphe" : "Paragraph"} {" "}
+          <label htmlFor={control}>Paragraph {" "}
             {passage.paragraphs.findIndex(row => row.id === response.paragraph_id) + 1}</label>
           <select id={control} value={answer} onChange={event => update(unit.id, event.target.value)}>
-            <option value="">{fr ? "Choisir un titre" : "Choose a heading"}</option>
+            <option value="">Choose a heading</option>
             {options?.map(option => <option key={option.id} value={option.id}
               disabled={!group?.reuse_headings && option.id !== answer &&
                 units.some(other => other.id !== unit.id && "group_id" in other.response &&
                   other.response.group_id === response.group_id && drafts[other.id] === option.id)}>
               {option.text}</option>)}
           </select>
-          <p>{group?.reuse_headings ?
-            (fr ? "Les titres peuvent être réutilisés." : "You can reuse headings.") :
-            (fr ? "Chaque titre ne peut être utilisé qu’une fois." : "Use each heading only once.")}</p>
+          <p>{group?.reuse_headings ? "You can reuse headings." : "Use each heading only once."}</p>
         </>}
         {"max_words" in response && <>
-          <label htmlFor={control}>{fr ? "Réponse tirée du texte" : "Answer from the passage"} {" "}
-            ({fr ? "maximum" : "up to"} {response.max_words} {fr ? "mots" : "words"})</label>
+          <label htmlFor={control}>Answer from the passage {" "}
+            (up to {response.max_words} words)</label>
           <input id={control} type="text" maxLength={300} value={answer} autoComplete="off"
             spellCheck={false} onChange={event => update(unit.id, event.target.value)}/>
         </>}
@@ -216,7 +215,7 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
             <input type="radio" name={control} value={option.id} checked={answer === option.id}
               onChange={() => update(unit.id, option.id)}/>{option.text}</label>)}
           {answer && <button type="button" className="secondary"
-            onClick={() => update(unit.id, "")}>{fr ? "Effacer la réponse" : "Clear answer"}</button>}
+            onClick={() => update(unit.id, "")}>Clear answer</button>}
         </div>}
       </fieldset>;
     })}
@@ -270,8 +269,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
   const [error, setError] = useState<"unavailable" | "technical" | "network" | null>(null);
   const [archiving, setArchiving] = useState(false);
   const path = "/api/attempts/" + attempt;
-  const [checks, setChecks] = useState(0);
-  const waiting = error === "unavailable" && checks < 20;
+  const waiting = error === "unavailable";
 
   const send = useCallback(async (url: string, body?: object, moveFocus = true) => {
     if (acting.current) return false;
@@ -295,8 +293,12 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
         signal: AbortSignal.timeout(10000),
       });
       if (starting) startUncertain.current = null;
+      if (updated.reading?.waiting_for_content) {
+        setError("unavailable");
+        void onChange(updated);
+        return false;
+      }
       setError(null);
-      setChecks(0);
       void onChange(updated);
       if (moveFocus) focus.current?.focus();
       return true;
@@ -312,21 +314,28 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
           }
         }
       }
-      setError(cause instanceof ApiError && cause.message === "Reading content unavailable" ?
-        "unavailable" : cause instanceof ApiError && cause.status === 409 ? "technical" : "network");
+      if (cause instanceof ApiError && cause.message === "Reading content unavailable") {
+        setError("unavailable");
+      } else if (cause instanceof ApiError && cause.status === 409) {
+        setError("technical");
+      } else {
+        const retryable = cause instanceof ApiError &&
+          (cause.kind === "network" || cause.kind === "timeout" || cause.status === 429 || cause.status >= 500);
+        setError(previous => url === "/reading/stage" && previous === "unavailable" && retryable
+          ? previous : "network");
+      }
       return false;
     } finally { acting.current = false; setBusy(false); }
   }, [path, onChange, reading.delivery_id]);
 
   useEffect(() => {
-    if (!waiting || busy || archiving || readOnly || reading.module ||
+    if (!waiting || archiving || readOnly || reading.module ||
         !["ready_to_assign", "technically_missing"].includes(reading.state)) return;
-    const timer = window.setTimeout(() => {
-      setChecks(n => n + 1);
+    const timer = window.setInterval(() => {
       void send("/reading/stage", { stage: reading.stage });
     }, 15000);
-    return () => window.clearTimeout(timer);
-  }, [waiting, busy, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
+    return () => window.clearInterval(timer);
+  }, [waiting, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
 
   useEffect(()=>{
     if(reading.state!=="evaluating") return;
@@ -334,13 +343,17 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     return ()=>window.clearInterval(timer);
   },[reading.state,send]);
 
-  if (reading.result) return <ReadingReport result={reading.result} locale={locale}/>;
+  if (reading.result) return <>
+    <ReadingReport result={reading.result} locale={locale}/>
+    <ReadingFeedback attempt={path} initial={reading} locale={locale}/>
+  </>;
   if (reading.state === "complete") return <Notice tone="success">{l(
     "Reading completed. Your evidence will be available when the diagnostic is complete.",
     "بخش خواندن کامل شد. شواهد پس از پایان ارزیابی در دسترس خواهند بود.")}</Notice>;
 
   return <div className="reading-module" aria-busy={busy}>
     <h3 ref={focus} tabIndex={-1}>{l("Reading stage", "مرحلهٔ خواندن")} {reading.stage}
+      {reading.max_stages === 3 && <small> · {l("Up to 3 stages", "حداکثر ۳ مرحله")}</small>}
       {reading.stage === 4 && " · " + l("Confirmation", "تأیید")}</h3>
     {reading.version!==3 && <div className="task-progress">
       <span>{l("Responses completed", "پاسخ‌های ثبت‌شده")} <bdi>{reading.completed_units}</bdi></span>
@@ -354,9 +367,6 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     {waiting && <Skeleton label={
       l("Waiting for new passages. Your place is saved. Checking again every 15 seconds.",
         "منتظر متن‌های جدیدیم. پیشرفتت ذخیره شد. هر ۱۵ ثانیه دوباره بررسی می‌کنیم.")} />}
-    {error === "unavailable" && !waiting && <p role="status">{
-      l("New passages are not ready yet. Your place is saved. Try again later.",
-        "متن‌های جدید هنوز آماده نیستن. پیشرفتت ذخیره شد. بعداً دوباره امتحان کن.")}</p>}
     {error && error !== "unavailable" && <Notice tone="error">{error === "technical" ?
         l("The reading stage needs to be reloaded before it can continue.", "برای ادامه، این مرحله رو دوباره باز کن.") :
         l("The request failed. Check your connection and retry.", "درخواست ناموفق بود. اتصال اینترنتت رو چک کن و دوباره امتحان کن.")}{" "}
@@ -383,7 +393,6 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
           })}/> :
         <div className="profile-actions">
           <button type="button" disabled={busy} onClick={() => {
-            setChecks(0);
             void send("/reading/stage", { stage: reading.stage });
           }}>
             {error === "unavailable" ? l("Check for new passages", "بررسی متن‌های تازه") :

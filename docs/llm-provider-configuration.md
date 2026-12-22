@@ -58,6 +58,26 @@ READING_KILO_FALLBACK=false
 
 Recreate the API after changing `.env`. Run `docker compose exec -T api python -m app.assessment.reading validate` to confirm `custom`, the pinned model and `credential_present: false` for each operation. `READING_KILO_FALLBACK` is for OpenRouter as primary; it switches to anonymous Kilo Nemotron with reasoning disabled when OpenRouter is unavailable.
 
+### Separate free providers for generation, review, and refinement
+
+Each reading operation can use a different provider. The example below pins generation to anonymous Kilo Gateway, review to OpenRouter, and refinement to an OpenCode free model reached through the local bridge in `scripts/opencode_bridge.py`. Put the real OpenRouter key in `OPENROUTER_API_KEY`; do not commit it.
+
+```dotenv
+AI_CUSTOM_PROVIDERS={"kilo":{"base_url":"https://api.kilo.ai/api/gateway","model":"nvidia/nemotron-3.5-super-vl:free","adapter":"custom","max_tokens_field":"max_tokens"},"opencode":{"base_url":"http://host.docker.internal:18090/v1","model":"deepseek-v4.1-flash-free","adapter":"custom","max_tokens_field":"max_tokens"}}
+OPENROUTER_API_KEY=<openrouter-key>
+READING_GENERATION_PROVIDER=kilo
+READING_GENERATION_MODEL=nvidia/nemotron-3.5-super-vl:free
+READING_GENERATION_OUTPUT_MODE=strict_json_schema
+READING_REVIEW_PROVIDER=openrouter
+READING_REVIEW_MODEL=nvidia/nemotron-3.5-super-vl:free
+READING_REVIEW_OUTPUT_MODE=strict_json_schema
+READING_REFINEMENT_PROVIDER=opencode
+READING_REFINEMENT_MODEL=deepseek-v4.1-flash-free
+READING_REFINEMENT_OUTPUT_MODE=prompt_json
+```
+
+The `opencode-bridge` Compose service uses host networking so it can reach the local OpenCode background service and mounts `~/.local/state/opencode` read-only for its URL and password. It turns one Chat Completions request into one tool-disabled OpenCode session and never logs prompts or credentials. `prompt_json` is used for refinement because the bridge returns assistant text rather than a provider-side structured-output response. OpenCode free-tier quota errors are returned as `FreeUsageLimitError`; the backend records them as permanent `quota_exhausted` failures instead of retrying a long `Retry-After`.
+
 ## Configure a request
 
 Use `READING_GENERATION_`, `READING_REVIEW_`, or `READING_REFINEMENT_` before each stage suffix.

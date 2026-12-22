@@ -1,4 +1,5 @@
 import json
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from shutil import copytree
@@ -27,14 +28,14 @@ from app.config import get_settings
 from app.db import get_pool
 from app.migrate import FILES, migrate
 
-RESPONSE = "  Bonjour, je propose la bibliothèque à quatre heures.\n\nÇa vous convient ?  "
+RESPONSE = "  Hello, I suggest the library at four o'clock.\n\nDoes that suit you?  "
 CONFIG = bundle().snapshot("fixture", dict.fromkeys(bundle().instructions, "writing-fixture-1"))
 
 
 @pytest.mark.parametrize(
     ("resource", "change"),
     [
-        ("languages/fr.md", None),
+        ("languages/en.md", None),
         ("manifest.yaml", "broken: ["),
         ("schemas/evaluation.schema.json", "{"),
         ("manifest.yaml", "unsafe"),
@@ -67,10 +68,10 @@ def test_loader_projects_and_enforces_pin():
     skill = bundle()
     assert Bundle(ROOT).hashes == skill.hashes
     screen = skill.project("generate", "en", key="screening", family="functional_message")
-    rating = skill.project("independent_evaluation", "fr", ids=["W01"])
+    rating = skill.project("independent_evaluation", "en", ids=["W01"])
     assert "blueprints/screening.yaml" in screen["manifest"]
     assert "blueprints/screening.yaml" not in rating["manifest"]
-    assert "languages/en.md" not in rating["manifest"]
+    assert "languages/en.md" in rating["manifest"]
     assert list(rating["context"]["competencies"]) == ["W01"]
     assert resolve(CONFIG) is skill
     for path in ("rubrics/analytic-rubric.yaml", "blueprints/a1.yaml", "instructions/evaluate.md"):
@@ -166,7 +167,7 @@ def verified_rating(text=RESPONSE, skipped=False, operation="evaluate"):
 
 
 def test_indexed_rating_reconstructs_only_cited_original_evidence():
-    sentence = "À la bibliothèque, on étudie mieux en groupe. "
+    sentence = "At the library, we study better in a group. "
     text = sentence * 14
     rating, ids, private = verified_rating(text)
     spans = ai.evidence_index(text)
@@ -199,7 +200,7 @@ def test_verified_unicode_anchors_and_fabrication():
     output["spans"][0]["quote"] = "invented"
     with pytest.raises(SkillError):
         validation.rating(bundle(), "evaluate", output, ids, private, original, False)
-    output["spans"][0].update(quote="Bonjour", occurrence=2)
+    output["spans"][0].update(quote="Hello", occurrence=2)
     with pytest.raises(SkillError):
         validation.rating(bundle(), "evaluate", output, ids, private, original, False)
 
@@ -312,7 +313,7 @@ def test_reconcile_keeps_raters_spans_distinct():
     primary, ids, private = verified_rating()
     second, second_ids, _ = verified_rating(operation="independent_evaluation")
     second["evaluation_id"] = second_ids["evaluation_id"] = "independent-2"
-    second["spans"][0]["quote"] = "bibliothèque"
+    second["spans"][0]["quote"] = "library"
     validation.rating(
         bundle(), "independent_evaluation", second, second_ids, private, RESPONSE, False
     )
@@ -331,7 +332,7 @@ def test_reconcile_keeps_raters_spans_distinct():
     spans = validation.rating(bundle(), "evaluate", merged, ids, private, RESPONSE, False)
     dimension = next(d for d in merged["dimensions"] if d["dimension_id"] == "task_communication")
     ref = dimension["anchors"]["span_ids"][0]
-    assert spans[ref]["quote"] == "bibliothèque" and ref != "s1"
+    assert spans[ref]["quote"] == "library" and ref != "s1"
     assert verdict["independent_spans"][ref] == "s1"
     assert spans["s1"]["quote"] == primary["spans"][0]["quote"]
     assert merged["competencies"][0]["strengths"][0]["anchors"]["span_ids"] == [ref]
@@ -578,7 +579,7 @@ def test_safe_evaluation_retry_and_bank_shortage(writing_site, monkeypatch):
 
 def test_combined_flag_archive_exposure_and_owner_isolation(writing_site, monkeypatch, database):
     client, _, messages = writing_site
-    profile = new_profile(client, "fr")
+    profile = new_profile(client, "en")
     group = client.post(profile + "/diagnostics", json={"request_id": str(uuid4())}).json()
     steps = group["attempts"]
     assert [r["skill"] for r in steps] == ["reading", "writing", "listening"]
@@ -598,7 +599,7 @@ def test_combined_flag_archive_exposure_and_owner_isolation(writing_site, monkey
     with psycopg.connect(database, row_factory=dict_row) as db:
         exposed = db.execute("SELECT language,fingerprint FROM writing_v2_assignments").fetchall()
         assert len({row["fingerprint"] for row in exposed}) == 2
-        assert {row["language"] for row in exposed} == {"fr"}
+        assert {row["language"] for row in exposed} == {"en"}
     monkeypatch.setenv("WRITING_DIAGNOSTIC_V2_ENABLED", "false")
     get_settings.cache_clear()
     assert client.get(fresh).status_code == 200
@@ -650,12 +651,12 @@ def test_forward_migration_from_007_preserves_legacy_history(database, tmp_path)
         )
         db.execute(
             "INSERT INTO language_profiles(id,owner_id,learning_language,support_language) "
-            "VALUES (%s,%s,'en','fr')",
+            "VALUES (%s,%s,'en','en')",
             (profile, owner),
         )
         db.execute(
             """INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
-               support_language,rubric_version,state) VALUES (%s,%s,%s,'writing','en','fr',
+               support_language,rubric_version,state) VALUES (%s,%s,%s,'writing','en','en',
                'cefr-1','generating')""",
             (legacy, profile, uuid4()),
         )
@@ -866,6 +867,8 @@ def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_
     import test_reading_v2 as reading
     from test_s146 import process
 
+    if not shutil.which(get_settings().fixture_speech_command):
+        pytest.skip("Install eSpeak NG or set FIXTURE_SPEECH_COMMAND")
     client, _, _ = writing_site
     monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", str(reading_v2))
     get_settings.cache_clear()
@@ -898,7 +901,9 @@ def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_
             continue
         attempt = "/api/attempts/" + step["id"]
         for ordinal in range(1, 6):
-            current = process(client, attempt, "generate", ordinal)["current"]
+            response = process(client, attempt, "generate", ordinal)
+            assert response["current"], json.dumps(response)
+            current = response["current"]
             item = f"{attempt}/items/{current['id']}"
             if step["skill"] == "listening":
                 recording = client.post(item + "/audio", json={"request_id": str(uuid4())})
@@ -1098,7 +1103,7 @@ def test_cross_provider_adjudication_and_feedback_validate_evidence(monkeypatch,
             assert payload["model"] == "openai/gpt-4.1-mini"
             assert payload["response_format"]["type"] == "json_schema"
             assert "original_response" not in data and "ratings" not in data
-            assert data["evidence"]["verified-1"]["quote"] == "Bonjour"
+            assert data["evidence"]["verified-1"]["quote"] == "Hello"
             content = {
                 **data["identity"],
                 "strengths": [
@@ -1139,10 +1144,10 @@ def test_cross_provider_adjudication_and_feedback_validate_evidence(monkeypatch,
             bundle(),
             {"config": snapshot, "id": uuid4()},
             policy.Decision("supported", level="A2"),
-            {"verified-1": {"competency_id": "W01", "kind": "strength", "quote": "Bonjour"}},
+            {"verified-1": {"competency_id": "W01", "kind": "strength", "quote": "Hello"}},
             "en",
         )
-        assert findings[0].examples == ["Bonjour"]
+        assert findings[0].examples == ["Hello"]
         assert provenance["provider"] == "openrouter" and provenance["usage"]["total_tokens"] == 10
         assert RESPONSE not in caplog.text and "synthetic-feedback-key" not in caplog.text
     finally:

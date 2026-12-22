@@ -237,16 +237,17 @@ def test_repeated_pronoun_is_located_publicly_and_blind_review_still_needs_a_tar
         _reference_expression(draft, passage, "test", "q-a-1", None, "en")
 
 
-@pytest.mark.parametrize("language,target,label", [
-    ("en", "They", "second sentence"), ("fr", "Elles", "deuxième phrase"),
-])
+@pytest.mark.parametrize(
+    "language,target,label",
+    [
+        ("en", "They", "second sentence"),
+    ],
+)
 def test_repeated_plural_pronoun_has_a_public_position(language, target, label):
-    source = f"Anna et Mia. {target} … . {target} … ."
+    source = f"Anna and Mia. {target} … . {target} … ."
     passage = PassageRefs({"id": "p"}, {"d": {"id": "pd", "text": source}}, timed=True)
     draft = DraftReference.model_construct(expression=Excerpt(paragraph="d", text=target))
-    span, prompt = _reference_expression(
-        draft, passage, "test", "q", None, language, flexible=True
-    )
+    span, prompt = _reference_expression(draft, passage, "test", "q", None, language, flexible=True)
     assert span["start"] == source.index(target)
     assert label in prompt and target in prompt and "D" in prompt
 
@@ -318,7 +319,6 @@ def test_matching_information_bank_is_synthesized_from_paragraphs():
 def test_referent_articles_must_be_whole_words_or_elisions():
     assert same_referent("An office", "office")
     assert same_referent("the apartment", "apartment")
-    assert same_referent("l’école", "école")
     assert not same_referent("a board", "aboard")
     assert not same_referent("apple", "pple")
 
@@ -444,7 +444,16 @@ def begin(client, attempt, stage=1):
     assert response.status_code == 200, response.text
     reading = response.json()["reading"]
     assert reading["state"] == "in_progress"
-    assert "target_band" not in response.text and "justification" not in response.text
+    assert "justification" not in response.text
+    if reading["max_stages"] == 3:
+        assert {u["difficulty"] for u in reading["module"]["scoring_units"]} == {
+            "FOUNDATION",
+            "CORE",
+            "STRETCH",
+        }
+        assert all(p["target_band"] for p in reading["module"]["passages"])
+    else:
+        assert "target_band" not in response.text
     assert (
         client.post(path + "/start", json=body).json()["reading"]["deadline_at"]
         == reading["deadline_at"]
@@ -453,14 +462,15 @@ def begin(client, attempt, stage=1):
 
 
 @pytest.mark.parametrize(
-    ("language", "version"), [("en", "2.0.0"), ("fr", "2.0.0"), ("en", "2.1.0")]
+    ("language", "version"), [("en", "2.0.0"), ("en", "2.1.0"), ("en", "2.2.0")]
 )
 def test_full_path(timed, monkeypatch, language, version):
     client, db = timed
     monkeypatch.setenv("READING_TIMED_SKILL", version)
     get_settings.cache_clear()
     attempt = start(client, make_profile(client, language))
-    for stage, band in enumerate(("screening", "B2", "C1", "C2"), 1):
+    bands = ("screening", "C1", "C2") if version == "2.2.0" else ("screening", "B2", "C1", "C2")
+    for stage, band in enumerate(bands, 1):
         module = stock(db, band, language)
         assert module["skill_version"] == version
         path, body, reading = begin(client, attempt, stage)
@@ -492,9 +502,11 @@ def test_full_path(timed, monkeypatch, language, version):
             assert result.status_code == 200, result.text
         assert client.patch(path + "/draft", json=draft).status_code == 409
     final = result.json()["reading"]
-    assert final["completed_units"] == 50
+    assert final["completed_units"] == (24 if version == "2.2.0" else 50)
     assert final["result"]["level"] == "C2"
-    assert final["result"]["routing_policy"] == "reading-routing-3"
+    assert final["result"]["routing_policy"] == (
+        "reading-routing-4" if version == "2.2.0" else "reading-routing-3"
+    )
 
 
 def test_timed_retake_resumes_after_waiting_only_replenishment(timed, monkeypatch):
@@ -581,12 +593,12 @@ def test_timeout_and_concurrent_save(timed, monkeypatch, database):
             db.execute(sql)
 
 
-@pytest.mark.parametrize("version", ["2.0.0", "2.1.0"])
+@pytest.mark.parametrize("version", ["2.0.0", "2.1.0", "2.2.0"])
 def test_generation_matrix(timed, monkeypatch, version):
     monkeypatch.setenv("READING_TIMED_SKILL", version)
     get_settings.cache_clear()
     _, db = timed
-    for lang in ("fr", "en"):
+    for lang in ("en",):
         for band in configuration.BLUEPRINT_IDS:
             module = stock(db, band, lang)
             assert module["status"] == "accepted"
@@ -632,14 +644,15 @@ def test_flexible_wire_and_pinned_snapshot():
             "words": {"min": 100, "max": 200, "target": 150},
             "paragraphs": {"min": 3, "max": 5},
             "questions": [info],
-            "groups": [
-                {"ref": "g-a", "family": "MATCHING_INFORMATION", "questions": ["q-a-1"]}
-            ],
+            "groups": [{"ref": "g-a", "family": "MATCHING_INFORMATION", "questions": ["q-a-1"]}],
         }
     ]
     info_schema = bank._slot_schema(
         draft_contracts_v2.Generation.model_json_schema(),
-        [info], review=False, passages=info_slots, flexible=True,
+        [info],
+        review=False,
+        passages=info_slots,
+        flexible=True,
     )["properties"]
     group = info_schema["passages"]["properties"]["passage-a"]["properties"]["groups"][
         "properties"
@@ -654,9 +667,10 @@ def test_flexible_wire_and_pinned_snapshot():
     new = configuration.current_config("en", skill_version="2.1.0")
     assert old.skill_hash != new.skill_hash
     for snapshot in (old, new):
-        assert configuration.resolve(
-            snapshot.model_dump(), "en", snapshot.rubric_version
-        ).config == snapshot
+        assert (
+            configuration.resolve(snapshot.model_dump(), "en", snapshot.rubric_version).config
+            == snapshot
+        )
     ctx = load_blueprint_contexts("en", "screening", "2.0.0", skill_version="2.1.0")
     gen = ctx["generate"]
     slots = assembly.slot_table(gen, allocate(gen.blueprint, False))
@@ -668,7 +682,10 @@ def test_flexible_wire_and_pinned_snapshot():
     assert "FALSE/NO needs evidence incompatible" in ctx["review"].compile(families=families)
     schema = bank._slot_schema(
         draft_contracts_v2.Generation.model_json_schema(),
-        questions, review=False, passages=slots, flexible=True,
+        questions,
+        review=False,
+        passages=slots,
+        flexible=True,
     )
     props = schema["properties"]
     searched = schema["$defs"]["AbsenceEvidence"]["properties"]["searched"]
@@ -681,15 +698,12 @@ def test_flexible_wire_and_pinned_snapshot():
     assert expr["properties"]["paragraph"]["enum"] == list("abcde")
     assert "It" in expr["properties"]["text"]["enum"]
     assert "I" not in expr["properties"]["text"]["enum"]
-    french = bank._slot_schema(
-        draft_contracts_v2.Generation.model_json_schema(),
-        questions, review=False, passages=slots, flexible=True, language="fr",
-    )["properties"]["questions"]["properties"][ref]["properties"]["expression"]
-    assert "Elle" in french["properties"]["text"]["enum"]
-    assert "I" not in french["properties"]["text"]["enum"]
     unbounded = bank._slot_schema(
         draft_contracts_v2.Generation.model_json_schema(),
-        questions, review=False, passages=slots, flexible=True,
+        questions,
+        review=False,
+        passages=slots,
+        flexible=True,
     )["properties"]
     paragraphs = unbounded["passages"]["properties"]["passage-a"]["properties"]["paragraphs"]
     assert "minItems" not in paragraphs and "maxItems" not in paragraphs
@@ -835,3 +849,166 @@ def test_blind_matching_answers_use_only_public_refs_from_their_passage():
         solved, unsolved = fields[slot]["anyOf"]
         assert solved["properties"]["answer"]["enum"] == list(refs)
         assert unsolved["properties"]["family"]["enum"] == ["UNSOLVED"]
+
+
+@pytest.mark.parametrize("scores, expected", [((4, 4), "B1"), ((5, 4), "B2")])
+def test_adaptive_completion_and_report(timed, monkeypatch, scores, expected):
+    from app.assessment.reading import reports
+
+    client, db = timed
+    run_one = reports.run_one
+    monkeypatch.setattr(reports, "run_one", lambda: False)
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.2.0")
+    get_settings.cache_clear()
+    attempt = start(client, make_profile(client, "en"))
+    for stage, band in enumerate(["screening"] if expected == "B1" else ["screening", "B2"], 1):
+        module = stock(db, band)
+        path, body, reading = begin(client, attempt, stage)
+        assert reading["passage_count"] == (2 if stage == 1 else 1)
+        keys = {k["unit_id"]: k["answer"] for k in module["frozen_keys"]}
+        answers = {}
+        for index, passage in enumerate(reading["module"]["passages"]):
+            units = [
+                u for u in reading["module"]["scoring_units"] if u["passage_id"] == passage["id"]
+            ]
+            # Leave one of the repeated competency questions blank on B2.
+            if stage == 2:
+                repeated = next(u for u in units if u["family"] == "MATCHING_SENTENCE_ENDINGS")
+                units.remove(repeated)
+            for u in units[: scores[index] if stage == 1 else len(units)]:
+                answer = keys[u["id"]]
+                answers[u["id"]] = answer[0] if isinstance(answer, list) else answer
+        saved = client.patch(
+            path + "/draft",
+            json=dict(
+                delivery_id=body["delivery_id"],
+                base_revision=0,
+                request_id=str(uuid4()),
+                changes=answers,
+            ),
+        )
+        assert saved.status_code == 200
+        final = client.post(path + "/submit", json=dict(body, expected_revision=1)).json()[
+            "reading"
+        ]
+    assert final["result"]["level"] == expected
+    assert final["stage"] == (1 if expected == "B1" else 2)
+    assert final["report_status"] == "pending"
+    if expected == "B2":
+
+        def unavailable(*args):
+            raise TimeoutError
+
+        monkeypatch.setattr(reports, "generate", unavailable)
+        for tries in range(1, 4):
+            db.execute(
+                "UPDATE reading_reports SET lease_until=now() WHERE attempt_id=%s", (attempt,)
+            )
+            run_one()
+            row = db.execute(
+                "SELECT tries,status FROM reading_reports WHERE attempt_id=%s", (attempt,)
+            ).fetchone()
+            assert row == {"tries": tries, "status": "failed" if tries == 3 else "pending"}
+            assert not run_one()
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            completed = list(pool.map(lambda _: run_one(), range(2)))
+        assert sum(completed) == 1
+    loaded = client.get("/api/attempts/" + attempt).json()["reading"]
+    if expected == "B2":
+        assert loaded["report_status"] == "failed"
+        assert loaded["report_error"] == "feedback_unavailable"
+    else:
+        assert loaded["report_status"] == "ready" and loaded["report"]["next_steps"]
+    assert loaded["result"] == final["result"]
+    assert not run_one()
+
+
+def test_custom_provider_feedback_uses_only_placement_evidence(monkeypatch):
+    from app.assessment.reading import reports
+    from app.config import Settings
+
+    settings = Settings(
+        _env_file=None,
+        ai_default_provider="custom",
+        ai_default_model="gpt-6-luna",
+        custom_base_url="https://api.gapgpt.ir/v1",
+        custom_api_key="test-key",
+        reading_report_provider="custom",
+        reading_report_model="",
+        reading_report_output_mode="prompt_json",
+    )
+    monkeypatch.setattr(reports, "get_settings", lambda: settings)
+    result = {
+        "fixture": False, "level": "B1", "status": "supported", "modules": [],
+        "reasons": [], "excluded": "not part of the feedback evidence",
+    }
+    breakdown = [{"difficulty": "CORE", "outcome": "correct", "units": 3}]
+
+    def complete(schema, operation, context, instructions, config, metadata):
+        assert operation == "report"
+        assert context == {
+            "level": "B1", "status": "supported", "modules": [], "reasons": [],
+            "difficulty": breakdown,
+        }
+        assert config.endpoint == "https://api.gapgpt.ir/v1/chat/completions"
+        assert config.model == "gpt-6-luna"
+        assert not config.web_search
+        assert "empty resources list" in instructions
+        return {
+            "summary": "You located key details.",
+            "strengths": [],
+            "next_steps": ["Compare the claims in two short passages."],
+            "resources": [
+                {"title": "Unverified lesson", "url": "https://example.org", "practice": "Read"}
+            ],
+        }, config.model, {}
+
+    monkeypatch.setattr(reports, "complete", complete)
+    feedback = reports.generate(result, breakdown)
+    assert feedback.next_steps == ["Compare the claims in two short passages."]
+    assert feedback.resources == []
+    assert result["level"] == "B1"
+
+
+def test_feedback_citations_are_required_and_preserved_in_stream():
+    import json
+
+    from app.assessment.reading.reports import validated_feedback
+    from app.assessment.text_ai.transport import _chat_events
+
+    url = "https://example.org/practice"
+    value = dict(
+        summary="Summary",
+        strengths=[],
+        next_steps=["Try this"],
+        resources=[dict(title="Lesson", url=url, practice="Read")],
+    )
+    annotation = dict(type="url_citation", url_citation=dict(url=url))
+    event = {"choices": [{"delta": {"annotations": [annotation]}}]}
+    wire = b"data: " + json.dumps(event).encode() + b"\n\ndata: [DONE]\n"
+    assert json.loads(_chat_events(wire, 10000))["choices"][0]["message"]["annotations"] == [
+        annotation
+    ]
+    assert validated_feedback(value, [url]).resources[0].url == url
+    with pytest.raises(ValueError):
+        validated_feedback(value, [url + "-other"])
+    value["resources"][0]["url"] = "javascript:alert(1)"
+    with pytest.raises(ValueError):
+        validated_feedback(value, ["javascript:alert(1)"])
+
+
+def test_adaptive_bank_wait_resumes_without_starting_timer(timed, monkeypatch):
+    client, db = timed
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.2.0")
+    get_settings.cache_clear()
+    attempt = start(client, make_profile(client))
+    assert assign(client, attempt, 4).status_code == 422
+    pending = assign(client, attempt, 1)
+    assert pending.status_code == 202 and pending.headers["Retry-After"] == "15"
+    reading = pending.json()["reading"]
+    assert reading["waiting_for_content"] and reading["deadline_at"] is None
+    stock(db, "screening")
+    ready = assign(client, attempt, 1)
+    assert ready.status_code == 200 and not ready.json()["reading"]["waiting_for_content"]
+    assert ready.json()["reading"]["state"] == "ready_to_start"

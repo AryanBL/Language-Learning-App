@@ -4,12 +4,6 @@
 - {id: en-surrounding-punctuation-disabled, language: en, answer: "return shelf.", accepted: ["return shelf"], matches: false}
 - {id: en-surrounding-punctuation-explicit, language: en, answer: "return shelf.", accepted: ["return shelf"], allow_surrounding_punctuation: true, permitted_surrounding_punctuation: ".", matches: true}
 - {id: en-unspecified-synonym, language: en, answer: return rack, accepted: [return shelf], matches: false}
-- {id: fr-composed-accent, language: fr, answer: "e\u0301cole", accepted: [école], matches: true}
-- {id: fr-missing-accent, language: fr, answer: ecole, accepted: [école], matches: false}
-- {id: fr-l-apostrophe, language: fr, answer: "L’ENTRÉE", accepted: ["l'entrée"], ignore_case: true, matches: true}
-- {id: fr-d-apostrophe, language: fr, answer: "d'accord", accepted: ["d’accord"], matches: true}
-- {id: fr-qu-apostrophe, language: fr, answer: "qu’elle", accepted: ["qu'elle"], matches: true}
-- {id: fr-elision-space, language: fr, answer: "l' école", accepted: ["l'école"], matches: false}
-- {id: fr-preserve-hyphen, language: fr, answer: " rendez-vous ", accepted: [rendez-vous], word_count: 1, matches: true}
-- {id: fr-change-hyphen, language: fr, answer: rendez vous, accepted: [rendez-vous], word_count: 2, matches: false}
-- {id: fr-near-answer, language: fr, answer: boîte blanche, accepted: [boîte bleue], matches: false}
+- {id: en-apostrophe-variant, language: en, answer: "don’t", accepted: ["don't"], matches: true}
+- {id: en-preserve-hyphen, language: en, answer: " follow-up ", accepted: [follow-up], word_count: 1, matches: true}
+- {id: en-change-hyphen, language: en, answer: follow up, accepted: [follow-up], word_count: 2, matches: false}

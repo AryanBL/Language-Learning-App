@@ -1,6 +1,6 @@
 # Future runtime integration
 
-The current app accepts English and French and uses a shared writing generation/evaluation provider interface. The existing writing task is a prompt at a band, and the evaluation records a single verdict with criterion findings. The service expects one evaluation per item and a five-task policy. These contracts remain the integration baseline for migration and compatibility. This bundle supplies a versioned design and structured handoffs for a future writing-specific path.
+The current app accepts English and uses a shared writing generation/evaluation provider interface. The existing writing task is a prompt at a band, and the evaluation records a single verdict with criterion findings. The service expects one evaluation per item and a five-task policy. These contracts remain the integration baseline for migration and compatibility. This bundle supplies a versioned design and structured handoffs for a future writing-specific path.
 
 ## Selecting resources and assigning trust
 

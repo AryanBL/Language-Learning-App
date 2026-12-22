@@ -45,10 +45,9 @@ LEAKAGE = re.compile(
     r"private_answers|correct_answer|generation_rationale)[\"']?\s*[:=]"
 )
 MODEL_DIRECTIVE = re.compile(r"(?im)^\s*(?:system|developer|assistant):\s+ignore\b")
-COUNT_QUESTION = re.compile(r"\b(?:combien d(?:e (?!temps\b)|')|how many )")
+COUNT_QUESTION = re.compile(r"\bhow many ", re.IGNORECASE)
 SIMPLE_COUNT = re.compile(
-    r"(?:[0-9]+|zéro|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|"
-    r"treize|quatorze|quinze|seize|zero|one|two|three|four|five|seven|eight|nine|ten|"
+    r"(?:[0-9]+|zero|one|two|three|four|five|seven|eight|nine|ten|"
     r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)"
 )
 
@@ -104,8 +103,7 @@ def validate_evidence(
         )
         require(
             any(
-                option.id == answer
-                and option.text.casefold() == anchors[option.id].text.casefold()
+                option.id == answer and option.text.casefold() == anchors[option.id].text.casefold()
                 for option in unit.response.options
             ),
             "reference_target",
@@ -126,10 +124,12 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
         *(p for passage in public.passages for p in passage.paragraphs),
     ]
     require(distinct(row.id for row in entities), "duplicate_id")
-    require(
-        distinct(p.topic for p in public.passages) and distinct(p.genre for p in public.passages),
-        "passage_diversity",
-    )
+    if len(public.passages) == 2:
+        require(
+            distinct(p.topic for p in public.passages)
+            and distinct(p.genre for p in public.passages),
+            "passage_diversity",
+        )
     require(
         {unit.passage_id for unit in public.scoring_units} == {p.id for p in public.passages},
         "unknown_passage",
@@ -144,6 +144,12 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     except ValueError:
         raise ReadingError("language_mismatch") from None
     for ordinal, (passage, spec) in enumerate(zip(public.passages, bp.specs, strict=True), 1):
+        if ctx.skill_version == "2.2.0":
+            require(
+                {u.difficulty for u in public.scoring_units if u.passage_id == passage.id}
+                == {"FOUNDATION", "CORE", "STRETCH"},
+                "difficulty_mix",
+            )
         with validation_entity(passage.id):
             require(
                 passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
@@ -197,7 +203,7 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 with validation_entity(unit.id):
                     require(
                         not re.fullmatch(
-                            r"[\W_]*(?:placeholder|todo|tbd|lorem ipsum|à compléter)[\W_\d]*",
+                            r"[\W_]*(?:placeholder|todo|tbd|lorem ipsum)[\W_\d]*",
                             unit.prompt,
                             re.I,
                         ),
@@ -238,13 +244,14 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                     "group_members",
                 )
                 family = members[0].family
-                if ctx.skill_version == "2.1.0" and family in {
-                    "MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"
+                if ctx.skill_version in ("2.1.0", "2.2.0") and family in {
+                    "MATCHING_HEADINGS",
+                    "MATCHING_SENTENCE_ENDINGS",
                 }:
                     require(not group.reuse_headings, "group_reuse")
                 if family == "TABLE_COMPLETION":
                     columns = len(group.headers)
-                    maximum = 4 if ctx.skill_version == "2.1.0" else 2
+                    maximum = 4 if ctx.skill_version in ("2.1.0", "2.2.0") else 2
                     require(
                         2 <= columns <= maximum
                         and all(h.strip() for h in group.headers)
@@ -315,11 +322,7 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
             elif unit.family == "YES_NO_NOT_GIVEN":
                 require(ids == {"YES", "NO", "NOT_GIVEN"}, "judgment_options")
             elif isinstance(unit, TrueFalseNotGiven):
-                expected = (
-                    {"TRUE": "true", "FALSE": "false", "NOT_GIVEN": "not given"}
-                    if public.language == "en"
-                    else {"TRUE": "vrai", "FALSE": "faux", "NOT_GIVEN": "non indiqué"}
-                )
+                expected = {"TRUE": "true", "FALSE": "false", "NOT_GIVEN": "not given"}
                 require({o.id: normal(o.text) for o in options} == expected, "tfng_options")
             elif isinstance(unit, ReferenceIdentification):
                 require(len(ids) >= 2, "reference_options")
@@ -343,6 +346,8 @@ def _visible_strings(public: PublicModule):
 @traced
 def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocations=None):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
+    if ctx.skill_version == "2.2.0":
+        require(candidate.contract_version == "2.2.0", "contract_version")
     public = candidate.public
     validate_public(public, ctx, allocations)
     passages = {p.id: p for p in public.passages}
@@ -430,7 +435,6 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
                             contains_extract(
                                 normalization(span.text, rules),
                                 value,
-                                french=public.language == "fr",
                             )
                             for span in key.evidence.anchors
                         ),
@@ -459,6 +463,8 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
 
 @traced
 def validate_review(candidate: Candidate, review: Review):
+    if candidate.skill_version == "2.2.0":
+        require(review.contract_version == "2.2.0", "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
     public = candidate.public
     passages = {p.id: p for p in public.passages}
@@ -484,7 +490,6 @@ def validate_review(candidate: Candidate, review: Review):
                         contains_extract(
                             normalization(span.text, rules),
                             normalization(result.answer, rules),
-                            french=public.language == "fr",
                         )
                         for span in result.evidence.anchors
                     ),

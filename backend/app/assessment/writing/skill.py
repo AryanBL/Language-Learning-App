@@ -115,7 +115,7 @@ class Bundle:
             raise SkillError("Unsupported skill release")
         if (
             set(manifest["blueprints"]) != {"screening", *BANDS}
-            or set(manifest["supported_languages"]) != {"en", "fr"}
+            or set(manifest["supported_languages"]) != {"en"}
             or set(manifest["operations"]) != {*AI_OPERATIONS, "summarize"}
         ):
             raise SkillError("Incomplete manifest")

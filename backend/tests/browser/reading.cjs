@@ -66,14 +66,11 @@ const stageView = diagnostic + ' .reading-module';
     await page.type('#password', process.env.BROWSER_PASSWORD);
     await page.click('form button[type="submit"]');
     await page.waitForSelector('#active-profile');
-    const french = await page.$eval('#active-profile', select =>
-      [...select.options].find(option => option.textContent.includes('French')).value);
-    await page.select('#active-profile', french);
-    await page.waitForSelector('#learning-content[data-learning-language="fr"]');
+    await page.waitForSelector('#learning-content[data-learning-language="en"]');
     await openDiagnostics();
     await press(diagnostic, 'Reading');
     await press(stageView, 'Open reading stage');
-    await page.waitForSelector(stageView + ' article[lang="fr"]');
+    await page.waitForSelector(stageView + ' article[lang="en"]');
     await page.waitForFunction(selector =>
       document.querySelectorAll(selector + ' fieldset').length === 4, {}, stageView);
     const first = await page.$eval(stageView + ' article', node => node.textContent);
@@ -100,7 +97,7 @@ const stageView = diagnostic + ' .reading-module';
     await (await button(stageView, 'Passage 1', true)).click();
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);
     await page.reload();
-    await page.waitForSelector('#learning-content[data-learning-language="fr"]');
+    await page.waitForSelector('#learning-content[data-learning-language="en"]');
     await openDiagnostics();
     await page.waitForSelector(stageView + ' article');
     assert.equal(await page.$eval(stageView + ' article', node => node.textContent), first);

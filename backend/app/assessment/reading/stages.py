@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment import llm_log
-from app.assessment.reading import policy, policy_v3
+from app.assessment.reading import policy
 from app.assessment.reading.configuration import CONFIGURATION_UNAVAILABLE, resolve
 from app.assessment.reading.contracts import (
     RUBRIC,
@@ -77,9 +77,16 @@ def _runtime(a, rows):
 
 @traced
 def view(db, a, *, review_available, group_archived=False):
-    timed = (a["reading_config"] or {}).get("snapshot_version") == 2
+    adaptive = (a["reading_config"] or {}).get("snapshot_version") == 3
+    timed = adaptive or (a["reading_config"] or {}).get("snapshot_version") == 2
     meta = {"version": 3, "max_units": 50} if timed else {}
+    if adaptive:
+        meta.update(max_stages=3, max_units=24)
     if a["state"] == "complete":
+        if adaptive and review_available:
+            from .reports import report_view
+
+            meta.update(report_view(db, a["id"]))
         result = ReadingResult.model_validate(a["reading_result"])
         return ReadingView(
             stage=len(result.modules),
@@ -115,7 +122,7 @@ def view(db, a, *, review_available, group_archived=False):
         if timed:
             from .sessions import session_view
 
-            return session_view(db, current, scored)
+            return session_view(db, current, scored, adaptive=adaptive)
         return ReadingView(
             stage=stage,
             state="in_progress",
@@ -214,6 +221,8 @@ def assign(db, owner, attempt, stage):
             return
         rows = _active(db, attempt, lock_modules=True)
         runtime = _runtime(a, rows)
+        if runtime.config.snapshot_version == 3 and stage > 3:
+            raise HTTPException(422, "Invalid adaptive reading stage")
         invalid = _previous_invalid(rows)
         if invalid is not None:
             footprint("reading.assign.void_invalid_deliveries")
@@ -247,6 +256,10 @@ def assign(db, owner, attempt, stage):
             chosen = _pick(db, a, blueprint, rows, missing_groups)
         if chosen is None:
             footprint("reading.assign.bank_exhausted")
+            if runtime.config.snapshot_version == 3:
+                # The generating attempt is durable demand for the bank worker.
+                llm_log.event("awaiting_content")
+                return "waiting_for_content"
             llm_log.event("bank_exhausted", failed=True)
             unavailable = True
         else:
@@ -261,7 +274,7 @@ def assign(db, owner, attempt, stage):
                     (a["profile_id"],),
                 ).fetchone()
                 extra = accommodation["extra_percent"] if accommodation else 0
-                duration = policy_v3.DURATIONS[blueprint] * (100 + extra) // 100
+                duration = runtime.routing.DURATIONS[blueprint] * (100 + extra) // 100
             db.execute(
                 """INSERT INTO reading_deliveries(
                    id,attempt_id,profile_id,language,stage,module_id,blueprint_id,
@@ -433,4 +446,9 @@ def submit(db, owner, attempt, stage, body: StageSubmission | None):
                    WHERE id=%s""",
                 (result.level, Jsonb(result.model_dump()), attempt),
             )
+            if runtime.config.snapshot_version == 3:
+                db.execute(
+                    "INSERT INTO reading_reports(attempt_id) VALUES (%s) ON CONFLICT DO NOTHING",
+                    (attempt,),
+                )
             finalize(db, a["diagnostic_id"])

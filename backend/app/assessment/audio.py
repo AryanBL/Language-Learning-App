@@ -169,7 +169,7 @@ def synthesize(script: str, language: str) -> tuple[bytes, Recording]:
     started = monotonic()
     source = s.audio_provider or ("fixture" if s.ai_provider == "fixture" else "openai")
     if source == "fixture":
-        voice = {"en": "en-us", "fr": "fr-fr"}[language]
+        voice = "en-us"
         try:
             # Speech is real. Only the script and provider choice are synthetic fixtures.
             with tempfile.TemporaryDirectory() as working:

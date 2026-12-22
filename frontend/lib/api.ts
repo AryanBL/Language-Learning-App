@@ -1,7 +1,12 @@
 import { beginRequestTrace, browserTrace, TRACE_HEADER, type Outcome, type TraceSink } from "./communication";
 
-export const API = (process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:8000")
-  .replace(/\/+$/, "");
+export const API = (
+  typeof window === "undefined"
+    ? process.env.INTERNAL_API_URL?.trim() ||
+      process.env.NEXT_PUBLIC_API_URL?.trim() ||
+      "http://localhost:8000"
+    : ""
+).replace(/\/+$/, "");
 
 export type Account = { id: string; email: string; role: string; verified_at: string | null };
 

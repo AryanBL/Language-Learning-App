@@ -32,6 +32,8 @@ def _error_code(status, error):
     code = error.get("code")
     if status == 429 and code == "PROMOTION_MODEL_LIMIT_REACHED":
         return "promotion_quota_exhausted"
+    if code == "FreeUsageLimitError":
+        return "quota_exhausted"
     if code == "pre_consume_token_quota_failed":
         return "quota_exhausted"
     if status in (401, 403) or code in ("invalid_api_key", "authentication_error", 1002, 1004):
@@ -68,6 +70,7 @@ def _chat_events(raw, max_bytes):
     """Reassemble one Kilo chat completion, requiring an explicit stream terminator."""
     data: dict[str, Any] = {}
     parts = []
+    annotations = []
     reason = None
     for line in raw.splitlines():
         if not line or line.startswith(b":"):
@@ -95,6 +98,8 @@ def _chat_events(raw, max_bytes):
             delta = choice.get("delta", {})
             if not isinstance(delta, dict) or delta.get("tool_calls"):
                 raise ProviderError("invalid_output")
+            if isinstance(delta.get("annotations"), list):
+                annotations.extend(delta["annotations"])
             if delta.get("refusal"):
                 raise ProviderError("model_refusal")
             if delta.get("content") is not None:
@@ -106,6 +111,8 @@ def _chat_events(raw, max_bytes):
     else:
         raise ProviderError("connection")
     data["choices"] = [{"message": {"content": "".join(parts)}, "finish_reason": reason}]
+    if annotations:
+        data["choices"][0]["message"]["annotations"] = annotations
     result = json.dumps(data, ensure_ascii=False).encode()
     if len(result) > max_bytes:
         raise ProviderError("oversize")
@@ -240,6 +247,13 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
         raise ProviderError("invalid_output") from None
     if not isinstance(content, str):
         raise ProviderError("invalid_output")
+    if config.web_search:
+        metadata["citations"] = [
+            item["url_citation"]["url"] for item in (message.get("annotations") or [])
+            if isinstance(item, dict) and item.get("type") == "url_citation"
+            and isinstance(item.get("url_citation"), dict)
+            and isinstance(item["url_citation"].get("url"), str)
+        ]
     value = _decode(content)
     if reading_metadata:
         metadata["response_json_decoded"] = True
@@ -329,7 +343,7 @@ def complete(
                 log.update(raw=raw, http_status=status)
                 if (
                     status == 200
-                    and body.get("stream")
+                    and (body.get("stream") or config.web_search)
                     and raw.lstrip().startswith((b":", b"data:"))
                 ):
                     raw = _chat_events(raw, max_bytes)

@@ -35,11 +35,8 @@ from .contracts import MATCHING
 
 TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
-    "fr": {"TRUE": "Vrai", "FALSE": "Faux", "NOT_GIVEN": "Non indiqué"},
 }
-LEADING_ARTICLE = re.compile(
-    r"^(?:(?:a|an|the|le|la|les|un|une|des)\s+|[ld]['’]\s*)", re.IGNORECASE
-)
+LEADING_ARTICLE = re.compile(r"^(?:(?:a|an|the)\s+)", re.IGNORECASE)
 
 
 def same_referent(first: str, second: str) -> bool:
@@ -67,8 +64,20 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
                 )
             ],
         }
-        for letter, spec, allocation in zip("ab", ctx.blueprint.specs, allocations, strict=True)
+        for letter, spec, allocation in zip(
+            "ab"[: len(allocations)], ctx.blueprint.specs, allocations, strict=True
+        )
     ]
+    if ctx.skill_version == "2.2.0":
+        for slot in slots:
+            questions = slot["questions"]
+            # Match the most demanding operation to STRETCH even after block shuffling.
+            order = ("R02", "R01", "R06", "R03", "R05", "R07", "R04", "R08", "R09")
+            ranked = sorted(questions, key=lambda q: order.index(q["competency"]))
+            for question in questions:
+                question["difficulty"] = "CORE"
+            ranked[0]["difficulty"] = "FOUNDATION"
+            ranked[-1]["difficulty"] = "STRETCH"
     return expand_slots(slots, ctx.blueprint) if ctx.blueprint_version == "2.0.0" else slots
 
 
@@ -203,6 +212,8 @@ class Assembly:
                 "competency": public["competency"],
                 "passage": next(ref for ref, row in self.passages.items() if row is passage),
             }
+            if "difficulty" in public:
+                unit["difficulty"] = public["difficulty"]
             if "task_id" in public:
                 unit["group"] = next(
                     ref for ref, g in passage.groups.items() if g["id"] == public["task_id"]
@@ -231,7 +242,7 @@ class Assembly:
             if "max_words" in response:
                 unit["max_words"] = response["max_words"]
             questions.append(unit)
-        if self.candidate.contract_version == "2.0.0":
+        if self.candidate.contract_version in ("2.0.0", "2.2.0"):
             for row in passages:
                 row["groups"] = row.pop("heading_groups")
                 for group in row["groups"]:
@@ -422,13 +433,7 @@ def _reference_expression(draft, passage, namespace, slot, old, language, *, fle
         )
         if len(occurrences) != 1:
             # Only resolve repetitions when we can name that position publicly.
-            pronouns = ("It",) if language == "en" else ()
-            if flexible:
-                pronouns = (
-                    ("It", "They", "He", "She")
-                    if language == "en"
-                    else ("Il", "Elle", "Ils", "Elles")
-                )
+            pronouns = ("It", "They", "He", "She") if flexible else ("It",)
             target = draft.expression.text
             match = re.match(rf"^[^.!?]+[.!?]\s+({re.escape(target)})\b", source)
             if target in pronouns and match:
@@ -444,9 +449,6 @@ def _reference_expression(draft, passage, namespace, slot, old, language, *, fle
                 prompt = (
                     f"In paragraph {label}, what does “{target}” at the start of the "
                     "second sentence refer to?"
-                    if language == "en"
-                    else f"Dans le paragraphe {label}, que désigne « {target} » "
-                    "au début de la deuxième phrase ?"
                 )
                 return retained_id(expression, previous), prompt
             raise failure("reference_context")
@@ -473,13 +475,9 @@ def _build_question(
     rules = None
     if isinstance(draft, DraftTFNG | timed.WriterClaim):
         answer: str | list[str] = draft.judgment.answer
-        labels = TFNG_LABELS[language]
+        labels = TFNG_LABELS["en"]
         if isinstance(draft, timed.WriterClaim):
-            labels = (
-                {"YES": "Yes", "NO": "No", "NOT_GIVEN": "Not given"}
-                if language == "en"
-                else {"YES": "Oui", "NO": "Non", "NOT_GIVEN": "Non indiqué"}
-            )
+            labels = {"YES": "Yes", "NO": "No", "NOT_GIVEN": "Not given"}
         options = {code: {"id": code, "text": title} for code, title in labels.items()}
         response: dict = {"options": list(options.values())}
         evidence = _evidence(draft.judgment.evidence, passage, namespace, ref)
@@ -492,7 +490,7 @@ def _build_question(
     elif isinstance(draft, DraftMatching | timed.Match):
         if "group" in slot and draft.group != slot["group"]:
             raise failure("allocation")
-        if passage.timed and language == "en":
+        if passage.timed:
             # Some providers append the wire identifier to the learner's prompt.
             prompt = re.sub(rf"\s*\(Group {re.escape(draft.group)}\)$", "", prompt)
         options = lookup(passage.headings, draft.group)
@@ -513,7 +511,6 @@ def _build_question(
                     label,
                     letter,
                     f"Paragraph {letter}",
-                    f"Paragraphe {letter}",
                 ):
                     raise failure("paragraph_choice")
                 option["text"] = letter
@@ -624,7 +621,7 @@ def assemble(
                 ordinal,
                 candidate_id,
                 previous.passages.get(ref) if previous else None,
-                shuffle=ctx.skill_version == "2.1.0",
+                shuffle=ctx.skill_version in ("2.1.0", "2.2.0"),
             )
         except DraftFailure as exc:
             defects.extend(exc.at(ref).defects)
@@ -644,8 +641,10 @@ def assemble(
                     candidate_id,
                     ctx.language,
                     previous.questions.get(qref) if previous else None,
-                    flexible=ctx.skill_version == "2.1.0",
+                    flexible=ctx.skill_version in ("2.1.0", "2.2.0"),
                 )
+                if "difficulty" in definition:
+                    built.public["difficulty"] = definition["difficulty"]
                 questions[qref] = built
                 prior_key = old_keys.get(built.public["id"])
                 keys.append(
@@ -662,7 +661,7 @@ def assemble(
             "candidate_id": candidate_id,
             "skill_version": ctx.skill_version,
             "contract_id": "reading-module-candidate",
-            "contract_version": ctx.blueprint_version,
+            "contract_version": "2.2.0" if ctx.skill_version == "2.2.0" else ctx.blueprint_version,
             "public": {
                 "language": ctx.language,
                 "target_band": ctx.blueprint.target_band,

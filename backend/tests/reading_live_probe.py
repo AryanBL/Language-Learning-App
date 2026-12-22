@@ -129,11 +129,13 @@ def verify_screening_delivery(dsn, module_id, language, frontend_origin):
                     raise RuntimeError("Probe profile verification failed")
                 if client.post("/api/auth/login", json=credentials).status_code != 200:
                     raise RuntimeError("Probe profile login failed")
+                if language != "en":
+                    raise RuntimeError("English is the only supported language")
                 profile = client.post(
                     "/api/profiles",
                     json={
                         "learning_language": language,
-                        "support_language": "en" if language == "fr" else "fr",
+                        "support_language": "en",
                     },
                 ).json()["id"]
 
@@ -186,7 +188,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authorized", action="store_true")
     parser.add_argument("--route", choices=("meta", "google-vertex/global"), default="meta")
-    parser.add_argument("--screening", choices=("en", "fr"))
+    parser.add_argument("--screening", choices=("en",))
     args = parser.parse_args()
     if not args.authorized or os.environ.get("RUN_LIVE_AI_TESTS") != "1":
         parser.error("Live testing requires explicit authorization and RUN_LIVE_AI_TESTS=1.")
@@ -245,9 +247,8 @@ def main():
         if args.screening
         else [
             ("en", "screening"),
-            ("fr", "screening"),
             ("en", "A1"),
-            ("fr", "B1"),
+            ("en", "B1"),
             ("en", "C2"),
         ]
     )

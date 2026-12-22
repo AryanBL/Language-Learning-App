@@ -3,6 +3,7 @@ import json
 import logging
 import uuid
 from contextlib import asynccontextmanager, nullcontext
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -11,6 +12,7 @@ from fastapi.responses import JSONResponse
 from psycopg import OperationalError
 from psycopg_pool import PoolTimeout
 
+from app.assessment.reading.reports import worker as report_worker
 from app.assessment.reading.sessions import worker as reading_worker
 from app.assessment.router import router as assessment_router
 from app.assessment.writing import ai
@@ -36,6 +38,22 @@ logger = logging.getLogger(__name__)
 settings = get_settings()
 
 
+def allowed_frontend_origins() -> set[str]:
+    origins = {settings.frontend_origin}
+    if settings.app_environment in {"development", "test"}:
+        parsed = urlsplit(settings.frontend_origin)
+        if parsed.hostname in {"localhost", "127.0.0.1", "::1"}:
+            port = f":{parsed.port}" if parsed.port is not None else ""
+            origins.update(
+                f"{parsed.scheme}://{host}{port}"
+                for host in ("localhost", "127.0.0.1", "[::1]")
+            )
+    return origins
+
+
+ALLOWED_FRONTEND_ORIGINS = allowed_frontend_origins()
+
+
 @asynccontextmanager
 async def lifespan(app):
     if get_settings().writing_diagnostic_v2_enabled:
@@ -56,11 +74,12 @@ async def lifespan(app):
     stop = asyncio.Event()
     writing = asyncio.create_task(writing_worker(stop))
     reading = asyncio.create_task(reading_worker(stop))
+    reports = asyncio.create_task(report_worker(stop))
     try:
         yield
     finally:
         stop.set()
-        await asyncio.gather(writing, reading)
+        await asyncio.gather(writing, reading, reports)
         pool.close()
         get_pool.cache_clear()
 
@@ -99,7 +118,7 @@ async def browser_safety(request: Request, call_next):
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=sorted(ALLOWED_FRONTEND_ORIGINS),
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "PUT"],
     allow_headers=["Content-Type", TRACE_HEADER],
@@ -112,7 +131,7 @@ app.add_api_route(COLLECTOR_PATH, collect_events, methods=["POST"], include_in_s
 async def request_response(request: Request, call_next, request_id: str):
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         origin = request.headers.get("origin")
-        if origin != settings.frontend_origin:
+        if origin not in ALLOWED_FRONTEND_ORIGINS:
             footprint("main.origin_rejected")
             return JSONResponse({"detail": "Invalid request origin"}, status_code=403)
         if (

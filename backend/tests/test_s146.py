@@ -16,7 +16,6 @@ from app.migrate import FILES, migrate
 
 ANSWERS = {
     "en": "I would like to explain the new plan and give my reasons for making this change.",
-    "fr": "Je voudrais expliquer ce nouveau projet et donner les raisons de ce changement.",
 }
 
 
@@ -40,14 +39,15 @@ def request_id():
 
 
 def profile(c, language, budget, purpose):
+    assert language == "en"
     resp = c.post(
         "/api/profiles",
         json={
             "learning_language": language,
-            "support_language": language,
+            "support_language": "en",
             "preferences": {
                 "purpose": purpose,
-                "interests": ["technology"] if language == "en" else ["travel"],
+                "interests": ["technology"] if budget == 12 else ["travel"],
                 "daily_minutes": budget,
                 "target_skills": ["listening"],
                 "correction": "selective",
@@ -137,16 +137,16 @@ def run_group(c, group, lang, *, errors=False):
 
 
 @pytest.mark.parametrize(
-    ("lang", "budget", "purpose"), [("en", 12, "career"), ("fr", 24, "travel")]
+    ("lang", "budget", "purpose"), [("en", 12, "career"), ("en", 24, "travel")]
 )
-def test_bilingual_diagnostic_to_roadmap_to_practice(
+def test_english_diagnostic_to_roadmap_to_practice(
     learner, site, lang, budget, purpose, monkeypatch, database, tmp_path
 ):
     c = learner
     scope = profile(c, lang, budget, purpose)
     c.patch("/api/me/settings", json={"interface_language": "fa"})
     group = start(c, scope)
-    report = run_group(c, group, lang, errors=lang == "fr")
+    report = run_group(c, group, lang, errors=budget == 24)
     collection = scope + "/roadmaps"
     assert c.get(collection).json()["versions"] == []
     with monkeypatch.context() as patch:
@@ -175,7 +175,7 @@ def test_bilingual_diagnostic_to_roadmap_to_practice(
     assert "passage" not in before["task"] and "answer_index" not in before["task"]
     heard = c.get(activity_path + "/audio")
     assert heard.status_code == 200 and audio.validate_wav(heard.content)
-    if lang == "fr":
+    if budget == 24:
         with psycopg.connect(database) as db:
             recording = db.execute(
                 "SELECT recording_id FROM practice_attempts WHERE id=%s",
@@ -194,7 +194,7 @@ def test_bilingual_diagnostic_to_roadmap_to_practice(
     assert c.get(collection).json()["versions"][0]["completed"] == 1
     assert c.get("/api/diagnostics/" + group["id"]).json() == report
 
-    if lang == "en":
+    if True:
         fresh = start(c, scope)
         run_group(c, fresh, lang)
         newer = c.post(collection, json={}).json()["versions"]
@@ -294,9 +294,9 @@ def test_archive_closes_pending_operations_and_serializes_with_group_writes(lear
     )
 
 
-@pytest.mark.parametrize("language", ["en", "fr"])
 @pytest.mark.parametrize("band", BANDS)
-def test_listening_contract_all_bands(language, band):
+def test_listening_contract_all_bands(band):
+    language = "en"
     ctx = dict(
         skill="listening",
         band=band,
@@ -372,12 +372,12 @@ def test_upgrade_from_005_preserves_existing_diagnostic_evidence(database, tmp_p
         )
         db.execute(
             """INSERT INTO language_profiles(id,owner_id,learning_language,support_language)
-               VALUES (%s,%s,'fr','en')""",
+               VALUES (%s,%s,'en','en')""",
             (profile_id, account),
         )
         db.execute(
             """INSERT INTO assessment_attempts(id,profile_id,request_id,skill,language,
-               support_language,rubric_version,state) VALUES (%s,%s,%s,'writing','fr','en',
+               support_language,rubric_version,state) VALUES (%s,%s,%s,'writing','en','en',
                'cefr-1','generating')""",
             (attempt, profile_id, uuid4()),
         )
@@ -416,7 +416,7 @@ def test_listening_independent_review_hides_key(monkeypatch):
         skill="listening",
         band="A2",
         language="en",
-        support_language="fr",
+        support_language="en",
         rubric_version="cefr-listening-2",
         ordinal=1,
         previous=[],

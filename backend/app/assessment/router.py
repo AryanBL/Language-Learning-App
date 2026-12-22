@@ -130,9 +130,16 @@ def archive_session(diagnostic: UUID, body: Contract, account: Learner, db: DB):
 
 @router.post("/attempts/{attempt}/reading/stage", response_model=Attempt)
 @traced
-def assign_reading_stage(attempt: UUID, body: StageRequest, account: Learner, db: DB):
-    stages.assign(db, account.id, attempt, body.stage)
-    return repository.snapshot(db, account.id, attempt)
+def assign_reading_stage(
+    attempt: UUID, body: StageRequest, account: Learner, db: DB, response: Response
+):
+    outcome = stages.assign(db, account.id, attempt, body.stage)
+    current = repository.snapshot(db, account.id, attempt)
+    if outcome == "waiting_for_content" and current["reading"].state == "ready_to_assign":
+        response.status_code = 202
+        response.headers["Retry-After"] = "15"
+        current["reading"].waiting_for_content = True
+    return current
 
 
 @router.post("/attempts/{attempt}/reading/stages/{stage}/submit", response_model=Attempt)

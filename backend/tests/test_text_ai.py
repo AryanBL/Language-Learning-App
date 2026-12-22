@@ -30,7 +30,7 @@ def test_stream_requires_complete_answer_and_keeps_final_usage():
     events = [
         {"model": "model", "choices": [{"delta": {"reasoning": "not the answer"}}]},
         {"choices": [{"delta": {"content": '{"answer":'}}]},
-        {"choices": [{"delta": {"content": '"café"}'}, "finish_reason": "stop"}]},
+        {"choices": [{"delta": {"content": '"Zürich"}'}, "finish_reason": "stop"}]},
         {"choices": [], "usage": {"total_tokens": 123}},
     ]
     frames = b": keepalive\n\n" + b"".join(
@@ -39,7 +39,7 @@ def test_stream_requires_complete_answer_and_keeps_final_usage():
     complete = frames + b"data: [DONE]\n\n"
     response = json.loads(transport._chat_events(complete, 1024))
     assert response["usage"]["total_tokens"] == 123
-    assert response["choices"][0]["message"]["content"] == '{"answer":"café"}'
+    assert response["choices"][0]["message"]["content"] == '{"answer":"Zürich"}'
     with pytest.raises(ProviderError, match="connection"):
         transport._chat_events(frames, 1024)
     with pytest.raises(ProviderError, match="oversize"):
@@ -706,6 +706,7 @@ def test_usage_cache_and_reasoning_and_cost():
     ("status", "data", "code"),
     [
         (403, {"error": {"code": "pre_consume_token_quota_failed"}}, "quota_exhausted"),
+        (429, {"error": {"code": "FreeUsageLimitError"}}, "quota_exhausted"),
         (401, {"error": {"message": "test-openai-key"}}, "invalid_credentials"),
         (400, {"error": {"code": "model_not_found"}}, "unsupported_model"),
         (400, {"error": {"code": "unsupported_parameter"}}, "unsupported_parameters"),
@@ -901,7 +902,7 @@ def test_timed_reading_wire_roundtrip(
             if band != "C2":
                 paragraph = value["passages"][1]["paragraphs"][1]
                 # Keep both occurrences away from the resolvable second-sentence start.
-                paragraph["text"] = "Bonjour. " + paragraph["text"] + " Il est utile."
+                paragraph["text"] = "Note. " + paragraph["text"] + " It is useful."
             for name in ("passages", "questions"):
                 value[name] = {q["slot"]: q for q in value[name]}
         elif op == "refine":
@@ -939,7 +940,7 @@ def test_timed_reading_wire_roundtrip(
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         provider = bank.ConfiguredContent()
         provider.settings = s
-        result = bank.generate(db, "fr", band, provider)
+        result = bank.generate(db, "en", band, provider)
         assert result.module_id, result.reasons
     expected = ["generate", "review"] if band == "C2" else ["generate"]
     assert operations == [*expected, "refine", "review"]
@@ -1075,3 +1076,31 @@ def test_bank_failed_call_provenance_and_budget(
             {"path": entry["path"], "type": entry["observed"]} for entry in retry["defects"]
         ] == call["schema_errors"]
         assert "untrusted_" not in json.dumps([last, retry])
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_reading_report_preserves_only_url_citations(http_mock, stream):
+    config = resolve_reading(settings(openrouter_api_key="test-key"), "report")
+    url = "https://example.org/lesson"
+    annotations = [
+        {"type": "url_citation", "url_citation": {"url": url}},
+        {"type": "unknown", "url_citation": {"url": "https://example.org/ignored"}},
+    ]
+
+    def exchange(request):
+        body = json.loads(request.content)
+        assert body["plugins"] == [{"id": "web"}]
+        assert body["response_format"]["json_schema"]["strict"]
+        if not stream:
+            return httpx.Response(200, json=reply(config.model, annotations=annotations))
+        frames = [
+            {"model": config.model, "choices": [{"delta": {"content": '{"answer":"ok"}'}}]},
+            {"choices": [{"delta": {"annotations": annotations}, "finish_reason": "stop"}]},
+        ]
+        data = "".join(f"data: {json.dumps(frame)}\n\n" for frame in frames) + "data: [DONE]\n"
+        return httpx.Response(200, content=data.encode())
+
+    http_mock(exchange)
+    metadata = {}
+    assert transport.complete(Example, "report", {}, "skill", config, metadata)[0]["answer"] == "ok"
+    assert metadata["citations"] == [url]

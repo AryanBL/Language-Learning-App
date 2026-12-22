@@ -76,7 +76,7 @@ class Gap(DraftQuestion):
 
 
 class Generation(Contract):
-    passages: list[PassageDraft]
+    passages: list[PassageDraft] = Field(min_length=1, max_length=2)
     questions: list[
         Annotated[
             DraftMultipleChoice

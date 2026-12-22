@@ -1,6 +1,6 @@
 # Writing Diagnostic Skill
 
-This application resource bundle defines an English and French CEFR-oriented writing diagnostic for future integration. The [entrypoint](SKILL.md) and [operation manifest](manifest.yaml) describe the minimum inputs for each operation. The [runtime handoff](references/runtime.md) defines ownership, snapshots, workflow and migration needs. Consult the [source register](references/foundations.md) for framework alignment and app-specific design choices.
+This application resource bundle defines an English CEFR-oriented writing diagnostic for future integration. The [entrypoint](SKILL.md) and [operation manifest](manifest.yaml) describe the minimum inputs for each operation. The [runtime handoff](references/runtime.md) defines ownership, snapshots, workflow and migration needs. Consult the [source register](references/foundations.md) for framework alignment and app-specific design choices.
 
 ## Offline validation
 

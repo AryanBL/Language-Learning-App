@@ -28,59 +28,17 @@ from app.assessment.reading.validation import validate_candidate, validate_revie
 from app.migrate import migrate
 
 
-def test_french_count_question_requires_standalone_variant(monkeypatch):
-    ctx, allocations, slots, _, draft = investigation_fixture("fr", "screening", 1, monkeypatch)
-    item = next(q for q in draft.questions if q.family == "SHORT_ANSWER")
-    item.prompt = "Combien de personnes sont déjà inscrites à l’atelier ?"
-    item.answer = ["douze inscrits"]
-    anchor = item.evidence.anchors[0]
-    paragraph = next(p for p in draft.passages[0].paragraphs if p.ref == anchor.paragraph)
-    paragraph.text += " Nous avons douze inscrits."
-    anchor.text = "douze inscrits"
-    result = assemble(draft, ctx, slots, "missing-count")
-    with pytest.raises(ValueError, match="count_variant"):
-        validate_candidate(result.candidate, ctx, allocations)
-    item.answer.append("douze")
-    result = assemble(draft, ctx, slots, "complete-count")
-    validate_candidate(result.candidate, ctx, allocations)
-    item.prompt = "Depuis combien de temps l’atelier existe-t-il ?"
-    item.answer = ["trois ans"]
-    paragraph.text += " Depuis trois ans."
-    anchor.text = "trois ans"
-    validate_candidate(assemble(draft, ctx, slots, "duration").candidate, ctx, allocations)
-
-
-def test_french_review_supports_only_explicit_elided_article_variants(monkeypatch):
-    ctx, allocations, slots, _, draft = investigation_fixture("fr", "screening", 1, monkeypatch)
-    item = next(q for q in draft.questions if q.family == "SHORT_ANSWER")
-    item.answer = ["l'atelier", "atelier"]
-    anchor = item.evidence.anchors[0]
-    paragraph = next(p for p in draft.passages[0].paragraphs if p.ref == anchor.paragraph)
-    paragraph.text += " Voici l’atelier."
-    anchor.text = "Voici l’atelier."
-    assembly = assemble(draft, ctx, slots, "elision")
-    validate_candidate(assembly.candidate, ctx, allocations)
-    raw = blind_draft(draft)
-    next(u for u in raw["units"] if u["question"] == item.slot)["answer"] = "atelier"
-    review = assemble_review(ReviewDraft.model_validate(raw), assembly)
-    validate_review(assembly.candidate, review)
-    item.answer = ["l'atelier"]
-    strict = assemble(draft, ctx, slots, "elision")
-    with pytest.raises(ValueError, match="review_disagreement"):
-        validate_review(strict.candidate, review)
-
-
 def test_blind_reference_repair_uses_only_exact_public_slot_options():
-    options = [{"ref": "a", "text": "Madame Lopez"}, {"ref": "b", "text": "les clés"}]
+    options = [{"ref": "a", "text": "Doctor Lopez"}, {"ref": "b", "text": "the keys"}]
     question = {"slot": "q-a-4", "family": "REFERENCE_IDENTIFICATION", "options": options}
     public = {"questions": [question]}
-    unit = {"question": "q-a-4", "family": question["family"], "answer": "Madame Lopez"}
-    for change in ({"question": "q-b-4"}, {"answer": "Madame"}, {"answer": "madame lopez"}):
+    unit = {"question": "q-a-4", "family": question["family"], "answer": "Doctor Lopez"}
+    for change in ({"question": "q-b-4"}, {"answer": "Doctor"}, {"answer": "doctor lopez"}):
         raw = {"units": [{**unit, **change}]}
         assert bank._repair_draft(deepcopy(raw), public) == raw
     raw = {"units": [unit]}
     assert bank._repair_draft(deepcopy(raw), public)["units"][0]["answer"] == "a"
-    options.append({"ref": "c", "text": "Madame Lopez"})
+    options.append({"ref": "c", "text": "Doctor Lopez"})
     assert bank._repair_draft(deepcopy(raw), public) == raw
 
 
@@ -290,7 +248,7 @@ def test_rate_limit_budget_preserves_generation_and_review(database, monkeypatch
     assert [op for op, _, _ in content.calls] == ["generate", "generate", "review", "review"]
 
 
-LANGUAGES = ("en", "fr")
+LANGUAGES = ("en",)
 BLUEPRINTS = ("screening", "A1", "A2", "B1", "B2", "C1", "C2")
 
 
@@ -338,14 +296,13 @@ def test_worker_recovers_after_outage_and_stops_at_compatible_targets(database, 
     monkeypatch.setattr(bank, "generate", offline)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         bands = ["screening", "B2"]
-        args = (db, ["fr"], bands, 5, 3, 2)
+        args = (db, ["en"], bands, 5, 3, 2)
         assert [r["reasons"] for r in inventory.replenish(*args)] == [("circuit_open",)]
         for _ in range(4):
             batch = list(inventory.replenish(*args))
             assert len(batch) == 2 and all(r["module_id"] for r in batch), batch
         assert list(inventory.replenish(*args)) == []
-        assert [r["compatible"] for r in inventory.inventory(db, "fr", bands)] == [5, 3]
-        assert [r["compatible"] for r in inventory.inventory(db, "en", bands)] == [0, 0]
+        assert [r["compatible"] for r in inventory.inventory(db, "en", bands)] == [5, 3]
         db.execute(
             """UPDATE reading_modules SET status='retired' WHERE id=(
                SELECT id FROM reading_modules WHERE blueprint_id='B2' LIMIT 1)"""
@@ -361,9 +318,9 @@ def test_worker_rechecks_external_stock_before_spending_budget(database, monkeyp
         monkeypatch.setattr(
             bank, "generate", lambda *_: bank.GenerationResult("test", None, ("review_clarity",))
         )
-        jobs = inventory.replenish(db, ["fr"], ["B2", "C1", "C2"], 1, 1, 2)
+        jobs = inventory.replenish(db, ["en"], ["B2", "C1", "C2"], 1, 1, 2)
         assert next(jobs)["blueprint"] == "B2"
-        assert generate(db, "fr", "C1", FakeProvider()).module_id
+        assert generate(db, "en", "C1", FakeProvider()).module_id
         assert [row["blueprint"] for row in jobs] == ["C2"]
 
 
@@ -424,7 +381,7 @@ def test_draft_rejects_legacy_answer_and_evidence_fields(monkeypatch):
 
 
 def test_missing_numeric_and_ambiguous_evidence_is_rejected(monkeypatch):
-    ctx, _, slots, _, draft = investigation_fixture("fr", "screening", 1, monkeypatch)
+    ctx, _, slots, _, draft = investigation_fixture("en", "screening", 1, monkeypatch)
     raw = draft.model_dump()
     extractive = next(
         q for q in raw["questions"] if q["family"] in {"SHORT_ANSWER", "SENTENCE_COMPLETION"}
@@ -437,10 +394,10 @@ def test_missing_numeric_and_ambiguous_evidence_is_rejected(monkeypatch):
     with pytest.raises(DraftFailure, match="invalid_reference"):
         assemble(GenerationDraft.model_validate(raw), ctx, slots, "replay")
     with pytest.raises(DraftFailure, match="excerpt_not_found"):
-        exact_offset("L’eau est froide.", "L'eau")
+        exact_offset("The trip to Zurich is long.", "Zürich")
     with pytest.raises(DraftFailure, match="excerpt_ambiguous"):
         exact_offset("aaaa", "aa")
-    assert exact_offset("Été — l’eau reste froide.", "l’eau") == (6, 11)
+    assert exact_offset("Slowly—don’t go.", "don’t") == (7, 12)
     assert exact_offset("visit it", "it") == (6, 8)
     with pytest.raises(DraftFailure, match="excerpt_ambiguous"):
         exact_offset("visit it and check it", "it")
@@ -742,7 +699,7 @@ def test_out_of_scope_refinement_is_rejected_without_widening_next_scope(databas
 
 
 def test_whole_passage_absence_and_local_labels(monkeypatch):
-    ctx, allocations, slots, _, draft = investigation_fixture("fr", "screening", 1, monkeypatch)
+    ctx, allocations, slots, _, draft = investigation_fixture("en", "screening", 1, monkeypatch)
     raw = draft.model_dump()
     item = next(q for q in raw["questions"] if q["family"] == "TRUE_FALSE_NOT_GIVEN")
     passage_slot = next(
@@ -755,8 +712,8 @@ def test_whole_passage_absence_and_local_labels(monkeypatch):
         "evidence": {
             "kind": "not_given",
             "searched": searched,
-            "support_absent": "Information absente.",
-            "contradiction_absent": "Aucun élément contraire.",
+            "support_absent": "No paragraph states it.",
+            "contradiction_absent": "No paragraph contradicts it.",
             "nearby": [],
         },
     }
@@ -768,9 +725,9 @@ def test_whole_passage_absence_and_local_labels(monkeypatch):
     )
     unit = result.questions[item["slot"]].public
     assert [choice["text"] for choice in unit["response"]["options"]] == [
-        "Vrai",
-        "Faux",
-        "Non indiqué",
+        "True",
+        "False",
+        "Not given",
     ]
     invalid_review = blind_draft(parsed)
     review_item = next(row for row in invalid_review["units"] if row["question"] == item["slot"])
