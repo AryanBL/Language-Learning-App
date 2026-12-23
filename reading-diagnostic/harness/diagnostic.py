@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import secrets
+import subprocess
 import time
 import urllib.parse
 from datetime import UTC, datetime
@@ -221,17 +222,36 @@ class ReadingDiagnostic:
             reading = attempt.get("reading") or {}
             if reading.get("state") == "ready_to_start" and reading.get("delivery_id"):
                 self.records.event(
-                    "stage_assigned", stage=stage, checks=checks,
+                    "stage_assigned",
+                    stage=stage,
+                    checks=checks,
                     assignment_seconds=round(time.monotonic() - requested_at, 3),
                 )
                 return attempt
             if response.status == 202 or reading.get("waiting_for_content"):
                 if checks == 1 or checks % 4 == 0:
+                    try:
+                        progress = self.stack.generation_status()
+                    except (
+                        OSError,
+                        ValueError,
+                        TimeoutError,
+                        subprocess.SubprocessError,
+                    ):
+                        progress = {}
+                    bands = ", ".join(
+                        f"{band} attempt {row['attempts']}, "
+                        f"last rejection {row['last_rejection'] or '—'}"
+                        for band, row in sorted(progress.items())
+                    )
                     self.records.event(
-                        "stage_waiting_for_content", stage=stage, checks=checks
+                        "stage_waiting_for_content",
+                        stage=stage,
+                        checks=checks,
+                        generation=progress,
                     )
                     print(
-                        f"Stage {stage}: waiting for the reading worker to generate content…",
+                        f"Stage {stage}: waiting… {bands or 'attempt —, last rejection —'}",
                         flush=True,
                     )
                 wait = 3.0 if reading.get("version") == 4 else 15.0
@@ -286,14 +306,18 @@ class ReadingDiagnostic:
         self.records.write_json(f"{stage_dir}/assigned.json", attempt)
         self.records.event("stage_starting", stage=stage, delivery_id=delivery_id)
 
-        started = attempt if reading.get("state") == "in_progress" else (
-            self.api.request(
-                "POST",
-                f"/api/attempts/{self.attempt_id}/reading/{route}/{stage}/start",
-                body={"delivery_id": delivery_id, "confirmed": True},
+        started = (
+            attempt
+            if reading.get("state") == "in_progress"
+            else (
+                self.api.request(
+                    "POST",
+                    f"/api/attempts/{self.attempt_id}/reading/{route}/{stage}/start",
+                    body={"delivery_id": delivery_id, "confirmed": True},
+                )
+                .require(200)
+                .body
             )
-            .require(200)
-            .body
         )
         self.records.write_json(f"{stage_dir}/started.json", started)
         active = started.get("reading") or {}
@@ -305,6 +329,8 @@ class ReadingDiagnostic:
         markdown = render_module(module, stage=stage)
         self.passages[stage] = markdown
         self.records.write_text(f"{stage_dir}/passages.md", markdown)
+        if reading.get("version") == 4 and stage == 1:
+            self.records.write_text("phase-1.md", markdown)
         self._write_passages()
         if not active.get("deadline_at") or not active.get("server_now"):
             raise DiagnosticFailure(f"Stage {stage} did not expose a server deadline")
@@ -420,10 +446,15 @@ class ReadingDiagnostic:
                 attempt = self._wait_evaluation(attempt)
                 continue
             if state == "challenge_choice":
-                attempt = self.api.request(
-                    "POST", f"/api/attempts/{self.attempt_id}/reading/v4/decision",
-                    body={"decision": "start"},
-                ).require(200).body
+                attempt = (
+                    self.api.request(
+                        "POST",
+                        f"/api/attempts/{self.attempt_id}/reading/v4/decision",
+                        body={"decision": "start"},
+                    )
+                    .require(200)
+                    .body
+                )
                 continue
             if state == "archived":
                 raise DiagnosticFailure("The reading attempt was archived")
@@ -436,7 +467,10 @@ class ReadingDiagnostic:
                 if state == "complete" or (attempt.get("reading") or {}).get("result"):
                     break
             current = attempt.get("reading") or {}
-            if current.get("state") in {"ready_to_start", "in_progress"} and current.get("delivery_id"):
+            if current.get("state") in {
+                "ready_to_start",
+                "in_progress",
+            } and current.get("delivery_id"):
                 attempt = self._answer_stage(attempt)
                 continue
             if current.get("state") == "evaluating":

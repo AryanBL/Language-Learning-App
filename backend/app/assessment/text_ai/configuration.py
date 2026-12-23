@@ -397,7 +397,10 @@ def resolve_reading(
         )
         if operation == "report":
             from dataclasses import replace
-            if config.adapter not in {"openrouter", "custom", "kilo"} or config.deadline_seconds >= 240:
+            if (
+                config.adapter not in {"openrouter", "custom", "kilo", "deepseek"}
+                or config.deadline_seconds >= 240
+            ):
                 raise ProviderError("configuration", "reading_report")
             config = replace(config, web_search=config.adapter == "openrouter")
         safe.update(config.metadata())

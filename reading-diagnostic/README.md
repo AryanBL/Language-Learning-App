@@ -77,9 +77,11 @@ private permissions and is ignored by Git.
 | --- | --- |
 | `summary.md`, `summary.json` | Outcome, placement, stage table and failures |
 | `passages.md` | All generated passages and questions in Markdown, without keys |
+| `phase-1.md` | The learner-visible B2 and C1 passages and questions for the two-phase pilot |
 | `answers.md` | Submitted answers, resolved option text and rationales |
 | `diagnostic/` | Learner/profile IDs, stage assignments, timing, drafts, submissions and results |
 | `llm/application/` | Full application trace: requests, responses, parsed content, retries and reports |
+| `llm/application/reading/attempts/<trace>/modules/<module>/validation.md` | Generated drafts, validation stages and rejection reasons for each module candidate |
 | `llm/solver/` | Exact answerer input and every HTTP request, response and format-repair attempt |
 | `llm/index.json` | Stage → module → generation trace correlation, plus the feedback trace |
 | `http/exchanges.jsonl` | API and Mailpit request/response transcript |
@@ -113,7 +115,10 @@ failure.
 ## Two-phase pilot
 
 The isolated Compose harness defaults to timed skill 2.3.0. Export
-`READING_TIMED_SKILL=2.2.0` to exercise the previous timed route. The pilot
+`READING_SEGMENTED_GENERATION=true` to pilot separate passage and question
+calls. The Generation section of `summary.md` shows candidate attempts,
+rejections, accepted latency and call counts per band.
+Export `READING_TIMED_SKILL=2.2.0` to exercise the previous timed route. The pilot
 answers the additional low-band probe when required and chooses start if a
 challenge is offered. Each generated passage has its own trace. See the
 [pilot and recovery guide](../docs/reading-diagnostic-v4.md) for the disposable

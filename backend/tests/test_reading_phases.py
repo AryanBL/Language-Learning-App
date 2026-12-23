@@ -167,7 +167,7 @@ def test_scoped_review(pilot):
             if operation == "review":
                 assert "answer" not in data["public"]["questions"][0]
                 assert len(data["public"]["questions"]) == 12
-                if len(calls) == 2:
+                if "solve_scope" not in data:
                     item = next(
                         q for q in data["public"]["questions"] if q["family"] == "SHORT_ANSWER"
                     )
@@ -185,7 +185,8 @@ def test_scoped_review(pilot):
 
     result = bank.generate(db, "en", "B2", Provider(), fixture=True)
     assert result.module_id, result.reasons
-    assert calls == ["generate", "review", "refine", "review"]
+    generation_calls = 2 if get_settings().reading_segmented_generation else 1
+    assert calls == ["generate"] * generation_calls + ["review", "refine", "review"]
     row = db.execute(
         "SELECT provenance,blind_review FROM reading_modules WHERE id=%s", (result.module_id,)
     ).fetchone()
@@ -356,6 +357,169 @@ def test_pilot_wire_schema():
     assert "difficulty_fit" in review["required"]
 
 
+def test_segment_wire_shapes_and_routes(monkeypatch):
+    from jsonschema import Draft202012Validator
+    from pydantic import SecretStr
+
+    from app.assessment.reading import assembly, bank, scope, skill
+
+    ctx = skill.load_reading_skill("generate", "en", "C1", "2.0.0", skill_version="2.3.0")
+    slots = assembly.slot_table(ctx, skill.select_allocations(ctx.blueprint))
+    data = {**bank._config(ctx), "slots": slots, "_candidate_id": "segments"}
+    content = bank.ConfiguredContent()
+    content.settings = content.settings.model_copy(
+        update={
+            "reading_generation_provider": "openrouter",
+            "reading_generation_model": "nvidia/nemotron-3.5-lightning:free",
+            "reading_generation_output_mode": "json_object",
+            "reading_generation_thinking": False,
+            "openrouter_api_key": SecretStr("offline-test-key"),
+        }
+    )
+    sample = bank.ReadingFixture().complete("generate", data)
+    calls = []
+
+    def transport(model, operation, packet, system, config, metadata, *, adapt_schema, **kwargs):
+        wire = adapt_schema(model.model_json_schema())
+        Draft202012Validator.check_schema(wire)
+        assert not config.thinking and not config.web_search
+        assert "_fallback_model" not in packet
+        calls.append((config.model, config.max_completion_tokens))
+        passage_props = wire["properties"]["passages"]["properties"]["passage-a"]["properties"]
+        if model is scope.Passage230:
+            assert "questions" not in packet["slots"][0]
+            assert set(passage_props) == {"slot", "title", "paragraphs"}
+            assert set(wire["properties"]) == {"passages"}
+            assert "pattern" not in passage_props["paragraphs"]["items"]["properties"]["text"]
+            assert "$defs" not in wire
+            response = {
+                "passages": {
+                    "passage-a": {
+                        key: value
+                        for key, value in sample["passages"][0].items()
+                        if key != "groups"
+                    }
+                }
+            }
+        else:
+            assert model is scope.Bank230
+            assert set(passage_props) == {"slot", "groups"}
+            assert "Quote only from this passage" in system
+            assert "Always write reuse as a JSON boolean" in system
+            assert "DraftParagraph" not in wire["$defs"]
+            assert packet["frozen_passages"][0]["paragraphs"] == sample["passages"][0]["paragraphs"]
+            response = {
+                "passages": {
+                    "passage-a": {
+                        "slot": "passage-a",
+                        "groups": sample["passages"][0]["groups"],
+                    }
+                },
+                "questions": {q["slot"]: q for q in sample["questions"]},
+                "rationale": sample["rationale"],
+            }
+        return response, config.model, {}
+
+    monkeypatch.setattr(bank.transport, "complete", transport)
+    raw, _, _ = content.complete(scope.Passage230, "generate", {**data, "segment": "passage"}, "")
+    frozen = scope.Passage230.model_validate(raw).model_dump()["passages"]
+    fallback = "nvidia/nemotron-3.5-super-vl:free"
+    raw, _, _ = content.complete(
+        scope.Bank230,
+        "generate",
+        {**data, "segment": "questions", "frozen_passages": frozen, "_fallback_model": fallback},
+        "",
+    )
+    assert scope.Bank230.model_validate(raw).model_dump()["questions"] == sample["questions"]
+    assert calls == [("nvidia/nemotron-3.5-lightning:free", 2500), (fallback, 5000)]
+    assert content.settings.reading_generation_model == calls[0][0]
+
+
+@pytest.mark.parametrize(
+    "failure", [None, "passage", "questions", "short", "bad_repair", "always_short"]
+)
+def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
+    from app.assessment.reading import bank
+
+    _, db, _ = pilot
+    fallback = "nvidia/nemotron-3.5-super-vl:free"
+    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
+    monkeypatch.setenv("READING_GENERATION_FALLBACK_MODEL", fallback)
+    get_settings.cache_clear()
+    fixture = bank.ReadingFixture()
+    calls = []
+    original = None
+
+    class Provider:
+        def complete(self, schema, operation, data, system):
+            nonlocal original
+            segment = data.get("segment", operation)
+            calls.append((segment, data.get("_fallback_model")))
+            value = fixture.complete(operation, data)
+            if segment == "passage":
+                original = value["passages"][0]["paragraphs"].copy()
+            if segment == failure and "_fallback_model" not in data:
+                # Schema failure before the other segment or the blind review can run.
+                value.pop("passages" if segment == "passage" else "questions")
+            elif (failure in ("short", "bad_repair") and segment == "passage") or (
+                failure == "always_short" and segment in ("passage", "length_repair")
+            ):
+                value["passages"][0]["paragraphs"] = [
+                    {**p, "text": "Short text."} for p in original
+                ]
+            if segment == "length_repair":
+                assert data["passage_word_counts"]["passage_words"] < 100
+                if failure == "bad_repair" and calls.count(("length_repair", None)) == 1:
+                    value["passages"][0]["extra"] = "filtered by the schema"
+            if segment == "questions":
+                assert data["frozen_passages"][0]["paragraphs"] == original
+            return value, data.get("_fallback_model", "primary"), {}
+
+    result = bank.generate(db, "en", "B2", Provider(), fixture=True)
+    row = db.execute("SELECT provenance FROM reading_modules WHERE blueprint_id='B2'").fetchone()[
+        "provenance"
+    ]
+    if failure == "always_short":
+        assert result.module_id is None and result.reasons == ("passage_length",)
+        assert calls == [(seg, None) for seg in ("passage", "length_repair", "length_repair")]
+        return
+    assert result.module_id, result.reasons
+    expected = [(seg, None) for seg in ("passage", "questions", "review")]
+    if failure == "bad_repair":
+        expected[1:1] = [("length_repair", None), ("length_repair", None)]
+        assert row["last_rejection"] == "schema_validation"
+        assert row["calls"][1]["schema_error_paths"]
+    elif failure == "short":
+        expected.insert(1, ("length_repair", None))
+        assert row["last_rejection"] == "passage_length"
+        assert row["calls"][0]["passage_words"] < row["calls"][1]["passage_words"]
+    elif failure:
+        index = 0 if failure == "passage" else 1
+        expected[index : index + 1] = [(failure, None), (failure, None), (failure, fallback)]
+        assert row["calls"][index]["schema_error_paths"]
+    assert calls == expected
+    assert row["call_counts"] == {seg: sum(s == seg for s, _ in calls) for seg, _ in calls}
+    assert row["calls"][-2]["passage_words"] >= 500
+    assert sum(row["calls"][-2]["paragraph_words"]) == row["calls"][-2]["passage_words"]
+
+
+def test_segmented_fixture_parity():
+    from app.assessment.reading import assembly, bank, scope, skill
+
+    for band in ("B2", "C1", "C2", "A2"):
+        ctx = skill.load_reading_skill("generate", "en", band, "2.0.0", skill_version="2.3.0")
+        slots = assembly.slot_table(ctx, skill.select_allocations(ctx.blueprint))
+        data = {**bank._config(ctx), "slots": slots, "_candidate_id": "fixture-parity"}
+        one = bank.ReadingFixture().complete("generate", data)
+        fixture = bank.ReadingFixture()
+
+        def ask(schema, operation, packet):
+            return schema.model_validate(fixture.complete(operation, packet))
+
+        split = bank._author_module(ask, lambda _: True, None, data, get_settings(), "")
+        assert split == scope.Generation230.model_validate(one)
+
+
 def test_pair_quality_and_public_projection(pilot):
     from copy import deepcopy
 
@@ -521,7 +685,10 @@ def test_incompatible_candidate_rejected_before_review(pilot, monkeypatch):
     calls = db.execute(
         "SELECT provenance->'calls' AS calls FROM reading_modules WHERE blueprint_id='B2'"
     ).fetchone()["calls"]
-    assert [item["operation"] for item in calls] == ["generate"]
+    expected = (
+        ["passage", "questions"] if get_settings().reading_segmented_generation else ["generate"]
+    )
+    assert [item["segment"] for item in calls] == expected
 
 
 def test_worker_settings_and_allocation_exclusions():

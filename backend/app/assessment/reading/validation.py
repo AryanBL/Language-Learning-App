@@ -110,7 +110,17 @@ def validate_evidence(
         )
 
 
-def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=None):
+def passage_length_ok(count: int, minimum: int, maximum: int, *, relaxed: bool = False) -> bool:
+    if relaxed:
+        # Allow ten percent around the band range while keeping a finite bound.
+        minimum -= minimum // 10
+        maximum += maximum // 10
+    return minimum <= count <= maximum
+
+
+def validate_public(
+    public: PublicModule, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
+):
     bp = ctx.blueprint
     require(public.language == ctx.language, "language_mismatch")
     require((public.blueprint_id, public.blueprint_version) == (bp.id, bp.version), "blueprint")
@@ -164,7 +174,12 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
             )
             require(
                 word_count(passage.text) == passage.word_count
-                and (ctx.skill_version != "2.3.0" or spec.words.includes(passage.word_count)),
+                and (
+                    ctx.skill_version != "2.3.0"
+                    or passage_length_ok(
+                        passage.word_count, spec.words.min, spec.words.max, relaxed=relaxed
+                    )
+                ),
                 "passage_length",
             )
             require(
@@ -353,12 +368,14 @@ def _visible_strings(public: PublicModule):
 
 
 @traced
-def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocations=None):
+def validate_candidate(
+    candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
+):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
     if ctx.skill_version in ("2.2.0", "2.3.0"):
         require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
-    validate_public(public, ctx, allocations)
+    validate_public(public, ctx, allocations, relaxed=relaxed)
     passages = {p.id: p for p in public.passages}
     groups = {g.id: g for g in public.groups}
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -471,7 +488,7 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
 
 
 @traced
-def validate_review(candidate: Candidate, review: Review):
+def validate_review(candidate: Candidate, review: Review, *, warnings: list[str] | None = None):
     if candidate.skill_version in ("2.2.0", "2.3.0"):
         require(review.contract_version == candidate.skill_version, "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -487,9 +504,14 @@ def validate_review(candidate: Candidate, review: Review):
             require(not result.ambiguous, "review_ambiguous")
             require(not result.unanswerable, "review_unanswerable")
             require(not result.external_knowledge, "review_external_knowledge")
-            if result.answer is None or result.evidence is None:
-                raise ReadingError("review_missing_evidence")
             unit = units[result.unit_id]
+            if result.answer is None or result.evidence is None:
+                if warnings is not None:
+                    if result.answer is not None:
+                        require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+                    warnings.append("review_missing_evidence")
+                    continue
+                raise ReadingError("review_missing_evidence")
             validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
             rules = keys[result.unit_id].normalization
@@ -504,6 +526,25 @@ def validate_review(candidate: Candidate, review: Review):
                     ),
                     "review_extract_evidence",
                 )
-    if review.findings:
-        raise ReadingError("review_" + review.findings[0].dimension)
-    require(all(review.quality.model_dump().values()), "review_quality")
+    for finding in review.findings:
+        code = "review_" + finding.dimension
+        if warnings is None or finding.dimension not in {
+            "cefr",
+            "competency",
+            "difficulty",
+            "distractors",
+            "topic",
+        }:
+            raise ReadingError(code)
+        warnings.append(code)
+    quality = review.quality.model_dump()
+    if warnings is not None:
+        for field in (
+            "cefr_plausible",
+            "competency_fit",
+            "topic_and_genre_fit",
+            "distractors_plausible",
+        ):
+            if not quality.pop(field):
+                warnings.append("review_quality_" + field)
+    require(all(quality.values()), "review_quality")

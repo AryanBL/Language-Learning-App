@@ -84,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log-dir", type=Path, help="Read host-run logs instead of Compose")
     parser.add_argument("--skill", choices=["reading", "listening", "writing"], default="reading")
-    parser.add_argument("--trace", help="Exact trace UUID, including rotated logs")
+    parser.add_argument("--trace", help="Exact trace ID, including rotated logs")
     parser.add_argument(
         "--payloads", action="store_true", help="Print private payloads for a trace"
     )

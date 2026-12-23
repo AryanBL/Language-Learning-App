@@ -143,6 +143,14 @@ class Settings(BaseSettings):
     reading_worker_language: Literal["en"] = "en"
     reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
+    reading_segmented_generation: bool = False
+    reading_relaxed_pilot_validation: bool = False
+    reading_passage_attempts: int = Field(default=2, ge=1, le=3)
+    reading_question_attempts: int = Field(default=2, ge=1, le=3)
+    reading_length_repairs: int = Field(default=2, ge=0, le=2)
+    reading_passage_max_completion_tokens: PositiveInt = 2500
+    reading_questions_max_completion_tokens: PositiveInt = 5000
+    reading_generation_fallback_model: str = ""
     reading_waiting_only: bool = True
     reading_stock_per_band: int = Field(default=3, ge=0, le=50)
     reading_custom_spacing_seconds: float | None = Field(default=None, ge=0, le=120)
@@ -232,7 +240,7 @@ class Settings(BaseSettings):
 
     reading_call_timeout_seconds: Seconds = 30
     reading_generation_attempts: int = Field(default=3, ge=1, le=3)
-    reading_max_calls_per_module: int = Field(default=6, ge=2, le=6)
+    reading_max_calls_per_module: int = Field(default=10, ge=2, le=16)
     reading_max_http_attempts: int | None = Field(default=None, ge=2, le=24)
     reading_module_deadline_seconds: Seconds = 900
     reading_free_spacing_seconds: float = Field(default=15, ge=0, le=120)

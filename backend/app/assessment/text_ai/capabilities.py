@@ -148,6 +148,7 @@ MODELS = {
     "deepseek": {
         "deepseek-flash": DEEPSEEK_FLASH,
         "deepseek-v4-flash": replace(DEEPSEEK_FLASH, model_alias_for="deepseek-flash"),
+        "deepseek-v4.1-flash": DEEPSEEK_FLASH,
         "deepseek-v4-flash-vision-exp": replace(DEEPSEEK_FLASH, model_alias_for="deepseek-flash"),
         "deepseek-v4-pro": replace(
             DEEPSEEK_FLASH,

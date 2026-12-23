@@ -9,6 +9,7 @@ import socket
 import subprocess
 import tarfile
 import tempfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -92,6 +93,7 @@ services:
       READING_DIAGNOSTIC_V3_ENABLED: "true"
       READING_TIMED_SKILL: "{version}"
       READING_WAITING_ONLY: "1"
+      READING_SEGMENTED_GENERATION: "${{READING_SEGMENTED_GENERATION:-false}}"
       READING_WORKER_LANGUAGE: en
 """
         self.run.write_text("compose.override.yaml", text)
@@ -331,6 +333,53 @@ services:
                 }
             )
         return rows
+
+    def generation_status(self) -> dict[str, dict[str, Any]]:
+        """Read content-free progress from the isolated harness database."""
+        query = """
+            SELECT json_build_object(
+                'band', blueprint_id, 'status', status,
+                'last_rejection', provenance->>'last_rejection',
+                'call_counts', provenance->'call_counts',
+                'latency_ms', provenance->'trace_time_to_complete_ms'
+            ) FROM reading_modules ORDER BY generated_at, id
+        """
+        result = self.run_command(
+            "exec",
+            "-T",
+            "db",
+            "psql",
+            "-U",
+            "language",
+            "-d",
+            "language",
+            "-At",
+            "-c",
+            query,
+            check=False,
+            timeout=5,
+        )
+        bands: dict[str, dict[str, Any]] = {}
+        if result.returncode:
+            return bands
+        for line in result.stdout.splitlines():
+            row = json.loads(line)
+            band = bands.setdefault(
+                row["band"],
+                dict(
+                    attempts=0,
+                    last_rejection=None,
+                    accepted_latency_ms=None,
+                    call_counts=Counter(),
+                ),
+            )
+            band["attempts"] += 1
+            if row["last_rejection"]:
+                band["last_rejection"] = row["last_rejection"]
+            if row["status"] == "accepted":
+                band["accepted_latency_ms"] = row["latency_ms"]
+            band["call_counts"].update(row["call_counts"] or {})
+        return bands
 
     def down(self) -> None:
         try:

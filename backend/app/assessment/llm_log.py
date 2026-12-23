@@ -41,6 +41,63 @@ def _clean(value, secrets):
     return value
 
 
+def local_timestamp():
+    """Local system wall clock, with the host timezone offset, to milliseconds."""
+    return datetime.now().astimezone().isoformat(timespec="milliseconds")
+
+
+def new_trace_id():
+    """A readable, sortable correlation ID stamped with the local system time."""
+    stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
+    return f"{stamp}-{uuid4().hex}"
+
+
+def _request_details(body):
+    """Small, safe request summary for metadata logs and call artifacts."""
+    if not isinstance(body, dict):
+        return {}
+    details = {}
+    messages = body.get("messages")
+    if isinstance(messages, list):
+        details["message_count"] = len(messages)
+        details["message_roles"] = [
+            item.get("role") for item in messages if isinstance(item, dict)
+        ]
+        details["prompt_chars"] = sum(
+            len(item.get("content"))
+            for item in messages
+            if isinstance(item, dict) and isinstance(item.get("content"), str)
+        )
+    for key in (
+        "model",
+        "stream",
+        "max_tokens",
+        "max_completion_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "seed",
+        "reasoning",
+        "reasoning_effort",
+        "thinking",
+        "thinking_budget",
+        "enable_thinking",
+    ):
+        if body.get(key) is not None:
+            details[key] = body[key]
+    for key in ("tools", "tool_choice"):
+        if body.get(key) is not None:
+            details[key] = body[key] if key == "tool_choice" else len(body[key])
+    response_format = body.get("response_format")
+    if isinstance(response_format, dict):
+        details["response_format_type"] = response_format.get("type")
+        schema = response_format.get("json_schema")
+        if isinstance(schema, dict):
+            details["response_format_name"] = schema.get("name")
+            details["response_format_strict"] = schema.get("strict")
+    return details
+
+
 def _append(path, record, settings):
     # The API and bank worker share a mount; lock across rotations as well as writes.
     append_rotating(
@@ -64,6 +121,7 @@ def event(name, *, payload=None, failed=False, **fields):
         secrets = credential_secrets(settings) + ctx.get("_extra", ())
         data = {
             "timestamp": datetime.now(UTC).isoformat(timespec="milliseconds"),
+            "local_timestamp": local_timestamp(),
             **{k: v for k, v in ctx.items() if not k.startswith("_")},
             "event": name,
             "elapsed_ms": round((monotonic() - ctx["_start"]) * 1000),
@@ -124,7 +182,7 @@ def capture(skill, *, trace_id=None, **fields):
     token = _context.set(
         {
             "skill": skill,
-            "trace_id": trace_id or str(uuid4()),
+            "trace_id": trace_id or new_trace_id(),
             "_start": monotonic(),
             **fields,
         }
@@ -158,7 +216,7 @@ def workflow(skill):
                 label = context["skill"]
             if label not in ("reading", "listening", "writing"):
                 return fn(*args, **kwargs)
-            trace_id = str(uuid4())
+            trace_id = new_trace_id()
             started = monotonic()
             run = (
                 attempt_log.start_run(
@@ -220,6 +278,7 @@ def exchange(operation, provider, body, key, timeout, deadline):
         model=body.get("model"),
         _extra=(key.get_secret_value(),) if key else (),
     )
+    request_details = _request_details(body)
     event(
         "request",
         payload=body,
@@ -228,6 +287,7 @@ def exchange(operation, provider, body, key, timeout, deadline):
         request_bytes=len(
             json.dumps(body, ensure_ascii=False, default=str).encode(errors="replace")
         ),
+        **request_details,
     )
     start = monotonic()
     result = {}
@@ -241,12 +301,18 @@ def exchange(operation, provider, body, key, timeout, deadline):
         bind(_response=None)
         raw = result.pop("raw", b"")
         parsed = result.pop("parsed", None)
+        response_details = {"raw_chars": len(raw)}
+        if isinstance(parsed, dict):
+            response_details["parsed_keys"] = sorted(str(key) for key in parsed)[:32]
+        elif parsed is not None:
+            response_details["parsed_type"] = type(parsed).__name__
         event(
             "response",
             duration_ms=round((monotonic() - start) * 1000),
             failed=bool(result.get("error")),
             response_bytes=len(raw),
             payload={"raw": raw.decode(errors="replace"), "parsed": parsed},
+            **response_details,
             **result,
         )
 

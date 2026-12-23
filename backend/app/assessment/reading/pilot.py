@@ -60,6 +60,8 @@ def pilot(bands, *, scoped_fixture=False):
                     )
                     fields = (
                         "operation",
+                        "segment",
+                        "attempt",
                         "skill_version",
                         "latency_ms",
                         "usage",
@@ -69,10 +71,16 @@ def pilot(bands, *, scoped_fixture=False):
                         "validation_failure",
                         "packet_chars",
                         "passage_words",
+                        "paragraph_words",
+                        "normalizations",
+                        "schema_error_paths",
                         "full_chars",
                         "solve_count",
                         "requested_model",
+                        "actual_model",
                         "provider",
+                        "thinking",
+                        "wire_reasoning",
                         "http_status",
                     )
                     print(

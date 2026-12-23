@@ -253,6 +253,8 @@ class Solver:
                 payload["temperature"] = self.settings.temperature
             if self.settings.max_tokens is not None:
                 payload["max_tokens"] = self.settings.max_tokens
+            if self.settings.reasoning_disabled:
+                payload["thinking"] = {"type": "disabled"}
             directory = f"{base_dir}/attempt-{attempt:02d}"
             self.run.write_json(
                 f"{directory}/request.json",

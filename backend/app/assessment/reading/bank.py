@@ -50,8 +50,8 @@ from app.assessment.reading.skill import (
     load_blueprint_contexts,
     select_allocations,
 )
-from app.assessment.reading.text import ReadingError, require
-from app.assessment.reading.validation import validate_candidate, validate_review
+from app.assessment.reading.text import ReadingError, require, word_count
+from app.assessment.reading.validation import passage_length_ok, validate_candidate, validate_review
 from app.assessment.text_ai import transport
 from app.assessment.text_ai.configuration import (
     PERMANENT_ERRORS,
@@ -83,6 +83,23 @@ def _safe_word_aim(words: dict) -> int:
     return low + round((high - low) * 0.25)
 
 
+def _passage_metrics(passages):
+    counts = []
+    if isinstance(passages, dict):
+        passages = list(passages.values())
+    for passage in passages if isinstance(passages, list) else ():
+        if not isinstance(passage, dict):
+            continue
+        paragraphs = passage.get("paragraphs")
+        if isinstance(paragraphs, dict):
+            paragraphs = list(paragraphs.values())
+        for paragraph in paragraphs if isinstance(paragraphs, list) else ():
+            text = paragraph.get("text") if isinstance(paragraph, dict) else paragraph
+            if isinstance(text, str):
+                counts.append(word_count(text))
+    return {"paragraph_words": counts, "passage_words": sum(counts) if counts else None}
+
+
 def _retry_delay(exc: ProviderError, attempt: int, base: float = 15) -> float:
     """Seconds to wait before repeating a transient request.
 
@@ -100,25 +117,44 @@ def structured_schema(model):
     return _strict_schema(model.model_json_schema())
 
 
+def _schema_refs(node) -> set[str]:
+    found: set[str] = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "$ref" and isinstance(child, str):
+                    found.add(child.rsplit("/", 1)[-1])
+                else:
+                    walk(child)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(node)
+    return found
+
+
+def _reachable_defs(definitions, names):
+    pending = set(names)
+    while pending:
+        name = pending.pop()
+        refs = _schema_refs(definitions.get(name)) - names
+        names.update(refs)
+        pending.update(refs)
+    return names
+
+
+def _prune_defs(schema):
+    definitions = schema.pop("$defs", {})
+    names = _reachable_defs(definitions, _schema_refs(schema))
+    if names:
+        schema["$defs"] = {name: value for name, value in definitions.items() if name in names}
+    return schema
+
+
 def _union_reachable_defs(schema) -> set[str]:
     """Names of `$defs` a top-level `anyOf` can select from, transitively."""
-
-    def refs_of(node) -> set[str]:
-        found: set[str] = set()
-
-        def walk(value):
-            if isinstance(value, dict):
-                for key, child in value.items():
-                    if key == "$ref" and isinstance(child, str):
-                        found.add(child.rsplit("/", 1)[-1])
-                    else:
-                        walk(child)
-            elif isinstance(value, list):
-                for item in value:
-                    walk(item)
-
-        walk(node)
-        return found
 
     union_defs: set[str] = set()
 
@@ -128,7 +164,7 @@ def _union_reachable_defs(schema) -> set[str]:
                 if key in {"anyOf", "oneOf"} and isinstance(child, list):
                     for branch in child:
                         if isinstance(branch, dict):
-                            union_defs.update(refs_of(branch))
+                            union_defs.update(_schema_refs(branch))
                         walk(branch)
                 else:
                     walk(child)
@@ -137,16 +173,7 @@ def _union_reachable_defs(schema) -> set[str]:
                 walk(item)
 
     walk(schema)
-    definitions = schema.get("$defs", {}) if isinstance(schema, dict) else {}
-    pending = set(union_defs)
-    while pending:
-        name = pending.pop()
-        target = definitions.get(name)
-        if isinstance(target, dict):
-            for ref in refs_of(target) - union_defs:
-                union_defs.add(ref)
-                pending.add(ref)
-    return union_defs
+    return _reachable_defs(schema.get("$defs", {}), union_defs)
 
 
 def _paragraph_plan(target):
@@ -154,14 +181,51 @@ def _paragraph_plan(target):
     return count, round(target / count)
 
 
+def _paragraph_schema(props, definitions, passage, letters, *, word_pattern):
+    count = passage["paragraphs"]["max"]
+    paragraph = deepcopy(definitions["DraftParagraph"])
+    paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
+    props["paragraphs"].update(items=paragraph)
+    if passage.get("word_budget"):
+        props["paragraphs"].update(minItems=count, maxItems=count)
+        if word_pattern:
+            low, high = passage["word_budget"]
+            paragraph["properties"]["text"]["pattern"] = rf"^\S+( \S+){{{low - 1},{high - 1}}}$"
+
+
 def _slot_schema(
-    schema, questions, *, review, passages=(), flexible=False, language="en", public_passages=()
+    schema,
+    questions,
+    *,
+    review,
+    passages=(),
+    flexible=False,
+    language="en",
+    public_passages=(),
+    segment=None,
+    word_pattern=True,
 ):
     """Require one object per allocated slot, including an independent UNSOLVED path."""
     schema = deepcopy(schema)
+    definitions = schema["$defs"]
+    if segment in ("passage", "length_repair"):
+        passage = passages[0]
+        slot = passage["slot"]
+        item = definitions.pop("PassageOnly")
+        props = item["properties"]
+        props["slot"] = {"type": "string", "enum": [slot]}
+        _paragraph_schema(
+            props, definitions, passage, list(ascii_lowercase), word_pattern=word_pattern
+        )
+        schema["properties"]["passages"] = {
+            "type": "object",
+            "properties": {slot: item},
+            "required": [slot],
+            "additionalProperties": False,
+        }
+        return _prune_defs(schema)
     field = "units" if review else "questions"
     mapping = schema["properties"][field]["items"]["discriminator"]["mapping"]
-    definitions = schema["$defs"]
 
     def branch(family, slot):
         item = deepcopy(definitions[mapping[family].split("/")[-1]])
@@ -201,7 +265,8 @@ def _slot_schema(
         del definitions[ref.split("/")[-1]]
     if passages:
         passage_fields = {}
-        v3 = "PassageDraft" in definitions
+        bank_only = segment == "questions"
+        v3 = bank_only or "PassageDraft" in definitions
         if v3:
             definitions["Normalization"]["properties"]["surrounding_punctuation"] = {
                 "type": "string",
@@ -215,25 +280,19 @@ def _slot_schema(
             if flexible:
                 searched = definitions["AbsenceEvidence"]["properties"]["searched"]
                 searched["items"] = {"type": "string", "enum": letters}
-        template = definitions.pop("PassageDraft" if v3 else "DraftPassage")
+        template = definitions.pop(
+            "GroupsOnly" if bank_only else "PassageDraft" if v3 else "DraftPassage"
+        )
         for passage in passages:
             slot = passage["slot"]
             item = deepcopy(template)
             props = item["properties"]
             props["slot"] = {"type": "string", "enum": [slot]}
             if v3:
-                limits = passage["paragraphs"]
-                count = limits["max"]
-                minimum = 0
-                paragraph = deepcopy(definitions["DraftParagraph"])
-                paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
-                # Only the phased pilot supplies paragraph budgets.
-                props["paragraphs"].update(items=paragraph)
-                if passage.get("word_budget"):
-                    low, high = passage["word_budget"]
-                    props["paragraphs"].update(minItems=count, maxItems=count)
-                    paragraph["properties"]["text"]["pattern"] = (
-                        rf"^\S+( \S+){{{low - 1},{high - 1}}}$"
+                count = passage["paragraphs"]["max"]
+                if not bank_only:
+                    _paragraph_schema(
+                        props, definitions, passage, letters, word_pattern=word_pattern
                     )
                 for q in passage["questions"]:
                     question_props = fields[q["slot"]]["properties"]
@@ -302,7 +361,7 @@ def _slot_schema(
                         if flexible:
                             options.update(minItems=0, maxItems=count)
                         else:
-                            options.update(minItems=minimum, maxItems=count)
+                            options.update(minItems=0, maxItems=count)
                     elif family in MATCHING:
                         options.update(minItems=len(spec["questions"]) + 1)
                         if flexible and family in {
@@ -345,7 +404,7 @@ def _slot_schema(
             "required": list(passage_fields),
             "additionalProperties": False,
         }
-    return schema
+    return _prune_defs(schema) if segment == "questions" else schema
 
 
 def _unpack_slots(raw, field, slots, ref):
@@ -730,6 +789,11 @@ def _repair_draft(raw, public=None):
         for passage in passages:
             if not isinstance(passage, dict):
                 continue
+            groups = passage.get("groups")
+            if isinstance(groups, list):
+                for group in groups:
+                    if isinstance(group, dict):
+                        group.pop("family", None)
             paragraphs = passage.get("paragraphs")
             if isinstance(paragraphs, dict) and all(
                 isinstance(item, dict) and item.get("ref") == ref
@@ -741,11 +805,6 @@ def _repair_draft(raw, public=None):
                 paragraphs = passage["paragraphs"]
             if not isinstance(paragraphs, list):
                 continue
-            groups = passage.get("groups")
-            if isinstance(groups, list):
-                for group in groups:
-                    if isinstance(group, dict):
-                        group.pop("family", None)
             seen: set[str] = set()
             for index, paragraph in enumerate(paragraphs):
                 if not isinstance(paragraph, dict) or index >= len(ascii_lowercase):
@@ -910,13 +969,16 @@ def kilo_settings(settings):
     return settings.model_copy(update=updates)
 
 
-def _english_slot_guidance(questions):
+def _english_slot_guidance(questions, *, frozen=False):
     """Keep authoring instructions specific to the allocated tasks."""
     families = {q["family"] for q in questions}
     lines = []
     if "REFERENCE_IDENTIFICATION" in families:
         lines.append(
-            "Introduce the antecedent as the subject of sentence one. Begin sentence two "
+            "Find a short antecedent and its unique third-person pronoun in one paragraph. "
+            "Quote them exactly."
+            if frozen
+            else "Introduce the antecedent as the subject of sentence one. Begin sentence two "
             "with the pronoun. Use the same paragraph for both citations."
         )
     if any(q.get("competency") == "R05" for q in questions):
@@ -939,6 +1001,324 @@ def _english_slot_guidance(questions):
     return "".join("\n" + line for line in lines)
 
 
+def _passage_fact_plan(questions):
+    families = {q["family"] for q in questions}
+    facts = []
+    if "REFERENCE_IDENTIFICATION" in families:
+        facts.append(
+            "Start one paragraph with a concrete noun phrase of up to four words as subject. "
+            "Start its next sentence with It or They referring to that subject. Use that "
+            "pronoun only once in the paragraph, counting both cases."
+        )
+    if "YES_NO_NOT_GIVEN" in families:
+        facts.append("Develop two contrasting views and make clear which view the writer endorses.")
+    extracts = sum(q["family"] in EXTRACTIVE for q in questions)
+    if extracts:
+        facts.append(
+            f"Include {extracts} separate extractable details in different sentences, such as a "
+            "distinctive number, date or named object stated exactly once."
+        )
+    if any(q["competency"] == "R09" for q in questions):
+        facts.append(
+            "Put a claim and a specific example or qualification that changes its interpretation "
+            "in two different paragraphs."
+        )
+    if any(q["competency"] == "R04" for q in questions):
+        facts.append("Place two concrete clues in separate sentences for an implied conclusion.")
+    if families.intersection({"TABLE_COMPLETION", "FLOWCHART_COMPLETION"}):
+        facts.append("Include comparable attributes or a sequence of clearly ordered steps.")
+    return facts
+
+
+def _segment_prompt(segment, data):
+    plan = data["slots"][0]
+    if segment == "questions":
+        return (
+            "\nUse the supplied frozen passage as the sole source. Quote only from this "
+            "passage. Return the groups for its slot, every allocated question and a brief "
+            "rationale. The passage entry contains only slot and groups. Every group must "
+            "include ref, instructions, headers, reuse and options. Always write reuse as "
+            "a JSON boolean, including false when options cannot be reused. Use empty headers "
+            "outside tables. Each choice question has four options with refs a–d. "
+            "For true/false and writer-claim questions, put answer and evidence inside "
+            "judgment. Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
+            "For NOT_GIVEN use evidence.kind=not_given with searched (all paragraph refs in "
+            "order), support_absent, contradiction_absent and nearby (an array of excerpts). "
+            "Leave anchors out of NOT_GIVEN evidence. Give one short justification per "
+            "question. Copy each exact "
+            "evidence excerpt from its single cited paragraph. Use separate facts, and keep "
+            "extractive answers out of all prompts and options. For gaps set "
+            "surrounding_punctuation to the empty string."
+        )
+    words = plan["words"]
+    count = plan["paragraphs"]["max"]
+    aim = words["target"]
+    per_paragraph = round(aim / count)
+    instructions = (
+        f"\nWrite an English {plan['genre']} about {plan['topic']} for {plan['band']} readers. "
+        f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
+        f"connected ideas. {plan['complexity']} "
+        f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
+        f"Aim for {aim} prose words, about {per_paragraph} per paragraph. Develop each paragraph "
+        f"in about four complete sentences averaging {round(per_paragraph / 4)} words each. "
+        f"The total must be between {words['min']} and {words['max']} words excluding the title. "
+        "Use a fresh title. Return only the passage slot, title and paragraphs. "
+        "Each paragraph has exactly two fields, ref and text. Count words silently."
+    )
+    if plan["band"] == "A2":
+        instructions += (
+            "\nInclude two prominent A1-accessible facts about a concrete time, place or object."
+        )
+    if segment == "length_repair":
+        counts = data["passage_word_counts"]
+        current = counts["passage_words"]
+        verb = "Add" if current < aim else "Remove"
+        change = round(abs(aim - current) / count)
+        instructions += (
+            f"\nRevise the supplied passage, which contains {current} prose words. "
+            f"{verb} about {abs(aim - current)} words total, about {change} per paragraph. "
+            "Preserve the title, paragraph order, existing facts, attribution and relationships. "
+            "To expand, develop the examples and connections within each paragraph. To shorten, "
+            "trim supporting wording while retaining the facts. Return the full revised passage."
+        )
+    return instructions + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
+
+
+def _check_segment_slots(output, data):
+    """Apply the keyed shape to JSON arrays as well as schema-guided objects."""
+    plan = data["slots"][0]
+    passage = output.passages[0]
+    path: tuple[str | int, ...] = ("passages", 0, "slot")
+    if passage.slot == plan["slot"]:
+        if data["segment"] == "questions":
+            groups = {g.ref for g in passage.groups}
+            questions = {q.slot: q.family for q in output.questions}
+            if groups != {g["ref"] for g in plan["groups"]} or len(groups) != len(passage.groups):
+                path = ("passages", 0, "groups")
+            elif questions != {q["slot"]: q["family"] for q in plan["questions"]} or len(
+                questions
+            ) != len(output.questions):
+                path = ("questions",)
+            else:
+                return
+        else:
+            refs = [p.ref for p in passage.paragraphs]
+            if refs == list(ascii_lowercase[: plan["paragraphs"]["max"]]):
+                return
+            path = ("passages", 0, "paragraphs")
+    raise DraftFailure(Defect("draft_schema", "schema_validation", path=path, observed="slot_plan"))
+
+
+def _passage_verdicts(
+    slots,
+    *,
+    outcome,
+    defects=(),
+    result=None,
+    draft=None,
+    warnings=(),
+    stages=None,
+):
+    """Build an acceptance or rejection verdict for each passage slot.
+
+    Defects are attributed to a passage when their entity names that passage, its
+    canonical id, one of its question slots, or one of its canonical question ids.
+    Module-wide defects are attached to every passage so no verdict is unexplained.
+    """
+    slots = list(slots or ())
+    if not slots:
+        return []
+    ref_to_passage = {}
+    for slot in slots:
+        ref = slot["slot"]
+        ref_to_passage[ref] = ref
+        for question in slot.get("questions", ()):
+            ref_to_passage[question["slot"]] = ref
+    passage_ids = {}
+    canonical_to_slot = {}
+    if result is not None:
+        for ref, row in getattr(result, "passages", {}).items():
+            public = getattr(row, "public", None) or {}
+            if isinstance(public, dict) and public.get("id"):
+                passage_ids[ref] = public["id"]
+                canonical_to_slot[public["id"]] = ref
+        for ref, row in getattr(result, "questions", {}).items():
+            public = getattr(row, "public", None) or {}
+            if isinstance(public, dict) and public.get("id"):
+                canonical_to_slot[public["id"]] = ref_to_passage.get(ref, ref)
+    ref_to_passage.update(canonical_to_slot)
+    candidate_passages = {}
+    if result is not None:
+        for index, passage in enumerate(getattr(result.candidate.public, "passages", ())):
+            if index < len(slots):
+                candidate_passages[slots[index]["slot"]] = (
+                    passage.model_dump() if hasattr(passage, "model_dump") else passage
+                )
+    draft_passages = {}
+    for passage in getattr(draft, "passages", ()) if draft is not None else ():
+        if hasattr(passage, "model_dump"):
+            data = passage.model_dump()
+        elif isinstance(passage, dict):
+            data = passage
+        else:
+            continue
+        if data.get("slot"):
+            draft_passages[data["slot"]] = data
+    records = [
+        defect.record() if hasattr(defect, "record") else dict(defect)
+        for defect in (defects or ())
+    ]
+    verdicts = []
+    for slot in slots:
+        slot_name = slot["slot"]
+        public = candidate_passages.get(slot_name) or {}
+        raw_draft = draft_passages.get(slot_name) or {}
+        words = public.get("word_count")
+        paragraphs = public.get("paragraphs")
+        if not paragraphs:
+            paragraphs = raw_draft.get("paragraphs") or []
+        if words is None and paragraphs:
+            texts = [
+                paragraph.get("text") if isinstance(paragraph, dict) else paragraph
+                for paragraph in paragraphs
+            ]
+            words = sum(word_count(text) for text in texts if isinstance(text, str))
+        reasons = []
+        for record in records:
+            entity = record.get("entity")
+            target = ref_to_passage.get(entity) if entity else None
+            if target == slot_name or entity in {slot_name, passage_ids.get(slot_name)}:
+                reasons.append({**record, "scope": "passage"})
+            elif target is None and entity not in ref_to_passage:
+                reasons.append({**record, "scope": "module"})
+        status = "accepted" if outcome == "accepted" or not reasons else "rejected"
+        verdicts.append(
+            {
+                "passage_slot": slot_name,
+                "passage_id": passage_ids.get(slot_name) or public.get("id"),
+                "title": public.get("title") or raw_draft.get("title"),
+                "outcome": status,
+                "module_outcome": outcome,
+                "reasons": reasons,
+                "warnings": list(warnings or ()),
+                "band": slot.get("band"),
+                "genre": slot.get("genre"),
+                "topic": slot.get("topic"),
+                "word_count": words,
+                "word_range": slot.get("words"),
+                "paragraph_count": len(paragraphs),
+                "question_slots": [q["slot"] for q in slot.get("questions", ())],
+                "question_count": len(slot.get("questions") or ()),
+                "stages": dict(stages or ()),
+            }
+        )
+    return verdicts
+
+
+def _emit_passage_verdicts(verdicts):
+    for verdict in verdicts:
+        payload = {"title": verdict["title"]} if verdict.get("title") else None
+        fields = {key: value for key, value in verdict.items() if key != "title"}
+        llm_log.event(
+            "passage_verdict",
+            payload=payload,
+            failed=verdict["outcome"] != "accepted",
+            **fields,
+        )
+
+
+def _author_module(ask, room, record_failure, details, settings, fallback_model):
+    def request(schema, segment, data, attempts, reserve):
+        for index in range(attempts):
+            try:
+                return ask(schema, "generate", {**data, "segment": segment})
+            except DraftFailure as exc:
+                code = str(exc)
+                retryable = {"schema_validation", "invalid_json", "circuit_open"} | TRANSIENT_ERRORS
+                if index + 1 < attempts and code in retryable and room(1 + reserve):
+                    record_failure(exc, terminal=False)
+                    continue
+                if fallback_model and code == "schema_validation" and room(1 + reserve):
+                    record_failure(exc, terminal=False)
+                    return ask(
+                        schema,
+                        "generate",
+                        {**data, "segment": segment, "_fallback_model": fallback_model},
+                    )
+                raise
+
+    passage = request(scoped.Passage230, "passage", details, settings.reading_passage_attempts, 2)
+    plan = details["slots"][0]
+    words = plan["words"]
+    error = None
+    for repair in range(settings.reading_length_repairs + 1):
+        frozen = passage.model_dump()["passages"]
+        counts = _passage_metrics(frozen)
+        if error is None:
+            if passage_length_ok(
+                counts["passage_words"],
+                words["min"],
+                words["max"],
+                relaxed=settings.reading_relaxed_pilot_validation,
+            ):
+                llm_log.event(
+                    "passage_draft_verdict",
+                    passage_slot=plan["slot"],
+                    outcome="accepted",
+                    stage="passage_length_check",
+                    passage_words=counts["passage_words"],
+                    word_range={"min": words["min"], "max": words["max"]},
+                )
+                break
+            error = DraftFailure(Defect("passage_length_check", "passage_length", plan["slot"]))
+            llm_log.event(
+                "passage_draft_verdict",
+                failed=True,
+                passage_slot=plan["slot"],
+                outcome="rejected",
+                stage="passage_length_check",
+                reason="passage_length",
+                passage_words=counts["passage_words"],
+                word_range={"min": words["min"], "max": words["max"]},
+            )
+        if repair == settings.reading_length_repairs or not room(3):
+            raise error
+        record_failure(error, terminal=False)
+        try:
+            passage = ask(
+                scoped.Passage230,
+                "generate",
+                {
+                    **details,
+                    "segment": "length_repair",
+                    "previous_passages": frozen,
+                    "passage_word_counts": counts,
+                },
+            )
+        except DraftFailure as exc:
+            if str(exc) != "schema_validation":
+                raise
+            error = exc
+        else:
+            error = None
+    questions = request(
+        scoped.Bank230,
+        "questions",
+        {**details, "frozen_passages": frozen},
+        settings.reading_question_attempts,
+        1,
+    )
+    return scoped.Generation230(
+        passages=[
+            timed.PassageDraft(
+                **passage.passages[0].model_dump(), groups=questions.passages[0].groups
+            )
+        ],
+        questions=questions.questions,
+        rationale=questions.rationale,
+    )
+
+
 class ConfiguredContent:
     def __init__(self) -> None:
         self.settings = get_settings()
@@ -953,7 +1333,20 @@ class ConfiguredContent:
         try:
             settings = self.settings
             phased = data.get("skill_version") == "2.3.0"
-            if phased and operation in ("generate", "refine"):
+            segment = data.get("segment")
+            passage_only = segment in ("passage", "length_repair")
+            if segment:
+                system += _segment_prompt(segment, data)
+                tokens = (
+                    settings.reading_passage_max_completion_tokens
+                    if passage_only
+                    else settings.reading_questions_max_completion_tokens
+                )
+                updates = {"reading_generation_max_completion_tokens": tokens}
+                if data.get("_fallback_model"):
+                    updates["reading_generation_model"] = data["_fallback_model"]
+                settings = settings.model_copy(update=updates)
+            elif phased and operation in ("generate", "refine"):
                 plan = data["slots"][0]
                 words_spec = plan["words"]
                 n = plan["paragraphs"]["max"]
@@ -975,8 +1368,7 @@ class ConfiguredContent:
                         "qualifications before drafting questions."
                     )
                 elif any(
-                    defect.get("code") == "passage_length"
-                    for defect in data.get("defects") or ()
+                    defect.get("code") == "passage_length" for defect in data.get("defects") or ()
                 ):
                     system += (
                         "\nThe passage word count is a hard constraint: final prose must "
@@ -1043,10 +1435,13 @@ class ConfiguredContent:
                     }
                 )
                 or config.adapter == "kilo"
-                or (flexible and config.adapter == "custom")
+                or (flexible and config.adapter in ("custom", "deepseek"))
             )
             review = operation == "review"
-            if keyed:
+            questions = []
+            if keyed and passage_only:
+                system += "\nReturn passages as an object keyed by passage slot."
+            if keyed and not passage_only:
                 questions = (
                     data["public"]["questions"]
                     if review
@@ -1065,7 +1460,11 @@ class ConfiguredContent:
                                     "Give one verbatim anchor from each of TWO DIFFERENT "
                                     "paragraphs, with distinct paragraph letters."
                                 )
-                            if not review and q["family"] == "REFERENCE_IDENTIFICATION":
+                            if (
+                                not review
+                                and not segment
+                                and q["family"] == "REFERENCE_IDENTIFICATION"
+                            ):
                                 system += (
                                     f"\n{q['slot']}: plan the reference paragraph before "
                                     "writing. Use a short concrete noun phrase ONCE in the "
@@ -1093,7 +1492,7 @@ class ConfiguredContent:
                                     "Omit text already printed around the blank."
                                 )
                     if not review:
-                        system += _english_slot_guidance(questions)
+                        system += _english_slot_guidance(questions, frozen=segment == "questions")
                         system += (
                             "\nUse paragraph refs a, b, c, ... in exact sequence with no repeats "
                             "or gaps. For REFERENCE_IDENTIFICATION expression.text is only "
@@ -1340,6 +1739,8 @@ class ConfiguredContent:
                         public_passages=data["public"]["passages"] if flexible and review else (),
                         flexible=flexible,
                         language=data.get("language") or "en",
+                        segment=segment,
+                        word_pattern=config.output_mode != "json_object",
                     )
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
@@ -1385,10 +1786,14 @@ class ConfiguredContent:
                     raise ProviderError("module_deadline")
                 config = replace(config, deadline_seconds=min(config.deadline_seconds, left))
             try:
+                packet = {key: value for key, value in data.items() if not key.startswith("_")}
+                if passage_only:
+                    packet["slots"] = [{"slot": data["slots"][0]["slot"]}]
+                    packet.pop("passage_word_counts", None)
                 raw, model, usage = transport.complete(
                     schema,
                     operation,
-                    {key: value for key, value in data.items() if key != "_candidate_id"},
+                    packet,
                     system,
                     config,
                     self.metadata,
@@ -1408,7 +1813,8 @@ class ConfiguredContent:
                 raise
             if paced:
                 reliability.report(self.db, route, spacing, reservation)
-            if keyed and not review and data.get("draft_version") == "2.0.0":
+            normalizations = self.metadata.setdefault("normalizations", [])
+            if keyed and not review and not passage_only and data.get("draft_version") == "2.0.0":
                 passages = raw.get("passages") if isinstance(raw, dict) else None
                 for spec in data["slots"]:
                     if not isinstance(passages, dict) or spec["slot"] not in passages:
@@ -1416,15 +1822,30 @@ class ConfiguredContent:
                     passage = passages[spec["slot"]]
                     if isinstance(passage, dict) and spec["groups"]:
                         refs = [{"slot": g["ref"]} for g in spec["groups"]]
-                        passages[spec["slot"]] = _unpack_slots(passage, "groups", refs, "ref")
+                        unpacked = _unpack_slots(passage, "groups", refs, "ref")
+                        if unpacked is not passage:
+                            normalizations.append("unpack_groups")
+                            passages[spec["slot"]] = unpacked
             if keyed and operation == "refine":
                 raw = _merge_patch(raw, data["previous_draft"], data["repair_scope"])
             elif keyed and isinstance(raw, dict):
                 if operation == "generate" and flexible:
-                    raw = _normalize_generate_shape(raw, data["slots"])
-                raw = _unpack_slots(raw, field, questions, "question" if review else "slot")
+                    normalized = _normalize_generate_shape(raw, data["slots"])
+                    if normalized != raw:
+                        normalizations.append("normalize_generation_shape")
+                        raw = normalized
+                if not passage_only:
+                    unpacked = _unpack_slots(
+                        raw, field, questions, "question" if review else "slot"
+                    )
+                    if unpacked is not raw:
+                        normalizations.append(f"unpack_{field}")
+                        raw = unpacked
                 if not review:
-                    raw = _unpack_slots(raw, "passages", data["slots"], "slot")
+                    unpacked = _unpack_slots(raw, "passages", data["slots"], "slot")
+                    if unpacked is not raw:
+                        normalizations.append("unpack_passages")
+                        raw = unpacked
             return raw, model, usage
         except ProviderError as exc:
             self.metadata.update(exc.metadata)
@@ -1645,6 +2066,7 @@ def generate(
     review_findings: list[dict] = []
     calls = 0
     trace_calls: list[dict] = []
+    call_counts: dict[str, int] = {}
     trace_started = monotonic()
     deadline = trace_started + settings.reading_module_deadline_seconds
     http_limit = settings.reading_max_http_attempts or settings.reading_max_calls_per_module
@@ -1662,6 +2084,17 @@ def generate(
 
     carry_delay = 0.0
     phased = ctx.skill_version == "2.3.0"
+    relaxed = phased and settings.reading_relaxed_pilot_validation
+    segmented = phased and settings.reading_segmented_generation
+    fallback_model = settings.reading_generation_fallback_model.strip() if segmented else ""
+    if fallback_model and isinstance(content, ConfiguredContent):
+        try:
+            primary = resolve_reading(content.settings, "generate", require_credentials=False)
+        except ProviderError:
+            fallback_model = ""
+        else:
+            if primary.model == fallback_model or primary.provider == "fixture":
+                fallback_model = ""
     initial_review = None
     extras = (
         scoped.supplement(scoped.PublicExamples(db), ctx, slots)
@@ -1671,13 +2104,20 @@ def generate(
     for attempt in range(2 if phased else settings.reading_generation_attempts):
         if phased and attempt and not permitted_scope:
             break
-        if not room(2):
+        if not room(3 if segmented and not permitted_scope else 2):
             break
         footprint("reading.bank.begin_candidate")
         scope = permitted_scope
         op: Operation = "refine" if scope else "generate"
         module_id = str(uuid4())
-        llm_log.bind(module_id=module_id, candidate=attempt + 1, operation=op, call_id=None)
+        llm_log.bind(
+            module_id=module_id,
+            candidate=attempt + 1,
+            operation=op,
+            segment=None,
+            attempt=None,
+            call_id=None,
+        )
         llm_log.event("candidate")
         provenance = {
             "trace_id": trace_id,
@@ -1687,6 +2127,7 @@ def generate(
             "scoring_policy": snapshot.obj["scoring_policy"],
             "competency_groups": ctx.blueprint.module_competency_groups,
             "calls": [],
+            "call_counts": {},
             "stages": {},
         }
         db.execute(
@@ -1716,24 +2157,55 @@ def generate(
                 carry_delay = 0.0
                 footprint("reading.bank.transient_retry")
             context = contexts[operation]
+            segment = data.get("segment", operation)
             full_size = len(json.dumps(data)) if phased else 0
             if phased and operation == "refine":
                 data = scoped.packet(data)
-            if extras:
-                data = {**data, "public_examples": extras}
+            examples = [] if segment in ("passage", "length_repair") else extras
+            if examples:
+                data = {**data, "public_examples": examples}
+            families = {f for row in allocations for f in row.families}
+            if segment in ("passage", "length_repair"):
+                system = "Write a natural reading-assessment passage. " + "\n".join(
+                    f.content
+                    for f in context.instruction_fragments
+                    if f.sources[0].endswith("levels.yaml")
+                )
+            elif segment == "questions":
+                fragments = tuple(
+                    f
+                    for f in context.instruction_fragments
+                    if not f.sources[0].endswith("/generate.md")
+                )
+                system = replace(context, instruction_fragments=fragments).compile(
+                    families=families
+                )
+            else:
+                system = context.compile(families=families)
             delay = 0.0
-            for retry in range(TRANSIENT_RETRIES + 1):
+            retry_limit = 0 if data.get("segment") else TRANSIENT_RETRIES
+            for retry in range(retry_limit + 1):
                 if retry:
                     with llm_log.phase("retry_wait", seconds=delay):
                         sleep(min(delay, max(0, deadline - monotonic())))
                     footprint("reading.bank.transient_retry")
                 calls += 1
                 requests += 1
+                call_counts[segment] = call_counts.get(segment, 0) + 1
+                counts = provenance["call_counts"]
+                counts[segment] = counts.get(segment, 0) + 1
                 call = {
                     **_trace(context),
+                    "segment": segment,
+                    "attempt": call_counts[segment],
+                    **_passage_metrics(data.get("frozen_passages")),
+                    "normalizations": [],
+                    "schema_error_paths": [],
                     "request_attempted": False,
                     "retry_count": sum(item["operation"] == operation for item in trace_calls),
                 }
+                if data.get("_fallback_model"):
+                    call["fallback"] = "generation_segment"
                 if phased:
                     call.update(
                         scoped=operation == "refine" or "solve_scope" in data,
@@ -1743,14 +2215,21 @@ def generate(
                         solve_count=len(data.get("solve_scope", projection["questions"]))
                         if operation == "review"
                         else 0,
-                        sources=[r["source"] for r in extras],
-                        supplement_chars=len(json.dumps(extras)),
+                        sources=[r["source"] for r in examples],
+                        supplement_chars=len(json.dumps(examples)),
                     )
                 provenance["calls"].append(call)
                 trace_calls.append(call)
-                llm_log.bind(attempt=call["retry_count"] + 1, call_id=None)
-                llm_log.event("attempt")
+                llm_log.bind(segment=segment, attempt=call["attempt"], call_id=None)
+                llm_log.event(
+                    "attempt",
+                    call_counts=call_counts,
+                    schema=getattr(schema, "__name__", str(schema)),
+                    request_chars=len(json.dumps(data, ensure_ascii=False, default=str)),
+                    transport_retry=retry if phased else None,
+                )
                 start = monotonic()
+                raw = None
                 try:
                     if monotonic() >= deadline:
                         if isinstance(content, ConfiguredContent):
@@ -1760,18 +2239,30 @@ def generate(
                         schema,
                         operation,
                         {**_config(context), **data},
-                        context.compile(families={f for row in allocations for f in row.families}),
+                        system,
                     )
                     call.update(model=model, usage=usage, outcome="returned")
+                    if isinstance(content, ConfiguredContent):
+                        call["normalizations"].extend(content.metadata.get("normalizations", ()))
                     if phased and operation == "refine":
                         raw = _merge_patch(raw, previous.model_dump(), scope)
+                    if (
+                        isinstance(raw, dict)
+                        and "passages" in raw
+                        and not data.get("frozen_passages")
+                    ):
+                        call.update(_passage_metrics(raw["passages"]))
+                    normalized = _repair_draft(deepcopy(raw), data.get("public"))
+                    if normalized != raw:
+                        call["normalizations"].append("repair_draft")
                     try:
-                        output = schema.model_validate(_repair_draft(raw, data.get("public")))
+                        output = schema.model_validate(normalized)
                     except ValidationError as exc:
                         errors = schema_defects(schema, exc, "draft_schema")
                         call["schema_errors"] = [
                             {"path": item.path, "type": item.observed} for item in errors
                         ]
+                        call["schema_error_paths"] = [item.path for item in errors]
                         call.update(
                             outcome="schema_validation", validation_failure="schema_validation"
                         )
@@ -1779,8 +2270,11 @@ def generate(
                         raise DraftFailure(*errors) from None
                     # PostgreSQL JSONB cannot store NUL, including escaped JSON NULs.
                     if re.search(r"\\u00(?:0[0-8bef]|1[0-9a-f])", output.model_dump_json()):
+                        call.update(outcome="invalid_control_character")
                         raise DraftFailure(Defect("draft_schema", "invalid_control_character"))
-                    provenance["stages"][f"{operation}_draft"] = "passed"
+                    if data.get("segment"):
+                        _check_segment_slots(output, data)
+                    provenance["stages"][f"{segment}_draft"] = "passed"
                     llm_log.event("validated", payload=output.model_dump())
                     return output
                 except ProviderError as exc:
@@ -1811,7 +2305,7 @@ def generate(
                     )
                     if (
                         retryable
-                        and retry < TRANSIENT_RETRIES
+                        and retry < retry_limit
                         and room(1 if operation == "review" else 2)
                     ):
                         switch = (
@@ -1832,21 +2326,42 @@ def generate(
                         delay = 0 if switch else _retry_delay(exc, retry, retry_base)
                         continue
                     if exc.code in TRANSIENT_ERRORS:
-                        carry_delay = _retry_delay(exc, TRANSIENT_RETRIES, retry_base)
+                        carry_delay = _retry_delay(exc, retry_limit, retry_base)
                     raise DraftFailure(Defect(stage, exc.code)) from None
+                except DraftFailure as exc:
+                    call.update(outcome=str(exc), validation_failure=str(exc))
+                    if str(exc) == "schema_validation":
+                        call["schema_error_paths"] = [item.path for item in exc.defects]
+                    raise
                 finally:
                     if isinstance(content, ConfiguredContent):
-                        call.update(content.metadata)
+                        call.update(
+                            {k: v for k, v in content.metadata.items() if k != "normalizations"}
+                        )
                     if call.get("provider") == "fixture":
                         provenance["fixture"] = True
                     call["latency_ms"] = round((monotonic() - start) * 1000)
                     llm_log.event(
                         "attempt_end",
+                        payload=raw if operation in ("generate", "refine") else None,
                         duration_ms=call["latency_ms"],
                         outcome=call.get("outcome"),
                         failed=call.get("outcome") != "returned",
+                        error=call.get("outcome") if call.get("outcome") != "returned" else None,
+                        model=call.get("model"),
+                        actual_model=call.get("actual_model"),
+                        provider=call.get("provider"),
+                        usage=call.get("usage"),
                         fallback=call.get("fallback"),
                         retry_after=call.get("retry_after"),
+                        validation_failure=call.get("validation_failure"),
+                        paragraph_words=call["paragraph_words"],
+                        passage_words=call["passage_words"],
+                        normalizations=call["normalizations"],
+                        schema_error_paths=call["schema_error_paths"],
+                        schema_errors=call.get("schema_errors"),
+                        call_counts=call_counts,
+                        request_attempted=call.get("request_attempted"),
                     )
                     if not db.closed:
                         db.execute(
@@ -1859,22 +2374,35 @@ def generate(
             call = trace_calls[-1]
             call["defects"] = items
             call["failure_stage"] = exc.defects[0].stage
+            call["failure_code"] = exc.defects[0].code
             call["validation_failure"] = str(exc)
+            provenance["last_rejection"] = str(exc)
             llm_log.event(
                 "rejection",
                 failed=True,
                 stage=call["failure_stage"],
                 reason=str(exc),
+                code=exc.defects[0].code,
+                entity=exc.defects[0].entity,
+                segment=call.get("segment") or call.get("operation"),
+                attempt=call.get("attempt"),
+                errors=len(items),
                 payload=items,
             )
             if terminal:
                 provenance["stages"][exc.defects[0].stage] = "failed"
+            elif not db.closed:
+                db.execute(
+                    "UPDATE reading_modules SET provenance=%s WHERE id=%s",
+                    (Jsonb(provenance), module_id),
+                )
 
         def finalize(outcome):
             provenance.update(
                 outcome=outcome,
                 content_operations=calls,
                 request_budget_used=requests,
+                trace_call_counts=call_counts.copy(),
                 trace_usage=summarize(trace_calls),
                 trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
             )
@@ -1923,7 +2451,11 @@ def generate(
                 schema = timed.Refinement if op == "refine" else timed.Generation
             if phased:
                 schema = scoped.Refinement230 if op == "refine" else scoped.Generation230
-            draft = ask(schema, op, details)
+            if segmented and op == "generate":
+                draft = _author_module(ask, room, record_failure, details, settings, fallback_model)
+                provenance["stages"]["generate_draft"] = "passed"
+            else:
+                draft = ask(schema, op, details)
             if op == "refine":
                 assert previous is not None
                 enforce_preservation(previous, draft, scope)
@@ -1944,8 +2476,6 @@ def generate(
                 reference_resolution="passed", assembly="passed", canonical_schema="passed"
             )
             candidate = result.candidate
-            if phased:
-                trace_calls[-1]["passage_words"] = candidate.public.passages[0].word_count
             db.execute(
                 "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
                 (Jsonb(candidate.model_dump()), module_id),
@@ -1955,7 +2485,7 @@ def generate(
                     _check_refinement(original.candidate if original else None, candidate)
                 elif candidate.generation.replaces_candidate_id != previous_id:
                     raise ReadingError("refinement_lineage")
-                validate_candidate(candidate, ctx, allocations)
+                validate_candidate(candidate, ctx, allocations, relaxed=relaxed)
             except ReadingError as exc:
                 raise _validation_defect(exc, "educational_validation", result) from None
             provenance["stages"]["educational_validation"] = "passed"
@@ -1975,6 +2505,8 @@ def generate(
             review_data: dict[str, Any] = {"public": projection}
             if phased and initial_review is not None:
                 review_data["solve_scope"] = sorted(scope.intersection(result.questions))
+            review_warnings: list[str] = []
+            review = None
             for review_attempt in range(2):
                 try:
                     review_draft = ask(
@@ -1990,7 +2522,9 @@ def generate(
                         else:
                             initial_review = review_draft
                         if not review_draft.difficulty_fit and not review_draft.findings:
-                            raise DraftFailure(Defect("review", "review_difficulty", "module"))
+                            if not relaxed:
+                                raise DraftFailure(Defect("review", "review_difficulty", "module"))
+                            review_warnings.append("review_difficulty")
                     try:
                         review = assemble_review(review_draft, result)
                     except ValidationError as exc:
@@ -1998,6 +2532,13 @@ def generate(
                             *schema_defects(Review, exc, "canonical_schema")
                         ) from None
                 except DraftFailure as exc:
+                    if relaxed and str(exc) in {
+                        "schema_validation",
+                        "invalid_json",
+                        "review_coverage",
+                    }:
+                        review_warnings.append(str(exc))
+                        break
                     if (
                         not phased
                         and review_attempt == 0
@@ -2016,19 +2557,23 @@ def generate(
                     reviewer_response_failed = True
                     raise
                 break
+            review_record: dict[str, Any] = {"status": "inconclusive"}
+            if review is not None:
+                review_record = review.model_dump()
+                if phased:
+                    review_record["difficulty_fit"] = review_draft.difficulty_fit
+            provenance["stages"]["review_assembly"] = (
+                "passed" if review is not None else "inconclusive"
+            )
             db.execute(
                 "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
-                (
-                    Jsonb(
-                        review.model_dump()
-                        | ({"difficulty_fit": review_draft.difficulty_fit} if phased else {})
-                    ),
-                    module_id,
-                ),
+                (Jsonb(review_record), module_id),
             )
-            provenance["stages"]["review_assembly"] = "passed"
             try:
-                validate_review(candidate, review)
+                if review is not None:
+                    validate_review(
+                        candidate, review, warnings=review_warnings if relaxed else None
+                    )
             except ReadingError as exc:
                 findings = [
                     {
@@ -2039,10 +2584,44 @@ def generate(
                     for item in review_draft.findings[:8]
                 ]
                 raise _review_defects(review, result, exc) from None
-            provenance["stages"]["review"] = "passed"
+            if review_warnings:
+                review_record["warnings"] = review_warnings
+                provenance["review_warnings"] = review_warnings
+                llm_log.event("review_warning", warnings=review_warnings)
+                db.execute(
+                    "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
+                    (Jsonb(review_record), module_id),
+                )
+            provenance["stages"]["review"] = "advisory" if review_warnings else "passed"
+            passage_verdicts = _passage_verdicts(
+                slots,
+                outcome="accepted",
+                result=result,
+                draft=draft,
+                warnings=review_warnings,
+                stages=provenance["stages"],
+            )
+            provenance["passage_verdicts"] = passage_verdicts
             finalize("accepted")
             with llm_log.phase("bank_acceptance"):
                 _approve(db, result, sample, semantic, provenance, snapshot, module_id)
+            _emit_passage_verdicts(passage_verdicts)
+            llm_log.event(
+                "candidate_verdict",
+                outcome="accepted",
+                reason=None,
+                stages=provenance["stages"],
+                defects=[],
+                warnings=list(review_warnings),
+                passage_verdicts=[
+                    {
+                        "passage_slot": item["passage_slot"],
+                        "outcome": item["outcome"],
+                        "reasons": item["reasons"],
+                    }
+                    for item in passage_verdicts
+                ],
+            )
             footprint("reading.bank.candidate_accepted")
             return GenerationResult(trace_id, module_id, tuple(reasons))
         except (DraftFailure, DuplicateRejection) as exc:
@@ -2055,9 +2634,38 @@ def generate(
             reasons.append(str(error))
             record_failure(error)
             finalize("rejected")
+            passage_verdicts = _passage_verdicts(
+                slots,
+                outcome="rejected",
+                defects=error.defects,
+                result=result,
+                draft=draft,
+                warnings=review_warnings,
+                stages=provenance["stages"],
+            )
+            _emit_passage_verdicts(passage_verdicts)
+            llm_log.event(
+                "candidate_verdict",
+                outcome="rejected",
+                reason=str(error),
+                code=error.defects[0].code,
+                stage=error.defects[0].stage,
+                stages=provenance["stages"],
+                defects=[defect.record() for defect in error.defects],
+                warnings=list(review_warnings),
+                passage_verdicts=[
+                    {
+                        "passage_slot": item["passage_slot"],
+                        "outcome": item["outcome"],
+                        "reasons": item["reasons"],
+                    }
+                    for item in passage_verdicts
+                ],
+            )
             provenance.update(
                 rejection_reasons=reasons.copy(),
                 defects=[defect.record() for defect in error.defects],
+                passage_verdicts=passage_verdicts,
             )
             db.execute(
                 """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s

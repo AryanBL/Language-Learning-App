@@ -75,22 +75,23 @@ class Gap(DraftQuestion):
     evidence: TextEvidence
 
 
+QuestionDraft = Annotated[
+    DraftMultipleChoice
+    | DraftReference
+    | DraftMatching
+    | DraftExtractive
+    | DraftTFNG
+    | WriterClaim
+    | Vocabulary
+    | Match
+    | Gap,
+    Field(discriminator="family"),
+]
+
+
 class Generation(Contract):
     passages: list[PassageDraft] = Field(min_length=1, max_length=2)
-    questions: list[
-        Annotated[
-            DraftMultipleChoice
-            | DraftReference
-            | DraftMatching
-            | DraftExtractive
-            | DraftTFNG
-            | WriterClaim
-            | Vocabulary
-            | Match
-            | Gap,
-            Field(discriminator="family"),
-        ]
-    ]
+    questions: list[QuestionDraft]
     rationale: Text
 
 

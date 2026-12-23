@@ -58,25 +58,25 @@ From the repository root, run `python scripts/diagnostics.py`. It checks the Com
 Set `DIAGNOSTIC_LLM_LOG` in `.env` to `metadata` for timings or `full` for private inputs and outputs. The default is `off`. Recreate the API and any already-running worker after configuration changes. The worker and API share the `diagnostic_logs` Docker volume at `/srv/logs`. For a host-run backend use `--log-dir backend/logs/diagnostics` or the configured `DIAGNOSTIC_LLM_LOG_DIR`.
 
 ```sh
-python scripts/diagnostics.py --trace TRACE_UUID
-python scripts/diagnostics.py --trace TRACE_UUID --payloads
+python scripts/diagnostics.py --trace TRACE_ID
+python scripts/diagnostics.py --trace TRACE_ID --payloads
 python scripts/diagnostics.py --skill writing
 python scripts/diagnostics.py --skill listening
 docker compose exec api tail -F /srv/logs/diagnostics/performance.jsonl
 ```
 
-`performance.jsonl` contains UTC timestamps, trace and call IDs, elapsed milliseconds, request size, usage when returned, and outcomes. `errors.jsonl` indexes failures, including failed attempts later recovered. Reading generation uses the same trace UUID as the bank. Compare `response` durations with `provider_cooldown_end`, `retry_wait_end`, `bank_lookup_end` and `bank_acceptance_end`. `attempt_end` includes the provider call; do not add the two. A `rejection` identifies the stage and reason for regeneration or scoped repair.
+`performance.jsonl` contains UTC `timestamp` plus local system `local_timestamp`, trace and call IDs, elapsed milliseconds, request summary (model, message roles and sizes, output mode parameters), response metadata (status, finish reason, usage, cost and errors when returned), and outcomes. `errors.jsonl` indexes failures, including failed attempts later recovered. Every generation trace ID starts with the local system timestamp and timezone offset, for example `20261223T134512+0330-<uuid>`, so attempt folders sort chronologically and identify when the try happened even before opening a file. Reading generation uses the same trace ID as the bank. Compare `response` durations with `provider_cooldown_end`, `retry_wait_end`, `bank_lookup_end` and `bank_acceptance_end`. `attempt_end` includes the provider call; do not add the two. A `rejection` identifies the stage, reason, code, entity and attempt for regeneration or scoped repair.
 
 Full mode adds `<skill>/calls.jsonl` with request messages, wire schema and options, bounded raw response text, parsed content, and validation details. A timeout without a response has no body. Fixture calls are labelled `fixture`. Credentials are redacted and HTTP headers are excluded. Full files can contain learner submissions, assessment content and keys. Keep them private and use metadata mode after debugging. `DIAGNOSTIC_LLM_LOG_BYTES` defaults to 25,000,000 bytes per file with four rotated backups (`DIAGNOSTIC_LLM_LOG_BACKUPS`). Switching logging off stops new writes; old files remain in the volume.
 
-Full mode also writes one readable folder per reading generation run at `reading/attempts/<trace_id>/`. The folder appears on the first model call or fixture event, not for a pure assignment lookup, and contains `summary.json` plus one pretty-printed file per HTTP attempt under `calls/` (generate, review, refine and retries). Each call file includes the request JSON, HTTP status, response JSON or decoded SSE frames with a reconstructed completion, bounded raw text only for non-JSON bodies, normalized usage and cost, timings and errors; headers are never written. `summary.json` lists the calls, totals, result and validation or rejection lifecycle events. Directories are private (`0700`) and files are private (`0600`). `DIAGNOSTIC_LLM_LOG_ATTEMPTS` defaults to 50 and prunes the oldest completed run folders; in-progress folders are left alone. Existing `performance.jsonl`, `errors.jsonl` and reading/calls.jsonl remain unchanged.
+Full mode also writes one readable folder per reading generation run at `reading/attempts/<trace_id>/`. The folder appears on the first model call or fixture event, not for a pure assignment lookup, and contains `summary.json` plus one pretty-printed file per HTTP attempt under `calls/` (passage, questions, length repair, generate, review, refine and retries). Each call file includes a request summary (model, message roles, lengths, temperature/token/reasoning/output-mode parameters), the full request JSON, HTTP status, response JSON or decoded SSE frames with a reconstructed completion, bounded raw text only for non-JSON bodies, normalized usage and cost, provider identity, finish reason, structured timing including local timestamps, and errors; headers are never written. Lifecycle events are linked back onto the call record as `outcome`, `validation` (schema paths, normalizations, failure stage, returned draft) and `rejection` (stage, reason, code, entity and full defect list), so every model call explains how it ended. `summary.json` lists calls, totals, result, final candidate `verdict`, per-passage `passages` verdicts and a structured `rejections` index alongside the validation lifecycle events. `reading/attempts/<trace_id>/modules/<module_id>/validation.md` adds each passage's acceptance or rejection status with attributable defect reasons, module-wide rejections, stage outcomes and the LLM draft attempts. Passage draft checks from segmented generation record their own word count and length-repair verdicts. Directories are private (`0700`) and files are private (`0600`). `DIAGNOSTIC_LLM_LOG_ATTEMPTS` defaults to 50 and prunes the oldest completed run folders; in-progress folders are left alone. Existing `performance.jsonl`, `errors.jsonl` and reading/calls.jsonl remain unchanged.
 
 Inspect the readable call artifacts from the repository root:
 
 ```sh
 python scripts/diagnostics.py --attempts
-python scripts/diagnostics.py --attempts --trace TRACE_UUID
-python scripts/diagnostics.py --trace TRACE_UUID --call 1
+python scripts/diagnostics.py --attempts --trace TRACE_ID
+python scripts/diagnostics.py --trace TRACE_ID --call 1
 python scripts/diagnostics.py --log-dir backend/logs/diagnostics --attempts
 ```
 

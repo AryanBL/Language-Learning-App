@@ -495,7 +495,30 @@ class ReadingFixture:
             if operation == "refine":
                 return data["previous_draft"]
             self.draft = timed_draft(data)
-            return self.draft.model_dump()
+            value = self.draft.model_dump()
+            segment = data.get("segment")
+            if segment in ("passage", "length_repair"):
+                return {
+                    "passages": [
+                        {key: passage[key] for key in ("slot", "title", "paragraphs")}
+                        for passage in value["passages"]
+                    ]
+                }
+            if segment == "questions":
+                from .draft_contracts_v2 import Generation
+
+                value["passages"] = [
+                    {**passage, "groups": authored["groups"]}
+                    for passage, authored in zip(
+                        data["frozen_passages"], value["passages"], strict=True
+                    )
+                ]
+                self.draft = Generation.model_validate(value)
+                value["passages"] = [
+                    {key: passage[key] for key in ("slot", "groups")}
+                    for passage in value["passages"]
+                ]
+            return value
         if operation == "refine":
             self.draft = GenerationDraft.model_validate(data["previous_draft"])
             return self.draft.model_dump()

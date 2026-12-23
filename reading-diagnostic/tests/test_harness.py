@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from harness.app import _write_summary  # noqa: E402
+from harness.compose import ComposeStack  # noqa: E402
 from harness.config import SolverSettings  # noqa: E402
 from harness.diagnostic import ReadingDiagnostic  # noqa: E402
 from harness.http import HttpResponse  # noqa: E402
@@ -186,6 +188,7 @@ class FlowStateTests(unittest.TestCase):
             pending = {
                 "id": "attempt-1",
                 "reading": {
+                    "version": 4,
                     "state": "ready_to_start",
                     "stage": 1,
                     "delivery_id": "delivery-1",
@@ -195,11 +198,61 @@ class FlowStateTests(unittest.TestCase):
             diagnostic._answer_stage(pending)
             self.assertEqual(solver.modules[0]["scoring_units"][0]["id"], "u1")
             self.assertTrue((run.path / "passages.md").is_file())
+            self.assertIn("Mira walked", (run.path / "phase-1.md").read_text())
             self.assertIn(
                 "Mira walked",
                 (run.path / "diagnostic/stages/stage-01/passages.md").read_text(),
             )
             self.assertEqual(diagnostic.stage_records[0]["answers"]["u1"], "OPT_PARK")
+
+    def test_generation_summary_includes_rejected_candidates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            run = RunDirectory(Path(temporary))
+            stack = object.__new__(ComposeStack)
+            rows = [
+                dict(
+                    band="B2",
+                    status="rejected",
+                    last_rejection="schema_validation",
+                    latency_ms=3000,
+                    call_counts={"passage": 1, "questions": 2},
+                ),
+                dict(
+                    band="B2",
+                    status="accepted",
+                    last_rejection=None,
+                    latency_ms=12400,
+                    call_counts={"passage": 1, "questions": 1, "review": 1},
+                ),
+                dict(
+                    band="C1",
+                    status="rejected",
+                    last_rejection="passage_length",
+                    latency_ms=8100,
+                    call_counts={"passage": 1, "length_repair": 2},
+                ),
+            ]
+            stack.run_command = lambda *args, **kwargs: SimpleNamespace(
+                returncode=0, stdout="\n".join(map(json.dumps, rows))
+            )
+            _write_summary(
+                run,
+                started_at="start",
+                status="failed",
+                error="assignment timed out",
+                completed=None,
+                diagnostic=None,
+                generation=stack.generation_status(),
+                index=None,
+            )
+            summary = (run.path / "summary.md").read_text()
+            self.assertIn(
+                "| B2 | 2 | schema_validation | 12.40 s | passage 2, questions 3, review 1 |",
+                summary,
+            )
+            self.assertIn(
+                "| C1 | 1 | passage_length | — | length_repair 2, passage 1 |", summary
+            )
 
 
 class FakeAnswerer(BaseHTTPRequestHandler):

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -64,6 +65,7 @@ class SolverSettings:
     max_attempts: int = 3
     temperature: float | None = None
     max_tokens: int | None = None
+    reasoning_disabled: bool = False
 
     @property
     def endpoint(self) -> str:
@@ -90,6 +92,19 @@ def load_settings(root: Path = ROOT) -> Settings:
     base_url = env.get("READING_SOLVER_BASE_URL", "").strip()
     model = env.get("READING_SOLVER_MODEL", "").strip()
     api_key = env.get("READING_SOLVER_API_KEY", "").strip()
+    provider = env.get("READING_SOLVER_PROVIDER", "").strip()
+    if provider:
+        alias = env.get("READING_SOLVER_CREDENTIAL_ALIAS", "").strip()
+        try:
+            route = json.loads(env.get("AI_CUSTOM_PROVIDERS") or "{}")[provider]
+            credentials = json.loads(env.get("AI_CREDENTIALS") or "{}")
+            base_url = base_url or route["base_url"].strip()
+            model = model or route["model"].strip()
+            api_key = api_key or credentials.get(provider, {}).get(alias, "").strip()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise ConfigurationError("Invalid named solver provider configuration") from None
+        if alias and not api_key:
+            raise ConfigurationError("Missing credential for the named solver provider")
     # With no dedicated answerer settings, reuse the already configured default
     # text model. This keeps the harness to one command for an existing setup.
     if not model:
@@ -163,6 +178,7 @@ def load_settings(root: Path = ROOT) -> Settings:
         max_attempts=_integer(env, "READING_SOLVER_MAX_ATTEMPTS", 3, low=1, high=10),
         temperature=temperature,
         max_tokens=max_tokens,
+        reasoning_disabled=env.get("READING_SOLVER_REASONING_DISABLED", "").lower() == "true",
     )
     return Settings(
         root=root,

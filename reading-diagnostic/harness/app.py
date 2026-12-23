@@ -25,7 +25,7 @@ def _write_summary(
     error: str | None,
     completed: dict[str, Any] | None,
     diagnostic: ReadingDiagnostic | None,
-    stack: ComposeStack | None,
+    generation: dict[str, dict[str, Any]],
     index: dict[str, Any] | None,
 ) -> None:
     finished_at = utc_now()
@@ -60,6 +60,7 @@ def _write_summary(
         "report_status": (completed or {}).get("report_status"),
         "report_error": (completed or {}).get("report_error"),
         "stages": stages,
+        "generation": generation,
         "solver_error": diagnostic.solver_error if diagnostic else None,
         "llm_index": index,
     }
@@ -98,6 +99,25 @@ def _write_summary(
         lines += [""]
     if error:
         lines += ["## Failure", "", error, ""]
+    lines += ["## Generation", ""]
+    if generation:
+        lines += [
+            "| Band | Attempts | Last rejection | Accepted latency | Calls |",
+            "| --- | ---: | --- | ---: | --- |",
+        ]
+        for band, row in sorted(generation.items()):
+            latency = row["accepted_latency_ms"]
+            accepted = f"{latency / 1000:.2f} s" if latency is not None else "—"
+            counts = ", ".join(
+                f"{key} {count}" for key, count in sorted(row["call_counts"].items())
+            )
+            lines.append(
+                f"| {band} | {row['attempts']} | {row['last_rejection'] or '—'} | "
+                f"{accepted} | {counts or '—'} |"
+            )
+    else:
+        lines += ["No generation metrics recorded."]
+    lines += [""]
     lines += [
         "## Records",
         "",
@@ -147,6 +167,7 @@ def main() -> int:
     diagnostic: ReadingDiagnostic | None = None
     completed: dict[str, Any] | None = None
     index: dict[str, Any] | None = None
+    generation: dict[str, dict[str, Any]] = {}
     status = "failed"
     error: str | None = None
     try:
@@ -169,7 +190,13 @@ def main() -> int:
     finally:
         if stack is not None:
             try:
-                stack.run_command("stop", "--timeout", "30", "reading-worker", check=False, timeout=60)
+                stack.run_command(
+                    "stop", "--timeout", "30", "reading-worker", check=False, timeout=60
+                )
+                try:
+                    generation = stack.generation_status()
+                except Exception as exc:
+                    run.event("generation_status_lookup_failed", error=str(exc))
                 if diagnostic is not None and diagnostic.attempt_id:
                     try:
                         rows = stack.module_traces(diagnostic.attempt_id)
@@ -210,7 +237,7 @@ def main() -> int:
             error=error,
             completed=completed,
             diagnostic=diagnostic,
-            stack=stack,
+            generation=generation,
             index=index,
         )
     if completed:

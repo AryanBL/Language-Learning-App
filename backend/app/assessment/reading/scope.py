@@ -3,10 +3,33 @@
 import re
 from typing import Literal, Protocol
 
+from pydantic import Field
+
 from . import draft_contracts_v2 as timed
-from .contracts import ReviewDimension
+from .contracts import Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
-from .draft_contracts import DraftFinding
+from .draft_contracts import DraftFinding, DraftParagraph, Ref
+
+
+class PassageOnly(Contract):
+    slot: Ref
+    title: Text
+    paragraphs: list[DraftParagraph]
+
+
+class GroupsOnly(Contract):
+    slot: Ref
+    groups: list[timed.Group]
+
+
+class Passage230(Contract):
+    passages: list[PassageOnly] = Field(min_length=1, max_length=1)
+
+
+class Bank230(Contract):
+    passages: list[GroupsOnly] = Field(min_length=1, max_length=1)
+    questions: list[timed.QuestionDraft]
+    rationale: Text
 
 
 class Generation230(timed.Generation):

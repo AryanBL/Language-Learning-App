@@ -1,4 +1,5 @@
 import json
+import re
 
 import httpx
 import pytest
@@ -423,3 +424,170 @@ def test_diagnostics_lists_and_prints_attempt_artifacts(tmp_path):
     assert "trace-123" in listing and "calls=1" in listing and "tokens=12" in listing
     assert '"result"' in browse("--attempts", "--trace", "trace-123")
     assert '"ok": true' in browse("--trace", "trace-123", "--call", "1")
+
+
+def test_trace_id_and_events_include_local_system_timestamp(monkeypatch, tmp_path):
+    _full_settings(monkeypatch, tmp_path)
+    seen = {}
+
+    @llm_log.workflow("reading")
+    def generate():
+        seen["trace_id"] = llm_log.trace_id()
+        llm_log.bind(operation="generate", attempt=1)
+        llm_log.event("started")
+        llm_log.event("fixture", payload={"input": {}, "output": {}})
+        return _reading_result()
+
+    generate()
+    trace_id = seen["trace_id"]
+    assert re.fullmatch(r"\d{8}T\d{6}[+-]\d{4}-[0-9a-f]{32}", trace_id)
+    run_dir = tmp_path / "reading" / "attempts" / trace_id
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert summary["trace_id"] == trace_id
+    assert summary["started_at_local"]
+    assert summary["finished_at_local"]
+    assert summary["events"][0]["local_timestamp"]
+
+
+def test_llm_call_validation_and_passage_verdicts_are_recorded(monkeypatch, tmp_path):
+    _full_settings(monkeypatch, tmp_path)
+    module_id = "11111111-1111-4111-8111-111111111111"
+    defect = {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "passage-a",
+        "path": ["passages", 0, "title"],
+        "observed": "missing",
+        "expected": "Provide a title.",
+    }
+
+    @llm_log.workflow("reading")
+    def generate():
+        llm_log.bind(
+            language="en",
+            blueprint="C1",
+            module_id=module_id,
+            candidate=1,
+            operation="generate",
+            segment="passage",
+            attempt=1,
+            call_id=None,
+        )
+        llm_log.event("started")
+        llm_log.event("attempt", call_counts={"passage": 1}, schema="Passage230")
+        with llm_log.exchange(
+            "generate",
+            "custom",
+            {
+                "model": "fixture-model",
+                "temperature": 0.2,
+                "max_tokens": 900,
+                "messages": [
+                    {"role": "system", "content": "rules"},
+                    {"role": "user", "content": "write"},
+                ],
+                "response_format": {"type": "json_schema", "json_schema": {"name": "draft"}},
+            },
+            None,
+            10,
+            20,
+        ) as log:
+            log.update(
+                http_status=200,
+                raw=b'{"choices":[{"message":{"content":"{}"},"finish_reason":"stop"}]}',
+                parsed={"passages": []},
+                usage={"total_tokens": 20},
+                actual_model="fixture-model",
+                finish_reason="stop",
+            )
+        llm_log.event(
+            "attempt_end",
+            payload={"passages": []},
+            duration_ms=12,
+            outcome="schema_validation",
+            failed=True,
+            error="schema_validation",
+            validation_failure="draft_schema",
+            schema_error_paths=[["passages", 0, "title"]],
+            normalizations=[],
+            paragraph_words=[10],
+            passage_words=10,
+            call_counts={"passage": 1},
+            model="fixture-model",
+            actual_model="fixture-model",
+            usage={"total_tokens": 20},
+        )
+        llm_log.event(
+            "rejection",
+            failed=True,
+            stage="draft_schema",
+            reason="schema_validation",
+            code="schema_validation",
+            entity="passage-a",
+            attempt=1,
+            segment="passage",
+            payload=[defect],
+        )
+        llm_log.event(
+            "passage_verdict",
+            payload={"title": "Private passage title"},
+            failed=True,
+            passage_slot="passage-a",
+            passage_id="passage-abc",
+            outcome="rejected",
+            module_outcome="rejected",
+            reasons=[{**defect, "scope": "passage"}],
+            word_count=10,
+            word_range={"min": 200, "max": 300},
+            paragraph_count=1,
+            question_slots=["q-a-1"],
+            question_count=1,
+            band="C1",
+            genre="article",
+            topic="science",
+            warnings=[],
+            stages={"draft_schema": "failed"},
+        )
+        llm_log.event(
+            "candidate_verdict",
+            outcome="rejected",
+            reason="schema_validation",
+            code="schema_validation",
+            stage="draft_schema",
+            stages={"draft_schema": "failed"},
+            defects=[defect],
+            passage_verdicts=[{"passage_slot": "passage-a", "outcome": "rejected"}],
+        )
+        return _reading_result(module_id=None, reasons=("schema_validation",))
+
+    generate()
+    attempts = tmp_path / "reading" / "attempts"
+    run_dir = next(path for path in attempts.iterdir() if path.is_dir())
+    call = json.loads(next((run_dir / "calls").glob("*.json")).read_text())
+    assert call["outcome"] == "rejected"
+    assert call["validation"]["status"] == "failed"
+    assert call["validation"]["failure_stage"] == "draft_schema"
+    assert call["validation"]["defects"] == [defect]
+    assert call["rejection"]["stage"] == "draft_schema"
+    assert call["rejection"]["code"] == "schema_validation"
+    assert call["request"]["summary"]["model"] == "fixture-model"
+    assert call["request"]["summary"]["message_count"] == 2
+    assert call["request"]["summary"]["response_format"]["name"] == "draft"
+    assert call["timing"]["ended_at_local"]
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert summary["verdict"]["outcome"] == "rejected"
+    assert summary["passages"][0]["title"] == "Private passage title"
+    assert summary["passages"][0]["outcome"] == "rejected"
+    assert summary["passages"][0]["reasons"][0]["code"] == "schema_validation"
+    assert summary["rejections"][0]["code"] == "schema_validation"
+    assert summary["calls"][0]["outcome"] == "rejected"
+    assert summary["calls"][0]["rejection"]["stage"] == "draft_schema"
+    assert summary["totals"]["rejected_calls"] == 1
+    module_log = (run_dir / "modules" / module_id / "validation.md").read_text()
+    assert "## Passage verdicts" in module_log
+    assert "Private passage title" in module_log
+    assert "`passage-a` — rejected" in module_log
+    assert "schema_validation" in module_log
+    performance = (tmp_path / "performance.jsonl").read_text()
+    assert "Private passage title" not in performance
+    assert "untitled private" not in performance

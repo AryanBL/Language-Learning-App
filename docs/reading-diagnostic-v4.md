@@ -79,8 +79,18 @@ The reviewer gets the full public text but solves only the affected slots when
 a prior review exists. A pre-review repair still requires a full first review.
 No repair changes the assigned labels.
 
-Use the existing generation, review and refinement timeout and completion
-settings. Scoped review uses READING_SCOPED_REVIEW_TIMEOUT_SECONDS and
+Set `READING_SEGMENTED_GENERATION=true` to pilot separate passage and question
+calls on skill 2.3.0. The worker checks passage length before authoring
+questions. `READING_PASSAGE_ATTEMPTS` and `READING_QUESTION_ATTEMPTS` default to
+two primary requests each. `READING_LENGTH_REPAIRS` allows up to two focused
+passage edits. The passage and question calls default to completion budgets of
+2,500 and 5,000 tokens. Set `READING_GENERATION_FALLBACK_MODEL` to the alternate
+model ID to allow one additional request for a passage or question segment
+that exhausts its primary attempts on a schema error. The fallback inherits the
+generation provider and credential.
+
+Use the existing generation, review and refinement timeout settings. Scoped
+review uses READING_SCOPED_REVIEW_TIMEOUT_SECONDS and
 READING_SCOPED_REVIEW_MAX_COMPLETION_TOKENS. Keep thinking disabled. The
 module deadline and request caps bound infrastructure retries.
 
