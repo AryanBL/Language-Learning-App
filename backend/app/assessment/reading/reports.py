@@ -56,23 +56,43 @@ def generate(result, breakdown, *, trace_id=None):
     metadata = {}
     with llm_log.capture("reading", trace_id=trace_id, operation="report"):
         config = resolve_reading(get_settings(), "report")
+        if result.get("result_version") == 2 and config.thinking:
+            config = resolve_reading(
+                get_settings().model_copy(
+                    update={
+                        "reading_report_thinking": False,
+                        "reading_report_reasoning_effort": "",
+                        "reading_report_thinking_budget": None,
+                    }
+                ),
+                "report",
+            )
         instructions = (
             "Give concise English reading feedback based only on the provisional evidence. "
             "Respect missing answers and never change the placement. "
             "Return plain text fields without Markdown. "
         )
+        if result.get("result_version") == 2:
+            instructions += (
+                "Discuss the final level and each supplied phase only. "
+                "Never mention an unattempted challenge. "
+                "Treat difficulty as relative to the passage band. "
+            )
         if config.web_search:
             instructions += (
                 "Use web search to find one to three relevant learning activities. "
                 "Include exact HTTPS URLs from search citations only in resources."
             )
         else:
-            instructions += "Give self-contained practice suggestions and return an empty resources list."
+            instructions += (
+                "Give self-contained practice suggestions and return an empty resources list."
+            )
         value, _, _ = complete(
             Feedback,
             "report",
             {k: result[k] for k in ("level", "status", "modules", "reasons")}
-            | {"difficulty": breakdown},
+            | {"difficulty": breakdown}
+            | {key: result[key] for key in ("base", "challenge", "probe") if key in result},
             instructions,
             config,
             metadata,
@@ -102,6 +122,15 @@ def run_one():
                WHERE d.attempt_id=%s AND d.voided_at IS NULL GROUP BY 1,2""",
             (job["attempt_id"],),
         ).fetchall()
+        if job["reading_result"].get("result_version") == 2:
+            breakdown = {
+                band: counts
+                for phase in ("base", "challenge", "probe")
+                for band, counts in job["reading_result"]
+                .get(phase, {})
+                .get("difficulty", {})
+                .items()
+            }
     report = error = None
     status = "ready"
     try:

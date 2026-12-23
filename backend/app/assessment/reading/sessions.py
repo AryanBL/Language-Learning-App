@@ -224,6 +224,8 @@ def pending(db, attempt=None, owner=None):
 
 
 def expire_due(db, attempt=None, owner=None):
+    from . import phases
+    phases.expire_due(db,attempt,owner)
     for row in pending(db, attempt, owner):
         try:
             mutate(

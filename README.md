@@ -32,7 +32,7 @@ Compose starts all five services automatically. The API applies database migrati
 | `mailpit` | Verification email inbox | http://localhost:8025 |
 | `reading-worker` | Generate, review and stock reading passages | Background service |
 
-The reading worker saves accepted passages in the database. If a reading stage needs new content, the page waits and checks every 15 seconds until a passage is available. Set `READING_WAITING_ONLY=0` to also stock passages ahead of demand, or `1` to generate for waiting attempts.
+The reading worker saves accepted passages in the database. On the 2.3.0 diagnostic, the worker checks for new demand every two seconds and the page checks for accepted passages every three seconds. Set `READING_WAITING_ONLY=0` to build stock ahead of demand after approving provider usage.
 
 Press Ctrl+C to stop the stack. Database, audio and diagnostic logs persist in Docker volumes. Rebuild with the same startup command after code changes. The first build downloads container images and frontend dependencies.
 
@@ -57,6 +57,8 @@ For a local production frontend build, run `npm run build` then `npm run start -
 For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing-diagnostics-v2.md) for no-key setup, learner flows, bank operations, testing and calibration.
 
 See [Timed reading diagnostics](docs/reading-diagnostic-v3.md) for Reading V3 rollout, bank preparation, expiration and offline tests.
+
+The [two-phase reading pilot](docs/reading-diagnostic-v4.md) covers skill 2.3.0, the A1/A2 probe, reservations, and initial live measurements.
 
 ## Trace frontend API traffic locally
 

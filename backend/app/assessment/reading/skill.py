@@ -72,6 +72,7 @@ class Words(Bounds):
 
 
 class PassageSpec(Contract):
+    difficulty_quota: list[Positive] = Field(default_factory=list, exclude_if=lambda v: not v)
     paragraphs: Bounds | None = Field(default=None, exclude_if=lambda v: v is None)
     blocks: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     band: Band
@@ -418,12 +419,16 @@ def load_reading_skill(
     if blueprint_version == "2.0.0":
         from .allocation import timed_blueprint
 
-        require(skill_version in (None, "2.0.0", "2.1.0", "2.2.0"), "unsupported_skill_version")
+        require(
+            skill_version in (None, "2.0.0", "2.1.0", "2.2.0", "2.3.0"), "unsupported_skill_version"
+        )
         base = f"blueprints/{blueprint_id}.yaml"
         selected = skill_version or "2.0.0"
+        if selected == "2.3.0":
+            require(blueprint_id in ("B2", "C1", "C2", "A2"), "blueprint")
         prefix = f"versions/{selected}/"
         design = "versions/2.0.0/design.yaml"
-        adaptive = selected == "2.2.0"
+        adaptive = selected in ("2.2.0", "2.3.0")
         definition = parse(read(base))
         if adaptive:
             design = prefix + "design.yaml"
@@ -435,7 +440,16 @@ def load_reading_skill(
                 definition["band_requirements"] = []
             else:
                 definition["passage_count"] = definition["passage_specs"][0]["count"] = 1
-        bp = timed_blueprint(definition, parse(read(design))[blueprint_id])
+        rows = parse(read(design))[blueprint_id]
+        bp = timed_blueprint(definition, rows)
+        if selected == "2.3.0":
+            from .policy_v5 import QUOTAS
+
+            quota = bp.specs[0].difficulty_quota
+            require(
+                tuple(quota) == QUOTAS[blueprint_id] and sum(quota) == bp.scoring_unit_count,
+                "difficulty_mix",
+            )
         paths = [
             prefix + "SKILL.md",
             prefix + operation + ".md",
@@ -445,12 +459,12 @@ def load_reading_skill(
             "references/cefr-reading-framework.md",
             f"references/{LANGUAGES[language]}-guidelines.md",
         ]
-        if selected in ("2.1.0", "2.2.0"):
+        if selected in ("2.1.0", "2.2.0", "2.3.0"):
             paths = [*paths[:2], paths[-1]]
         if adaptive:
             paths.append(prefix + "difficulty.md")
         parts = [Fragment("instruction", (path,), read(path)) for path in paths]
-        if selected in ("2.1.0", "2.2.0"):
+        if selected in ("2.1.0", "2.2.0", "2.3.0"):
             taxonomy = parse(read("references/competencies.yaml"))
             competencies = {c for s in bp.specs for c in s.allowed_competencies}
             parts.append(

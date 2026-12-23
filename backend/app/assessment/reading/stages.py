@@ -77,6 +77,10 @@ def _runtime(a, rows):
 
 @traced
 def view(db, a, *, review_available, group_archived=False):
+    if (a["reading_config"] or {}).get("snapshot_version") == 4:
+        from . import phases
+
+        return phases.view(db, a, review_available, group_archived)
     adaptive = (a["reading_config"] or {}).get("snapshot_version") == 3
     timed = adaptive or (a["reading_config"] or {}).get("snapshot_version") == 2
     meta = {"version": 3, "max_units": 50} if timed else {}
@@ -145,6 +149,11 @@ def archived(db, owner, attempt):
         a = _owned(db, owner, attempt)
         if a["state"] == "complete" or a["diagnostic_id"] is not None:
             raise HTTPException(409, "Only unfinished individual reading attempts can be archived")
+        if (a["reading_config"] or {}).get("snapshot_version") == 4:
+            from . import phases
+
+            if phases.abandon(db, a):
+                return
         if not a["reading_abandoned_at"]:
             db.execute(
                 "UPDATE assessment_attempts SET reading_abandoned_at=now() WHERE id=%s", (attempt,)
@@ -186,11 +195,13 @@ def _pick(db, a, blueprint_id, previous, missing_groups, *, real_only=False):
     ).fetchone()
 
 
-def waiting_blueprints(db, language, snapshot):
+def waiting_attempts(db, language, snapshot):
     """Unassigned stages are durable demand, including after a worker restart."""
-    waiting = db.execute(
-        """SELECT DISTINCT a.profile_id, a.language, a.reading_config,
-                  coalesce(last_stage.next_blueprint, 'screening') AS blueprint
+    return db.execute(
+        """SELECT DISTINCT a.id, a.profile_id, a.language, a.reading_config,
+                  coalesce(last_stage.next_blueprint, 'screening') AS blueprint,
+                  EXISTS(SELECT FROM reading_phases WHERE attempt_id=a.id AND stage=1
+                         AND submitted_at IS NOT NULL) AS probe
            FROM assessment_attempts a
            LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
            LEFT JOIN LATERAL (
@@ -199,9 +210,24 @@ def waiting_blueprints(db, language, snapshot):
            ) last_stage ON true
            WHERE a.language=%s AND a.reading_config=%s AND a.state='generating'
              AND a.reading_abandoned_at IS NULL AND g.abandoned_at IS NULL
-             AND g.completed_at IS NULL""",
+             AND g.completed_at IS NULL ORDER BY a.id""",
         (language, snapshot),
     ).fetchall()
+
+
+def waiting_blueprints(db, language, snapshot):
+    waiting = waiting_attempts(db, language, snapshot)
+    if snapshot.obj.get("snapshot_version") == 4:
+        from . import prefetch
+
+        gaps = set()
+        for a in waiting:
+            if a["probe"]:
+                if not prefetch.supply(db, a, ["A2"]):
+                    gaps.add("A2")
+            elif not prefetch.pair(db, a):
+                gaps.update(["B2", "C1"])
+        return gaps
     gaps = set()
     for attempt in waiting:
         blueprint = attempt["blueprint"]
@@ -219,6 +245,10 @@ def assign(db, owner, attempt, stage):
         a = _owned(db, owner, attempt, writable=True)
         if a["state"] == "complete":
             return
+        if (a["reading_config"] or {}).get("snapshot_version") == 4:
+            from . import phases
+
+            return phases.assign(db, a, stage)
         rows = _active(db, attempt, lock_modules=True)
         runtime = _runtime(a, rows)
         if runtime.config.snapshot_version == 3 and stage > 3:

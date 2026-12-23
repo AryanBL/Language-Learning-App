@@ -27,29 +27,16 @@ services:
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
       RUN_LIVE_AI_TESTS: ${RUN_LIVE_AI_TESTS:-0}
       READING_WORKER_LANGUAGE: ${READING_WORKER_LANGUAGE:-en}
-      READING_WAITING_ONLY: ${READING_WAITING_ONLY:-0}
-      READING_STOCK_INTERVAL_CYCLES: ${READING_STOCK_INTERVAL_CYCLES:-30}
+      READING_WAITING_ONLY: ${READING_WAITING_ONLY:-1}
+      READING_WORKER_POLL_SECONDS: ${READING_WORKER_POLL_SECONDS:-2}
+      READING_GENERATION_CONCURRENCY: ${READING_GENERATION_CONCURRENCY:-2}
+      READING_STOCK_PER_BAND: ${READING_STOCK_PER_BAND:-3}
     depends_on:
       api:
         condition: service_healthy
-    command:
-      - sh
-      - -ec
-      - |
-        test "$$RUN_LIVE_AI_TESTS" = 1 || { echo "Set RUN_LIVE_AI_TESTS=1"; exit 2; }
-        set --
-        if [ -n "$${READING_WORKER_LANGUAGE:-}" ]; then set -- --language "$$READING_WORKER_LANGUAGE"; fi
-        cycle=0
-        while true; do
-          if [ "$$cycle" = 0 ] && [ "$${READING_WAITING_ONLY:-0}" != 1 ]; then
-            mode=""
-          else
-            mode="--waiting-only"
-          fi
-          python -m app.assessment.reading replenish "$$@" $$mode --limit 2 || sleep 300
-          cycle=$$(( (cycle + 1) % READING_STOCK_INTERVAL_CYCLES ))
-          sleep 30
-        done
+    # Active calls finish within the module deadline on shutdown.
+    stop_grace_period: ${READING_MODULE_DEADLINE_SECONDS:-900}s
+    command: ["python", "-m", "app.assessment.reading", "worker"]
   api:
     build: ./backend
     image: language-learning-app-api:local

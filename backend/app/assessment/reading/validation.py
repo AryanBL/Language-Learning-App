@@ -117,6 +117,14 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     require(public.target_band == bp.target_band, "band_mismatch")
     require(len(public.passages) == bp.passage_count, "passage_count")
     require(len(public.scoring_units) == bp.scoring_unit_count, "scoring_unit_count")
+    if ctx.skill_version == "2.3.0":
+        from .policy_v5 import labels
+
+        require(
+            [u.difficulty for u in public.scoring_units]
+            == labels(bp.id, [u.model_dump() for u in public.scoring_units]),
+            "difficulty_mix",
+        )
     entities = [
         *public.passages,
         *public.scoring_units,
@@ -144,7 +152,7 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
     except ValueError:
         raise ReadingError("language_mismatch") from None
     for ordinal, (passage, spec) in enumerate(zip(public.passages, bp.specs, strict=True), 1):
-        if ctx.skill_version == "2.2.0":
+        if ctx.skill_version in ("2.2.0", "2.3.0"):
             require(
                 {u.difficulty for u in public.scoring_units if u.passage_id == passage.id}
                 == {"FOUNDATION", "CORE", "STRETCH"},
@@ -155,7 +163,8 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                 passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
             )
             require(
-                word_count(passage.text) == passage.word_count,
+                word_count(passage.text) == passage.word_count
+                and (ctx.skill_version != "2.3.0" or spec.words.includes(passage.word_count)),
                 "passage_length",
             )
             require(
@@ -244,14 +253,14 @@ def validate_public(public: PublicModule, ctx: ReadingSkillContext, allocations=
                     "group_members",
                 )
                 family = members[0].family
-                if ctx.skill_version in ("2.1.0", "2.2.0") and family in {
+                if ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0") and family in {
                     "MATCHING_HEADINGS",
                     "MATCHING_SENTENCE_ENDINGS",
                 }:
                     require(not group.reuse_headings, "group_reuse")
                 if family == "TABLE_COMPLETION":
                     columns = len(group.headers)
-                    maximum = 4 if ctx.skill_version in ("2.1.0", "2.2.0") else 2
+                    maximum = 4 if ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0") else 2
                     require(
                         2 <= columns <= maximum
                         and all(h.strip() for h in group.headers)
@@ -346,8 +355,8 @@ def _visible_strings(public: PublicModule):
 @traced
 def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocations=None):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
-    if ctx.skill_version == "2.2.0":
-        require(candidate.contract_version == "2.2.0", "contract_version")
+    if ctx.skill_version in ("2.2.0", "2.3.0"):
+        require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
     validate_public(public, ctx, allocations)
     passages = {p.id: p for p in public.passages}
@@ -463,8 +472,8 @@ def validate_candidate(candidate: Candidate, ctx: ReadingSkillContext, allocatio
 
 @traced
 def validate_review(candidate: Candidate, review: Review):
-    if candidate.skill_version == "2.2.0":
-        require(review.contract_version == "2.2.0", "contract_version")
+    if candidate.skill_version in ("2.2.0", "2.3.0"):
+        require(review.contract_version == candidate.skill_version, "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
     public = candidate.public
     passages = {p.id: p for p in public.passages}

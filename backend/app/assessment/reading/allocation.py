@@ -4,6 +4,7 @@ from itertools import groupby, product
 from random import SystemRandom
 from string import ascii_lowercase
 
+from .compatibility import distinct_metadata
 from .contracts import EXTRACTIVE, GROUP_GAPS, MATCHING
 from .skill import COMPATIBLE, Allocation, Blueprint, covers, family_counts, family_mix
 from .text import ReadingError, require
@@ -48,6 +49,7 @@ def timed_blueprint(base, design):
                 count=1,
                 scoring_units_per_passage=count,
                 blocks=row["blocks"],
+                difficulty_quota=row.get("difficulty_quota", []),
                 words=dict(zip(("min", "target", "max"), row["words"], strict=True)),
                 paragraphs=dict(zip(("min", "max"), row["paragraphs"], strict=True)),
                 family_max_units_per_passage=families,
@@ -119,7 +121,7 @@ def _valid_mix(bp, allocations):
     )
 
 
-def allocate(bp, randomize):
+def allocate(bp, randomize, *, exclude=(), metadata=None):
     rng = SystemRandom()
     pools = []
     for spec in bp.specs:
@@ -145,13 +147,21 @@ def allocate(bp, randomize):
                 rng.shuffle(row)
         pools.append(rows)
     texts = list(product(*(list(product(s.genre_purposes, s.allowed_topics)) for s in bp.specs)))
+    texts = [
+        row for row in texts
+        if all(
+            (metadata is None or (genre, topic) == metadata)
+            and all(distinct_metadata(genre, topic, g, t) for g, t in exclude)
+            for genre, topic in row
+        )
+    ]
     if randomize:
         rng.shuffle(texts)
     pair = next(
         (p for p in texts if len(p) == 1 or (p[0][0] != p[1][0] and p[0][1] != p[1][1])), None
     )
     if not pair:
-        raise ReadingError("invalid_blueprint")
+        raise ReadingError("pair_allocation" if exclude or metadata else "invalid_blueprint")
     for combo in product(*pools):
         allocations = []
         for pattern, (genre, topic) in zip(combo, pair, strict=True):

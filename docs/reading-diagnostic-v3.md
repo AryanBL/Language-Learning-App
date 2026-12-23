@@ -26,10 +26,9 @@ and `READING_REVIEW_MAX_COMPLETION_TOKENS=12000`. Set `READING_GENERATION_THINKI
 structured decoder receives separate paragraph and table constraints. The server still
 checks passage length, exact evidence, leakage, uniqueness and blind agreement.
 
-`READING_STOCK_INTERVAL_CYCLES=1` checks both waiting attempts and shared stock every
-worker cycle during initial setup. The default is 30 cycles. The worker prioritizes
-waiting learners, checks inventory under a session lock, and stops requesting content
-when targets are met. Do not start a second worker to compensate for a provider cooldown.
+Set `READING_WAITING_ONLY=0` to check shared stock as well as waiting attempts.
+The worker prioritizes waiting learners and generates one legacy module at a
+time under a session lock. It stops requesting content when targets are met. Do not start a second worker to compensate for a provider cooldown.
 An accepted module can have earlier rejected drafts in its trace. Check `module_id` and
 the final bank status rather than counting a successful HTTP response as published content.
 
@@ -84,14 +83,15 @@ python scripts/diagnostics.py --log-dir backend/logs/diagnostics --attempts
 Run `python scripts/reading_diagnostics.py` from the repository root with
 Compose PostgreSQL already running. It does not sign in or contact the
 frontend/API. It creates a disposable schema, generates a C2 reading module
-with the latest reading skill (`2.2.0`), then saves the accepted passages and
+with the [two-phase pilot skill](reading-diagnostic-v4.md) (`2.3.0`), then saves the accepted passages and
 questions as readable Markdown at
 `backend/logs/diagnostics/c2-reading-output.md`. The file contains public
 learner content only, without the answer key. The database can be overridden
 with `--database-url` (or `PROFILE_TEST_DATABASE_URL`), and the output path
 with `--output`. If the model produces a module that fails validation or
-review, the script retries with a fresh allocation up to three times by
-default (`--attempts N`) and only writes the Markdown for an accepted module.
+review, the script stops after one generation and at most one repair. Use
+`--attempts N` for independent pilot runs or `--band B2 --scoped-fixture`
+to measure a local repair without contacting a provider.
 
 ```sh
 python scripts/reading_diagnostics.py

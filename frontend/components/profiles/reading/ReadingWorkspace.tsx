@@ -30,6 +30,7 @@ type Unit = {
   };
 };
 export type TimedSession = {
+  version?: number;
   max_stages?: number;
   stage: number;
   delivery_id: string;
@@ -541,7 +542,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       </footer>
       {review && !locked && (
         <ConfirmDialog
-          title={t("Submit this stage?", "این مرحله ثبت شود؟")}
+          title={session.version === 4 && passages.length === 2 ? t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟") : t("Submit this stage?", "این مرحله ثبت شود؟")}
           onCancel={() => setReview(false)}
         >
           <p>
@@ -572,7 +573,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 void submit();
               }}
             >
-              {t("Submit stage", "ثبت مرحله")}
+              {session.version === 4 && passages.length === 2 ? t("Submit both passages", "ثبت هر دو متن") : t("Submit stage", "ثبت مرحله")}
             </button>
           </div>
         </ConfirmDialog>

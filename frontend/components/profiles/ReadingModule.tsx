@@ -37,7 +37,14 @@ type Evidence = {
   competency_groups_not_supported: string[][];
 };
 
-type Result = {
+type PhaseEvidence = {
+  placement: string | null;
+  difficulty: Record<string, Record<string, {correct: number; total: number}>>;
+};
+export type Result = {
+  base?: PhaseEvidence;
+  probe?: PhaseEvidence;
+  challenge?: PhaseEvidence;
   status: "supported" | "below_a1" | "inconclusive";
   level: string | null;
   modules: Evidence[];
@@ -48,10 +55,13 @@ type Result = {
 
 export type ReadingView = ReadingFeedbackView & Partial<Omit<TimedSession,"module"|"delivery_id">> & {
   version?: number;
+  purpose?: "base" | "probe" | "challenge";
+  base_placement?: string;
+  offer_expires_at?: string;
   waiting_for_content?: boolean;
   submission_reason?: string;
   stage: number;
-  state: "ready_to_assign" | "ready_to_start" | "evaluating" | "in_progress" | "technically_missing" |
+  state: "challenge_choice" | "ready_to_assign" | "ready_to_start" | "evaluating" | "in_progress" | "technically_missing" |
     "configuration_unavailable" | "complete" | "archived";
   completed_units: number;
   max_units: number;
@@ -82,7 +92,7 @@ const reasons: Record<string, [string, string]> = {
   no_supported_full_module: ["No full stage met the support criteria.", "هیچ مرحله‌ای معیارهای لازم را برآورده نکرد."],
 };
 
-function ReadingReport({ result, locale }: { result: Result; locale: Interface }) {
+export function ReadingReport({ result, locale }: { result: Result; locale: Interface }) {
   const fa = locale === "fa";
   const l = (english: string, persian: string) => fa ? persian : english;
   const names = (ids: string[]) => ids.map(id => competency[id]?.[fa ? 1 : 0] ?? id).join(", ");
@@ -97,7 +107,16 @@ function ReadingReport({ result, locale }: { result: Result; locale: Interface }
     {result.fixture && <p className="fixture">{l("Simulated provider · test data", "دادهٔ آزمایشی")}</p>}
     {!!result.reasons.length && <ul>{result.reasons.map(reason =>
       <li key={reason}>{reasons[reason]?.[fa ? 1 : 0] ?? reason}</li>)}</ul>}
-    {result.modules.map(module => <details className="evidence" key={module.stage}>
+    {result.challenge && <p>{l("Base placement", "سطح اولیه")} <bdi>{result.base?.placement}</bdi> · {l("Final placement", "سطح نهایی")} <bdi>{result.level}</bdi></p>}
+    {[result.base, result.probe, result.challenge].map(phase => phase && Object.entries(phase.difficulty).map(([band, counts]) =>
+      <div className="profile-details" key={band}>
+        <strong><bdi>{band}</bdi> · {l("Correct by difficulty", "پاسخ درست بر اساس دشواری")}</strong>
+        <dl>{Object.entries(counts).map(([label, count]) => <div key={label}>
+          <dt>{label === "FOUNDATION" ? l("Foundation","پایه") : label === "CORE" ? l("Core","اصلی") : l("Stretch","پیشرفته")}</dt>
+          <dd><bdi>{count.correct}/{count.total}</bdi></dd>
+        </div>)}</dl>
+      </div>))}
+    {result.modules.map(module => <details className="evidence" key={module.stage+"-"+module.band}>
       <summary>{l("Stage", "مرحله")} {module.stage} · <bdi>{module.band ??
         l("Screening", "غربالگری")}</bdi> · <bdi>{module.total_correct}/{module.passage_totals?.reduce((a,b)=>a+b,0) ?? 8}</bdi></summary>
       {module.outcomes && <p>{l("Skipped","رد شده")}: {module.outcomes.learner_skipped ?? 0} · {l("Unanswered at timeout","بی‌پاسخ در پایان زمان")}: {module.outcomes.timeout_unanswered ?? 0} · {l("Invalid answers","پاسخ‌های نامعتبر")}: {module.outcomes.invalid_answer ?? 0}</p>}
@@ -270,12 +289,14 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
   const [archiving, setArchiving] = useState(false);
   const path = "/api/attempts/" + attempt;
   const waiting = error === "unavailable";
+  const phased = reading.version === 4;
+  const assignment = phased ? "/reading/v4/phases" : "/reading/stage";
 
   const send = useCallback(async (url: string, body?: object, moveFocus = true) => {
     if (acting.current) return false;
     acting.current = true;
     setBusy(true);
-    if (url !== "/reading/stage") setError(null);
+    if (url !== assignment) setError(null);
     const starting = url.endsWith("/start");
     const startDelivery = reading.delivery_id;
     try {
@@ -321,27 +342,55 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
       } else {
         const retryable = cause instanceof ApiError &&
           (cause.kind === "network" || cause.kind === "timeout" || cause.status === 429 || cause.status >= 500);
-        setError(previous => url === "/reading/stage" && previous === "unavailable" && retryable
+        setError(previous => url === assignment && previous === "unavailable" && retryable
           ? previous : "network");
       }
       return false;
     } finally { acting.current = false; setBusy(false); }
-  }, [path, onChange, reading.delivery_id]);
+  }, [path, onChange, reading.delivery_id, assignment]);
 
   useEffect(() => {
     if (!waiting || archiving || readOnly || reading.module ||
         !["ready_to_assign", "technically_missing"].includes(reading.state)) return;
     const timer = window.setInterval(() => {
-      void send("/reading/stage", { stage: reading.stage });
-    }, 15000);
+      void send(assignment, { stage: reading.stage });
+    }, phased ? 3000 : 15000);
     return () => window.clearInterval(timer);
-  }, [waiting, archiving, readOnly, reading.module, reading.state, reading.stage, send]);
+  }, [waiting, archiving, readOnly, reading.module, reading.state, reading.stage, send, assignment, phased]);
 
   useEffect(()=>{
     if(reading.state!=="evaluating") return;
     const timer=window.setInterval(()=>void send("",undefined,false),2500);
     return ()=>window.clearInterval(timer);
   },[reading.state,send]);
+
+  useEffect(() => {
+    if (reading.state !== "challenge_choice" || !reading.offer_expires_at || !reading.server_now) return;
+    const remaining = Date.parse(reading.offer_expires_at) - Date.parse(reading.server_now);
+    const timer = window.setTimeout(() => void send("", undefined, false), Math.min(60000, Math.max(500, remaining + 250)));
+    const refresh = () => void send("", undefined, false);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+    };
+  }, [reading.state, reading.offer_expires_at, reading.server_now, send]);
+
+  if (reading.state === "challenge_choice" && !readOnly) return <section className="reading-ready" aria-busy={busy}>
+    <h3>{l("Your reading placement", "سطح خواندن شما")} · <bdi>{reading.base_placement}</bdi></h3>
+    <p>{l("You answered every question correctly. Try one more timed passage for C2, or keep your current placement. Your result can only go up.",
+      "همهٔ پاسخ‌ها درست بود. می‌توانید برای C2 یک متن زمان‌دار دیگر بخوانید یا همین سطح را نگه دارید. نتیجهٔ شما پایین نمی‌آید.")}</p>
+    {reading.duration_seconds && <p>{l("The timer starts when you choose the challenge.", "با انتخاب چالش زمان‌سنج شروع می‌شود.")} <bdi>{reading.duration_seconds / 60}</bdi> {l("minutes", "دقیقه")}</p>}
+    {reading.offer_expires_at && <p>{l("If you leave, your current placement becomes final on", "اگر انتخاب نکنید، سطح فعلی در این زمان نهایی می‌شود")}{" "}
+      <time dateTime={reading.offer_expires_at}>{new Date(reading.offer_expires_at).toLocaleString(locale === "fa" ? "fa-IR" : "en")}</time></p>}
+    <div className="profile-actions">
+      <button disabled={busy} onClick={() => void send("/reading/v4/decision", {decision:"start"})}>{l("Start timed challenge", "شروع چالش زمان‌دار")}</button>
+      <button className="secondary" disabled={busy} onClick={() => void send("/reading/v4/decision", {decision:"skip"})}>{l("Keep my placement", "ثبت سطح فعلی")}</button>
+    </div>
+    {error && <Notice tone="error">{l("Could not confirm your choice. Reconnect and try again.", "انتخاب تأیید نشد. دوباره وصل شوید و تلاش کنید.")}</Notice>}
+  </section>;
 
   if (reading.result) return <>
     <ReadingReport result={reading.result} locale={locale}/>
@@ -355,7 +404,9 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     <h3 ref={focus} tabIndex={-1}>{l("Reading stage", "مرحلهٔ خواندن")} {reading.stage}
       {reading.max_stages === 3 && <small> · {l("Up to 3 stages", "حداکثر ۳ مرحله")}</small>}
       {reading.stage === 4 && " · " + l("Confirmation", "تأیید")}</h3>
-    {reading.version!==3 && <div className="task-progress">
+    {reading.purpose === "challenge" && <p>{l("This timed C2 challenge can only raise your placement.", "این چالش زمان‌دار C2 فقط می‌تواند سطح شما را بالاتر ببرد.")}</p>}
+    {reading.purpose === "probe" && <p>{l("Read one short passage to finish your placement.", "برای تکمیل تعیین سطح یک متن کوتاه بخوانید.")}</p>}
+    {!phased && reading.version!==3 && <div className="task-progress">
       <span>{l("Responses completed", "پاسخ‌های ثبت‌شده")} <bdi>{reading.completed_units}</bdi></span>
       <progress aria-label={l("Submitted responses", "پاسخ‌های ثبت‌شده")}
         value={reading.completed_units} max={reading.stage === 4 ? reading.max_units : 24}/>
@@ -378,8 +429,8 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
         "پیکربندی این ارزیابی در دسترس نیست. برای شروع دوباره، ارزیابی رو بایگانی کن.")}</Notice> :
       reading.state==="evaluating" ? <p role="status">{l("Answers locked. Evaluating…","پاسخ‌ها ثبت شدند. در حال ارزیابی…")}</p> :
       reading.state==="ready_to_start" ? <ReadingReady locale={locale} reading={reading} busy={busy}
-        start={()=>void send(`/reading/stages/${reading.stage}/start`,{delivery_id:reading.delivery_id,confirmed:true})}/> :
-      reading.version===3 && reading.module && reading.delivery_id ?
+        start={()=>void send(`/reading/${phased ? "v4/phases" : "stages"}/${reading.stage}/start`,{delivery_id:reading.delivery_id,confirmed:true})}/> :
+      (phased || reading.version===3) && reading.module && reading.delivery_id ?
         <ReadingWorkspace key={reading.delivery_id} locale={locale} path={path}
           session={reading as unknown as TimedSession} onChange={onChange}/> :
       reading.module && reading.delivery_id ?
@@ -393,7 +444,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
           })}/> :
         <div className="profile-actions">
           <button type="button" disabled={busy} onClick={() => {
-            void send("/reading/stage", { stage: reading.stage });
+            void send(assignment, { stage: reading.stage });
           }}>
             {error === "unavailable" ? l("Check for new passages", "بررسی متن‌های تازه") :
               reading.state === "technically_missing" ?

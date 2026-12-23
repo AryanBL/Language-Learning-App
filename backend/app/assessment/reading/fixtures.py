@@ -68,9 +68,7 @@ def _unit(passage, index, family, competency, spec, language, group):
         }
     elif family == "REFERENCE_IDENTIFICATION":
         answer = extract["id"]
-        expression = _span(
-            passage, paragraph, "label", unit_id + "-expression"
-        )
+        expression = _span(passage, paragraph, "label", unit_id + "-expression")
         anchors.append(expression)
         response = {
             "expression": expression,
@@ -136,9 +134,7 @@ def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replac
                     break
                 sentences.append(sentence)
             while word_count(" ".join(sentences)) < goal:
-                sentences.append(
-                    rng.choice(("finally", "later", "there"))
-                )
+                sentences.append(rng.choice(("finally", "later", "there")))
             paragraphs.append({"id": f"{passage_id}-p{j + 1}", "text": " ".join(sentences)})
         passage = {
             "id": passage_id,
@@ -156,10 +152,7 @@ def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replac
             "id": passage_id + "-headings",
             "passage_id": passage_id,
             "reuse_headings": True,
-            "options": [
-                {"id": f"h{k}", "text": f"Heading {k + 1}"}
-                for k in range(5)
-            ],
+            "options": [{"id": f"h{k}", "text": f"Heading {k + 1}"} for k in range(5)],
         }
         used = False
         for index, (family, competency) in enumerate(
@@ -383,6 +376,8 @@ def timed_draft(data):
         prefix = f"site-{rng.randrange(10**8)}"
 
         def fragment(i):
+            if data.get("skill_version") == "2.3.0":
+                return f"{prefix}-{i:02d}"
             return f"{prefix}-{i}"
 
         paragraphs = []
@@ -395,9 +390,7 @@ def timed_draft(data):
             target = round(slot["words"]["target"] / count)
             sentences = ENGLISH
             if j == 1:
-                sentences = tuple(
-                    s for s in sentences if "it" not in s.lower().rstrip(".").split()
-                )
+                sentences = tuple(s for s in sentences if "it" not in s.lower().rstrip(".").split())
             while word_count(text) + 18 <= target:
                 num = rng.randrange(10000000)
                 sentence = rng.choice(sentences)
@@ -433,6 +426,8 @@ def timed_draft(data):
                 anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
             evidence = dict(kind="text", anchors=anchors)
             prompt = f"What detail is given in the text at number {i + 1}?"
+            if data.get("skill_version") == "2.3.0":
+                prompt = f"What {prefix} detail appears at number {i + 1}?"
             item: dict[str, Any] = dict(
                 slot=q["slot"], family=family, prompt=prompt, justification="Fixture"
             )
@@ -488,7 +483,14 @@ class ReadingFixture:
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
-            return blind_draft(self.draft)
+            review = blind_draft(self.draft)
+            if data.get("skill_version") == "2.3.0":
+                review["difficulty_fit"] = True
+                if data.get("solve_scope"):
+                    review["units"] = [
+                        u for u in review["units"] if u["question"] in data["solve_scope"]
+                    ]
+            return review
         if data.get("draft_version") == "2.0.0":
             if operation == "refine":
                 return data["previous_draft"]

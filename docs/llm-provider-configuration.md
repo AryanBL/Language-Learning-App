@@ -116,3 +116,40 @@ python -m app.assessment.reading validate
 The shared resolver separates model defaults, endpoints, credentials, adapter selection, and optional capability presets. Registered providers retain their request conventions. Unknown IDs can use the same transport and response validation as known ones. Reading still validates generated objects, requires independent review, and applies the same refinement and approval gates. Usage and cost are recorded when reported, with requested and reported model IDs captured separately.
 
 Tests mock the provider connection, including anonymous Kilo requests, per-stage overrides, all output modes, and parameter rejection without retry or fallback. Offline validation checks configuration. Provider access, quota, parameter support, and model quality still depend on the endpoint. APIs using a different protocol require a dedicated adapter.
+
+### Reading 2.3.0 with a paid compatible endpoint
+
+Use `phase-metrics` for the provider model and operation before tuning output
+caps and timeouts. Compare p50 and p95 for successful calls, inspect transport
+failures separately, and include all four operations when sizing the module
+deadline. The scoped re-review has its own cap and timeout settings. Output
+caps should accommodate observed successful completion lengths with headroom.
+
+Use a paid endpoint using the generic custom adapter:
+
+- Keep `READING_TIMED_SKILL=2.3.0`.
+- Set `READING_GENERATION_OUTPUT_MODE=json_object`,
+  `READING_REVIEW_OUTPUT_MODE=json_object`, and
+  `READING_REFINEMENT_OUTPUT_MODE=json_object` when the route supports JSON
+  Object mode. The schema is still supplied in the system prompt; `json_object`
+  only prevents malformed JSON syntax.
+- Set `READING_GENERATION_REASONING_EFFORT=none`,
+  `READING_REVIEW_REASONING_EFFORT=none`, and
+  `READING_REFINEMENT_REASONING_EFFORT=none` to stop billable reasoning tokens
+  from making each call take 40-120 seconds. On `gpt-6-luna`, `THINKING=false`
+  was accepted but did not disable reasoning; `REASONING_EFFORT=none` did.
+- Set `READING_CUSTOM_SPACING_SECONDS=0` to remove local spacing and
+  `READING_CUSTOM_RETRY_BASE_SECONDS=2` to start exponential retries at about
+  two seconds. Provider Retry-After headers continue to apply. The generic
+  custom adapter controls these overrides; Kilo and built-in adapters keep
+  their existing defaults.
+- Keep quality-rejection retries responsive with
+  `READING_REJECTION_BACKOFF_SECONDS=2` and size the worker deadlines below
+  `READING_DIAGNOSTIC_WAIT_SECONDS` so a stuck provider fails visibly instead
+  of silently consuming the whole wait budget.
+
+The [GapGPT model list](https://aigap.app/platform-v2/pricing) lists
+`gpt-6-luna`. An isolated run received HTTP 404 when requesting `gpt-luna-6`.
+On the GapGPT route, both `response_format: {"type":"json_object"}` and
+`reasoning_effort: "none"` were verified to be accepted and to eliminate
+reasoning tokens.

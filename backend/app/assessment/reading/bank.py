@@ -1,5 +1,6 @@
 """Pre-generate, independently review, and freeze modules outside learner requests."""
 
+import json
 import re
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
@@ -63,6 +64,7 @@ from app.config import get_settings
 from app.footprints import footprint, traced
 
 from . import draft_contracts_v2 as timed
+from . import scope as scoped
 
 SCHEMA_IDS = dict(
     generate="reading-module-candidate",
@@ -75,13 +77,19 @@ TRANSIENT_ERRORS = frozenset({"rate_limit", "timeout", "connection", "provider_e
 TRANSIENT_RETRIES = 2
 
 
-def _retry_delay(exc: ProviderError, attempt: int) -> float:
+def _safe_word_aim(words: dict) -> int:
+    """Aim below the midpoint so modest model overshoot stays inside the range."""
+    low, high = words["min"], words["max"]
+    return low + round((high - low) * 0.25)
+
+
+def _retry_delay(exc: ProviderError, attempt: int, base: float = 15) -> float:
     """Seconds to wait before repeating a transient request.
 
     Honor both numeric and HTTP-date Retry-After within the overall module deadline.
     """
     hinted = reliability.retry_after(exc.metadata.get("retry_after"))
-    return max(min(60.0, 15.0 * 2.0**attempt) + uniform(0.0, 1.0), hinted)
+    return max(min(60.0, base * 2.0**attempt) + uniform(0.0, 1.0), hinted)
 
 
 class ContentProvider(Protocol):
@@ -219,8 +227,14 @@ def _slot_schema(
                 minimum = 0
                 paragraph = deepcopy(definitions["DraftParagraph"])
                 paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
-                # No word-count bounds during decoding — the model writes freely.
+                # Only the phased pilot supplies paragraph budgets.
                 props["paragraphs"].update(items=paragraph)
+                if passage.get("word_budget"):
+                    low, high = passage["word_budget"]
+                    props["paragraphs"].update(minItems=count, maxItems=count)
+                    paragraph["properties"]["text"]["pattern"] = (
+                        rf"^\S+( \S+){{{low - 1},{high - 1}}}$"
+                    )
                 for q in passage["questions"]:
                     question_props = fields[q["slot"]]["properties"]
                     if "options" in question_props:
@@ -650,7 +664,7 @@ def _ground_retry(schema, data):
             continue
         if (
             not review
-            and data.get("skill_version") not in ("2.1.0", "2.2.0")
+            and data.get("skill_version") not in ("2.1.0", "2.2.0", "2.3.0")
             and props.get("answer", {}).get("type") == "array"
         ):
             spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
@@ -937,7 +951,69 @@ class ConfiguredContent:
     def complete(self, schema, operation, data, system):
         self.metadata = {}
         try:
-            config = resolve_reading(self.settings, operation)
+            settings = self.settings
+            phased = data.get("skill_version") == "2.3.0"
+            if phased and operation in ("generate", "refine"):
+                plan = data["slots"][0]
+                words_spec = plan["words"]
+                n = plan["paragraphs"]["max"]
+                aim = _safe_word_aim(words_spec)
+                per = max(1, round(aim / n))
+                if operation == "generate":
+                    low = max(1, per - 6)
+                    high = max(low, min(plan["word_budget"][1], per + 6))
+                    system += (
+                        f"\nWrite exactly {n} paragraphs, each about {per} words "
+                        f"({low}-{high} words). Count only passage prose, not titles or "
+                        "questions. "
+                        f"The final passage MUST contain {words_spec['min']} to "
+                        f"{words_spec['max']} words; aim for {aim} and NEVER exceed "
+                        f"{words_spec['max']}. Before returning, count every paragraph, sum "
+                        "the words, and shorten or expand until the total is inside the "
+                        "range; set word_count to that exact total. Keep rationale and "
+                        "justifications to one concise sentence each. Develop examples and "
+                        "qualifications before drafting questions."
+                    )
+                elif any(
+                    defect.get("code") == "passage_length"
+                    for defect in data.get("defects") or ()
+                ):
+                    system += (
+                        "\nThe passage word count is a hard constraint: final prose must "
+                        f"contain {words_spec['min']} to {words_spec['max']} words "
+                        f"(aim for {aim}). Apply the passage_length repair above, then recount "
+                        "every paragraph and the total before returning; never return a total "
+                        "outside that range. Keep every quote and citation aligned with the "
+                        "revised paragraphs."
+                    )
+            if data.get("skill_version") == "2.3.0" and data.get("solve_scope"):
+                timeout = settings.reading_scoped_review_timeout_seconds
+                tokens = settings.reading_scoped_review_max_completion_tokens
+                settings = settings.model_copy(
+                    update={
+                        "reading_review_timeout_seconds": timeout,
+                        "reading_review_deadline_seconds": timeout,
+                        "reading_review_max_completion_tokens": tokens,
+                    }
+                )
+            config = resolve_reading(settings, operation)
+            if data.get("skill_version") == "2.3.0" and config.thinking:
+                prefix = (
+                    "reading_"
+                    + {"generate": "generation", "review": "review", "refine": "refinement"}[
+                        operation
+                    ]
+                )
+                config = resolve_reading(
+                    settings.model_copy(
+                        update={
+                            prefix + "_thinking": False,
+                            prefix + "_reasoning_effort": "",
+                            prefix + "_thinking_budget": None,
+                        }
+                    ),
+                    operation,
+                )
             self.metadata.update(config.metadata(), request_attempted=False)
             fixture_operations = reading_providers(self.settings)
             if "fixture" in fixture_operations and len(fixture_operations) > 1:
@@ -950,7 +1026,7 @@ class ConfiguredContent:
             # Slot-keyed schemas work for providers that accept strict JSON Schema
             # and for prompt-injected JSON routes whose slots are fixed by the
             # blueprint (e.g. Kilo's free Lightning/Ultra models).
-            flexible = data.get("skill_version") in ("2.1.0", "2.2.0")
+            flexible = data.get("skill_version") in ("2.1.0", "2.2.0", "2.3.0")
             keyed = config.output_mode in ("strict_json_schema", "json_object", "prompt_json") and (
                 (
                     config.provider == "openrouter"
@@ -976,10 +1052,12 @@ class ConfiguredContent:
                     if review
                     else [q for passage in data["slots"] for q in passage["questions"]]
                 )
+                if review and data.get("solve_scope"):
+                    questions = [q for q in questions if q["slot"] in data["solve_scope"]]
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
                 if flexible:
-                    if data.get("skill_version") == "2.2.0":
+                    if data.get("skill_version") in ("2.2.0", "2.3.0"):
                         for q in questions:
                             if q.get("competency") == "R09":
                                 system += (
@@ -1143,17 +1221,19 @@ class ConfiguredContent:
                                     "contrasts with a claim in the other. The answer must "
                                     "require BOTH paragraphs. Cite each separately."
                                 )
-                        words = passage["words"]["target"]
-                        each = round(words / n)
+                        words_spec = passage["words"]
+                        words = _safe_word_aim(words_spec)
+                        each = max(1, round(words / n))
                         sentence_words = {"A1": 6, "A2": 7, "B1": 8, "B2": 11}.get(
                             passage["band"], 14
                         )
                         sentences = max(3, round(each / sentence_words))
                         system += (
-                            f"\n{passage['slot']}: EXACTLY {n} paragraphs of {each} words EACH "
-                            f"({sentences} full sentences each, around {sentence_words} words "
-                            f"per sentence), {words} words total. "
-                            f"Under {passage['words']['min']} words will be rejected."
+                            f"\n{passage['slot']}: EXACTLY {n} paragraphs of about {each} "
+                            f"words EACH ({sentences} full sentences each, around "
+                            f"{sentence_words} words per sentence), about {words} words total. "
+                            f"Keep the final passage between {words_spec['min']} and "
+                            f"{words_spec['max']} words; anything outside is rejected."
                         )
                         if any(
                             q["family"] == "REFERENCE_IDENTIFICATION" for q in passage["questions"]
@@ -1278,7 +1358,9 @@ class ConfiguredContent:
                         }
                         searched = definitions["AbsenceEvidence"]["properties"]["searched"]
                         searched["items"] = {"type": "string", "enum": refs}
-                        affected = definitions["DraftFinding"]["properties"]["affected"]
+                        affected = definitions[
+                            "Finding230" if schema is scoped.Review230 else "DraftFinding"
+                        ]["properties"]["affected"]
                         affected["items"] = {
                             "type": "string",
                             "enum": [
@@ -1293,6 +1375,8 @@ class ConfiguredContent:
             route = f"{config.adapter}:{config.model}"
             paced = keyed and self.db is not None and self.deadline is not None
             spacing = self.settings.reading_free_spacing_seconds
+            if phased and self.settings.reading_custom_spacing_seconds is not None:
+                spacing = self.settings.reading_custom_spacing_seconds
             if paced:
                 reservation = reliability.acquire(self.db, route, spacing, self.deadline)
             if self.deadline is not None:
@@ -1319,6 +1403,7 @@ class ConfiguredContent:
                         spacing,
                         reservation,
                         exc if exc.code in TRANSIENT_ERRORS else None,
+                        base=self.settings.reading_custom_retry_base_seconds if phased else 15,
                     )
                 raise
             if paced:
@@ -1382,8 +1467,12 @@ def _trace(ctx):
         "blueprint_hash": ctx.source_manifest[f"blueprints/{ctx.blueprint_id}.yaml"],
         "competency_version": ctx.blueprint.competency_version,
         "contract_id": SCHEMA_IDS[ctx.operation],
-        "contract_version": "2.2.0" if ctx.skill_version == "2.2.0" else ctx.blueprint_version,
-        "draft_contract_version": ctx.blueprint_version,
+        "contract_version": ctx.skill_version
+        if ctx.skill_version in ("2.2.0", "2.3.0")
+        else ctx.blueprint_version,
+        "draft_contract_version": "2.3.0"
+        if ctx.skill_version == "2.3.0"
+        else ctx.blueprint_version,
         "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
 
@@ -1497,6 +1586,7 @@ def generate(
     previous_content: tuple[str, ...] = (),
     fixture=False,
     allocations: list[Allocation] | None = None,
+    counterpart: dict | None = None,
 ):
     llm_log.bind(language=language, blueprint=blueprint_id)
     llm_log.event("started")
@@ -1525,6 +1615,10 @@ def generate(
         from .allocation import validate_revision
 
         validate_revision(ctx.blueprint, allocations)
+    if counterpart:
+        title = counterpart["public_module"]["passages"][0]["title"]
+        if title:
+            previous_content = (*previous_content, title)
     slots = slot_table(ctx, allocations)
     snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
     archived_example = next(
@@ -1567,7 +1661,16 @@ def generate(
         )
 
     carry_delay = 0.0
-    for attempt in range(settings.reading_generation_attempts):
+    phased = ctx.skill_version == "2.3.0"
+    initial_review = None
+    extras = (
+        scoped.supplement(scoped.PublicExamples(db), ctx, slots)
+        if phased and settings.reading_similarity_enabled
+        else []
+    )
+    for attempt in range(2 if phased else settings.reading_generation_attempts):
+        if phased and attempt and not permitted_scope:
+            break
         if not room(2):
             break
         footprint("reading.bank.begin_candidate")
@@ -1613,6 +1716,11 @@ def generate(
                 carry_delay = 0.0
                 footprint("reading.bank.transient_retry")
             context = contexts[operation]
+            full_size = len(json.dumps(data)) if phased else 0
+            if phased and operation == "refine":
+                data = scoped.packet(data)
+            if extras:
+                data = {**data, "public_examples": extras}
             delay = 0.0
             for retry in range(TRANSIENT_RETRIES + 1):
                 if retry:
@@ -1626,6 +1734,18 @@ def generate(
                     "request_attempted": False,
                     "retry_count": sum(item["operation"] == operation for item in trace_calls),
                 }
+                if phased:
+                    call.update(
+                        scoped=operation == "refine" or "solve_scope" in data,
+                        transport_retry=retry,
+                        full_chars=full_size,
+                        packet_chars=len(json.dumps(data)),
+                        solve_count=len(data.get("solve_scope", projection["questions"]))
+                        if operation == "review"
+                        else 0,
+                        sources=[r["source"] for r in extras],
+                        supplement_chars=len(json.dumps(extras)),
+                    )
                 provenance["calls"].append(call)
                 trace_calls.append(call)
                 llm_log.bind(attempt=call["retry_count"] + 1, call_id=None)
@@ -1643,6 +1763,8 @@ def generate(
                         context.compile(families={f for row in allocations for f in row.families}),
                     )
                     call.update(model=model, usage=usage, outcome="returned")
+                    if phased and operation == "refine":
+                        raw = _merge_patch(raw, previous.model_dump(), scope)
                     try:
                         output = schema.model_validate(_repair_draft(raw, data.get("public")))
                     except ValidationError as exc:
@@ -1672,12 +1794,21 @@ def generate(
                         stage = "draft_schema"
                     # Ambiguous transport failures may have generated billable content.
                     if exc.code in {
-                        "circuit_open", "promotion_quota_exhausted", "quota_exhausted"
-                    } or (
-                        exc.code == "rate_limit" and exc.metadata.get("http_status", 429) == 429
-                    ):
+                        "circuit_open",
+                        "promotion_quota_exhausted",
+                        "quota_exhausted",
+                    } or (exc.code == "rate_limit" and exc.metadata.get("http_status", 429) == 429):
                         calls -= 1
-                    retryable = exc.code in TRANSIENT_ERRORS or exc.code == "circuit_open"
+                    retry_base = 15.0
+                    if phased and isinstance(content, ConfiguredContent):
+                        retry_base = settings.reading_custom_retry_base_seconds
+                    retryable = (
+                        exc.code in TRANSIENT_ERRORS
+                        or exc.code == "circuit_open"
+                        # A valid JSON route can still occasionally emit malformed text.
+                        # Retry that once before discarding a whole candidate chain.
+                        or (phased and exc.code == "invalid_json" and retry == 0)
+                    )
                     if (
                         retryable
                         and retry < TRANSIENT_RETRIES
@@ -1698,10 +1829,10 @@ def generate(
                         if switch:
                             content.settings = kilo_settings(content.settings)
                             call["fallback"] = "kilo"
-                        delay = 0 if switch else _retry_delay(exc, retry)
+                        delay = 0 if switch else _retry_delay(exc, retry, retry_base)
                         continue
                     if exc.code in TRANSIENT_ERRORS:
-                        carry_delay = _retry_delay(exc, TRANSIENT_RETRIES)
+                        carry_delay = _retry_delay(exc, TRANSIENT_RETRIES, retry_base)
                     raise DraftFailure(Defect(stage, exc.code)) from None
                 finally:
                     if isinstance(content, ConfiguredContent):
@@ -1760,6 +1891,26 @@ def generate(
             }
             if feedback:
                 details["defects"] = [defect.record() for defect in feedback]
+                if phased:
+                    for defect in details["defects"]:
+                        if defect["code"] == "passage_length":
+                            count = previous_assembly.candidate.public.passages[0].word_count
+                            words_spec = slots[0]["words"]
+                            aim = _safe_word_aim(words_spec)
+                            if count > aim:
+                                need = count - aim
+                                floor = max(1, count - words_spec["max"] + 10)
+                                change = f"Remove about {need} words (at least {floor})"
+                            else:
+                                need = aim - count
+                                floor = max(1, words_spec["min"] + 10 - count)
+                                change = f"Add about {need} words (at least {floor})"
+                            defect["expected"] = (
+                                f"Passage prose contains {count} words; the required range is "
+                                f"{words_spec['min']}-{words_spec['max']} words (aim for {aim}). "
+                                f"{change}; the final total MUST be inside that range. Recount "
+                                "every paragraph before returning and keep all citations exact."
+                            )
             if op == "refine":
                 assert previous is not None
                 details.update(
@@ -1770,6 +1921,8 @@ def generate(
             schema: type = RefinementDraft if op == "refine" else GenerationDraft
             if v3:
                 schema = timed.Refinement if op == "refine" else timed.Generation
+            if phased:
+                schema = scoped.Refinement230 if op == "refine" else scoped.Generation230
             draft = ask(schema, op, details)
             if op == "refine":
                 assert previous is not None
@@ -1791,6 +1944,8 @@ def generate(
                 reference_resolution="passed", assembly="passed", canonical_schema="passed"
             )
             candidate = result.candidate
+            if phased:
+                trace_calls[-1]["passage_words"] = candidate.public.passages[0].word_count
             db.execute(
                 "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
                 (Jsonb(candidate.model_dump()), module_id),
@@ -1806,11 +1961,36 @@ def generate(
             provenance["stages"]["educational_validation"] = "passed"
             if op == "refine":
                 provenance["stages"]["refinement"] = "validated"
+            if phased and counterpart:
+                from .compatibility import compatible_pair
+
+                pairing = {
+                    "public_module": candidate.public.model_dump(),
+                    "frozen_keys": [key.model_dump() for key in candidate.private_answers],
+                    "semantic_clusters": (),
+                }
+                if not compatible_pair(pairing, counterpart):
+                    raise DraftFailure(Defect("compatibility", "incompatible_pair", "module"))
             projection = result.public_projection()
             review_data: dict[str, Any] = {"public": projection}
+            if phased and initial_review is not None:
+                review_data["solve_scope"] = sorted(scope.intersection(result.questions))
             for review_attempt in range(2):
                 try:
-                    review_draft = ask(timed.Review if v3 else ReviewDraft, "review", review_data)
+                    review_draft = ask(
+                        scoped.Review230 if phased else timed.Review if v3 else ReviewDraft,
+                        "review",
+                        review_data,
+                    )
+                    if phased:
+                        if initial_review is not None:
+                            review_draft = scoped.combine_review(
+                                review_draft, initial_review, set(review_data["solve_scope"])
+                            )
+                        else:
+                            initial_review = review_draft
+                        if not review_draft.difficulty_fit and not review_draft.findings:
+                            raise DraftFailure(Defect("review", "review_difficulty", "module"))
                     try:
                         review = assemble_review(review_draft, result)
                     except ValidationError as exc:
@@ -1819,7 +1999,8 @@ def generate(
                         ) from None
                 except DraftFailure as exc:
                     if (
-                        review_attempt == 0
+                        not phased
+                        and review_attempt == 0
                         and room(1)
                         and str(exc) not in PERMANENT_ERRORS | TRANSIENT_ERRORS
                         and str(exc) not in {"circuit_open", "module_deadline"}
@@ -1837,7 +2018,13 @@ def generate(
                 break
             db.execute(
                 "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
-                (Jsonb(review.model_dump()), module_id),
+                (
+                    Jsonb(
+                        review.model_dump()
+                        | ({"difficulty_fit": review_draft.difficulty_fit} if phased else {})
+                    ),
+                    module_id,
+                ),
             )
             provenance["stages"]["review_assembly"] = "passed"
             try:
@@ -1906,6 +2093,8 @@ def generate(
             ):
                 previous, previous_assembly, previous_id = draft, result, module_id
                 permitted_scope = repair_scope(list(error.defects), slots)
+                if phased:
+                    scoped.expand(permitted_scope, slots)
                 review_findings = findings
             else:
                 previous, previous_assembly, previous_id, review_findings = None, None, None, []

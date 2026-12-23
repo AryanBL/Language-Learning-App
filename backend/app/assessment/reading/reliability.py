@@ -44,7 +44,7 @@ def acquire(db, route, spacing, deadline):
             sleep(delay)
 
 
-def report(db, route, spacing, reservation, error=None):
+def report(db, route, spacing, reservation, error=None, *, base=15):
     if error is None:
         # A late success must not clear a newer reservation or another worker's Retry-After.
         db.execute(
@@ -58,7 +58,8 @@ def report(db, route, spacing, reservation, error=None):
         db.execute(
             """UPDATE reading_provider_cooldowns SET failures=failures+1,
                available_at=greatest(available_at,clock_timestamp()+
-                 greatest(%s,CASE WHEN failures>=1 THEN 60 ELSE 15 END)*interval '1 second')
+                 greatest(%s,CASE WHEN failures>=1 THEN least(60,4*%s) ELSE %s END)
+                 * interval '1 second')
                WHERE route=%s""",
-            (hint, route),
+            (hint, base, base, route),
         )

@@ -7,8 +7,8 @@ from pydantic import BaseModel, Field
 
 from app.assessment import diagnostics, listening, repository, service
 from app.assessment.contracts import Band, Contract, Start, Submission
+from app.assessment.reading import phases, stages
 from app.assessment.reading import sessions as timed
-from app.assessment.reading import stages
 from app.assessment.reading.contracts import StageRequest, StageSubmission
 from app.assessment.views import Attempt, CombinedSummary, Summary
 from app.db import get_pool
@@ -128,6 +128,7 @@ def archive_session(diagnostic: UUID, body: Contract, account: Learner, db: DB):
     return diagnostics.abandon(db, account.id, diagnostic)
 
 
+@router.post("/attempts/{attempt}/reading/v4/phases", response_model=Attempt)
 @router.post("/attempts/{attempt}/reading/stage", response_model=Attempt)
 @traced
 def assign_reading_stage(
@@ -137,7 +138,7 @@ def assign_reading_stage(
     current = repository.snapshot(db, account.id, attempt)
     if outcome == "waiting_for_content" and current["reading"].state == "ready_to_assign":
         response.status_code = 202
-        response.headers["Retry-After"] = "15"
+        response.headers["Retry-After"] = "3" if current["reading"].version == 4 else "15"
         current["reading"].waiting_for_content = True
     return current
 
@@ -179,4 +180,33 @@ def expire_reading(attempt: UUID, stage: int, body: timed.Delivery, account: Lea
 @traced
 def archive_reading(attempt: UUID, body: Contract, account: Learner, db: DB):
     stages.archived(db, account.id, attempt)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/v4/phases/{stage}/start", response_model=Attempt)
+def start_phase(attempt: UUID, stage: int, body: timed.Start, account: Learner, db: DB):
+    phases.mutate(db, account.id, attempt, stage, body)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.patch("/attempts/{attempt}/reading/v4/phases/{stage}/draft")
+def save_phase(attempt: UUID, stage: int, body: phases.Patch, account: Learner, db: DB):
+    return phases.mutate(db, account.id, attempt, stage, body)
+
+
+@router.post("/attempts/{attempt}/reading/v4/phases/{stage}/submit", response_model=Attempt)
+def submit_phase(attempt: UUID, stage: int, body: timed.Submit, account: Learner, db: DB):
+    phases.mutate(db, account.id, attempt, stage, body)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/v4/phases/{stage}/expire", response_model=Attempt)
+def expire_phase(attempt: UUID, stage: int, body: timed.Delivery, account: Learner, db: DB):
+    phases.mutate(db, account.id, attempt, stage, body)
+    return repository.snapshot(db, account.id, attempt)
+
+
+@router.post("/attempts/{attempt}/reading/v4/decision", response_model=Attempt)
+def decide_phase(attempt: UUID, body: phases.Decision, account: Learner, db: DB):
+    phases.decide(db, account.id, attempt, body.decision)
     return repository.snapshot(db, account.id, attempt)

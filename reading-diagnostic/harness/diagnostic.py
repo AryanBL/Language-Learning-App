@@ -186,6 +186,7 @@ class ReadingDiagnostic:
         return response.body
 
     def _assign_stage(self, attempt: dict[str, Any], stage: int) -> dict[str, Any]:
+        requested_at = None
         deadline = time.monotonic() + self.settings.content_wait_seconds
         checks = 0
         while time.monotonic() < deadline:
@@ -206,9 +207,12 @@ class ReadingDiagnostic:
                 attempt = self._attempt()
                 continue
             checks += 1
+            assignment = "v4/phases" if reading.get("version") == 4 else "stage"
+            if requested_at is None:
+                requested_at = time.monotonic()
             response = self.api.request(
                 "POST",
-                f"/api/attempts/{self.attempt_id}/reading/stage",
+                f"/api/attempts/{self.attempt_id}/reading/{assignment}",
                 body={"stage": stage},
             )
             if response.status not in {200, 202}:
@@ -216,7 +220,10 @@ class ReadingDiagnostic:
             attempt = response.body
             reading = attempt.get("reading") or {}
             if reading.get("state") == "ready_to_start" and reading.get("delivery_id"):
-                self.records.event("stage_assigned", stage=stage, checks=checks)
+                self.records.event(
+                    "stage_assigned", stage=stage, checks=checks,
+                    assignment_seconds=round(time.monotonic() - requested_at, 3),
+                )
                 return attempt
             if response.status == 202 or reading.get("waiting_for_content"):
                 if checks == 1 or checks % 4 == 0:
@@ -227,7 +234,7 @@ class ReadingDiagnostic:
                         f"Stage {stage}: waiting for the reading worker to generate content…",
                         flush=True,
                     )
-                wait = 15.0
+                wait = 3.0 if reading.get("version") == 4 else 15.0
                 retry_after = response.header("retry-after")
                 if retry_after:
                     try:
@@ -274,14 +281,15 @@ class ReadingDiagnostic:
         reading = attempt["reading"]
         stage = int(reading["stage"])
         delivery_id = reading["delivery_id"]
+        route = "v4/phases" if reading.get("version") == 4 else "stages"
         stage_dir = f"diagnostic/stages/stage-{stage:02d}"
         self.records.write_json(f"{stage_dir}/assigned.json", attempt)
         self.records.event("stage_starting", stage=stage, delivery_id=delivery_id)
 
-        started = (
+        started = attempt if reading.get("state") == "in_progress" else (
             self.api.request(
                 "POST",
-                f"/api/attempts/{self.attempt_id}/reading/stages/{stage}/start",
+                f"/api/attempts/{self.attempt_id}/reading/{route}/{stage}/start",
                 body={"delivery_id": delivery_id, "confirmed": True},
             )
             .require(200)
@@ -349,7 +357,7 @@ class ReadingDiagnostic:
         draft = (
             self.api.request(
                 "PATCH",
-                f"/api/attempts/{self.attempt_id}/reading/stages/{stage}/draft",
+                f"/api/attempts/{self.attempt_id}/reading/{route}/{stage}/draft",
                 body={
                     "delivery_id": delivery_id,
                     "request_id": str(__import__("uuid").uuid4()),
@@ -368,7 +376,7 @@ class ReadingDiagnostic:
         submitted_response = (
             self.api.request(
                 "POST",
-                f"/api/attempts/{self.attempt_id}/reading/stages/{stage}/submit",
+                f"/api/attempts/{self.attempt_id}/reading/{route}/{stage}/submit",
                 body={
                     "delivery_id": delivery_id,
                     "expected_revision": revision,
@@ -411,6 +419,12 @@ class ReadingDiagnostic:
             if state == "evaluating":
                 attempt = self._wait_evaluation(attempt)
                 continue
+            if state == "challenge_choice":
+                attempt = self.api.request(
+                    "POST", f"/api/attempts/{self.attempt_id}/reading/v4/decision",
+                    body={"decision": "start"},
+                ).require(200).body
+                continue
             if state == "archived":
                 raise DiagnosticFailure("The reading attempt was archived")
             if state == "configuration_unavailable":
@@ -422,7 +436,7 @@ class ReadingDiagnostic:
                 if state == "complete" or (attempt.get("reading") or {}).get("result"):
                     break
             current = attempt.get("reading") or {}
-            if current.get("state") == "ready_to_start" and current.get("delivery_id"):
+            if current.get("state") in {"ready_to_start", "in_progress"} and current.get("delivery_id"):
                 attempt = self._answer_stage(attempt)
                 continue
             if current.get("state") == "evaluating":

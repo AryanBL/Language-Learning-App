@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -50,6 +51,9 @@ class ComposeStack:
         self.compose_commands = 0
 
     def write_override(self) -> None:
+        version = os.environ.get("READING_TIMED_SKILL", "2.3.0")
+        if version not in {"2.2.0", "2.3.0"}:
+            raise ComposeError("Choose timed skill 2.2.0 or 2.3.0")
         text = f"""# Generated for this harness run. The repository compose.yaml is unchanged.
 services:
   db:
@@ -67,7 +71,7 @@ services:
       DIAGNOSTIC_LLM_LOG_BACKUPS: "20"
       DIAGNOSTIC_LLM_LOG_ATTEMPTS: "1000"
       READING_DIAGNOSTIC_V3_ENABLED: "true"
-      READING_TIMED_SKILL: "2.2.0"
+      READING_TIMED_SKILL: "{version}"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
       interval: 3s
@@ -86,9 +90,8 @@ services:
       DIAGNOSTIC_LLM_LOG_ATTEMPTS: "1000"
       RUN_LIVE_AI_TESTS: "1"
       READING_DIAGNOSTIC_V3_ENABLED: "true"
-      READING_TIMED_SKILL: "2.2.0"
+      READING_TIMED_SKILL: "{version}"
       READING_WAITING_ONLY: "1"
-      READING_STOCK_INTERVAL_CYCLES: "1"
       READING_WORKER_LANGUAGE: en
 """
         self.run.write_text("compose.override.yaml", text)
@@ -289,7 +292,10 @@ services:
         query = (
             "SELECT d.stage, d.id, d.module_id, coalesce(m.provenance->>'trace_id','') "
             "FROM reading_deliveries d JOIN reading_modules m ON m.id=d.module_id "
-            f"WHERE d.attempt_id='{identifier}' ORDER BY d.stage"
+            f"WHERE d.attempt_id='{identifier}' UNION ALL "
+            "SELECT p.stage,p.phase_id,p.module_id,coalesce(m.provenance->>'trace_id','') "
+            "FROM reading_phase_modules p JOIN reading_modules m ON m.id=p.module_id "
+            f"WHERE p.attempt_id='{identifier}' ORDER BY 1"
         )
         result = self.run_command(
             "exec",

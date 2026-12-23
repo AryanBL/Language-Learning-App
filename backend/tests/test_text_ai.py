@@ -706,6 +706,8 @@ def test_usage_cache_and_reasoning_and_cost():
     ("status", "data", "code"),
     [
         (403, {"error": {"code": "pre_consume_token_quota_failed"}}, "quota_exhausted"),
+        (403, {"error": {"code": "insufficient_user_quota"}}, "quota_exhausted"),
+        (403, {"error": {"message": "Insufficient balance: top up"}}, "quota_exhausted"),
         (429, {"error": {"code": "FreeUsageLimitError"}}, "quota_exhausted"),
         (401, {"error": {"message": "test-openai-key"}}, "invalid_credentials"),
         (400, {"error": {"code": "model_not_found"}}, "unsupported_model"),

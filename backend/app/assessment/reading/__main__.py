@@ -68,9 +68,18 @@ def inspect_operations(settings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    pilot_cmd = commands.add_parser("pilot", help="Exercise 2.3.0 in a disposable test schema")
+    pilot_cmd.add_argument(
+        "--scoped-fixture",
+        action="store_true",
+        help="Inject one local review defect without any provider calls",
+    )
+    pilot_cmd.add_argument("bands", nargs="+", choices=("B2", "C1", "C2", "A2"))
+    commands.add_parser("worker", help="Run the persistent reading inventory worker")
     stock = commands.add_parser("generate", help="Generate and independently review one module")
     stock.add_argument("language", choices=("en",))
     stock.add_argument("blueprint", choices=("screening", *BANDS))
+    commands.add_parser("phase-metrics", help="Pilot operation, placement and reservation metrics")
     commands.add_parser("metrics", help="Aggregate real generation traces by route and band")
     for command in ("inventory", "replenish"):
         job = commands.add_parser(command)
@@ -114,18 +123,34 @@ def main():
                 result = {key: asdict(value) for key, value in CUSTOM_PROFILES.items()}
         print(json.dumps(result, indent=2))
         return 0
-    if args.command in ("validate", "generate", "replenish"):
+    if args.command == "pilot" and args.scoped_fixture:
+        from .pilot import pilot
+
+        return pilot(args.bands, scoped_fixture=True)
+    if args.command in ("validate", "generate", "replenish", "worker", "pilot"):
         effective, valid = inspect_operations(settings)
         if args.command == "validate" or not valid:
             print(json.dumps(effective, indent=2))
             return 0 if valid else 2
         if reading_providers(settings) != {"fixture"} and os.getenv("RUN_LIVE_AI_TESTS") != "1":
             parser.error("Live generation requires explicit opt-in via RUN_LIVE_AI_TESTS=1")
-        if args.command == "replenish" and "fixture" in reading_providers(settings):
+        if args.command in ("replenish", "worker") and "fixture" in reading_providers(settings):
             parser.error("Replenishment requires real providers")
         logging.basicConfig(level=logging.INFO)
         logging.getLogger("httpx").setLevel(logging.WARNING)
+    if args.command == "pilot":
+        from .pilot import pilot
+
+        return pilot(args.bands)
+    if args.command == "worker":
+        from .worker import serve
+
+        serve(settings)
+        return 0
     with psycopg.connect(settings.dsn, autocommit=True, row_factory=dict_row) as db:
+        if args.command == "phase-metrics":
+            print(json.dumps(inventory.pilot_metrics(db), default=str, indent=2))
+            return 0
         if args.command == "metrics":
             print(json.dumps(inventory.metrics(db), default=str, indent=2))
             return 0
@@ -152,7 +177,12 @@ def main():
                 return 0
             failed = False
             for row in inventory.replenish(
-                db, languages, blueprints, args.screening, args.per_band, args.limit,
+                db,
+                languages,
+                blueprints,
+                args.screening,
+                args.per_band,
+                args.limit,
                 waiting_only=args.waiting_only,
             ):
                 print(json.dumps(row), flush=True)

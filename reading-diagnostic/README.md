@@ -109,3 +109,12 @@ A failed feedback report is recorded with its provider exchanges and does not
 remove a successfully produced reading placement. Generation or answerer
 failure does make the run fail, while keeping all records from before the
 failure.
+
+## Two-phase pilot
+
+The isolated Compose harness defaults to timed skill 2.3.0. Export
+`READING_TIMED_SKILL=2.2.0` to exercise the previous timed route. The pilot
+answers the additional low-band probe when required and chooses start if a
+challenge is offered. Each generated passage has its own trace. See the
+[pilot and recovery guide](../docs/reading-diagnostic-v4.md) for the disposable
+generation CLI and provisional scoring rules.

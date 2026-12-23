@@ -86,8 +86,8 @@ docker compose exec -T api python -m app.assessment.reading inventory
 docker compose exec -T api python -m app.assessment.reading metrics
 # One bounded top-up for a waiting learner or low stock:
 docker compose exec -T -e RUN_LIVE_AI_TESTS=1 api python -m app.assessment.reading replenish --language en --blueprint B2 --limit 1
-# Optional ongoing generation, at most two jobs per cycle:
-RUN_LIVE_AI_TESTS=1 docker compose --profile reading-bank up -d reading-worker
+# Optional ongoing stock generation:
+RUN_LIVE_AI_TESTS=1 READING_WAITING_ONLY=0 docker compose --profile reading-bank up -d reading-worker
 # Alternatively, only serve unmet English learner demand:
 RUN_LIVE_AI_TESTS=1 READING_WORKER_LANGUAGE=en READING_WAITING_ONLY=1 docker compose --profile reading-bank up -d reading-worker
 docker compose --profile reading-bank stop reading-worker
@@ -96,8 +96,8 @@ docker compose --profile reading-bank stop reading-worker
 `waiting: true` means at least one active, current-configuration attempt needs a
 stage for which the profile has no eligible module. These stages take priority
 even above the shared target. `replenish --waiting-only` skips ordinary top-ups.
-The worker checks demand every 30 seconds between jobs and checks shared targets
-every 30 cycles, with a five-minute backoff after failed batches. The browser
+The persistent worker checks demand between jobs, with a two-second poll
+interval by default and a five-minute backoff after rejected legacy jobs. The browser
 retries assignment of the same stage every 15 seconds for up to five minutes,
 then offers a manual retry. Reopening the attempt also works after replenishment.
 

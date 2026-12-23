@@ -139,7 +139,21 @@ class Settings(BaseSettings):
 
     reading_diagnostic_v2_enabled: bool = False
     reading_diagnostic_v3_enabled: bool = False
-    reading_timed_skill: Literal["2.0.0", "2.1.0", "2.2.0"] = "2.0.0"
+    reading_timed_skill: Literal["2.0.0", "2.1.0", "2.2.0", "2.3.0"] = "2.0.0"
+    reading_worker_language: Literal["en"] = "en"
+    reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
+    reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
+    reading_waiting_only: bool = True
+    reading_stock_per_band: int = Field(default=3, ge=0, le=50)
+    reading_custom_spacing_seconds: float | None = Field(default=None, ge=0, le=120)
+    reading_custom_retry_base_seconds: float = Field(default=15, ge=0, le=60)
+    reading_rejection_backoff_seconds: float = Field(default=5, ge=0, le=300)
+    reading_prefetch_enabled: bool = True
+    reading_similarity_enabled: bool = False
+    reading_offer_seconds: int = Field(default=86400, ge=1)
+    reading_reservation_grace_seconds: int = Field(default=300, ge=1)
+    reading_scoped_review_timeout_seconds: Seconds = 120
+    reading_scoped_review_max_completion_tokens: PositiveInt = 9000
     reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
     reading_report_provider: OptionalProvider = "openrouter"

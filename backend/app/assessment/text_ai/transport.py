@@ -34,7 +34,16 @@ def _error_code(status, error):
         return "promotion_quota_exhausted"
     if code == "FreeUsageLimitError":
         return "quota_exhausted"
-    if code == "pre_consume_token_quota_failed":
+    if code in (
+        "pre_consume_token_quota_failed",
+        "insufficient_user_quota",
+        "insufficient_quota",
+        "insufficient_balance",
+        "billing_hard_limit_reached",
+    ):
+        return "quota_exhausted"
+    message = str(error.get("message") or "").lower()
+    if "insufficient balance" in message or "insufficient quota" in message:
         return "quota_exhausted"
     if status in (401, 403) or code in ("invalid_api_key", "authentication_error", 1002, 1004):
         return "invalid_credentials"

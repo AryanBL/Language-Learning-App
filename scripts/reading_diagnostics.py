@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate a C2 reading module with the latest reading skill.
+"""Generate one reading module with the latest reading skill.
 
 Connects to the Compose PostgreSQL database, creates a disposable schema,
-runs ``bank.generate()`` for the C2 blueprint using reading skill 2.2.0 and
+runs ``bank.generate()`` for a selected blueprint using reading skill 2.3.0 and
 writes the accepted passages and questions as readable Markdown. No frontend,
 API sign-in or learner profile is required; the configured model provider is
 called directly.
@@ -25,7 +25,7 @@ from psycopg.rows import dict_row
 
 DEFAULT_DB_URL = "postgresql://language:language_dev_only@127.0.0.1:6432/language"
 BLUEPRINT = "C2"
-LATEST_SKILL = "2.2.0"
+LATEST_SKILL = "2.3.0"
 WAIT_FOR = 60
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 DEFAULT_OUTPUT = BACKEND / "logs" / "diagnostics" / "c2-reading-output.md"
@@ -276,13 +276,16 @@ def main():
         default=os.environ.get("PROFILE_TEST_DATABASE_URL") or DEFAULT_DB_URL,
         help="PostgreSQL database for the disposable generation schema",
     )
+    parser.add_argument("--band", choices=("B2","C1","C2","A2"), default=BLUEPRINT)
+    parser.add_argument("--scoped-fixture", action="store_true",
+                        help="Measure an offline one-question repair instead of exporting content")
     parser.add_argument("--language", choices=("en",), default="en")
     parser.add_argument(
         "--attempts",
         type=int,
-        default=3,
+        default=1,
         metavar="N",
-        help="Generation attempts before giving up (default: 3)",
+        help="Independent pilot runs before giving up (default 1)",
     )
     parser.add_argument(
         "--output",
@@ -296,10 +299,17 @@ def main():
 
     enforce_latest_skill()
     wait_for_db(args.database_url)
+    if args.scoped_fixture:
+        from app.assessment.reading.pilot import pilot
+        from app.config import get_settings
+
+        os.environ["PROFILE_TEST_DATABASE_URL"] = args.database_url
+        get_settings.cache_clear()
+        return pilot([args.band], scoped_fixture=True)
     generated = None
     for attempt in range(1, args.attempts + 1):
         print(f"generation attempt {attempt}/{args.attempts}", flush=True)
-        generated = run_generation(args.database_url, args.language)
+        generated = run_generation(args.database_url, args.language, args.band)
         print(f"trace_id: {generated.trace_id}", flush=True)
         print(f"module_id: {generated.module_id}", flush=True)
         print(f"accepted: {bool(generated.module_id)}", flush=True)
@@ -309,16 +319,16 @@ def main():
         if attempt < args.attempts:
             print("Rejected; retrying with a fresh allocation.", flush=True)
     if generated is None or not generated.module_id or generated.public_module is None:
-        print(f"No accepted C2 module after {args.attempts} attempt(s).", file=sys.stderr)
+        print(f"No accepted {args.band} module after {args.attempts} attempt(s).", file=sys.stderr)
         return 1
     if generated.skill_version != LATEST_SKILL:
         raise SystemExit(
             f"Expected accepted module with reading skill {LATEST_SKILL}, "
             f"got {generated.skill_version!r}"
         )
-    if generated.public_module.get("blueprint_id") != BLUEPRINT:
+    if generated.public_module.get("blueprint_id") != args.band:
         raise SystemExit(
-            f"Expected accepted C2 blueprint, got {generated.public_module.get('blueprint_id')!r}"
+            f"Expected accepted {args.band} blueprint, got {generated.public_module.get('blueprint_id')!r}"
         )
 
     markdown = render_markdown(
@@ -328,6 +338,8 @@ def main():
         skill_version=generated.skill_version,
     )
     output = args.output.expanduser().resolve()
+    if args.output == DEFAULT_OUTPUT and args.band != BLUEPRINT:
+        output = output.with_name(f"{args.band.lower()}-reading-output.md")
     write_private(output, markdown)
     print(f"skill_version: {generated.skill_version}")
     print(f"output: {output}")

@@ -41,7 +41,8 @@ GUIDANCE = {
     "reference_target": "Cite the public expression and the exact text of the chosen option.",
     "not_given_scope": "Record all paragraph references in order and explain both absences.",
     "passage_length": (
-        "The passage is acceptable at any length. No word-range limit applies."
+        "Keep the passage within the required word range and make word_count equal "
+        "the exact prose total."
     ),
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
     "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",

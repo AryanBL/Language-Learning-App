@@ -68,6 +68,18 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
             "ab"[: len(allocations)], ctx.blueprint.specs, allocations, strict=True
         )
     ]
+    if ctx.skill_version == "2.3.0":
+        from .policy_v5 import labels
+
+        for slot in slots:
+            count = ctx.blueprint.specs[0].paragraphs.max
+            slot["word_budget"] = [
+                (slot["words"]["min"] + count - 1) // count,
+                slot["words"]["max"] // count,
+            ]
+            questions = slot["questions"]
+            for question, label in zip(questions, labels(slot["band"], questions), strict=True):
+                question["difficulty"] = label
     if ctx.skill_version == "2.2.0":
         for slot in slots:
             questions = slot["questions"]
@@ -242,7 +254,7 @@ class Assembly:
             if "max_words" in response:
                 unit["max_words"] = response["max_words"]
             questions.append(unit)
-        if self.candidate.contract_version in ("2.0.0", "2.2.0"):
+        if self.candidate.contract_version in ("2.0.0", "2.2.0", "2.3.0"):
             for row in passages:
                 row["groups"] = row.pop("heading_groups")
                 for group in row["groups"]:
@@ -467,7 +479,7 @@ def _reference_expression(draft, passage, namespace, slot, old, language, *, fle
 
 
 def _build_question(
-    draft, slot, passage, passage_spec, namespace, language, old, *, flexible=False
+    draft, slot, passage, passage_spec, namespace, language, old, *, flexible=False, phased=False
 ):
     ref = draft.slot
     prompt = draft.prompt
@@ -575,6 +587,7 @@ def _build_question(
             "family": draft.family,
             **({"task_id": lookup(passage.groups, slot["group"])["id"]} if "group" in slot else {}),
             "competency": slot["competency"],
+            **({"difficulty": slot["difficulty"]} if phased else {}),
             "prompt": prompt,
             "response": response,
         },
@@ -621,7 +634,7 @@ def assemble(
                 ordinal,
                 candidate_id,
                 previous.passages.get(ref) if previous else None,
-                shuffle=ctx.skill_version in ("2.1.0", "2.2.0"),
+                shuffle=ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0"),
             )
         except DraftFailure as exc:
             defects.extend(exc.at(ref).defects)
@@ -641,7 +654,8 @@ def assemble(
                     candidate_id,
                     ctx.language,
                     previous.questions.get(qref) if previous else None,
-                    flexible=ctx.skill_version in ("2.1.0", "2.2.0"),
+                    phased=ctx.skill_version == "2.3.0",
+                    flexible=ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0"),
                 )
                 if "difficulty" in definition:
                     built.public["difficulty"] = definition["difficulty"]
@@ -661,7 +675,9 @@ def assemble(
             "candidate_id": candidate_id,
             "skill_version": ctx.skill_version,
             "contract_id": "reading-module-candidate",
-            "contract_version": "2.2.0" if ctx.skill_version == "2.2.0" else ctx.blueprint_version,
+            "contract_version": ctx.skill_version
+            if ctx.skill_version in ("2.2.0", "2.3.0")
+            else ctx.blueprint_version,
             "public": {
                 "language": ctx.language,
                 "target_band": ctx.blueprint.target_band,

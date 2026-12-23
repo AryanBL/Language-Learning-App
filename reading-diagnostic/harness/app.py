@@ -169,7 +169,7 @@ def main() -> int:
     finally:
         if stack is not None:
             try:
-                stack.run_command("stop", "reading-worker", check=False, timeout=60)
+                stack.run_command("stop", "--timeout", "30", "reading-worker", check=False, timeout=60)
                 if diagnostic is not None and diagnostic.attempt_id:
                     try:
                         rows = stack.module_traces(diagnostic.attempt_id)
