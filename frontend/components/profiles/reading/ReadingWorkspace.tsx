@@ -3,35 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check } from "lucide-react";
 import ConfirmDialog from "@/components/ConfirmDialog";
-import type { Interface, Language } from "@/lib/profiles";
+import type { Interface } from "@/lib/profiles";
 import type { ReadingView } from "../ReadingModule";
 import { useReadingSession } from "./useReadingSession";
 
-type Option = { id: string; text: string };
-type Group = {
-  id: string;
-  instructions: string;
-  headers?: string[];
-  options: Option[];
-  reuse_headings: boolean;
-};
-type Unit = {
-  id: string;
-  passage_id: string;
-  task_id?: string;
-  family: string;
-  difficulty?: "FOUNDATION" | "CORE" | "STRETCH";
-  prompt: string;
-  response: {
-    options?: Option[];
-    paragraph_id?: string;
-    max_words?: number;
-    expression?: { text: string };
-  };
-};
+import type { ReadingPurpose, ReadingSessionModule } from "./model";
+
+type Unit = ReadingSessionModule["scoring_units"][number];
+
 export type TimedSession = {
   version?: number;
   max_stages?: number;
+  purpose?: ReadingPurpose;
   stage: number;
   delivery_id: string;
   server_now: string;
@@ -42,17 +25,7 @@ export type TimedSession = {
   revision: number;
   responses: Record<string, string>;
   flagged_unit_ids: string[];
-  module: {
-    language: Language;
-    passages: {
-      id: string;
-      target_band?: string;
-      title: string;
-      paragraphs: { id: string; text: string }[];
-    }[];
-    scoring_units: Unit[];
-    groups: Group[];
-  };
+  module: ReadingSessionModule;
 };
 
 const local = (locale: Interface) => (en: string, fa: string) =>
@@ -202,12 +175,12 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       "سرور یکی از پاسخ‌ها را نپذیرفت. پیش از ثبت، آن را اصلاح یا پاک کنید.",
     ),
     conflict: t(
-      "Another tab changed this stage. Reload to discard local changes.",
-      "تغییر در برگهٔ دیگر. برای کنار گذاشتن تغییرات محلی بارگیری مجدد کنید.",
+      "Another tab changed these answers. Reload to discard local changes.",
+      "پاسخ‌ها در برگهٔ دیگری تغییر کرده‌اند. برای کنار گذاشتن تغییرات محلی بارگیری مجدد کنید.",
     ),
     locked: t(
-      "Checking the saved stage…",
-      "در حال بررسی مرحلهٔ ذخیره‌شده…",
+      "Checking the saved answers…",
+      "در حال بررسی پاسخ‌های ذخیره‌شده…",
     ),
   };
   function go(n: number) {
@@ -419,7 +392,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
             tabIndex={0}
             key={p.id}
             id={`reading-passage-${n}`}
-            aria-label={p.title}
+            aria-label={p.title ?? undefined}
           >
             <h3>{p.title}{p.target_band && <small> · <bdi>{p.target_band}</bdi></small>}</h3>
             {p.paragraphs.map((para, i) => (
@@ -542,7 +515,15 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       </footer>
       {review && !locked && (
         <ConfirmDialog
-          title={session.version === 4 && passages.length === 2 ? t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟") : t("Submit this stage?", "این مرحله ثبت شود؟")}
+          title={session.version === 4
+            ? session.purpose === "base" || passages.length === 2
+              ? t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟")
+              : session.purpose === "probe"
+                ? t("Submit this short reading check?", "این بررسی کوتاه خواندن ثبت شود؟")
+                : session.purpose === "challenge"
+                  ? t("Submit this C2 challenge?", "این چالش C2 ثبت شود؟")
+                  : t("Submit this reading assessment?", "این ارزیابی خواندن ثبت شود؟")
+            : t("Submit this stage?", "این مرحله ثبت شود؟")}
           onCancel={() => setReview(false)}
         >
           <p>
@@ -573,7 +554,15 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 void submit();
               }}
             >
-              {session.version === 4 && passages.length === 2 ? t("Submit both passages", "ثبت هر دو متن") : t("Submit stage", "ثبت مرحله")}
+              {session.version === 4
+                ? session.purpose === "base" || passages.length === 2
+                  ? t("Submit both passages", "ثبت هر دو متن")
+                  : session.purpose === "probe"
+                    ? t("Submit short reading check", "ثبت بررسی کوتاه")
+                    : session.purpose === "challenge"
+                      ? t("Submit C2 challenge", "ثبت چالش C2")
+                      : t("Submit reading assessment", "ثبت ارزیابی خواندن")
+                : t("Submit stage", "ثبت مرحله")}
             </button>
           </div>
         </ConfirmDialog>

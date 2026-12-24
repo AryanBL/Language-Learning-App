@@ -175,8 +175,9 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         limitations=(
             [NOTICE, "Writing uses adaptive samples. Reading, writing and listening estimates "
              "require calibration with representative learners."] if writing_v2 else
-            [NOTICE, "Reading uses staged passage modules. Writing and listening use five tasks "
-             "each. The samples and cutoffs require calibration with representative learners."]
+            [NOTICE, "Reading uses passage-based modules with follow-up checks when needed. "
+             "Writing and listening use five tasks each. The samples and cutoffs require "
+             "calibration with representative learners."]
             if skills["reading"].rubric_version == RUBRIC else LIMITATIONS
         ),
         fixture=fixture,

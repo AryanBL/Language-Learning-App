@@ -2411,6 +2411,7 @@ def generate(
         result = None
         reviewer_response_failed = False
         findings: list[dict] = []
+        review_warnings: list[str] = []
         try:
             details: dict[str, Any] = {
                 "_candidate_id": module_id,
@@ -2505,7 +2506,6 @@ def generate(
             review_data: dict[str, Any] = {"public": projection}
             if phased and initial_review is not None:
                 review_data["solve_scope"] = sorted(scope.intersection(result.questions))
-            review_warnings: list[str] = []
             review = None
             for review_attempt in range(2):
                 try:

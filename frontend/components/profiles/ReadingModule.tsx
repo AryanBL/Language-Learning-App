@@ -7,6 +7,9 @@ import { api, ApiError } from "@/lib/api";
 import ReadingFeedback from "./reading/ReadingFeedback";
 import type { Interface, Language, ReadingFeedbackView } from "@/lib/profiles";
 import { ReadingReady, ReadingWorkspace, type TimedSession } from "./reading/ReadingWorkspace";
+import PhasedReading from "./reading/PhasedReading";
+import ReadingResultV4 from "./reading/ReadingResultV4";
+import type { ReadingResult as ReadingResultV4Type, ReadingViewV4 } from "./reading/model";
 
 type Option = { id: string; text: string };
 type Unit = { id: string; passage_id: string; prompt: string } & (
@@ -41,7 +44,7 @@ type PhaseEvidence = {
   placement: string | null;
   difficulty: Record<string, Record<string, {correct: number; total: number}>>;
 };
-export type Result = {
+type LegacyResult = {
   base?: PhaseEvidence;
   probe?: PhaseEvidence;
   challenge?: PhaseEvidence;
@@ -52,6 +55,8 @@ export type Result = {
   limitation: string;
   fixture: boolean;
 };
+
+export type Result = LegacyResult | ReadingResultV4Type;
 
 export type ReadingView = ReadingFeedbackView & Partial<Omit<TimedSession,"module"|"delivery_id">> & {
   version?: number;
@@ -92,7 +97,7 @@ const reasons: Record<string, [string, string]> = {
   no_supported_full_module: ["No full stage met the support criteria.", "هیچ مرحله‌ای معیارهای لازم را برآورده نکرد."],
 };
 
-export function ReadingReport({ result, locale }: { result: Result; locale: Interface }) {
+function LegacyReadingReport({ result, locale }: { result: LegacyResult; locale: Interface }) {
   const fa = locale === "fa";
   const l = (english: string, persian: string) => fa ? persian : english;
   const names = (ids: string[]) => ids.map(id => competency[id]?.[fa ? 1 : 0] ?? id).join(", ");
@@ -134,6 +139,16 @@ export function ReadingReport({ result, locale }: { result: Result; locale: Inte
       </dl>
     </details>)}
   </section>;
+}
+
+function isV4Result(result: Result): result is ReadingResultV4Type {
+  return ("result_version" in result && result.result_version === 2) ||
+    (!!result.base && "purpose" in result.base);
+}
+
+export function ReadingReport({ result, locale }: { result: Result; locale: Interface }) {
+  if (isV4Result(result)) return <ReadingResultV4 result={result} locale={locale} />;
+  return <LegacyReadingReport result={result} locale={locale} />;
 }
 
 type Drafts = Record<string, string>;
@@ -274,7 +289,22 @@ function PassageStage({ module, delivery, locale, busy, onSubmit }: {
   </div>;
 }
 
-export default function ReadingModule<T extends { reading: ReadingView | null }>({
+export default function ReadingModule<T extends { reading: ReadingView | null }>(
+  props: {
+    reading: ReadingView; attempt: string; locale: Interface; standalone: boolean; readOnly?: boolean;
+    onChange: (value: T) => Promise<void>;
+  },
+) {
+  if (props.reading.version === 4) {
+    return <PhasedReading<T>
+      {...props}
+      reading={props.reading as unknown as ReadingViewV4}
+    />;
+  }
+  return <LegacyReadingModule<T> {...props} />;
+}
+
+function LegacyReadingModule<T extends { reading: ReadingView | null }>({
   reading, attempt, locale, standalone, readOnly, onChange,
 }: {
   reading: ReadingView; attempt: string; locale: Interface; standalone: boolean; readOnly?: boolean;

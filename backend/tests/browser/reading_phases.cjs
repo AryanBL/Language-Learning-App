@@ -4,6 +4,85 @@ const path = require("node:path");
 const puppeteer = require("puppeteer-core");
 const esbuild = require("esbuild");
 
+function branchFixture(mode) {
+  const now = new Date().toISOString();
+  const units = count => Array.from({length: count}, (_, i) => ({
+    id: String(i),
+    passage_id: String(i < Math.min(count, Math.ceil(count / 2)) ? 0 : 1),
+    family: "SHORT_ANSWER",
+    prompt: "Question " + i + " " + (i + 1),
+    response: {max_words: 2},
+  }));
+  const module = (count, passages) => ({
+    language: "en",
+    passages: Array.from({length: passages}, (_, i) => ({
+      id: String(i), title: "Text " + i, paragraphs: [{id: "a", text: "Passage text."}],
+    })),
+    groups: [],
+    scoring_units: units(count).map(u => ({
+      ...u, passage_id: String(Math.min(Number(u.passage_id), passages - 1)),
+    })),
+  });
+  const base = {
+    version: 4, state: "in_progress", stage: 1, purpose: "base",
+    server_now: now, deadline_at: new Date(Date.now() + 600000).toISOString(),
+    delivery_id: "phase-1", revision: 0, responses: {}, flagged_unit_ids: [],
+    passage_count: 2, question_count: 26, duration_seconds: 1800,
+    module: module(26, 2),
+  };
+  const probeReady = {
+    version: 4, state: "ready_to_start", stage: 2, purpose: "probe",
+    delivery_id: "phase-2", passage_count: 1, question_count: 6, duration_seconds: 360,
+  };
+  const probeActive = {
+    version: 4, state: "in_progress", stage: 2, purpose: "probe",
+    server_now: now, deadline_at: new Date(Date.now() + 360000).toISOString(),
+    delivery_id: "phase-2", revision: 0, responses: {}, flagged_unit_ids: [],
+    passage_count: 1, question_count: 6, duration_seconds: 360, module: module(6, 1),
+  };
+  const result = {
+    result_version: 2,
+    status: "supported", level: "A2", limitation: "Pilot estimate.",
+    fixture: false, reasons: [], modules: [],
+    base: {
+      purpose: "base", correct: 5, valid: 5, reason: "manual", fixture: false,
+      placement: null, difficulty: {B2: {CORE: {correct: 2, total: 3}, FOUNDATION: {correct: 2, total: 3}, STRETCH: {correct: 1, total: 1}}},
+      modules: [{
+        stage: 1, band: "B2", classification: "weak", supported: false,
+        total_correct: 2, passage_bands: ["B2"], passage_scores: [2],
+        outcomes: {answered_correctly: 2, answered_incorrectly: 3, learner_skipped: 0},
+        competencies_sampled: ["R01"], competencies_correct: ["R01"],
+        competency_groups_supported: [], competency_groups_not_supported: [["R01"]],
+      }],
+    },
+    probe: {
+      purpose: "probe", correct: 5, valid: 6, reason: "manual", fixture: false,
+      placement: "A2", difficulty: {A2: {FOUNDATION: {correct: 2, total: 2}, CORE: {correct: 2, total: 2}, STRETCH: {correct: 1, total: 2}}},
+      modules: [{
+        stage: 2, band: "A2", classification: "strong", supported: true,
+        total_correct: 5, passage_bands: ["A2"], passage_scores: [5],
+        outcomes: {answered_correctly: 5, answered_incorrectly: 1, learner_skipped: 0},
+        competencies_sampled: ["R01"], competencies_correct: ["R01"],
+        competency_groups_supported: [["R01"]], competency_groups_not_supported: [],
+      }],
+    },
+  };
+  return `
+    window.routes = [];
+    const now = ${JSON.stringify(now)};
+    window.initial = ${JSON.stringify(mode === "result" ? {...base, state: "complete", result} : base)};
+    window.fetch = async (url, options = {}) => {
+      const body = JSON.parse(options.body || "{}");
+      window.routes.push([url, body]);
+      if (url.endsWith("/draft")) return Response.json({revision: body.base_revision + 1, server_now: now});
+      if (url.endsWith("/submit")) return Response.json({reading: ${JSON.stringify({...probeReady, state: "ready_to_assign"})}});
+      if (url.endsWith("/v4/phases") && body.stage === 2) return Response.json({reading: ${JSON.stringify(probeReady)}});
+      if (url.endsWith("/v4/phases/2/start")) return Response.json({reading: ${JSON.stringify(probeActive)}});
+      return Response.json({reading: ${JSON.stringify(base)}});
+    };
+  `;
+}
+
 (async () => {
   const root = path.resolve(__dirname, "../../../frontend");
   const { outputFiles } = await esbuild.build({
@@ -85,6 +164,52 @@ const esbuild = require("esbuild");
     assert.equal(routes.filter(([p])=>p.endsWith("/submit")).length,1);
     assert.ok(routes.some(([p,b])=>p.includes("v4/phases/1/draft") && b.flags.includes("12")));
     assert.ok(routes.some(([p])=>p.endsWith("v4/phases/2/draft")));
+    await page.close();
+
+    // A low base result assigns and starts its probe automatically, then renders branch evidence.
+    const probePage = await browser.newPage();
+    probePage.setDefaultTimeout(5000);
+    probePage.on("pageerror", e => { throw e; });
+    await probePage.setRequestInterception(true);
+    probePage.on("request", r => r.respond({status:200, contentType:"text/html",body:"<body></body>"}));
+    await probePage.goto("http://localhost/");
+    await probePage.evaluate(branchFixture("probe"));
+    await probePage.addScriptTag({content:outputFiles[0].text});
+    const pressProbe = async text => {
+      const handle = await probePage.waitForFunction(
+        t => [...document.querySelectorAll("button")].find(b => !b.disabled && b.innerText.trim() === t),
+        {}, text,
+      );
+      await handle.asElement().click();
+    };
+    await probePage.waitForSelector(".reading-clock");
+    await pressProbe("Review and submit");
+    await pressProbe("Submit both passages");
+    await probePage.waitForFunction(() => document.body.innerText.includes("Short reading check"));
+    assert.match(await probePage.$eval("body", b => b.innerText), /1 passage · 6 questions · 6 minutes/);
+    let branchRoutes = await probePage.evaluate(() => window.routes);
+    assert.ok(branchRoutes.some(([url, body]) => url.endsWith("/v4/phases") && body.stage === 2));
+    await pressProbe("Start short reading check");
+    await probePage.waitForFunction(() => document.body.innerText.includes("Question 1 of 6"));
+    assert.doesNotMatch(await probePage.$eval("body", b => b.innerText), /stage|C2 challenge/i);
+    await probePage.close();
+
+    const resultPage = await browser.newPage();
+    resultPage.setDefaultTimeout(5000);
+    resultPage.on("pageerror", e => { throw e; });
+    await resultPage.setRequestInterception(true);
+    resultPage.on("request", r => r.respond({status:200, contentType:"text/html",body:"<body></body>"}));
+    await resultPage.goto("http://localhost/");
+    await resultPage.evaluate(branchFixture("result"));
+    await resultPage.addScriptTag({content:outputFiles[0].text});
+    await resultPage.waitForFunction(() => document.body.innerText.includes("Provisional reading estimate"));
+    const resultText = await resultPage.$eval("body", b => b.innerText);
+    assert.match(resultText, /Base reading assessment/);
+    assert.match(resultText, /Short reading check/);
+    assert.match(resultText, /Final placement: A2/);
+    assert.doesNotMatch(resultText, /\bStage\b/);
+    assert.doesNotMatch(resultText, /C2 challenge/);
+    await resultPage.close();
     console.log("Reading phase browser checks passed");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
