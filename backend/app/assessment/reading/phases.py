@@ -1,4 +1,4 @@
-"""Snapshot 4. Serialize decisions, saves and freezes on the owned attempt."""
+"""Serialize timed reading saves and submissions on the owned attempt."""
 
 from hashlib import sha256
 from typing import Literal
@@ -8,9 +8,16 @@ from psycopg import DatabaseError
 from psycopg.types.json import Jsonb
 from pydantic import Field
 
-from . import configuration, policy_v3, prefetch, sessions, stages
+from . import configuration, policy_v3, policy_v6, prefetch, sessions, stages
 from . import policy_v5 as policy
-from .contracts import Contract, PrivateAnswer, PublicModule, ReadingResult, ReadingView
+from .contracts import (
+    Contract,
+    PrivateAnswer,
+    PublicModule,
+    ReadingResult,
+    ReadingView,
+    WeightedEvidence,
+)
 from .reports import report_view
 
 
@@ -25,13 +32,17 @@ class Decision(Contract):
 
 def runtime(a):
     config = configuration.resolve(a["reading_config"], a["language"], a["rubric_version"])
-    if config.config.snapshot_version != 4:
+    if config.config.snapshot_version not in (4, policy_v6.SNAPSHOT):
         raise HTTPException(409, "reading_delivery_changed")
     return config
 
 
 def assign(db, a, stage):
-    runtime(a)
+    weighted = runtime(a).config.snapshot_version == policy_v6.SNAPSHOT
+    if weighted and stage != 1:
+        raise HTTPException(409, "reading_delivery_changed")
+    if a["state"] == "complete":
+        return
     db.execute("SELECT id FROM language_profiles WHERE id=%s FOR NO KEY UPDATE", (a["profile_id"],))
     if (
         stage == 2
@@ -140,6 +151,7 @@ def challenge_duration(db, a):
 
 
 def view(db, a, review_available, archived):
+    weighted = a["reading_config"]["snapshot_version"] == policy_v6.SNAPSHOT
     row = db.execute(
         """SELECT *,clock_timestamp() stamp FROM reading_phases WHERE attempt_id=%s ORDER BY
             stage DESC LIMIT 1""",
@@ -150,11 +162,14 @@ def view(db, a, review_available, archived):
     if row and a["state"] == "generating":
         purpose = "probe"
         stage = 2
+    max_units = {"base": 26, "probe": 32, "challenge": 38}[purpose]
+    if weighted:
+        max_units = 2 * policy_v6.UNITS_PER_PASSAGE
     data = dict(
         stage=stage,
         purpose=purpose,
-        version=4,
-        max_units={"base": 26, "probe": 32, "challenge": 38}[purpose],
+        version=5 if weighted else 4,
+        max_units=max_units,
         max_stages=stage,
         completed_units=26 if stage == 2 else 0,
     )
@@ -166,8 +181,9 @@ def view(db, a, review_available, archived):
             data.update(
                 report_view(db, a["id"]),
                 result=ReadingResult.model_validate(a["reading_result"]),
-                base_placement=a["reading_result"]["base"]["placement"],
             )
+            if not weighted:
+                data["base_placement"] = a["reading_result"]["base"]["placement"]
         return ReadingView(**data, state="complete")
     if not row or a["state"] == "generating":
         return ReadingView(**data, state="ready_to_assign")
@@ -241,12 +257,19 @@ def save(db, a, row, body):
         "INSERT INTO reading_phase_receipts VALUES (%s,%s,%s,%s)",
         (row["id"], body.request_id, digest, revision),
     )
-    if row["stage"] == 1 and answers:
+    if a["reading_config"]["snapshot_version"] == 4 and row["stage"] == 1 and answers:
         prefetch.trigger(db, a)
     return dict(**ack, revision=revision)
 
 
 def score(db, a, row, reason):
+    weighted = a["reading_config"]["snapshot_version"] == policy_v6.SNAPSHOT
+    weighted_counts = policy_v6.difficulty_counts() if weighted else None
+    scorer = policy_v6 if weighted else policy
+    cuts = (
+        policy_v3.CUTS if weighted
+        else {6: (4, 5, 3, 4, 5), 12: (10, 10, 12, 10, 10), 14: (11, 12, 14, 11, 12)}
+    )
     points = valid = 0
     scores = {}
     evidence = []
@@ -256,7 +279,7 @@ def score(db, a, row, reason):
         public = PublicModule.model_validate(m["public_module"])
         prefix = str(m["position"]) + "_"
         keys = {k["unit_id"]: PrivateAnswer.model_validate(k) for k in m["frozen_keys"]}
-        outcomes = policy.score(
+        outcomes = scorer.score(
             public, keys, {u.id: row["frozen"][prefix + u.id] for u in public.scoring_units}
         )
         scores.update({prefix + k: v for k, v in outcomes.items()})
@@ -269,11 +292,15 @@ def score(db, a, row, reason):
             outcomes,
             groups,
             reason,
-            cuts={6: (4, 5, 3, 4, 5), 12: (10, 10, 12, 10, 10), 14: (11, 12, 14, 11, 12)},
+            cuts=cuts,
         )
         evidence.append(module.model_dump())
         counts = breakdown[m["blueprint_id"]] = {}
         for u in public.scoring_units:
+            if weighted_counts is not None:
+                if outcomes[u.id] == "answered_correctly":
+                    weighted_counts[u.difficulty].correct += 1
+                continue
             count = counts.setdefault(u.difficulty, dict(correct=0, total=0))
             count["total"] += 1
             count["correct"] += int(outcomes[u.id] == "answered_correctly")
@@ -289,7 +316,15 @@ def score(db, a, row, reason):
         difficulty=breakdown,
         fixture=fixture,
     )
-    if row["stage"] == 1:
+    if weighted_counts is not None:
+        level, earned, maximum = policy_v6.placement(weighted_counts)
+        result.update(
+            placement=level,
+            points=earned,
+            max_points=maximum,
+            difficulty={band: count.model_dump() for band, count in weighted_counts.items()},
+        )
+    elif row["stage"] == 1:
         result.update(
             placement=policy.placement(points), perfect=points == 26 and reason == "manual"
         )
@@ -320,9 +355,18 @@ def finish(db, a):
     ]
     placement = parts[-1]["placement"]
     cfg = runtime(a).config
+    weighted = cfg.snapshot_version == policy_v6.SNAPSHOT
+    weighted_evidence = (
+        WeightedEvidence.model_validate({
+            key: parts[0][key]
+            for key in WeightedEvidence.model_fields
+        })
+        if weighted else None
+    )
     result = ReadingResult(
-        result_version=2,
-        base=parts[0],
+        result_version=3 if weighted else 2,
+        weighted=weighted_evidence,
+        base=None if weighted else parts[0],
         challenge=parts[-1] if parts[-1]["purpose"] == "challenge" else None,
         probe=parts[-1] if parts[-1]["purpose"] == "probe" else None,
         status="supported",
@@ -350,6 +394,9 @@ def submit(db, a, row, abandon=False):
         (row["id"],),
     ).fetchone()
     evidence = score(db, a, frozen, "abandoned" if abandon else frozen["reason"])
+    if a["reading_config"]["snapshot_version"] == policy_v6.SNAPSHOT:
+        finish(db, a)
+        return
     if evidence.get("perfect"):
         params = a["reading_config"]["phase_settings"]
         if db.execute(
@@ -372,7 +419,9 @@ def mutate(db, owner, attempt, stage, body):
     try:
         with db.transaction():
             a = stages._owned(db, owner, attempt, writable=True)
-            runtime(a)
+            cfg = runtime(a).config
+            if cfg.snapshot_version == policy_v6.SNAPSHOT and stage != 1:
+                raise HTTPException(409, "reading_delivery_changed")
             row = db.execute(
                 """SELECT *,clock_timestamp() stamp FROM reading_phases WHERE attempt_id=%s
                     AND stage=%s AND id=%s FOR UPDATE""",
@@ -408,7 +457,8 @@ def mutate(db, owner, attempt, stage, body):
 def decide(db, owner, attempt, decision):
     with db.transaction():
         a = stages._owned(db, owner, attempt, writable=True)
-        runtime(a)
+        if runtime(a).config.snapshot_version != 4:
+            raise HTTPException(409, "reading_delivery_changed")
         job = db.execute(
             """SELECT *,least(offer_until,reserved_until)<=clock_timestamp() expired FROM
                 reading_prefetch WHERE attempt_id=%s AND status='offered' FOR UPDATE""",

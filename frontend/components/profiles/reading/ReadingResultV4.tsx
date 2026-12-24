@@ -7,6 +7,7 @@ import {
   type PhaseEvidence,
   type ReadingPurpose,
   type ReadingResult,
+  type WeightedEvidence,
 } from "./model";
 
 const competency: Record<string, [string, string]> = {
@@ -117,6 +118,40 @@ function PhaseView({ phase, final, locale }: {
   </details>;
 }
 
+function WeightedResult({ evidence, locale }: { evidence: WeightedEvidence; locale: Interface }) {
+  const t = copy(locale);
+  const counts = Object.entries(evidence.difficulty).sort(([, a], [, b]) => a.weight - b.weight);
+  const total = counts.reduce((sum, [, count]) => sum + count.total, 0);
+  const format = new Intl.NumberFormat(locale);
+  const fraction = (value: number, max: number) => `${format.format(value)}/${format.format(max)}`;
+  return <>
+    {evidence.reason === "timeout" && <p role="status">{t(
+      "Time expired. Saved answers were submitted.",
+      "زمان تمام شد. پاسخ‌های ذخیره‌شده ثبت شدند.",
+    )}</p>}
+    {evidence.valid === 0 && <p>{t(
+      "There were no valid answers. A1 is the lowest band this assessment reports.",
+      "هیچ پاسخ معتبری ثبت نشد. A1 پایین‌ترین سطحی است که این ارزیابی گزارش می‌کند.",
+    )}</p>}
+    <dl className="profile-details">
+      <div><dt>{t("Correct answers", "پاسخ‌های درست")}</dt>
+        <dd><bdi>{fraction(evidence.correct, total)}</bdi></dd></div>
+      <div><dt>{t("Weighted score", "امتیاز وزنی")}</dt>
+        <dd><bdi>{fraction(evidence.points, evidence.max_points)}</bdi></dd></div>
+    </dl>
+    <h4>{t("Correct answers by difficulty", "پاسخ‌های درست بر اساس دشواری")}</h4>
+    <dl className="profile-details">
+      {counts.map(([band, count]) => <div key={band}>
+        <dt><bdi>{band}</bdi></dt>
+        <dd><bdi>{fraction(count.correct, count.total)}</bdi>{" · "}
+          {t(`${format.format(count.weight)} per correct answer`,
+            `${format.format(count.weight)} امتیاز برای هر پاسخ درست`)}
+        </dd>
+      </div>)}
+    </dl>
+  </>;
+}
+
 export default function ReadingResultV4({ result, locale }: {
   result: ReadingResult; locale: Interface;
 }) {
@@ -132,6 +167,7 @@ export default function ReadingResultV4({ result, locale }: {
       ? "این برآورد آزمایشی است. زمان‌بندی و آستانه‌ها هنوز به کالیبراسیون نیاز دارند."
       : result.limitation}</p>
     {result.fixture && <p className="fixture">{t("Simulated provider · test data", "دادهٔ آزمایشی")}</p>}
+    {result.weighted && <WeightedResult evidence={result.weighted} locale={locale} />}
     {base && <p>
       {t("Base placement", "سطح پایه")}: <bdi>{base.placement ?? "—"}</bdi>
       {result.level && <>{t(" · Final placement", " · سطح نهایی")}: <bdi>{result.level}</bdi></>}

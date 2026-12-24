@@ -357,21 +357,26 @@ def test_pilot_wire_schema():
     assert "difficulty_fit" in review["required"]
 
 
-def test_segment_wire_shapes_and_routes(monkeypatch):
+@pytest.mark.parametrize("wire_shape", ["flat", "nested", "strict"])
+def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     from jsonschema import Draft202012Validator
     from pydantic import SecretStr
 
     from app.assessment.reading import assembly, bank, scope, skill
 
-    ctx = skill.load_reading_skill("generate", "en", "C1", "2.0.0", skill_version="2.3.0")
+    strict = wire_shape == "strict"
+    version = "2.5.0" if strict else "2.3.0"
+    ctx = skill.load_reading_skill("generate", "en", "C1", "2.0.0", skill_version=version)
     slots = assembly.slot_table(ctx, skill.select_allocations(ctx.blueprint))
     data = {**bank._config(ctx), "slots": slots, "_candidate_id": "segments"}
     content = bank.ConfiguredContent()
+    fallback = "nvidia/nemotron-3.5-super-vl:free"
+    primary = fallback if strict else "nvidia/nemotron-3.5-lightning:free"
     content.settings = content.settings.model_copy(
         update={
             "reading_generation_provider": "openrouter",
-            "reading_generation_model": "nvidia/nemotron-3.5-lightning:free",
-            "reading_generation_output_mode": "json_object",
+            "reading_generation_model": primary,
+            "reading_generation_output_mode": "strict_json_schema" if strict else "json_object",
             "reading_generation_thinking": False,
             "openrouter_api_key": SecretStr("offline-test-key"),
         }
@@ -385,12 +390,16 @@ def test_segment_wire_shapes_and_routes(monkeypatch):
         assert not config.thinking and not config.web_search
         assert "_fallback_model" not in packet
         calls.append((config.model, config.max_completion_tokens))
-        passage_props = wire["properties"]["passages"]["properties"]["passage-a"]["properties"]
         if model is scope.Passage230:
+            passage_props = wire["properties"]["passages"]["properties"]["passage-a"]["properties"]
             assert "questions" not in packet["slots"][0]
             assert set(passage_props) == {"slot", "title", "paragraphs"}
             assert set(wire["properties"]) == {"passages"}
-            assert "pattern" not in passage_props["paragraphs"]["items"]["properties"]["text"]
+            prose = passage_props["paragraphs"]["items"]["properties"]["text"]
+            if strict:
+                assert set(prose) == {"type", "pattern"}
+            else:
+                assert "pattern" not in prose
             assert "$defs" not in wire
             response = {
                 "passages": {
@@ -401,38 +410,280 @@ def test_segment_wire_shapes_and_routes(monkeypatch):
                     }
                 }
             }
+            if wire_shape == "nested":
+                response.update(operation="generate", word_count=1)
         else:
             assert model is scope.Bank230
-            assert set(passage_props) == {"slot", "groups"}
+            assert set(wire["properties"]) == (
+                {"questions", "rationale", "passages"}
+                if strict
+                else {"questions", "rationale", "groups"}
+            )
             assert "Quote only from this passage" in system
             assert "Always write reuse as a JSON boolean" in system
             assert "DraftParagraph" not in wire["$defs"]
             assert packet["frozen_passages"][0]["paragraphs"] == sample["passages"][0]["paragraphs"]
             response = {
-                "passages": {
-                    "passage-a": {
-                        "slot": "passage-a",
-                        "groups": sample["passages"][0]["groups"],
-                    }
-                },
                 "questions": {q["slot"]: q for q in sample["questions"]},
                 "rationale": sample["rationale"],
+                "groups": {g["ref"]: g for g in sample["passages"][0]["groups"]} or [],
             }
+            if strict:
+                ref_slot = next(
+                    q["slot"]
+                    for q in sample["questions"]
+                    if q["family"] == "REFERENCE_IDENTIFICATION"
+                )
+                expressions = wire["properties"]["questions"]["properties"][ref_slot]["properties"][
+                    "expression"
+                ]
+                validator = Draft202012Validator(expressions)
+                assert validator.is_valid({"paragraph": "b", "text": "It"})
+                assert not validator.is_valid({"paragraph": "b", "text": "She"})
+                a1_slot = next(q["slot"] for q in slots[0]["questions"] if q["difficulty"] == "A1")
+                a1 = wire["properties"]["questions"]["properties"][a1_slot]["properties"]
+                anchors = a1["evidence"]["properties"]["anchors"]["items"]
+                assert anchors["properties"]["paragraph"]["enum"] == ["a", "b"]
+                response["passages"] = {
+                    "passage-a": {"slot": "passage-a", "groups": response.pop("groups")}
+                }
+            elif wire_shape == "nested":
+                response["passages"] = {
+                    "passage-a": {
+                        "slot": "passage-a",
+                        "groups": response.pop("groups"),
+                        "passages": None,
+                    },
+                    "questions": response.pop("questions"),
+                    "rationale": "Redundant nested rationale.",
+                }
         return response, config.model, {}
 
     monkeypatch.setattr(bank.transport, "complete", transport)
     raw, _, _ = content.complete(scope.Passage230, "generate", {**data, "segment": "passage"}, "")
     frozen = scope.Passage230.model_validate(raw).model_dump()["passages"]
-    fallback = "nvidia/nemotron-3.5-super-vl:free"
     raw, _, _ = content.complete(
         scope.Bank230,
         "generate",
         {**data, "segment": "questions", "frozen_passages": frozen, "_fallback_model": fallback},
         "",
     )
-    assert scope.Bank230.model_validate(raw).model_dump()["questions"] == sample["questions"]
-    assert calls == [("nvidia/nemotron-3.5-lightning:free", 2500), (fallback, 5000)]
+    bank_draft = scope.Bank230.model_validate(raw).model_dump()
+    assert bank_draft["questions"] == sample["questions"]
+    assert bank_draft["rationale"] == sample["rationale"]
+    assert bank_draft["passages"][0]["groups"] == sample["passages"][0]["groups"]
+    assert calls == [(primary, 2500), (fallback, 5000)]
     assert content.settings.reading_generation_model == calls[0][0]
+
+
+@pytest.mark.parametrize("review_failure", ["schema", "evidence", "quote"])
+def test_segmented_reference_repair_preserves_frozen_passage(pilot, monkeypatch, review_failure):
+    from copy import deepcopy
+
+    from app.assessment.reading import bank, skill
+
+    _, db, _ = pilot
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.5.0")
+    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
+    get_settings.cache_clear()
+    ctx = skill.load_reading_skill("generate", "en", "B2", "2.0.0", skill_version="2.5.0")
+    fixture = bank.ReadingFixture()
+    original = {}
+    frozen = []
+    review_calls = []
+    repair_calls = []
+
+    class Provider:
+        def complete(self, schema, operation, data, system):
+            if operation == "refine":
+                assert data["repair_scope"] == [original["slot"]]
+                assert data["previous_draft"]["passages"][0]["paragraphs"] == frozen
+                assert "b: It" in data["defects"][0]["expected"]
+                repair_calls.append(data["defects"][0]["code"])
+                if review_failure == "quote" and len(repair_calls) == 1:
+                    return {"questions": data["previous_draft"]["questions"]}, "fixture", {}
+                return {"questions": [original]}, "fixture", {}
+            value = fixture.complete(operation, data)
+            if data.get("segment") == "questions":
+                frozen.extend(data["frozen_passages"][0]["paragraphs"])
+                reference = next(
+                    q for q in value["questions"] if q["family"] == "REFERENCE_IDENTIFICATION"
+                )
+                original.update(deepcopy(reference))
+                reference["expression"]["text"] = "She"
+                extract = next(q for q in value["questions"] if q["family"] == "SHORT_ANSWER")
+                extract["answer"].append("an answer longer than the assigned word limit")
+            elif operation == "review":
+                review_calls.append(data.get("defects"))
+                if len(review_calls) == 1:
+                    if review_failure == "schema":
+                        value.pop("difficulty_fit")
+                    else:
+                        synthesis = next(
+                            q["slot"]
+                            for q in data["public"]["questions"]
+                            if q["competency"] == "R09"
+                        )
+                        review = next(u for u in value["units"] if u["question"] == synthesis)
+                        anchors = review["evidence"]["anchors"]
+                        if review_failure == "quote":
+                            anchors[0]["text"] = "Text absent from the source passage."
+                        else:
+                            review["evidence"]["anchors"] = anchors[:1]
+            return value, "fixture", {}
+
+    allocations = skill.select_allocations(ctx.blueprint)
+    result = bank.generate(db, "en", "B2", Provider(), fixture=True, allocations=allocations)
+    assert result.module_id, result.reasons
+    assert result.reasons == ("reference_context",) * (2 if review_failure == "quote" else 1)
+    assert review_calls[0] is None
+    if review_failure == "schema":
+        assert review_calls[1][0]["path"] == ("difficulty_fit",)
+    else:
+        # Malformed advisory citations fall back to the validated frozen key
+        # evidence while retaining the reviewer's answer, so no retry is needed.
+        assert review_calls == [None]
+
+
+def test_weighted_a1_repair_packet_includes_opening_and_fixed_question_text():
+    from app.assessment.reading import scope
+
+    paragraphs = [{"ref": ref, "text": f"Paragraph {ref}"} for ref in "abcd"]
+    repaired = scope.packet(
+        {
+            "skill_version": "2.5.0",
+            "repair_scope": ["q-a-1"],
+            "slots": [
+                {
+                    "slot": "passage-a",
+                    "questions": [{"slot": "q-a-1", "difficulty": "A1", "family": "SHORT_ANSWER"}],
+                    "groups": [],
+                }
+            ],
+            "previous_draft": {
+                "passages": [{"slot": "passage-a", "paragraphs": paragraphs, "groups": []}],
+                "questions": [
+                    {"slot": "q-a-1", "evidence": {"anchors": [{"paragraph": "d"}]}},
+                    {
+                        "slot": "q-a-2",
+                        "prompt": "Which option best describes the scene?",
+                        "options": [{"text": "Forty-three pounds"}],
+                        "answer": "private-key",
+                    },
+                ],
+            },
+        }
+    )
+    assert repaired["previous_draft"]["passages"][0]["paragraphs"] == [
+        paragraphs[0],
+        paragraphs[1],
+        paragraphs[3],
+    ]
+    assert repaired["fixed_visible_text"] == [
+        "Which option best describes the scene?",
+        "Forty-three pounds",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("defect_code", "competency"),
+    [
+        ("synthesis_span", "R07"),
+        ("review_disagreement", "R07"),
+        ("reference_target", "R07"),
+        ("duplicate_prompt", "R07"),
+        ("excerpt_not_found", "R09"),
+    ],
+)
+def test_repair_packet_keeps_full_passage_for_cross_paragraph_defects(defect_code, competency):
+    from app.assessment.reading import scope
+
+    paragraphs = [{"ref": ref, "text": f"Paragraph {ref}"} for ref in "abcdef"]
+    repaired = scope.packet(
+        {
+            "skill_version": "2.5.0",
+            "repair_scope": ["q-a-1"],
+            "defects": [{"stage": "review", "code": defect_code, "entity": "q-a-1"}],
+            "slots": [
+                {
+                    "slot": "passage-a",
+                    "questions": [
+                        {
+                            "slot": "q-a-1",
+                            "difficulty": "B2",
+                            "family": "MULTIPLE_CHOICE",
+                            "competency": competency,
+                        }
+                    ],
+                    "groups": [],
+                }
+            ],
+            "previous_draft": {
+                "passages": [{"slot": "passage-a", "paragraphs": paragraphs, "groups": []}],
+                "questions": [
+                    {
+                        "slot": "q-a-1",
+                        "evidence": {"kind": "text", "anchors": [{"paragraph": "f"}]},
+                    }
+                ],
+            },
+        }
+    )
+    assert repaired["previous_draft"]["passages"][0]["paragraphs"] == paragraphs
+
+
+def test_reference_defect_scope_can_keep_existing_passage():
+    from app.assessment.reading.assembly import repair_scope
+    from app.assessment.reading.defects import Defect
+
+    slots = [
+        {
+            "slot": "passage-a",
+            "questions": [{"slot": "q-a-1", "family": "REFERENCE_IDENTIFICATION"}],
+        }
+    ]
+    defects = [Defect("reference_resolution", "excerpt_not_found", "q-a-1")]
+    assert repair_scope(defects, slots, keep_reference_passage=True) == {"q-a-1"}
+    assert repair_scope(defects, slots) == {"passage-a", "q-a-1"}
+
+
+def test_repair_packet_keeps_full_passage_for_reference_scope():
+    from app.assessment.reading import scope
+
+    paragraphs = [{"ref": ref, "text": f"Paragraph {ref}"} for ref in "abcdef"]
+    repaired = scope.packet(
+        {
+            "skill_version": "2.5.0",
+            "repair_scope": ["q-a-1"],
+            "defects": [{"stage": "reference_resolution", "code": "excerpt_not_found", "entity": "q-a-1"}],
+            "slots": [
+                {
+                    "slot": "passage-a",
+                    "questions": [
+                        {
+                            "slot": "q-a-1",
+                            "difficulty": "A2",
+                            "family": "REFERENCE_IDENTIFICATION",
+                            "competency": "R06",
+                        }
+                    ],
+                    "groups": [],
+                }
+            ],
+            "previous_draft": {
+                "passages": [{"slot": "passage-a", "paragraphs": paragraphs, "groups": []}],
+                "questions": [
+                    {
+                        "slot": "q-a-1",
+                        "expression": {"paragraph": "a", "text": "It"},
+                        "referent": {"paragraph": "a", "text": "Book"},
+                        "evidence": {"kind": "text", "anchors": [{"paragraph": "a"}]},
+                    }
+                ],
+            },
+        }
+    )
+    assert repaired["previous_draft"]["passages"][0]["paragraphs"] == paragraphs
 
 
 @pytest.mark.parametrize(

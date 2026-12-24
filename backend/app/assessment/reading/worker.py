@@ -11,7 +11,7 @@ from psycopg.rows import dict_row
 
 from app.assessment.contracts import BANDS
 
-from . import bank, inventory, prefetch
+from . import bank, inventory, policy_v6, prefetch
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +51,9 @@ def serve(settings):
                 logger.warning("Reading prefetch cycle failed")
             stop.wait(interval)
 
-    phased = settings.reading_diagnostic_v3_enabled and settings.reading_timed_skill == "2.3.0"
+    phased = settings.reading_diagnostic_v3_enabled and settings.reading_timed_skill in (
+        "2.3.0", policy_v6.SKILL
+    )
     background = None
     if phased and settings.reading_prefetch_enabled:
         background = Thread(target=prefetch_loop, name="reading-prefetch")
@@ -119,18 +121,20 @@ def _foreground(settings, stop, connect, generate):
             if len(active) < size:
                 try:
                     with connect() as db:
-                        snapshot = inventory._snapshot(language)
-                        pending = list(
-                            inventory.phased_pending(
+                        snapshots = inventory.foreground_snapshots(db, language)
+                        pending = [
+                            (row, snapshot)
+                            for snapshot, demand_only in snapshots
+                            for row, _ in inventory.phased_pending(
                                 db,
                                 language,
                                 snapshot.obj["blueprints"],
                                 settings.reading_stock_per_band,
                                 snapshot,
-                                settings.reading_waiting_only,
+                                demand_only or settings.reading_waiting_only,
                             )
-                        )
-                    for row, _ in sorted(
+                        ]
+                    for row, snapshot in sorted(
                         pending, key=lambda x: (not x[0]["waiting"], x[0]["compatible"])
                     ):
                         band = row["blueprint"]

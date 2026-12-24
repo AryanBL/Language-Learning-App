@@ -61,6 +61,26 @@ def test_extractive_keys_follow_declared_case_rules_before_review(monkeypatch):
         validate_candidate(strict.candidate, ctx, allocations)
 
 
+@pytest.mark.parametrize(
+    ("answer", "quantity"),
+    [
+        ("twelve thousand cars", "twelve thousand"),
+        ("twelve thousand", "twelve thousand"),
+        ("one hundred and five passengers", "one hundred and five"),
+        ("twenty-one seats", "twenty-one"),
+        ("two dozen bicycles", "two dozen"),
+        ("12,000 cars", "12,000"),
+        ("six cars", "six"),
+    ],
+)
+def test_count_variant_uses_the_whole_quantity(answer, quantity):
+    from app.assessment.reading.validation import COUNT_PREFIX
+
+    match = COUNT_PREFIX.match(answer)
+    assert match is not None
+    assert match.group() == quantity
+
+
 def test_passage_assembles_at_any_length_without_length_limit(monkeypatch):
     ctx, _, slots, _, draft = investigation_fixture("en", "C1", 4, monkeypatch)
     # A passage far above the blueprint max must still assemble — no upper limit.
@@ -167,6 +187,125 @@ def test_normalize_generate_shape_is_noop_for_nested_keyed_output(monkeypatch):
     _, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
     raw = draft.model_dump()
     assert bank._normalize_generate_shape(raw, slots) == raw
+
+
+def test_review_units_keyed_by_slot_with_question_text_are_unpacked():
+    questions = [
+        {"slot": "q-a-1", "family": "MULTIPLE_CHOICE"},
+        {"slot": "q-a-2", "family": "TRUE_FALSE_NOT_GIVEN"},
+    ]
+    units = {
+        "q-a-2": {"question": "Is the statement true?", "family": "TRUE_FALSE_NOT_GIVEN"},
+        "q-a-1": {"question": "Which option matches?", "family": "MULTIPLE_CHOICE"},
+    }
+    unpacked = bank._unpack_slots({"units": units}, "units", questions, "question")
+    assert unpacked == {
+        "units": [
+            {"question": "q-a-1", "family": "MULTIPLE_CHOICE"},
+            {"question": "q-a-2", "family": "TRUE_FALSE_NOT_GIVEN"},
+        ]
+    }
+
+
+def test_review_draft_repairs_benign_shape_and_reference_anchors():
+    public = {
+        "questions": [
+            {
+                "slot": "q-a-1",
+                "family": "REFERENCE_IDENTIFICATION",
+                "passage": "passage-a",
+                "options": [{"ref": "a", "text": "Groups"}, {"ref": "b", "text": "Values"}],
+                "expression": {"paragraph": "b", "text": "They"},
+            }
+        ],
+        "passages": [
+            {
+                "slot": "passage-a",
+                "paragraphs": [
+                    {"ref": "a", "text": "Values shape memory."},
+                    {"ref": "b", "text": "Groups work. They help."},
+                ],
+            }
+        ],
+    }
+    raw = {
+        "units": [
+            {
+                "question": "q-a-1",
+                "prompt": "What does They refer to?",
+                "family": "REFERENCE_IDENTIFICATION",
+                "answer": "a",
+                "evidence": {"anchors": [{"paragraph": "b", "text": "Groups work."}]},
+            }
+        ]
+    }
+    repaired = bank._repair_draft(deepcopy(raw), public)
+    unit = repaired["units"][0]
+    assert "prompt" not in unit
+    assert unit["evidence"] == {
+        "kind": "text",
+        "anchors": [
+            {"paragraph": "b", "text": "They"},
+            {"paragraph": "b", "text": "Groups"},
+        ],
+    }
+
+
+def test_review_draft_repairs_single_citation_shape_but_keeps_invalid_choice():
+    public = {
+        "questions": [
+            {
+                "slot": "q-a-2",
+                "family": "REFERENCE_IDENTIFICATION",
+                "passage": "passage-a",
+                "options": [
+                    {"ref": "a", "text": "Groups"},
+                    {"ref": "b", "text": "Values"},
+                ],
+                "expression": {"paragraph": "e", "text": "they"},
+            }
+        ],
+        "passages": [
+            {
+                "slot": "passage-a",
+                "paragraphs": [
+                    {"ref": "e", "text": "Groups gather. They disagree."},
+                ],
+            }
+        ],
+    }
+    raw = {
+        "units": [
+            {
+                "question": "q-a-2",
+                "family": "REFERENCE_IDENTIFICATION",
+                "answer": "e",
+                "evidence": {"paragraph": "e", "text": "they"},
+            }
+        ],
+        "quality": {"answerable": True},
+        "findings": [],
+    }
+    repaired = bank._repair_draft(deepcopy(raw), public)
+    unit = repaired["units"][0]
+    assert unit["answer"] == "e"
+    assert unit["evidence"] == {
+        "kind": "text",
+        "anchors": [{"paragraph": "e", "text": "they"}],
+    }
+
+
+def test_reviewer_citation_sloppiness_falls_back_to_validated_key_evidence(monkeypatch):
+    ctx, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
+    result = assemble(draft, ctx, slots, "replay")
+    raw = blind_draft(draft)
+    review_item = next(row for row in raw["units"] if "evidence" in row)
+    review_item["evidence"]["anchors"] = [
+        {"paragraph": review_item["evidence"]["anchors"][0]["paragraph"], "text": "fabricated reason"}
+    ]
+    review = assemble_review(ReviewDraft.model_validate(raw), result)
+    validate_review(result.candidate, review)
+    assert review.units is not None
 
 
 def test_repairs_redundant_judgment_wrapper_and_matching_paragraph():

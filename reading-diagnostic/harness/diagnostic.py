@@ -22,6 +22,10 @@ class DiagnosticFailure(RuntimeError):
     pass
 
 
+def _phase_route(version: int) -> str:
+    return "v4/phases" if version in {4, 5} else "stages"
+
+
 def _parse_time(value: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
@@ -208,7 +212,7 @@ class ReadingDiagnostic:
                 attempt = self._attempt()
                 continue
             checks += 1
-            assignment = "v4/phases" if reading.get("version") == 4 else "stage"
+            assignment = "v4/phases" if reading.get("version") in {4, 5} else "stage"
             if requested_at is None:
                 requested_at = time.monotonic()
             response = self.api.request(
@@ -254,7 +258,7 @@ class ReadingDiagnostic:
                         f"Stage {stage}: waiting… {bands or 'attempt —, last rejection —'}",
                         flush=True,
                     )
-                wait = 3.0 if reading.get("version") == 4 else 15.0
+                wait = 3.0 if reading.get("version") in {4, 5} else 15.0
                 retry_after = response.header("retry-after")
                 if retry_after:
                     try:
@@ -301,7 +305,7 @@ class ReadingDiagnostic:
         reading = attempt["reading"]
         stage = int(reading["stage"])
         delivery_id = reading["delivery_id"]
-        route = "v4/phases" if reading.get("version") == 4 else "stages"
+        route = _phase_route(int(reading.get("version") or 0))
         stage_dir = f"diagnostic/stages/stage-{stage:02d}"
         self.records.write_json(f"{stage_dir}/assigned.json", attempt)
         self.records.event("stage_starting", stage=stage, delivery_id=delivery_id)
@@ -329,7 +333,7 @@ class ReadingDiagnostic:
         markdown = render_module(module, stage=stage)
         self.passages[stage] = markdown
         self.records.write_text(f"{stage_dir}/passages.md", markdown)
-        if reading.get("version") == 4 and stage == 1:
+        if reading.get("version") in {4, 5} and stage == 1:
             self.records.write_text("phase-1.md", markdown)
         self._write_passages()
         if not active.get("deadline_at") or not active.get("server_now"):

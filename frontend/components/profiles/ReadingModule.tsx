@@ -142,7 +142,7 @@ function LegacyReadingReport({ result, locale }: { result: LegacyResult; locale:
 }
 
 function isV4Result(result: Result): result is ReadingResultV4Type {
-  return ("result_version" in result && result.result_version === 2) ||
+  return ("result_version" in result && (result.result_version === 2 || result.result_version === 3)) ||
     (!!result.base && "purpose" in result.base);
 }
 
@@ -295,7 +295,7 @@ export default function ReadingModule<T extends { reading: ReadingView | null }>
     onChange: (value: T) => Promise<void>;
   },
 ) {
-  if (props.reading.version === 4) {
+  if (props.reading.version === 4 || props.reading.version === 5) {
     return <PhasedReading<T>
       {...props}
       reading={props.reading as unknown as ReadingViewV4}

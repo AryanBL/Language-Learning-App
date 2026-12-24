@@ -188,14 +188,16 @@ class FlowStateTests(unittest.TestCase):
             pending = {
                 "id": "attempt-1",
                 "reading": {
-                    "version": 4,
+                    "version": 5,
                     "state": "ready_to_start",
                     "stage": 1,
                     "delivery_id": "delivery-1",
                 },
             }
             self.assertIs(diagnostic._assign_stage(pending, 1), pending)
+            self.assertEqual(api.calls, [])
             diagnostic._answer_stage(pending)
+            self.assertEqual(api.calls[0][1], "/api/attempts/attempt-1/reading/v4/phases/1/start")
             self.assertEqual(solver.modules[0]["scoring_units"][0]["id"], "u1")
             self.assertTrue((run.path / "passages.md").is_file())
             self.assertIn("Mira walked", (run.path / "phase-1.md").read_text())

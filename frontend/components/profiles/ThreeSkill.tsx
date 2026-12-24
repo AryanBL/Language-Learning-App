@@ -108,6 +108,8 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
   const next = session?.abandoned_at ? undefined : session?.attempts.find(attempt => attempt.state !== "complete");
   const current = session?.attempts.find(attempt => attempt.skill === selected) ?? next;
   const result = session?.result;
+  const reading = result?.skills.reading.reading;
+  const weightedReading = !!reading && "weighted" in reading && !!reading.weighted;
   const usesWritingV2 = session?.attempts.some(step => step.writing_v2);
   const open = rows.find(row => !row.completed_at && !row.abandoned_at);
   const latest = rows.find(row => row.completed_at);
@@ -228,7 +230,7 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         </ol>
       </div>
       {reviewed && <div className="placement-panel result-panel" key={session.id}>
-        {result.skills.reading.reading?.base && <ReadingReport result={result.skills.reading.reading} locale={locale}/>}
+        {reading && (reading.base || weightedReading) && <ReadingReport result={reading} locale={locale}/>}
         <ReadingFeedback key={session.id} attempt={`/api/attempts/${result.skills.reading.attempt_id}`}
           initial={result.skills.reading} locale={locale}/>
         <h3>{result.overall ? `${local("Provisional placement", "سطح پیشنهادی")} · ${result.overall}` :
@@ -237,8 +239,14 @@ export default function ThreeSkill({ profile, locale, onReport, section, planRea
         <BandScale level={result.overall} label={local("CEFR bands", "سطوح CEFR")} />
         <p>{local("This is a provisional CEFR-aligned learning placement. Speaking has not yet been assessed.",
           "این تعیین سطح آموزشیِ اولیه بر اساس CEFR است. مهارت گفتن هنوز ارزیابی نشده است.")}</p>
+        {weightedReading && <p>{local(
+          "Reading uses two passages with 10 questions each. The questions span A1 to C2 and carry different weights.",
+          "ارزیابی خواندن شامل دو متن با ۱۰ پرسش برای هر متن است. سطح پرسش‌ها از A1 تا C2 است و امتیازهای متفاوتی دارند.",
+        )}</p>}
         <p>{usesWritingV2 ? local("Reading, listening and adaptive writing samples provide a limited basis for study planning.",
-          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : result.skills.reading.rubric_version === "reading-module-1" ?
+          "نمونه‌های خواندن، شنیدن و نوشتن تطبیقی پوشش محدودی برای برنامه‌ریزی مطالعه دارند.") : weightedReading ?
+          local("Writing and listening use five tasks each. These samples provide limited coverage.",
+            "نوشتن و شنیدن هر کدام پنج تکلیف دارند. این نمونه‌ها پوشش محدودی فراهم می‌کنند.") : result.skills.reading.rubric_version === "reading-module-1" ?
           local("Reading uses passage-based modules with follow-up checks when needed. Writing and listening use five tasks each. These samples provide limited coverage.",
             "ارزیابی خواندن از بخش‌های متنی و در صورت نیاز بررسی‌های تکمیلی استفاده می‌کند. نوشتن و شنیدن هر کدام پنج تکلیف دارند. این نمونه‌ها پوشش محدودی فراهم می‌کنند.") : local("Five tasks per skill provide limited coverage. Use this estimate to plan study. Certification requires a separate assessment.",
           "پنج تکلیف برای هر مهارت پوشش محدودی فراهم می‌کند. از این برآورد برای برنامه‌ریزی مطالعه‌ات استفاده کن. گواهی به ارزیابی جداگانه نیاز دارد.")}</p>

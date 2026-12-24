@@ -80,6 +80,7 @@ export type PhaseEvidence = {
 
 export type ReadingResult = {
   result_version?: number;
+  weighted?: WeightedEvidence;
   base?: PhaseEvidence;
   probe?: PhaseEvidence;
   challenge?: PhaseEvidence;
@@ -92,8 +93,18 @@ export type ReadingResult = {
   fixture: boolean;
 };
 
+export type WeightedEvidence = {
+  correct: number;
+  valid: number;
+  reason: "manual" | "timeout";
+  points: number;
+  max_points: number;
+  difficulty: Record<string, { correct: number; total: number; weight: number }>;
+  placement: string;
+};
+
 export type ReadingViewV4 = ReadingFeedbackView & {
-  version: 4;
+  version: 4 | 5;
   stage: number;
   purpose?: ReadingPurpose;
   state: ReadingState;

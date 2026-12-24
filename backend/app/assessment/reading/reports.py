@@ -56,7 +56,7 @@ def generate(result, breakdown, *, trace_id=None):
     metadata = {}
     with llm_log.capture("reading", trace_id=trace_id, operation="report"):
         config = resolve_reading(get_settings(), "report")
-        if result.get("result_version") == 2 and config.thinking:
+        if result.get("result_version") in (2, 3) and config.thinking:
             config = resolve_reading(
                 get_settings().model_copy(
                     update={
@@ -78,6 +78,11 @@ def generate(result, breakdown, *, trace_id=None):
                 "Never mention an unattempted challenge. "
                 "Treat difficulty as relative to the passage band. "
             )
+        elif result.get("weighted"):
+            instructions += (
+                "Explain the weighted score and use the per-question CEFR difficulty counts. "
+                "An A1 floor with zero valid answers provides no evidence of strengths. "
+            )
         if config.web_search:
             instructions += (
                 "Use web search to find one to three relevant learning activities. "
@@ -92,7 +97,10 @@ def generate(result, breakdown, *, trace_id=None):
             "report",
             {k: result[k] for k in ("level", "status", "modules", "reasons")}
             | {"difficulty": breakdown}
-            | {key: result[key] for key in ("base", "challenge", "probe") if key in result},
+            | {
+                key: result[key]
+                for key in ("base", "challenge", "probe", "weighted") if key in result
+            },
             instructions,
             config,
             metadata,
@@ -131,6 +139,8 @@ def run_one():
                 .get("difficulty", {})
                 .items()
             }
+        elif weighted := job["reading_result"].get("weighted"):
+            breakdown = weighted["difficulty"]
     report = error = None
     status = "ready"
     try:

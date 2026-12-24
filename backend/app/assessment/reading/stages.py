@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from app.assessment import llm_log
-from app.assessment.reading import policy
+from app.assessment.reading import policy, policy_v6
 from app.assessment.reading.configuration import CONFIGURATION_UNAVAILABLE, resolve
 from app.assessment.reading.contracts import (
     RUBRIC,
@@ -77,7 +77,7 @@ def _runtime(a, rows):
 
 @traced
 def view(db, a, *, review_available, group_archived=False):
-    if (a["reading_config"] or {}).get("snapshot_version") == 4:
+    if (a["reading_config"] or {}).get("snapshot_version") in (4, policy_v6.SNAPSHOT):
         from . import phases
 
         return phases.view(db, a, review_available, group_archived)
@@ -217,7 +217,7 @@ def waiting_attempts(db, language, snapshot):
 
 def waiting_blueprints(db, language, snapshot):
     waiting = waiting_attempts(db, language, snapshot)
-    if snapshot.obj.get("snapshot_version") == 4:
+    if snapshot.obj.get("snapshot_version") in (4, policy_v6.SNAPSHOT):
         from . import prefetch
 
         gaps = set()
@@ -243,12 +243,12 @@ def assign(db, owner, attempt, stage):
     unavailable = False
     with db.transaction():
         a = _owned(db, owner, attempt, writable=True)
-        if a["state"] == "complete":
-            return
-        if (a["reading_config"] or {}).get("snapshot_version") == 4:
+        if (a["reading_config"] or {}).get("snapshot_version") in (4, policy_v6.SNAPSHOT):
             from . import phases
 
             return phases.assign(db, a, stage)
+        if a["state"] == "complete":
+            return
         rows = _active(db, attempt, lock_modules=True)
         runtime = _runtime(a, rows)
         if runtime.config.snapshot_version == 3 and stage > 3:

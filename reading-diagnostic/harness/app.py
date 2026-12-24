@@ -171,7 +171,7 @@ def main() -> int:
     status = "failed"
     error: str | None = None
     try:
-        stack = ComposeStack(settings.root, run)
+        stack = ComposeStack(settings.root, run, settings.env)
         diagnostic = ReadingDiagnostic(settings, run, stack)
         print(f"Run directory: {run.path}", flush=True)
         print("Building and starting the isolated backend stack…", flush=True)

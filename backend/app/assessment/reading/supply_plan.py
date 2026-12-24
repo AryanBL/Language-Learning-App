@@ -22,7 +22,7 @@ def demand(db, language, snapshot):
         rows = prefetch.supply(db, attempt, list(BASE))
         if find_pair(rows):
             continue
-        choices = pair_jobs(language, rows, str(attempt["id"]))
+        choices = pair_jobs(language, rows, str(attempt["id"]), snapshot.obj["skill_version"])
         for band, constraints in choices.items():
             jobs.setdefault(band, constraints)
     return jobs
@@ -39,11 +39,13 @@ def bank_pairs(db, language, snapshot):
     ).fetchall()
 
 
-def blueprint(language, band):
-    return load_reading_skill("generate", language, band, "2.0.0", skill_version="2.3.0").blueprint
+def blueprint(language, band, skill_version="2.3.0"):
+    return load_reading_skill(
+        "generate", language, band, "2.0.0", skill_version=skill_version
+    ).blueprint
 
 
-def pair_jobs(language, rows, seed):
+def pair_jobs(language, rows, seed, skill_version="2.3.0"):
     if rows:
         # Keep one viable passage. Try other stock if its metadata rules out all plans.
         for counterpart in rows:
@@ -51,14 +53,16 @@ def pair_jobs(language, rows, seed):
             passage = counterpart["public_module"]["passages"][0]
             excluded = [(passage["genre"], passage["topic"])]
             try:
-                allocations = allocate(blueprint(language, band), True, exclude=excluded)
+                allocations = allocate(
+                    blueprint(language, band, skill_version), True, exclude=excluded
+                )
             except ReadingError as exc:
                 if str(exc) != "pair_allocation":
                     raise
                 continue
             return {band: dict(allocations=allocations, counterpart=counterpart)}
     # Both processes see the same passage metadata even if they poll independently.
-    blueprints = {band: blueprint(language, band) for band in BASE}
+    blueprints = {band: blueprint(language, band, skill_version) for band in BASE}
     specs = [blueprints[band].specs[0] for band in BASE]
     options = [
         (b, c)

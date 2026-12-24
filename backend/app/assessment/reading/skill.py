@@ -15,12 +15,16 @@ from pydantic import Field, ValidationError
 from yaml.nodes import MappingNode  # type: ignore[import-untyped]
 
 from app.assessment.contracts import BANDS, Band, Contract, Language
+from app.assessment.reading import policy_v6
 from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveFamily, Family
 from app.assessment.reading.text import ReadingError, require
 from app.footprints import traced
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 LEGACY_SKILL = "1.0.0"
+ADAPTIVE_SKILLS = ("2.2.0", "2.3.0", policy_v6.SKILL)
+FLEXIBLE_SKILLS = ("2.1.0", *ADAPTIVE_SKILLS)
+SCOPED_SKILLS = ("2.3.0", policy_v6.SKILL)
 DRAFT_EXAMPLES = {op: f"examples/drafts/{op}.json" for op in ("generate", "review", "refine")}
 OPERATIONS = {
     "generate": "instructions/generate-module.md",
@@ -73,6 +77,9 @@ class Words(Bounds):
 
 class PassageSpec(Contract):
     difficulty_quota: list[Positive] = Field(default_factory=list, exclude_if=lambda v: not v)
+    difficulty_bands: dict[Competency, Band] = Field(
+        default_factory=dict, exclude_if=lambda v: not v
+    )
     paragraphs: Bounds | None = Field(default=None, exclude_if=lambda v: v is None)
     blocks: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     band: Band
@@ -255,11 +262,16 @@ COMPATIBLE: dict[str, tuple[Competency, ...]] = {
 
 def _assign_skills(row, spec, blueprint):
     choices = [[c for c in COMPATIBLE[f] if c in spec.allowed_competencies] for f in row]
+    quota = policy_v6.QUOTAS.get(blueprint.id) if spec.difficulty_bands else None
     return [
         values
         for values in product(*choices)
         if all(n == 1 or c in {"R02", "R05", "R06"} for c, n in Counter(values).items())
         and covers(values, blueprint.groups(spec.band))
+        and (
+            quota is None
+            or Counter(spec.difficulty_bands[c] for c in values) == quota
+        )
     ]
 
 
@@ -420,15 +432,17 @@ def load_reading_skill(
         from .allocation import timed_blueprint
 
         require(
-            skill_version in (None, "2.0.0", "2.1.0", "2.2.0", "2.3.0"), "unsupported_skill_version"
+            skill_version in (None, "2.0.0", *FLEXIBLE_SKILLS), "unsupported_skill_version"
         )
         base = f"blueprints/{blueprint_id}.yaml"
         selected = skill_version or "2.0.0"
         if selected == "2.3.0":
             require(blueprint_id in ("B2", "C1", "C2", "A2"), "blueprint")
+        if selected == policy_v6.SKILL:
+            require(blueprint_id in policy_v6.BLUEPRINTS, "blueprint")
         prefix = f"versions/{selected}/"
         design = "versions/2.0.0/design.yaml"
-        adaptive = selected in ("2.2.0", "2.3.0")
+        adaptive = selected in ADAPTIVE_SKILLS
         definition = parse(read(base))
         if adaptive:
             design = prefix + "design.yaml"
@@ -441,6 +455,14 @@ def load_reading_skill(
             else:
                 definition["passage_count"] = definition["passage_specs"][0]["count"] = 1
         rows = parse(read(design))[blueprint_id]
+        if selected == policy_v6.SKILL:
+            spec = definition["passage_specs"][0]
+            spec["allowed_competencies"] = list(rows[0]["difficulty_bands"])
+            spec["complexity"] = (
+                "Open with short everyday sentences and two prominent concrete facts. "
+                "Develop increasingly nuanced claims, qualifications and perspectives so "
+                "the text also supports the C1 and C2 question slots."
+            )
         bp = timed_blueprint(definition, rows)
         if selected == "2.3.0":
             from .policy_v5 import QUOTAS
@@ -448,6 +470,16 @@ def load_reading_skill(
             quota = bp.specs[0].difficulty_quota
             require(
                 tuple(quota) == QUOTAS[blueprint_id] and sum(quota) == bp.scoring_unit_count,
+                "difficulty_mix",
+            )
+        if selected == policy_v6.SKILL:
+            allocation = select_allocations(bp)[0]
+            bands = bp.specs[0].difficulty_bands
+            require(
+                bp.scoring_unit_count == policy_v6.UNITS_PER_PASSAGE
+                and bands.keys() == set(allocation.competencies)
+                and Counter(bands[c] for c in allocation.competencies)
+                == policy_v6.QUOTAS[blueprint_id],
                 "difficulty_mix",
             )
         paths = [
@@ -459,12 +491,12 @@ def load_reading_skill(
             "references/cefr-reading-framework.md",
             f"references/{LANGUAGES[language]}-guidelines.md",
         ]
-        if selected in ("2.1.0", "2.2.0", "2.3.0"):
+        if selected in FLEXIBLE_SKILLS:
             paths = [*paths[:2], paths[-1]]
         if adaptive:
             paths.append(prefix + "difficulty.md")
         parts = [Fragment("instruction", (path,), read(path)) for path in paths]
-        if selected in ("2.1.0", "2.2.0", "2.3.0"):
+        if selected in FLEXIBLE_SKILLS:
             taxonomy = parse(read("references/competencies.yaml"))
             competencies = {c for s in bp.specs for c in s.allowed_competencies}
             parts.append(
@@ -480,7 +512,8 @@ def load_reading_skill(
             )
             levels = prefix + "levels.yaml"
             descriptors = parse(read(levels))
-            for band in dict.fromkeys(s.band for s in bp.specs):
+            bands = BANDS if selected == policy_v6.SKILL else tuple(s.band for s in bp.specs)
+            for band in dict.fromkeys(bands):
                 parts.append(Fragment("instruction", (levels,), f"{band}: {descriptors[band]}"))
             families = prefix + "families.yaml"
             parts.append(Fragment("families", (families,), read(families)))

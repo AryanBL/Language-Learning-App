@@ -101,7 +101,7 @@ class ExtractiveResponse(Contract):
 
 
 class Unit(Contract):
-    difficulty: Literal["FOUNDATION", "CORE", "STRETCH"] | None = Field(
+    difficulty: Literal["FOUNDATION", "CORE", "STRETCH"] | Band | None = Field(
         default=None, exclude_if=lambda v: v is None
     )
     task_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -212,7 +212,7 @@ class Candidate(Contract):
     candidate_id: Id
     skill_version: str
     contract_id: Literal["reading-module-candidate"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0"]
     public: PublicModule
     private_answers: list[PrivateAnswer]
     generation: GenerationMetadata
@@ -261,7 +261,7 @@ class ReviewQuality(Contract):
 
 class Review(Contract):
     contract_id: Literal["reading-module-review"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0"]
     units: list[ReviewedUnit]
     quality: ReviewQuality
     findings: list[ReviewFinding]
@@ -342,6 +342,20 @@ class DifficultyCount(Contract):
     total: int
 
 
+class WeightedBandCount(DifficultyCount):
+    weight: int
+
+
+class WeightedEvidence(Contract):
+    correct: int
+    valid: int
+    reason: Literal["manual", "timeout"]
+    points: int
+    max_points: int
+    difficulty: dict[Band, WeightedBandCount]
+    placement: Band
+
+
 class PhaseEvidence(Contract):
     purpose: Literal["base", "probe", "challenge"]
     correct: int
@@ -355,7 +369,8 @@ class PhaseEvidence(Contract):
 
 
 class ReadingResult(Contract):
-    result_version: Literal[2] | None = Field(default=None, exclude_if=lambda v: v is None)
+    result_version: Literal[2, 3] | None = Field(default=None, exclude_if=lambda v: v is None)
+    weighted: WeightedEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
     base: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
     probe: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
     challenge: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)

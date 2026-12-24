@@ -30,6 +30,30 @@ function branchFixture(mode) {
     passage_count: 2, question_count: 26, duration_seconds: 1800,
     module: module(26, 2),
   };
+  if (mode === "weighted") {
+    const active = {...base, version: 5, question_count: 20, module: module(20, 2)};
+    const difficulty = Object.fromEntries(["A1", "A2", "B1", "B2", "C1", "C2"].map((band, i) => {
+      const total = [4, 3, 3, 3, 3, 4][i];
+      return [band, {correct: total, total, weight: i + 1}];
+    }));
+    return `
+      window.routes = [];
+      window.initial = ${JSON.stringify(active)};
+      window.fetch = async (url, options = {}) => {
+        window.routes.push(url);
+        const body = JSON.parse(options.body || "{}");
+        if (url.endsWith("/draft")) return Response.json({revision: body.base_revision + 1});
+        if (url.endsWith("/submit")) return Response.json({reading: {
+          version: 5, state: "complete", stage: 1, report_status: "ready", result: {
+            result_version: 3, level: "C2", status: "supported", modules: [],
+            weighted: {reason: "manual", correct: 20, valid: 20, points: 70, max_points: 70,
+              difficulty: ${JSON.stringify(difficulty)}},
+          },
+        }});
+        return Response.json({reading: window.initial});
+      };
+    `;
+  }
   const probeReady = {
     version: 4, state: "ready_to_start", stage: 2, purpose: "probe",
     delivery_id: "phase-2", passage_count: 1, question_count: 6, duration_seconds: 360,
@@ -210,6 +234,36 @@ function branchFixture(mode) {
     assert.doesNotMatch(resultText, /\bStage\b/);
     assert.doesNotMatch(resultText, /C2 challenge/);
     await resultPage.close();
+
+    const weightedPage = await browser.newPage();
+    weightedPage.setDefaultTimeout(5000);
+    weightedPage.on("pageerror", e => { throw e; });
+    await weightedPage.setRequestInterception(true);
+    weightedPage.on("request", r => r.respond({status:200, contentType:"text/html",body:"<body></body>"}));
+    await weightedPage.goto("http://localhost/");
+    await weightedPage.evaluate(branchFixture("weighted"));
+    await weightedPage.addScriptTag({content:outputFiles[0].text});
+    await weightedPage.waitForSelector(".reading-clock");
+    assert.equal(await weightedPage.$$eval(".reading-numbers button", b => b.length), 20);
+    await weightedPage.type("fieldset input", "saved");
+    for (const label of ["Review and submit", "Submit both passages"]) {
+      const button = await weightedPage.waitForFunction(
+        text => [...document.querySelectorAll("button")].find(b => !b.disabled && b.innerText.trim() === text),
+        {}, label,
+      );
+      await button.asElement().click();
+    }
+    await weightedPage.waitForFunction(() => document.body.innerText.includes("Weighted score"));
+    const weightedText = await weightedPage.$eval("body", b => b.innerText);
+    assert.match(weightedText, /Provisional reading estimate · C2/);
+    assert.match(weightedText, /20\/20/);
+    assert.match(weightedText, /70\/70/);
+    assert.doesNotMatch(weightedText, /challenge|short reading check/i);
+    const weightedRoutes = await weightedPage.evaluate(() => window.routes);
+    assert.ok(weightedRoutes.some(url => url.endsWith("/v4/phases/1/draft")));
+    assert.ok(weightedRoutes.some(url => url.endsWith("/v4/phases/1/submit")));
+    assert.ok(weightedRoutes.every(url => !url.includes("/phases/2")));
+    await weightedPage.close();
     console.log("Reading phase browser checks passed");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

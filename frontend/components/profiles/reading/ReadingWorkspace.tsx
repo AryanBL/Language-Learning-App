@@ -515,7 +515,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       </footer>
       {review && !locked && (
         <ConfirmDialog
-          title={session.version === 4
+          title={session.version === 4 || session.version === 5
             ? session.purpose === "base" || passages.length === 2
               ? t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟")
               : session.purpose === "probe"
@@ -554,7 +554,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 void submit();
               }}
             >
-              {session.version === 4
+              {session.version === 4 || session.version === 5
                 ? session.purpose === "base" || passages.length === 2
                   ? t("Submit both passages", "ثبت هر دو متن")
                   : session.purpose === "probe"

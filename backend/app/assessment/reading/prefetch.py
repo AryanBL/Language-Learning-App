@@ -6,7 +6,7 @@ from psycopg.types.json import Jsonb
 
 from app.config import get_settings
 
-from . import bank
+from . import bank, policy_v6
 from .claims import band_claim
 from .compatibility import compatible_pair as compatible_pair
 from .compatibility import find_pair
@@ -98,7 +98,7 @@ def run_one(db, language="en"):
     if (
         not cfg.reading_prefetch_enabled
         or not cfg.reading_diagnostic_v3_enabled
-        or cfg.reading_timed_skill != "2.3.0"
+        or cfg.reading_timed_skill not in ("2.3.0", policy_v6.SKILL)
     ):
         return
     with band_claim(db, language, "C2") as locked:
@@ -114,7 +114,8 @@ def _run_claimed(db, cfg, language):
             LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
             WHERE (j.status='queued' OR (j.status='working' AND j.lease_until<=now()))
             AND b.deadline_at>now() AND b.submitted_at IS NULL AND a.reading_abandoned_at IS NULL
-            AND g.abandoned_at IS NULL AND a.language=%s ORDER BY j.queued_at LIMIT 1
+            AND g.abandoned_at IS NULL AND a.language=%s
+            AND a.reading_config->>'snapshot_version'='4' ORDER BY j.queued_at LIMIT 1
             FOR UPDATE OF a,j SKIP LOCKED""", (language,)).fetchone()
         if not a or reserve(db, a):
             return
@@ -125,7 +126,10 @@ def _run_claimed(db, cfg, language):
         ).fetchone()
     try:
         if job["tries"] <= 2:
-            bank.generate(db, a["language"], "C2", bank.ConfiguredContent())
+            bank.generate(
+                db, a["language"], "C2", bank.ConfiguredContent(),
+                snapshot=Jsonb(a["reading_config"]),
+            )
             with db.transaction():
                 db.execute("SELECT FROM assessment_attempts WHERE id=%s FOR UPDATE", (a["id"],))
                 if reserve(db, a):

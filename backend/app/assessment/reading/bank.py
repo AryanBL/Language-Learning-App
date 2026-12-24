@@ -25,9 +25,9 @@ from app.assessment.reading.assembly import (
     slot_table,
 )
 from app.assessment.reading.contracts import (
-    BLUEPRINT_VERSION,
     EXTRACTIVE,
     MATCHING,
+    RUBRIC,
     Candidate,
     PublicModule,
     Review,
@@ -45,6 +45,9 @@ from app.assessment.reading.duplicates import (
 )
 from app.assessment.reading.fixtures import ReadingFixture
 from app.assessment.reading.skill import (
+    ADAPTIVE_SKILLS,
+    FLEXIBLE_SKILLS,
+    SCOPED_SKILLS,
     Allocation,
     Operation,
     load_blueprint_contexts,
@@ -64,6 +67,7 @@ from app.config import get_settings
 from app.footprints import footprint, traced
 
 from . import draft_contracts_v2 as timed
+from . import policy_v6
 from . import scope as scoped
 
 SCHEMA_IDS = dict(
@@ -190,7 +194,11 @@ def _paragraph_schema(props, definitions, passage, letters, *, word_pattern):
         props["paragraphs"].update(minItems=count, maxItems=count)
         if word_pattern:
             low, high = passage["word_budget"]
-            paragraph["properties"]["text"]["pattern"] = rf"^\S+( \S+){{{low - 1},{high - 1}}}$"
+            # Use one grammar constraint for prose. The draft model still checks its length.
+            paragraph["properties"]["text"] = {
+                "type": "string",
+                "pattern": rf"^\S+( \S+){{{low - 1},{high - 1}}}$",
+            }
 
 
 def _slot_schema(
@@ -202,8 +210,10 @@ def _slot_schema(
     flexible=False,
     language="en",
     public_passages=(),
+    frozen_passage=None,
     segment=None,
     word_pattern=True,
+    flat_bank=False,
 ):
     """Require one object per allocated slot, including an independent UNSOLVED path."""
     schema = deepcopy(schema)
@@ -322,6 +332,12 @@ def _slot_schema(
                         evidence = deepcopy(definitions["TextEvidence"])
                         evidence["properties"]["anchors"]["minItems"] = 2
                         question_props["evidence"] = evidence
+                    if q.get("difficulty") == "A1" and q["family"] in EXTRACTIVE:
+                        evidence = deepcopy(definitions["TextEvidence"])
+                        excerpt = deepcopy(definitions["Excerpt"])
+                        excerpt["properties"]["paragraph"] = {"type": "string", "enum": letters[:2]}
+                        evidence["properties"]["anchors"]["items"] = excerpt
+                        question_props["evidence"] = evidence
                     if not flexible and q["family"] == "REFERENCE_IDENTIFICATION":
                         fields[q["slot"]]["properties"]["expression"] = {
                             "type": "object",
@@ -345,6 +361,25 @@ def _slot_schema(
                                 "text": {"type": "string", "enum": pronouns},
                             },
                         }
+                        if frozen_passage and frozen_passage["slot"] == slot:
+                            occurrences = _unique_reference_occurrences(
+                                frozen_passage["paragraphs"]
+                            )
+                            if occurrences:
+                                question_props["expression"] = {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "additionalProperties": False,
+                                            "properties": {
+                                                "paragraph": {"type": "string", "enum": [ref]},
+                                                "text": {"type": "string", "enum": pronouns},
+                                            },
+                                            "required": ["paragraph", "text"],
+                                        }
+                                        for ref, pronouns in occurrences.items()
+                                    ]
+                                }
                 groups = {}
                 for spec in passage["groups"]:
                     group = deepcopy(definitions["Group"])
@@ -398,12 +433,18 @@ def _slot_schema(
                 for q in matching:
                     fields[q["slot"]]["properties"]["group"] = group_ref
             passage_fields[slot] = item
-        schema["properties"]["passages"] = {
-            "type": "object",
-            "properties": passage_fields,
-            "required": list(passage_fields),
-            "additionalProperties": False,
-        }
+        if flat_bank:
+            passage = passage_fields[passages[0]["slot"]]
+            schema["properties"].pop("passages")
+            schema["properties"]["groups"] = passage["properties"]["groups"]
+            schema["required"] = list(schema["properties"])
+        else:
+            schema["properties"]["passages"] = {
+                "type": "object",
+                "properties": passage_fields,
+                "required": list(passage_fields),
+                "additionalProperties": False,
+            }
     return _prune_defs(schema) if segment == "questions" else schema
 
 
@@ -412,9 +453,16 @@ def _unpack_slots(raw, field, slots, ref):
     if (
         isinstance(items, dict)
         and items.keys() == {q["slot"] for q in slots}
-        and all(isinstance(item, dict) and item.get(ref) == key for key, item in items.items())
+        and all(isinstance(item, dict) for item in items.values())
     ):
-        return {**raw, field: [items[q["slot"]] for q in slots]}
+        if all(item.get(ref) == key for key, item in items.items()):
+            return {**raw, field: [items[q["slot"]] for q in slots]}
+        if ref == "question":
+            # Review units are keyed by question slot; some models put the
+            # question text in "question" instead of the slot id. The keys are
+            # authoritative, so restore the slot id and keep the rest.
+            repaired = {key: {**item, "question": key} for key, item in items.items()}
+            return {**raw, field: [repaired[q["slot"]] for q in slots]}
     return raw
 
 
@@ -549,7 +597,7 @@ def _merge_patch(raw, previous, scope):
     return result
 
 
-def _normalize_generate_shape(raw, slots):
+def _normalize_generate_shape(raw, slots, *, segment=None):
     """Lift draft-shaped free-model output into the keyed contract.
 
     Prompt-injected routes sometimes return passages/questions at the top level
@@ -560,6 +608,30 @@ def _normalize_generate_shape(raw, slots):
     normalized = deepcopy(raw)
     passage_slots = {s["slot"] for s in slots}
     question_slots = {q["slot"] for s in slots for q in s["questions"]}
+
+    if segment == "questions" and isinstance(normalized.get("passages"), dict):
+        passages = normalized["passages"]
+        for field in ("questions", "rationale"):
+            if field in passages and (
+                field == "rationale"
+                or field not in normalized
+                or normalized[field] == passages[field]
+            ):
+                nested_value = passages.pop(field)
+                normalized.setdefault(field, nested_value)
+        for slot in passage_slots:
+            passage = passages.get(slot)
+            if isinstance(passage, dict):
+                if "passages" in passage and passage["passages"] is None:
+                    del passage["passages"]
+                if type(passage.get("word_count")) is int:
+                    del passage["word_count"]
+    elif segment in ("passage", "length_repair"):
+        # Prompt-guided models sometimes echo input metadata. The backend counts prose.
+        if normalized.get("operation") == "generate":
+            del normalized["operation"]
+        if type(normalized.get("word_count")) is int:
+            del normalized["word_count"]
 
     if "passages" not in normalized:
         lifted = {
@@ -711,6 +783,10 @@ def _ground_retry(schema, data):
         if "evidence" not in props or props["family"]["enum"] == ["REFERENCE_IDENTIFICATION"]:
             continue
         paragraphs = passages[owner]["paragraphs"]
+        if not review:
+            spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
+            if spec.get("difficulty") == "A1":
+                paragraphs = [p for p in paragraphs if p["ref"] in {"a", "b"}]
         choices = list(
             dict.fromkeys(
                 sentence
@@ -723,10 +799,9 @@ def _ground_retry(schema, data):
             continue
         if (
             not review
-            and data.get("skill_version") not in ("2.1.0", "2.2.0", "2.3.0")
+            and data.get("skill_version") not in FLEXIBLE_SKILLS
             and props.get("answer", {}).get("type") == "array"
         ):
-            spec = next(q for p in data["slots"] for q in p["questions"] if q["slot"] == slot)
             if limit := spec.get("max_words"):
                 spans = _extract_choices(source, slot, choices, limit)
                 if spans:
@@ -757,6 +832,128 @@ def _ground_retry(schema, data):
         props["evidence"] = {"$ref": f"#/$defs/{name}"}
 
 
+def _clean_excerpts(items):
+    if not isinstance(items, list):
+        return items
+    return [
+        {key: item[key] for key in ("paragraph", "text") if key in item}
+        if isinstance(item, dict)
+        else item
+        for item in items
+    ]
+
+
+def _repair_review_evidence(container):
+    if not isinstance(container, dict):
+        return
+    evidence = container.get("evidence")
+    if not isinstance(evidence, dict):
+        return
+    if "kind" not in evidence:
+        if "anchors" in evidence or {"paragraph", "text"} <= evidence.keys():
+            evidence["kind"] = "text"
+        elif "searched" in evidence:
+            evidence["kind"] = "not_given"
+    kind = evidence.get("kind")
+    if kind == "text":
+        # A single citation object is sometimes placed directly at evidence.
+        anchors = evidence.get("anchors")
+        if anchors is None and {"paragraph", "text"} <= evidence.keys():
+            anchors = [{"paragraph": evidence["paragraph"], "text": evidence["text"]}]
+        for key in list(evidence):
+            if key not in {"kind", "anchors"}:
+                evidence.pop(key)
+        evidence["anchors"] = _clean_excerpts(anchors)
+    elif kind == "not_given":
+        for key in list(evidence):
+            if key not in {"searched", "support_absent", "contradiction_absent", "nearby"}:
+                evidence.pop(key)
+        evidence["nearby"] = _clean_excerpts(evidence.get("nearby"))
+
+
+def _review_options(public, item):
+    options = item.get("options")
+    if isinstance(options, list) and options:
+        return options
+    if item.get("family") not in MATCHING:
+        return None
+    for passage in public.get("passages", ()):
+        if passage.get("slot") != item.get("passage"):
+            continue
+        for group in passage.get("groups", ()):
+            if group.get("ref") == item.get("group"):
+                return group.get("options")
+    return None
+
+
+def _repair_review_reference(unit, item, public):
+    """Restore the two citations a reference review unit needs.
+
+    Free reviewers often quote the antecedent sentence but omit either the
+    expression or the exact selected option. The reviewer's option choice is
+    canonical and the public passage is immutable, so the required citation
+    anchors can be rebuilt unambiguously from those two facts.
+    """
+    answer = unit.get("answer")
+    options = item.get("options")
+    if not isinstance(options, list) or not isinstance(answer, str):
+        return
+    chosen = next(
+        (option for option in options if isinstance(option, dict) and option.get("ref") == answer),
+        None,
+    )
+    expression = item.get("expression")
+    if chosen is None or not isinstance(expression, dict):
+        return
+    passage = next(
+        (
+            row
+            for row in public.get("passages", ())
+            if isinstance(row, dict) and row.get("slot") == item.get("passage")
+        ),
+        None,
+    )
+    if passage is None:
+        return
+    paragraphs = {
+        row.get("ref"): row.get("text", "")
+        for row in passage.get("paragraphs", ())
+        if isinstance(row, dict)
+    }
+    expr_ref = expression.get("paragraph")
+    expr_text = expression.get("text")
+    if (
+        expr_ref not in paragraphs
+        or not isinstance(expr_text, str)
+        or len(
+            re.findall(rf"(?<!\w){re.escape(expr_text)}(?!\w)", paragraphs[expr_ref], re.I)
+        )
+        != 1
+    ):
+        return
+    option_text = chosen.get("text")
+    if not isinstance(option_text, str) or not option_text.strip():
+        return
+    matches = [
+        (ref, source[found.start() : found.end()])
+        for ref, source in paragraphs.items()
+        for found in re.finditer(
+            rf"(?<!\w){re.escape(option_text)}(?!\w)", source, re.I
+        )
+    ]
+    same = [match for match in matches if match[0] == expr_ref]
+    target = same[0] if same else matches[0] if len(matches) == 1 else None
+    if target is None:
+        return
+    unit["evidence"] = {
+        "kind": "text",
+        "anchors": [
+            {"paragraph": expr_ref, "text": expr_text},
+            {"paragraph": target[0], "text": target[1]},
+        ],
+    }
+
+
 def _repair_draft(raw, public=None):
     """Recover the content defects guidance cannot prevent.
 
@@ -770,18 +967,60 @@ def _repair_draft(raw, public=None):
     if not isinstance(raw, dict):
         return raw
     if public is not None:
-        # A reviewer may quote a public option verbatim instead of its short ref.
-        # Resolve only against that slot's public options, never the generator's key.
+        # A reviewer may omit evidence.kind, echo authoring metadata, or quote a
+        # public option verbatim instead of its short ref. Resolve only against
+        # the supplied public projection, never the generator's private key.
         units = raw.get("units")
         if not isinstance(units, list):
             return raw
+        for key in list(raw):
+            if key not in {"units", "quality", "findings", "difficulty_fit"}:
+                raw.pop(key)
+        findings = raw.get("findings")
+        if isinstance(findings, list):
+            for finding in findings:
+                if isinstance(finding, dict):
+                    for key in list(finding):
+                        if key not in {"dimension", "affected", "reason"}:
+                            finding.pop(key)
         by_slot = {q["slot"]: q for q in public["questions"]}
+        allowed = {"family", "question", "answer", "evidence", "judgment", "reason"}
         for unit in units:
             if not isinstance(unit, dict) or not isinstance(unit.get("question"), str):
                 continue
+            if unit["question"] not in by_slot:
+                matches = [q for q in public["questions"] if q.get("prompt") == unit["question"]]
+                if len(matches) == 1:
+                    unit["question"] = matches[0]["slot"]
             item = by_slot.get(unit["question"])
-            if item and item["family"] == unit.get("family") and "options" in item:
-                _repair_choice_answer(unit, item["options"])
+            if item is None:
+                continue
+            for key in list(unit):
+                if key not in allowed:
+                    unit.pop(key)
+            _repair_review_evidence(unit)
+            judgment = unit.get("judgment")
+            if isinstance(judgment, dict):
+                for key in list(judgment):
+                    if key not in {"answer", "evidence"}:
+                        judgment.pop(key)
+                _repair_review_evidence(judgment)
+                wrapper = judgment.get("evidence")
+                if (
+                    judgment.get("answer") == "NOT_GIVEN"
+                    and isinstance(wrapper, dict)
+                    and wrapper.keys() == {"answer", "evidence"}
+                    and wrapper.get("answer") == "NOT_GIVEN"
+                    and isinstance(wrapper.get("evidence"), dict)
+                ):
+                    judgment["evidence"] = wrapper["evidence"]
+                    _repair_review_evidence(judgment)
+            if item["family"] == unit.get("family"):
+                options = _review_options(public, item)
+                if options:
+                    _repair_choice_answer(unit, options)
+                if item["family"] == "REFERENCE_IDENTIFICATION":
+                    _repair_review_reference(unit, item, public)
         return raw
     questions = raw.get("questions")
     passages = raw.get("passages")
@@ -994,10 +1233,15 @@ def _english_slot_guidance(questions, *, frozen=False):
             "and direct support for the entire resulting sentence."
         )
     if families & EXTRACTIVE:
+        limits = ", ".join(f"{q['slot']}: {q['max_words']}" for q in questions if "max_words" in q)
         lines.append(
-            "Reserve a separate fact for each extract. Copy the complete answer from "
-            "inside one cited excerpt. Keep it out of all question and option text."
+            "Reserve a separate fact for each extract. Every entry in the answer array must be "
+            "a complete answer copied as a continuous phrase from one cited excerpt. Keep it "
+            "out of all question and option text. Include additional variants only if each "
+            "one independently answers the prompt, occurs verbatim and fits the word limit."
         )
+        if limits:
+            lines.append(f"Maximum words per answer variant by slot: {limits}.")
     return "".join("\n" + line for line in lines)
 
 
@@ -1030,13 +1274,35 @@ def _passage_fact_plan(questions):
     return facts
 
 
+def _unique_reference_occurrences(paragraphs):
+    eligible = {}
+    for paragraph in paragraphs:
+        pronouns = re.findall(r"\b(?:he|she|it|they)\b", paragraph["text"], re.I)
+        folded = [pronoun.casefold() for pronoun in pronouns]
+        unique = [pronoun for pronoun in pronouns if folded.count(pronoun.casefold()) == 1]
+        if unique:
+            eligible[paragraph["ref"]] = unique
+    return eligible
+
+
+def _reference_target_guidance(eligible):
+    examples = ", ".join(
+        f"{ref}: {pronoun}" for ref, pronouns in eligible.items() for pronoun in pronouns
+    )
+    return (
+        "Choose a pronoun with a clear antecedent from these unique occurrences "
+        f"(paragraph: exact pronoun): {examples}. Put the pronoun only in expression.text. "
+        "Put the exact noun phrase it refers to in referent.text and in the selected option. "
+        "Keep its article and wording exactly as printed."
+    )
+
+
 def _segment_prompt(segment, data):
     plan = data["slots"][0]
     if segment == "questions":
-        return (
+        instructions = (
             "\nUse the supplied frozen passage as the sole source. Quote only from this "
-            "passage. Return the groups for its slot, every allocated question and a brief "
-            "rationale. The passage entry contains only slot and groups. Every group must "
+            "passage. Write every allocated question and a brief rationale. Every group must "
             "include ref, instructions, headers, reuse and options. Always write reuse as "
             "a JSON boolean, including false when options cannot be reused. Use empty headers "
             "outside tables. Each choice question has four options with refs a–d. "
@@ -1050,20 +1316,31 @@ def _segment_prompt(segment, data):
             "extractive answers out of all prompts and options. For gaps set "
             "surrounding_punctuation to the empty string."
         )
+        if any(q["family"] == "REFERENCE_IDENTIFICATION" for q in plan["questions"]):
+            eligible = _unique_reference_occurrences(data["frozen_passages"][0]["paragraphs"])
+            if eligible:
+                instructions += "\nFor reference questions: " + _reference_target_guidance(eligible)
+        return instructions
     words = plan["words"]
     count = plan["paragraphs"]["max"]
     aim = words["target"]
     per_paragraph = round(aim / count)
-    instructions = (
-        f"\nWrite an English {plan['genre']} about {plan['topic']} for {plan['band']} readers. "
+    sentence_count = max(2, round(per_paragraph / 15))
+    audience = (
+        "" if data.get("skill_version") == policy_v6.SKILL else f" for {plan['band']} readers"
+    )
+    instructions = f"\nWrite an English {plan['genre']} about {plan['topic']}{audience}. "
+    instructions += (
         f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
         f"connected ideas. {plan['complexity']} "
         f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
-        f"Aim for {aim} prose words, about {per_paragraph} per paragraph. Develop each paragraph "
-        f"in about four complete sentences averaging {round(per_paragraph / 4)} words each. "
-        f"The total must be between {words['min']} and {words['max']} words excluding the title. "
-        "Use a fresh title. Return only the passage slot, title and paragraphs. "
-        "Each paragraph has exactly two fields, ref and text. Count words silently."
+        f"Write {words['min']} to {words['max']} prose words excluding the title. "
+        f"Aim for {aim} words total, about {per_paragraph} per paragraph. Plan about "
+        f"{sentence_count} complete sentences per paragraph, varying sentence length with meaning. "
+        "Develop the details and explanation in each paragraph before moving on. "
+        "Check the total silently before returning and revise any passage outside the range. "
+        "Return only the top-level passages field. Its entry contains slot, title and paragraphs. "
+        "Each paragraph has exactly two fields, ref and text."
     )
     if plan["band"] == "A2":
         instructions += (
@@ -1073,14 +1350,20 @@ def _segment_prompt(segment, data):
         counts = data["passage_word_counts"]
         current = counts["passage_words"]
         verb = "Add" if current < aim else "Remove"
-        change = round(abs(aim - current) / count)
+        paragraph_counts = ", ".join(
+            f"{ref}: {actual}" for ref, actual in zip(ascii_lowercase, counts["paragraph_words"])
+        )
         instructions += (
             f"\nRevise the supplied passage, which contains {current} prose words. "
-            f"{verb} about {abs(aim - current)} words total, about {change} per paragraph. "
+            f"{verb} about {abs(aim - current)} words total. Actual words by paragraph: "
+            f"{paragraph_counts}. Use these counts to bring each paragraph close to "
+            f"{per_paragraph} words. "
             "Preserve the title, paragraph order, existing facts, attribution and relationships. "
             "To expand, develop the examples and connections within each paragraph. To shorten, "
             "trim supporting wording while retaining the facts. Return the full revised passage."
         )
+    else:
+        instructions += "\nUse a fresh title."
     return instructions + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
 
 
@@ -1165,8 +1448,7 @@ def _passage_verdicts(
         if data.get("slot"):
             draft_passages[data["slot"]] = data
     records = [
-        defect.record() if hasattr(defect, "record") else dict(defect)
-        for defect in (defects or ())
+        defect.record() if hasattr(defect, "record") else dict(defect) for defect in (defects or ())
     ]
     verdicts = []
     for slot in slots:
@@ -1227,13 +1509,16 @@ def _emit_passage_verdicts(verdicts):
         )
 
 
-def _author_module(ask, room, record_failure, details, settings, fallback_model):
+def _author_module(ask, room, record_failure, details, settings, fallback_model, *, relaxed=False):
     def request(schema, segment, data, attempts, reserve):
+        data = {**data, "segment": segment}
         for index in range(attempts):
             try:
-                return ask(schema, "generate", {**data, "segment": segment})
+                return ask(schema, "generate", data)
             except DraftFailure as exc:
                 code = str(exc)
+                if code == "schema_validation":
+                    data = {**data, "defects": [defect.record() for defect in exc.defects]}
                 retryable = {"schema_validation", "invalid_json", "circuit_open"} | TRANSIENT_ERRORS
                 if index + 1 < attempts and code in retryable and room(1 + reserve):
                     record_failure(exc, terminal=False)
@@ -1243,7 +1528,7 @@ def _author_module(ask, room, record_failure, details, settings, fallback_model)
                     return ask(
                         schema,
                         "generate",
-                        {**data, "segment": segment, "_fallback_model": fallback_model},
+                        {**data, "_fallback_model": fallback_model},
                     )
                 raise
 
@@ -1259,7 +1544,7 @@ def _author_module(ask, room, record_failure, details, settings, fallback_model)
                 counts["passage_words"],
                 words["min"],
                 words["max"],
-                relaxed=settings.reading_relaxed_pilot_validation,
+                relaxed=relaxed,
             ):
                 llm_log.event(
                     "passage_draft_verdict",
@@ -1293,6 +1578,11 @@ def _author_module(ask, room, record_failure, details, settings, fallback_model)
                     "segment": "length_repair",
                     "previous_passages": frozen,
                     "passage_word_counts": counts,
+                    **(
+                        {"defects": [defect.record() for defect in error.defects]}
+                        if str(error) == "schema_validation"
+                        else {}
+                    ),
                 },
             )
         except DraftFailure as exc:
@@ -1332,11 +1622,16 @@ class ConfiguredContent:
         self.metadata = {}
         try:
             settings = self.settings
-            phased = data.get("skill_version") == "2.3.0"
+            phased = data.get("skill_version") in SCOPED_SKILLS
             segment = data.get("segment")
             passage_only = segment in ("passage", "length_repair")
             if segment:
                 system += _segment_prompt(segment, data)
+                if any(d["code"] == "schema_validation" for d in data.get("defects", ())):
+                    system += (
+                        "\nCorrect the JSON shape errors reported in defects. Return all fields "
+                        "required by the response schema and omit fields it does not define."
+                    )
                 tokens = (
                     settings.reading_passage_max_completion_tokens
                     if passage_only
@@ -1378,7 +1673,7 @@ class ConfiguredContent:
                         "outside that range. Keep every quote and citation aligned with the "
                         "revised paragraphs."
                     )
-            if data.get("skill_version") == "2.3.0" and data.get("solve_scope"):
+            if data.get("skill_version") in SCOPED_SKILLS and data.get("solve_scope"):
                 timeout = settings.reading_scoped_review_timeout_seconds
                 tokens = settings.reading_scoped_review_max_completion_tokens
                 settings = settings.model_copy(
@@ -1389,7 +1684,7 @@ class ConfiguredContent:
                     }
                 )
             config = resolve_reading(settings, operation)
-            if data.get("skill_version") == "2.3.0" and config.thinking:
+            if data.get("skill_version") in SCOPED_SKILLS and config.thinking:
                 prefix = (
                     "reading_"
                     + {"generate": "generation", "review": "review", "refine": "refinement"}[
@@ -1418,7 +1713,7 @@ class ConfiguredContent:
             # Slot-keyed schemas work for providers that accept strict JSON Schema
             # and for prompt-injected JSON routes whose slots are fixed by the
             # blueprint (e.g. Kilo's free Lightning/Ultra models).
-            flexible = data.get("skill_version") in ("2.1.0", "2.2.0", "2.3.0")
+            flexible = data.get("skill_version") in FLEXIBLE_SKILLS
             keyed = config.output_mode in ("strict_json_schema", "json_object", "prompt_json") and (
                 (
                     config.provider == "openrouter"
@@ -1439,8 +1734,35 @@ class ConfiguredContent:
             )
             review = operation == "review"
             questions = []
+            if review and phased:
+                system += (
+                    "\nReturn units, quality, findings and difficulty_fit at the top level. "
+                    "Always include difficulty_fit as a JSON boolean."
+                )
+                if data.get("defects"):
+                    system += (
+                        "\nCorrect the listed defects from the previous review response. "
+                        "Recheck the affected slots against the public passage."
+                    )
             if keyed and passage_only:
                 system += "\nReturn passages as an object keyed by passage slot."
+            flat_bank = (
+                keyed and segment == "questions" and config.output_mode != "strict_json_schema"
+            )
+            if segment == "questions":
+                if flat_bank:
+                    system += (
+                        "\nReturn questions, rationale and groups as the three top-level fields. "
+                        "Write questions first. Put matching banks in groups keyed by group ref, "
+                        "or use [] if no groups are allocated."
+                    )
+                else:
+                    system += (
+                        "\nReturn passages, questions and rationale as the three top-level fields. "
+                        "The passage entry contains only slot and groups."
+                    )
+                    if keyed:
+                        system += " Key passages by passage slot."
             if keyed and not passage_only:
                 questions = (
                     data["public"]["questions"]
@@ -1452,14 +1774,33 @@ class ConfiguredContent:
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
                 if flexible:
-                    if data.get("skill_version") in ("2.2.0", "2.3.0"):
+                    if not review and data.get("skill_version") == policy_v6.SKILL:
+                        opening = [q["slot"] for q in questions if q.get("difficulty") == "A1"]
+                        if opening:
+                            system += (
+                                f"\nFor A1 questions {', '.join(opening)}, ask about distinct "
+                                "concrete facts stated in paragraphs a or b. All evidence for "
+                                "those questions must come from those two paragraphs."
+                            )
+                    if data.get("skill_version") in ADAPTIVE_SKILLS:
                         for q in questions:
                             if q.get("competency") == "R09":
-                                system += (
-                                    f"\n{q['slot']} must combine separate parts of the text. "
-                                    "Give one verbatim anchor from each of TWO DIFFERENT "
-                                    "paragraphs, with distinct paragraph letters."
-                                )
+                                if review:
+                                    system += (
+                                        f"\n{q['slot']} is synthesis: give one verbatim anchor "
+                                        "from each of TWO DIFFERENT paragraphs, with distinct "
+                                        "paragraph letters."
+                                    )
+                                else:
+                                    system += (
+                                        f"\n{q['slot']} must test synthesis across two different "
+                                        "paragraphs: frame the prompt around a relationship "
+                                        "(such as a claim in one paragraph and an example, "
+                                        "qualification or contrast in another) so no single "
+                                        "paragraph answers it. Cite one verbatim anchor from "
+                                        "each of TWO DIFFERENT paragraphs, with distinct "
+                                        "paragraph letters."
+                                    )
                             if (
                                 not review
                                 and not segment
@@ -1477,7 +1818,10 @@ class ConfiguredContent:
                         system += (
                             "\nFor findings, affected contains exact public question or passage "
                             "slots. Cite member questions for a group finding; use [] for a "
-                            "module-wide finding."
+                            "module-wide finding. Copy every evidence anchor "
+                            "character-for-character from the cited paragraph: never paraphrase, "
+                            "append explanations or invent reasons. For choice, matching and "
+                            "vocabulary answers use the exact option ref, not its text."
                         )
                         for q in questions:
                             if "expression" in q:
@@ -1491,6 +1835,12 @@ class ConfiguredContent:
                                     f"\n{q['slot']}: answer at most {q['max_words']} word(s). "
                                     "Omit text already printed around the blank."
                                 )
+                        for defect in data.get("defects", ()):
+                            system += (
+                                f"\nRETRY {defect.get('entity') or 'unit'}: {defect['code']}. "
+                                f"{defect['expected']} Recheck the affected unit against the "
+                                "public text and cite only exact quotations."
+                            )
                     if not review:
                         system += _english_slot_guidance(questions, frozen=segment == "questions")
                         system += (
@@ -1503,20 +1853,56 @@ class ConfiguredContent:
                             "paragraph letter and leave group options empty. Other matching "
                             "banks use unique lowercase refs a, b, c, ... with no duplicates."
                         )
-                        system += "\nKey passages by slot; key groups by ref or return [] if empty."
+                        if not segment:
+                            system += "\nKey passages by slot."
+                        if not flat_bank:
+                            system += "\nKey groups by ref or return [] if empty."
                     if operation == "refine":
                         system += "\nReturn only replacements listed in repair_scope."
+                        if data.get("fixed_visible_text"):
+                            system += (
+                                "\nEach extractive key must be absent from every entry in "
+                                "fixed_visible_text and from all other prompts and options "
+                                "you write."
+                            )
                         defects = data.get("defects") or []
                         if defects:
                             system += (
                                 "\nFix every defect below inside repair_scope; do not return "
                                 "unchanged rejected content:"
                             )
+                            planned = [
+                                q
+                                for passage in data.get("slots", ())
+                                for q in passage.get("questions", ())
+                            ]
                             for defect in defects:
+                                entity = defect.get("entity") or "module"
                                 system += (
-                                    f"\n- {defect.get('entity') or 'module'}: "
+                                    f"\n- {entity}: "
                                     f"{defect['code']}. {defect['expected']}"
                                 )
+                                spec = next(
+                                    (q for q in planned if q.get("slot") == entity), None
+                                )
+                                if defect.get("code") == "synthesis_span":
+                                    system += (
+                                        " Rewrite this slot so answering genuinely requires "
+                                        "combining information from TWO DIFFERENT paragraphs; "
+                                        "frame the prompt around that relationship and cite one "
+                                        "exact anchor from each of two distinct paragraphs."
+                                    )
+                                if spec and spec.get("family") == "REFERENCE_IDENTIFICATION":
+                                    system += (
+                                        " For this reference item expression.text must be one "
+                                        "pronoun occurring exactly once in expression.paragraph; "
+                                        "referent.text and the correct option must be the same "
+                                        "exact noun phrase from that paragraph, naming the nearest "
+                                        "plausible antecedent rather than a later unrelated noun; "
+                                        "rewrite the prompt and justification to fit the chosen "
+                                        "pronoun and referent; every option needs a distinct ref "
+                                        "and distinct text."
+                                    )
                 elif data.get("draft_version") == "2.0.0":
                     system += (
                         "\nLabel paragraphs a, b, c, ... in sequence. Each anchor quotes one "
@@ -1731,16 +2117,25 @@ class ConfiguredContent:
 
             def adapt(full):
                 if keyed:
+                    frozen_passage = None
+                    if segment == "questions":
+                        frozen_passage = data["frozen_passages"][0]
+                    elif phased and operation == "refine":
+                        previous = data["previous_draft"]["passages"][0]
+                        if previous["slot"] not in data["repair_scope"]:
+                            frozen_passage = previous
                     full = _slot_schema(
                         full,
                         questions,
                         review=review,
                         passages=data.get("slots"),
                         public_passages=data["public"]["passages"] if flexible and review else (),
+                        frozen_passage=frozen_passage,
                         flexible=flexible,
                         language=data.get("language") or "en",
                         segment=segment,
                         word_pattern=config.output_mode != "json_object",
+                        flat_bank=flat_bank,
                     )
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
@@ -1814,6 +2209,11 @@ class ConfiguredContent:
             if paced:
                 reliability.report(self.db, route, spacing, reservation)
             normalizations = self.metadata.setdefault("normalizations", [])
+            if flat_bank and isinstance(raw, dict) and "groups" in raw and "passages" not in raw:
+                slot = data["slots"][0]["slot"]
+                raw = {**raw}
+                raw["passages"] = {slot: {"slot": slot, "groups": raw.pop("groups")}}
+                normalizations.append("attach_groups_to_passage")
             if keyed and not review and not passage_only and data.get("draft_version") == "2.0.0":
                 passages = raw.get("passages") if isinstance(raw, dict) else None
                 for spec in data["slots"]:
@@ -1829,8 +2229,12 @@ class ConfiguredContent:
             if keyed and operation == "refine":
                 raw = _merge_patch(raw, data["previous_draft"], data["repair_scope"])
             elif keyed and isinstance(raw, dict):
-                if operation == "generate" and flexible:
-                    normalized = _normalize_generate_shape(raw, data["slots"])
+                if operation == "generate" and (flexible or segment):
+                    normalized = _normalize_generate_shape(
+                        raw,
+                        data["slots"],
+                        segment=segment if config.output_mode != "strict_json_schema" else None,
+                    )
                     if normalized != raw:
                         normalizations.append("normalize_generation_shape")
                         raw = normalized
@@ -1889,10 +2293,10 @@ def _trace(ctx):
         "competency_version": ctx.blueprint.competency_version,
         "contract_id": SCHEMA_IDS[ctx.operation],
         "contract_version": ctx.skill_version
-        if ctx.skill_version in ("2.2.0", "2.3.0")
+        if ctx.skill_version in ADAPTIVE_SKILLS
         else ctx.blueprint_version,
-        "draft_contract_version": "2.3.0"
-        if ctx.skill_version == "2.3.0"
+        "draft_contract_version": ctx.skill_version
+        if ctx.skill_version in SCOPED_SKILLS
         else ctx.blueprint_version,
         "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
@@ -2008,15 +2412,19 @@ def generate(
     fixture=False,
     allocations: list[Allocation] | None = None,
     counterpart: dict | None = None,
+    snapshot: Jsonb | None = None,
 ):
     llm_log.bind(language=language, blueprint=blueprint_id)
     llm_log.event("started")
     settings = get_settings()
-    v3 = settings.reading_diagnostic_v3_enabled
-    version = "2.0.0" if v3 else BLUEPRINT_VERSION
-    contexts = load_blueprint_contexts(
-        language, blueprint_id, version, skill_version=settings.reading_timed_skill if v3 else None
-    )
+    pinned = snapshot is not None
+    if snapshot is None:
+        snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
+    config = configuration.resolve(snapshot.obj, language, RUBRIC).config
+    version = config.blueprint_version
+    v3 = config.timing_policy is not None
+    skill_version = config.skill_version if pinned or v3 else None
+    contexts = load_blueprint_contexts(language, blueprint_id, version, skill_version=skill_version)
     if v3 and not previous_content:
         previous_content = tuple(
             r["title"]
@@ -2041,7 +2449,6 @@ def generate(
         if title:
             previous_content = (*previous_content, title)
     slots = slot_table(ctx, allocations)
-    snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
     archived_example = next(
         (
             f
@@ -2083,8 +2490,8 @@ def generate(
         )
 
     carry_delay = 0.0
-    phased = ctx.skill_version == "2.3.0"
-    relaxed = phased and settings.reading_relaxed_pilot_validation
+    phased = ctx.skill_version in SCOPED_SKILLS
+    relaxed = ctx.skill_version == "2.3.0" and settings.reading_relaxed_pilot_validation
     segmented = phased and settings.reading_segmented_generation
     fallback_model = settings.reading_generation_fallback_model.strip() if segmented else ""
     if fallback_model and isinstance(content, ConfiguredContent):
@@ -2101,7 +2508,8 @@ def generate(
         if phased and settings.reading_similarity_enabled
         else []
     )
-    for attempt in range(2 if phased else settings.reading_generation_attempts):
+    candidate_attempts = 2 if phased and not segmented else settings.reading_generation_attempts
+    for attempt in range(candidate_attempts):
         if phased and attempt and not permitted_scope:
             break
         if not room(3 if segmented and not permitted_scope else 2):
@@ -2160,7 +2568,7 @@ def generate(
             segment = data.get("segment", operation)
             full_size = len(json.dumps(data)) if phased else 0
             if phased and operation == "refine":
-                data = scoped.packet(data)
+                data = scoped.packet({**data, "skill_version": context.skill_version})
             examples = [] if segment in ("passage", "length_repair") else extras
             if examples:
                 data = {**data, "public_examples": examples}
@@ -2442,8 +2850,24 @@ def generate(
                             )
             if op == "refine":
                 assert previous is not None
+                previous_draft = previous.model_dump()
+                passage = previous_draft["passages"][0]
+                if segmented and passage["slot"] not in scope:
+                    for defect in details["defects"]:
+                        if defect["code"] in {
+                            "reference_context",
+                            "reference_target",
+                            "excerpt_not_found",
+                            "excerpt_ambiguous",
+                        }:
+                            eligible = _unique_reference_occurrences(passage["paragraphs"])
+                            if eligible:
+                                defect["expected"] = (
+                                    "Replace the rejected reference item with a different example. "
+                                    + _reference_target_guidance(eligible)
+                                )
                 details.update(
-                    previous_draft=previous.model_dump(),
+                    previous_draft=previous_draft,
                     repair_scope=sorted(scope),
                     blind_findings=review_findings,
                 )
@@ -2453,7 +2877,9 @@ def generate(
             if phased:
                 schema = scoped.Refinement230 if op == "refine" else scoped.Generation230
             if segmented and op == "generate":
-                draft = _author_module(ask, room, record_failure, details, settings, fallback_model)
+                draft = _author_module(
+                    ask, room, record_failure, details, settings, fallback_model, relaxed=relaxed
+                )
                 provenance["stages"]["generate_draft"] = "passed"
             else:
                 draft = ask(schema, op, details)
@@ -2519,8 +2945,6 @@ def generate(
                             review_draft = scoped.combine_review(
                                 review_draft, initial_review, set(review_data["solve_scope"])
                             )
-                        else:
-                            initial_review = review_draft
                         if not review_draft.difficulty_fit and not review_draft.findings:
                             if not relaxed:
                                 raise DraftFailure(Defect("review", "review_difficulty", "module"))
@@ -2531,6 +2955,8 @@ def generate(
                         raise DraftFailure(
                             *schema_defects(Review, exc, "canonical_schema")
                         ) from None
+                    if phased:
+                        initial_review = review_draft
                 except DraftFailure as exc:
                     if relaxed and str(exc) in {
                         "schema_validation",
@@ -2540,17 +2966,21 @@ def generate(
                         review_warnings.append(str(exc))
                         break
                     if (
-                        not phased
-                        and review_attempt == 0
+                        review_attempt == 0
                         and room(1)
                         and str(exc) not in PERMANENT_ERRORS | TRANSIENT_ERRORS
                         and str(exc) not in {"circuit_open", "module_deadline"}
+                        and (
+                            not phased
+                            or exc.defects[0].stage
+                            in {"draft_schema", "review_response_evidence", "reference_resolution"}
+                        )
                     ):
                         # Keep retry evidence on the call, not the final candidate verdict.
                         record_failure(exc, terminal=False)
                         if v3:
                             review_data = {
-                                "public": projection,
+                                **review_data,
                                 "defects": [defect.record() for defect in exc.defects],
                             }
                         continue
@@ -2689,6 +3119,7 @@ def generate(
                 allocations = select_allocations(ctx.blueprint, randomize=True)
                 slots = slot_table(ctx, allocations)
                 previous, previous_assembly, previous_id = None, None, None
+                initial_review = None
                 review_findings, feedback, permitted_scope = [], [], set()
                 continue
             permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
@@ -2700,12 +3131,38 @@ def generate(
                 defect.stage in permitted and defect.entity is not None for defect in error.defects
             ):
                 previous, previous_assembly, previous_id = draft, result, module_id
-                permitted_scope = repair_scope(list(error.defects), slots)
+                reference_slots = {
+                    q["slot"]
+                    for passage in slots
+                    for q in passage["questions"]
+                    if q["family"] == "REFERENCE_IDENTIFICATION"
+                }
+                keep_reference_passage = (
+                    segmented
+                    and any(
+                        defect.code
+                        in {
+                            "reference_context",
+                            "reference_target",
+                            "excerpt_not_found",
+                            "excerpt_ambiguous",
+                        }
+                        and defect.entity in reference_slots
+                        for defect in error.defects
+                    )
+                    and bool(
+                        _unique_reference_occurrences(draft.passages[0].model_dump()["paragraphs"])
+                    )
+                )
+                permitted_scope = repair_scope(
+                    list(error.defects), slots, keep_reference_passage=keep_reference_passage
+                )
                 if phased:
                     scoped.expand(permitted_scope, slots)
                 review_findings = findings
             else:
                 previous, previous_assembly, previous_id, review_findings = None, None, None, []
+                initial_review = None
                 permitted_scope = set()
             feedback = list(error.defects)
     footprint("reading.bank.generation_exhausted")

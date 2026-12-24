@@ -20,7 +20,10 @@ from app.assessment.reading.contracts import (
     TrueFalseNotGiven,
 )
 from app.assessment.reading.skill import (
+    ADAPTIVE_SKILLS,
     COMPATIBLE,
+    FLEXIBLE_SKILLS,
+    SCOPED_SKILLS,
     Allocation,
     ReadingSkillContext,
     covers,
@@ -40,15 +43,26 @@ from app.assessment.reading.text import (
 )
 from app.footprints import traced
 
+from . import policy_v6
+
 LEAKAGE = re.compile(
     r"(?im)(?:^|[\[{])\s*[\"']?(?:answer_key|accepted_variants|reviewer_answers|"
     r"private_answers|correct_answer|generation_rationale)[\"']?\s*[:=]"
 )
 MODEL_DIRECTIVE = re.compile(r"(?im)^\s*(?:system|developer|assistant):\s+ignore\b")
 COUNT_QUESTION = re.compile(r"\bhow many ", re.IGNORECASE)
-SIMPLE_COUNT = re.compile(
-    r"(?:[0-9]+|zero|one|two|three|four|five|seven|eight|nine|ten|"
-    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)"
+COUNT_UNIT = r"one|two|three|four|five|six|seven|eight|nine"
+COUNT_TENS = r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+COUNT_SMALL = (
+    rf"(?:{COUNT_TENS})(?:[ -](?:{COUNT_UNIT}))?|zero|{COUNT_UNIT}|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen"
+)
+COUNT_GROUP = rf"(?:(?:{COUNT_SMALL}) hundred(?: (?:and )?(?:{COUNT_SMALL}))?|{COUNT_SMALL})"
+COUNT_PREFIX = re.compile(
+    rf"^(?:{COUNT_GROUP}(?: (?:trillion|billion|million|thousand)"
+    rf"(?: (?:and )?{COUNT_GROUP})?)*(?: dozen)?|"
+    r"[0-9]+(?:,[0-9]{3})*(?: (?:trillion|billion|million|thousand|hundred|dozen))?)(?= |$)",
+    re.IGNORECASE,
 )
 
 
@@ -175,7 +189,7 @@ def validate_public(
             require(
                 word_count(passage.text) == passage.word_count
                 and (
-                    ctx.skill_version != "2.3.0"
+                    ctx.skill_version not in SCOPED_SKILLS
                     or passage_length_ok(
                         passage.word_count, spec.words.min, spec.words.max, relaxed=relaxed
                     )
@@ -198,6 +212,12 @@ def validate_public(
                 raise ReadingError("language_mismatch") from None
             units = [u for u in public.scoring_units if u.passage_id == passage.id]
             require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
+            if ctx.skill_version == policy_v6.SKILL:
+                require(
+                    all(u.difficulty == spec.difficulty_bands.get(u.competency) for u in units)
+                    and Counter(u.difficulty for u in units) == policy_v6.QUOTAS[bp.id],
+                    "difficulty_mix",
+                )
             if spec.paragraphs:
                 require(spec.paragraphs.includes(len(passage.paragraphs)), "paragraph_count")
                 require(distinct(normal(p.text) for p in passage.paragraphs), "repeated_paragraph")
@@ -205,7 +225,12 @@ def validate_public(
                     normal(s) for s in re.split(r"[.?!]\s+", passage.text) if word_count(s) > 7
                 ]
                 require(distinct(sentences), "repeated_sentence")
-            require(distinct(normal(u.prompt).strip(" .?!") for u in units), "duplicate_prompt")
+            seen_prompts = set()
+            for unit in units:
+                signature = normal(unit.prompt).strip(" .?!")
+                if signature in seen_prompts:
+                    raise ReadingError("duplicate_prompt", entity=unit.id)
+                seen_prompts.add(signature)
             families = [u.family for u in units]
             competencies = [u.competency for u in units]
             require(family_counts(families, spec), "invalid_family")
@@ -268,14 +293,14 @@ def validate_public(
                     "group_members",
                 )
                 family = members[0].family
-                if ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0") and family in {
+                if ctx.skill_version in FLEXIBLE_SKILLS and family in {
                     "MATCHING_HEADINGS",
                     "MATCHING_SENTENCE_ENDINGS",
                 }:
                     require(not group.reuse_headings, "group_reuse")
                 if family == "TABLE_COMPLETION":
                     columns = len(group.headers)
-                    maximum = 4 if ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0") else 2
+                    maximum = 4 if ctx.skill_version in FLEXIBLE_SKILLS else 2
                     require(
                         2 <= columns <= maximum
                         and all(h.strip() for h in group.headers)
@@ -372,7 +397,7 @@ def validate_candidate(
     candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
 ):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
-    if ctx.skill_version in ("2.2.0", "2.3.0"):
+    if ctx.skill_version in ADAPTIVE_SKILLS:
         require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
     validate_public(public, ctx, allocations, relaxed=relaxed)
@@ -394,6 +419,13 @@ def validate_candidate(
     for unit in public.scoring_units:
         key = keys[unit.id]
         with validation_entity(unit.id):
+            if ctx.skill_version == policy_v6.SKILL and unit.difficulty == "A1":
+                opening = {p.id for p in passages[unit.passage_id].paragraphs[:2]}
+                require(
+                    bool(key.evidence.anchors)
+                    and all(span.paragraph_id in opening for span in key.evidence.anchors),
+                    "difficulty_mix",
+                )
             passage = passages[unit.passage_id]
             require(bool(key.justification.strip()), "missing_justification")
             validate_evidence(key.evidence, key.answer, unit, passage)
@@ -420,11 +452,10 @@ def validate_candidate(
                 require(distinct(key.answer), "duplicate_variant")
                 if isinstance(unit, ShortAnswer) and COUNT_QUESTION.search(normal(unit.prompt)):
                     # A quantity question must not require copying the accompanying noun.
-                    # Reject for revision rather than guessing a shorter key (e.g. "two dozen").
                     for value in key.answer:
-                        first, space, _ = value.partition(" ")
-                        if space and SIMPLE_COUNT.fullmatch(normal(first)):
-                            require(first in key.answer, "count_variant")
+                        count = COUNT_PREFIX.match(value)
+                        if count and count.end() < len(value):
+                            require(count.group() in key.answer, "count_variant")
                 for value in key.answer:
                     if bp.version == "2.0.0" and (word_count(value) > 1 or len(value) >= 5):
                         other = [
@@ -489,7 +520,7 @@ def validate_candidate(
 
 @traced
 def validate_review(candidate: Candidate, review: Review, *, warnings: list[str] | None = None):
-    if candidate.skill_version in ("2.2.0", "2.3.0"):
+    if candidate.skill_version in ADAPTIVE_SKILLS:
         require(review.contract_version == candidate.skill_version, "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
     public = candidate.public
@@ -512,8 +543,8 @@ def validate_review(candidate: Candidate, review: Review, *, warnings: list[str]
                     warnings.append("review_missing_evidence")
                     continue
                 raise ReadingError("review_missing_evidence")
-            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
             rules = keys[result.unit_id].normalization
             if rules is not None:
                 require(

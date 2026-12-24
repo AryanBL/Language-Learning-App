@@ -139,7 +139,7 @@ class Settings(BaseSettings):
 
     reading_diagnostic_v2_enabled: bool = False
     reading_diagnostic_v3_enabled: bool = False
-    reading_timed_skill: Literal["2.0.0", "2.1.0", "2.2.0", "2.3.0"] = "2.0.0"
+    reading_timed_skill: Literal["2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.5.0"] = "2.0.0"
     reading_worker_language: Literal["en"] = "en"
     reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)

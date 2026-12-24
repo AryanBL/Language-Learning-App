@@ -32,7 +32,7 @@ Compose starts all five services automatically. The API applies database migrati
 | `mailpit` | Verification email inbox | http://localhost:8025 |
 | `reading-worker` | Generate, review and stock reading passages | Background service |
 
-The reading worker saves accepted passages in the database. On the 2.3.0 diagnostic, the worker checks for new demand every two seconds and the page checks for accepted passages every three seconds. Set `READING_WAITING_ONLY=0` to build stock ahead of demand after approving provider usage.
+The reading worker saves accepted passages in the database. For timed reading, the worker checks for new demand every two seconds and the page checks for accepted passages every three seconds. Set `READING_WAITING_ONLY=0` to build stock ahead of demand after approving provider usage.
 
 Press Ctrl+C to stop the stack. Database, audio and diagnostic logs persist in Docker volumes. Rebuild with the same startup command after code changes. The first build downloads container images and frontend dependencies.
 
@@ -55,6 +55,8 @@ SMTP_PORT=11025 .venv/bin/python -m uvicorn app.main:app --reload
 For a local production frontend build, run `npm run build` then `npm run start -- -H 127.0.0.1` from `frontend`. The build embeds `NEXT_PUBLIC_API_URL`. Compose publishes the development ports on loopback. A remote private environment needs its own HTTPS, authenticated SMTP and storage configuration. Check `GET /health` for process liveness and `GET /health/ready` for database readiness.
 
 For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing-diagnostics-v2.md) for no-key setup, learner flows, bank operations, testing and calibration.
+
+Enable the single-stage A1–C2 assessment with `READING_DIAGNOSTIC_V3_ENABLED=true` and `READING_TIMED_SKILL=2.5.0` on both the API and reading worker. Migration 019 adds the weighted result. The worker stocks two independently reviewed passages with 10 questions each. Keep `READING_WAITING_ONLY=1` for generation on demand.
 
 See [Timed reading diagnostics](docs/reading-diagnostic-v3.md) for Reading V3 rollout, bank preparation, expiration and offline tests.
 

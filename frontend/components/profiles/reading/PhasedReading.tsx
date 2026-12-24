@@ -30,13 +30,18 @@ const purposeTitle: Record<ReadingPurpose, [string, string]> = {
   challenge: ["C2 challenge", "چالش C2"],
 };
 
+function readingTitle(reading: ReadingViewV4, locale: Interface) {
+  return reading.version === 5
+    ? copy(locale)("Reading assessment", "ارزیابی خواندن")
+    : purposeTitle[reading.purpose ?? "base"][locale === "fa" ? 1 : 0];
+}
+
 function ActiveHeader({ reading, locale }: { reading: ReadingViewV4; locale: Interface }) {
   const t = copy(locale);
   const purpose = reading.purpose ?? "base";
-  const title = purposeTitle[purpose][locale === "fa" ? 1 : 0];
   return <>
     <h3>
-      {title}
+      {readingTitle(reading, locale)}
       {!!reading.passage_count && !!reading.question_count && <small>
         {" · "}{reading.passage_count} {t(
           reading.passage_count === 1 ? "passage" : "passages",
@@ -60,10 +65,9 @@ function PhaseIntro({ reading, locale, busy, start }: {
 }) {
   const t = copy(locale);
   const purpose = reading.purpose ?? "base";
-  const title = purposeTitle[purpose][locale === "fa" ? 1 : 0];
   const duration = formatDuration(reading.duration_seconds, locale);
   return <section className="reading-ready">
-    <h4>{title}</h4>
+    <h4>{readingTitle(reading, locale)}</h4>
     <strong>
       {reading.passage_count} {t(reading.passage_count === 1 ? "passage" : "passages", "متن")} ·{" "}
       {reading.question_count} {t("questions", "پرسش")} · {duration} {t("minutes", "دقیقه")}
@@ -343,7 +347,7 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
       )}</Notice>}
       <ReadingWorkspace key={reading.delivery_id} locale={locale} path={path}
         session={{
-          version: 4,
+          version: reading.version,
           purpose: reading.purpose,
           stage: reading.stage,
           delivery_id: reading.delivery_id,
@@ -386,7 +390,10 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
         "Preparing your reading assessment. We are checking again automatically.",
         "داریم ارزیابی خواندن را آماده می‌کنیم و به‌طور خودکار دوباره بررسی می‌کنیم.",
       )} /> : <section className="reading-ready">
-        <p>{t(
+        <p>{reading.version === 5 ? t(
+          "Read two passages with 10 questions each in one timed session. Questions range from A1 to C2, and harder questions are worth more points.",
+          "در یک نوبت زمان‌دار دو متن بخوانید و به ۱۰ پرسش برای هر متن پاسخ دهید. سطح پرسش‌ها از A1 تا C2 است و پرسش‌های دشوارتر امتیاز بیشتری دارند.",
+        ) : t(
           "This assessment starts with a base reading assessment. If your result needs a short follow-up check, it will be offered next.",
           "این ارزیابی با یک ارزیابی پایهٔ خواندن شروع می‌شود. اگر نتیجه به بررسی کوتاه نیاز داشته باشد، در ادامه ارائه می‌شود.",
         )}</p>

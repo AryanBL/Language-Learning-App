@@ -7,12 +7,29 @@ from psycopg.types.json import Jsonb
 from app.assessment.reading import bank, configuration, stages
 from app.assessment.reading.claims import band_claim
 
-from . import supply_plan
+from . import policy_v6, supply_plan
 from .compatibility import find_pair
 
 
 def _snapshot(language):
     return Jsonb(configuration.current_config(language).model_dump(mode="json"))
+
+
+def foreground_snapshots(db, language):
+    current = _snapshot(language)
+    yield current, False
+    if current.obj["snapshot_version"] != policy_v6.SNAPSHOT:
+        return
+    for row in db.execute(
+        """SELECT DISTINCT a.reading_config FROM assessment_attempts a
+           JOIN language_profiles p ON p.id=a.profile_id
+           LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
+           WHERE a.language=%s AND a.reading_config->>'snapshot_version'='4'
+           AND a.state='generating' AND a.reading_abandoned_at IS NULL
+           AND p.archived_at IS NULL AND g.abandoned_at IS NULL AND g.completed_at IS NULL""",
+        (language,),
+    ):
+        yield Jsonb(row["reading_config"]), True
 
 
 def inventory(db, language, blueprints, screening=5, per_band=3, *, snapshot=None, gaps=None):
@@ -33,7 +50,7 @@ def inventory(db, language, blueprints, screening=5, per_band=3, *, snapshot=Non
         gaps = stages.waiting_blueprints(db, language, snapshot)
     for blueprint in blueprints:
         if (
-            snapshot.obj.get("snapshot_version") == 4
+            snapshot.obj.get("snapshot_version") in (4, policy_v6.SNAPSHOT)
             and blueprint not in snapshot.obj["blueprints"]
         ):
             continue
@@ -58,7 +75,9 @@ def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *, 
         available = supply_plan.bank_pairs(db, language, snapshot)
         if not find_pair(available):
             awaiting_pair = True
-            stock = supply_plan.pair_jobs(language, available, f"stock-{language}")
+            stock = supply_plan.pair_jobs(
+                language, available, f"stock-{language}", snapshot.obj["skill_version"]
+            )
     for row in rows:
         band = row["blueprint"]
         if band in demand:
@@ -90,14 +109,16 @@ def generate_band(db, language, band, target, snapshot, waiting_only, *, pair_st
         ))
         if pending:
             row, constraints = pending[0]
-            result = bank.generate(db, language, band, bank.ConfiguredContent(), **constraints)
+            result = bank.generate(
+                db, language, band, bank.ConfiguredContent(), snapshot=snapshot, **constraints
+            )
             return {**row, **asdict(result)}
     return None
 
 
 def replenish(db, languages, blueprints, screening, per_band, limit, *, waiting_only=False):
     snapshots = {lang: _snapshot(lang) for lang in languages}
-    if all(s.obj.get("snapshot_version") == 4 for s in snapshots.values()):
+    if all(s.obj.get("snapshot_version") in (4, policy_v6.SNAPSHOT) for s in snapshots.values()):
         pair_stock = set(supply_plan.BASE) <= set(blueprints)
         skipped = set()
         while limit > 0:
@@ -258,7 +279,8 @@ def pilot_metrics(db):
             avg((evidence->>'perfect')::boolean::int) perfect_rate,
             count(*) FILTER(WHERE evidence->>'placement'='C2') promotions
             FROM reading_phases b JOIN reading_modules m ON m.id=b.first_module
-            WHERE m.provenance->>'fixture'='false' GROUP BY purpose""").fetchall(),
+            WHERE m.skill_version='2.3.0' AND m.provenance->>'fixture'='false'
+            GROUP BY purpose""").fetchall(),
         "prefetch": db.execute("""SELECT status,count(*) jobs,count(reserved_at)
             ready,count(offer_until) offers,
             count(released_at) released,avg(reserved_at-queued_at) ready_wait,
@@ -275,6 +297,8 @@ def pilot_metrics(db):
             AND NOT coalesce((m.provenance->>'fixture')::boolean,false)""").fetchone(),
         "correctness": db.execute("""SELECT band.key band,d.key difficulty,
             sum((d.value->>'correct')::int) correct,sum((d.value->>'total')::int) total
-            FROM reading_phases b,jsonb_each(b.evidence->'difficulty') band,jsonb_each(band.value) d
-            WHERE b.evidence->>'fixture'='false' GROUP BY 1,2""").fetchall(),
+            FROM reading_phases b JOIN reading_modules m ON m.id=b.first_module,
+                 jsonb_each(b.evidence->'difficulty') band,jsonb_each(band.value) d
+            WHERE m.skill_version='2.3.0' AND b.evidence->>'fixture'='false'
+            GROUP BY 1,2""").fetchall(),
     }

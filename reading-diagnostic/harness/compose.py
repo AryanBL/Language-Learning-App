@@ -39,9 +39,12 @@ def require_docker() -> None:
 
 
 class ComposeStack:
-    def __init__(self, settings_root: Path, run: RunDirectory):
+    def __init__(
+        self, settings_root: Path, run: RunDirectory, env: dict[str, str] | None = None
+    ):
         self.root = settings_root
         self.run = run
+        self.env = env or {}
         self.project = "readingdiag-" + run.id.lower().replace("_", "-")
         self.api_port = free_loopback_port()
         self.mailpit_port = free_loopback_port()
@@ -52,9 +55,9 @@ class ComposeStack:
         self.compose_commands = 0
 
     def write_override(self) -> None:
-        version = os.environ.get("READING_TIMED_SKILL", "2.3.0")
-        if version not in {"2.2.0", "2.3.0"}:
-            raise ComposeError("Choose timed skill 2.2.0 or 2.3.0")
+        version = self.env.get("READING_TIMED_SKILL", "2.3.0")
+        if version not in {"2.2.0", "2.3.0", "2.5.0"}:
+            raise ComposeError("Choose timed skill 2.2.0, 2.3.0, or 2.5.0")
         text = f"""# Generated for this harness run. The repository compose.yaml is unchanged.
 services:
   db:

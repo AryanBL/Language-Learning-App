@@ -6,9 +6,16 @@ from typing import Any
 
 from app.assessment.reading.contracts import Candidate, ReviewQuality
 from app.assessment.reading.draft_contracts import GenerationDraft
-from app.assessment.reading.skill import Allocation, load_reading_skill, select_allocations
+from app.assessment.reading.skill import (
+    SCOPED_SKILLS,
+    Allocation,
+    load_reading_skill,
+    select_allocations,
+)
 from app.assessment.reading.text import word_count
 from app.assessment.text_ai.configuration import ProviderError
+
+from . import policy_v6
 
 ENGLISH = (
     "At first, the application arrived in a sealed envelope that someone left by the main door.",
@@ -374,15 +381,22 @@ def timed_draft(data):
         count = slot["paragraphs"]["max"]
         refs = ascii_lowercase[:count]
         prefix = f"site-{rng.randrange(10**8)}"
+        positions = [i % count for i in range(len(slot["questions"]))]
+        if data.get("skill_version") == policy_v6.SKILL:
+            for i, question in enumerate(slot["questions"]):
+                if question["difficulty"] == "A1":
+                    positions[i] = 0
+                elif question["family"] == "REFERENCE_IDENTIFICATION":
+                    positions[i] = 1
 
         def fragment(i):
-            if data.get("skill_version") == "2.3.0":
+            if data.get("skill_version") in SCOPED_SKILLS:
                 return f"{prefix}-{i:02d}"
             return f"{prefix}-{i}"
 
         paragraphs = []
         for j, ref in enumerate(refs):
-            words = [f"{fragment(i)}" for i in range(len(slot["questions"])) if i % count == j]
+            words = [fragment(i) for i, position in enumerate(positions) if position == j]
             start = "The register lists "
             if j == 1:
                 start = "The register is open. It lists "
@@ -418,7 +432,7 @@ def timed_draft(data):
         passages.append(dict(slot=slot["slot"], title=prefix, paragraphs=paragraphs, groups=groups))
         for i, q in enumerate(slot["questions"]):
             family = q["family"]
-            ref = refs[i % count]
+            ref = refs[positions[i]]
             anchor = dict(paragraph=ref, text=fragment(i))
             anchors = [anchor]
             if q["competency"] == "R09":
@@ -426,7 +440,7 @@ def timed_draft(data):
                 anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
             evidence = dict(kind="text", anchors=anchors)
             prompt = f"What detail is given in the text at number {i + 1}?"
-            if data.get("skill_version") == "2.3.0":
+            if data.get("skill_version") in SCOPED_SKILLS:
                 prompt = f"What {prefix} detail appears at number {i + 1}?"
             item: dict[str, Any] = dict(
                 slot=q["slot"], family=family, prompt=prompt, justification="Fixture"
@@ -484,7 +498,7 @@ class ReadingFixture:
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
             review = blind_draft(self.draft)
-            if data.get("skill_version") == "2.3.0":
+            if data.get("skill_version") in SCOPED_SKILLS:
                 review["difficulty_fit"] = True
                 if data.get("solve_scope"):
                     review["units"] = [

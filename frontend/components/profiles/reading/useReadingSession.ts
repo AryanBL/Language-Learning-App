@@ -19,7 +19,8 @@ export function useReadingSession<T extends { reading: ReadingView | null }>(
   session: TimedSession,
   onChange: (value: T) => Promise<void>,
 ) {
-  const route = `${path}/reading/${session.version === 4 ? "v4/phases" : "stages"}/${session.stage}`;
+  const phased = session.version === 4 || session.version === 5;
+  const route = `${path}/reading/${phased ? "v4/phases" : "stages"}/${session.stage}`;
   const id = session.delivery_id;
   const [answers, setAnswers] = useState(session.responses);
   const [flags, setFlags] = useState(session.flagged_unit_ids);

@@ -24,12 +24,19 @@ from app.assessment.reading.draft_contracts import (
     TextEvidence,
     UnsolvedQuestion,
 )
-from app.assessment.reading.skill import Allocation, ReadingSkillContext
+from app.assessment.reading.skill import (
+    ADAPTIVE_SKILLS,
+    FLEXIBLE_SKILLS,
+    SCOPED_SKILLS,
+    Allocation,
+    ReadingSkillContext,
+)
 from app.assessment.reading.text import ReadingError, normalization, word_count
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
 from . import draft_contracts_v2 as timed
+from . import policy_v6
 from .allocation import expand_slots
 from .contracts import MATCHING
 
@@ -49,7 +56,7 @@ def same_referent(first: str, second: str) -> bool:
 
 
 def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[dict]:
-    slots = [
+    slots: list[dict] = [
         {
             "slot": f"passage-{letter}",
             "band": spec.band,
@@ -68,18 +75,24 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
             "ab"[: len(allocations)], ctx.blueprint.specs, allocations, strict=True
         )
     ]
-    if ctx.skill_version == "2.3.0":
+    if ctx.skill_version in SCOPED_SKILLS:
         from .policy_v5 import labels
 
-        for slot in slots:
-            count = ctx.blueprint.specs[0].paragraphs.max
+        for slot, spec in zip(slots, ctx.blueprint.specs, strict=True):
+            assert spec.paragraphs is not None
+            count = spec.paragraphs.max
             slot["word_budget"] = [
                 (slot["words"]["min"] + count - 1) // count,
                 slot["words"]["max"] // count,
             ]
             questions = slot["questions"]
-            for question, label in zip(questions, labels(slot["band"], questions), strict=True):
-                question["difficulty"] = label
+            difficulties = (
+                [spec.difficulty_bands[q["competency"]] for q in questions]
+                if ctx.skill_version == policy_v6.SKILL
+                else labels(slot["band"], questions)
+            )
+            for question, difficulty in zip(questions, difficulties, strict=True):
+                question["difficulty"] = difficulty
     if ctx.skill_version == "2.2.0":
         for slot in slots:
             questions = slot["questions"]
@@ -254,7 +267,7 @@ class Assembly:
             if "max_words" in response:
                 unit["max_words"] = response["max_words"]
             questions.append(unit)
-        if self.candidate.contract_version in ("2.0.0", "2.2.0", "2.3.0"):
+        if self.candidate.contract_version in ("2.0.0", *ADAPTIVE_SKILLS):
             for row in passages:
                 row["groups"] = row.pop("heading_groups")
                 for group in row["groups"]:
@@ -496,7 +509,12 @@ def _build_question(
     elif isinstance(draft, DraftExtractive | timed.Gap):
         # Freeze keys using the same declared rules as learner and reviewer responses.
         answer = [normalization(value, draft.normalization) for value in draft.answer]
-        response = {"max_words": passage_spec.extractive_max_words[draft.family]}
+        limit = passage_spec.extractive_max_words[draft.family]
+        if phased:
+            # The learner cannot submit variants outside the response limit.
+            # Retain the original for validation if none is within the limit.
+            answer = [value for value in answer if 0 < word_count(value) <= limit] or answer
+        response = {"max_words": limit}
         rules = draft.normalization.model_dump()
         evidence = _evidence(draft.evidence, passage, namespace, ref)
     elif isinstance(draft, DraftMatching | timed.Match):
@@ -634,7 +652,7 @@ def assemble(
                 ordinal,
                 candidate_id,
                 previous.passages.get(ref) if previous else None,
-                shuffle=ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0"),
+                shuffle=ctx.skill_version in FLEXIBLE_SKILLS,
             )
         except DraftFailure as exc:
             defects.extend(exc.at(ref).defects)
@@ -654,8 +672,8 @@ def assemble(
                     candidate_id,
                     ctx.language,
                     previous.questions.get(qref) if previous else None,
-                    phased=ctx.skill_version == "2.3.0",
-                    flexible=ctx.skill_version in ("2.1.0", "2.2.0", "2.3.0"),
+                    phased=ctx.skill_version in SCOPED_SKILLS,
+                    flexible=ctx.skill_version in FLEXIBLE_SKILLS,
                 )
                 if "difficulty" in definition:
                     built.public["difficulty"] = definition["difficulty"]
@@ -676,7 +694,7 @@ def assemble(
             "skill_version": ctx.skill_version,
             "contract_id": "reading-module-candidate",
             "contract_version": ctx.skill_version
-            if ctx.skill_version in ("2.2.0", "2.3.0")
+            if ctx.skill_version in ADAPTIVE_SKILLS
             else ctx.blueprint_version,
             "public": {
                 "language": ctx.language,
@@ -773,19 +791,7 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
                     if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
                     else item.answer
                 )
-                evidence = _evidence(
-                    item.judgment.evidence
-                    if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
-                    else item.evidence,
-                    question.passage,
-                    assembly.candidate.candidate_id,
-                    "review:" + ref,
-                    expression=(
-                        question.public["response"].get("expression")
-                        if question.passage.timed
-                        else None
-                    ),
-                )
+                chosen = None
                 if item.family in MATCHING | {
                     "VOCABULARY_IN_CONTEXT",
                     "MULTIPLE_CHOICE",
@@ -794,18 +800,68 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
                 }:
                     chosen = lookup(question.options, answer)
                     answer = chosen["id"]
-                    if item.family == "REFERENCE_IDENTIFICATION":
-                        _review_reference(evidence, question, chosen)
                 unit = units[question.public["id"]]
                 limit = question.public["response"].get("max_words")
                 if limit and not 0 < word_count(answer) <= limit:
                     raise failure("review_word_limit", stage="review_response_evidence")
+                key = next(
+                    row
+                    for row in assembly.candidate.private_answers
+                    if row.unit_id == question.public["id"]
+                )
+                # Citations in the advisory review are formatting evidence, not
+                # the candidate's frozen key. A free reviewer may paraphrase,
+                # mix paragraph letters or cite only one paragraph for R09.
+                # When a citation is unusable, retain the reviewer's answer and
+                # fall back to the already validated key evidence so the
+                # independent answer comparison still decides the review.
+                citation_defects = {
+                    "excerpt_not_found",
+                    "excerpt_ambiguous",
+                    "invalid_reference",
+                    "paragraph_evidence_mismatch",
+                    "synthesis_span",
+                    "reference_target",
+                    "reference_span",
+                    "missing_evidence",
+                    "invalid_span",
+                    "duplicate_span",
+                }
                 try:
-                    validate_evidence(
-                        Evidence.model_validate(evidence), answer, unit, passages[unit.passage_id]
+                    evidence = _evidence(
+                        item.judgment.evidence
+                        if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
+                        else item.evidence,
+                        question.passage,
+                        assembly.candidate.candidate_id,
+                        "review:" + ref,
+                        expression=(
+                            question.public["response"].get("expression")
+                            if question.passage.timed
+                            else None
+                        ),
                     )
-                except ReadingError as exc:
-                    raise failure(str(exc), stage="review_response_evidence") from None
+                    if item.family == "REFERENCE_IDENTIFICATION":
+                        _review_reference(evidence, question, chosen)
+                    try:
+                        validate_evidence(
+                            Evidence.model_validate(evidence),
+                            answer,
+                            unit,
+                            passages[unit.passage_id],
+                        )
+                    except ReadingError as exc:
+                        raise failure(str(exc), stage="review_response_evidence") from None
+                except DraftFailure as exc:
+                    code = str(exc)
+                    disagrees_on_absence = (
+                        code == "not_given_scope"
+                        and isinstance(key.answer, str)
+                        and key.answer != answer
+                    )
+                    if code not in citation_defects and not disagrees_on_absence:
+                        raise
+                    evidence = key.evidence.model_dump()
                 result.update(answer=answer, evidence=evidence)
         except DraftFailure as exc:
             raise exc.at(ref) from None
@@ -831,16 +887,20 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
 
 
 @traced
-def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
+def repair_scope(
+    defects: list[Defect], slots: list[dict], *, keep_reference_passage=False
+) -> set[str]:
     affected = {defect.entity for defect in defects}
-    # A missing or repeated pronoun cannot be fixed by regenerating a question
-    # bound to that same pronoun. Include only its passage and dependants.
+    # Include the passage and its dependants when the question needs new source text.
     contexts = {d.entity for d in defects if d.code == "reference_context"}
     missing = {d.entity for d in defects if d.code in {"excerpt_not_found", "excerpt_ambiguous"}}
     for passage in slots:
         if any(
-            q["slot"] in contexts
-            or (q["slot"] in missing and q["family"] == "REFERENCE_IDENTIFICATION")
+            not keep_reference_passage
+            and (
+                q["slot"] in contexts
+                or (q["slot"] in missing and q["family"] == "REFERENCE_IDENTIFICATION")
+            )
             for q in passage["questions"]
         ):
             affected.add(passage["slot"])

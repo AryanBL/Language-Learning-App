@@ -50,6 +50,7 @@ def timed_blueprint(base, design):
                 scoring_units_per_passage=count,
                 blocks=row["blocks"],
                 difficulty_quota=row.get("difficulty_quota", []),
+                difficulty_bands=row.get("difficulty_bands", {}),
                 words=dict(zip(("min", "target", "max"), row["words"], strict=True)),
                 paragraphs=dict(zip(("min", "max"), row["paragraphs"], strict=True)),
                 family_max_units_per_passage=families,

@@ -6,7 +6,8 @@ from typing import Literal, Protocol
 from pydantic import Field
 
 from . import draft_contracts_v2 as timed
-from .contracts import Contract, ReviewDimension, Text
+from . import policy_v6
+from .contracts import EXTRACTIVE, Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
 from .draft_contracts import DraftFinding, DraftParagraph, Ref
 
@@ -118,6 +119,7 @@ def packet(details):
     prev = details["previous_draft"]
     passage = prev["passages"][0]
     questions = [q for q in prev["questions"] if q["slot"] in scope]
+    planned = [q for q in slot["questions"] if q["slot"] in scope]
     groups = {g["ref"] for g in slot["groups"] if scope.intersection(g["questions"])}
 
     def refs(value):
@@ -131,8 +133,31 @@ def packet(details):
                 yield from refs(v)
 
     needed = set(refs(questions))
-    # Judgments require a complete absence/contradiction search.
-    full = passage["slot"] in scope or any("judgment" in q for q in questions)
+    if details.get("skill_version") == policy_v6.SKILL and any(
+        q["slot"] in scope and q.get("difficulty") == "A1" for q in slot["questions"]
+    ):
+        needed.update(("a", "b"))
+    # Judgments require a complete absence/contradiction search. Synthesis must
+    # see every paragraph so its two anchors can come from distinct ones, and
+    # repair of a reviewer disagreement needs the full text to recheck the key.
+    full = (
+        passage["slot"] in scope
+        or any("judgment" in q for q in questions)
+        or any(q.get("competency") == "R09" for q in planned)
+        or any(q.get("family") == "REFERENCE_IDENTIFICATION" for q in planned)
+        or any(
+            defect["code"]
+            in {
+                "reference_context",
+                "reference_target",
+                "synthesis_span",
+                "review_disagreement",
+                "duplicate_prompt",
+                "difficulty_mix",
+            }
+            for defect in details.get("defects", ())
+        )
+    )
     part = {
         **passage,
         "groups": [g for g in passage["groups"] if g["ref"] in groups],
@@ -143,12 +168,27 @@ def packet(details):
         "questions": [q for q in slot["questions"] if q["slot"] in scope],
         "groups": [g for g in slot["groups"] if g["ref"] in groups],
     }
-    return {
+    packet = {
         **details,
         "slots": [plan],
         "previous_content": [],
         "previous_draft": {"passages": [part], "questions": questions},
     }
+    if any(q["family"] in EXTRACTIVE for q in plan["questions"]):
+        fixed_questions = [q for q in prev["questions"] if q["slot"] not in scope]
+        fixed_groups = [g for g in passage["groups"] if g["ref"] not in groups]
+        packet["fixed_visible_text"] = list(
+            dict.fromkeys(
+                [
+                    *(q["prompt"] for q in fixed_questions),
+                    *(option["text"] for q in fixed_questions for option in q.get("options", ())),
+                    *(g["instructions"] for g in fixed_groups if g.get("instructions")),
+                    *(header for g in fixed_groups for header in g["headers"]),
+                    *(option["text"] for g in fixed_groups for option in g["options"]),
+                ]
+            )
+        )
+    return packet
 
 
 def combine_review(current, previous, scope):

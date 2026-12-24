@@ -822,7 +822,7 @@ def _write_module_log(run, data, payload):
             draft_verdicts.append(
                 f"  - words `{entry['passage_words']}`"
                 + (
-                    f" outside `{entry['word_range']}`"
+                    f" (required range `{entry['word_range']}`)"
                     if entry.get("word_range")
                     else ""
                 )

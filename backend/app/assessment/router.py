@@ -138,7 +138,7 @@ def assign_reading_stage(
     current = repository.snapshot(db, account.id, attempt)
     if outcome == "waiting_for_content" and current["reading"].state == "ready_to_assign":
         response.status_code = 202
-        response.headers["Retry-After"] = "3" if current["reading"].version == 4 else "15"
+        response.headers["Retry-After"] = "3" if current["reading"].version in (4, 5) else "15"
         current["reading"].waiting_for_content = True
     return current
 
