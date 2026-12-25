@@ -53,7 +53,10 @@ def summarize(rows: list[dict]) -> dict:
     def has_event(category: str, operations: set[str] | None = None) -> bool:
         return any(row_has(row, category, operations) for row in rows)
 
+    pending = [row for row in rows if (row.get("provenance") or {}).get("outcome") == "review_pending"]
     refine_attempts = sum(1 for row in rows if (row.get("provenance") or {}).get("stages", {}).get("refinement"))
+    refinement_rows = [row for row in rows if (row.get("provenance") or {}).get("stages", {}).get("refinement")]
+    refine_success = sum(1 for row in refinement_rows if _accepted(row))
     calls = [
         sum(((row.get("provenance") or {}).get("call_counts") or {}).values())
         for row in accepted
@@ -88,9 +91,9 @@ def summarize(rows: list[dict]) -> dict:
         "educational_rejection_rate": rate(
             sum(row_has(row, "educational") for row in rows), total
         ),
-        "refinement_success_rate": rate(
-            sum(1 for row in accepted if _events(row)), refine_attempts
-        ),
+        "review_pending": len(pending),
+        "review_pending_rate": rate(len(pending), total),
+        "refinement_success_rate": rate(refine_success, refine_attempts),
         "budget_exhaustion_rate": rate(
             sum((row.get("provenance") or {}).get("outcome") in {"budget", "call_budget"} or has_event("budget") for row in rows),
             total,
