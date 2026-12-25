@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from pydantic_settings import SettingsError
 
 from app.assessment.contracts import BANDS
-from app.assessment.reading import inventory
+from app.assessment.reading import diagnostics, inventory
 from app.assessment.reading.bank import ConfiguredContent, generate
 from app.assessment.reading.text import ReadingError
 from app.assessment.text_ai.capabilities import CUSTOM_PROFILES, MODELS, PROVIDER_NAMES
@@ -81,6 +81,7 @@ def main():
     stock.add_argument("blueprint", choices=("screening", *BANDS))
     commands.add_parser("phase-metrics", help="Pilot operation, placement and reservation metrics")
     commands.add_parser("metrics", help="Aggregate real generation traces by route and band")
+    commands.add_parser("diagnostics", help="Aggregate acceptance, failure categories and recovery")
     for command in ("inventory", "replenish"):
         job = commands.add_parser(command)
         job.add_argument("--language", choices=("en",))
@@ -150,6 +151,9 @@ def main():
     with psycopg.connect(settings.dsn, autocommit=True, row_factory=dict_row) as db:
         if args.command == "phase-metrics":
             print(json.dumps(inventory.pilot_metrics(db), default=str, indent=2))
+            return 0
+        if args.command == "diagnostics":
+            print(json.dumps(diagnostics.summarize(diagnostics.rows_from_database(db)), indent=2))
             return 0
         if args.command == "metrics":
             print(json.dumps(inventory.metrics(db), default=str, indent=2))

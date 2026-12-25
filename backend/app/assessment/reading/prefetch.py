@@ -6,10 +6,11 @@ from psycopg.types.json import Jsonb
 
 from app.config import get_settings
 
-from . import bank, policy_v6
+from . import bank
 from .claims import band_claim
 from .compatibility import compatible_pair as compatible_pair
 from .compatibility import find_pair
+from .profiles import WEIGHTED_SKILLS
 
 logger = logging.getLogger(__name__)
 
@@ -98,7 +99,7 @@ def run_one(db, language="en"):
     if (
         not cfg.reading_prefetch_enabled
         or not cfg.reading_diagnostic_v3_enabled
-        or cfg.reading_timed_skill not in ("2.3.0", policy_v6.SKILL)
+        or cfg.reading_timed_skill not in {"2.3.0", *WEIGHTED_SKILLS}
     ):
         return
     with band_claim(db, language, "C2") as locked:

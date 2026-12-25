@@ -212,7 +212,7 @@ class Candidate(Contract):
     candidate_id: Id
     skill_version: str
     contract_id: Literal["reading-module-candidate"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0", "2.6.0"]
     public: PublicModule
     private_answers: list[PrivateAnswer]
     generation: GenerationMetadata
@@ -237,6 +237,12 @@ class ReviewFinding(Contract):
     dimension: ReviewDimension | Literal["difficulty"]
     affected_ids: list[Id]
     reason: Text
+    severity: Literal["critical", "major", "minor"] | None = None
+    evidence_ids: list[Id] = Field(default_factory=list)
+    scope: Literal["passage", "local", "question"] | None = None
+    intended_difficulty: str | None = None
+    estimated_difficulty: str | None = None
+    reading_operation: str | None = None
 
 
 class ReviewedUnit(Contract):
@@ -259,12 +265,20 @@ class ReviewQuality(Contract):
     passages_independent: bool
 
 
+class EvidenceProvenance(Contract):
+    unit_id: Id
+    source: Literal[
+        "reviewer_selected", "reviewer_resolved", "generator_fallback", "unavailable"
+    ]
+
+
 class Review(Contract):
     contract_id: Literal["reading-module-review"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0"]
+    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0", "2.6.0"]
     units: list[ReviewedUnit]
     quality: ReviewQuality
     findings: list[ReviewFinding]
+    evidence_provenance: list[EvidenceProvenance] = Field(default_factory=list)
 
 
 class Answered(Contract):

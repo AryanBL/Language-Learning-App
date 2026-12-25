@@ -11,7 +11,8 @@ from psycopg.rows import dict_row
 
 from app.assessment.contracts import BANDS
 
-from . import bank, inventory, policy_v6, prefetch
+from . import bank, inventory, prefetch
+from .profiles import WEIGHTED_SKILLS
 
 logger = logging.getLogger(__name__)
 
@@ -51,9 +52,10 @@ def serve(settings):
                 logger.warning("Reading prefetch cycle failed")
             stop.wait(interval)
 
-    phased = settings.reading_diagnostic_v3_enabled and settings.reading_timed_skill in (
-        "2.3.0", policy_v6.SKILL
-    )
+    phased = settings.reading_diagnostic_v3_enabled and settings.reading_timed_skill in {
+        "2.3.0",
+        *WEIGHTED_SKILLS,
+    }
     background = None
     if phased and settings.reading_prefetch_enabled:
         background = Thread(target=prefetch_loop, name="reading-prefetch")

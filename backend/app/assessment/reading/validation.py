@@ -19,6 +19,7 @@ from app.assessment.reading.contracts import (
     Span,
     TrueFalseNotGiven,
 )
+from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.skill import (
     ADAPTIVE_SKILLS,
     COMPATIBLE,
@@ -212,7 +213,7 @@ def validate_public(
                 raise ReadingError("language_mismatch") from None
             units = [u for u in public.scoring_units if u.passage_id == passage.id]
             require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
-            if ctx.skill_version == policy_v6.SKILL:
+            if is_weighted(ctx.skill_version):
                 require(
                     all(u.difficulty == spec.difficulty_bands.get(u.competency) for u in units)
                     and Counter(u.difficulty for u in units) == policy_v6.QUOTAS[bp.id],
@@ -419,7 +420,7 @@ def validate_candidate(
     for unit in public.scoring_units:
         key = keys[unit.id]
         with validation_entity(unit.id):
-            if ctx.skill_version == policy_v6.SKILL and unit.difficulty == "A1":
+            if is_weighted(ctx.skill_version) and unit.difficulty == "A1":
                 opening = {p.id for p in passages[unit.passage_id].paragraphs[:2]}
                 require(
                     bool(key.evidence.anchors)
@@ -520,6 +521,8 @@ def validate_candidate(
 
 @traced
 def validate_review(candidate: Candidate, review: Review, *, warnings: list[str] | None = None):
+    if candidate.skill_version == "2.6.0":
+        return _validate_review_severity(candidate, review, warnings=warnings)
     if candidate.skill_version in ADAPTIVE_SKILLS:
         require(review.contract_version == candidate.skill_version, "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -579,3 +582,103 @@ def validate_review(candidate: Candidate, review: Review, *, warnings: list[str]
             if not quality.pop(field):
                 warnings.append("review_quality_" + field)
     require(all(quality.values()), "review_quality")
+
+
+
+def _validate_review_severity(candidate: Candidate, review: Review, *, warnings: list[str] | None):
+    """Acceptance for the severity contract. Minor findings are advisory."""
+    from .decisions import difficulty_verdict_issue, review_contract_issues
+
+    require(review.contract_version == candidate.skill_version, "contract_version")
+    keys = {k.unit_id: k for k in candidate.private_answers}
+    passages = {p.id: p for p in candidate.public.passages}
+    units = {u.id: u for u in candidate.public.scoring_units}
+    require(
+        len(review.units) == len(keys) and {r.unit_id for r in review.units} == keys.keys(),
+        "review_coverage",
+    )
+    source: dict[str, str] = {}
+    for item in review.evidence_provenance:
+        unit_id = item.unit_id if hasattr(item, "unit_id") else item["unit_id"]
+        origin = item.source if hasattr(item, "source") else item["source"]
+        require(unit_id in keys, "review_provenance_unit")
+        require(unit_id not in source, "review_provenance_duplicate")
+        require(
+            origin in {"reviewer_selected", "reviewer_resolved"},
+            "review_unverified_evidence",
+        )
+        source[unit_id] = origin
+    for result in review.units:
+        with validation_entity(result.unit_id):
+            require(not result.ambiguous, "review_ambiguous")
+            require(not result.unanswerable, "review_unanswerable")
+            require(not result.external_knowledge, "review_external_knowledge")
+            unit = units[result.unit_id]
+            require(result.answer is not None, "review_missing_answer")
+            require(result.evidence is not None, "review_missing_evidence")
+            require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
+            rules = keys[result.unit_id].normalization
+            if rules is not None:
+                require(
+                    any(
+                        contains_extract(
+                            normalization(span.text, rules), normalization(result.answer, rules)
+                        )
+                        for span in result.evidence.anchors
+                    ),
+                    "review_extract_evidence",
+                )
+            require(
+                result.unit_id in source,
+                "review_unverified_evidence",
+            )
+    quality = review.quality.model_dump()
+    if warnings is not None:
+        for field in (
+            "cefr_plausible",
+            "competency_fit",
+            "topic_and_genre_fit",
+            "distractors_plausible",
+        ):
+            if not quality.pop(field):
+                warnings.append("review_quality_" + field)
+    require(all(quality.values()), "review_quality")
+    records = [finding.model_dump() for finding in review.findings]
+    issues = review_contract_issues(
+        [
+            {
+                **record,
+                "affected_ids": record.get("affected_ids"),
+            }
+            for record in records
+        ]
+    )
+    require(not issues, issues[0] if issues else "review_contract")
+    entities = {
+        *(p.id for p in candidate.public.passages),
+        *(u.id for u in candidate.public.scoring_units),
+        *(g.id for g in candidate.public.groups),
+        *(p.id for passage in candidate.public.passages for p in passage.paragraphs),
+    }
+    for finding in review.findings:
+        require(finding.severity is not None, "review_contract")
+        require(
+            bool(finding.affected_ids)
+            and all(unit_id in entities for unit_id in finding.affected_ids),
+            "finding_target",
+        )
+        require(
+            len(set(finding.evidence_ids)) == len(finding.evidence_ids),
+            "finding_evidence",
+        )
+        if finding.dimension == "difficulty" and finding.severity != "minor":
+            require(
+                difficulty_verdict_issue(False, [finding.model_dump()]) is None,
+                "unsubstantiated_difficulty",
+            )
+        if finding.severity == "minor":
+            if warnings is not None:
+                warnings.append("review_" + finding.dimension)
+            continue
+        raise ReadingError("review_" + finding.dimension)

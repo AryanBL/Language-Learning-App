@@ -32,6 +32,8 @@ from app.assessment.reading.skill import (
     ReadingSkillContext,
 )
 from app.assessment.reading.text import ReadingError, normalization, word_count
+from app.assessment.reading.sentences import Sentence, sentence_index
+from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
@@ -88,7 +90,7 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
             questions = slot["questions"]
             difficulties = (
                 [spec.difficulty_bands[q["competency"]] for q in questions]
-                if ctx.skill_version == policy_v6.SKILL
+                if is_weighted(ctx.skill_version)
                 else labels(slot["band"], questions)
             )
             for question, difficulty in zip(questions, difficulties, strict=True):
@@ -148,6 +150,7 @@ class PassageRefs:
     paragraphs: dict[str, dict]
     groups: dict[str, dict] = field(default_factory=dict)
     headings: dict[str, dict[str, dict]] = field(default_factory=dict)
+    sentences: dict[str, Sentence] = field(default_factory=dict)
     timed: bool = False
 
     def span(self, excerpt: Excerpt, span_id: str) -> dict:
@@ -342,6 +345,7 @@ def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False):
     )
     v3 = isinstance(draft, timed.PassageDraft)
     refs = PassageRefs(passage, paragraphs, timed=v3)
+    refs.sentences = sentence_index({label: row["text"] for label, row in paragraphs.items()})
     groups = indexed(draft.groups if v3 else draft.heading_groups, "ref")
     if v3 and groups.keys() != {g["ref"] for g in slot["groups"]}:
         raise failure("group_coverage")
@@ -425,7 +429,14 @@ def _evidence(draft: TextEvidence | AbsenceEvidence, passage, namespace, label, 
             "support_absent": draft.support_absent,
             "contradiction_absent": draft.contradiction_absent,
         }
-    quotes = [part for anchor in draft.anchors for part in _citation_parts(anchor, passage)]
+    anchors = list(draft.anchors)
+    for sentence_id in getattr(draft, "sentence_ids", ()):
+        try:
+            sentence = passage.sentences[sentence_id]
+        except KeyError:
+            raise failure("invalid_reference", stage="reference_resolution") from None
+        anchors.append(Excerpt(paragraph=sentence.paragraph, text=sentence.text))
+    quotes = [part for anchor in anchors for part in _citation_parts(anchor, passage)]
     return _positive(
         [
             dict(expression)
@@ -761,12 +772,37 @@ def _review_reference(evidence, question, answer):
     targets[0]["id"] = answer["id"]
 
 
+def _finding_record(finding, entities):
+    data = finding.model_dump()
+    record = {
+        "dimension": finding.dimension,
+        "reason": finding.reason,
+        "affected_ids": [lookup(entities, ref) for ref in finding.affected],
+    }
+    for name in (
+        "severity", "scope", "intended_difficulty", "estimated_difficulty",
+        "reading_operation",
+    ):
+        if data.get(name) is not None:
+            record[name] = data[name]
+    if data.get("evidence"):
+        record["evidence_ids"] = [entities.get(ref, ref) for ref in data["evidence"]]
+    return record
+
+
 @traced
-def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
+def assemble_review(
+    draft: ReviewDraft,
+    assembly: Assembly,
+    *,
+    strict_evidence: bool = False,
+    evidence_provenance: dict[str, str] | None = None,
+) -> Review:
     by_slot = indexed(draft.units, "question")
     if by_slot.keys() != assembly.questions.keys():
         raise failure("review_coverage")
     reviewed = []
+    provenance = evidence_provenance if evidence_provenance is not None else {}
     units = {unit.id: unit for unit in assembly.candidate.public.scoring_units}
     passages = {passage.id: passage for passage in assembly.candidate.public.passages}
     for ref, question in assembly.questions.items():
@@ -828,10 +864,13 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
                     "duplicate_span",
                 }
                 try:
-                    evidence = _evidence(
+                    evidence_draft = (
                         item.judgment.evidence
                         if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
-                        else item.evidence,
+                        else item.evidence
+                    )
+                    evidence = _evidence(
+                        evidence_draft,
                         question.passage,
                         assembly.candidate.candidate_id,
                         "review:" + ref,
@@ -861,7 +900,18 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
                     )
                     if code not in citation_defects and not disagrees_on_absence:
                         raise
+                    if strict_evidence:
+                        raise DraftFailure(
+                            Defect("review_response_evidence", code)
+                        ) from None
                     evidence = key.evidence.model_dump()
+                    provenance[question.public["id"]] = "generator_fallback"
+                else:
+                    provenance[question.public["id"]] = (
+                        "reviewer_resolved"
+                        if getattr(evidence_draft, "sentence_ids", ())
+                        else "reviewer_selected"
+                    )
                 result.update(answer=answer, evidence=evidence)
         except DraftFailure as exc:
             raise exc.at(ref) from None
@@ -874,13 +924,10 @@ def assemble_review(draft: ReviewDraft, assembly: Assembly) -> Review:
             "contract_version": assembly.candidate.contract_version,
             "units": reviewed,
             "quality": draft.quality.model_dump(),
-            "findings": [
-                {
-                    "dimension": finding.dimension,
-                    "reason": finding.reason,
-                    "affected_ids": [lookup(entities, ref) for ref in finding.affected],
-                }
-                for finding in draft.findings
+            "findings": [_finding_record(finding, entities) for finding in draft.findings],
+            "evidence_provenance": [
+                {"unit_id": unit_id, "source": source}
+                for unit_id, source in provenance.items()
             ],
         }
     )

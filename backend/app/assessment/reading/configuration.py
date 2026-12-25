@@ -18,6 +18,7 @@ from app.assessment.reading.contracts import (
     PrivateAnswer,
     PublicModule,
 )
+from app.assessment.reading.profiles import WEIGHTED_SKILLS, is_weighted
 from app.assessment.reading.skill import Blueprint, SkillSources, load_blueprint_contexts
 from app.config import get_settings
 from app.footprints import traced
@@ -75,11 +76,12 @@ OUTPUT_CONTRACTS["2.3.0"] = OUTPUT_CONTRACTS["2.2.0"] = OUTPUT_CONTRACTS["2.0.0"
     PublicModule, TypeAdapter(list[PrivateAnswer])
 )
 OUTPUT_CONTRACTS[policy_v6.SKILL] = OUTPUT_CONTRACTS["2.3.0"]
+OUTPUT_CONTRACTS["2.6.0"] = OUTPUT_CONTRACTS["2.3.0"]
 
 
 @traced
 def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
-    timed = skill_version in ("2.0.0", "2.1.0", "2.2.0", "2.3.0", policy_v6.SKILL) or (
+    timed = skill_version in ("2.0.0", "2.1.0", "2.2.0", "2.3.0", *WEIGHTED_SKILLS) or (
         skill_version is None and get_settings().reading_diagnostic_v3_enabled
     )
     version = "2.0.0" if timed else BLUEPRINT_VERSION
@@ -87,7 +89,7 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
         skill_version = get_settings().reading_timed_skill
     adaptive = skill_version == "2.2.0"
     phased = skill_version == "2.3.0"
-    weighted = skill_version == policy_v6.SKILL
+    weighted = is_weighted(skill_version)
     ids = policy_v6.BLUEPRINTS if weighted else policy_v5.BANDS if phased else BLUEPRINT_IDS
     engine = (
         policy_v6 if weighted else policy_v5 if phased else policy_v4 if adaptive else policy_v3
@@ -125,7 +127,7 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
         blueprint_hashes={key: manifest[f"blueprints/{key}.yaml"] for key in ids},
         competency_version=blueprints[ids[0]].definition.competency_version,
         competency_hash=manifest["references/competencies.yaml"],
-        output_contract_version=policy_v6.SKILL
+        output_contract_version=skill_version
         if weighted
         else "2.3.0"
         if phased
@@ -150,7 +152,8 @@ def resolve(snapshot, language, rubric) -> Runtime:
             ids = policy_v6.BLUEPRINTS
             text.require(
                 config.phase_settings is None
-                and config.skill_version == config.output_contract_version == policy_v6.SKILL
+                and config.skill_version == config.output_contract_version
+                and config.skill_version in WEIGHTED_SKILLS
                 and config.routing_policy == policy_v6.VERSION
                 and config.scoring_policy == policy_v6.SCORING_VERSION
                 and config.timing_policy == policy_v6.TIMING

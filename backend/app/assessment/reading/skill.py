@@ -18,13 +18,15 @@ from app.assessment.contracts import BANDS, Band, Contract, Language
 from app.assessment.reading import policy_v6
 from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveFamily, Family
 from app.assessment.reading.text import ReadingError, require
+from app.assessment.reading.profiles import WEIGHTED_SKILLS
 from app.footprints import traced
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 LEGACY_SKILL = "1.0.0"
-ADAPTIVE_SKILLS = ("2.2.0", "2.3.0", policy_v6.SKILL)
+
+ADAPTIVE_SKILLS = ("2.2.0", "2.3.0", *sorted(WEIGHTED_SKILLS))
 FLEXIBLE_SKILLS = ("2.1.0", *ADAPTIVE_SKILLS)
-SCOPED_SKILLS = ("2.3.0", policy_v6.SKILL)
+SCOPED_SKILLS = ("2.3.0", *sorted(WEIGHTED_SKILLS))
 DRAFT_EXAMPLES = {op: f"examples/drafts/{op}.json" for op in ("generate", "review", "refine")}
 OPERATIONS = {
     "generate": "instructions/generate-module.md",
@@ -438,7 +440,7 @@ def load_reading_skill(
         selected = skill_version or "2.0.0"
         if selected == "2.3.0":
             require(blueprint_id in ("B2", "C1", "C2", "A2"), "blueprint")
-        if selected == policy_v6.SKILL:
+        if selected in WEIGHTED_SKILLS:
             require(blueprint_id in policy_v6.BLUEPRINTS, "blueprint")
         prefix = f"versions/{selected}/"
         design = "versions/2.0.0/design.yaml"
@@ -455,7 +457,7 @@ def load_reading_skill(
             else:
                 definition["passage_count"] = definition["passage_specs"][0]["count"] = 1
         rows = parse(read(design))[blueprint_id]
-        if selected == policy_v6.SKILL:
+        if selected in WEIGHTED_SKILLS:
             spec = definition["passage_specs"][0]
             spec["allowed_competencies"] = list(rows[0]["difficulty_bands"])
             spec["complexity"] = (
@@ -472,7 +474,7 @@ def load_reading_skill(
                 tuple(quota) == QUOTAS[blueprint_id] and sum(quota) == bp.scoring_unit_count,
                 "difficulty_mix",
             )
-        if selected == policy_v6.SKILL:
+        if selected in WEIGHTED_SKILLS:
             allocation = select_allocations(bp)[0]
             bands = bp.specs[0].difficulty_bands
             require(
@@ -512,7 +514,7 @@ def load_reading_skill(
             )
             levels = prefix + "levels.yaml"
             descriptors = parse(read(levels))
-            bands = BANDS if selected == policy_v6.SKILL else tuple(s.band for s in bp.specs)
+            bands = BANDS if selected in WEIGHTED_SKILLS else tuple(s.band for s in bp.specs)
             for band in dict.fromkeys(bands):
                 parts.append(Fragment("instruction", (levels,), f"{band}: {descriptors[band]}"))
             families = prefix + "families.yaml"

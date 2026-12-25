@@ -1,0 +1,130 @@
+"""Deterministic review acceptance and refinement decisions."""
+
+from dataclasses import dataclass, field
+from typing import Iterable
+
+
+@dataclass(frozen=True)
+class FindingRef:
+    code: str
+    target: str | None = None
+    severity: str | None = None
+
+    @property
+    def blocking(self) -> bool:
+        return self.severity in {"critical", "major"}
+
+
+def blocking_findings(findings: Iterable[FindingRef]) -> list[FindingRef]:
+    return [finding for finding in findings if finding.blocking]
+
+
+def warnings(findings: Iterable[FindingRef]) -> list[str]:
+    return [finding.code for finding in findings if finding.severity == "minor"]
+
+
+def review_contract_issues(findings: Iterable[dict]) -> list[str]:
+    """Things that make a review unusable, rather than educationally negative.
+
+    This is deliberately mechanical. The reviewer may be strict; it may not omit
+    the explanation needed to act on a blocking verdict.
+    """
+    issues = []
+    for finding in findings:
+        severity = finding.get("severity")
+        if severity not in {"critical", "major", "minor"}:
+            issues.append("finding_severity")
+        if not finding.get("affected_ids") and not finding.get("affected"):
+            issues.append("finding_target")
+        if finding.get("dimension") == "difficulty":
+            required = (
+                "scope",
+                "intended_difficulty",
+                "estimated_difficulty",
+                "reading_operation",
+            )
+            if any(not finding.get(name) for name in required):
+                issues.append("difficulty_actionability")
+        if severity in {"critical", "major", "minor"} and not str(
+            finding.get("reason", "")
+        ).strip():
+            issues.append("finding_reason")
+    return list(dict.fromkeys(issues))
+
+
+def difficulty_verdict_issue(difficulty_fit: bool | None, findings: Iterable[dict]) -> str | None:
+    """A negative boolean without a structured difficulty finding is unusable.
+
+    Older contracts expose only this boolean. Treat the contradiction as a review
+    contract failure so the reviewer can explain itself; never turn it directly
+    into an educational rejection.
+    """
+    if difficulty_fit is not False:
+        return None
+    for finding in findings:
+        if finding.get("dimension") != "difficulty":
+            continue
+        severity = finding.get("severity")
+        if severity == "minor":
+            continue
+        if severity is not None and severity not in {"critical", "major"}:
+            continue
+        if not str(finding.get("reason", "")).strip():
+            continue
+        if not (finding.get("affected") or finding.get("affected_ids")):
+            continue
+        if severity is not None and any(
+            not finding.get(name)
+            for name in (
+                "scope",
+                "intended_difficulty",
+                "estimated_difficulty",
+                "reading_operation",
+            )
+        ):
+            continue
+        return None
+    return "unsubstantiated_difficulty"
+
+
+def requires_independent_evidence(provenance: dict[str, str], unit_id: str) -> bool:
+    return provenance.get(unit_id) not in {"reviewer_selected", "reviewer_resolved"}
+
+
+def acceptance(findings: Iterable[FindingRef], *, evidence_sources: dict[str, str] | None = None) -> dict:
+    items = list(findings)
+    blocking = blocking_findings(items)
+    warnings_ = warnings(items)
+    result = {
+        "accepted": not blocking,
+        "blocking": [finding.code for finding in blocking],
+        "warnings": warnings_,
+    }
+    if evidence_sources and any(
+        source not in {"reviewer_selected", "reviewer_resolved"}
+        for source in evidence_sources.values()
+    ):
+        result["accepted"] = False
+        result["blocking"].append("unverified_evidence")
+    return result
+
+
+@dataclass
+class ProgressTracker:
+    """Stop repeating the same wording-only repair."""
+
+    repeat_before_regenerate: int = 2
+    seen: dict[tuple, int] = field(default_factory=dict)
+
+    def observe(self, signature: tuple) -> bool:
+        """Return True when refinement should regenerate instead of edit again."""
+        self.seen[signature] = self.seen.get(signature, 0) + 1
+        return self.seen[signature] > self.repeat_before_regenerate
+
+    def reset(self, targets: Iterable[str] = ()) -> None:
+        keep = set(targets)
+        self.seen = {
+            key: count
+            for key, count in self.seen.items()
+            if keep.intersection(str(part) for part in key)
+        }

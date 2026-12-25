@@ -6,6 +6,7 @@ from typing import Any
 
 from app.assessment.reading.contracts import Candidate, ReviewQuality
 from app.assessment.reading.draft_contracts import GenerationDraft
+from app.assessment.reading.profiles import is_modern, is_weighted
 from app.assessment.reading.skill import (
     SCOPED_SKILLS,
     Allocation,
@@ -50,18 +51,20 @@ def _span(passage, paragraph, fragment, name):
 
 
 def _unit(passage, index, family, competency, spec, language, group):
-    paragraph = passage["paragraphs"][index]
+    paragraphs = passage["paragraphs"]
+    para_idx = index % len(paragraphs)
+    paragraph = paragraphs[para_idx]
     stem = "cupboard"
-    fragment = f"{stem}-{index + 1}"
-    unit_id = paragraph["id"] + "-unit"
-    prompt = f"What detail is given in paragraph {index + 1}?"
+    fragment = f"{stem}-{para_idx + 1}"
+    unit_id = f"{paragraph['id']}-unit-{index}"
+    prompt = f"What detail is given in paragraph {para_idx + 1}?"
     extract = _span(passage, paragraph, fragment, unit_id + "-extract")
     anchors = [extract]
     normalization = None
     if family in ("SENTENCE_COMPLETION", "SHORT_ANSWER"):
         answer = [fragment]
         normalization = {"ignore_case": True, "surrounding_punctuation": ""}
-        response = {"max_words": spec.extractive_max_words[family]}
+        response = {"max_words": spec.extractive_max_words.get(family, 40)}
         if family == "SENTENCE_COMPLETION":
             prompt += " Write ___ to complete the note."
     elif family == "TRUE_FALSE_NOT_GIVEN":
@@ -85,7 +88,7 @@ def _unit(passage, index, family, competency, spec, language, group):
             ],
         }
     elif family == "MATCHING_HEADINGS":
-        answer = group["options"][index]["id"]
+        answer = group["options"][index % len(group["options"])]["id"]
         response = {"group_id": group["id"], "paragraph_id": paragraph["id"]}
     else:
         answer = "first"
@@ -97,7 +100,7 @@ def _unit(passage, index, family, competency, spec, language, group):
             ]
         }
     if competency == "R09":
-        other = passage["paragraphs"][(index + 2) % 4]
+        other = paragraphs[(index + 2) % len(paragraphs)]
         anchors.append(_span(passage, other, "label", unit_id + "-far"))
     unit = {
         "id": unit_id,
@@ -382,7 +385,7 @@ def timed_draft(data):
         refs = ascii_lowercase[:count]
         prefix = f"site-{rng.randrange(10**8)}"
         positions = [i % count for i in range(len(slot["questions"]))]
-        if data.get("skill_version") == policy_v6.SKILL:
+        if is_weighted(data.get("skill_version")):
             for i, question in enumerate(slot["questions"]):
                 if question["difficulty"] == "A1":
                     positions[i] = 0
@@ -499,7 +502,8 @@ class ReadingFixture:
                 raise ProviderError("configuration", "fixture")
             review = blind_draft(self.draft)
             if data.get("skill_version") in SCOPED_SKILLS:
-                review["difficulty_fit"] = True
+                if not is_modern(data.get("skill_version")):
+                    review["difficulty_fit"] = True
                 if data.get("solve_scope"):
                     review["units"] = [
                         u for u in review["units"] if u["question"] in data["solve_scope"]

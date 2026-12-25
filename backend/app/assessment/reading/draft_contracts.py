@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from app.assessment.contracts import Contract
 from app.assessment.reading.contracts import Normalization, ReviewDimension, ReviewQuality, Text
@@ -19,8 +19,15 @@ class Excerpt(Contract):
 
 
 class TextEvidence(Contract):
-    kind: Literal["text"]
-    anchors: Annotated[list[Excerpt], Field(min_length=1)]
+    kind: Literal["text"] = "text"
+    anchors: list[Excerpt] = Field(default_factory=list)
+    sentence_ids: list[Ref] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def has_support(self):
+        if not self.anchors and not self.sentence_ids:
+            raise ValueError("evidence needs anchors or sentence_ids")
+        return self
 
 
 class AbsenceEvidence(Contract):

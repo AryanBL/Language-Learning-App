@@ -418,6 +418,7 @@ def test_front_matter_and_references():
         BUNDLE / "versions/2.2.0/SKILL.md",
         BUNDLE / "versions/2.3.0/SKILL.md",
         BUNDLE / "versions/2.5.0/SKILL.md",
+        BUNDLE / "versions/2.6.0/SKILL.md",
     }
     start, front_matter, body = read("SKILL.md").split("---", 2)
     assert not start and body.strip()

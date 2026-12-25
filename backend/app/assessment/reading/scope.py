@@ -7,6 +7,7 @@ from pydantic import Field
 
 from . import draft_contracts_v2 as timed
 from . import policy_v6
+from .profiles import is_weighted
 from .contracts import EXTRACTIVE, Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
 from .draft_contracts import DraftFinding, DraftParagraph, Ref
@@ -133,7 +134,7 @@ def packet(details):
                 yield from refs(v)
 
     needed = set(refs(questions))
-    if details.get("skill_version") == policy_v6.SKILL and any(
+    if is_weighted(details.get("skill_version")) and any(
         q["slot"] in scope and q.get("difficulty") == "A1" for q in slot["questions"]
     ):
         needed.update(("a", "b"))

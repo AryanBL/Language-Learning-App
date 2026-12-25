@@ -1,6 +1,7 @@
 """Bounded reading diagnostics with no untrusted names, values, or text."""
 
 from dataclasses import asdict, dataclass, replace
+from enum import StrEnum
 from typing import Any
 
 from pydantic import ValidationError
@@ -8,6 +9,78 @@ from pydantic import ValidationError
 from app.assessment.reading.text import ReadingError
 
 MAX_DEFECTS = 8
+
+
+class FailureCategory(StrEnum):
+    EXECUTION = "execution"
+    CONTRACT = "contract"
+    STRUCTURAL = "structural"
+    EDUCATIONAL = "educational"
+    WARNING = "warning"
+    BUDGET = "budget"
+
+
+class Severity(StrEnum):
+    CRITICAL = "critical"
+    MAJOR = "major"
+    MINOR = "minor"
+
+
+EXECUTION_CODES = frozenset({
+    "timeout", "rate_limit", "connection", "provider_error", "circuit_open",
+    "module_deadline", "quota_exhausted", "promotion_quota_exhausted",
+})
+CONTRACT_CODES = frozenset({
+    "invalid_json", "schema_validation", "canonical_schema", "contract_version",
+    "invalid_reference", "duplicate_reference", "review_coverage",
+    "review_missing_evidence", "review_response_evidence", "review_contract",
+    "review_provenance_unit", "review_provenance_duplicate",
+    "review_unverified_evidence", "review_missing_answer",
+    "review_word_limit", "review_extract_evidence",
+    "finding_severity", "finding_target", "finding_reason", "finding_evidence",
+    "difficulty_actionability", "unsubstantiated_difficulty",
+})
+STRUCTURAL_CODES = frozenset({
+    "passage_length", "allocation", "passage_count", "scoring_unit_count",
+    "duplicate_id", "duplicate_prompt", "duplicate_option", "answer_length",
+    "paragraph_count", "synthesis_span", "reference_target", "reference_span",
+    "missing_evidence", "invalid_span", "duplicate_span", "table_shape",
+})
+
+
+def categorize(stage: str, code: str) -> FailureCategory:
+    """Classify by the operation that failed, never by free-form model text."""
+    if code in EXECUTION_CODES or stage == "provider_transport":
+        return FailureCategory.EXECUTION
+    if code in CONTRACT_CODES or stage in {
+        "draft_schema",
+        "json_decoding",
+        "canonical_schema",
+        "review_assembly",
+        "review_contract",
+        "review_response_evidence",
+    }:
+        return FailureCategory.CONTRACT
+    if code.startswith("review_") or code in {
+        "review_ambiguous",
+        "review_unanswerable",
+        "review_external_knowledge",
+        "review_disagreement",
+        "review_clarity",
+        "review_competency",
+        "review_leakage",
+        "review_quality",
+    }:
+        return FailureCategory.EDUCATIONAL
+    if code in STRUCTURAL_CODES or stage in {
+        "passage_length_check",
+        "educational_validation",
+        "reference_resolution",
+    }:
+        return FailureCategory.STRUCTURAL
+    if code in {"call_budget", "budget_exhausted"}:
+        return FailureCategory.BUDGET
+    return FailureCategory.STRUCTURAL
 
 GUIDANCE = {
     "reference_context": (
@@ -63,12 +136,22 @@ class Defect:
     entity: str | None = None
     path: tuple[str | int, ...] = ()
     observed: str | None = None
+    category: FailureCategory | None = None
+    severity: Severity | None = None
+
+    def classified(self) -> "Defect":
+        category = self.category or categorize(self.stage, self.code)
+        return replace(self, category=category)
 
     def record(self) -> dict[str, Any]:
-        return {
-            **asdict(self),
-            "expected": GUIDANCE.get(self.code, "Conform to the supplied contract and blueprint."),
-        }
+        item = asdict(self)
+        item["category"] = (self.category or categorize(self.stage, self.code)).value
+        if self.severity is not None:
+            item["severity"] = self.severity.value
+        item["expected"] = GUIDANCE.get(
+            self.code, "Conform to the supplied contract and blueprint."
+        )
+        return item
 
 
 class DraftFailure(ReadingError):

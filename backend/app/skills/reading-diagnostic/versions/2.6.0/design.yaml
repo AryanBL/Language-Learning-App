@@ -1,0 +1,10 @@
+B2:
+  - words: [600, 675, 750]
+    paragraphs: [7, 9]
+    blocks: ["short:02,02", "vocab:03", "ref:06", "choice:01", "endings:04,08,05", "choice:07,09"]
+    difficulty_bands: {R02: A1, R03: A2, R06: A2, R01: B1, R04: B1, R08: B2, R07: C1, R09: C2, R05: C2}
+C1:
+  - words: [600, 675, 750]
+    paragraphs: [7, 9]
+    blocks: ["short:02,02", "ref:06", "choice:01", "endings:08,05", "features:07,04", "choice:09", "vocab:03"]
+    difficulty_bands: {R02: A1, R06: A2, R01: B1, R08: B2, R05: B2, R07: C1, R04: C1, R09: C2, R03: C2}

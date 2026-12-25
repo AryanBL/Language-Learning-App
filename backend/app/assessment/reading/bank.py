@@ -16,6 +16,15 @@ from pydantic import ValidationError
 
 from app.assessment import llm_log
 from app.assessment.reading import configuration, reliability
+from app.assessment.reading import draft_contracts_v3 as reviewed
+from app.assessment.reading.decisions import (
+    ProgressTracker,
+    difficulty_verdict_issue,
+    review_contract_issues,
+)
+from app.assessment.reading.profiles import for_skill, is_modern, is_weighted, recovery_for
+from app.assessment.reading.defects import FailureCategory, Severity
+from app.assessment.reading.sentences import annotated_passage, sentence_index
 from app.assessment.reading.assembly import (
     Assembly,
     assemble,
@@ -214,9 +223,38 @@ def _slot_schema(
     segment=None,
     word_pattern=True,
     flat_bank=False,
+    sentence_evidence=False,
 ):
     """Require one object per allocated slot, including an independent UNSOLVED path."""
     schema = deepcopy(schema)
+    if not sentence_evidence:
+        # Keep the legacy wire contract byte-for-byte: sentence references were
+        # introduced with skill 2.6.0 and old providers must not be asked for them.
+        def strip_sentences(node):
+            if isinstance(node, dict):
+                properties = node.get("properties")
+                if isinstance(properties, dict) and "sentence_ids" in properties:
+                    properties.pop("sentence_ids")
+                    if isinstance(node.get("required"), list):
+                        node["required"] = [r for r in node["required"] if r != "sentence_ids"]
+                    # TextEvidence became permissive in 2.6.0 so providers may
+                    # cite sentence IDs. Restore the historical wire contract
+                    # for every older skill version.
+                    if "kind" in properties and "anchors" in properties:
+                        properties["kind"].pop("default", None)
+                        properties["anchors"].pop("default", None)
+                        properties["anchors"]["minItems"] = 1
+                        required = list(node.get("required", ()))
+                        for name in ("kind", "anchors"):
+                            if name not in required:
+                                required.append(name)
+                        node["required"] = required
+                for value in node.values():
+                    strip_sentences(value)
+            elif isinstance(node, list):
+                for value in node:
+                    strip_sentences(value)
+        strip_sentences(schema)
     definitions = schema["$defs"]
     if segment in ("passage", "length_repair"):
         passage = passages[0]
@@ -861,9 +899,10 @@ def _repair_review_evidence(container):
         if anchors is None and {"paragraph", "text"} <= evidence.keys():
             anchors = [{"paragraph": evidence["paragraph"], "text": evidence["text"]}]
         for key in list(evidence):
-            if key not in {"kind", "anchors"}:
+            if key not in {"kind", "anchors", "sentence_ids"}:
                 evidence.pop(key)
-        evidence["anchors"] = _clean_excerpts(anchors)
+        if anchors is not None:
+            evidence["anchors"] = _clean_excerpts(anchors)
     elif kind == "not_given":
         for key in list(evidence):
             if key not in {"searched", "support_absent", "contradiction_absent", "nearby"}:
@@ -981,7 +1020,11 @@ def _repair_draft(raw, public=None):
             for finding in findings:
                 if isinstance(finding, dict):
                     for key in list(finding):
-                        if key not in {"dimension", "affected", "reason"}:
+                        if key not in {
+                            "dimension", "affected", "reason", "severity", "evidence",
+                            "scope", "intended_difficulty", "estimated_difficulty",
+                            "reading_operation",
+                        }:
                             finding.pop(key)
         by_slot = {q["slot"]: q for q in public["questions"]}
         allowed = {"family", "question", "answer", "evidence", "judgment", "reason"}
@@ -1246,8 +1289,21 @@ def _english_slot_guidance(questions, *, frozen=False):
 
 
 def _passage_fact_plan(questions):
+    """Describe assessment opportunities, never draft the questions themselves.
+
+    This is deterministic guidance derived from the allocation and is appended to
+    the one passage-planning/writing call. It deliberately avoids prescribing a
+    fact for each slot: repeated model-selected facts made the prose formulaic.
+    """
     families = {q["family"] for q in questions}
-    facts = []
+    competencies = {q.get("competency") for q in questions}
+    facts = [
+        "Make the content worth reading on its own: a specific situation, "
+        "a clear line of thought and naturally connected paragraphs.",
+        "Provide accessible explicit statements as well as material that requires "
+        "inference or synthesis, so the passage can support the allocated range "
+        "of reading operations without becoming a list of facts.",
+    ]
     if "REFERENCE_IDENTIFICATION" in families:
         facts.append(
             "Start one paragraph with a concrete noun phrase of up to four words as subject. "
@@ -1271,6 +1327,14 @@ def _passage_fact_plan(questions):
         facts.append("Place two concrete clues in separate sentences for an implied conclusion.")
     if families.intersection({"TABLE_COMPLETION", "FLOWCHART_COMPLETION"}):
         facts.append("Include comparable attributes or a sequence of clearly ordered steps.")
+    if "VOCABULARY_IN_CONTEXT" in families:
+        facts.append("Use a few precise words whose meaning is recoverable from nearby context, not a glossary.")
+    if "R05" in competencies:
+        facts.append("Signal a shift, contrast or qualification so the organization of the argument is recoverable.")
+    if "R08" in competencies:
+        facts.append("Give the writer a viewpoint with enough development that the writer's stance can be distinguished from a quoted view.")
+    if "R09" in competencies:
+        facts.append("Place related but separately stated information in more than one paragraph so synthesis is genuinely required.")
     return facts
 
 
@@ -1320,6 +1384,12 @@ def _segment_prompt(segment, data):
             eligible = _unique_reference_occurrences(data["frozen_passages"][0]["paragraphs"])
             if eligible:
                 instructions += "\nFor reference questions: " + _reference_target_guidance(eligible)
+        if is_modern(data.get("skill_version")):
+            instructions += (
+                "\nThe supplied sentence_index lists stable sentence IDs for the passage. "
+                "Prefer sentence_ids for ordinary supporting evidence; the backend resolves "
+                "them to exact passage text. Use exact anchors only when a span itself matters."
+            )
         return instructions
     words = plan["words"]
     count = plan["paragraphs"]["max"]
@@ -1327,21 +1397,33 @@ def _segment_prompt(segment, data):
     per_paragraph = round(aim / count)
     sentence_count = max(2, round(per_paragraph / 15))
     audience = (
-        "" if data.get("skill_version") == policy_v6.SKILL else f" for {plan['band']} readers"
+        "" if is_weighted(data.get("skill_version")) else f" for {plan['band']} readers"
     )
     instructions = f"\nWrite an English {plan['genre']} about {plan['topic']}{audience}. "
-    instructions += (
-        f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
-        f"connected ideas. {plan['complexity']} "
-        f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
-        f"Write {words['min']} to {words['max']} prose words excluding the title. "
-        f"Aim for {aim} words total, about {per_paragraph} per paragraph. Plan about "
-        f"{sentence_count} complete sentences per paragraph, varying sentence length with meaning. "
-        "Develop the details and explanation in each paragraph before moving on. "
-        "Check the total silently before returning and revise any passage outside the range. "
-        "Return only the top-level passages field. Its entry contains slot, title and paragraphs. "
-        "Each paragraph has exactly two fields, ref and text."
-    )
+    if is_modern(data.get("skill_version")):
+        instructions += (
+            f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
+            f"connected ideas. {plan['complexity']} "
+            f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
+            f"Write {words['min']} to {words['max']} prose words excluding the title; "
+            f"{aim} words is guidance, not an exact target. Let paragraph lengths follow "
+            "the content rather than making every paragraph the same length. "
+            "Return only the top-level passages field. Its entry contains slot, title and paragraphs. "
+            "Each paragraph has exactly two fields, ref and text."
+        )
+    else:
+        instructions += (
+            f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
+            f"connected ideas. {plan['complexity']} "
+            f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
+            f"Write {words['min']} to {words['max']} prose words excluding the title. "
+            f"Aim for {aim} words total, about {per_paragraph} per paragraph. Plan about "
+            f"{sentence_count} complete sentences per paragraph, varying sentence length with meaning. "
+            "Develop the details and explanation in each paragraph before moving on. "
+            "Check the total silently before returning and revise any passage outside the range. "
+            "Return only the top-level passages field. Its entry contains slot, title and paragraphs. "
+            "Each paragraph has exactly two fields, ref and text."
+        )
     if plan["band"] == "A2":
         instructions += (
             "\nInclude two prominent A1-accessible facts about a concrete time, place or object."
@@ -1353,15 +1435,23 @@ def _segment_prompt(segment, data):
         paragraph_counts = ", ".join(
             f"{ref}: {actual}" for ref, actual in zip(ascii_lowercase, counts["paragraph_words"])
         )
-        instructions += (
-            f"\nRevise the supplied passage, which contains {current} prose words. "
-            f"{verb} about {abs(aim - current)} words total. Actual words by paragraph: "
-            f"{paragraph_counts}. Use these counts to bring each paragraph close to "
-            f"{per_paragraph} words. "
-            "Preserve the title, paragraph order, existing facts, attribution and relationships. "
-            "To expand, develop the examples and connections within each paragraph. To shorten, "
-            "trim supporting wording while retaining the facts. Return the full revised passage."
-        )
+        if is_modern(data.get("skill_version")):
+            instructions += (
+                f"\nRevise the supplied passage, which contains {current} prose words. "
+                f"{verb} about {abs(aim - current)} words total so the finished passage is within the "
+                f"required range. Actual words by paragraph: {paragraph_counts}. Keep natural "
+                "differences in paragraph length. Preserve the title, paragraph order, existing "
+                "facts, attribution and relationships. Return the full revised passage."
+            )
+        else:
+            instructions += (
+                f"\nRevise the supplied passage, which contains {current} prose words. "
+                f"{verb} about {abs(aim - current)} words in total. Actual words by paragraph: "
+                f"{paragraph_counts}. Use these counts to bring each paragraph close to "
+                f"{per_paragraph} words. "
+                "Preserve the title, paragraph order, existing facts, attribution and relationships. "
+                "To expand, develop examples and connections; to shorten, retain the facts. return the passage."
+            )
     else:
         instructions += "\nUse a fresh title."
     return instructions + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
@@ -1473,7 +1563,13 @@ def _passage_verdicts(
                 reasons.append({**record, "scope": "passage"})
             elif target is None and entity not in ref_to_passage:
                 reasons.append({**record, "scope": "module"})
-        status = "accepted" if outcome == "accepted" or not reasons else "rejected"
+        status = (
+            "review_pending"
+            if outcome == "review_pending"
+            else "accepted"
+            if outcome == "accepted" or not reasons
+            else "rejected"
+        )
         verdicts.append(
             {
                 "passage_slot": slot_name,
@@ -1591,10 +1687,18 @@ def _author_module(ask, room, record_failure, details, settings, fallback_model,
             error = exc
         else:
             error = None
+    question_data = {**details, "frozen_passages": frozen}
+    if is_modern(details.get("skill_version")):
+        question_data["sentence_index"] = [
+            {"id": sentence.id, "paragraph": sentence.paragraph, "text": sentence.text}
+            for sentence in sentence_index(
+                {p["ref"]: p["text"] for p in frozen[0]["paragraphs"]}
+            ).values()
+        ]
     questions = request(
         scoped.Bank230,
         "questions",
-        {**details, "frozen_passages": frozen},
+        question_data,
         settings.reading_question_attempts,
         1,
     )
@@ -1622,6 +1726,7 @@ class ConfiguredContent:
         self.metadata = {}
         try:
             settings = self.settings
+            profile = for_skill(data.get("skill_version"))
             phased = data.get("skill_version") in SCOPED_SKILLS
             segment = data.get("segment")
             passage_only = segment in ("passage", "length_repair")
@@ -1734,7 +1839,27 @@ class ConfiguredContent:
             )
             review = operation == "review"
             questions = []
-            if review and phased:
+            if review and phased and profile.severity_findings:
+                system += (
+                    "\nReturn units, quality and findings. Every finding must include "
+                    "severity (critical, major or minor), a nonempty affected list of exact "
+                    "slot/passage refs and a concrete reason. A difficulty finding must also "
+                    "include scope, intended and estimated difficulty, reading operation and "
+                    "supporting evidence. Minor imperfections are warnings, not blocking defects."
+                )
+                if profile.require_sentence_ids:
+                    system += (
+                        "\nThe public passages include sentence annotations with stable IDs "
+                        "such as a1. Cite sentence_ids for supporting evidence when possible; "
+                        "exact anchors remain valid when a specific span matters."
+                    )
+                if data.get("defects"):
+                    system += (
+                        "\nCorrect the listed defects from the previous review response and "
+                        "return a complete review. Recheck the affected slots against the "
+                        "public passage."
+                    )
+            elif review and phased:
                 system += (
                     "\nReturn units, quality, findings and difficulty_fit at the top level. "
                     "Always include difficulty_fit as a JSON boolean."
@@ -1774,7 +1899,7 @@ class ConfiguredContent:
                 field = "units" if review else "questions"
                 system += f"\nReturn {field} as an object keyed by question slot."
                 if flexible:
-                    if not review and data.get("skill_version") == policy_v6.SKILL:
+                    if not review and is_weighted(data.get("skill_version")):
                         opening = [q["slot"] for q in questions if q.get("difficulty") == "A1"]
                         if opening:
                             system += (
@@ -1815,14 +1940,24 @@ class ConfiguredContent:
                                     "phrase including any article into the keyed option."
                                 )
                     if review:
-                        system += (
-                            "\nFor findings, affected contains exact public question or passage "
-                            "slots. Cite member questions for a group finding; use [] for a "
-                            "module-wide finding. Copy every evidence anchor "
-                            "character-for-character from the cited paragraph: never paraphrase, "
-                            "append explanations or invent reasons. For choice, matching and "
-                            "vocabulary answers use the exact option ref, not its text."
-                        )
+                        if profile.severity_findings:
+                            system += (
+                                "\nFor findings, affected must be a nonempty list of exact "
+                                "public question or passage slots naming what must change. "
+                                "Cite member questions for a group finding. evidence may list "
+                                "supporting sentence IDs or public refs. Never invent reasons. "
+                                "For choice, matching and vocabulary answers use the exact "
+                                "option ref, not its text."
+                            )
+                        else:
+                            system += (
+                                "\nFor findings, affected contains exact public question or passage "
+                                "slots. Cite member questions for a group finding; use [] for a "
+                                "module-wide finding. Copy every evidence anchor "
+                                "character-for-character from the cited paragraph: never paraphrase, "
+                                "append explanations or invent reasons. For choice, matching and "
+                                "vocabulary answers use the exact option ref, not its text."
+                            )
                         for q in questions:
                             if "expression" in q:
                                 system += (
@@ -2134,8 +2269,10 @@ class ConfiguredContent:
                         flexible=flexible,
                         language=data.get("language") or "en",
                         segment=segment,
-                        word_pattern=config.output_mode != "json_object",
+                        word_pattern=config.output_mode != "json_object"
+                        and profile.per_paragraph_word_limits,
                         flat_bank=flat_bank,
+                        sentence_evidence=profile.require_sentence_ids,
                     )
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
@@ -2155,7 +2292,11 @@ class ConfiguredContent:
                         searched = definitions["AbsenceEvidence"]["properties"]["searched"]
                         searched["items"] = {"type": "string", "enum": refs}
                         affected = definitions[
-                            "Finding230" if schema is scoped.Review230 else "DraftFinding"
+                            "Finding"
+                            if schema is reviewed.Review
+                            else "Finding230"
+                            if schema is scoped.Review230
+                            else "DraftFinding"
                         ]["properties"]["affected"]
                         affected["items"] = {
                             "type": "string",
@@ -2326,6 +2467,41 @@ def _validation_defect(exc, stage, assembly: Assembly):
 
 
 def _review_defects(review, assembly, error):
+    modern = is_modern(assembly.candidate.skill_version)
+    if modern:
+        code = str(error)
+        blocking = [
+            finding
+            for finding in review.findings
+            if finding.severity in {"critical", "major"}
+        ]
+        # Only an actionable blocking finding may turn validation into an
+        # educational rejection. Contract failures keep their own code and a
+        # minor finding is advisory even if the response had another defect.
+        verdict = bool(blocking) and code in {
+            "review_" + finding.dimension for finding in blocking
+        }
+        if not verdict:
+            return _validation_defect(error, "review", assembly)
+        primary = (
+            _validation_defect(error, "review", assembly).defects
+            if error.entity
+            else []
+        )
+        return DraftFailure(
+            *primary,
+            *(
+                Defect(
+                    "review",
+                    "review_" + finding.dimension,
+                    assembly.entity(identifier) if identifier else "module",
+                    category=FailureCategory.EDUCATIONAL,
+                    severity=Severity(finding.severity),
+                )
+                for finding in blocking
+                for identifier in (finding.affected_ids or [None])
+            ),
+        )
     if review.findings:
         primary = _validation_defect(error, "review", assembly).defects if error.entity else []
         return DraftFailure(
@@ -2437,6 +2613,7 @@ def generate(
             ).fetchall()
         )
     ctx = contexts["generate"]
+    profile = for_skill(ctx.skill_version)
     if allocations is None:
         allocations = select_allocations(ctx.blueprint, randomize=True)
     else:
@@ -2471,6 +2648,7 @@ def generate(
     previous_id: str | None = None
     permitted_scope: set[str] = set()
     review_findings: list[dict] = []
+    recovery_events: list[dict] = []
     calls = 0
     trace_calls: list[dict] = []
     call_counts: dict[str, int] = {}
@@ -2508,9 +2686,20 @@ def generate(
         if phased and settings.reading_similarity_enabled
         else []
     )
-    candidate_attempts = 2 if phased and not segmented else settings.reading_generation_attempts
+    candidate_attempts = (
+        1 + profile.max_refinements
+        if is_modern(ctx.skill_version)
+        else 2
+        if phased and not segmented
+        else settings.reading_generation_attempts
+    )
+    progress = (
+        ProgressTracker(profile.repeat_before_regenerate)
+        if is_modern(ctx.skill_version)
+        else None
+    )
     for attempt in range(candidate_attempts):
-        if phased and attempt and not permitted_scope:
+        if phased and attempt and not permitted_scope and not is_modern(ctx.skill_version):
             break
         if not room(3 if segmented and not permitted_scope else 2):
             break
@@ -2780,6 +2969,25 @@ def generate(
         def record_failure(exc, *, terminal=True):
             items = [defect.record() for defect in exc.defects]
             call = trace_calls[-1]
+            primary = exc.defects[0]
+            category = primary.category or primary.classified().category
+            entry = {
+                "stage": primary.stage,
+                "code": primary.code,
+                "category": category.value,
+                "severity": primary.severity.value if primary.severity else None,
+                "entity": primary.entity,
+                "operation": call.get("operation"),
+                "recovery": recovery_for(category),
+                "attempt": call.get("attempt"),
+                "model": call.get("model"),
+                "latency_ms": call.get("latency_ms"),
+                "tokens": call.get("usage"),
+                "terminal": terminal,
+            }
+            if len(recovery_events) < 100:
+                recovery_events.append(entry)
+            call["category"] = category.value
             call["defects"] = items
             call["failure_stage"] = exc.defects[0].stage
             call["failure_code"] = exc.defects[0].code
@@ -2824,13 +3032,14 @@ def generate(
             details: dict[str, Any] = {
                 "_candidate_id": module_id,
                 "slots": slots,
+                "skill_version": ctx.skill_version,
                 "previous_content": list(previous_content),
             }
             if feedback:
                 details["defects"] = [defect.record() for defect in feedback]
                 if phased:
                     for defect in details["defects"]:
-                        if defect["code"] == "passage_length":
+                        if defect["code"] == "passage_length" and previous_assembly is not None:
                             count = previous_assembly.candidate.public.passages[0].word_count
                             words_spec = slots[0]["words"]
                             aim = _safe_word_aim(words_spec)
@@ -2929,28 +3138,64 @@ def generate(
                 if not compatible_pair(pairing, counterpart):
                     raise DraftFailure(Defect("compatibility", "incompatible_pair", "module"))
             projection = result.public_projection()
+            if is_modern(ctx.skill_version):
+                for row, passage in zip(projection["passages"], result.passages.values(), strict=True):
+                    row["sentences"] = annotated_passage(
+                        {ref: paragraph["text"] for ref, paragraph in passage.paragraphs.items()}
+                    )
             review_data: dict[str, Any] = {"public": projection}
             if phased and initial_review is not None:
                 review_data["solve_scope"] = sorted(scope.intersection(result.questions))
             review = None
-            for review_attempt in range(2):
+            review_draft = None
+            evidence_provenance: dict[str, str] = {}
+            review_limit = profile.max_review_attempts
+            for review_attempt in range(review_limit):
                 try:
-                    review_draft = ask(
-                        scoped.Review230 if phased else timed.Review if v3 else ReviewDraft,
-                        "review",
-                        review_data,
+                    review_schema = (
+                        reviewed.Review
+                        if profile.severity_findings
+                        else scoped.Review230
+                        if phased
+                        else timed.Review
+                        if v3
+                        else ReviewDraft
                     )
+                    review_draft = ask(review_schema, "review", review_data)
+                    if profile.severity_findings:
+                        issues = review_contract_issues(
+                            review_draft.model_dump().get("findings", [])
+                        )
+                        if issues:
+                            raise DraftFailure(
+                                Defect("review_contract", issues[0], "module")
+                            )
                     if phased:
                         if initial_review is not None:
                             review_draft = scoped.combine_review(
                                 review_draft, initial_review, set(review_data["solve_scope"])
                             )
-                        if not review_draft.difficulty_fit and not review_draft.findings:
-                            if not relaxed:
-                                raise DraftFailure(Defect("review", "review_difficulty", "module"))
-                            review_warnings.append("review_difficulty")
+                        if not is_modern(ctx.skill_version) and hasattr(
+                            review_draft, "difficulty_fit"
+                        ):
+                            issue = difficulty_verdict_issue(
+                                review_draft.difficulty_fit,
+                                [finding.model_dump() for finding in review_draft.findings],
+                            )
+                            if issue:
+                                if profile.difficulty_requires_finding and not relaxed:
+                                    raise DraftFailure(
+                                        Defect("review_contract", issue, "module")
+                                    )
+                                review_warnings.append("review_difficulty")
+                    evidence_provenance.clear()
                     try:
-                        review = assemble_review(review_draft, result)
+                        review = assemble_review(
+                            review_draft,
+                            result,
+                            strict_evidence=is_modern(ctx.skill_version),
+                            evidence_provenance=evidence_provenance,
+                        )
                     except ValidationError as exc:
                         raise DraftFailure(
                             *schema_defects(Review, exc, "canonical_schema")
@@ -2965,16 +3210,20 @@ def generate(
                     }:
                         review_warnings.append(str(exc))
                         break
+                    allowed_stages = {
+                        "draft_schema",
+                        "review_response_evidence",
+                        "review_contract",
+                        "reference_resolution",
+                    }
+                    if is_modern(ctx.skill_version):
+                        allowed_stages.update({"canonical_schema", "review_assembly"})
                     if (
-                        review_attempt == 0
+                        review_attempt + 1 < review_limit
                         and room(1)
                         and str(exc) not in PERMANENT_ERRORS | TRANSIENT_ERRORS
                         and str(exc) not in {"circuit_open", "module_deadline"}
-                        and (
-                            not phased
-                            or exc.defects[0].stage
-                            in {"draft_schema", "review_response_evidence", "reference_resolution"}
-                        )
+                        and (not phased or exc.defects[0].stage in allowed_stages)
                     ):
                         # Keep retry evidence on the call, not the final candidate verdict.
                         record_failure(exc, terminal=False)
@@ -2990,7 +3239,7 @@ def generate(
             review_record: dict[str, Any] = {"status": "inconclusive"}
             if review is not None:
                 review_record = review.model_dump()
-                if phased:
+                if phased and hasattr(review_draft, "difficulty_fit"):
                     review_record["difficulty_fit"] = review_draft.difficulty_fit
             provenance["stages"]["review_assembly"] = (
                 "passed" if review is not None else "inconclusive"
@@ -3002,17 +3251,33 @@ def generate(
             try:
                 if review is not None:
                     validate_review(
-                        candidate, review, warnings=review_warnings if relaxed else None
+                        candidate,
+                        review,
+                        warnings=review_warnings
+                        if relaxed or is_modern(ctx.skill_version)
+                        else None,
                     )
             except ReadingError as exc:
-                findings = [
-                    {
-                        "dimension": item.dimension,
-                        "affected": item.affected,
-                        "reason": item.reason[:300],
+                findings = []
+                for item in review_draft.findings[:8]:
+                    data = item.model_dump()
+                    record = {
+                        "dimension": data["dimension"],
+                        "affected": data.get("affected", data.get("affected_ids", [])),
+                        "reason": data["reason"][:300],
                     }
-                    for item in review_draft.findings[:8]
-                ]
+                    for key in (
+                        "severity",
+                        "evidence",
+                        "scope",
+                        "intended_difficulty",
+                        "estimated_difficulty",
+                        "reading_operation",
+                    ):
+                        value = data.get(key)
+                        if value not in (None, [], ""):
+                            record[key] = value
+                    findings.append(record)
                 raise _review_defects(review, result, exc) from None
             if review_warnings:
                 review_record["warnings"] = review_warnings
@@ -3032,6 +3297,17 @@ def generate(
                 stages=provenance["stages"],
             )
             provenance["passage_verdicts"] = passage_verdicts
+            # Only final failures are terminal; every event on an accepted chain
+            # was recovered.
+            for event in recovery_events:
+                event["terminal"] = False
+            provenance["recovery_events"] = recovery_events
+            provenance["acceptance"] = {
+                "status": "accepted_with_warnings" if review_warnings else "accepted",
+                "first_pass": not recovery_events,
+                "acceptance_attempt": attempt + 1,
+                "warnings": list(review_warnings),
+            }
             finalize("accepted")
             with llm_log.phase("bank_acceptance"):
                 _approve(db, result, sample, semantic, provenance, snapshot, module_id)
@@ -3063,10 +3339,26 @@ def generate(
             footprint("reading.bank.candidate_rejected")
             reasons.append(str(error))
             record_failure(error)
-            finalize("rejected")
+            primary_defect = error.defects[0]
+            primary_category = (
+                primary_defect.category or primary_defect.classified().category
+            )
+            review_failure = reviewer_response_failed or (
+                primary_defect.stage == "review"
+                and primary_category in {FailureCategory.EXECUTION, FailureCategory.CONTRACT}
+            )
+            preserve_review = bool(
+                profile.preserve_candidate_on_review_failure
+                and review_failure
+                and draft is not None
+                and result is not None
+                and not isinstance(exc, DuplicateRejection)
+            )
+            verdict_outcome = "review_pending" if preserve_review else "rejected"
+            finalize(verdict_outcome)
             passage_verdicts = _passage_verdicts(
                 slots,
-                outcome="rejected",
+                outcome=verdict_outcome,
                 defects=error.defects,
                 result=result,
                 draft=draft,
@@ -3076,7 +3368,7 @@ def generate(
             _emit_passage_verdicts(passage_verdicts)
             llm_log.event(
                 "candidate_verdict",
-                outcome="rejected",
+                outcome=verdict_outcome,
                 reason=str(error),
                 code=error.defects[0].code,
                 stage=error.defects[0].stage,
@@ -3095,8 +3387,48 @@ def generate(
             provenance.update(
                 rejection_reasons=reasons.copy(),
                 defects=[defect.record() for defect in error.defects],
+                recovery_events=recovery_events,
                 passage_verdicts=passage_verdicts,
             )
+            if preserve_review:
+                # The candidate passed every deterministic check. A dead or
+                # malformed reviewer is not evidence that its content is bad.
+                # Keep the module validating (the trigger permits validating ->
+                # validating) so a reviewer failure does not lose the candidate,
+                # and write a failure review record plus any partial evidence
+                # provenance so the preserved row is observable rather than
+                # leaving blind_review NULL.
+                review_record = {
+                    "status": "inconclusive",
+                    "failure": {
+                        "stage": primary_defect.stage,
+                        "code": primary_defect.code,
+                        "category": primary_category.value,
+                    },
+                    "findings": [
+                        item.model_dump()
+                        for item in (getattr(review_draft, "findings", None) or [])
+                    ][:8],
+                    "evidence_provenance": dict(evidence_provenance),
+                }
+                if review is not None:
+                    review_record["review"] = review.model_dump()
+                db.execute(
+                    "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
+                    (Jsonb(review_record), module_id),
+                )
+                provenance["outcome"] = "review_pending"
+                provenance["review_failure"] = [
+                    defect.record() for defect in error.defects
+                ]
+                provenance["evidence_provenance"] = dict(evidence_provenance)
+                db.execute(
+                    """UPDATE reading_modules SET status='validating',provenance=%s
+                       WHERE id=%s""",
+                    (Jsonb(provenance), module_id),
+                )
+                reasons.append("review_pending")
+                break
             db.execute(
                 """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s
                    WHERE id=%s""",
@@ -3122,6 +3454,38 @@ def generate(
                 initial_review = None
                 review_findings, feedback, permitted_scope = [], [], set()
                 continue
+            if progress is not None:
+                signature = tuple(
+                    sorted(
+                        {
+                            (defect.stage, defect.code, defect.entity or "")
+                            for defect in error.defects
+                        }
+                    )
+                )
+                if progress.observe(signature):
+                    progress.reset()
+                    if len(recovery_events) < 100:
+                        recovery_events.append(
+                            {
+                                "stage": "refinement",
+                                "code": "repeated_defects",
+                                "category": FailureCategory.WARNING.value,
+                                "severity": None,
+                                "entity": error.defects[0].entity,
+                                "operation": op,
+                                "recovery": "regenerate",
+                                "attempt": attempt,
+                                "model": None,
+                                "latency_ms": None,
+                                "tokens": None,
+                                "terminal": False,
+                            }
+                        )
+                    previous, previous_assembly, previous_id = None, None, None
+                    initial_review = None
+                    review_findings, feedback, permitted_scope = [], [], set()
+                    continue
             permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
             if error.defects[0].stage == "refinement" or (op == "refine" and draft is None):
                 # Keep the last trusted source when the attempted replacement drifted.
