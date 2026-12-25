@@ -1,4 +1,4 @@
-Use only a local lowercase letter for paragraph references. For NOT_GIVEN list EVERY paragraph ref of the assigned passage in searched, in order, even those with no relevant evidence.
+Use only a local lowercase letter for paragraph references. For NOT_GIVEN list EVERY paragraph ref of the assigned passage in searched, in any order with no duplicates and no omissions, even those with no relevant evidence. Explain why support and contradiction are both absent.
 
 Read the entire public module. Independently solve exactly the slots in solve_scope when provided, otherwise every public slot before judging quality. Use lowercase option refs, judgment codes or one exact extract. For reference tasks cite the exact expression and the selected referent separately. Report UNSOLVED for ambiguity, insufficient evidence or external dependence. For every contradiction identify what is ruled out; mere silence is NOT_GIVEN.
 

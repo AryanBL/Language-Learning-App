@@ -123,29 +123,54 @@ def _foreground(settings, stop, connect, generate):
             if len(active) < size:
                 try:
                     with connect() as db:
-                        snapshots = inventory.foreground_snapshots(db, language)
-                        pending = [
-                            (row, snapshot)
-                            for snapshot, demand_only in snapshots
-                            for row, _ in inventory.phased_pending(
-                                db,
-                                language,
-                                snapshot.obj["blueprints"],
-                                settings.reading_stock_per_band,
-                                snapshot,
-                                demand_only or settings.reading_waiting_only,
+                        # Pending candidates awaiting review resume take priority
+                        # over new generation so no candidate is stuck validating.
+                        pending_rows = inventory.pending_review_modules(db, language)
+                        pending_jobs = []
+                        for row in pending_rows:
+                            if len(active) >= size or stop.is_set():
+                                break
+                            mid = row["id"]
+                            if mid in active or monotonic() < backoff.get(mid, 0):
+                                continue
+                            pending_jobs.append(mid)
+                        for mid in pending_jobs:
+                            active[mid] = pool.submit(
+                                lambda m=mid: bank.resume_review(
+                                    psycopg.connect(
+                                        settings.dsn,
+                                        autocommit=True,
+                                        row_factory=dict_row,
+                                        connect_timeout=3,
+                                    ),
+                                    m,
+                                    bank.ConfiguredContent(),
+                                )
                             )
-                        ]
-                    for row, snapshot in sorted(
-                        pending, key=lambda x: (not x[0]["waiting"], x[0]["compatible"])
-                    ):
-                        band = row["blueprint"]
-                        if len(active) >= size or stop.is_set():
-                            break
-                        if band in active or monotonic() < backoff.get(band, 0):
-                            continue
-                        # A waiting job can disappear between polling and taking its claim.
-                        active[band] = pool.submit(generate, band, snapshot, row["waiting"])
+
+                        if len(active) < size:
+                            snapshots = inventory.foreground_snapshots(db, language)
+                            pending = [
+                                (row, snapshot)
+                                for snapshot, demand_only in snapshots
+                                for row, _ in inventory.phased_pending(
+                                    db,
+                                    language,
+                                    snapshot.obj["blueprints"],
+                                    settings.reading_stock_per_band,
+                                    snapshot,
+                                    demand_only or settings.reading_waiting_only,
+                                )
+                            ]
+                            for row, snapshot in sorted(
+                                pending, key=lambda x: (not x[0]["waiting"], x[0]["compatible"])
+                            ):
+                                band = row["blueprint"]
+                                if len(active) >= size or stop.is_set():
+                                    break
+                                if band in active or monotonic() < backoff.get(band, 0):
+                                    continue
+                                active[band] = pool.submit(generate, band, snapshot, row["waiting"])
                 except Exception:
                     logger.warning("Reading foreground inventory cycle failed")
             stop.wait(interval)

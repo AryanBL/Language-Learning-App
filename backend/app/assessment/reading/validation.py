@@ -638,8 +638,11 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
                 result.unit_id in source,
                 "review_unverified_evidence",
             )
-    # Quality booleans are advisory summaries in 2.6.0. Findings carry the
-    # authoritative severity policy; only mandatory validity gates reject.
+    # Quality booleans are advisory summaries in 2.6.0. Negative flags without a
+    # matching finding are flagged as reviewer contract errors earlier, inside
+    # the bank review retry loop, where they trigger recovery instead of an
+    # educational rejection. Direct validation here keeps them advisory so a
+    # minor finding stays non-blocking and no blanket rejection returns.
     quality = review.quality.model_dump()
     for field, passed in quality.items():
         if not passed and warnings is not None:

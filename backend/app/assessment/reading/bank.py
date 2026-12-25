@@ -21,6 +21,7 @@ from app.assessment.reading.decisions import (
     ProgressTracker,
     difficulty_verdict_issue,
     review_contract_issues,
+    review_quality_issues,
 )
 from app.assessment.reading.profiles import for_skill, is_modern, is_weighted, recovery_for
 from app.assessment.reading.defects import FailureCategory, Severity
@@ -522,7 +523,63 @@ def _patch_schema(schema, scope):
     return schema
 
 
-def _normalize_patch(raw):
+def _canonical_options_for_group(source_passages, group_ref, passage_slot=None):
+    """Look up canonical options for a matching group ref.
+
+    source_passages: list of passage dicts, each with an optional "groups"
+    list containing {"ref": ..., "options": [...]}. Returns the canonical
+    options list or None when the group is not found.
+    """
+    for passage in source_passages:
+        if not isinstance(passage, dict):
+            continue
+        if passage_slot is not None and passage.get("slot") != passage_slot:
+            continue
+        groups = passage.get("groups")
+        if isinstance(groups, list):
+            for group in groups:
+                if isinstance(group, dict) and group.get("ref") == group_ref:
+                    options = group.get("options")
+                    if isinstance(options, list):
+                        return options
+    return None
+
+
+def _options_agree_with_canonical(echoed, canonical):
+    """Return True when echoed options semantically match canonical group options.
+
+    Safe to remove only when every echoed option ref maps to the same
+    canonical text (casefold/whitespace-normalized). Different refs or
+    conflicting texts mean an ambiguous or conflicting mapping that must
+    not be silently discarded.
+    """
+    if not canonical:
+        return False
+    echoed_by_ref = {}
+    for o in echoed:
+        if (
+            isinstance(o, dict)
+            and isinstance(o.get("ref"), str)
+            and isinstance(o.get("text"), str)
+        ):
+            echoed_by_ref[o["ref"]] = str(o["text"]).strip().casefold()
+    if not echoed_by_ref:
+        return False
+    canonical_by_ref = {}
+    for o in canonical:
+        if (
+            isinstance(o, dict)
+            and isinstance(o.get("ref"), str)
+            and isinstance(o.get("text"), str)
+        ):
+            canonical_by_ref[o["ref"]] = str(o["text"]).strip().casefold()
+    for ref, text in echoed_by_ref.items():
+        if ref not in canonical_by_ref or canonical_by_ref[ref] != text:
+            return False
+    return True
+
+
+def _normalize_patch(raw, previous=None):
     """Coerce free-model replacement shapes into the keyed patch contract.
 
     Strict schema routes already return the exact patch. Prompt-injected and
@@ -536,6 +593,19 @@ def _normalize_patch(raw):
         return raw
     patch = deepcopy(raw)
     patch.pop("rationale", None)
+    # Canonical groups from the previous draft, used to decide whether a
+    # matching question's echoed options agree before they are dropped.
+    canonical_passages = []
+    if isinstance(previous, dict):
+        cp = previous.get("passages") or []
+        if isinstance(cp, list):
+            canonical_passages = cp
+        elif isinstance(cp, dict):
+            for key, item in cp.items():
+                if isinstance(item, dict):
+                    item = deepcopy(item)
+                    item.setdefault("slot", key)
+                    canonical_passages.append(item)
     passages = patch.get("passages")
     if passages is None:
         lifted = {
@@ -599,9 +669,21 @@ def _normalize_patch(raw):
                 continue
             item = deepcopy(item)
             item.setdefault("slot", key)
-            # Matching questions must not echo group options.
+            # Matching questions: only drop echoed options when they agree
+            # with the canonical group. Conflicting or ambiguous mappings
+            # are left in place for validation to catch instead of silently
+            # changing answer semantics.
             if str(item.get("family", "")).startswith("MATCHING_"):
-                item.pop("options", None)
+                echoed = item.get("options")
+                if isinstance(echoed, list):
+                    group_ref = item.get("group")
+                    canonical = _canonical_options_for_group(
+                        canonical_passages, group_ref
+                    )
+                    if canonical is not None and _options_agree_with_canonical(
+                        echoed, canonical
+                    ):
+                        item.pop("options", None)
             normalized[key] = item
         patch["questions"] = normalized
     # Clean group-level echoes and null option definitions in refine patches.
@@ -637,7 +719,7 @@ def _merge_patch(raw, previous, scope):
     supplied. Validation then reports any defect that remains.
     """
     result = deepcopy(previous)
-    patch = _normalize_patch(raw)
+    patch = _normalize_patch(raw, previous)
     if not isinstance(patch, dict):
         raise DraftFailure(Defect("refinement", "refinement_scope"))
     scope = set(scope)
@@ -762,6 +844,33 @@ def _normalize_generate_shape(raw, slots, *, segment=None):
                         _repair_option_extras(group.get("options"))
                         converted.append(group)
                 passage["groups"] = converted
+    # Matching questions: only drop echoed options when they agree with the
+    # canonical group in the same draft. Conflicting or ambiguous mappings
+    # are left in place for validation to catch.
+    passage_groups = {}
+    if isinstance(passages, dict):
+        for passage in passages.values():
+            if isinstance(passage, dict):
+                passage_groups[passage.get("slot")] = passage
+    questions = normalized.get("questions")
+    if isinstance(questions, dict):
+        for slot, item in questions.items():
+            if not isinstance(item, dict):
+                continue
+            item.setdefault("slot", slot)
+            if str(item.get("family", "")).startswith("MATCHING_"):
+                echoed = item.get("options")
+                if isinstance(echoed, list):
+                    passage_slot = slot.rsplit("-", 1)[0] if "-" in slot else None
+                    group_ref = item.get("group")
+                    source = list(passage_groups.values())
+                    canonical = _canonical_options_for_group(
+                        source, group_ref, passage_slot
+                    )
+                    if canonical is not None and _options_agree_with_canonical(
+                        echoed, canonical
+                    ):
+                        item.pop("options", None)
     return normalized
 
 
@@ -1209,12 +1318,26 @@ def _repair_draft(raw, public=None):
         # Slot metadata supplied for authoring is not part of the draft contract.
         question.pop("competency", None)
         question.pop("max_words", None)
-        # Matching questions sometimes echo the group's options. The canonical
-        # question branch has no options field, so drop an identical echo.
+        # Matching questions sometimes echo the group's options. Drop the echo
+        # only when it semantically agrees with the canonical group in public.
+        # Conflicting or ambiguous mappings are left in place for validation.
         if str(question.get("family", "")).startswith("MATCHING_") and isinstance(
             question.get("options"), list
         ):
-            question.pop("options")
+            echoed = question["options"]
+            group_ref = question.get("group")
+            passage_slot = question.get("passage")
+            if public is not None:
+                public_passages = public.get("passages") if isinstance(public, dict) else None
+                if isinstance(public_passages, list):
+                    canonical = _canonical_options_for_group(
+                        public_passages, group_ref, passage_slot
+                    )
+                    if (
+                        canonical is not None
+                        and _options_agree_with_canonical(echoed, canonical)
+                    ):
+                        question.pop("options")
         if (
             question.get("family") == "MATCHING_INFORMATION"
             and isinstance(question.get("answer"), str)
@@ -1522,8 +1645,7 @@ def _segment_prompt(segment, data):
         instructions += (
             f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
             f"connected ideas. {plan['complexity']} "
-            f"Use {paragraph_range} paragraphs labeled "
-            f"{', '.join(ascii_lowercase[:high_count])}. "
+            f"Use {paragraph_range} paragraphs labeled consecutively from a. "
             f"Write {words['min']} to {words['max']} prose words excluding the title; "
             f"{aim} words is guidance, not an exact target. Let paragraph lengths follow "
             "the content rather than making every paragraph the same length. "
@@ -1534,8 +1656,7 @@ def _segment_prompt(segment, data):
         instructions += (
             f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
             f"connected ideas. {plan['complexity']} "
-            f"Use {paragraph_range} paragraphs labeled "
-            f"{', '.join(ascii_lowercase[:high_count])}. "
+            f"Use {paragraph_range} paragraphs labeled consecutively from a. "
             f"Write {words['min']} to {words['max']} prose words excluding the title. "
             f"Aim for {aim} words total, about {per_paragraph} per paragraph. Plan about "
             f"{sentence_count} complete sentences per paragraph, varying sentence length with meaning. "
@@ -1598,11 +1719,15 @@ def _check_segment_slots(output, data):
             refs = [p.ref for p in passage.paragraphs]
             bounds = plan["paragraphs"]
             low = bounds.get("min", bounds["max"])
-            allowed = set(ascii_lowercase[: bounds["max"]])
+            high = bounds["max"]
+            allowed = set(ascii_lowercase[:high])
+            # Paragraph refs must be contiguous (a, b, c, ...) with no gaps,
+            # and the count must fall within the blueprint range.
             if (
-                low <= len(refs) <= bounds["max"]
+                low <= len(refs) <= high
                 and len(set(refs)) == len(refs)
                 and set(refs) <= allowed
+                and refs == list(ascii_lowercase[: len(refs)])
             ):
                 return
             path = ("passages", 0, "paragraphs")
@@ -1887,11 +2012,8 @@ class ConfiguredContent:
                 aim = _safe_word_aim(words_spec)
                 per = max(1, round(aim / max(1, (paragraph_low + n) // 2)))
                 if operation == "generate":
-                    low = max(1, per - 6)
-                    high = max(low, min(plan["word_budget"][1], per + 6))
                     system += (
-                        f"\nWrite {paragraph_range} paragraphs, each about {per} words "
-                        f"({low}-{high} words). Count only passage prose, not titles or "
+                        f"\nWrite {paragraph_range} paragraphs. Count only passage prose, not titles or "
                         "questions. "
                         f"The final passage MUST contain {words_spec['min']} to "
                         f"{words_spec['max']} words; aim for {aim} and NEVER exceed "
@@ -1900,7 +2022,8 @@ class ConfiguredContent:
                         "range. The backend computes word_count from the prose; do not "
                         "invent authoring metadata. Keep rationale and "
                         "justifications to one concise sentence each. Develop examples and "
-                        "qualifications before drafting questions."
+                        "qualifications before drafting questions. Let paragraph lengths "
+                        "follow the content rather than making every paragraph the same length."
                     )
                 elif any(
                     defect.get("code") == "passage_length" for defect in data.get("defects") or ()
@@ -2711,6 +2834,247 @@ def _approve(db, assembly, sample, semantic, provenance, config, module_id):
         raise DraftFailure(Defect("bank_acceptance", "bank_write_failed")) from None
 
 
+def resume_review(
+    db,
+    module_id: str,
+    content: ContentProvider,
+    *,
+    semantic: SemanticProvider | None = None,
+):
+    """Resume review for a pending (validating) candidate.
+
+    Loads the persisted candidate, reconstructs the review context,
+    runs the reviewer, validates, and accepts or rejects. Pending
+    candidates are never classified as educationally rejected.
+
+    Returns a GenerationResult with module_id on acceptance, or None
+    if the module is not pending or recovery is exhausted.
+    """
+    row = db.execute(
+        """SELECT id, language, blueprint_id, blueprint_version, skill_version,
+                  candidate, provenance
+           FROM reading_modules
+           WHERE id=%s AND status='validating'
+           AND (provenance->>'outcome') = 'review_pending'""",
+        (module_id,),
+    ).fetchone()
+    if not row:
+        return None
+
+    language = row["language"]
+    blueprint_id = row["blueprint_id"]
+    provenance = row["provenance"] or {}
+    candidate = Candidate.model_validate(row["candidate"])
+
+    settings = get_settings()
+    snapshot = Jsonb(configuration.current_config(language).model_dump(mode="json"))
+    config = configuration.resolve(snapshot.obj, language, RUBRIC).config
+    version = config.blueprint_version
+    sv = config.skill_version
+    contexts = load_blueprint_contexts(language, blueprint_id, version, skill_version=sv)
+    ctx = contexts["generate"]
+    profile = for_skill(ctx.skill_version)
+
+    # Use stored slots when available, otherwise derive from blueprint.
+    stored_slots = provenance.get("slots")
+    if stored_slots:
+        slots = stored_slots
+    else:
+        allocations = select_allocations(ctx.blueprint, randomize=True)
+        slots = slot_table(ctx, allocations)
+
+    # Rebuild a lightweight Assembly from the persisted candidate.
+    public = candidate.public
+    passages_map: dict[str, PassageRefs] = {}
+    for passage in public.passages:
+        paragraphs = {p.ref: {"id": p.id, "text": p.text} for p in passage.paragraphs}
+        groups_map = {}
+        for group in public.groups:
+            if group.passage_id == passage.id:
+                groups_map[group.id] = {
+                    "ref": group.ref,
+                    "instructions": group.instructions,
+                    "headers": list(group.headers),
+                    "reuse": group.reuse,
+                    "options": [{"ref": o.ref, "text": o.text} for o in group.options],
+                }
+        passages_map[passage.id] = PassageRefs(
+            public={
+                "id": passage.id,
+                "slot": passage.id,
+                "target_band": passage.target_band,
+                "genre": passage.genre,
+                "topic": passage.topic,
+                "reading_purpose": passage.reading_purpose,
+                "title": passage.title,
+            },
+            paragraphs=paragraphs,
+            groups=groups_map,
+            timed=is_modern(skill_version),
+        )
+
+    questions_map: dict[str, QuestionRefs] = {}
+    for slot_data in slots:
+        for q in slot_data.get("questions", []):
+            qslot = q["slot"]
+            unit = next((u for u in public.scoring_units if u.id == qslot), None)
+            if unit is None:
+                continue
+            passage = next((p for p in public.passages if p.id == unit.passage_id), None)
+            if passage is None:
+                continue
+            passage_refs = passages_map[passage.id]
+            options_map = {}
+            for group in public.groups:
+                if group.passage_id == passage.id:
+                    for o in group.options:
+                        options_map[o.ref] = {"ref": o.ref, "text": o.text}
+            response = unit.response
+            public_data = {
+                "id": unit.id,
+                "slot": qslot,
+                "family": unit.family,
+                "prompt": unit.prompt,
+                "competency": unit.competency,
+                "response": (
+                    response.model_dump() if hasattr(response, "model_dump") else response
+                ),
+            }
+            if getattr(unit, "task_id", None):
+                public_data["task_id"] = unit.task_id
+            if getattr(unit, "difficulty", None):
+                public_data["difficulty"] = unit.difficulty
+            questions_map[qslot] = QuestionRefs(
+                passage=passage_refs,
+                public=public_data,
+                options=options_map,
+            )
+
+    assembly = Assembly(
+        candidate=candidate,
+        passages=passages_map,
+        questions=questions_map,
+    )
+
+    projection = assembly.public_projection()
+    review_data = {"public": projection}
+
+    # Bounded review loop: retry reviewer contract failures, never treat the
+    # candidate as educationally rejected.
+    review_limit = profile.max_review_attempts
+    review_draft = None
+    review = None
+    evidence_provenance: dict[str, str] = {}
+    review_warnings: list[str] = []
+
+    for review_attempt in range(review_limit):
+        try:
+            review_schema = (
+                reviewed.Review
+                if profile.severity_findings
+                else scoped.Review230
+                if ctx.skill_version in SCOPED_SKILLS
+                else timed.Review
+                if config.timing_policy is not None
+                else ReviewDraft
+            )
+            raw, _, _ = content.complete(
+                review_schema,
+                "review",
+                {**_config(ctx), **review_data},
+                "",
+            )
+            normalized = _repair_draft(deepcopy(raw), data=None if False else public.model_dump())
+            try:
+                review_draft = review_schema.model_validate(normalized)
+            except ValidationError as exc:
+                raise DraftFailure(*schema_defects(review_schema, exc, "draft_schema")) from None
+
+            if profile.severity_findings:
+                dumped = review_draft.model_dump()
+                issues = review_contract_issues(dumped.get("findings", []))
+                issues += review_quality_issues(
+                    dumped.get("quality", {}), dumped.get("findings", [])
+                )
+                if issues:
+                    raise DraftFailure(Defect("review_contract", issues[0], "module"))
+
+            evidence_provenance.clear()
+            try:
+                review = assemble_review(
+                    review_draft,
+                    assembly,
+                    strict_evidence=is_modern(skill_version),
+                    evidence_provenance=evidence_provenance,
+                )
+            except ValidationError as exc:
+                raise DraftFailure(
+                    *schema_defects(Review, exc, "canonical_schema")
+                ) from None
+            break
+        except DraftFailure:
+            if review_attempt + 1 >= review_limit:
+                return GenerationResult(None, module_id, ("review_failed",))
+            continue
+
+    review_record: dict[str, Any] = {"status": "inconclusive"}
+    if review is not None:
+        review_record = review.model_dump()
+    db.execute(
+        "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
+        (Jsonb(review_record), module_id),
+    )
+
+    try:
+        if review is not None:
+            validate_review(candidate, review, warnings=review_warnings)
+    except ReadingError:
+        return GenerationResult(None, module_id, ("review_validation_failed",))
+
+    if review_warnings:
+        review_record["warnings"] = review_warnings
+        provenance["review_warnings"] = review_warnings
+        db.execute(
+            "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
+            (Jsonb(review_record), module_id),
+        )
+
+    provenance["stages"]["review"] = "advisory" if review_warnings else "passed"
+    provenance["acceptance"] = {
+        "status": "accepted_with_warnings" if review_warnings else "accepted",
+        "first_pass": False,
+        "acceptance_attempt": 1,
+        "warnings": list(review_warnings),
+    }
+    provenance["outcome"] = "accepted"
+
+    with db.transaction():
+        db.execute(
+            "SELECT pg_advisory_xact_lock(%s,%s)", (14270823, 1)
+        )
+        _check_bank_compatibility(db, config, module_id)
+        changed = db.execute(
+            """UPDATE reading_modules SET status='accepted',accepted_at=now(),
+               candidate=NULL,public_module=%s,frozen_keys=%s,module_hash=%s,
+               passage_hashes=%s,semantic_clusters=%s,duplicate_checks=%s,provenance=%s
+               WHERE id=%s AND status='validating'""",
+            (
+                Jsonb(public.model_dump()),
+                Jsonb([key.model_dump() for key in candidate.private_answers]),
+                "resumed",
+                [],
+                [],
+                Jsonb({"outcome": "resumed"}),
+                Jsonb(provenance),
+                module_id,
+            ),
+        )
+        if changed.rowcount != 1:
+            return GenerationResult(None, module_id, ("bank_write_failed",))
+
+    return GenerationResult("resumed", module_id, tuple())
+
+
 @traced
 @llm_log.workflow("reading")
 def generate(
@@ -3231,6 +3595,37 @@ def generate(
             if op == "refine":
                 assert previous is not None
                 enforce_preservation(previous, draft, scope)
+                # Preserve frozen passage prose when only matching-group or
+                # question-level defects are being repaired. Group options and
+                # dependent questions may change, but passage paragraphs must
+                # stay identical so a group-only repair never regenerates prose.
+                if feedback and all(
+                    defect.code
+                    in {
+                        "missing_distractor",
+                        "heading_group",
+                        "group_members",
+                        "group_reuse",
+                        "group_headers",
+                        "group_options",
+                        "review_distractors",
+                    }
+                    for defect in feedback
+                ):
+                    prev_passages = {p.slot: p for p in previous.passages}
+                    new_passages = {p.slot: p for p in draft.passages}
+                    for slot in prev_passages:
+                        if slot in scope and slot in new_passages:
+                            old_paras = [
+                                (p.ref, p.text) for p in prev_passages[slot].paragraphs
+                            ]
+                            new_paras = [
+                                (p.ref, p.text) for p in new_passages[slot].paragraphs
+                            ]
+                            if old_paras != new_paras:
+                                raise DraftFailure(
+                                    Defect("refinement", "refinement_scope", slot)
+                                )
             original = previous_assembly if op == "refine" else None
             try:
                 result = assemble(
@@ -3299,8 +3694,10 @@ def generate(
                     )
                     review_draft = ask(review_schema, "review", review_data)
                     if profile.severity_findings:
-                        issues = review_contract_issues(
-                            review_draft.model_dump().get("findings", [])
+                        dumped = review_draft.model_dump()
+                        issues = review_contract_issues(dumped.get("findings", []))
+                        issues += review_quality_issues(
+                            dumped.get("quality", {}), dumped.get("findings", [])
                         )
                         if issues:
                             raise DraftFailure(

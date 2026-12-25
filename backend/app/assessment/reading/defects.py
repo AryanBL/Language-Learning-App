@@ -36,7 +36,8 @@ CONTRACT_CODES = frozenset({
     "review_missing_evidence", "review_response_evidence", "review_contract",
     "review_provenance_unit", "review_provenance_duplicate",
     "review_unverified_evidence", "review_missing_answer",
-    "review_word_limit", "review_extract_evidence",
+    "review_word_limit", "review_extract_evidence", "review_quality",
+    "review_quality_consistency",
     "finding_severity", "finding_target", "finding_reason", "finding_evidence",
     "difficulty_actionability", "unsubstantiated_difficulty",
 })

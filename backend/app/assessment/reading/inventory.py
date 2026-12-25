@@ -66,6 +66,26 @@ def inventory(db, language, blueprints, screening=5, per_band=3, *, snapshot=Non
         )
 
 
+def pending_review_modules(db, language):
+    """Find validating reading modules awaiting review resume.
+
+    Returns rows of reading_modules where status='validating' and
+    provenance.outcome='review_pending'. These candidates have already
+    passed generation and only need the review step to complete.
+    """
+    return [
+        dict(row)
+        for row in db.execute(
+            """SELECT id, language, blueprint_id, blueprint_version, skill_version
+               FROM reading_modules
+               WHERE language=%s AND status='validating'
+               AND (provenance->>'outcome') = 'review_pending'
+               ORDER BY generated_at ASC""",
+            (language,),
+        ).fetchall()
+    ]
+
+
 def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *, pair_stock=True):
     demand = supply_plan.demand(db, language, snapshot)
     rows = list(inventory(db, language, blueprints, 0, target, snapshot=snapshot, gaps=demand))

@@ -23,6 +23,41 @@ def warnings(findings: Iterable[FindingRef]) -> list[str]:
     return [finding.code for finding in findings if finding.severity == "minor"]
 
 
+def review_quality_issues(quality: dict, findings: Iterable[dict]) -> list[str]:
+    """Require every negative quality summary to be explained by a finding.
+
+    Structured findings are authoritative. A false quality boolean with no
+    matching dimension finding is an unexplained reviewer contradiction, so it
+    is a recoverable review-contract failure rather than an educational
+    rejection or an advisory warning. A negative flag explained by a minor
+    finding remains non-blocking.
+    """
+    dimensions = {
+        "cefr_plausible": "cefr",
+        "competency_fit": "competency",
+        "distractors_plausible": "distractors",
+        "free_of_cross_item_leakage": "leakage",
+        "fair_and_accessible": "fairness",
+        "topic_and_genre_fit": "topic",
+        "writing_burden_appropriate": "writing_burden",
+        "passages_independent": "independence",
+    }
+    recorded = list(findings)
+    issues = []
+    for field, dimension in dimensions.items():
+        if quality.get(field) is not False:
+            continue
+        explained = any(
+            finding.get("dimension") == dimension
+            and str(finding.get("reason", "")).strip()
+            and (finding.get("affected") or finding.get("affected_ids"))
+            for finding in recorded
+        )
+        if not explained:
+            issues.append(f"review_quality_{field}")
+    return issues
+
+
 def review_contract_issues(findings: Iterable[dict]) -> list[str]:
     """Things that make a review unusable, rather than educationally negative.
 
