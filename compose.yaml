@@ -19,6 +19,9 @@ services:
       - "127.0.0.1:${MAILPIT_SMTP_HOST_PORT:-11025}:1025"
       - "127.0.0.1:8025:8025"
   reading-worker:
+    # Opt in with `--profile reading-bank`; default compose startup must not
+    # generate or review diagnostic content.
+    profiles: ["reading-bank"]
     image: language-learning-app-api:local
     env_file: .env
     volumes:

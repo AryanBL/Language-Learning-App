@@ -22,7 +22,7 @@ Start the complete app with one command.
 docker compose up --build
 ```
 
-Compose starts all five services automatically. The API applies database migrations at startup. The frontend and reading worker wait for the API readiness check to pass.
+Compose starts the four core services automatically. The API applies database migrations at startup, and the frontend waits for the API readiness check to pass. The reading worker is opt-in and does not start unless the `reading-bank` profile is explicitly enabled.
 
 | Service | Purpose | Local address |
 | --- | --- | --- |
@@ -30,9 +30,9 @@ Compose starts all five services automatically. The API applies database migrati
 | `api` | Backend and diagnostic endpoints | http://localhost:8000 |
 | `db` | PostgreSQL storage | `localhost:6432` |
 | `mailpit` | Verification email inbox | http://localhost:8025 |
-| `reading-worker` | Generate, review and stock reading passages | Background service |
+| `reading-worker` | Generate, review and stock reading passages | Opt-in via `--profile reading-bank` |
 
-The reading worker saves accepted passages in the database. For timed reading, the worker checks for new demand every two seconds and the page checks for accepted passages every three seconds. Set `READING_WAITING_ONLY=0` to build stock ahead of demand after approving provider usage.
+Start the reading worker explicitly with `docker compose --profile reading-bank up -d reading-worker`. It saves accepted passages in the database. For timed reading, the worker checks for new demand every two seconds and the page checks for accepted passages every three seconds. Set `READING_WAITING_ONLY=0` to build stock ahead of demand after approving provider usage.
 
 Press Ctrl+C to stop the stack. Database, audio and diagnostic logs persist in Docker volumes. Rebuild with the same startup command after code changes. The first build downloads container images and frontend dependencies.
 
@@ -107,7 +107,7 @@ npm run build
 
 For browser verification, build the frontend, provide Chromium and install `puppeteer-core@23.11.1` and `axe-core@4.14.1` in a tooling directory. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` pointing to the installed package and `AXE_SCRIPT` pointing to axe’s `axe.min.js`. Ports 3000 and 8000 must be free. The runner uses a private schema, a synthetic verification mailbox and temporary audio. It exercises both learning languages, English/Persian layout, practice, refresh, re-login and reassessment. For retained screenshots, set `BROWSER_ASSETS` to an output directory. Alternate ports require `BROWSER_API_PORT`, `BROWSER_FRONTEND_PORT` and a matching build-time API URL.
 
-If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose logs --tail=100 api db` from the repository root, then restart with `docker compose up --build`. For passage generation problems, check `docker compose logs --tail=100 reading-worker`. If the frontend image build fails while downloading npm packages, check access to the npm registry and retry the startup command. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
+If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose logs --tail=100 api db` from the repository root, then restart with `docker compose up --build`. For passage generation problems, check `docker compose --profile reading-bank logs --tail=100 reading-worker`. If the frontend image build fails while downloading npm packages, check access to the npm registry and retry the startup command. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
 
 The Mailpit inbox is at `http://localhost:8025`. For a host-run backend, Compose publishes SMTP on port `11025`. Set `MAILPIT_SMTP_HOST_PORT` to a free port if it is occupied and use that value for the host API's `SMTP_PORT`. The Compose API reaches Mailpit on its internal port `1025`. If signup saves your account but email delivery fails, request a new link after Mailpit is available.
 
