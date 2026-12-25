@@ -36,7 +36,7 @@ def review_contract_issues(findings: Iterable[dict]) -> list[str]:
             issues.append("finding_severity")
         if not finding.get("affected_ids") and not finding.get("affected"):
             issues.append("finding_target")
-        if finding.get("dimension") == "difficulty":
+        if finding.get("dimension") == "difficulty" and severity != "minor":
             required = (
                 "scope",
                 "intended_difficulty",

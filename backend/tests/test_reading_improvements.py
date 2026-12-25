@@ -242,6 +242,131 @@ def test_260_validate_review_blocks_unverified_evidence(monkeypatch):
         validate_review(candidate, review, warnings=[])
 
 
+def test_260_minor_difficulty_finding_needs_no_blocking_metadata():
+    minor = Finding(
+        dimension="difficulty",
+        severity="minor",
+        affected=["q1"],
+        reason="slightly steeper than the intended level",
+    )
+    assert minor.scope is None
+    assert review_contract_issues([minor.model_dump()]) == []
+    with pytest.raises(Exception):
+        Finding(
+            dimension="difficulty",
+            severity="major",
+            affected=["q1"],
+            reason="too hard for the intended level",
+        )
+    assert review_contract_issues(
+        [{
+            "dimension": "difficulty",
+            "severity": "major",
+            "affected": ["q1"],
+            "reason": "too hard",
+        }]
+    ) == ["difficulty_actionability"]
+
+
+def test_260_review_repair_accepts_finding_aliases_and_severity_case():
+    raw = {
+        "units": [],
+        "findings": [{
+            "dimension": "clarity",
+            "severity": " Minor ",
+            "affected_ids": ["q-a-1"],
+            "evidence_ids": ["e1"],
+            "reason": "slightly awkward",
+            "extra": "ignored",
+        }],
+    }
+    repaired = bank._repair_draft(raw, {"questions": []})
+    finding = repaired["findings"][0]
+    assert finding["affected"] == ["q-a-1"]
+    assert finding["evidence"] == ["e1"]
+    assert finding["severity"] == "minor"
+    assert Finding.model_validate(finding).severity == "minor"
+
+
+def test_260_advisory_quality_and_minor_findings_never_block(monkeypatch):
+    from test_reading_drafts import investigation_fixture
+    from app.assessment.reading.assembly import assemble, assemble_review
+
+    ctx, _, slots, _, draft = investigation_fixture("en", "B2", 1, monkeypatch)
+    result = assemble(draft, ctx, slots, "advisory")
+    candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
+    base = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
+    provenance = [
+        {"unit_id": unit.unit_id, "source": "reviewer_selected"} for unit in base.units
+    ]
+    unit_id = base.units[0].unit_id
+    review = base.model_copy(update={
+        "contract_version": "2.6.0",
+        "evidence_provenance": provenance,
+        "quality": base.quality.model_copy(update={"cefr_plausible": False}),
+        "findings": [
+            ReviewFinding(
+                dimension="difficulty",
+                affected_ids=[unit_id],
+                reason="slightly steep",
+                severity="minor",
+            )
+        ],
+    })
+    # Direct validation without a warning collector still treats minority as
+    # advisory; only blocking findings and core validity gates reject.
+    validate_review(candidate, review)
+
+
+def test_260_absence_evidence_needs_every_paragraph_not_fixed_order():
+    from app.assessment.reading.contracts import (
+        Evidence,
+        Option,
+        Options,
+        Paragraph,
+        Passage,
+        TrueFalseNotGiven,
+    )
+    from app.assessment.reading.validation import validate_evidence
+
+    passage = Passage(
+        id="p1",
+        ordinal=1,
+        target_band="B2",
+        genre="article",
+        topic="Gardens",
+        reading_purpose="main_idea",
+        title=None,
+        word_count=4,
+        paragraphs=[
+            Paragraph(id="pa", text="First one."),
+            Paragraph(id="pb", text="Second one."),
+        ],
+    )
+    unit = TrueFalseNotGiven(
+        id="u1",
+        passage_id="p1",
+        target_band="B2",
+        competency="R02",
+        prompt="Decide whether the claim is given.",
+        family="TRUE_FALSE_NOT_GIVEN",
+        response=Options(
+            options=[
+                Option(id="TRUE", text="True"),
+                Option(id="FALSE", text="False"),
+                Option(id="NOT_GIVEN", text="Not given"),
+            ]
+        ),
+    )
+    evidence = Evidence(
+        anchors=[],
+        searched_paragraph_ids=["pb", "pa"],
+        support_absent="No paragraph states it.",
+        contradiction_absent="No paragraph contradicts it.",
+    )
+    validate_evidence(evidence, "NOT_GIVEN", unit, passage)
+
+
 def test_260_review_pending_preserved_on_reviewer_failure(database, monkeypatch):
     monkeypatch.setenv("READING_TIMED_SKILL", "2.6.0")
     monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")

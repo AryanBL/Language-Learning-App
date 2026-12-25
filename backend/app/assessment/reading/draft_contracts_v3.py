@@ -33,7 +33,10 @@ class Finding(Contract):
     def actionable(self):
         if not self.affected:
             raise ValueError("finding must name an affected passage, question, or group")
-        if self.dimension == "difficulty":
+        # Only a blocking difficulty verdict needs the full structured
+        # justification. Minor difficulty notes are advisory warnings and must
+        # not turn into contract failures just because they are brief.
+        if self.dimension == "difficulty" and self.severity != "minor":
             missing = [
                 name
                 for name in (

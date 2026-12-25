@@ -1019,6 +1019,20 @@ def _repair_draft(raw, public=None):
         if isinstance(findings, list):
             for finding in findings:
                 if isinstance(finding, dict):
+                    # Public contracts name these affected_ids/evidence_ids, while
+                    # the reviewer wire contract uses affected/evidence. Accept
+                    # the unambiguous alias instead of discarding the target.
+                    if "affected" not in finding and isinstance(
+                        finding.get("affected_ids"), list
+                    ):
+                        finding["affected"] = finding["affected_ids"]
+                    if "evidence" not in finding and isinstance(
+                        finding.get("evidence_ids"), list
+                    ):
+                        finding["evidence"] = finding["evidence_ids"]
+                    severity = finding.get("severity")
+                    if isinstance(severity, str):
+                        finding["severity"] = severity.strip().lower()
                     for key in list(finding):
                         if key not in {
                             "dimension", "affected", "reason", "severity", "evidence",

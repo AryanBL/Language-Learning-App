@@ -89,8 +89,13 @@ def validate_evidence(
     passage: Passage,
 ):
     if isinstance(unit, TrueFalseNotGiven) and answer == "NOT_GIVEN":
+        # The reviewer or generator must search the whole passage. Paragraph
+        # order is presentation guidance, not an assessment-quality property.
+        searched = evidence.searched_paragraph_ids
+        expected = [p.id for p in passage.paragraphs]
         require(
-            evidence.searched_paragraph_ids == [p.id for p in passage.paragraphs]
+            len(searched) == len(expected)
+            and set(searched) == set(expected)
             and bool((evidence.support_absent or "").strip())
             and bool((evidence.contradiction_absent or "").strip()),
             "not_given_scope",
@@ -634,15 +639,14 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
                 "review_unverified_evidence",
             )
     quality = review.quality.model_dump()
-    if warnings is not None:
-        for field in (
-            "cefr_plausible",
-            "competency_fit",
-            "topic_and_genre_fit",
-            "distractors_plausible",
-        ):
-            if not quality.pop(field):
-                warnings.append("review_quality_" + field)
+    for field in (
+        "cefr_plausible",
+        "competency_fit",
+        "topic_and_genre_fit",
+        "distractors_plausible",
+    ):
+        if not quality.pop(field) and warnings is not None:
+            warnings.append("review_quality_" + field)
     require(all(quality.values()), "review_quality")
     records = [finding.model_dump() for finding in review.findings]
     issues = review_contract_issues(
