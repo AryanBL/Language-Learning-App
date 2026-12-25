@@ -638,26 +638,14 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
                 result.unit_id in source,
                 "review_unverified_evidence",
             )
+    # Quality booleans are advisory summaries in 2.6.0. Findings carry the
+    # authoritative severity policy; only mandatory validity gates reject.
     quality = review.quality.model_dump()
-    for field in (
-        "cefr_plausible",
-        "competency_fit",
-        "topic_and_genre_fit",
-        "distractors_plausible",
-    ):
-        if not quality.pop(field) and warnings is not None:
+    for field, passed in quality.items():
+        if not passed and warnings is not None:
             warnings.append("review_quality_" + field)
-    require(all(quality.values()), "review_quality")
     records = [finding.model_dump() for finding in review.findings]
-    issues = review_contract_issues(
-        [
-            {
-                **record,
-                "affected_ids": record.get("affected_ids"),
-            }
-            for record in records
-        ]
-    )
+    issues = review_contract_issues(records)
     require(not issues, issues[0] if issues else "review_contract")
     entities = {
         *(p.id for p in candidate.public.passages),
@@ -677,9 +665,13 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
             "finding_evidence",
         )
         if finding.dimension == "difficulty" and finding.severity != "minor":
+            # A blocking difficulty verdict must carry the structured metadata
+            # already checked above. Treating it as a contract issue keeps the
+            # reviewer recoverable instead of misclassifying a contradiction as
+            # an educational rejection.
             require(
                 difficulty_verdict_issue(False, [finding.model_dump()]) is None,
-                "unsubstantiated_difficulty",
+                "difficulty_actionability",
             )
         if finding.severity == "minor":
             if warnings is not None:

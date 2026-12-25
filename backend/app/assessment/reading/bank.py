@@ -195,18 +195,21 @@ def _paragraph_plan(target):
 
 
 def _paragraph_schema(props, definitions, passage, letters, *, word_pattern):
-    count = passage["paragraphs"]["max"]
+    bounds = passage["paragraphs"]
+    high = bounds["max"]
+    low = bounds.get("min", high)
     paragraph = deepcopy(definitions["DraftParagraph"])
-    paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:count]}
+    paragraph["properties"]["ref"] = {"type": "string", "enum": letters[:high]}
     props["paragraphs"].update(items=paragraph)
     if passage.get("word_budget"):
-        props["paragraphs"].update(minItems=count, maxItems=count)
+        # The blueprint owns a paragraph-count range, not only an upper bound.
+        props["paragraphs"].update(minItems=low, maxItems=high)
         if word_pattern:
-            low, high = passage["word_budget"]
+            low_words, high_words = passage["word_budget"]
             # Use one grammar constraint for prose. The draft model still checks its length.
             paragraph["properties"]["text"] = {
                 "type": "string",
-                "pattern": rf"^\S+( \S+){{{low - 1},{high - 1}}}$",
+                "pattern": rf"^\S+( \S+){{{low_words - 1},{high_words - 1}}}$",
             }
 
 
@@ -596,8 +599,33 @@ def _normalize_patch(raw):
                 continue
             item = deepcopy(item)
             item.setdefault("slot", key)
+            # Matching questions must not echo group options.
+            if str(item.get("family", "")).startswith("MATCHING_"):
+                item.pop("options", None)
             normalized[key] = item
         patch["questions"] = normalized
+    # Clean group-level echoes and null option definitions in refine patches.
+    if isinstance(patch.get("passages"), dict):
+        for passage in patch["passages"].values():
+            if not isinstance(passage, dict):
+                continue
+            groups = passage.get("groups")
+            if isinstance(groups, list):
+                for group in groups:
+                    if not isinstance(group, dict):
+                        continue
+                    group.pop("family", None)
+                    group.pop("questions", None)
+                    _repair_option_extras(group.get("options"))
+            elif isinstance(groups, dict):
+                for group in groups.values():
+                    if not isinstance(group, dict):
+                        continue
+                    group.pop("family", None)
+                    group.pop("questions", None)
+                    _repair_option_extras(group.get("options"))
+    for key in ("metadata", "word_count", "operation", "previous_content", "segment", "previous_passages"):
+        patch.pop(key, None)
     return patch
 
 
@@ -668,8 +696,18 @@ def _normalize_generate_shape(raw, slots, *, segment=None):
         # Prompt-guided models sometimes echo input metadata. The backend counts prose.
         if normalized.get("operation") == "generate":
             del normalized["operation"]
-        if type(normalized.get("word_count")) is int:
-            del normalized["word_count"]
+        for key in ("metadata", "word_count"):
+            if key == "word_count" and type(normalized.get(key)) is not int:
+                continue
+            normalized.pop(key, None)
+        passages = normalized.get("passages")
+        if isinstance(passages, dict):
+            for passage in passages.values():
+                if not isinstance(passage, dict):
+                    continue
+                passage.pop("metadata", None)
+                if type(passage.get("word_count")) is int:
+                    passage.pop("word_count")
 
     if "passages" not in normalized:
         lifted = {
@@ -719,6 +757,9 @@ def _normalize_generate_shape(raw, slots, *, segment=None):
                     if isinstance(group, dict):
                         group = deepcopy(group)
                         group.setdefault("ref", ref)
+                        group.pop("family", None)
+                        group.pop("questions", None)
+                        _repair_option_extras(group.get("options"))
                         converted.append(group)
                 passage["groups"] = converted
     return normalized
@@ -993,6 +1034,17 @@ def _repair_review_reference(unit, item, public):
     }
 
 
+def _repair_option_extras(options):
+    """Drop a null/empty documentation alias some models add to options."""
+    if not isinstance(options, list):
+        return
+    for option in options:
+        if not isinstance(option, dict):
+            continue
+        if "definition" in option and option.get("definition") in (None, ""):
+            option.pop("definition")
+
+
 def _repair_draft(raw, public=None):
     """Recover the content defects guidance cannot prevent.
 
@@ -1079,17 +1131,54 @@ def _repair_draft(raw, public=None):
                 if item["family"] == "REFERENCE_IDENTIFICATION":
                     _repair_review_reference(unit, item, public)
         return raw
-    questions = raw.get("questions")
+    # Authoring metadata belongs to the backend. Models may echo it alongside
+    # the content; dropping these known wrapper keys never changes meaning.
+    for key in (
+        "metadata",
+        "word_count",
+        "operation",
+        "previous_content",
+        "segment",
+        "previous_passages",
+    ):
+        if key in raw:
+            raw.pop(key)
     passages = raw.get("passages")
+    if isinstance(passages, dict):
+        converted = []
+        for key, item in passages.items():
+            if isinstance(item, dict):
+                item = deepcopy(item)
+                item.setdefault("slot", key)
+                converted.append(item)
+        raw["passages"] = converted
+        passages = raw["passages"]
+    questions = raw.get("questions")
+    if isinstance(questions, dict):
+        converted = []
+        for key, item in questions.items():
+            if isinstance(item, dict):
+                item = deepcopy(item)
+                item.setdefault("slot", key)
+                converted.append(item)
+        raw["questions"] = converted
+        questions = raw["questions"]
     if isinstance(passages, list):
         for passage in passages:
             if not isinstance(passage, dict):
                 continue
+            passage.pop("metadata", None)
+            if type(passage.get("word_count")) is int:
+                passage.pop("word_count")
             groups = passage.get("groups")
             if isinstance(groups, list):
                 for group in groups:
                     if isinstance(group, dict):
                         group.pop("family", None)
+                        # Group membership is allocation-owned, not model-owned.
+                        if isinstance(group.get("questions"), list):
+                            group.pop("questions")
+                        _repair_option_extras(group.get("options"))
             paragraphs = passage.get("paragraphs")
             if isinstance(paragraphs, dict) and all(
                 isinstance(item, dict) and item.get("ref") == ref
@@ -1120,6 +1209,12 @@ def _repair_draft(raw, public=None):
         # Slot metadata supplied for authoring is not part of the draft contract.
         question.pop("competency", None)
         question.pop("max_words", None)
+        # Matching questions sometimes echo the group's options. The canonical
+        # question branch has no options field, so drop an identical echo.
+        if str(question.get("family", "")).startswith("MATCHING_") and isinstance(
+            question.get("options"), list
+        ):
+            question.pop("options")
         if (
             question.get("family") == "MATCHING_INFORMATION"
             and isinstance(question.get("answer"), str)
@@ -1155,6 +1250,7 @@ def _repair_draft(raw, public=None):
             "REFERENCE_IDENTIFICATION",
             "VOCABULARY_IN_CONTEXT",
         ):
+            _repair_option_extras(question.get("options"))
             _repair_choice_answer(question, question.get("options"))
         rules = question.get("normalization")
         if isinstance(rules, dict) and isinstance(rules.get("surrounding_punctuation"), str):
@@ -1386,7 +1482,7 @@ def _segment_prompt(segment, data):
             "outside tables. Each choice question has four options with refs a–d. "
             "For true/false and writer-claim questions, put answer and evidence inside "
             "judgment. Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
-            "For NOT_GIVEN use evidence.kind=not_given with searched (all paragraph refs in "
+            "For NOT_GIVEN use evidence.kind=not_given with searched (all paragraph refs, in any "
             "order), support_absent, contradiction_absent and nearby (an array of excerpts). "
             "Leave anchors out of NOT_GIVEN evidence. Give one short justification per "
             "question. Copy each exact "
@@ -1406,9 +1502,17 @@ def _segment_prompt(segment, data):
             )
         return instructions
     words = plan["words"]
-    count = plan["paragraphs"]["max"]
+    bounds = plan["paragraphs"]
+    low_count = bounds.get("min", bounds["max"])
+    high_count = bounds["max"]
+    count = high_count
+    paragraph_range = (
+        f"exactly {count}"
+        if low_count == high_count
+        else f"between {low_count} and {high_count}"
+    )
     aim = words["target"]
-    per_paragraph = round(aim / count)
+    per_paragraph = round(aim / max(1, (low_count + high_count) // 2))
     sentence_count = max(2, round(per_paragraph / 15))
     audience = (
         "" if is_weighted(data.get("skill_version")) else f" for {plan['band']} readers"
@@ -1418,7 +1522,8 @@ def _segment_prompt(segment, data):
         instructions += (
             f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
             f"connected ideas. {plan['complexity']} "
-            f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
+            f"Use {paragraph_range} paragraphs labeled "
+            f"{', '.join(ascii_lowercase[:high_count])}. "
             f"Write {words['min']} to {words['max']} prose words excluding the title; "
             f"{aim} words is guidance, not an exact target. Let paragraph lengths follow "
             "the content rather than making every paragraph the same length. "
@@ -1429,7 +1534,8 @@ def _segment_prompt(segment, data):
         instructions += (
             f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
             f"connected ideas. {plan['complexity']} "
-            f"Use exactly {count} paragraphs labeled {', '.join(ascii_lowercase[:count])}. "
+            f"Use {paragraph_range} paragraphs labeled "
+            f"{', '.join(ascii_lowercase[:high_count])}. "
             f"Write {words['min']} to {words['max']} prose words excluding the title. "
             f"Aim for {aim} words total, about {per_paragraph} per paragraph. Plan about "
             f"{sentence_count} complete sentences per paragraph, varying sentence length with meaning. "
@@ -1490,7 +1596,14 @@ def _check_segment_slots(output, data):
                 return
         else:
             refs = [p.ref for p in passage.paragraphs]
-            if refs == list(ascii_lowercase[: plan["paragraphs"]["max"]]):
+            bounds = plan["paragraphs"]
+            low = bounds.get("min", bounds["max"])
+            allowed = set(ascii_lowercase[: bounds["max"]])
+            if (
+                low <= len(refs) <= bounds["max"]
+                and len(set(refs)) == len(refs)
+                and set(refs) <= allowed
+            ):
                 return
             path = ("passages", 0, "paragraphs")
     raise DraftFailure(Defect("draft_schema", "schema_validation", path=path, observed="slot_plan"))
@@ -1763,21 +1876,29 @@ class ConfiguredContent:
             elif phased and operation in ("generate", "refine"):
                 plan = data["slots"][0]
                 words_spec = plan["words"]
-                n = plan["paragraphs"]["max"]
+                bounds = plan["paragraphs"]
+                paragraph_low = bounds.get("min", bounds["max"])
+                n = bounds["max"]
+                paragraph_range = (
+                    f"exactly {n}"
+                    if paragraph_low == n
+                    else f"between {paragraph_low} and {n}"
+                )
                 aim = _safe_word_aim(words_spec)
-                per = max(1, round(aim / n))
+                per = max(1, round(aim / max(1, (paragraph_low + n) // 2)))
                 if operation == "generate":
                     low = max(1, per - 6)
                     high = max(low, min(plan["word_budget"][1], per + 6))
                     system += (
-                        f"\nWrite exactly {n} paragraphs, each about {per} words "
+                        f"\nWrite {paragraph_range} paragraphs, each about {per} words "
                         f"({low}-{high} words). Count only passage prose, not titles or "
                         "questions. "
                         f"The final passage MUST contain {words_spec['min']} to "
                         f"{words_spec['max']} words; aim for {aim} and NEVER exceed "
                         f"{words_spec['max']}. Before returning, count every paragraph, sum "
                         "the words, and shorten or expand until the total is inside the "
-                        "range; set word_count to that exact total. Keep rationale and "
+                        "range. The backend computes word_count from the prose; do not "
+                        "invent authoring metadata. Keep rationale and "
                         "justifications to one concise sentence each. Develop examples and "
                         "qualifications before drafting questions."
                     )
@@ -1857,7 +1978,8 @@ class ConfiguredContent:
                 system += (
                     "\nReturn units, quality and findings. Every finding must include "
                     "severity (critical, major or minor), a nonempty affected list of exact "
-                    "slot/passage refs and a concrete reason. A difficulty finding must also "
+                    "slot/passage refs and a concrete reason. A minor difficulty finding needs "
+                    "only those fields. A critical or major difficulty finding must also "
                     "include scope, intended and estimated difficulty, reading operation and "
                     "supporting evidence. Minor imperfections are warnings, not blocking defects."
                 )

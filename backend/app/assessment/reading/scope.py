@@ -8,7 +8,7 @@ from pydantic import Field
 from . import draft_contracts_v2 as timed
 from . import policy_v6
 from .profiles import is_weighted
-from .contracts import EXTRACTIVE, Contract, ReviewDimension, Text
+from .contracts import EXTRACTIVE, MATCHING, Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
 from .draft_contracts import DraftFinding, DraftParagraph, Ref
 
@@ -108,9 +108,13 @@ def supplement(source: Retriever, ctx, slots, budget=1400):
 
 
 def expand(scope, slots):
-    for group in slots[0]["groups"]:
-        if scope.intersection(group["questions"]):
-            scope.update(group["questions"])
+    """Include dependent matching-group members without widening unrelated items."""
+    for passage in slots:
+        for group in passage.get("groups", ()):
+            if group.get("family") not in MATCHING:
+                continue
+            if scope.intersection(group["questions"]):
+                scope.update(group["questions"])
     return scope
 
 

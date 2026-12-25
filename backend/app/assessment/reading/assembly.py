@@ -915,6 +915,9 @@ def assemble_review(
                 result.update(answer=answer, evidence=evidence)
         except DraftFailure as exc:
             raise exc.at(ref) from None
+        # An unsolved or unanswered unit has no reviewer evidence. Record that
+        # explicitly instead of silently omitting its provenance.
+        provenance.setdefault(question.public["id"], "unavailable")
         reviewed.append(result)
     entities = {ref: row.public["id"] for ref, row in assembly.passages.items()}
     entities.update({ref: row.public["id"] for ref, row in assembly.questions.items()})
@@ -941,7 +944,28 @@ def repair_scope(
     # Include the passage and its dependants when the question needs new source text.
     contexts = {d.entity for d in defects if d.code == "reference_context"}
     missing = {d.entity for d in defects if d.code in {"excerpt_not_found", "excerpt_ambiguous"}}
+    group_codes = {
+        "missing_distractor",
+        "heading_group",
+        "group_members",
+        "group_reuse",
+        "group_headers",
+        "group_options",
+        "review_distractors",
+    }
+    grouped = {
+        question
+        for defect in defects
+        if defect.code in group_codes
+        for question in (defect.entity,)
+    }
     for passage in slots:
+        for group in passage.get("groups", ()):
+            if (
+                group.get("family") in MATCHING
+                and grouped.intersection(group.get("questions", ()))
+            ):
+                affected.add(passage["slot"])
         if any(
             not keep_reference_passage
             and (

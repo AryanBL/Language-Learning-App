@@ -112,10 +112,10 @@ GUIDANCE = {
     "excerpt_not_found": "Quote an exact substring of the specified paragraph.",
     "excerpt_ambiguous": "Expand the excerpt until it has exactly one match in the paragraph.",
     "reference_target": "Cite the public expression and the exact text of the chosen option.",
-    "not_given_scope": "Record all paragraph references in order and explain both absences.",
+    "not_given_scope": "Record every paragraph reference and explain both absences.",
     "passage_length": (
-        "Keep the passage within the required word range and make word_count equal "
-        "the exact prose total."
+        "Keep the passage prose within the required word range; the backend computes "
+        "word_count from the prose."
     ),
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
     "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
@@ -168,6 +168,22 @@ class DraftFailure(ReadingError):
         )
 
 
+# Known schema/metadata field names can be named in diagnostics. Arbitrary
+# untrusted field names stay masked so free-form model text never leaks.
+DIAGNOSTIC_FIELDS = frozenset({
+    "metadata",
+    "word_count",
+    "definition",
+    "questions",
+    "operation",
+    "previous_content",
+    "segment",
+    "skill_version",
+    "blueprint_id",
+    "draft_version",
+})
+
+
 def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
     known: set[str] = set()
 
@@ -184,19 +200,23 @@ def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
                 visit(child)
 
     visit(schema.model_json_schema())
-    return [
-        Defect(
-            stage,
-            "schema_validation",
-            path=tuple(
-                part if isinstance(part, int) or part in known else "<field>"
-                for part in (
-                    entry["loc"][:-1] if entry["type"] == "extra_forbidden" else entry["loc"]
-                )[:12]
-            ),
-            observed=entry["type"],
+    defects = []
+    for entry in error.errors(include_url=False, include_context=False, include_input=False)[
+        :MAX_DEFECTS
+    ]:
+        location = list(entry["loc"])
+        if entry["type"] == "extra_forbidden":
+            named = location[-1] if location else None
+            location = location if named in DIAGNOSTIC_FIELDS else location[:-1]
+        defects.append(
+            Defect(
+                stage,
+                "schema_validation",
+                path=tuple(
+                    part if isinstance(part, int) or part in known else "<field>"
+                    for part in location[:12]
+                ),
+                observed=entry["type"],
+            )
         )
-        for entry in error.errors(include_url=False, include_context=False, include_input=False)[
-            :MAX_DEFECTS
-        ]
-    ]
+    return defects
