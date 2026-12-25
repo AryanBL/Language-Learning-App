@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T234819+0330-3179008f52f24af49b42623df9119d71",
+  "call_id": "6b6e94e8-e366-4882-9469-fdede34a4446",
+  "sequence": 1,
+  "kind": "api_call",
+  "started_at": "2026-12-24T20:18:19.933+00:00",
+  "started_at_local": "2026-12-24T23:48:19.933+03:30",
+  "workflow_elapsed_ms": 17476,
+  "context": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "30c92436-46c6-4e64-9e92-505bd6183020",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 1,
+    "provider": "gapgpt",
+    "model": "deepseek-v4.1-flash"
+  },
+  "request": {
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "size_bytes": 4493,
+    "summary": {
+      "message_count": 2,
+      "messages": [
+        {
+          "role": "system",
+          "chars": 3866
+        },
+        {
+          "role": "user",
+          "chars": 228
+        }
+      ],
+      "prompt_chars": 4094,
+      "model": "deepseek-v4.1-flash",
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "json": {
+      "model": "deepseek-v4.1-flash",
+      "max_tokens": 3000,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about public services. The reading purpose is information_and_argument. Choose a specific context and develop connected ideas. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Write 600 to 750 prose words excluding the title; 675 words is guidance, not an exact target. Let paragraph lengths follow the content rather than making every paragraph the same length. Return only the top-level passages field. Its entry contains slot, title and paragraphs. Each paragraph has exactly two fields, ref and text.\nUse a fresh title.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use a few precise words whose meaning is recoverable from nearby context, not a glossary.\n- Signal a shift, contrast or qualification so the organization of the argument is recoverable.\n- Give the writer a viewpoint with enough development that the writer's stance can be distinguished from a quoted view.\n- Place related but separately stated information in more than one paragraph so synthesis is genuinely required.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"passage\"}"
+        }
+      ],
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "30c92436-46c6-4e64-9e92-505bd6183020",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 1,
+    "provider": "gapgpt",
+    "model": "deepseek-v4.1-flash",
+    "duration_ms": 16999,
+    "response_bytes": 4765,
+    "raw_chars": 4765,
+    "parsed_keys": [
+      "passages"
+    ],
+    "http_status": 200,
+    "request_latency_ms": 16997,
+    "usage": {
+      "prompt_tokens": 886,
+      "input_tokens": 886,
+      "completion_tokens": 937,
+      "output_tokens": 937,
+      "total_tokens": 1823,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 886,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 937,
+      "cost": 0.000696
+    },
+    "actual_model": "deepseek-v4.1-flash",
+    "finish_reason": "stop",
+    "failed": false,
+    "error": null,
+    "retry_after": null,
+    "size_bytes": 4765,
+    "received_at": "2026-12-24T20:18:36.974+00:00",
+    "received_at_local": "2026-12-24T23:48:36.974+03:30",
+    "output": {
+      "passages": {
+        "passage-a": {
+          "slot": "passage-a",
+          "title": "The Quiet Queue: How a Library Card Became a Test of Belonging",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The Northside library opens at 9 a.m. On a Tuesday in March, 43 people wait outside. Most come for the free English classes held in the basement. A few come for the computers."
+            },
+            {
+              "ref": "b",
+              "text": "The queue is not just for books. It is a small public service with a large private meaning. For many newcomers, the library card is the first official document with their own name on it. That card is also a key: it unlocks job listings, housing forms, and school applications online. The staff know this, so they treat the card as more than a borrowing tool."
+            },
+            {
+              "ref": "c",
+              "text": "Yet the library faces a contradiction. Its budget assumes that borrowing books is the main service, so when book loans fell by 12 percent last year, the council questioned the library's value. But the same year, visits for digital help rose by 280. The council's funding formula, however, still ties money to book loans, not to the number of people who need a signature or a scanned passport. The result is a service that is heavily used but poorly measured."
+            },
+            {
+              "ref": "d",
+              "text": "A local charity, Open Shelf, argues that the library should be funded as a social service, not as a book warehouse. \"We see people who cannot afford a printer,\" says its director, Maya Chen. \"They come here to print a job application. If the library closes, they lose not just books but their only quiet place to think.\" Her view is that the library's real product is dignity, not paper."
+            },
+            {
+              "ref": "e",
+              "text": "I think Chen is partly right, but her claim oversimplifies the problem. The library is not just a social service, and it is not just a book lender. It is a hybrid institution that survives by doing several things at once. When one function declines, another rises, but the funding system rarely adjusts quickly. The real question is not whether the library is a social service. It is whether the council can see what the library actually does."
+            },
+            {
+              "ref": "f",
+              "text": "Consider the evidence. The library's job club meets on Fridays and has helped 62 people find work since January. One of them, a former factory worker named Peter, used the library computer to write his first CV at the age of 54. He now works at a warehouse. His story is not unusual, but it is invisible in the loan statistics. That is the gap between what is counted and what matters."
+            },
+            {
+              "ref": "g",
+              "text": "However, counting what matters is difficult. The council could measure visits, but a visit for a warm seat and a visit for a legal form are not the same. It could survey users, but surveys favor people who answer phones. It could track computer logins, but many people come for a human conversation, not a screen. Any new metric will be imperfect, and the library's defenders should admit that. A perfect measure is not available."
+            },
+            {
+              "ref": "h",
+              "text": "The deeper issue is political. Public services are judged by stories as much as by numbers. A library that lends books tells a simple story. A library that helps people write CVs tells a messier one. Politicians prefer the simple story, even when the messy one is true. That is why the library's future may depend less on its data and more on who is willing to speak for it."
+            },
+            {
+              "ref": "i",
+              "text": "So the queue outside Northside is not a problem to be solved. It is a signal. It shows that a library card can be a first step into a society that otherwise ignores you. The council should fund the library for what it does, not only for what it used to do. But the library must also change how it speaks about itself. If it waits for the old story to return, the queue may one day stand outside a closed door."
+            }
+          ]
+        }
+      }
+    },
+    "json": {
+      "id": "chatcmpl-20261225041823-ee224f31-ef9e-4bd6-82c0-584fb098786c",
+      "object": "chat.completion",
+      "created": 1798143515,
+      "model": "deepseek-v4.1-flash",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"passages\": {\n    \"passage-a\": {\n    \"slot\": \"passage-a\",\n    \"title\": \"The Quiet Queue: How a Library Card Became a Test of Belonging\",\n    \"paragraphs\": [\n    {\n    \"ref\": \"a\",\n    \"text\": \"The Northside library opens at 9 a.m. On a Tuesday in March, 43 people wait outside. Most come for the free English classes held in the basement. A few come for the computers.\"\n    },\n    {\n    \"ref\": \"b\",\n    \"text\": \"The queue is not just for books. It is a small public service with a large private meaning. For many newcomers, the library card is the first official document with their own name on it. That card is also a key: it unlocks job listings, housing forms, and school applications online. The staff know this, so they treat the card as more than a borrowing tool.\"\n    },\n    {\n    \"ref\": \"c\",\n    \"text\": \"Yet the library faces a contradiction. Its budget assumes that borrowing books is the main service, so when book loans fell by 12 percent last year, the council questioned the library's value. But the same year, visits for digital help rose by 280. The council's funding formula, however, still ties money to book loans, not to the number of people who need a signature or a scanned passport. The result is a service that is heavily used but poorly measured.\"\n    },\n    {\n    \"ref\": \"d\",\n    \"text\": \"A local charity, Open Shelf, argues that the library should be funded as a social service, not as a book warehouse. \\\"We see people who cannot afford a printer,\\\" says its director, Maya Chen. \\\"They come here to print a job application. If the library closes, they lose not just books but their only quiet place to think.\\\" Her view is that the library's real product is dignity, not paper.\"\n    },\n    {\n    \"ref\": \"e\",\n    \"text\": \"I think Chen is partly right, but her claim oversimplifies the problem. The library is not just a social service, and it is not just a book lender. It is a hybrid institution that survives by doing several things at once. When one function declines, another rises, but the funding system rarely adjusts quickly. The real question is not whether the library is a social service. It is whether the council can see what the library actually does.\"\n    },\n    {\n    \"ref\": \"f\",\n    \"text\": \"Consider the evidence. The library's job club meets on Fridays and has helped 62 people find work since January. One of them, a former factory worker named Peter, used the library computer to write his first CV at the age of 54. He now works at a warehouse. His story is not unusual, but it is invisible in the loan statistics. That is the gap between what is counted and what matters.\"\n    },\n    {\n    \"ref\": \"g\",\n    \"text\": \"However, counting what matters is difficult. The council could measure visits, but a visit for a warm seat and a visit for a legal form are not the same. It could survey users, but surveys favor people who answer phones. It could track computer logins, but many people come for a human conversation, not a screen. Any new metric will be imperfect, and the library's defenders should admit that. A perfect measure is not available.\"\n    },\n    {\n    \"ref\": \"h\",\n    \"text\": \"The deeper issue is political. Public services are judged by stories as much as by numbers. A library that lends books tells a simple story. A library that helps people write CVs tells a messier one. Politicians prefer the simple story, even when the messy one is true. That is why the library's future may depend less on its data and more on who is willing to speak for it.\"\n    },\n    {\n    \"ref\": \"i\",\n    \"text\": \"So the queue outside Northside is not a problem to be solved. It is a signal. It shows that a library card can be a first step into a society that otherwise ignores you. The council should fund the library for what it does, not only for what it used to do. But the library must also change how it speaks about itself. If it waits for the old story to return, the queue may one day stand outside a closed door.\"\n    }\n    ]\n  }\n  }\n}"
+          },
+          "finish_reason": "stop",
+          "logprobs": null
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 886,
+        "completion_tokens": 937,
+        "total_tokens": 1823,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "text_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "text_tokens": 0
+        },
+        "cost": 0.000696
+      },
+      "service_tier": "default"
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-24T20:18:19.933+00:00",
+    "started_at_local": "2026-12-24T23:48:19.933+03:30",
+    "workflow_elapsed_ms": 17538,
+    "ended_at": "2026-12-24T20:18:36.974+00:00",
+    "ended_at_local": "2026-12-24T23:48:36.974+03:30",
+    "duration_ms": 17107,
+    "request_latency_ms": 16997,
+    "attempt_ended_at": "2026-12-24T20:18:37.036+00:00",
+    "attempt_ended_at_local": "2026-12-24T23:48:37.036+03:30"
+  },
+  "provider": {
+    "provider": "gapgpt",
+    "model": "deepseek-v4.1-flash",
+    "actual_model": "deepseek-v4.1-flash",
+    "finish_reason": "stop"
+  },
+  "outcome": "returned",
+  "validation": {
+    "schema_validated": true,
+    "validated_at": "2026-12-24T20:18:37.007+00:00",
+    "validated_at_local": "2026-12-24T23:48:37.007+03:30",
+    "status": "passed",
+    "outcome": "returned",
+    "error": null,
+    "duration_ms": 17107,
+    "fallback": null,
+    "retry_after": null,
+    "normalizations": [
+      "unpack_passages"
+    ],
+    "schema_error_paths": [],
+    "at": "2026-12-24T20:18:37.036+00:00",
+    "at_local": "2026-12-24T23:48:37.036+03:30",
+    "returned_output": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Quiet Queue: How a Library Card Became a Test of Belonging",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The Northside library opens at 9 a.m. On a Tuesday in March, 43 people wait outside. Most come for the free English classes held in the basement. A few come for the computers."
+            },
+            {
+              "ref": "b",
+              "text": "The queue is not just for books. It is a small public service with a large private meaning. For many newcomers, the library card is the first official document with their own name on it. That card is also a key: it unlocks job listings, housing forms, and school applications online. The staff know this, so they treat the card as more than a borrowing tool."
+            },
+            {
+              "ref": "c",
+              "text": "Yet the library faces a contradiction. Its budget assumes that borrowing books is the main service, so when book loans fell by 12 percent last year, the council questioned the library's value. But the same year, visits for digital help rose by 280. The council's funding formula, however, still ties money to book loans, not to the number of people who need a signature or a scanned passport. The result is a service that is heavily used but poorly measured."
+            },
+            {
+              "ref": "d",
+              "text": "A local charity, Open Shelf, argues that the library should be funded as a social service, not as a book warehouse. \"We see people who cannot afford a printer,\" says its director, Maya Chen. \"They come here to print a job application. If the library closes, they lose not just books but their only quiet place to think.\" Her view is that the library's real product is dignity, not paper."
+            },
+            {
+              "ref": "e",
+              "text": "I think Chen is partly right, but her claim oversimplifies the problem. The library is not just a social service, and it is not just a book lender. It is a hybrid institution that survives by doing several things at once. When one function declines, another rises, but the funding system rarely adjusts quickly. The real question is not whether the library is a social service. It is whether the council can see what the library actually does."
+            },
+            {
+              "ref": "f",
+              "text": "Consider the evidence. The library's job club meets on Fridays and has helped 62 people find work since January. One of them, a former factory worker named Peter, used the library computer to write his first CV at the age of 54. He now works at a warehouse. His story is not unusual, but it is invisible in the loan statistics. That is the gap between what is counted and what matters."
+            },
+            {
+              "ref": "g",
+              "text": "However, counting what matters is difficult. The council could measure visits, but a visit for a warm seat and a visit for a legal form are not the same. It could survey users, but surveys favor people who answer phones. It could track computer logins, but many people come for a human conversation, not a screen. Any new metric will be imperfect, and the library's defenders should admit that. A perfect measure is not available."
+            },
+            {
+              "ref": "h",
+              "text": "The deeper issue is political. Public services are judged by stories as much as by numbers. A library that lends books tells a simple story. A library that helps people write CVs tells a messier one. Politicians prefer the simple story, even when the messy one is true. That is why the library's future may depend less on its data and more on who is willing to speak for it."
+            },
+            {
+              "ref": "i",
+              "text": "So the queue outside Northside is not a problem to be solved. It is a signal. It shows that a library card can be a first step into a society that otherwise ignores you. The council should fund the library for what it does, not only for what it used to do. But the library must also change how it speaks about itself. If it waits for the old story to return, the queue may one day stand outside a closed door."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rejection": null,
+  "passage_metrics": {
+    "paragraph_words": [
+      33,
+      66,
+      80,
+      70,
+      78,
+      72,
+      75,
+      70,
+      82
+    ],
+    "passage_words": 626
+  },
+  "ended_at": "2026-12-24T20:18:36.974+00:00",
+  "ended_at_local": "2026-12-24T23:48:36.974+03:30",
+  "failed": false
+}

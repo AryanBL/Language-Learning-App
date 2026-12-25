@@ -191,8 +191,8 @@ def test_normalize_generate_shape_is_noop_for_nested_keyed_output(monkeypatch):
 
 def test_review_units_keyed_by_slot_with_question_text_are_unpacked():
     questions = [
-        {"slot": "q-a-1", "family": "MULTIPLE_CHOICE"},
-        {"slot": "q-a-2", "family": "TRUE_FALSE_NOT_GIVEN"},
+        {"slot": "q-a-1", "family": "MULTIPLE_CHOICE", "prompt": "Which option matches?"},
+        {"slot": "q-a-2", "family": "TRUE_FALSE_NOT_GIVEN", "prompt": "Is the statement true?"},
     ]
     units = {
         "q-a-2": {"question": "Is the statement true?", "family": "TRUE_FALSE_NOT_GIVEN"},

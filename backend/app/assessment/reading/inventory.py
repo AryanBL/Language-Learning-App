@@ -80,6 +80,9 @@ def pending_review_modules(db, language):
                FROM reading_modules
                WHERE language=%s AND status='validating'
                AND (provenance->>'outcome') = 'review_pending'
+               AND coalesce(
+                   (provenance->'recovery'->>'next_eligible_at')::timestamptz, now()
+               ) <= now()
                ORDER BY generated_at ASC""",
             (language,),
         ).fetchall()
@@ -246,7 +249,8 @@ def metrics(db):
                     string_agg(DISTINCT route, ',' ORDER BY route) AS routes,
                     bool_or(m.accepted_at IS NOT NULL) accepted,
                     bool_or(m.accepted_at IS NOT NULL
-                            AND m.provenance->>'retry_count'='0') first_pass,
+                            AND coalesce((m.provenance->'acceptance'->>'first_pass')::boolean,
+                                         m.provenance->>'retry_count'='0')) first_pass,
                     count(*) FILTER (WHERE c->>'http_status'='429') throttled,
                     count(*) FILTER (WHERE c->>'outcome'='schema_validation') schema_errors,
                     count(*) FILTER (WHERE c->>'failure_stage' IN

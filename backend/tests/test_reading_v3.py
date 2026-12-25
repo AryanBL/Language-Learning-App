@@ -105,7 +105,7 @@ def test_only_paired_gap_markers_are_repaired():
     ]
 
 
-def test_duplicate_paragraph_ref_gets_the_next_missing_letter():
+def test_duplicate_paragraph_ref_is_a_contract_failure():
     raw = {
         "passages": [
             {
@@ -121,9 +121,8 @@ def test_duplicate_paragraph_ref_gets_the_next_missing_letter():
             {"paragraphs": [{"ref": "a"}, {"ref": "d"}]},
         ]
     }
-    out = bank._repair_draft(raw)
-    assert [p["ref"] for p in out["passages"][0]["paragraphs"]] == list("abcdef")
-    assert [p["ref"] for p in out["passages"][1]["paragraphs"]] == ["a", "d"]
+    with pytest.raises(DraftFailure, match="duplicate_reference"):
+        bank._repair_draft(raw)
 
 
 def test_repair_strips_authoring_metadata_and_orders_paragraphs():

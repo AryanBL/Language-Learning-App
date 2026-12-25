@@ -1,0 +1,335 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T235807+0330-325d801f2cbd4c908847a4bf7959d7bd",
+  "call_id": "8752e675-8a1b-490c-ace1-be5d9fdb7c43",
+  "sequence": 3,
+  "kind": "api_call",
+  "started_at": "2026-12-24T20:28:44.774+00:00",
+  "started_at_local": "2026-12-24T23:58:44.774+03:30",
+  "workflow_elapsed_ms": 48429,
+  "context": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "f2e8a499-a6f8-4b6e-9061-c525c958d1ac",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "length_repair",
+    "attempt": 2,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "request": {
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "size_bytes": 8825,
+    "summary": {
+      "message_count": 2,
+      "messages": [
+        {
+          "role": "system",
+          "chars": 4387
+        },
+        {
+          "role": "user",
+          "chars": 3901
+        }
+      ],
+      "prompt_chars": 8288,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "json": {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English opinion_article about technology in daily life. The reading purpose is information_and_argument. Choose a specific context and develop connected ideas. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Write 600 to 750 prose words excluding the title; 675 words is guidance, not an exact target. Let paragraph lengths follow the content rather than making every paragraph the same length. Return only the top-level passages field. Its entry contains slot, title and paragraphs. Each paragraph has exactly two fields, ref and text.\nRevise the supplied passage, which contains 461 prose words. Add about 214 words total so the finished passage is within the required range. Actual words by paragraph: a: 53, b: 64, c: 47, d: 50, e: 53, f: 44, g: 43, h: 52, i: 55. Keep natural differences in paragraph length. Preserve the title, paragraph order, existing facts, attribution and relationships. Return the full revised passage.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use a few precise words whose meaning is recoverable from nearby context, not a glossary.\n- Signal a shift, contrast or qualification so the organization of the argument is recoverable.\n- Give the writer a viewpoint with enough development that the writer's stance can be distinguished from a quoted view.\n- Place related but separately stated information in more than one paragraph so synthesis is genuinely required.\nCorrect the JSON shape errors reported in defects. Return all fields required by the response schema and omit fields it does not define.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[\"Regarding the Proposed Redevelopment of the Old Library Site: A Community Consultation Response\"],\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Double-Edged Screen\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"Morning commuters tap their subway cards against turnstiles, and the glow of smartphone screens briefly illuminates tired faces. In the café across the street, three receipts lie stacked, each printed with the exact time of the last transaction. These two facts capture how technology has insinuated itself into the rhythm of ordinary days.\"},{\"ref\":\"b\",\"text\":\"The convenience of contactless payment means that a single tap now replaces the familiar jangle of coins, yet the same ease can erase the tactile satisfaction of counting change. A teenager at the next table streams a lecture on climate science while simultaneously ordering a plant‑based latte through an app, illustrating how one device can serve learning, consumption and social connection in quick succession.\"},{\"ref\":\"c\",\"text\":\"When the Wi‑Fi drops in the office, productivity stalls and frustration rises, but the brief outage also reveals which tasks truly require a connection and which can proceed without it. This momentary disruption serves as a diagnostic tool, exposing the hidden dependencies that shape our work habits.\"},{\"ref\":\"d\",\"text\":\"Social media platforms promise to keep friends close, but the algorithmic feed often prioritizes outrage over genuine exchange. A recent study found that users who limit daily scrolling to thirty minutes report higher levels of life satisfaction, suggesting that the quality of digital interaction matters as much as the quantity.\"},{\"ref\":\"e\",\"text\":\"Streaming services have rewritten the economics of home entertainment, offering unlimited access to films and series for a modest monthly fee. However, the sheer volume of available content can lead to decision fatigue, as viewers spend more time browsing than watching, and the recommended titles often reflect past habits rather than exploratory curiosity.\"},{\"ref\":\"f\",\"text\":\"Wearable fitness trackers monitor heart rate, steps and sleep patterns, presenting data that encourages modest behavioral adjustments. Yet the constant focus on metrics can transform exercise into a numbers game, and some users report anxiety when the device registers an unexpected drop in activity.\"},{\"ref\":\"g\",\"text\":\"Smart home assistants respond to voice commands, dimming lights or adjusting thermostats without physical effort. This hands‑free convenience becomes problematic when the device misinterprets a casual conversation as a command, inadvertently recording private moments and raising questions about surveillance in the domestic sphere.\"},{\"ref\":\"h\",\"text\":\"Remote work tools have erased the geographical boundary between office and home, allowing collaboration across time zones with a single click. The trade‑off, however, is the blurring of work and leisure, as employees frequently check email at dinner, and the expectation of immediate responsiveness erodes the boundaries that once protected personal time.\"},{\"ref\":\"i\",\"text\":\"As technology deepens its imprint on daily life, the challenge lies in harnessing its benefits while remaining attentive to its subtle costs. The goal is not to reject innovation but to cultivate a mindful relationship, one where each new tool is weighed against its impact on focus, privacy and the simple pleasure of being unplugged.\"}]}],\"defects\":[{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":null,\"path\":[],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\"}]}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "f2e8a499-a6f8-4b6e-9061-c525c958d1ac",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "length_repair",
+    "attempt": 2,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "duration_ms": 11575,
+    "response_bytes": 5021,
+    "raw_chars": 5021,
+    "parsed_keys": [
+      "metadata",
+      "passages"
+    ],
+    "http_status": 200,
+    "request_latency_ms": 11567,
+    "usage": {
+      "prompt_tokens": 1757,
+      "input_tokens": 1757,
+      "completion_tokens": 835,
+      "output_tokens": 835,
+      "total_tokens": 2592,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 1757,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 835,
+      "cost": 0
+    },
+    "actual_model": "nvidia/nemotron-3.5-lightning:free",
+    "finish_reason": "stop",
+    "failed": false,
+    "error": null,
+    "retry_after": null,
+    "size_bytes": 5021,
+    "received_at": "2026-12-24T20:28:56.378+00:00",
+    "received_at_local": "2026-12-24T23:58:56.378+03:30",
+    "output": {
+      "passages": {
+        "passage-a": {
+          "slot": "passage-a",
+          "title": "The Double-Edged Screen",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Morning commuters tap their subway cards against turnstiles, and the glow of smartphone screens briefly illuminates tired faces. In the café across the street, three receipts lie stacked, each printed with the exact time of the last transaction. These two facts capture how technology has insinuated itself into the rhythm of ordinary days. It monitors the subtle shift in attention as screens dominate the morning rush."
+            },
+            {
+              "ref": "b",
+              "text": "The convenience of contactless payment means that a single tap now replaces the familiar jangle of coins, yet the same ease can erase the tactile satisfaction of counting change. A teenager at the next table streams a lecture on climate science while simultaneously ordering a plant‑based latte through an app, illustrating how one device can serve learning, consumption and social connection in quick succession. They demonstrate that a single interface can merge study, shopping and socializing without missing a beat."
+            },
+            {
+              "ref": "c",
+              "text": "When the Wi‑Fi drops in the office, productivity stalls and frustration rises, but the brief outage also reveals which tasks truly require a connection and which can proceed without it. This momentary disruption serves as a diagnostic tool, exposing the hidden dependencies that shape our work habits. The pause forces a reassessment of what is essential versus incidental."
+            },
+            {
+              "ref": "d",
+              "text": "Social media platforms promise to keep friends close, but the algorithmic feed often prioritizes outrage over genuine exchange. A recent study found that users who limit daily scrolling to thirty minutes report higher levels of life satisfaction, suggesting that the quality of digital interaction matters as much as the quantity. However, the thirty‑minute threshold proves difficult to maintain when notifications cascade throughout the day."
+            },
+            {
+              "ref": "e",
+              "text": "Streaming services have rewritten the economics of home entertainment, offering unlimited access to films and series for a modest monthly fee. Yet the sheer volume of available content can lead to decision fatigue, as viewers spend more time browsing than watching, and the recommended titles often reflect past habits rather than exploratory curiosity. This paradox shows that abundance can narrow rather than expand choice."
+            },
+            {
+              "ref": "f",
+              "text": "Wearable fitness trackers monitor heart rate, steps and sleep patterns, presenting data that encourages modest behavioral adjustments. Yet the constant focus on metrics can transform exercise into a numbers game, and some users report anxiety when the device registers an unexpected drop in activity. The pressure to meet daily step goals sometimes outweighs the joy of movement itself."
+            },
+            {
+              "ref": "g",
+              "text": "Smart home assistants respond to voice commands, dimming lights or adjusting thermostats without physical effort. This hands‑free convenience becomes problematic when the device misinterprets a casual conversation as a command, inadvertently recording private moments and raising questions about surveillance in the domestic sphere. A single misheard phrase can trigger a nightly log, turning everyday talk into data."
+            },
+            {
+              "ref": "h",
+              "text": "Remote work tools have erased the geographical boundary between office and home, allowing collaboration across time zones with a single click. The trade‑off, however, is the blurring of work and leisure, as employees frequently check email at dinner, and the expectation of immediate responsiveness erodes the boundaries that once protected personal time. The always‑on culture demands a disciplined boundary that many find hard to sustain."
+            },
+            {
+              "ref": "i",
+              "text": "As technology deepens its imprint on daily life, the challenge lies in harnessing its benefits while remaining attentive to its subtle costs. The goal is not to reject innovation but to cultivate a mindful relationship, one where each new tool is weighed against its impact on focus, privacy and the simple pleasure of being unplugged. Such balance requires ongoing negotiation rather than a final verdict."
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "prompt_version": "2.6.0",
+        "generated_at": "2025-01-23T14:42:23.598012"
+      }
+    },
+    "json": {
+      "id": "01a2a9bd-e716-747b-b13e-97001900da0e",
+      "object": "chat.completion",
+      "created": 1798144135,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"passages\":{\"passage-a\":{\"slot\":\"passage-a\",\"title\":\"The Double-Edged Screen\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"Morning commuters tap their subway cards against turnstiles, and the glow of smartphone screens briefly illuminates tired faces. In the café across the street, three receipts lie stacked, each printed with the exact time of the last transaction. These two facts capture how technology has insinuated itself into the rhythm of ordinary days. It monitors the subtle shift in attention as screens dominate the morning rush.\"},{\"ref\":\"b\",\"text\":\"The convenience of contactless payment means that a single tap now replaces the familiar jangle of coins, yet the same ease can erase the tactile satisfaction of counting change. A teenager at the next table streams a lecture on climate science while simultaneously ordering a plant‑based latte through an app, illustrating how one device can serve learning, consumption and social connection in quick succession. They demonstrate that a single interface can merge study, shopping and socializing without missing a beat.\"},{\"ref\":\"c\",\"text\":\"When the Wi‑Fi drops in the office, productivity stalls and frustration rises, but the brief outage also reveals which tasks truly require a connection and which can proceed without it. This momentary disruption serves as a diagnostic tool, exposing the hidden dependencies that shape our work habits. The pause forces a reassessment of what is essential versus incidental.\"},{\"ref\":\"d\",\"text\":\"Social media platforms promise to keep friends close, but the algorithmic feed often prioritizes outrage over genuine exchange. A recent study found that users who limit daily scrolling to thirty minutes report higher levels of life satisfaction, suggesting that the quality of digital interaction matters as much as the quantity. However, the thirty‑minute threshold proves difficult to maintain when notifications cascade throughout the day.\"},{\"ref\":\"e\",\"text\":\"Streaming services have rewritten the economics of home entertainment, offering unlimited access to films and series for a modest monthly fee. Yet the sheer volume of available content can lead to decision fatigue, as viewers spend more time browsing than watching, and the recommended titles often reflect past habits rather than exploratory curiosity. This paradox shows that abundance can narrow rather than expand choice.\"},{\"ref\":\"f\",\"text\":\"Wearable fitness trackers monitor heart rate, steps and sleep patterns, presenting data that encourages modest behavioral adjustments. Yet the constant focus on metrics can transform exercise into a numbers game, and some users report anxiety when the device registers an unexpected drop in activity. The pressure to meet daily step goals sometimes outweighs the joy of movement itself.\"},{\"ref\":\"g\",\"text\":\"Smart home assistants respond to voice commands, dimming lights or adjusting thermostats without physical effort. This hands‑free convenience becomes problematic when the device misinterprets a casual conversation as a command, inadvertently recording private moments and raising questions about surveillance in the domestic sphere. A single misheard phrase can trigger a nightly log, turning everyday talk into data.\"},{\"ref\":\"h\",\"text\":\"Remote work tools have erased the geographical boundary between office and home, allowing collaboration across time zones with a single click. The trade‑off, however, is the blurring of work and leisure, as employees frequently check email at dinner, and the expectation of immediate responsiveness erodes the boundaries that once protected personal time. The always‑on culture demands a disciplined boundary that many find hard to sustain.\"},{\"ref\":\"i\",\"text\":\"As technology deepens its imprint on daily life, the challenge lies in harnessing its benefits while remaining attentive to its subtle costs. The goal is not to reject innovation but to cultivate a mindful relationship, one where each new tool is weighed against its impact on focus, privacy and the simple pleasure of being unplugged. Such balance requires ongoing negotiation rather than a final verdict.\"}]}},\"metadata\":{\"prompt_version\":\"2.6.0\",\"generated_at\":\"2025-01-23T14:42:23.598012\"}                        \n}"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1757,
+        "completion_tokens": 835,
+        "total_tokens": 2592,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0
+      },
+      "system_fingerprint": "fp_es6ambh1lv"
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-24T20:28:44.774+00:00",
+    "started_at_local": "2026-12-24T23:58:44.774+03:30",
+    "workflow_elapsed_ms": 48463,
+    "ended_at": "2026-12-24T20:28:56.378+00:00",
+    "ended_at_local": "2026-12-24T23:58:56.378+03:30",
+    "duration_ms": 11641,
+    "request_latency_ms": 11567,
+    "attempt_ended_at": "2026-12-24T20:28:56.412+00:00",
+    "attempt_ended_at_local": "2026-12-24T23:58:56.412+03:30"
+  },
+  "provider": {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "actual_model": "nvidia/nemotron-3.5-lightning:free",
+    "finish_reason": "stop"
+  },
+  "outcome": "rejected",
+  "validation": {
+    "status": "failed",
+    "outcome": "rejected",
+    "error": "schema_validation",
+    "duration_ms": 11641,
+    "fallback": null,
+    "retry_after": null,
+    "normalizations": [
+      "unpack_passages"
+    ],
+    "schema_error_paths": [
+      []
+    ],
+    "at": "2026-12-24T20:28:56.468+00:00",
+    "at_local": "2026-12-24T23:58:56.468+03:30",
+    "returned_output": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Double-Edged Screen",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Morning commuters tap their subway cards against turnstiles, and the glow of smartphone screens briefly illuminates tired faces. In the café across the street, three receipts lie stacked, each printed with the exact time of the last transaction. These two facts capture how technology has insinuated itself into the rhythm of ordinary days. It monitors the subtle shift in attention as screens dominate the morning rush."
+            },
+            {
+              "ref": "b",
+              "text": "The convenience of contactless payment means that a single tap now replaces the familiar jangle of coins, yet the same ease can erase the tactile satisfaction of counting change. A teenager at the next table streams a lecture on climate science while simultaneously ordering a plant‑based latte through an app, illustrating how one device can serve learning, consumption and social connection in quick succession. They demonstrate that a single interface can merge study, shopping and socializing without missing a beat."
+            },
+            {
+              "ref": "c",
+              "text": "When the Wi‑Fi drops in the office, productivity stalls and frustration rises, but the brief outage also reveals which tasks truly require a connection and which can proceed without it. This momentary disruption serves as a diagnostic tool, exposing the hidden dependencies that shape our work habits. The pause forces a reassessment of what is essential versus incidental."
+            },
+            {
+              "ref": "d",
+              "text": "Social media platforms promise to keep friends close, but the algorithmic feed often prioritizes outrage over genuine exchange. A recent study found that users who limit daily scrolling to thirty minutes report higher levels of life satisfaction, suggesting that the quality of digital interaction matters as much as the quantity. However, the thirty‑minute threshold proves difficult to maintain when notifications cascade throughout the day."
+            },
+            {
+              "ref": "e",
+              "text": "Streaming services have rewritten the economics of home entertainment, offering unlimited access to films and series for a modest monthly fee. Yet the sheer volume of available content can lead to decision fatigue, as viewers spend more time browsing than watching, and the recommended titles often reflect past habits rather than exploratory curiosity. This paradox shows that abundance can narrow rather than expand choice."
+            },
+            {
+              "ref": "f",
+              "text": "Wearable fitness trackers monitor heart rate, steps and sleep patterns, presenting data that encourages modest behavioral adjustments. Yet the constant focus on metrics can transform exercise into a numbers game, and some users report anxiety when the device registers an unexpected drop in activity. The pressure to meet daily step goals sometimes outweighs the joy of movement itself."
+            },
+            {
+              "ref": "g",
+              "text": "Smart home assistants respond to voice commands, dimming lights or adjusting thermostats without physical effort. This hands‑free convenience becomes problematic when the device misinterprets a casual conversation as a command, inadvertently recording private moments and raising questions about surveillance in the domestic sphere. A single misheard phrase can trigger a nightly log, turning everyday talk into data."
+            },
+            {
+              "ref": "h",
+              "text": "Remote work tools have erased the geographical boundary between office and home, allowing collaboration across time zones with a single click. The trade‑off, however, is the blurring of work and leisure, as employees frequently check email at dinner, and the expectation of immediate responsiveness erodes the boundaries that once protected personal time. The always‑on culture demands a disciplined boundary that many find hard to sustain."
+            },
+            {
+              "ref": "i",
+              "text": "As technology deepens its imprint on daily life, the challenge lies in harnessing its benefits while remaining attentive to its subtle costs. The goal is not to reject innovation but to cultivate a mindful relationship, one where each new tool is weighed against its impact on focus, privacy and the simple pleasure of being unplugged. Such balance requires ongoing negotiation rather than a final verdict."
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "prompt_version": "2.6.0",
+        "generated_at": "2025-01-23T14:42:23.598012"
+      }
+    },
+    "failure_stage": "draft_schema",
+    "reason": "schema_validation",
+    "defects": [
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": null,
+        "path": [],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "rejection": {
+    "stage": "draft_schema",
+    "reason": "schema_validation",
+    "code": "schema_validation",
+    "entity": null,
+    "attempt": 2,
+    "segment": "length_repair",
+    "at": "2026-12-24T20:28:56.468+00:00",
+    "at_local": "2026-12-24T23:58:56.468+03:30",
+    "defects": [
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": null,
+        "path": [],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "passage_metrics": {
+    "paragraph_words": [
+      66,
+      80,
+      58,
+      64,
+      64,
+      58,
+      57,
+      65,
+      65
+    ],
+    "passage_words": 577
+  },
+  "ended_at": "2026-12-24T20:28:56.378+00:00",
+  "ended_at_local": "2026-12-24T23:58:56.378+03:30",
+  "failed": true
+}

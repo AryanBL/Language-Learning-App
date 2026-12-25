@@ -1,0 +1,1812 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+  "skill": "reading",
+  "started_at": "2026-12-24T20:09:19.067+00:00",
+  "started_at_local": "2026-12-24T23:39:19.067+03:30",
+  "finished_at": "2026-12-24T20:11:10.569+00:00",
+  "finished_at_local": "2026-12-24T23:41:10.569+03:30",
+  "duration_ms": 111502,
+  "status": "finished",
+  "result": {
+    "module_id": null,
+    "accepted": false,
+    "reasons": [
+      "timeout",
+      "circuit_open"
+    ]
+  },
+  "verdict": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+    "candidate": 2,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 4,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "outcome": "rejected",
+    "reason": "circuit_open",
+    "code": "circuit_open",
+    "stage": "provider_transport",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "circuit_open",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ],
+    "warnings": [],
+    "passage_verdicts": [
+      {
+        "passage_slot": "passage-a",
+        "outcome": "rejected",
+        "reasons": [
+          {
+            "stage": "provider_transport",
+            "code": "circuit_open",
+            "entity": null,
+            "path": [],
+            "observed": null,
+            "category": "execution",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint.",
+            "scope": "passage"
+          }
+        ]
+      }
+    ]
+  },
+  "passages": [
+    {
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "passage_slot": "passage-a",
+      "passage_id": null,
+      "outcome": "rejected",
+      "module_outcome": "rejected",
+      "reasons": [
+        {
+          "stage": "provider_transport",
+          "code": "circuit_open",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        }
+      ],
+      "warnings": [],
+      "band": "B2",
+      "genre": "feature_article",
+      "topic": "public services",
+      "word_count": null,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 0,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "provider_transport": "failed"
+      }
+    }
+  ],
+  "rejections": [
+    {
+      "at": "2026-12-24T20:09:34.108+00:00",
+      "at_local": "2026-12-24T23:39:34.108+03:30",
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "segment": "passage",
+      "attempt": 1,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "slot_plan",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:09:50.023+00:00",
+      "at_local": "2026-12-24T23:39:50.023+03:30",
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "segment": "passage",
+      "attempt": 2,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:10:55.594+00:00",
+      "at_local": "2026-12-24T23:40:55.594+03:30",
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "segment": "length_repair",
+      "attempt": 1,
+      "stage": "provider_transport",
+      "reason": "timeout",
+      "code": "timeout",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:11:08.076+00:00",
+      "at_local": "2026-12-24T23:41:08.076+03:30",
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "segment": "passage",
+      "attempt": 3,
+      "stage": "provider_transport",
+      "reason": "timeout",
+      "code": "timeout",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:11:10.418+00:00",
+      "at_local": "2026-12-24T23:41:10.418+03:30",
+      "call_id": null,
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "segment": "passage",
+      "attempt": 4,
+      "stage": "provider_transport",
+      "reason": "circuit_open",
+      "code": "circuit_open",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "provider_transport",
+          "code": "circuit_open",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    }
+  ],
+  "error": null,
+  "calls": [
+    {
+      "sequence": 1,
+      "file": "calls/001-generate-attempt-1.json",
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "draft_schema",
+      "rejection": {
+        "stage": "draft_schema",
+        "reason": "schema_validation",
+        "code": "schema_validation",
+        "entity": null,
+        "attempt": 1,
+        "segment": "passage",
+        "at": "2026-12-24T20:09:34.108+00:00",
+        "at_local": "2026-12-24T23:39:34.108+03:30",
+        "defects": [
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "passages",
+              0,
+              "paragraphs"
+            ],
+            "observed": "slot_plan",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "passages",
+          0,
+          "paragraphs"
+        ]
+      ],
+      "passage_metrics": {
+        "paragraph_words": [
+          57,
+          64,
+          73,
+          56,
+          65,
+          67,
+          77
+        ],
+        "passage_words": 459
+      },
+      "duration_ms": 14445,
+      "usage": {
+        "prompt_tokens": 894,
+        "input_tokens": 894,
+        "completion_tokens": 894,
+        "output_tokens": 894,
+        "total_tokens": 1788,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 894,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 894,
+        "cost": 0
+      }
+    },
+    {
+      "sequence": 2,
+      "file": "calls/002-generate-attempt-2.json",
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "passage_length_check",
+      "rejection": {
+        "stage": "passage_length_check",
+        "reason": "passage_length",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "attempt": 2,
+        "segment": "passage",
+        "at": "2026-12-24T20:09:50.023+00:00",
+        "at_local": "2026-12-24T23:39:50.023+03:30",
+        "defects": [
+          {
+            "stage": "passage_length_check",
+            "code": "passage_length",
+            "entity": "passage-a",
+            "path": [],
+            "observed": null,
+            "category": "structural",
+            "severity": null,
+            "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          41,
+          43,
+          43,
+          40,
+          46,
+          50,
+          50,
+          46,
+          49
+        ],
+        "passage_words": 408
+      },
+      "duration_ms": 15666,
+      "usage": {
+        "prompt_tokens": 980,
+        "input_tokens": 980,
+        "completion_tokens": 1197,
+        "output_tokens": 1197,
+        "total_tokens": 2177,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 980,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1197,
+        "cost": 0
+      }
+    },
+    {
+      "sequence": 3,
+      "file": "calls/003-generate-attempt-1.json",
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "actual_model": null,
+      "http_status": null,
+      "failed": true,
+      "error": "timeout",
+      "finish_reason": null,
+      "outcome": "rejected",
+      "validation_failure": "provider_transport",
+      "rejection": {
+        "stage": "provider_transport",
+        "reason": "timeout",
+        "code": "timeout",
+        "entity": null,
+        "attempt": 1,
+        "segment": "length_repair",
+        "at": "2026-12-24T20:10:55.594+00:00",
+        "at_local": "2026-12-24T23:40:55.594+03:30",
+        "defects": [
+          {
+            "stage": "provider_transport",
+            "code": "timeout",
+            "entity": null,
+            "path": [],
+            "observed": null,
+            "category": "execution",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          }
+        ]
+      },
+      "normalizations": null,
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [],
+        "passage_words": null
+      },
+      "duration_ms": 65377,
+      "usage": null
+    },
+    {
+      "sequence": 4,
+      "file": "calls/004-generate-attempt-3.json",
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "actual_model": null,
+      "http_status": null,
+      "failed": true,
+      "error": "timeout",
+      "finish_reason": null,
+      "outcome": "rejected",
+      "validation_failure": "provider_transport",
+      "rejection": {
+        "stage": "provider_transport",
+        "reason": "timeout",
+        "code": "timeout",
+        "entity": null,
+        "attempt": 3,
+        "segment": "passage",
+        "at": "2026-12-24T20:11:08.076+00:00",
+        "at_local": "2026-12-24T23:41:08.076+03:30",
+        "defects": [
+          {
+            "stage": "provider_transport",
+            "code": "timeout",
+            "entity": null,
+            "path": [],
+            "observed": null,
+            "category": "execution",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          }
+        ]
+      },
+      "normalizations": null,
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [],
+        "passage_words": null
+      },
+      "duration_ms": 10028,
+      "usage": null
+    }
+  ],
+  "totals": {
+    "api_calls": 4,
+    "completed_calls": 4,
+    "failed_calls": 2,
+    "rejected_calls": 4,
+    "calls_by_operation": {
+      "generate": 4
+    },
+    "http_statuses": {
+      "200": 2
+    },
+    "usage": {
+      "input_tokens": {
+        "sum": 1874,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 2091,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 3965,
+        "observations": 2
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "uncached_input_tokens": {
+        "sum": 1874,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 2091,
+        "observations": 2
+      },
+      "cost": {
+        "sum": 0,
+        "observations": 2
+      }
+    }
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-24T20:09:19.067+00:00",
+      "local_timestamp": "2026-12-24T23:39:19.067+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "event": "started",
+      "elapsed_ms": 0,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:09:19.488+00:00",
+      "local_timestamp": "2026-12-24T23:39:19.488+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "event": "candidate",
+      "elapsed_ms": 421,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:09:19.508+00:00",
+      "local_timestamp": "2026-12-24T23:39:19.508+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": null,
+      "event": "attempt",
+      "elapsed_ms": 441,
+      "failed": false,
+      "call_counts": {
+        "passage": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 1728,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:09:19.526+00:00",
+      "local_timestamp": "2026-12-24T23:39:19.526+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "request",
+      "elapsed_ms": 458,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 4507,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 4094,
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:09:34.015+00:00",
+      "local_timestamp": "2026-12-24T23:39:34.015+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "response",
+      "elapsed_ms": 14947,
+      "failed": false,
+      "duration_ms": 14445,
+      "response_bytes": 5446,
+      "raw_chars": 5446,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 14441,
+      "usage": {
+        "prompt_tokens": 894,
+        "input_tokens": 894,
+        "completion_tokens": 894,
+        "output_tokens": 894,
+        "total_tokens": 1788,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 894,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 894,
+        "cost": 0
+      },
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:09:34.050+00:00",
+      "local_timestamp": "2026-12-24T23:39:34.050+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt_end",
+      "elapsed_ms": 14982,
+      "failed": true,
+      "duration_ms": 14528,
+      "outcome": "schema_validation",
+      "error": "schema_validation",
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "usage": {
+        "prompt_tokens": 894,
+        "input_tokens": 894,
+        "completion_tokens": 894,
+        "output_tokens": 894,
+        "total_tokens": 1788,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 894,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 894,
+        "cost": 0
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": "schema_validation",
+      "paragraph_words": [
+        57,
+        64,
+        73,
+        56,
+        65,
+        67,
+        77
+      ],
+      "passage_words": 459,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "passages",
+          0,
+          "paragraphs"
+        ]
+      ],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:09:34.108+00:00",
+      "local_timestamp": "2026-12-24T23:39:34.108+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "4b0e83a3-fa4e-4f12-908b-ac57021a4267",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "rejection",
+      "elapsed_ms": 15041,
+      "failed": true,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "slot_plan",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:09:34.162+00:00",
+      "local_timestamp": "2026-12-24T23:39:34.162+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt",
+      "elapsed_ms": 15095,
+      "failed": false,
+      "call_counts": {
+        "passage": 2
+      },
+      "schema": "Passage230",
+      "request_chars": 1982,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:09:34.179+00:00",
+      "local_timestamp": "2026-12-24T23:39:34.179+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "request",
+      "elapsed_ms": 15112,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 4912,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 4466,
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:09:49.874+00:00",
+      "local_timestamp": "2026-12-24T23:39:49.874+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "response",
+      "elapsed_ms": 30807,
+      "failed": false,
+      "duration_ms": 15666,
+      "response_bytes": 7122,
+      "raw_chars": 7122,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 15660,
+      "usage": {
+        "prompt_tokens": 980,
+        "input_tokens": 980,
+        "completion_tokens": 1197,
+        "output_tokens": 1197,
+        "total_tokens": 2177,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 980,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1197,
+        "cost": 0
+      },
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:09:49.908+00:00",
+      "local_timestamp": "2026-12-24T23:39:49.908+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "validated",
+      "elapsed_ms": 30840,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:09:49.939+00:00",
+      "local_timestamp": "2026-12-24T23:39:49.939+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt_end",
+      "elapsed_ms": 30872,
+      "failed": false,
+      "duration_ms": 15762,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "nvidia/nemotron-3.5-lightning:free",
+      "usage": {
+        "prompt_tokens": 980,
+        "input_tokens": 980,
+        "completion_tokens": 1197,
+        "output_tokens": 1197,
+        "total_tokens": 2177,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 980,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1197,
+        "cost": 0
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        41,
+        43,
+        43,
+        40,
+        46,
+        50,
+        50,
+        46,
+        49
+      ],
+      "passage_words": 408,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:09:49.988+00:00",
+      "local_timestamp": "2026-12-24T23:39:49.988+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 30921,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "outcome": "rejected",
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "passage_words": 408,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:09:50.023+00:00",
+      "local_timestamp": "2026-12-24T23:39:50.023+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "74272eee-6c74-49f2-875b-68438b5382d9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "rejection",
+      "elapsed_ms": 30955,
+      "failed": true,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:09:50.077+00:00",
+      "local_timestamp": "2026-12-24T23:39:50.077+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt",
+      "elapsed_ms": 31010,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 4844,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:09:50.093+00:00",
+      "local_timestamp": "2026-12-24T23:39:50.093+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "request",
+      "elapsed_ms": 31026,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 7950,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 7439,
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.500+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.500+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "response",
+      "elapsed_ms": 96433,
+      "failed": true,
+      "duration_ms": 65377,
+      "response_bytes": 0,
+      "raw_chars": 0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.539+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.539+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": null,
+      "event": "attempt_end",
+      "elapsed_ms": 96472,
+      "failed": true,
+      "duration_ms": 65448,
+      "outcome": "timeout",
+      "error": "timeout",
+      "actual_model": null,
+      "usage": null,
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [],
+      "passage_words": null,
+      "normalizations": [],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.594+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.594+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "rejection",
+      "elapsed_ms": 96527,
+      "failed": true,
+      "stage": "provider_transport",
+      "reason": "timeout",
+      "code": "timeout",
+      "entity": null,
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.644+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.644+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "passage_verdict",
+      "elapsed_ms": 96577,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "passage_id": null,
+      "outcome": "rejected",
+      "module_outcome": "rejected",
+      "reasons": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        }
+      ],
+      "warnings": [],
+      "band": "B2",
+      "genre": "feature_article",
+      "topic": "public services",
+      "word_count": null,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 0,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.687+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.687+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "candidate_verdict",
+      "elapsed_ms": 96620,
+      "failed": false,
+      "outcome": "rejected",
+      "reason": "timeout",
+      "code": "timeout",
+      "stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ],
+      "warnings": [],
+      "passage_verdicts": [
+        {
+          "passage_slot": "passage-a",
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "stage": "provider_transport",
+              "code": "timeout",
+              "entity": null,
+              "path": [],
+              "observed": null,
+              "category": "execution",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.729+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.729+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "candidate",
+      "elapsed_ms": 96662,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:10:55.745+00:00",
+      "local_timestamp": "2026-12-24T23:40:55.745+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "retry_wait_start",
+      "elapsed_ms": 96678,
+      "failed": false,
+      "seconds": 2.1348068641907476
+    },
+    {
+      "timestamp": "2026-12-24T20:10:57.894+00:00",
+      "local_timestamp": "2026-12-24T23:40:57.894+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "retry_wait_end",
+      "elapsed_ms": 98826,
+      "failed": false,
+      "duration_ms": 2148,
+      "seconds": 2.1348068641907476
+    },
+    {
+      "timestamp": "2026-12-24T20:10:57.908+00:00",
+      "local_timestamp": "2026-12-24T23:40:57.908+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt",
+      "elapsed_ms": 98841,
+      "failed": false,
+      "call_counts": {
+        "passage": 3,
+        "length_repair": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 1945,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:10:57.926+00:00",
+      "local_timestamp": "2026-12-24T23:40:57.926+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "request",
+      "elapsed_ms": 98858,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 4733,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 4294,
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:11:07.984+00:00",
+      "local_timestamp": "2026-12-24T23:41:07.984+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "response",
+      "elapsed_ms": 108916,
+      "failed": true,
+      "duration_ms": 10028,
+      "response_bytes": 0,
+      "raw_chars": 0,
+      "error": "timeout"
+    },
+    {
+      "timestamp": "2026-12-24T20:11:08.024+00:00",
+      "local_timestamp": "2026-12-24T23:41:08.024+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "provider": "kilo",
+      "model": null,
+      "event": "attempt_end",
+      "elapsed_ms": 108956,
+      "failed": true,
+      "duration_ms": 10101,
+      "outcome": "timeout",
+      "error": "timeout",
+      "actual_model": null,
+      "usage": null,
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [],
+      "passage_words": null,
+      "normalizations": [],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 3,
+        "length_repair": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:11:08.076+00:00",
+      "local_timestamp": "2026-12-24T23:41:08.076+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "rejection",
+      "elapsed_ms": 109008,
+      "failed": true,
+      "stage": "provider_transport",
+      "reason": "timeout",
+      "code": "timeout",
+      "entity": null,
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "provider_transport",
+          "code": "timeout",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:11:08.129+00:00",
+      "local_timestamp": "2026-12-24T23:41:08.129+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "retry_wait_start",
+      "elapsed_ms": 109061,
+      "failed": false,
+      "seconds": 2.1960465501843607
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.338+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.338+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 3,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "retry_wait_end",
+      "elapsed_ms": 111271,
+      "failed": false,
+      "duration_ms": 2209,
+      "seconds": 2.1960465501843607
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.353+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.353+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "attempt",
+      "elapsed_ms": 111286,
+      "failed": false,
+      "call_counts": {
+        "passage": 4,
+        "length_repair": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 1945,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.372+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.372+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": null,
+      "event": "attempt_end",
+      "elapsed_ms": 111305,
+      "failed": true,
+      "duration_ms": 6,
+      "outcome": "circuit_open",
+      "error": "circuit_open",
+      "actual_model": null,
+      "usage": null,
+      "fallback": null,
+      "retry_after": 5.647836,
+      "validation_failure": null,
+      "paragraph_words": [],
+      "passage_words": null,
+      "normalizations": [],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 4,
+        "length_repair": 1
+      },
+      "request_attempted": false
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.418+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.418+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "rejection",
+      "elapsed_ms": 111351,
+      "failed": true,
+      "stage": "provider_transport",
+      "reason": "circuit_open",
+      "code": "circuit_open",
+      "entity": null,
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "provider_transport",
+          "code": "circuit_open",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.461+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.461+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "passage_verdict",
+      "elapsed_ms": 111394,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "passage_id": null,
+      "outcome": "rejected",
+      "module_outcome": "rejected",
+      "reasons": [
+        {
+          "stage": "provider_transport",
+          "code": "circuit_open",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        }
+      ],
+      "warnings": [],
+      "band": "B2",
+      "genre": "feature_article",
+      "topic": "public services",
+      "word_count": null,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 0,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "provider_transport": "failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.506+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.506+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "candidate_verdict",
+      "elapsed_ms": 111439,
+      "failed": false,
+      "outcome": "rejected",
+      "reason": "circuit_open",
+      "code": "circuit_open",
+      "stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "stage": "provider_transport",
+          "code": "circuit_open",
+          "entity": null,
+          "path": [],
+          "observed": null,
+          "category": "execution",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ],
+      "warnings": [],
+      "passage_verdicts": [
+        {
+          "passage_slot": "passage-a",
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "stage": "provider_transport",
+              "code": "circuit_open",
+              "entity": null,
+              "path": [],
+              "observed": null,
+              "category": "execution",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:11:10.548+00:00",
+      "local_timestamp": "2026-12-24T23:41:10.548+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "event": "finished",
+      "elapsed_ms": 111481,
+      "failed": true,
+      "reasons": [
+        "timeout",
+        "circuit_open"
+      ]
+    }
+  ]
+}

@@ -16,9 +16,8 @@ a final rejection.
 
 from collections import Counter
 
-
 ACCEPTED = {"accepted"}
-BUDGET_OUTCOMES = {"budget", "call_budget"}
+BUDGET_OUTCOMES = {"budget", "call_budget", "recovery_exhausted"}
 EDUCATIONAL = "educational"
 BUDGET = "budget"
 
@@ -176,6 +175,8 @@ def summarize(rows: list[dict]) -> dict:
     )
 
     pending = [row for row in rows if _outcome(row) == "review_pending"]
+    recovery = [(row.get("provenance") or {}).get("recovery") or {} for row in rows]
+    recovery_outcomes = Counter(meta.get("outcome") for meta in recovery)
     educational_incidence = [row for row in rows if row_has(row, EDUCATIONAL)]
     educational_resolved = [row for row in educational_incidence if _accepted(row)]
     final_educational = [
@@ -266,6 +267,18 @@ def summarize(rows: list[dict]) -> dict:
         ),
         "review_pending": len(pending),
         "review_pending_rate": rate(len(pending), total),
+        "review_recovery_claimed": sum(meta.get("status") == "claimed" for meta in recovery),
+        "review_recovery_attempts": sum(meta.get("attempts", 0) for meta in recovery),
+        "review_recovery_calls": sum(meta.get("calls", 0) for meta in recovery),
+        "review_recovery_accepted": recovery_outcomes["recovered_accepted"],
+        "review_recovery_exhausted": recovery_outcomes["recovery_exhausted"],
+        "review_recovery_permanent_failures": (
+            recovery_outcomes["recovery_permanent_failure"]
+            + recovery_outcomes["recovery_unrecoverable"]
+        ),
+        "review_recovery_educational_rejections": (
+            recovery_outcomes["recovery_educational_rejection"]
+        ),
         "refinement_attempts": refine_attempts,
         "refinement_success_rate": rate(refine_success, refine_attempts),
         "budget_event_incidence": len(budget_incidence),

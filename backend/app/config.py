@@ -243,6 +243,7 @@ class Settings(BaseSettings):
     reading_max_calls_per_module: int = Field(default=10, ge=2, le=16)
     reading_max_http_attempts: int | None = Field(default=None, ge=2, le=24)
     reading_module_deadline_seconds: Seconds = 900
+    reading_recovery_max_attempts: int = Field(default=3, ge=1, le=10)
     reading_free_spacing_seconds: float = Field(default=15, ge=0, le=120)
     reading_kilo_fallback: bool = False
     reading_max_completion_tokens: PositiveInt = 9000

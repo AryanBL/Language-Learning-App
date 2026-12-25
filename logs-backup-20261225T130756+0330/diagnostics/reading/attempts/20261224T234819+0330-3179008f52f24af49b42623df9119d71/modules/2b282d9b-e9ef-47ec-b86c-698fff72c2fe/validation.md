@@ -1,0 +1,418 @@
+# B2 candidate `2b282d9b-e9ef-47ec-b86c-698fff72c2fe`
+
+Module validation **rejected**.
+
+Final rejection `allocation`.
+
+- refine_draft: passed
+- reference_resolution: failed
+
+## Passage verdicts
+
+### `passage-a` — rejected
+
+title: `The Quiet Queue: How a Library Card Became a Test of Belonging` · word_count: `632` · word_range: `600-750` · genre: `feature_article` · topic: `public services` · band: `B2`
+
+Reasons:
+
+- `q-a-2` · stage `reference_resolution` · code `allocation` — Use each supplied slot and its assigned question family exactly once.
+
+## refine attempt 3
+
+Validation status **Draft schema passed**. Model `deepseek-v4.1-flash` → `deepseek-v4.1-flash`. Duration `5055 ms`.
+
+Usage `{"prompt_tokens": 6530, "input_tokens": 6530, "completion_tokens": 404, "output_tokens": 404, "total_tokens": 6934, "cached_input_tokens": 0, "uncached_input_tokens": 6530, "cache_write_tokens": 0, "reasoning_tokens": 0, "non_reasoning_output_tokens": 404, "cost": 0.001222}`.
+
+~~~
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "The Quiet Queue: How a Library Card Became a Test of Belonging",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The Northside library opens at 9 a.m. On a Tuesday in March, 43 people wait outside. Most come for the free English classes held in the basement. A few come for the computers."
+        },
+        {
+          "ref": "b",
+          "text": "The queue is not just for books. It is a small public service with a large private meaning. For many newcomers, the library card is the first official document with their own name on it. That card is also a key: it unlocks job listings, housing forms, and school applications online. But the staff know the card does more than lend books, and they treat it as a badge of belonging."
+        },
+        {
+          "ref": "c",
+          "text": "Yet the library faces a contradiction. Its budget assumes that borrowing books is the main service, so when book loans fell by 12 percent last year, the council questioned the library's value. But the same year, visits for digital help rose by 280. The council's funding formula, however, still ties money to book loans, not to the number of people who need a signature or a scanned passport. The result is a service that is heavily used but poorly measured."
+        },
+        {
+          "ref": "d",
+          "text": "A local charity, Open Shelf, argues that the library should be funded as a social service, not as a book warehouse. \"We see people who cannot afford a printer,\" says its director, Maya Chen. \"They come here to print a job application. If the library closes, they lose not just books but their only quiet place to think.\" Her view is that the library's real product is dignity, not paper."
+        },
+        {
+          "ref": "e",
+          "text": "I think Chen is partly right, but her claim oversimplifies the problem. The library is not just a social service, and it is not just a book lender. It is a hybrid institution that survives by doing several things at once. When one function declines, another rises, but the funding system rarely adjusts quickly. The real question is not whether the library is a social service. It is whether the council can see what the library actually does."
+        },
+        {
+          "ref": "f",
+          "text": "Consider the evidence. The library's job club meets on Fridays and has helped 62 people find work since January. One of them, a former factory worker named Peter, used the library computer to write his first CV at the age of 54. Now he works at a warehouse. His story is not unusual, but it is not counted among the book loans. That is the gap between what is counted and what matters."
+        },
+        {
+          "ref": "g",
+          "text": "However, counting what matters is difficult. The council could measure visits, but a visit for a warm seat and a visit for a legal form are not the same. It could survey users, but surveys favor people who answer phones. It could track computer logins, but many people come for a human conversation, not a screen. Any new metric will be imperfect, and the library's defenders should admit that. A perfect measure is not available."
+        },
+        {
+          "ref": "h",
+          "text": "The deeper issue is political. Public services are judged by stories as much as by numbers. A library that lends books tells a simple story. A library that helps people write CVs tells a messier one. Politicians prefer the simple story, even when the messy one is true. That is why the library's future may depend less on its data and more on who is willing to speak for it."
+        },
+        {
+          "ref": "i",
+          "text": "So the queue outside Northside is not a problem to be solved. It is a signal. It shows that a library card can be a first step into a society that otherwise ignores you. The council should fund the library for what it does, not only for what it used to do. But the library must also change how it speaks about itself. If it waits for the old story to return, the queue may one day stand outside a closed door."
+        }
+      ],
+      "groups": [
+        {
+          "ref": "g-e",
+          "instructions": "Match each sentence beginning (q-a-8 to q-a-10) with the correct ending (a–c).",
+          "headers": [],
+          "reuse": false,
+          "options": [
+            {
+              "ref": "a",
+              "text": "and has helped 62 people find work since January."
+            },
+            {
+              "ref": "b",
+              "text": "even though the number of people needing other services has risen."
+            },
+            {
+              "ref": "c",
+              "text": "by stories as much as by numbers."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the writer's attitude towards Maya Chen's argument in paragraph d?",
+      "justification": "The writer accepts part of Chen's argument ('Chen is partly right') but claims it 'oversimplifies the problem', showing qualified disagreement rather than full endorsement or rejection.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Complete agreement with her position"
+        },
+        {
+          "ref": "b",
+          "text": "Partial agreement combined with criticism"
+        },
+        {
+          "ref": "c",
+          "text": "Neutral indifference to her views"
+        },
+        {
+          "ref": "d",
+          "text": "Outright rejection of her claims"
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "e",
+            "text": "I think Chen is partly right, but her claim oversimplifies the problem."
+          }
+        ],
+        "sentence_ids": [
+          "e1"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-2",
+      "prompt": "In paragraph h, what does 'it' refer to in the phrase \"and more on who is willing to speak for it\"?",
+      "justification": "In paragraph h, 'it' occurs only in the final sentence, where it refers back to 'The library' named at the start of the preceding sentence; the reference is to the institution whose future is at stake, not to data or stories.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "The library"
+        },
+        {
+          "ref": "b",
+          "text": "numbers"
+        },
+        {
+          "ref": "c",
+          "text": "the simple story"
+        },
+        {
+          "ref": "d",
+          "text": "data"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "h",
+        "text": "it"
+      },
+      "referent": {
+        "paragraph": "h",
+        "text": "The library"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "h",
+          "text": "A library that helps people write CVs tells a messier one."
+        }
+      ]
+    },
+    {
+      "slot": "q-a-3",
+      "prompt": "What is the main message of the passage?",
+      "justification": "The passage argues throughout that the library's true value exceeds book lending and that funding should reflect what it actually does.",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Libraries should stop lending books and focus only on digital services."
+        },
+        {
+          "ref": "b",
+          "text": "The library's value lies beyond book lending, and funding should reflect that."
+        },
+        {
+          "ref": "c",
+          "text": "Council funding formulas are the best way to measure public services."
+        },
+        {
+          "ref": "d",
+          "text": "The queue outside the library is a problem that must be solved."
+        }
+      ],
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "e",
+            "text": "It is whether the council can see what the library actually does."
+          }
+        ],
+        "sentence_ids": [
+          "e6"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-4",
+      "prompt": "In paragraph f, what does 'he' refer to in \"Now he works at a warehouse\"?",
+      "justification": "In paragraph f, 'he' occurs once, in the sentence about work at a warehouse, and it refers back to 'Peter', the former factory worker introduced in the previous sentence.",
+      "family": "REFERENCE_IDENTIFICATION",
+      "options": [
+        {
+          "ref": "a",
+          "text": "Peter"
+        },
+        {
+          "ref": "b",
+          "text": "the former factory worker"
+        },
+        {
+          "ref": "c",
+          "text": "the library computer"
+        },
+        {
+          "ref": "d",
+          "text": "the council"
+        }
+      ],
+      "answer": "a",
+      "expression": {
+        "paragraph": "f",
+        "text": "he"
+      },
+      "referent": {
+        "paragraph": "f",
+        "text": "Peter"
+      },
+      "additional_anchors": [
+        {
+          "paragraph": "f",
+          "text": "One of them, a former factory worker named Peter, used the library computer to write his first CV at the age of 54."
+        }
+      ]
+    },
+    {
+      "slot": "q-a-5",
+      "prompt": "What does 'contradiction' mean in paragraph c?",
+      "justification": "The contradiction is between the library's book-loan-based funding and its actual use for digital help, as the following sentences explain. 'Conflict' best captures this mismatch.",
+      "family": "VOCABULARY_IN_CONTEXT",
+      "options": [
+        {
+          "ref": "a",
+          "text": "An official decision"
+        },
+        {
+          "ref": "b",
+          "text": "A financial loss"
+        },
+        {
+          "ref": "c",
+          "text": "A conflict between two things"
+        },
+        {
+          "ref": "d",
+          "text": "A temporary delay"
+        }
+      ],
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "Yet the library faces a contradiction."
+          }
+        ],
+        "sentence_ids": [
+          "c1"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-6",
+      "prompt": "What time does the library open?",
+      "justification": "Paragraph a explicitly states the opening time as 9 a.m.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "9 a.m."
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "The Northside library opens at 9 a.m."
+          }
+        ],
+        "sentence_ids": [
+          "a1"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-7",
+      "prompt": "How many people waited outside the library on that Tuesday?",
+      "justification": "Paragraph a states that 43 people were waiting outside on a Tuesday in March.",
+      "family": "SHORT_ANSWER",
+      "answer": [
+        "43"
+      ],
+      "normalization": {
+        "ignore_case": true,
+        "surrounding_punctuation": ""
+      },
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "On a Tuesday in March, 43 people wait outside."
+          }
+        ],
+        "sentence_ids": [
+          "a2"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-8",
+      "prompt": "The library's job club helps people find work...",
+      "justification": "Paragraph f states the job club met on Fridays and has helped 62 people find work since January.",
+      "family": "MATCHING_SENTENCE_ENDINGS",
+      "group": "g-e",
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "f",
+            "text": "The library's job club meets on Fridays and has helped 62 people find work since January."
+          }
+        ],
+        "sentence_ids": [
+          "f2"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-9",
+      "prompt": "The council's funding formula ties money to book loans...",
+      "justification": "Paragraph c explains that the funding formula still ties money to book loans, so the library is poorly measured despite heavy use.",
+      "family": "MATCHING_SENTENCE_ENDINGS",
+      "group": "g-e",
+      "answer": "b",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "c",
+            "text": "The council's funding formula, however, still ties money to book loans, not to the number of people who need a signature or a scanned passport."
+          }
+        ],
+        "sentence_ids": [
+          "c4"
+        ]
+      }
+    },
+    {
+      "slot": "q-a-10",
+      "prompt": "The writer suggests that public services are judged...",
+      "justification": "Paragraph h states that public services are judged by stories as much as by numbers, and politicians prefer the simple story.",
+      "family": "MATCHING_SENTENCE_ENDINGS",
+      "group": "g-e",
+      "answer": "c",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "h",
+            "text": "Public services are judged by stories as much as by numbers."
+          }
+        ],
+        "sentence_ids": [
+          "h2"
+        ]
+      }
+    }
+  ],
+  "rationale": "The passage is a feature article about a public library whose real value extends beyond book lending. It moves from concrete description (the queue, the card) through argument (misaligned funding, competing views) to political and rhetorical conclusions. Questions progress from literal extraction (A1) through reference, vocabulary and matching (A2–B2) to synthesis, inference and discourse function (B2–C2)."
+}
+~~~
+
+## refine attempt 3 rejected
+
+Stage `reference_resolution`. Reason `allocation`. Code `allocation`. Entity `q-a-2`.
+
+- `q-a-2` · stage `reference_resolution` · code `allocation` — Use each supplied slot and its assigned question family exactly once.
+
+~~~
+[
+  {
+    "stage": "reference_resolution",
+    "code": "allocation",
+    "entity": "q-a-2",
+    "path": [],
+    "observed": null,
+    "category": "structural",
+    "severity": null,
+    "expected": "Use each supplied slot and its assigned question family exactly once."
+  }
+]
+~~~

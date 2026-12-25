@@ -1,13 +1,20 @@
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from string import ascii_lowercase
+from threading import Event
 
 import psycopg
 import pytest
 from psycopg.rows import dict_row
 
-from app.assessment.reading import bank
+from app.assessment.reading import bank, inventory
+from app.assessment.reading import scope as scoped
 from app.assessment.reading.assembly import PassageRefs, _evidence, assemble_review
-from app.assessment.reading.bank import _paragraph_schema
-from app.assessment.reading.contracts import PublicModule, ReviewFinding
+from app.assessment.reading.bank import _check_segment_slots, _paragraph_schema
+from app.assessment.reading.contracts import (
+    Evidence,
+    ReviewFinding,
+)
 from app.assessment.reading.decisions import (
     FindingRef,
     ProgressTracker,
@@ -15,26 +22,21 @@ from app.assessment.reading.decisions import (
     difficulty_verdict_issue,
     review_contract_issues,
 )
-from app.assessment.reading.defects import Defect, DraftFailure, FailureCategory, Severity
+from app.assessment.reading.defects import Defect, DraftFailure, FailureCategory
 from app.assessment.reading.diagnostics import summarize
-from app.assessment.reading.draft_contracts import ReviewDraft, TextEvidence
-from app.assessment.reading.draft_contracts_v3 import Finding, Review
-from app.assessment.reading.fixtures import blind_draft
-from app.migrate import migrate
-from reading_fixtures import FakeProvider
+from app.assessment.reading.draft_contracts import (
+    ReviewDraft,
+    TextEvidence,
+    UnsolvedQuestion,
+)
+from app.assessment.reading.draft_contracts_v3 import Finding
+from app.assessment.reading.fixtures import ReadingFixture, blind_draft
 from app.assessment.reading.profiles import MODERN, for_skill
 from app.assessment.reading.sentences import sentence_index
-from app.assessment.reading.validation import validate_evidence, validate_review
 from app.assessment.reading.text import ReadingError
-from app.assessment.reading import scope as scoped
-from app.assessment.reading.bank import _check_segment_slots
-from app.assessment.reading.contracts import (
-    Evidence, Option, Options, Paragraph, Passage, PublicModule, ReviewFinding,
-    TrueFalseNotGiven,
-)
-from app.assessment.reading.draft_contracts import UnsolvedQuestion
+from app.assessment.reading.validation import validate_evidence, validate_review
 from app.config import get_settings
-from string import ascii_lowercase
+from app.migrate import migrate
 
 
 def test_profiles_and_categories_are_explicit():
@@ -84,7 +86,8 @@ def test_sentence_ids_resolve_to_canonical_spans():
 
 def test_reviewer_fallback_is_not_independent_evidence(monkeypatch):
     from test_reading_drafts import investigation_fixture
-    from app.assessment.reading.assembly import assemble, slot_table
+
+    from app.assessment.reading.assembly import assemble
 
     ctx, allocations, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
     result = assemble(draft, ctx, slots, "fallback")
@@ -93,7 +96,7 @@ def test_reviewer_fallback_is_not_independent_evidence(monkeypatch):
     unit["evidence"] = {"kind": "text", "anchors": [{"paragraph": "a", "text": "phrase absent from the passage entirely"}]}
     draft_review = ReviewDraft.model_validate(raw)
     provenance = {}
-    review = assemble_review(draft_review, result, evidence_provenance=provenance)
+    assemble_review(draft_review, result, evidence_provenance=provenance)
     assert "generator_fallback" in provenance.values()
     assert not any(
         unit_id != next(k for k, v in provenance.items() if v == "generator_fallback")
@@ -109,7 +112,8 @@ def test_reviewer_fallback_is_not_independent_evidence(monkeypatch):
 
 def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
     from test_reading_drafts import investigation_fixture
-    from app.assessment.reading.assembly import assemble, slot_table
+
+    from app.assessment.reading.assembly import assemble
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
     result = assemble(draft, ctx, slots, "severity")
@@ -134,8 +138,8 @@ def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
 
 def test_wrong_answer_never_passes_even_with_warnings(monkeypatch):
     from test_reading_drafts import investigation_fixture
+
     from app.assessment.reading.assembly import assemble
-    from app.assessment.reading.validation import validate_evidence
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
     result = assemble(draft, ctx, slots, "wrong")
@@ -239,6 +243,7 @@ def test_260_legacy_difficulty_fit_needs_structured_finding():
 
 def test_260_validate_review_blocks_unverified_evidence(monkeypatch):
     from test_reading_drafts import investigation_fixture
+
     from app.assessment.reading.assembly import assemble, assemble_review
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 1, monkeypatch)
@@ -299,6 +304,7 @@ def test_260_review_repair_accepts_finding_aliases_and_severity_case():
 
 def test_260_advisory_quality_and_minor_findings_never_block(monkeypatch):
     from test_reading_drafts import investigation_fixture
+
     from app.assessment.reading.assembly import assemble, assemble_review
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 1, monkeypatch)
@@ -315,28 +321,26 @@ def test_260_advisory_quality_and_minor_findings_never_block(monkeypatch):
         "quality": base.quality.model_copy(update={"cefr_plausible": False}),
         "findings": [
             ReviewFinding(
-                dimension="difficulty",
+                dimension="cefr",
                 affected_ids=[unit_id],
                 reason="slightly steep",
                 severity="minor",
             )
         ],
     })
-    # Direct validation without a warning collector still treats minority as
-    # advisory; only blocking findings and core validity gates reject.
     validate_review(candidate, review)
+    with pytest.raises(ReadingError, match="review_quality_cefr_plausible"):
+        validate_review(candidate, review.model_copy(update={"findings": []}))
 
 
 def test_260_absence_evidence_needs_every_paragraph_not_fixed_order():
     from app.assessment.reading.contracts import (
-        Evidence,
         Option,
         Options,
         Paragraph,
         Passage,
         TrueFalseNotGiven,
     )
-    from app.assessment.reading.validation import validate_evidence
 
     passage = Passage(
         id="p1",
@@ -376,30 +380,12 @@ def test_260_absence_evidence_needs_every_paragraph_not_fixed_order():
     validate_evidence(evidence, "NOT_GIVEN", unit, passage)
 
 
-def test_260_review_pending_preserved_on_reviewer_failure(database, monkeypatch):
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.6.0")
-    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
-    get_settings.cache_clear()
-    migrate(database)
-    # Generation succeeds; the first review response fails schema validation,
-    # so the modern profile preserves the candidate as review_pending.
-    provider = FakeProvider(seed=1, defects=[None, "malformed"])
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "B2", provider, fixture=True)
-        assert result.reasons and "review_pending" in result.reasons
-        row = db.execute(
-            """SELECT status, provenance, blind_review FROM reading_modules
-               WHERE language='en' AND blueprint_id='B2'
-               ORDER BY generated_at DESC LIMIT 1"""
-        ).fetchone()
-        assert row is not None
-        # The 008 trigger permits validating -> validating/rejected/accepted only,
-        # so a preserved review failure stays validating with the outcome recorded.
-        assert row["status"] == "validating"
-        assert row["provenance"]["outcome"] == "review_pending"
-        assert row["blind_review"] is not None
+def test_260_review_pending_preserved_on_reviewer_failure(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        row, _ = _pending(db)
         assert row["blind_review"]["status"] == "inconclusive"
-        assert "failure" in row["blind_review"]
+        assert row["blind_review"]["failure"]["category"] == "contract"
+        assert inventory.pending_review_modules(db, "en")[0]["id"] == row["id"]
 
 
 # --- Part D: Diagnostics regression tests ---
@@ -728,7 +714,7 @@ def test_normalization_redundant_authoring_metadata_removed():
 
 
 def test_normalization_conflicting_slot_identifiers_not_accepted():
-    """Conflicting paragraph refs are relabeled, not silently accepted as-is."""
+    """Conflicting paragraph refs cannot silently change evidence references."""
     raw = {
         "passages": [
             {
@@ -740,9 +726,9 @@ def test_normalization_conflicting_slot_identifiers_not_accepted():
             }
         ]
     }
-    out = bank._repair_draft(deepcopy(raw))
-    refs = [p["ref"] for p in out["passages"][0]["paragraphs"]]
-    assert refs == ["a", "b", "c"], f"Expected contiguous refs, got {refs}"
+    with pytest.raises(DraftFailure, match="duplicate_reference"):
+        bank._repair_draft(deepcopy(raw))
+
 
 
 def test_normalization_ambiguous_mapping_not_guessed():
@@ -785,8 +771,6 @@ def test_normalization_ambiguous_mapping_not_guessed():
 
 def test_passage_all_permitted_counts_accepted():
     """7, 8, and 9 paragraphs are all accepted for 2.6.0 blueprint."""
-    from app.assessment.reading.bank import _check_segment_slots
-    from app.assessment.reading.draft_contracts import DraftParagraph
 
     class FakePara:
         def __init__(self, ref):
@@ -816,8 +800,6 @@ def test_passage_all_permitted_counts_accepted():
 
 def test_passage_count_outside_blueprint_rejected():
     """6 or 10 paragraphs are rejected for a 7-9 blueprint."""
-    from app.assessment.reading.bank import _check_segment_slots
-    from app.assessment.reading.defects import DraftFailure
 
     class FakePara:
         def __init__(self, ref):
@@ -861,8 +843,6 @@ def test_passage_uneven_lengths_accepted_modern():
 
 def test_passage_duplicate_paragraph_identifiers_rejected():
     """Duplicate paragraph refs are rejected."""
-    from app.assessment.reading.bank import _check_segment_slots
-    from app.assessment.reading.defects import DraftFailure
 
     class FakePara:
         def __init__(self, ref):
@@ -893,8 +873,6 @@ def test_passage_duplicate_paragraph_identifiers_rejected():
 
 def test_passage_contiguous_identifier_assumptions():
     """Paragraph refs must be contiguous (a, b, c, ...) with no gaps."""
-    from app.assessment.reading.bank import _check_segment_slots
-    from app.assessment.reading.defects import DraftFailure
 
     class FakePara:
         def __init__(self, ref):
@@ -930,9 +908,12 @@ def test_passage_contiguous_identifier_assumptions():
 def test_not_given_accepts_arbitrary_paragraph_ordering():
     """NOT_GIVEN evidence accepts paragraph refs in any order."""
     from app.assessment.reading.contracts import (
-        Evidence, Option, Options, Paragraph, Passage, TrueFalseNotGiven,
+        Option,
+        Options,
+        Paragraph,
+        Passage,
+        TrueFalseNotGiven,
     )
-    from app.assessment.reading.validation import validate_evidence
 
     passage = Passage(
         id="p1", ordinal=1, target_band="B2", genre="article", topic="x",
@@ -964,10 +945,12 @@ def test_not_given_accepts_arbitrary_paragraph_ordering():
 def test_not_given_missing_or_duplicate_refs_rejected():
     """Missing or duplicate paragraph references are rejected."""
     from app.assessment.reading.contracts import (
-        Evidence, Option, Options, Paragraph, Passage, TrueFalseNotGiven,
+        Option,
+        Options,
+        Paragraph,
+        Passage,
+        TrueFalseNotGiven,
     )
-    from app.assessment.reading.validation import validate_evidence
-    from app.assessment.reading.text import ReadingError
 
     passage = Passage(
         id="p1", ordinal=1, target_band="B2", genre="article", topic="x",
@@ -1011,8 +994,7 @@ def test_not_given_missing_or_duplicate_refs_rejected():
 
 def test_unsolved_question_records_unavailable_evidence():
     """Unsolved questions record unavailable evidence in provenance."""
-    from app.assessment.reading.assembly import assemble_review
-    from app.assessment.reading.draft_contracts import ReviewDraft, UnsolvedQuestion
+    from app.assessment.reading.draft_contracts import ReviewDraft
 
     # Build a minimal review draft with one unsolved unit
     raw = {
@@ -1045,7 +1027,6 @@ def test_unsolved_question_records_unavailable_evidence():
 
 def test_matching_group_dependencies_expanded():
     """Matching-group expansion includes all member questions."""
-    from app.assessment.reading import scope as scoped
 
     slots = [
         {
@@ -1098,7 +1079,6 @@ def test_group_only_repair_preserves_frozen_passage():
 
 def test_unaffected_questions_remain_unchanged():
     """Questions outside the repair scope remain unchanged."""
-    from app.assessment.reading import scope as scoped
 
     packet = scoped.packet(
         {
@@ -1131,45 +1111,22 @@ def test_unaffected_questions_remain_unchanged():
 # --- Part D: Recovery regression tests ---
 
 
-def test_reviewer_timeout_preserves_candidate(database, monkeypatch):
-    """Reviewer execution failure preserves the candidate as review_pending."""
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.6.0")
-    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
-    get_settings.cache_clear()
-    migrate(database)
-    provider = FakeProvider(seed=1, defects=[None, "timeout"])
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "B2", provider, fixture=True)
-        assert result.reasons and "review_pending" in result.reasons
-        row = db.execute(
-            """SELECT status, provenance FROM reading_modules
-               WHERE language='en' AND blueprint_id='B2'
-               ORDER BY generated_at DESC LIMIT 1"""
-        ).fetchone()
-        assert row is not None
-        assert row["status"] == "validating"
-        assert row["provenance"]["outcome"] == "review_pending"
+def test_reviewer_timeout_preserves_candidate(recovery_database, monkeypatch):
+    monkeypatch.setattr(bank, "sleep", lambda _: None)
 
+    class TimeoutFixture(RecoveryFixture):
+        def complete(self, schema, operation, data, system):
+            if operation == "review":
+                raise bank.ProviderError("timeout")
+            return super().complete(schema, operation, data, system)
 
-def test_malformed_review_output_preserves_candidate(database, monkeypatch):
-    """Malformed review output preserves the candidate as review_pending."""
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.6.0")
-    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
-    get_settings.cache_clear()
-    migrate(database)
-    provider = FakeProvider(seed=1, defects=[None, "malformed"])
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "B2", provider, fixture=True)
-        assert result.reasons and "review_pending" in result.reasons
-        row = db.execute(
-            """SELECT status, provenance, blind_review FROM reading_modules
-               WHERE language='en' AND blueprint_id='B2'
-               ORDER BY generated_at DESC LIMIT 1"""
-        ).fetchone()
-        assert row is not None
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        result = bank.generate(db, "en", "B2", TimeoutFixture(), fixture=True)
+        assert "review_pending" in result.reasons
+        row = _reading_rows(db)[-1]
         assert row["status"] == "validating"
-        assert row["provenance"]["outcome"] == "review_pending"
-        assert row["blind_review"]["status"] == "inconclusive"
+        assert row["blind_review"]["failure"]["code"] == "timeout"
+        assert row["blind_review"]["failure"]["category"] == "execution"
 
 
 def test_pending_candidates_not_classified_educational():
@@ -1198,3 +1155,359 @@ def test_recovery_attempts_bounded():
     profile = for_skill("2.6.0")
     assert profile.max_review_attempts == 3
     assert profile.max_refinements == 3
+
+
+# ---------------------------------------------------------------------------
+# Pending-review recovery regression tests (Part G)
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def recovery_database(database, monkeypatch):
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.6.0")
+    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
+    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "false")
+    get_settings.cache_clear()
+    migrate(database)
+    return database
+
+
+def _reading_rows(db):
+    return db.execute("SELECT * FROM reading_modules ORDER BY generated_at, id").fetchall()
+
+
+class RecoveryFixture:
+    def __init__(self):
+        self.fixture = ReadingFixture()
+        self.calls = []
+        self.pending = True
+
+    def complete(self, schema, operation, data, system):
+        self.calls.append((operation, data, system))
+        if self.pending and operation == "review":
+            return {"unknown": "invalid"}, "fixture", {}
+        if operation == "generate":
+            # Use identical source prose when a test repeats an allocation.
+            data = {**data, "_candidate_id": "pending-review-regression"}
+        return self.fixture.complete(operation, data), "fixture", {"total_tokens": 1}
+
+
+def _pending(db, *, allocations=None):
+    provider = RecoveryFixture()
+    result = bank.generate(db, "en", "B2", provider, fixture=True, allocations=allocations)
+    assert "review_pending" in result.reasons
+    pending = _reading_rows(db)[-1]
+    assert pending["provenance"]["outcome"] == "review_pending"
+    provider.pending = False
+    return pending, provider
+
+
+class FailingReviewer:
+    def __init__(self, code="timeout"):
+        self.calls = 0
+        self.code = code
+
+    def complete(self, schema, operation, data, system):
+        self.calls += 1
+        raise bank.ProviderError(self.code)
+
+
+def test_resume_review_matches_original_and_uses_real_approval(recovery_database, monkeypatch):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+        _, original_input, original_system = provider.calls[1]
+        allocations = [
+            bank.Allocation.model_validate(allocation)
+            for allocation in pending["provenance"]["review_input"]["allocations"]
+        ]
+        normal_provider = RecoveryFixture()
+        normal_provider.pending = False
+        with db.transaction(force_rollback=True):
+            normal_result = bank.generate(
+                db, "en", "B2", normal_provider, fixture=True, allocations=allocations,
+            )
+            assert not normal_result.reasons
+            normal = _reading_rows(db)[-1]
+            assert normal["status"] == "accepted"
+
+        monkeypatch.setenv("READING_TIMED_SKILL", "2.3.0")
+        monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "false")
+        get_settings.cache_clear()
+        active = bank.configuration.current_config("en")
+        assert active.skill_version != pending["skill_version"]
+        assert active.blueprint_version != pending["blueprint_version"]
+
+        def no_reallocation(*args, **kwargs):
+            pytest.fail("Recovery attempted to allocate new questions")
+
+        monkeypatch.setattr(bank, "select_allocations", no_reallocation)
+        result = bank.resume_review(db, pending["id"], provider)
+        assert not result.reasons
+        _, recovered_input, recovered_system = provider.calls[-1]
+        assert recovered_input == original_input
+        assert recovered_system == original_system
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "accepted"
+        assert row["public_module"] == pending["candidate"]["public"]
+        assert row["frozen_keys"] == pending["candidate"]["private_answers"]
+        assert len(row["module_hash"]) == 64
+        assert len(row["passage_hashes"]) == 1
+        for field in ("module_hash", "passage_hashes", "semantic_clusters", "duplicate_checks"):
+            assert row[field] == normal[field]
+        assert row["provenance"]["recovery"]["outcome"] == "recovered_accepted"
+        assert row["provenance"]["trace_usage"]["total_tokens"]["sum"] == 2
+        assert bank.resume_review(db, pending["id"], provider) is None
+
+
+def test_resume_review_durable_budget_and_backoff(recovery_database, monkeypatch):
+    monkeypatch.setenv("READING_RECOVERY_MAX_ATTEMPTS", "2")
+    get_settings.cache_clear()
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        reviewer = FailingReviewer()
+        bank.resume_review(db, pending["id"], reviewer)
+        row = _reading_rows(db)[-1]
+        assert row["candidate"] == pending["candidate"]
+        assert row["provenance"]["recovery"]["attempts"] == 1
+        assert not bank.resume_review(db, pending["id"], reviewer)
+        assert not inventory.pending_review_modules(db, "en")
+        assert reviewer.calls == 1
+        db.execute(
+            "UPDATE reading_modules SET provenance = provenance #- '{recovery,next_eligible_at}' "
+            "WHERE id=%s", (pending["id"],),
+        )
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        bank.resume_review(db, pending["id"], reviewer)
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "rejected"
+        assert row["provenance"]["outcome"] == "recovery_exhausted"
+        assert row["provenance"]["recovery"]["attempts"] == 2
+        assert row["provenance"]["recovery"]["calls"] == 2
+        assert bank.resume_review(db, pending["id"], reviewer) is None
+        assert reviewer.calls == 2
+
+
+def test_resume_review_missing_original_inputs_is_terminal(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        db.execute(
+            "UPDATE reading_modules SET provenance = provenance - 'review_input' WHERE id=%s",
+            (pending["id"],),
+        )
+        reviewer = FailingReviewer()
+        result = bank.resume_review(db, pending["id"], reviewer)
+        assert result.reasons == ("missing_recovery_input",)
+        assert reviewer.calls == 0
+        assert _reading_rows(db)[-1]["status"] == "rejected"
+
+
+def test_concurrent_recovery_claim_atomic(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+    entered, release = Event(), Event()
+
+    class HeldReviewer:
+        def complete(self, *args):
+            entered.set()
+            assert release.wait(5)
+            return provider.complete(*args)
+
+    def recover(reviewer):
+        with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+            return bank.resume_review(db, pending["id"], reviewer)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        future = pool.submit(recover, HeldReviewer())
+        try:
+            assert entered.wait(5)
+            assert pool.submit(recover, provider).result(timeout=5) is None
+        finally:
+            release.set()
+        assert not future.result(timeout=5).reasons
+
+
+def test_resume_review_rejects_duplicate_with_shared_checks(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+        allocations = [
+            bank.Allocation.model_validate(allocation)
+            for allocation in pending["provenance"]["review_input"]["allocations"]
+        ]
+        other, other_provider = _pending(db, allocations=allocations)
+        assert not bank.resume_review(db, pending["id"], provider).reasons
+        assert bank.resume_review(db, other["id"], other_provider).reasons
+        assert [row["status"] for row in _reading_rows(db)] == ["accepted", "rejected"]
+        assert _reading_rows(db)[-1]["provenance"]["outcome"] == "recovery_duplicate"
+
+
+def test_review_key_conflict_cannot_reassign_an_answer():
+    raw = {"units": {
+        "q-a-1": {"question": "q-a-2", "answer": "a"},
+        "q-a-2": {"question": "q-a-1", "answer": "b"},
+    }}
+    slots = [{"slot": "q-a-1"}, {"slot": "q-a-2"}]
+    assert bank._unpack_slots(raw, "units", slots, "question") == raw
+
+
+def test_generation_paragraph_key_conflict_cannot_reassign_evidence():
+    raw = {"passages": {"passage-a": {"paragraphs": {
+        "a": {"ref": "b", "text": "The original source."},
+        "b": {"ref": "a", "text": "A different source."},
+    }}}}
+    with pytest.raises(DraftFailure, match="invalid_reference"):
+        bank._normalize_generate_shape(raw, [{"slot": "passage-a", "questions": []}])
+
+
+def test_resume_review_refines_only_affected_questions(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+
+        class Refiner:
+            def __init__(self):
+                self.calls = []
+                self.slot = None
+
+            def complete(self, schema, operation, data, system):
+                self.calls.append(operation)
+                raw, model, usage = provider.complete(schema, operation, data, system)
+                if self.calls == ["review"]:
+                    question = next(
+                        unit for unit in data["public"]["questions"]
+                        if unit["family"] == "MULTIPLE_CHOICE"
+                    )
+                    self.slot = question["slot"]
+                    raw["findings"].append({
+                        "dimension": "clarity", "severity": "major",
+                        "affected": [self.slot], "reason": "The context is unclear.",
+                    })
+                if operation == "refine":
+                    assert data["repair_scope"] == [self.slot]
+                    raw["questions"][0]["prompt"] += " Consider the context."
+                return raw, model, usage
+
+        refiner = Refiner()
+        result = bank.resume_review(db, pending["id"], refiner)
+        assert not result.reasons
+        assert refiner.calls == ["review", "refine", "review"]
+        row = _reading_rows(db)[-1]
+        assert row["public_module"]["passages"] == pending["candidate"]["public"]["passages"]
+        before = pending["candidate"]["public"]["scoring_units"]
+        after = row["public_module"]["scoring_units"]
+        assert sum(a != b for a, b in zip(before, after, strict=True)) == 1
+        assert row["provenance"]["recovery"]["refinements"] == 1
+
+
+def test_resume_review_never_retries_unchanged_educational_defect(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+
+        class BlockingReviewer:
+            def complete(self, schema, operation, data, system):
+                assert operation == "review"
+                raw, model, usage = provider.complete(schema, operation, data, system)
+                raw["findings"].append({
+                    "dimension": "clarity", "severity": "critical",
+                    "affected": [data["public"]["passages"][0]["slot"]],
+                    "reason": "The source passage is ambiguous.",
+                })
+                return raw, model, usage
+
+        reviewer = BlockingReviewer()
+        assert bank.resume_review(db, pending["id"], reviewer).reasons == ("review_clarity",)
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "rejected"
+        assert not inventory.pending_review_modules(db, "en")
+        assert bank.resume_review(db, pending["id"], reviewer) is None
+        stats = summarize([row])
+        assert stats["review_recovery_educational_rejections"] == 1
+        assert stats["final_educational_rejection"] == 1
+
+
+def test_recovery_releases_claim_after_unexpected_error(recovery_database):
+    class InterruptedReviewer:
+        def complete(self, *args):
+            raise RuntimeError("interrupted during provider call")
+
+    def connect():
+        return psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row)
+
+    with connect() as db:
+        pending, provider = _pending(db)
+        with pytest.raises(RuntimeError, match="interrupted during provider call"):
+            bank.resume_review(db, pending["id"], InterruptedReviewer())
+        row = _reading_rows(db)[-1]
+        assert row["provenance"]["recovery"]["status"] == "claimed"
+        assert row["provenance"]["recovery"]["calls"] == 1
+        assert row["provenance"]["calls"][-1]["outcome"] == "interrupted"
+    with connect() as db:
+        assert not bank.resume_review(db, pending["id"], provider).reasons
+        assert _reading_rows(db)[-1]["provenance"]["recovery"]["attempts"] == 2
+
+
+def test_worker_limits_pending_submissions(monkeypatch):
+    from contextlib import nullcontext
+
+    from app.assessment.reading import worker
+
+    stop = Event()
+    submitted = []
+
+    class RecordingExecutor:
+        def __init__(self, *, max_workers, thread_name_prefix):
+            assert max_workers == 2
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def submit(self, fn, *args):
+            submitted.append(args[-1])
+            if len(submitted) == 2:
+                stop.set()
+            return object()
+
+    monkeypatch.setattr(worker, "ThreadPoolExecutor", RecordingExecutor)
+    monkeypatch.setattr(
+        inventory, "pending_review_modules", lambda db, language: [{"id": i} for i in range(5)],
+    )
+    settings = get_settings().model_copy(update={"reading_generation_concurrency": 2})
+    worker._foreground(settings, stop, nullcontext, None)
+    assert submitted == [0, 1]
+
+
+def test_matching_option_echoes_cannot_cross_groups():
+    groups = [
+        {"ref": "g-a", "options": [{"ref": "a", "text": "first group"}]},
+        {"ref": "g-b", "options": [{"ref": "a", "text": "second group"}]},
+    ]
+    source = [{"slot": "passage-a", "groups": groups}]
+    canonical = bank._canonical_options_for_group(source, "g-b", "passage-a")
+    assert bank._options_agree_with_canonical(groups[1]["options"], canonical)
+    assert not bank._options_agree_with_canonical(groups[0]["options"], canonical)
+    assert not bank._options_agree_with_canonical(
+        groups[0]["options"] + groups[1]["options"], canonical,
+    )
+
+
+def test_segmented_generation_restores_review_input(recovery_database, monkeypatch):
+    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
+    get_settings.cache_clear()
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+        original = next(call for call in provider.calls if call[0] == "review")
+        assert not bank.resume_review(db, pending["id"], provider).reasons
+        assert provider.calls[-1] == original
+
+
+def test_recovery_permanent_provider_failure_is_terminal(recovery_database):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        reviewer = FailingReviewer("configuration")
+        assert bank.resume_review(db, pending["id"], reviewer).reasons == ("configuration",)
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "rejected"
+        assert row["provenance"]["recovery"]["outcome"] == "recovery_permanent_failure"
+        assert not inventory.pending_review_modules(db, "en")
+        assert reviewer.calls == 1

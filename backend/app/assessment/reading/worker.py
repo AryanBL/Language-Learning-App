@@ -3,6 +3,7 @@
 import logging
 import signal
 from concurrent.futures import ThreadPoolExecutor
+from itertools import islice
 from threading import Event, Thread
 from time import monotonic
 
@@ -90,64 +91,64 @@ def serve(settings):
             background.join()
 
 
+def _recover_pending(connect, stop, module_id):
+    if not stop.is_set():
+        with connect() as db:
+            return bank.resume_review(db, module_id, bank.ConfiguredContent())
+
+
 def _foreground(settings, stop, connect, generate):
     language = settings.reading_worker_language
     size = settings.reading_generation_concurrency
     interval = settings.reading_worker_poll_seconds
     active = {}
     backoff = {}
+    prefer_generation = False
     with ThreadPoolExecutor(max_workers=size, thread_name_prefix="reading-band") as pool:
         while not stop.is_set():
-            for band, job in list(active.items()):
+            for key, job in list(active.items()):
                 if not job.done():
                     continue
-                del active[band]
+                del active[key]
                 try:
                     result = job.result()
                 except Exception:
-                    logger.warning("Reading generation task failed for %s", band)
-                    backoff[band] = monotonic() + 30
+                    logger.warning("Reading task failed for %s", key)
+                    backoff[key] = monotonic() + 30
                 else:
-                    if result and "module_id" in result and not result["module_id"]:
-                        reasons = result.get("reasons") or ("unknown",)
-                        reason = reasons[-1]
+                    if (
+                        isinstance(result, dict)
+                        and "module_id" in result
+                        and not result["module_id"]
+                    ):
+                        reasons = result.get("reasons", ())
+                        reason = reasons[-1] if reasons else "unknown"
                         delay = (
                             300
                             if reason in bank.PERMANENT_ERRORS
                             else settings.reading_rejection_backoff_seconds
                         )
-                        logger.warning("Reading %s generation rejected (%s)", band, reason)
-                        backoff[band] = monotonic() + delay
+                        logger.warning("Reading %s rejected (%s)", key, reason)
+                        backoff[key] = monotonic() + delay
                     else:
-                        backoff.pop(band, None)
+                        backoff.pop(key, None)
             if len(active) < size:
                 try:
                     with connect() as db:
-                        # Pending candidates awaiting review resume take priority
-                        # over new generation so no candidate is stuck validating.
-                        pending_rows = inventory.pending_review_modules(db, language)
-                        pending_jobs = []
-                        for row in pending_rows:
-                            if len(active) >= size or stop.is_set():
-                                break
-                            mid = row["id"]
-                            if mid in active or monotonic() < backoff.get(mid, 0):
-                                continue
-                            pending_jobs.append(mid)
-                        for mid in pending_jobs:
-                            active[mid] = pool.submit(
-                                lambda m=mid: bank.resume_review(
-                                    psycopg.connect(
-                                        settings.dsn,
-                                        autocommit=True,
-                                        row_factory=dict_row,
-                                        connect_timeout=3,
-                                    ),
-                                    m,
-                                    bank.ConfiguredContent(),
-                                )
-                            )
+                        pending_ids = (
+                            row["id"] for row in inventory.pending_review_modules(db, language)
+                            if row["id"] not in active and monotonic() >= backoff.get(row["id"], 0)
+                        )
 
+                        def submit_recovery(capacity):
+                            for module_id in islice(pending_ids, capacity):
+                                if stop.is_set():
+                                    break
+                                active[module_id] = pool.submit(
+                                    _recover_pending, connect, stop, module_id,
+                                )
+
+                        submit_recovery(max(0, size - len(active) - int(prefer_generation)))
                         if len(active) < size:
                             snapshots = inventory.foreground_snapshots(db, language)
                             pending = [
@@ -171,6 +172,8 @@ def _foreground(settings, stop, connect, generate):
                                 if band in active or monotonic() < backoff.get(band, 0):
                                     continue
                                 active[band] = pool.submit(generate, band, snapshot, row["waiting"])
+                        submit_recovery(size - len(active))
+                        prefer_generation = not prefer_generation
                 except Exception:
                     logger.warning("Reading foreground inventory cycle failed")
             stop.wait(interval)

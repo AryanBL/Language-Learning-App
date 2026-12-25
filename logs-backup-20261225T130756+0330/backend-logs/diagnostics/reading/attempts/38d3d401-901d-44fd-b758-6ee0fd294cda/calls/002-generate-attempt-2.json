@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "trace_id": "38d3d401-901d-44fd-b758-6ee0fd294cda",
+  "call_id": "18916fac-b25f-464f-b26c-abba7e9576cc",
+  "sequence": 2,
+  "kind": "api_call",
+  "started_at": "2026-12-23T14:03:04.429+00:00",
+  "workflow_elapsed_ms": 58765,
+  "context": {
+    "language": "en",
+    "blueprint": "C1",
+    "module_id": "fd4e5e4b-ecd2-407b-b5ca-b0b64adfe278",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 2,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "request": {
+    "timeout_seconds": 180.0,
+    "deadline_seconds": 180.0,
+    "size_bytes": 2911,
+    "json": {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 2500,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. C1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nWrite an English criticism about work and social change for C1 readers. Purpose: information_and_argument. Choose a specific context and develop connected ideas. Return the title and exactly 9 paragraphs, with consecutive lowercase refs starting at a. Write 600–750 prose words excluding the title. Aim for 638 words total, about 71 words per paragraph. Use full sentences, concrete examples, and a title distinct from the recent titles.\n- Develop two contrasting views and make clear which view the writer endorses.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.3.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\",\"band\":\"C1\",\"genre\":\"criticism\",\"topic\":\"work and social change\",\"purpose\":\"information_and_argument\",\"words\":{\"min\":600,\"max\":750,\"target\":675},\"word_budget\":[67,83],\"paragraphs\":{\"min\":7,\"max\":9},\"complexity\":\"Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions.\"}],\"previous_content\":[],\"segment\":\"passage\"}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "failed": false,
+    "error": null,
+    "duration_ms": 15591,
+    "request_latency_ms": 15589,
+    "retry_after": null,
+    "size_bytes": 3793,
+    "actual_model": "nvidia/nemotron-3.5-lightning:free",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 616,
+      "input_tokens": 616,
+      "completion_tokens": 549,
+      "output_tokens": 549,
+      "total_tokens": 1165,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 616,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 549,
+      "cost": 0
+    },
+    "output": {
+      "passages": {
+        "passage-a": {
+          "slot": "passage-a",
+          "title": "The Architecture of Labour in an Era of Precarious Transition",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The contemporary discourse surrounding work and social change is often dominated by narratives of disruption, yet these narratives frequently obscure the deeper architectural shifts occurring within labour markets. In the post-industrial West, the transition from stable, full-time employment to fragmented, project-based contracting has reshaped not only economic structures but also the subjective experience of time and purpose. This shift demands a nuanced examination that moves beyond simple binaries of progress and decline, recognizing instead a complex reconfiguration of how value is produced and perceived. The implications of this reconfiguration extend into the social fabric, influencing community stability and individual identity formation in ways that are only beginning to be fully charted."
+            },
+            {
+              "ref": "b",
+              "text": "One prominent view, championed by technocratic optimists, posits that the gig economy represents an inevitable and beneficial liberation from the constraints of traditional employment. Proponents argue that flexible schedules empower workers to align their professional activities with personal rhythms, thereby enhancing overall wellbeing and productivity. From this perspective, the decline of the lifelong corporation is not a loss but a necessary evolution towards a more dynamic, responsive economy. They point to the rise of platforms that facilitate micro-entrepreneurship as evidence that workers are gaining unprecedented agency over their economic destinies."
+            },
+            {
+              "ref": "c",
+              "text": "Conversely, a critical sociological perspective warns that this same flexibility often masks a erosion of hard-won labour rights and social safety nets. Critics highlight that the removal of fixed boundaries between work and home life can lead to a state of perpetual availability, where the psychological toll of constant negotiation outweighs the perceived gains of autonomy. Furthermore, the precarious nature of platform-based work frequently displaces responsibility onto the individual worker, stripping away collective bargaining power and leaving many vulnerable to income volatility. This view suggests that the celebrated freedom of the gig economy is, for many, a thinly veiled regression into a form of neo-feudal dependency."
+            },
+            {
+              "ref": "d",
+              "text": "A crucial distinction within this debate lies in the differentiation between voluntary participation and structural necessity. While some individuals consciously choose freelance paths to pursue creative projects or maintain specific lifestyles, a significant cohort is driven into such arrangements due to a lack of alternative stable employment options. The ambiguity of data regarding "
+            }
+          ]
+        }
+      }
+    },
+    "json": {
+      "id": "01a2a336-7e3f-77eb-91e6-39520b2ab7ab",
+      "object": "chat.completion",
+      "created": 1798034599,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"passages\": {\n    \"passage-a\": {\n      \"slot\": \"passage-a\",\n      \"title\": \"The Architecture of Labour in an Era of Precarious Transition\",\n      \"paragraphs\": [\n        {\n          \"ref\": \"a\",\n          \"text\": \"The contemporary discourse surrounding work and social change is often dominated by narratives of disruption, yet these narratives frequently obscure the deeper architectural shifts occurring within labour markets. In the post-industrial West, the transition from stable, full-time employment to fragmented, project-based contracting has reshaped not only economic structures but also the subjective experience of time and purpose. This shift demands a nuanced examination that moves beyond simple binaries of progress and decline, recognizing instead a complex reconfiguration of how value is produced and perceived. The implications of this reconfiguration extend into the social fabric, influencing community stability and individual identity formation in ways that are only beginning to be fully charted.\"\n        },\n        {\n          \"ref\": \"b\",\n          \"text\": \"One prominent view, championed by technocratic optimists, posits that the gig economy represents an inevitable and beneficial liberation from the constraints of traditional employment. Proponents argue that flexible schedules empower workers to align their professional activities with personal rhythms, thereby enhancing overall wellbeing and productivity. From this perspective, the decline of the lifelong corporation is not a loss but a necessary evolution towards a more dynamic, responsive economy. They point to the rise of platforms that facilitate micro-entrepreneurship as evidence that workers are gaining unprecedented agency over their economic destinies.\"\n        },\n        {\n          \"ref\": \"c\",\n          \"text\": \"Conversely, a critical sociological perspective warns that this same flexibility often masks a erosion of hard-won labour rights and social safety nets. Critics highlight that the removal of fixed boundaries between work and home life can lead to a state of perpetual availability, where the psychological toll of constant negotiation outweighs the perceived gains of autonomy. Furthermore, the precarious nature of platform-based work frequently displaces responsibility onto the individual worker, stripping away collective bargaining power and leaving many vulnerable to income volatility. This view suggests that the celebrated freedom of the gig economy is, for many, a thinly veiled regression into a form of neo-feudal dependency.\"\n        },\n        {\n          \"ref\": \"d\",\n          \"text\": \"A crucial distinction within this debate lies in the differentiation between voluntary participation and structural necessity. While some individuals consciously choose freelance paths to pursue creative projects or maintain specific lifestyles, a significant cohort is driven into such arrangements due to a lack of alternative stable employment options. The ambiguity of data regarding \"\n\n        }\n      ]\n    }\n  }\n}"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 549,
+        "total_tokens": 1165,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0
+      },
+      "system_fingerprint": "fp_h404ea42je"
+    }
+  },
+  "ended_at": "2026-12-23T14:03:20.050+00:00"
+}

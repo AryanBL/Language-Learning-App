@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+  "call_id": "6a6e2125-f6f0-4037-a1f8-463ea78bb740",
+  "sequence": 3,
+  "kind": "api_call",
+  "started_at": "2026-12-24T20:09:50.093+00:00",
+  "started_at_local": "2026-12-24T23:39:50.093+03:30",
+  "workflow_elapsed_ms": 96433,
+  "context": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "length_repair",
+    "attempt": 1,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "request": {
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "size_bytes": 7950,
+    "summary": {
+      "message_count": 2,
+      "messages": [
+        {
+          "role": "system",
+          "chars": 4241
+        },
+        {
+          "role": "user",
+          "chars": 3198
+        }
+      ],
+      "prompt_chars": 7439,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "json": {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about public services. The reading purpose is information_and_argument. Choose a specific context and develop connected ideas. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Write 600 to 750 prose words excluding the title; 675 words is guidance, not an exact target. Let paragraph lengths follow the content rather than making every paragraph the same length. Return only the top-level passages field. Its entry contains slot, title and paragraphs. Each paragraph has exactly two fields, ref and text.\nRevise the supplied passage, which contains 408 prose words. Add about 267 words total so the finished passage is within the required range. Actual words by paragraph: a: 41, b: 43, c: 43, d: 40, e: 46, f: 50, g: 50, h: 46, i: 49. Keep natural differences in paragraph length. Preserve the title, paragraph order, existing facts, attribution and relationships. Return the full revised passage.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use a few precise words whose meaning is recoverable from nearby context, not a glossary.\n- Signal a shift, contrast or qualification so the organization of the argument is recoverable.\n- Give the writer a viewpoint with enough development that the writer's stance can be distinguished from a quoted view.\n- Place related but separately stated information in more than one paragraph so synthesis is genuinely required.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Quiet Crisis: How Local Services Shape Urban Life\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"Street lights flicker on at dusk, a routine most commuters take for granted. In the downtown district, the bus shelter displays the same schedule it has shown for fifteen years, a concrete fact that anchors the daily flow of city life.\"},{\"ref\":\"b\",\"text\":\"When the water mains burst last winter, the municipal crew arrived within ninety minutes, shut off the flow, and began repairs that lasted through the night. The incident revealed how dependent residents are on invisible infrastructure that rarely makes headlines until it fails.\"},{\"ref\":\"c\",\"text\":\"The city council recently voted to expand the community health centre by two examination rooms, a decision driven by patient wait times that now average over four weeks for non‑urgent care. Supporters argue the move will ease pressure on the overburdened emergency department.\"},{\"ref\":\"d\",\"text\":\"Across the river, a new recycling pilot project invites households to sort waste into three colour‑coded bins. Early results show a fifteen percent increase in material recovery, but participation rates dip on rainy days, suggesting that convenience still governs behaviour.\"},{\"ref\":\"e\",\"text\":\"Critics of the expansion point out that the health centre’s budget has grown eight percent annually for the past five years, while staffing levels have not kept pace. They warn that adding space without addressing personnel shortages may simply widen the gap between demand and service.\"},{\"ref\":\"f\",\"text\":\"A neighborhood association meeting this month featured a retired teacher who described how the local library’s after‑school program once provided tutoring for over two hundred children. She noted that funding cuts forced the program to halve its hours, and many families now rely on private tutors they can ill afford.\"},{\"ref\":\"g\",\"text\":\"The mayor has defended the cuts by citing a city‑wide fiscal audit that projects a deficit of three point two million dollars if current spending trends continue. She argues that tough choices now will preserve essential services later, though opponents claim the audit underestimates the long‑term cost of reduced access.\"},{\"ref\":\"h\",\"text\":\"Residents living near the proposed new bus depot have organized a petition, arguing that the site will increase traffic congestion and noise levels beyond what the environmental impact report anticipates. Their concern reflects a broader tension between expanding mobility options and protecting neighbourhood quality of life.\"},{\"ref\":\"i\",\"text\":\"As the city prepares its next budget cycle, the debate illustrates that public services are not merely utilities but social contracts that reflect competing values. Choices about funding, prioritisation, and design will shape who benefits and who bears the cost, a reality that demands informed participation from every citizen.\"}]}]}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "886c8134-f19f-42be-a0ae-75fcac773ba5",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "length_repair",
+    "attempt": 1,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "duration_ms": 65377,
+    "response_bytes": 0,
+    "raw_chars": 0,
+    "error": "timeout",
+    "http_status": null,
+    "failed": true,
+    "request_latency_ms": null,
+    "retry_after": null,
+    "size_bytes": 0,
+    "actual_model": null,
+    "finish_reason": null,
+    "usage": null,
+    "received_at": "2026-12-24T20:10:55.500+00:00",
+    "received_at_local": "2026-12-24T23:40:55.500+03:30"
+  },
+  "timing": {
+    "started_at": "2026-12-24T20:09:50.093+00:00",
+    "started_at_local": "2026-12-24T23:39:50.093+03:30",
+    "workflow_elapsed_ms": 96472,
+    "ended_at": "2026-12-24T20:10:55.500+00:00",
+    "ended_at_local": "2026-12-24T23:40:55.500+03:30",
+    "duration_ms": 65448,
+    "request_latency_ms": null,
+    "attempt_ended_at": "2026-12-24T20:10:55.539+00:00",
+    "attempt_ended_at_local": "2026-12-24T23:40:55.539+03:30"
+  },
+  "provider": {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "outcome": "rejected",
+  "validation": {
+    "status": "failed",
+    "outcome": "rejected",
+    "error": "timeout",
+    "duration_ms": 65448,
+    "fallback": null,
+    "retry_after": null,
+    "normalizations": [],
+    "schema_error_paths": [],
+    "at": "2026-12-24T20:10:55.594+00:00",
+    "at_local": "2026-12-24T23:40:55.594+03:30",
+    "failure_stage": "provider_transport",
+    "reason": "timeout",
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "timeout",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "rejection": {
+    "stage": "provider_transport",
+    "reason": "timeout",
+    "code": "timeout",
+    "entity": null,
+    "attempt": 1,
+    "segment": "length_repair",
+    "at": "2026-12-24T20:10:55.594+00:00",
+    "at_local": "2026-12-24T23:40:55.594+03:30",
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "timeout",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "passage_metrics": {
+    "paragraph_words": [],
+    "passage_words": null
+  },
+  "ended_at": "2026-12-24T20:10:55.500+00:00",
+  "ended_at_local": "2026-12-24T23:40:55.500+03:30",
+  "failed": true
+}

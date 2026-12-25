@@ -1,0 +1,4499 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+  "skill": "reading",
+  "started_at": "2026-12-24T20:22:10.917+00:00",
+  "started_at_local": "2026-12-24T23:52:10.917+03:30",
+  "finished_at": "2026-12-24T20:24:08.164+00:00",
+  "finished_at_local": "2026-12-24T23:54:08.164+03:30",
+  "duration_ms": 117247,
+  "status": "finished",
+  "result": {
+    "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+    "accepted": true,
+    "reasons": [
+      "schema_validation"
+    ]
+  },
+  "verdict": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+    "candidate": 2,
+    "operation": "review",
+    "segment": "review",
+    "attempt": 1,
+    "provider": "gapgpt",
+    "model": "deepseek-v4.1-flash",
+    "outcome": "accepted",
+    "reason": null,
+    "stages": {
+      "passage_draft": "passed",
+      "length_repair_draft": "passed",
+      "questions_draft": "passed",
+      "generate_draft": "passed",
+      "reference_resolution": "passed",
+      "assembly": "passed",
+      "canonical_schema": "passed",
+      "educational_validation": "passed",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "review": "advisory",
+      "duplicate_check": "passed",
+      "bank_acceptance": "passed"
+    },
+    "defects": [],
+    "warnings": [
+      "review_cefr",
+      "review_cefr",
+      "review_cefr",
+      "review_clarity"
+    ],
+    "passage_verdicts": [
+      {
+        "passage_slot": "passage-a",
+        "outcome": "accepted",
+        "reasons": []
+      }
+    ]
+  },
+  "passages": [
+    {
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "passage_slot": "passage-a",
+      "passage_id": "passage-1bcadfcb4c1a31b7fbc2b359085102e9",
+      "outcome": "accepted",
+      "module_outcome": "accepted",
+      "reasons": [],
+      "warnings": [
+        "review_cefr",
+        "review_cefr",
+        "review_cefr",
+        "review_clarity"
+      ],
+      "band": "B2",
+      "genre": "formal_correspondence",
+      "topic": "community decisions",
+      "word_count": 658,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 9,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "questions_draft": "passed",
+        "generate_draft": "passed",
+        "reference_resolution": "passed",
+        "assembly": "passed",
+        "canonical_schema": "passed",
+        "educational_validation": "passed",
+        "review_draft": "passed",
+        "review_assembly": "passed",
+        "review": "advisory"
+      },
+      "title": "Regarding the Proposed Redevelopment of the Old Library Site: A Community Consultation Response"
+    }
+  ],
+  "rejections": [
+    {
+      "at": "2026-12-24T20:22:19.573+00:00",
+      "at_local": "2026-12-24T23:52:19.573+03:30",
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "segment": "passage",
+      "attempt": 1,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:22:28.981+00:00",
+      "at_local": "2026-12-24T23:52:28.981+03:30",
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "segment": "length_repair",
+      "attempt": 1,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:22:57.271+00:00",
+      "at_local": "2026-12-24T23:52:57.271+03:30",
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "segment": "questions",
+      "attempt": 1,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "passages",
+            0,
+            "groups",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:23:16.673+00:00",
+      "at_local": "2026-12-24T23:53:16.673+03:30",
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "segment": "questions",
+      "attempt": 2,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:23:25.865+00:00",
+      "at_local": "2026-12-24T23:53:25.865+03:30",
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "segment": "passage",
+      "attempt": 2,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T20:23:34.952+00:00",
+      "at_local": "2026-12-24T23:53:34.952+03:30",
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "segment": "length_repair",
+      "attempt": 3,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    }
+  ],
+  "error": null,
+  "calls": [
+    {
+      "sequence": 1,
+      "file": "calls/001-generate-attempt-1.json",
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "passage_length_check",
+      "rejection": {
+        "stage": "passage_length_check",
+        "reason": "passage_length",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "attempt": 1,
+        "segment": "passage",
+        "at": "2026-12-24T20:22:19.573+00:00",
+        "at_local": "2026-12-24T23:52:19.573+03:30",
+        "defects": [
+          {
+            "stage": "passage_length_check",
+            "code": "passage_length",
+            "entity": "passage-a",
+            "path": [],
+            "observed": null,
+            "category": "structural",
+            "severity": null,
+            "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          44,
+          31,
+          40,
+          42,
+          39,
+          56,
+          50,
+          56,
+          45
+        ],
+        "passage_words": 403
+      },
+      "duration_ms": 8015,
+      "usage": {
+        "prompt_tokens": 886,
+        "input_tokens": 886,
+        "completion_tokens": 673,
+        "output_tokens": 673,
+        "total_tokens": 1559,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 886,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 673,
+        "cost": 0.000536
+      }
+    },
+    {
+      "sequence": 2,
+      "file": "calls/002-generate-attempt-1.json",
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "passage_length_check",
+      "rejection": {
+        "stage": "passage_length_check",
+        "reason": "passage_length",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "attempt": 1,
+        "segment": "length_repair",
+        "at": "2026-12-24T20:22:28.981+00:00",
+        "at_local": "2026-12-24T23:52:28.981+03:30",
+        "defects": [
+          {
+            "stage": "passage_length_check",
+            "code": "passage_length",
+            "entity": "passage-a",
+            "path": [],
+            "observed": null,
+            "category": "structural",
+            "severity": null,
+            "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          70,
+          48,
+          64,
+          71,
+          55,
+          75,
+          66,
+          81,
+          63
+        ],
+        "passage_words": 593
+      },
+      "duration_ms": 9156,
+      "usage": {
+        "prompt_tokens": 1565,
+        "input_tokens": 1565,
+        "completion_tokens": 870,
+        "output_tokens": 870,
+        "total_tokens": 2435,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1565,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 870,
+        "cost": 0.000756
+      }
+    },
+    {
+      "sequence": 3,
+      "file": "calls/003-generate-attempt-2.json",
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "returned",
+      "validation_failure": null,
+      "rejection": null,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          90,
+          68,
+          73,
+          83,
+          71,
+          85,
+          84,
+          90,
+          72
+        ],
+        "passage_words": 716
+      },
+      "duration_ms": 8678,
+      "usage": {
+        "prompt_tokens": 1799,
+        "input_tokens": 1799,
+        "completion_tokens": 1012,
+        "output_tokens": 1012,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1799,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1012,
+        "cost": 0.000878
+      }
+    },
+    {
+      "sequence": 4,
+      "file": "calls/004-generate-attempt-1.json",
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "draft_schema",
+      "rejection": {
+        "stage": "draft_schema",
+        "reason": "schema_validation",
+        "code": "schema_validation",
+        "entity": null,
+        "attempt": 1,
+        "segment": "questions",
+        "at": "2026-12-24T20:22:57.271+00:00",
+        "at_local": "2026-12-24T23:52:57.271+03:30",
+        "defects": [
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "passages",
+              0,
+              "groups",
+              0
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          }
+        ]
+      },
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "passages",
+          0,
+          "groups",
+          0
+        ]
+      ],
+      "passage_metrics": {
+        "paragraph_words": [
+          90,
+          68,
+          73,
+          83,
+          71,
+          85,
+          84,
+          90,
+          72
+        ],
+        "passage_words": 716
+      },
+      "duration_ms": 19187,
+      "usage": {
+        "prompt_tokens": 7987,
+        "input_tokens": 7987,
+        "completion_tokens": 2073,
+        "output_tokens": 2073,
+        "total_tokens": 10060,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 7987,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2073,
+        "cost": 0.002442
+      }
+    },
+    {
+      "sequence": 5,
+      "file": "calls/005-generate-attempt-2.json",
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "draft_schema",
+      "rejection": {
+        "stage": "draft_schema",
+        "reason": "schema_validation",
+        "code": "schema_validation",
+        "entity": null,
+        "attempt": 2,
+        "segment": "questions",
+        "at": "2026-12-24T20:23:16.673+00:00",
+        "at_local": "2026-12-24T23:53:16.673+03:30",
+        "defects": [
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              0
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              1
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              2
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              1,
+              "MULTIPLE_CHOICE",
+              "options",
+              3
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              3,
+              "MULTIPLE_CHOICE",
+              "options",
+              0
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              3,
+              "MULTIPLE_CHOICE",
+              "options",
+              1
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              3,
+              "MULTIPLE_CHOICE",
+              "options",
+              2
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          },
+          {
+            "stage": "draft_schema",
+            "code": "schema_validation",
+            "entity": null,
+            "path": [
+              "questions",
+              3,
+              "MULTIPLE_CHOICE",
+              "options",
+              3
+            ],
+            "observed": "extra_forbidden",
+            "category": "contract",
+            "severity": null,
+            "expected": "Conform to the supplied contract and blueprint."
+          }
+        ]
+      },
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          0
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          1
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          2
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          3
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          0
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          1
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          2
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          3
+        ]
+      ],
+      "passage_metrics": {
+        "paragraph_words": [
+          90,
+          68,
+          73,
+          83,
+          71,
+          85,
+          84,
+          90,
+          72
+        ],
+        "passage_words": 716
+      },
+      "duration_ms": 19176,
+      "usage": {
+        "prompt_tokens": 8073,
+        "input_tokens": 8073,
+        "completion_tokens": 1957,
+        "output_tokens": 1957,
+        "total_tokens": 10030,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8073,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1957,
+        "cost": 0.002386
+      }
+    },
+    {
+      "sequence": 6,
+      "file": "calls/006-generate-attempt-2.json",
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "passage_length_check",
+      "rejection": {
+        "stage": "passage_length_check",
+        "reason": "passage_length",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "attempt": 2,
+        "segment": "passage",
+        "at": "2026-12-24T20:23:25.865+00:00",
+        "at_local": "2026-12-24T23:53:25.865+03:30",
+        "defects": [
+          {
+            "stage": "passage_length_check",
+            "code": "passage_length",
+            "entity": "passage-a",
+            "path": [],
+            "observed": null,
+            "category": "structural",
+            "severity": null,
+            "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          41,
+          37,
+          43,
+          47,
+          45,
+          40,
+          40,
+          40,
+          49
+        ],
+        "passage_words": 382
+      },
+      "duration_ms": 8813,
+      "usage": {
+        "prompt_tokens": 1420,
+        "input_tokens": 1420,
+        "completion_tokens": 549,
+        "output_tokens": 549,
+        "total_tokens": 1969,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1420,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 549,
+        "cost": 0.000542
+      }
+    },
+    {
+      "sequence": 7,
+      "file": "calls/007-generate-attempt-3.json",
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "rejected",
+      "validation_failure": "passage_length_check",
+      "rejection": {
+        "stage": "passage_length_check",
+        "reason": "passage_length",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "attempt": 3,
+        "segment": "length_repair",
+        "at": "2026-12-24T20:23:34.952+00:00",
+        "at_local": "2026-12-24T23:53:34.952+03:30",
+        "defects": [
+          {
+            "stage": "passage_length_check",
+            "code": "passage_length",
+            "entity": "passage-a",
+            "path": [],
+            "observed": null,
+            "category": "structural",
+            "severity": null,
+            "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+          }
+        ]
+      },
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          72,
+          53,
+          69,
+          65,
+          57,
+          58,
+          56,
+          56,
+          64
+        ],
+        "passage_words": 550
+      },
+      "duration_ms": 8832,
+      "usage": {
+        "prompt_tokens": 2071,
+        "input_tokens": 2071,
+        "completion_tokens": 740,
+        "output_tokens": 740,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 2071,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 740,
+        "cost": 0.000754
+      }
+    },
+    {
+      "sequence": 8,
+      "file": "calls/008-generate-attempt-4.json",
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "returned",
+      "validation_failure": null,
+      "rejection": null,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          83,
+          69,
+          84,
+          74,
+          69,
+          66,
+          69,
+          70,
+          74
+        ],
+        "passage_words": 658
+      },
+      "duration_ms": 6690,
+      "usage": {
+        "prompt_tokens": 2262,
+        "input_tokens": 2262,
+        "completion_tokens": 868,
+        "output_tokens": 868,
+        "total_tokens": 3130,
+        "cached_input_tokens": 256,
+        "uncached_input_tokens": 2006,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 868,
+        "cost": 0.000826
+      }
+    },
+    {
+      "sequence": 9,
+      "file": "calls/009-generate-attempt-3.json",
+      "call_id": "0393b9ae-b6cf-4fd0-a5ef-fd0a87a6cfbf",
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "returned",
+      "validation_failure": null,
+      "rejection": null,
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [
+          83,
+          69,
+          84,
+          74,
+          69,
+          66,
+          69,
+          70,
+          74
+        ],
+        "passage_words": 658
+      },
+      "duration_ms": 14895,
+      "usage": {
+        "prompt_tokens": 8336,
+        "input_tokens": 8336,
+        "completion_tokens": 2109,
+        "output_tokens": 2109,
+        "total_tokens": 10445,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8336,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2109,
+        "cost": 0.002516
+      }
+    },
+    {
+      "sequence": 10,
+      "file": "calls/010-review-attempt-1.json",
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "language": "en",
+      "blueprint": "B2",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "actual_model": "deepseek-v4.1-flash",
+      "http_status": 200,
+      "failed": false,
+      "error": null,
+      "finish_reason": "stop",
+      "outcome": "returned",
+      "validation_failure": null,
+      "rejection": null,
+      "normalizations": [
+        "unpack_units",
+        "repair_draft"
+      ],
+      "schema_error_paths": null,
+      "passage_metrics": {
+        "paragraph_words": [],
+        "passage_words": null
+      },
+      "duration_ms": 10469,
+      "usage": {
+        "prompt_tokens": 8012,
+        "input_tokens": 8012,
+        "completion_tokens": 1561,
+        "output_tokens": 1561,
+        "total_tokens": 9573,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8012,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1561,
+        "cost": 0.002138
+      }
+    }
+  ],
+  "totals": {
+    "api_calls": 10,
+    "completed_calls": 10,
+    "failed_calls": 0,
+    "rejected_calls": 6,
+    "calls_by_operation": {
+      "generate": 9,
+      "review": 1
+    },
+    "http_statuses": {
+      "200": 10
+    },
+    "usage": {
+      "input_tokens": {
+        "sum": 42411,
+        "observations": 10
+      },
+      "output_tokens": {
+        "sum": 12412,
+        "observations": 10
+      },
+      "total_tokens": {
+        "sum": 54823,
+        "observations": 10
+      },
+      "cached_input_tokens": {
+        "sum": 256,
+        "observations": 10
+      },
+      "uncached_input_tokens": {
+        "sum": 42155,
+        "observations": 10
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 9
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 10
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 12412,
+        "observations": 10
+      },
+      "cost": {
+        "sum": 0.013774,
+        "observations": 10
+      }
+    }
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-24T20:22:10.917+00:00",
+      "local_timestamp": "2026-12-24T23:52:10.917+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "event": "started",
+      "elapsed_ms": 0,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:22:11.325+00:00",
+      "local_timestamp": "2026-12-24T23:52:11.325+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "event": "candidate",
+      "elapsed_ms": 408,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:22:11.342+00:00",
+      "local_timestamp": "2026-12-24T23:52:11.342+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": null,
+      "event": "attempt",
+      "elapsed_ms": 425,
+      "failed": false,
+      "call_counts": {
+        "passage": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 1728,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:22:11.360+00:00",
+      "local_timestamp": "2026-12-24T23:52:11.360+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 443,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 4493,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 4094,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.418+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.418+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 8501,
+      "failed": false,
+      "duration_ms": 8015,
+      "response_bytes": 3514,
+      "raw_chars": 3514,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 8012,
+      "usage": {
+        "prompt_tokens": 886,
+        "input_tokens": 886,
+        "completion_tokens": 673,
+        "output_tokens": 673,
+        "total_tokens": 1559,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 886,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 673,
+        "cost": 0.000536
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.455+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.455+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 8538,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.484+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.484+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 8567,
+      "failed": false,
+      "duration_ms": 8128,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 886,
+        "input_tokens": 886,
+        "completion_tokens": 673,
+        "output_tokens": 673,
+        "total_tokens": 1559,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 886,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 673,
+        "cost": 0.000536
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        44,
+        31,
+        40,
+        42,
+        39,
+        56,
+        50,
+        56,
+        45
+      ],
+      "passage_words": 403,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.537+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.537+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 8620,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "outcome": "rejected",
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "passage_words": 403,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.573+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.573+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 1,
+      "call_id": "ed770408-200c-4d05-9fd8-8877213ca4a6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 8656,
+      "failed": true,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.627+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.627+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 8710,
+      "failed": false,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1
+      },
+      "schema": "Passage230",
+      "request_chars": 4454,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:22:19.645+00:00",
+      "local_timestamp": "2026-12-24T23:52:19.645+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 8728,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 7535,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 7049,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:28.831+00:00",
+      "local_timestamp": "2026-12-24T23:52:28.831+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 17914,
+      "failed": false,
+      "duration_ms": 9156,
+      "response_bytes": 4525,
+      "raw_chars": 4525,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 9153,
+      "usage": {
+        "prompt_tokens": 1565,
+        "input_tokens": 1565,
+        "completion_tokens": 870,
+        "output_tokens": 870,
+        "total_tokens": 2435,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1565,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 870,
+        "cost": 0.000756
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:28.864+00:00",
+      "local_timestamp": "2026-12-24T23:52:28.864+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 17947,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:22:28.894+00:00",
+      "local_timestamp": "2026-12-24T23:52:28.894+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 17977,
+      "failed": false,
+      "duration_ms": 9253,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1565,
+        "input_tokens": 1565,
+        "completion_tokens": 870,
+        "output_tokens": 870,
+        "total_tokens": 2435,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1565,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 870,
+        "cost": 0.000756
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        70,
+        48,
+        64,
+        71,
+        55,
+        75,
+        66,
+        81,
+        63
+      ],
+      "passage_words": 593,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:22:28.945+00:00",
+      "local_timestamp": "2026-12-24T23:52:28.945+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 18028,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "outcome": "rejected",
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "passage_words": 593,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:22:28.981+00:00",
+      "local_timestamp": "2026-12-24T23:52:28.981+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 1,
+      "call_id": "1960b34a-8672-462c-9198-66947ea085bf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 18064,
+      "failed": true,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:22:29.036+00:00",
+      "local_timestamp": "2026-12-24T23:52:29.036+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 18119,
+      "failed": false,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2
+      },
+      "schema": "Passage230",
+      "request_chars": 5537,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:22:29.053+00:00",
+      "local_timestamp": "2026-12-24T23:52:29.053+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 18136,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 8640,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 8131,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.760+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.760+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 26843,
+      "failed": false,
+      "duration_ms": 8678,
+      "response_bytes": 5232,
+      "raw_chars": 5232,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 8675,
+      "usage": {
+        "prompt_tokens": 1799,
+        "input_tokens": 1799,
+        "completion_tokens": 1012,
+        "output_tokens": 1012,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1799,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1012,
+        "cost": 0.000878
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.797+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.797+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 26880,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.827+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.827+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 26910,
+      "failed": false,
+      "duration_ms": 8776,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1799,
+        "input_tokens": 1799,
+        "completion_tokens": 1012,
+        "output_tokens": 1012,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1799,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1012,
+        "cost": 0.000878
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        90,
+        68,
+        73,
+        83,
+        71,
+        85,
+        84,
+        90,
+        72
+      ],
+      "passage_words": 716,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.879+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.879+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 2,
+      "call_id": "187189ca-d9c4-466c-8b25-a466a55f2d9b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 26962,
+      "failed": false,
+      "passage_slot": "passage-a",
+      "outcome": "accepted",
+      "stage": "passage_length_check",
+      "passage_words": 716,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.912+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.912+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 26995,
+      "failed": false,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "questions": 1
+      },
+      "schema": "Bank230",
+      "request_chars": 12988,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:22:37.935+00:00",
+      "local_timestamp": "2026-12-24T23:52:37.935+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 27018,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 35325,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 32126,
+      "max_tokens": 6500,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:57.154+00:00",
+      "local_timestamp": "2026-12-24T23:52:57.154+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 46237,
+      "failed": false,
+      "duration_ms": 19187,
+      "response_bytes": 10116,
+      "raw_chars": 10116,
+      "parsed_keys": [
+        "groups",
+        "questions",
+        "rationale"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 19185,
+      "usage": {
+        "prompt_tokens": 7987,
+        "input_tokens": 7987,
+        "completion_tokens": 2073,
+        "output_tokens": 2073,
+        "total_tokens": 10060,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 7987,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2073,
+        "cost": 0.002442
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:22:57.202+00:00",
+      "local_timestamp": "2026-12-24T23:52:57.202+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 46285,
+      "failed": true,
+      "duration_ms": 19275,
+      "outcome": "schema_validation",
+      "error": "schema_validation",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 7987,
+        "input_tokens": 7987,
+        "completion_tokens": 2073,
+        "output_tokens": 2073,
+        "total_tokens": 10060,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 7987,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2073,
+        "cost": 0.002442
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": "schema_validation",
+      "paragraph_words": [
+        90,
+        68,
+        73,
+        83,
+        71,
+        85,
+        84,
+        90,
+        72
+      ],
+      "passage_words": 716,
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "passages",
+          0,
+          "groups",
+          0
+        ]
+      ],
+      "schema_errors": [
+        {
+          "path": [
+            "passages",
+            0,
+            "groups",
+            0
+          ],
+          "type": "extra_forbidden"
+        }
+      ],
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "questions": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:22:57.271+00:00",
+      "local_timestamp": "2026-12-24T23:52:57.271+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 1,
+      "call_id": "3420218f-2d12-4456-a62a-b69b8cff3f87",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 46354,
+      "failed": true,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "passages",
+            0,
+            "groups",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:22:57.328+00:00",
+      "local_timestamp": "2026-12-24T23:52:57.328+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 46411,
+      "failed": false,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "questions": 2
+      },
+      "schema": "Bank230",
+      "request_chars": 13247,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:22:57.351+00:00",
+      "local_timestamp": "2026-12-24T23:52:57.351+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 46434,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 35734,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 32502,
+      "max_tokens": 6500,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.562+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.562+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 65645,
+      "failed": false,
+      "duration_ms": 19176,
+      "response_bytes": 8984,
+      "raw_chars": 8984,
+      "parsed_keys": [
+        "groups",
+        "questions",
+        "rationale"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 19173,
+      "usage": {
+        "prompt_tokens": 8073,
+        "input_tokens": 8073,
+        "completion_tokens": 1957,
+        "output_tokens": 1957,
+        "total_tokens": 10030,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8073,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1957,
+        "cost": 0.002386
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.607+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.607+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 65690,
+      "failed": true,
+      "duration_ms": 19264,
+      "outcome": "schema_validation",
+      "error": "schema_validation",
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 8073,
+        "input_tokens": 8073,
+        "completion_tokens": 1957,
+        "output_tokens": 1957,
+        "total_tokens": 10030,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8073,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1957,
+        "cost": 0.002386
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": "schema_validation",
+      "paragraph_words": [
+        90,
+        68,
+        73,
+        83,
+        71,
+        85,
+        84,
+        90,
+        72
+      ],
+      "passage_words": 716,
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": [
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          0
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          1
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          2
+        ],
+        [
+          "questions",
+          1,
+          "MULTIPLE_CHOICE",
+          "options",
+          3
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          0
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          1
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          2
+        ],
+        [
+          "questions",
+          3,
+          "MULTIPLE_CHOICE",
+          "options",
+          3
+        ]
+      ],
+      "schema_errors": [
+        {
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "type": "extra_forbidden"
+        },
+        {
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "type": "extra_forbidden"
+        }
+      ],
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "questions": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.673+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.673+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 65756,
+      "failed": true,
+      "stage": "draft_schema",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "entity": null,
+      "errors": 8,
+      "payload": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.730+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.730+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_verdict",
+      "elapsed_ms": 65813,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "passage_id": null,
+      "outcome": "rejected",
+      "module_outcome": "rejected",
+      "reasons": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "scope": "passage"
+        }
+      ],
+      "warnings": [],
+      "band": "B2",
+      "genre": "formal_correspondence",
+      "topic": "community decisions",
+      "word_count": null,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 0,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "draft_schema": "failed"
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.779+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.779+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "2baaf5ea-e85c-4d47-aa92-8ae68ddb3c43",
+      "candidate": 1,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 2,
+      "call_id": "20a50a16-21b0-47ca-88e9-c55ffb5e54fa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "candidate_verdict",
+      "elapsed_ms": 65862,
+      "failed": false,
+      "outcome": "rejected",
+      "reason": "schema_validation",
+      "code": "schema_validation",
+      "stage": "draft_schema",
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "draft_schema": "failed"
+      },
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            1,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "questions",
+            3,
+            "MULTIPLE_CHOICE",
+            "options",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint."
+        }
+      ],
+      "warnings": [],
+      "passage_verdicts": [
+        {
+          "passage_slot": "passage-a",
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                1,
+                "MULTIPLE_CHOICE",
+                "options",
+                0
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                1,
+                "MULTIPLE_CHOICE",
+                "options",
+                1
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                1,
+                "MULTIPLE_CHOICE",
+                "options",
+                2
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                1,
+                "MULTIPLE_CHOICE",
+                "options",
+                3
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                3,
+                "MULTIPLE_CHOICE",
+                "options",
+                0
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                3,
+                "MULTIPLE_CHOICE",
+                "options",
+                1
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                3,
+                "MULTIPLE_CHOICE",
+                "options",
+                2
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            },
+            {
+              "stage": "draft_schema",
+              "code": "schema_validation",
+              "entity": null,
+              "path": [
+                "questions",
+                3,
+                "MULTIPLE_CHOICE",
+                "options",
+                3
+              ],
+              "observed": "extra_forbidden",
+              "category": "contract",
+              "severity": null,
+              "expected": "Conform to the supplied contract and blueprint.",
+              "scope": "passage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.831+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.831+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": null,
+      "attempt": null,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "candidate",
+      "elapsed_ms": 65914,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.848+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.848+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 65931,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 2,
+        "questions": 2
+      },
+      "schema": "Passage230",
+      "request_chars": 3877,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:23:16.865+00:00",
+      "local_timestamp": "2026-12-24T23:53:16.865+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 65948,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 6877,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 6219,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.709+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.709+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 74792,
+      "failed": false,
+      "duration_ms": 8813,
+      "response_bytes": 3189,
+      "raw_chars": 3189,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 8810,
+      "usage": {
+        "prompt_tokens": 1420,
+        "input_tokens": 1420,
+        "completion_tokens": 549,
+        "output_tokens": 549,
+        "total_tokens": 1969,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1420,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 549,
+        "cost": 0.000542
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.747+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.747+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 74830,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.780+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.780+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 74862,
+      "failed": false,
+      "duration_ms": 8918,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 1420,
+        "input_tokens": 1420,
+        "completion_tokens": 549,
+        "output_tokens": 549,
+        "total_tokens": 1969,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 1420,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 549,
+        "cost": 0.000542
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        41,
+        37,
+        43,
+        47,
+        45,
+        40,
+        40,
+        40,
+        49
+      ],
+      "passage_words": 382,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 2,
+        "questions": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.829+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.829+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 74912,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "outcome": "rejected",
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "passage_words": 382,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.865+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.865+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "passage",
+      "attempt": 2,
+      "call_id": "20377426-203d-4d32-bd31-7a146ff7bafa",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 74948,
+      "failed": true,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.922+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.922+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 75004,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 3,
+        "questions": 2
+      },
+      "schema": "Passage230",
+      "request_chars": 6489,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:23:25.938+00:00",
+      "local_timestamp": "2026-12-24T23:53:25.938+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 75021,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 9808,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 9060,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:34.801+00:00",
+      "local_timestamp": "2026-12-24T23:53:34.801+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 83884,
+      "failed": false,
+      "duration_ms": 8832,
+      "response_bytes": 4127,
+      "raw_chars": 4127,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 8830,
+      "usage": {
+        "prompt_tokens": 2071,
+        "input_tokens": 2071,
+        "completion_tokens": 740,
+        "output_tokens": 740,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 2071,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 740,
+        "cost": 0.000754
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:34.836+00:00",
+      "local_timestamp": "2026-12-24T23:53:34.836+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 83919,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:23:34.866+00:00",
+      "local_timestamp": "2026-12-24T23:53:34.866+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 83949,
+      "failed": false,
+      "duration_ms": 8931,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 2071,
+        "input_tokens": 2071,
+        "completion_tokens": 740,
+        "output_tokens": 740,
+        "total_tokens": 2811,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 2071,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 740,
+        "cost": 0.000754
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        72,
+        53,
+        69,
+        65,
+        57,
+        58,
+        56,
+        56,
+        64
+      ],
+      "passage_words": 550,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 3,
+        "questions": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:23:34.917+00:00",
+      "local_timestamp": "2026-12-24T23:53:34.917+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 84000,
+      "failed": true,
+      "passage_slot": "passage-a",
+      "outcome": "rejected",
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "passage_words": 550,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:23:34.952+00:00",
+      "local_timestamp": "2026-12-24T23:53:34.952+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 3,
+      "call_id": "6b4960ff-ccee-4e60-b0e9-fad046294356",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "rejection",
+      "elapsed_ms": 84035,
+      "failed": true,
+      "stage": "passage_length_check",
+      "reason": "passage_length",
+      "code": "passage_length",
+      "entity": "passage-a",
+      "errors": 1,
+      "payload": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [],
+          "observed": null,
+          "category": "structural",
+          "severity": null,
+          "expected": "Keep the passage within the required word range and make word_count equal the exact prose total."
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:23:35.006+00:00",
+      "local_timestamp": "2026-12-24T23:53:35.006+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 84089,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 2
+      },
+      "schema": "Passage230",
+      "request_chars": 7425,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:23:35.022+00:00",
+      "local_timestamp": "2026-12-24T23:53:35.022+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 84105,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 10746,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 9996,
+      "max_tokens": 3000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.743+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.743+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 90826,
+      "failed": false,
+      "duration_ms": 6690,
+      "response_bytes": 4781,
+      "raw_chars": 4781,
+      "parsed_keys": [
+        "passages"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 6687,
+      "usage": {
+        "prompt_tokens": 2262,
+        "input_tokens": 2262,
+        "completion_tokens": 868,
+        "output_tokens": 868,
+        "total_tokens": 3130,
+        "cached_input_tokens": 256,
+        "uncached_input_tokens": 2006,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 868,
+        "cost": 0.000826
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.780+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.780+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 90863,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.812+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.812+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 90895,
+      "failed": false,
+      "duration_ms": 6793,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 2262,
+        "input_tokens": 2262,
+        "completion_tokens": 868,
+        "output_tokens": 868,
+        "total_tokens": 3130,
+        "cached_input_tokens": 256,
+        "uncached_input_tokens": 2006,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 868,
+        "cost": 0.000826
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        83,
+        69,
+        84,
+        74,
+        69,
+        66,
+        69,
+        70,
+        74
+      ],
+      "passage_words": 658,
+      "normalizations": [
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 2
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.867+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.867+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "length_repair",
+      "attempt": 4,
+      "call_id": "a5189a50-43d7-4f57-b862-79c6db4e592c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_draft_verdict",
+      "elapsed_ms": 90950,
+      "failed": false,
+      "passage_slot": "passage-a",
+      "outcome": "accepted",
+      "stage": "passage_length_check",
+      "passage_words": 658,
+      "word_range": {
+        "min": 600,
+        "max": 750
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.900+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.900+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 90983,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 3
+      },
+      "schema": "Bank230",
+      "request_chars": 14047,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:23:41.921+00:00",
+      "local_timestamp": "2026-12-24T23:53:41.921+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "call_id": "0393b9ae-b6cf-4fd0-a5ef-fd0a87a6cfbf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 91004,
+      "failed": false,
+      "timeout_seconds": 65.0,
+      "deadline_seconds": 75.0,
+      "request_bytes": 36971,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 33599,
+      "max_tokens": 6500,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:56.848+00:00",
+      "local_timestamp": "2026-12-24T23:53:56.848+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "call_id": "0393b9ae-b6cf-4fd0-a5ef-fd0a87a6cfbf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 105931,
+      "failed": false,
+      "duration_ms": 14895,
+      "response_bytes": 10209,
+      "raw_chars": 10209,
+      "parsed_keys": [
+        "groups",
+        "questions",
+        "rationale"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 14892,
+      "usage": {
+        "prompt_tokens": 8336,
+        "input_tokens": 8336,
+        "completion_tokens": 2109,
+        "output_tokens": 2109,
+        "total_tokens": 10445,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8336,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2109,
+        "cost": 0.002516
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:23:56.889+00:00",
+      "local_timestamp": "2026-12-24T23:53:56.889+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "call_id": "0393b9ae-b6cf-4fd0-a5ef-fd0a87a6cfbf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 105972,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:23:56.926+00:00",
+      "local_timestamp": "2026-12-24T23:53:56.926+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "generate",
+      "segment": "questions",
+      "attempt": 3,
+      "call_id": "0393b9ae-b6cf-4fd0-a5ef-fd0a87a6cfbf",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 106009,
+      "failed": false,
+      "duration_ms": 15013,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 8336,
+        "input_tokens": 8336,
+        "completion_tokens": 2109,
+        "output_tokens": 2109,
+        "total_tokens": 10445,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8336,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 2109,
+        "cost": 0.002516
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [
+        83,
+        69,
+        84,
+        74,
+        69,
+        66,
+        69,
+        70,
+        74
+      ],
+      "passage_words": 658,
+      "normalizations": [
+        "attach_groups_to_passage",
+        "unpack_groups",
+        "unpack_questions",
+        "unpack_passages"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 3
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:23:57.340+00:00",
+      "local_timestamp": "2026-12-24T23:53:57.340+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": null,
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt",
+      "elapsed_ms": 106423,
+      "failed": false,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 3,
+        "review": 1
+      },
+      "schema": "Review",
+      "request_chars": 12947,
+      "transport_retry": 0
+    },
+    {
+      "timestamp": "2026-12-24T20:23:57.363+00:00",
+      "local_timestamp": "2026-12-24T23:53:57.363+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "request",
+      "elapsed_ms": 106446,
+      "failed": false,
+      "timeout_seconds": 120.0,
+      "deadline_seconds": 180.0,
+      "request_bytes": 35945,
+      "message_count": 2,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_chars": 33132,
+      "max_tokens": 5000,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format_type": "json_object"
+    },
+    {
+      "timestamp": "2026-12-24T20:24:07.865+00:00",
+      "local_timestamp": "2026-12-24T23:54:07.865+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "response",
+      "elapsed_ms": 116948,
+      "failed": false,
+      "duration_ms": 10469,
+      "response_bytes": 7207,
+      "raw_chars": 7207,
+      "parsed_keys": [
+        "findings",
+        "quality",
+        "units"
+      ],
+      "http_status": 200,
+      "request_latency_ms": 10467,
+      "usage": {
+        "prompt_tokens": 8012,
+        "input_tokens": 8012,
+        "completion_tokens": 1561,
+        "output_tokens": 1561,
+        "total_tokens": 9573,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8012,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1561,
+        "cost": 0.002138
+      },
+      "actual_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-12-24T20:24:07.908+00:00",
+      "local_timestamp": "2026-12-24T23:54:07.908+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "validated",
+      "elapsed_ms": 116991,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:24:07.944+00:00",
+      "local_timestamp": "2026-12-24T23:54:07.944+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "attempt_end",
+      "elapsed_ms": 117026,
+      "failed": false,
+      "duration_ms": 10589,
+      "outcome": "returned",
+      "error": null,
+      "actual_model": "deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 8012,
+        "input_tokens": 8012,
+        "completion_tokens": 1561,
+        "output_tokens": 1561,
+        "total_tokens": 9573,
+        "cached_input_tokens": 0,
+        "uncached_input_tokens": 8012,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "non_reasoning_output_tokens": 1561,
+        "cost": 0.002138
+      },
+      "fallback": null,
+      "retry_after": null,
+      "validation_failure": null,
+      "paragraph_words": [],
+      "passage_words": null,
+      "normalizations": [
+        "unpack_units",
+        "repair_draft"
+      ],
+      "schema_error_paths": [],
+      "schema_errors": null,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 4,
+        "questions": 3,
+        "review": 1
+      },
+      "request_attempted": true
+    },
+    {
+      "timestamp": "2026-12-24T20:24:07.997+00:00",
+      "local_timestamp": "2026-12-24T23:54:07.997+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "review_warning",
+      "elapsed_ms": 117080,
+      "failed": false,
+      "warnings": [
+        "review_cefr",
+        "review_cefr",
+        "review_cefr",
+        "review_clarity"
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:24:08.029+00:00",
+      "local_timestamp": "2026-12-24T23:54:08.029+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "bank_acceptance_start",
+      "elapsed_ms": 117112,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-24T20:24:08.058+00:00",
+      "local_timestamp": "2026-12-24T23:54:08.058+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "bank_acceptance_end",
+      "elapsed_ms": 117141,
+      "failed": false,
+      "duration_ms": 29
+    },
+    {
+      "timestamp": "2026-12-24T20:24:08.071+00:00",
+      "local_timestamp": "2026-12-24T23:54:08.071+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "passage_verdict",
+      "elapsed_ms": 117154,
+      "failed": false,
+      "passage_slot": "passage-a",
+      "passage_id": "passage-1bcadfcb4c1a31b7fbc2b359085102e9",
+      "outcome": "accepted",
+      "module_outcome": "accepted",
+      "reasons": [],
+      "warnings": [
+        "review_cefr",
+        "review_cefr",
+        "review_cefr",
+        "review_clarity"
+      ],
+      "band": "B2",
+      "genre": "formal_correspondence",
+      "topic": "community decisions",
+      "word_count": 658,
+      "word_range": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraph_count": 9,
+      "question_slots": [
+        "q-a-1",
+        "q-a-2",
+        "q-a-3",
+        "q-a-4",
+        "q-a-5",
+        "q-a-6",
+        "q-a-7",
+        "q-a-8",
+        "q-a-9",
+        "q-a-10"
+      ],
+      "question_count": 10,
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "questions_draft": "passed",
+        "generate_draft": "passed",
+        "reference_resolution": "passed",
+        "assembly": "passed",
+        "canonical_schema": "passed",
+        "educational_validation": "passed",
+        "review_draft": "passed",
+        "review_assembly": "passed",
+        "review": "advisory"
+      },
+      "payload": {
+        "title": "Regarding the Proposed Redevelopment of the Old Library Site: A Community Consultation Response"
+      }
+    },
+    {
+      "timestamp": "2026-12-24T20:24:08.110+00:00",
+      "local_timestamp": "2026-12-24T23:54:08.110+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "candidate_verdict",
+      "elapsed_ms": 117193,
+      "failed": false,
+      "outcome": "accepted",
+      "reason": null,
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "questions_draft": "passed",
+        "generate_draft": "passed",
+        "reference_resolution": "passed",
+        "assembly": "passed",
+        "canonical_schema": "passed",
+        "educational_validation": "passed",
+        "review_draft": "passed",
+        "review_assembly": "passed",
+        "review": "advisory",
+        "duplicate_check": "passed",
+        "bank_acceptance": "passed"
+      },
+      "defects": [],
+      "warnings": [
+        "review_cefr",
+        "review_cefr",
+        "review_cefr",
+        "review_clarity"
+      ],
+      "passage_verdicts": [
+        {
+          "passage_slot": "passage-a",
+          "outcome": "accepted",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-24T20:24:08.150+00:00",
+      "local_timestamp": "2026-12-24T23:54:08.150+03:30",
+      "skill": "reading",
+      "trace_id": "20261224T235210+0330-8a141e128db048af82ba4b2b5c815793",
+      "language": "en",
+      "blueprint": "B2",
+      "module_id": "ea3df217-7bf7-48aa-a5c9-bcf6a2889e02",
+      "candidate": 2,
+      "operation": "review",
+      "segment": "review",
+      "attempt": 1,
+      "call_id": "fa01c478-d966-40c0-84df-0ed05e1a8d57",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "event": "finished",
+      "elapsed_ms": 117233,
+      "failed": false,
+      "reasons": [
+        "schema_validation"
+      ]
+    }
+  ]
+}

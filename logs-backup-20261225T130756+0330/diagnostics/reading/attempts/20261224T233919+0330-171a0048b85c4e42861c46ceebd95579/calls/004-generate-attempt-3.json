@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "trace_id": "20261224T233919+0330-171a0048b85c4e42861c46ceebd95579",
+  "call_id": "e0e94c06-0806-483a-a9d6-e9041138b5f8",
+  "sequence": 4,
+  "kind": "api_call",
+  "started_at": "2026-12-24T20:10:57.926+00:00",
+  "started_at_local": "2026-12-24T23:40:57.926+03:30",
+  "workflow_elapsed_ms": 108916,
+  "context": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+    "candidate": 2,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 3,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "request": {
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "size_bytes": 4733,
+    "summary": {
+      "message_count": 2,
+      "messages": [
+        {
+          "role": "system",
+          "chars": 3866
+        },
+        {
+          "role": "user",
+          "chars": 428
+        }
+      ],
+      "prompt_chars": 4294,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "json": {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "max_tokens": 3000,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about public services. The reading purpose is information_and_argument. Choose a specific context and develop connected ideas. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Write 600 to 750 prose words excluding the title; 675 words is guidance, not an exact target. Let paragraph lengths follow the content rather than making every paragraph the same length. Return only the top-level passages field. Its entry contains slot, title and paragraphs. Each paragraph has exactly two fields, ref and text.\nUse a fresh title.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use a few precise words whose meaning is recoverable from nearby context, not a glossary.\n- Signal a shift, contrast or qualification so the organization of the argument is recoverable.\n- Give the writer a viewpoint with enough development that the writer's stance can be distinguished from a quoted view.\n- Place related but separately stated information in more than one paragraph so synthesis is genuinely required.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"defects\":[{\"stage\":\"provider_transport\",\"code\":\"timeout\",\"entity\":null,\"path\":[],\"observed\":null,\"category\":\"execution\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\"}],\"segment\":\"passage\"}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "language": "en",
+    "blueprint": "B2",
+    "module_id": "441c230d-7b08-45a1-8260-3e156cb2af76",
+    "candidate": 2,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 3,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "duration_ms": 10028,
+    "response_bytes": 0,
+    "raw_chars": 0,
+    "error": "timeout",
+    "http_status": null,
+    "failed": true,
+    "request_latency_ms": null,
+    "retry_after": null,
+    "size_bytes": 0,
+    "actual_model": null,
+    "finish_reason": null,
+    "usage": null,
+    "received_at": "2026-12-24T20:11:07.984+00:00",
+    "received_at_local": "2026-12-24T23:41:07.984+03:30"
+  },
+  "timing": {
+    "started_at": "2026-12-24T20:10:57.926+00:00",
+    "started_at_local": "2026-12-24T23:40:57.926+03:30",
+    "workflow_elapsed_ms": 108956,
+    "ended_at": "2026-12-24T20:11:07.984+00:00",
+    "ended_at_local": "2026-12-24T23:41:07.984+03:30",
+    "duration_ms": 10101,
+    "request_latency_ms": null,
+    "attempt_ended_at": "2026-12-24T20:11:08.024+00:00",
+    "attempt_ended_at_local": "2026-12-24T23:41:08.024+03:30"
+  },
+  "provider": {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "outcome": "rejected",
+  "validation": {
+    "status": "failed",
+    "outcome": "rejected",
+    "error": "timeout",
+    "duration_ms": 10101,
+    "fallback": null,
+    "retry_after": null,
+    "normalizations": [],
+    "schema_error_paths": [],
+    "at": "2026-12-24T20:11:08.076+00:00",
+    "at_local": "2026-12-24T23:41:08.076+03:30",
+    "failure_stage": "provider_transport",
+    "reason": "timeout",
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "timeout",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "rejection": {
+    "stage": "provider_transport",
+    "reason": "timeout",
+    "code": "timeout",
+    "entity": null,
+    "attempt": 3,
+    "segment": "passage",
+    "at": "2026-12-24T20:11:08.076+00:00",
+    "at_local": "2026-12-24T23:41:08.076+03:30",
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "timeout",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint."
+      }
+    ]
+  },
+  "passage_metrics": {
+    "paragraph_words": [],
+    "passage_words": null
+  },
+  "ended_at": "2026-12-24T20:11:07.984+00:00",
+  "ended_at_local": "2026-12-24T23:41:07.984+03:30",
+  "failed": true
+}

@@ -592,7 +592,7 @@ def validate_review(candidate: Candidate, review: Review, *, warnings: list[str]
 
 def _validate_review_severity(candidate: Candidate, review: Review, *, warnings: list[str] | None):
     """Acceptance for the severity contract. Minor findings are advisory."""
-    from .decisions import difficulty_verdict_issue, review_contract_issues
+    from .decisions import difficulty_verdict_issue, review_contract_issues, review_quality_issues
 
     require(review.contract_version == candidate.skill_version, "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -638,18 +638,14 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
                 result.unit_id in source,
                 "review_unverified_evidence",
             )
-    # Quality booleans are advisory summaries in 2.6.0. Negative flags without a
-    # matching finding are flagged as reviewer contract errors earlier, inside
-    # the bank review retry loop, where they trigger recovery instead of an
-    # educational rejection. Direct validation here keeps them advisory so a
-    # minor finding stays non-blocking and no blanket rejection returns.
     quality = review.quality.model_dump()
-    for field, passed in quality.items():
-        if not passed and warnings is not None:
-            warnings.append("review_quality_" + field)
     records = [finding.model_dump() for finding in review.findings]
-    issues = review_contract_issues(records)
+    issues = review_contract_issues(records) + review_quality_issues(quality, records)
     require(not issues, issues[0] if issues else "review_contract")
+    if warnings is not None:
+        warnings.extend(
+            "review_quality_" + field for field, passed in quality.items() if not passed
+        )
     entities = {
         *(p.id for p in candidate.public.passages),
         *(u.id for u in candidate.public.scoring_units),

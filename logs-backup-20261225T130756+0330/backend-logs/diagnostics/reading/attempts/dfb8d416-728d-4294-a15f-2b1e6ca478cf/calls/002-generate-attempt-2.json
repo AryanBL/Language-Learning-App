@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "trace_id": "dfb8d416-728d-4294-a15f-2b1e6ca478cf",
+  "call_id": "dfeaf5ff-751e-4d0c-a1e6-b83ba2b2004f",
+  "sequence": 2,
+  "kind": "api_call",
+  "started_at": "2026-12-23T14:11:27.133+00:00",
+  "workflow_elapsed_ms": 24005,
+  "context": {
+    "language": "en",
+    "blueprint": "C1",
+    "module_id": "b7778db3-f0c1-4229-977a-59d4e300850c",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 2,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "request": {
+    "timeout_seconds": 180.0,
+    "deadline_seconds": 180.0,
+    "size_bytes": 2798,
+    "json": {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "max_tokens": 2500,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. C1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nWrite an English formal_correspondence about public communication for C1 readers. The reading purpose is correspondence. Choose a specific context and develop connected ideas. Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Aim for 675 prose words, about 75 per paragraph. Develop each paragraph in about four complete sentences averaging 19 words each. The total must be between 600 and 750 words excluding the title. Use a fresh title. Return only the passage slot, title and paragraphs. Each paragraph has exactly two fields, ref and text. Count words silently.\n- Develop two contrasting views and make clear which view the writer endorses.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.3.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"passage\"}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "failed": false,
+    "error": null,
+    "duration_ms": 10341,
+    "request_latency_ms": 10339,
+    "retry_after": null,
+    "size_bytes": 2485,
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 584,
+      "input_tokens": 584,
+      "completion_tokens": 331,
+      "output_tokens": 331,
+      "total_tokens": 915,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 584,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 331,
+      "cost": 0
+    },
+    "output": {
+      "passages": {
+        "passage-a": {
+          "slot": "passage-a",
+          "title": "Reframing Civic Communication",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Dear Council Members, I write regarding the town’s proposed communication framework for the upcoming infrastructure renewal."
+            },
+            {
+              "ref": "b",
+              "text": "The administration suggests deploying a singular digital portal to disseminate official updates regarding timelines, closures, and mitigation measures."
+            },
+            {
+              "ref": "c",
+              "text": "Proponents argue that centralization ensures consistency and prevents conflicting information from circulating among diverse stakeholders."
+            },
+            {
+              "ref": "d",
+              "text": "Critics counter that reliance on one channel excludes residents lacking reliable internet access or digital literacy, particularly in older districts."
+            },
+            {
+              "ref": "e",
+              "text": "Furthermore, critics note that formal announcements rarely capture the nuanced concerns of local businesses during prolonged construction."
+            },
+            {
+              "ref": "f",
+              "text": "While efficiency remains valuable, I maintain that inclusive outreach must take precedence over administrative convenience in public works."
+            },
+            {
+              "ref": "g",
+              "text": "I therefore recommend supplementing the portal with monthly neighborhood briefings and printed notices distributed through libraries and community centers."
+            },
+            {
+              "ref": "h",
+              "text": "The pilot scheme in the riverside district demonstrated improved satisfaction when hybrid methods were employed during the spring renovation."
+            },
+            {
+              "ref": "i",
+              "text": "I trust you will weigh these considerations carefully before finalizing the communication strategy for the autumn rollout."
+            }
+          ],
+          "word_count": 153
+        }
+      }
+    },
+    "json": {
+      "id": "01a2a33e-2b75-711c-99de-6a55f9dda0a3",
+      "object": "chat.completion",
+      "created": 1798035090,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"passages\": {\"passage-a\": {\"slot\": \"passage-a\", \"title\": \"Reframing Civic Communication\", \"paragraphs\": [{\"ref\": \"a\", \"text\": \"Dear Council Members, I write regarding the town’s proposed communication framework for the upcoming infrastructure renewal.\"}, {\"ref\": \"b\", \"text\": \"The administration suggests deploying a singular digital portal to disseminate official updates regarding timelines, closures, and mitigation measures.\"}, {\"ref\": \"c\", \"text\": \"Proponents argue that centralization ensures consistency and prevents conflicting information from circulating among diverse stakeholders.\"}, {\"ref\": \"d\", \"text\": \"Critics counter that reliance on one channel excludes residents lacking reliable internet access or digital literacy, particularly in older districts.\"}, {\"ref\": \"e\", \"text\": \"Furthermore, critics note that formal announcements rarely capture the nuanced concerns of local businesses during prolonged construction.\"}, {\"ref\": \"f\", \"text\": \"While efficiency remains valuable, I maintain that inclusive outreach must take precedence over administrative convenience in public works.\"}, {\"ref\": \"g\", \"text\": \"I therefore recommend supplementing the portal with monthly neighborhood briefings and printed notices distributed through libraries and community centers.\"}, {\"ref\": \"h\", \"text\": \"The pilot scheme in the riverside district demonstrated improved satisfaction when hybrid methods were employed during the spring renovation.\"}, {\"ref\": \"i\", \"text\": \"I trust you will weigh these considerations carefully before finalizing the communication strategy for the autumn rollout.\"}], \"word_count\": 153}}}",
+            "refusal": null,
+            "reasoning": null
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 331,
+        "total_tokens": 915,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "ended_at": "2026-12-23T14:11:37.507+00:00"
+}

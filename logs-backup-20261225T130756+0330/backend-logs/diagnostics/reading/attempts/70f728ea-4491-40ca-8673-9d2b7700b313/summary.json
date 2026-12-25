@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "trace_id": "70f728ea-4491-40ca-8673-9d2b7700b313",
+  "skill": "reading",
+  "started_at": "2026-12-19T11:53:42.936+00:00",
+  "finished_at": null,
+  "duration_ms": 2932,
+  "status": "running",
+  "result": null,
+  "error": null,
+  "calls": [
+    {
+      "sequence": 1,
+      "file": "calls/001-generate-attempt-1.json",
+      "call_id": "c19606ab-35c4-4d1b-b258-3e44664b25cc",
+      "operation": "generate",
+      "attempt": 1,
+      "module_id": "8c2aba43-91b7-43d5-b564-f240f42113f8",
+      "candidate": 1,
+      "language": "en",
+      "blueprint": "screening",
+      "http_status": null,
+      "failed": null,
+      "error": null,
+      "duration_ms": 2905,
+      "usage": null
+    }
+  ],
+  "totals": {
+    "api_calls": 1,
+    "completed_calls": 0,
+    "failed_calls": 0,
+    "http_statuses": {},
+    "usage": {}
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-19T11:53:42.936+00:00",
+      "skill": "reading",
+      "trace_id": "70f728ea-4491-40ca-8673-9d2b7700b313",
+      "language": "en",
+      "blueprint": "screening",
+      "event": "started",
+      "elapsed_ms": 0,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-19T11:53:45.798+00:00",
+      "skill": "reading",
+      "trace_id": "70f728ea-4491-40ca-8673-9d2b7700b313",
+      "language": "en",
+      "blueprint": "screening",
+      "module_id": "8c2aba43-91b7-43d5-b564-f240f42113f8",
+      "candidate": 1,
+      "operation": "generate",
+      "call_id": null,
+      "event": "candidate",
+      "elapsed_ms": 2862,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-19T11:53:45.818+00:00",
+      "skill": "reading",
+      "trace_id": "70f728ea-4491-40ca-8673-9d2b7700b313",
+      "language": "en",
+      "blueprint": "screening",
+      "module_id": "8c2aba43-91b7-43d5-b564-f240f42113f8",
+      "candidate": 1,
+      "operation": "generate",
+      "call_id": null,
+      "attempt": 1,
+      "event": "attempt",
+      "elapsed_ms": 2882,
+      "failed": false
+    },
+    {
+      "timestamp": "2026-12-19T11:53:45.841+00:00",
+      "skill": "reading",
+      "trace_id": "70f728ea-4491-40ca-8673-9d2b7700b313",
+      "language": "en",
+      "blueprint": "screening",
+      "module_id": "8c2aba43-91b7-43d5-b564-f240f42113f8",
+      "candidate": 1,
+      "operation": "generate",
+      "call_id": "c19606ab-35c4-4d1b-b258-3e44664b25cc",
+      "attempt": 1,
+      "provider": "custom",
+      "model": "gpt-6-luna",
+      "event": "request",
+      "elapsed_ms": 2905,
+      "failed": false,
+      "timeout_seconds": 420.0,
+      "deadline_seconds": 420.0,
+      "request_bytes": 22508
+    }
+  ]
+}

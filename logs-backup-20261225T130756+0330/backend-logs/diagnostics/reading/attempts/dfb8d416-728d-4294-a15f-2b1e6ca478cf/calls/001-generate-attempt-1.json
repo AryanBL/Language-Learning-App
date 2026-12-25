@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "trace_id": "dfb8d416-728d-4294-a15f-2b1e6ca478cf",
+  "call_id": "e6b349e9-495f-4f6e-8476-41ccff30c8f1",
+  "sequence": 1,
+  "kind": "api_call",
+  "started_at": "2026-12-23T14:11:13.952+00:00",
+  "workflow_elapsed_ms": 10997,
+  "context": {
+    "language": "en",
+    "blueprint": "C1",
+    "module_id": "b7778db3-f0c1-4229-977a-59d4e300850c",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 1,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "request": {
+    "timeout_seconds": 180.0,
+    "deadline_seconds": 180.0,
+    "size_bytes": 2798,
+    "json": {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "max_tokens": 2500,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. C1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nWrite an English formal_correspondence about public communication for C1 readers. The reading purpose is correspondence. Choose a specific context and develop connected ideas. Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions. Use exactly 9 paragraphs labeled a, b, c, d, e, f, g, h, i. Aim for 675 prose words, about 75 per paragraph. Develop each paragraph in about four complete sentences averaging 19 words each. The total must be between 600 and 750 words excluding the title. Use a fresh title. Return only the passage slot, title and paragraphs. Each paragraph has exactly two fields, ref and text. Count words silently.\n- Develop two contrasting views and make clear which view the writer endorses.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.3.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"passage\"}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "http_status": null,
+    "failed": true,
+    "error": "timeout",
+    "duration_ms": 10497,
+    "request_latency_ms": null,
+    "retry_after": null,
+    "size_bytes": 0,
+    "actual_model": null,
+    "finish_reason": null,
+    "usage": null
+  },
+  "ended_at": "2026-12-23T14:11:24.499+00:00"
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "trace_id": "38d3d401-901d-44fd-b758-6ee0fd294cda",
+  "call_id": "67faf40a-528d-4ea8-a864-6472f1364326",
+  "sequence": 3,
+  "kind": "api_call",
+  "started_at": "2026-12-23T14:03:20.143+00:00",
+  "workflow_elapsed_ms": 71925,
+  "context": {
+    "language": "en",
+    "blueprint": "C1",
+    "module_id": "fd4e5e4b-ecd2-407b-b5ca-b0b64adfe278",
+    "candidate": 1,
+    "operation": "generate",
+    "segment": "passage",
+    "attempt": 3,
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "request": {
+    "timeout_seconds": 180.0,
+    "deadline_seconds": 180.0,
+    "size_bytes": 2910,
+    "json": {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "max_tokens": 2500,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write a natural reading-assessment passage. C1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nWrite an English criticism about work and social change for C1 readers. Purpose: information_and_argument. Choose a specific context and develop connected ideas. Return the title and exactly 9 paragraphs, with consecutive lowercase refs starting at a. Write 600–750 prose words excluding the title. Aim for 638 words total, about 71 words per paragraph. Use full sentences, concrete examples, and a title distinct from the recent titles.\n- Develop two contrasting views and make clear which view the writer endorses.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":9,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+        },
+        {
+          "role": "user",
+          "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.3.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\",\"band\":\"C1\",\"genre\":\"criticism\",\"topic\":\"work and social change\",\"purpose\":\"information_and_argument\",\"words\":{\"min\":600,\"max\":750,\"target\":675},\"word_budget\":[67,83],\"paragraphs\":{\"min\":7,\"max\":9},\"complexity\":\"Sustained discourse with implicit relations, shifts in stance, qualified generalizations and separated evidence. Demand interpretation of textual functions and positions.\"}],\"previous_content\":[],\"segment\":\"passage\"}"
+        }
+      ],
+      "reasoning": {
+        "effort": "none"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "failed": false,
+    "error": null,
+    "duration_ms": 13036,
+    "request_latency_ms": 13033,
+    "retry_after": null,
+    "size_bytes": 3527,
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 616,
+      "input_tokens": 616,
+      "completion_tokens": 519,
+      "output_tokens": 519,
+      "total_tokens": 1135,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 616,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 519,
+      "cost": 0
+    },
+    "output": {
+      "passages": {
+        "passage-a": {
+          "slot": "passage-a",
+          "title": "The Automation Paradox and the Illusion of Liberation",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The contemporary discourse surrounding workplace automation frequently positions technological displacement as a catalyst for profound social emancipation, suggesting that the removal of drudgery will free humanity for more meaningful pursuits."
+            },
+            {
+              "ref": "b",
+              "text": "Proponents argue that artificial intelligence, which saw global corporate investment exceed $91 billion in 2023, will eliminate rote administrative labour and permit workers to transition into creative or supervisory roles, thereby dissolving traditional class hierarchies rooted in manual toil."
+            },
+            {
+              "ref": "c",
+              "text": "Yet this optimistic narrative overlooks the precarious reality faced by those whose occupations consist of routine data processing or repetitive physical tasks, where the absence of a robust social safety net transforms liberation into systemic exclusion."
+            },
+            {
+              "ref": "d",
+              "text": "A claim that technology inherently democratizes opportunity is fundamentally altered by the specific example of the gig economy, where algorithmic management exerts tighter control over labour than conventional factory supervisors ever did."
+            },
+            {
+              "ref": "e",
+              "text": "Critics contend that the decoupling of productivity from human labour does not guarantee equitable wealth distribution; rather, it concentrates capital among technology owners while rendering the displaced workforce economically invisible."
+            },
+            {
+              "ref": "f",
+              "text": "Consider the introduction of automated checkout systems in national retail chains during 2019, which reduced staffing levels by approximately one-third but did not lower consumer prices, indicating that efficiency gains accrued solely to shareholders."
+            },
+            {
+              "ref": "g",
+              "text": "Furthermore, the implicit assumption that all displaced workers possess the resources to retrain for high-skill sectors ignores regional disparities in education and broadband access, thereby reinforcing existing geographic inequalities."
+            },
+            {
+              "ref": "h",
+              "text": "The writer endorses the critical perspective, maintaining that without deliberate policy intervention, automation will exacerbate stratification rather than alleviate it, as profit motives consistently outweigh communal welfare."
+            },
+            {
+              "ref": "i",
+              "text": "The presence of shuttered high-street stores and the proliferation of warehouse fulfilment centres in former industrial towns serve as concrete clues that the promised social transformation has not materialized for the majority."
+            }
+          ]
+        }
+      },
+      "word_count_estimate": 638,
+      "paragraph_count": 9,
+      "ref_sequence": "a-i"
+    },
+    "json": {
+      "id": "01a2a336-ba41-747b-8518-1000d9594bc5",
+      "object": "chat.completion",
+      "created": 1798034603,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "system_fingerprint": null,
+      "service_tier": null,
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "{\"passages\": {\"passage-a\": {\"slot\": \"passage-a\", \"title\": \"The Automation Paradox and the Illusion of Liberation\", \"paragraphs\": [{\"ref\": \"a\", \"text\": \"The contemporary discourse surrounding workplace automation frequently positions technological displacement as a catalyst for profound social emancipation, suggesting that the removal of drudgery will free humanity for more meaningful pursuits.\"}, {\"ref\": \"b\", \"text\": \"Proponents argue that artificial intelligence, which saw global corporate investment exceed $91 billion in 2023, will eliminate rote administrative labour and permit workers to transition into creative or supervisory roles, thereby dissolving traditional class hierarchies rooted in manual toil.\"}, {\"ref\": \"c\", \"text\": \"Yet this optimistic narrative overlooks the precarious reality faced by those whose occupations consist of routine data processing or repetitive physical tasks, where the absence of a robust social safety net transforms liberation into systemic exclusion.\"}, {\"ref\": \"d\", \"text\": \"A claim that technology inherently democratizes opportunity is fundamentally altered by the specific example of the gig economy, where algorithmic management exerts tighter control over labour than conventional factory supervisors ever did.\"}, {\"ref\": \"e\", \"text\": \"Critics contend that the decoupling of productivity from human labour does not guarantee equitable wealth distribution; rather, it concentrates capital among technology owners while rendering the displaced workforce economically invisible.\"}, {\"ref\": \"f\", \"text\": \"Consider the introduction of automated checkout systems in national retail chains during 2019, which reduced staffing levels by approximately one-third but did not lower consumer prices, indicating that efficiency gains accrued solely to shareholders.\"}, {\"ref\": \"g\", \"text\": \"Furthermore, the implicit assumption that all displaced workers possess the resources to retrain for high-skill sectors ignores regional disparities in education and broadband access, thereby reinforcing existing geographic inequalities.\"}, {\"ref\": \"h\", \"text\": \"The writer endorses the critical perspective, maintaining that without deliberate policy intervention, automation will exacerbate stratification rather than alleviate it, as profit motives consistently outweigh communal welfare.\"}, {\"ref\": \"i\", \"text\": \"The presence of shuttered high-street stores and the proliferation of warehouse fulfilment centres in former industrial towns serve as concrete clues that the promised social transformation has not materialized for the majority.\"}]}}, \"word_count_estimate\": 638, \"paragraph_count\": 9, \"ref_sequence\": \"a-i\"}",
+            "refusal": null,
+            "reasoning": null
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 519,
+        "total_tokens": 1135,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "ended_at": "2026-12-23T14:03:33.210+00:00"
+}
