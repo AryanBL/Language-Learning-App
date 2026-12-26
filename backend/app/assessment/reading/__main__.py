@@ -12,9 +12,14 @@ from psycopg.rows import dict_row
 from pydantic import ValidationError
 from pydantic_settings import SettingsError
 
-from app.assessment.contracts import BANDS
-from app.assessment.reading import diagnostics, inventory
-from app.assessment.reading.bank import ConfiguredContent, generate
+from app.assessment.reading import configuration, diagnostics, inventory
+from app.assessment.reading.bank import (
+    ConfiguredContent,
+    content_settings,
+    generate,
+    resolve_content,
+)
+from app.assessment.reading.policy_v6 import BLUEPRINTS
 from app.assessment.reading.text import ReadingError
 from app.assessment.text_ai.capabilities import CUSTOM_PROFILES, MODELS, PROVIDER_NAMES
 from app.assessment.text_ai.configuration import (
@@ -24,7 +29,6 @@ from app.assessment.text_ai.configuration import (
     model_capability,
     reading_providers,
     redact_model,
-    resolve_reading,
 )
 from app.config import get_settings
 from app.footprints import traced
@@ -34,9 +38,16 @@ from app.footprints import traced
 def inspect_operations(settings):
     output = {}
     valid = True
-    for operation, label in OPERATIONS.items():
+    stages = (
+        ("generate", "generation", "passage"),
+        ("generate", "generation_questions", "questions"),
+        ("review", "review", None),
+        ("refine", "refinement", None),
+    )
+    for operation, label, segment in stages:
         try:
-            config = resolve_reading(settings, operation, require_credentials=False)
+            effective = content_settings(settings, operation, segment=segment)
+            config = resolve_content(effective, operation, require_credentials=False)
             output[label] = {
                 **config.metadata(),
                 "credential_present": bool(config.credential),
@@ -49,7 +60,7 @@ def inspect_operations(settings):
             status = credential_status(
                 settings,
                 exc.metadata["provider"],
-                getattr(settings, f"reading_{label}_credential_alias"),
+                getattr(settings, f"reading_{OPERATIONS[operation]}_credential_alias"),
             )
             output[label] = {
                 **exc.metadata,
@@ -68,17 +79,11 @@ def inspect_operations(settings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    pilot_cmd = commands.add_parser("pilot", help="Exercise 2.3.0 in a disposable test schema")
-    pilot_cmd.add_argument(
-        "--scoped-fixture",
-        action="store_true",
-        help="Inject one local review defect without any provider calls",
-    )
-    pilot_cmd.add_argument("bands", nargs="+", choices=("B2", "C1", "C2", "A2"))
     commands.add_parser("worker", help="Run the persistent reading inventory worker")
     stock = commands.add_parser("generate", help="Generate and independently review one module")
     stock.add_argument("language", choices=("en",))
-    stock.add_argument("blueprint", choices=("screening", *BANDS))
+    stock.add_argument("blueprint", choices=BLUEPRINTS)
+    stock.add_argument("--skill-version", default=None)
     commands.add_parser("worker-health", help="Read worker inventory, activity and cooldowns")
     commands.add_parser("phase-metrics", help="Pilot operation, placement and reservation metrics")
     commands.add_parser("metrics", help="Aggregate real generation traces by route and band")
@@ -86,8 +91,7 @@ def main():
     for command in ("inventory", "replenish"):
         job = commands.add_parser(command)
         job.add_argument("--language", choices=("en",))
-        job.add_argument("--blueprint", choices=("screening", *BANDS))
-        job.add_argument("--screening", type=int, default=5)
+        job.add_argument("--blueprint", choices=BLUEPRINTS)
         job.add_argument("--per-band", type=int, default=3)
         if command == "replenish":
             job.add_argument("--waiting-only", action="store_true")
@@ -125,11 +129,13 @@ def main():
                 result = {key: asdict(value) for key, value in CUSTOM_PROFILES.items()}
         print(json.dumps(result, indent=2))
         return 0
-    if args.command == "pilot" and args.scoped_fixture:
-        from .pilot import pilot
-
-        return pilot(args.bands, scoped_fixture=True)
-    if args.command in ("validate", "generate", "replenish", "worker", "pilot"):
+    if args.command in ("validate", "generate", "replenish", "worker"):
+        try:
+            configuration.require_active_skill(settings.reading_timed_skill)
+            if args.command == "generate" and args.skill_version is not None:
+                configuration.require_active_skill(args.skill_version)
+        except ReadingError as exc:
+            parser.error(str(exc))
         effective, valid = inspect_operations(settings)
         if args.command == "validate" or not valid:
             print(json.dumps(effective, indent=2))
@@ -140,10 +146,6 @@ def main():
             parser.error("Replenishment requires real providers")
         logging.basicConfig(level=logging.INFO)
         logging.getLogger("httpx").setLevel(logging.WARNING)
-    if args.command == "pilot":
-        from .pilot import pilot
-
-        return pilot(args.bands)
     if args.command == "worker":
         from .worker import serve
 
@@ -173,7 +175,7 @@ def main():
             blueprints = (
                 [args.blueprint]
                 if args.blueprint
-                else ["screening", "B2", *(b for b in BANDS if b != "B2")]
+                else list(BLUEPRINTS)
             )
             if args.command == "inventory":
                 print(
@@ -182,7 +184,7 @@ def main():
                             row
                             for lang in languages
                             for row in inventory.inventory(
-                                db, lang, blueprints, args.screening, args.per_band
+                                db, lang, blueprints, 0, args.per_band
                             )
                         ],
                         indent=2,
@@ -194,7 +196,7 @@ def main():
                 db,
                 languages,
                 blueprints,
-                args.screening,
+                0,
                 args.per_band,
                 args.limit,
                 waiting_only=args.waiting_only,

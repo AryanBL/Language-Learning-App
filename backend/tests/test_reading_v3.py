@@ -4,8 +4,8 @@ from uuid import uuid4
 
 import psycopg
 import pytest
-from conftest import signin
 from psycopg.rows import dict_row
+from reading_fixtures import historical_config, seed_historical
 from test_reading_v2 import assign, make_profile, start
 
 from app.assessment.reading import bank, configuration, policy_v3, sessions
@@ -414,21 +414,24 @@ def test_reference_must_not_match_inside_another_word():
 
 
 @pytest.fixture
-def timed(site, database, monkeypatch):
-    client, mail = site
-    monkeypatch.setenv("APP_ENVIRONMENT", "test")
-    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "fixture")
-    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
+def timed(configured_reading_site, monkeypatch):
+    monkeypatch.setattr(configuration, "current_config", lambda language: historical_config(
+        language, skill_version=get_settings().reading_timed_skill,
+    ))
+    monkeypatch.setenv("READING_TIMED_SKILL", "2.0.0")
     get_settings.cache_clear()
-    signin(client, mail)
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        yield client, db
+    return configured_reading_site
 
 
 def stock(db, band, language="en"):
-    result = bank.generate(db, language, band, bank.ConfiguredContent())
-    assert result.module_id, result.reasons
-    return db.execute("SELECT * FROM reading_modules WHERE id=%s", (result.module_id,)).fetchone()
+    version = get_settings().reading_timed_skill
+    if version == "2.6.0":
+        result = bank.generate(db, language, band, bank.ConfiguredContent())
+        assert result.module_id, result.reasons
+        module_id = result.module_id
+    else:
+        module_id, _ = seed_historical(db, language, band, skill_version=version)
+    return db.execute("SELECT * FROM reading_modules WHERE id=%s", (module_id,)).fetchone()
 
 
 def begin(client, attempt, stage=1):
@@ -508,46 +511,6 @@ def test_full_path(timed, monkeypatch, language, version):
     )
 
 
-def test_timed_retake_resumes_after_waiting_only_replenishment(timed, monkeypatch):
-    from app.assessment.reading import inventory
-
-    client, db = timed
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.1.0")
-    get_settings.cache_clear()
-
-    # Simulate the provider boundary in this disposable schema. Inventory deliberately
-    # excludes modules marked as fixtures, including when the overall target is met.
-    def complete(self, schema, operation, data, system):
-        self.metadata = {"provider": "offline-test"}
-        return self.fixture.complete(operation, data), "offline-test", {}
-
-    monkeypatch.setattr(bank.ConfiguredContent, "complete", complete)
-    original = stock(db, "screening")
-    profile = make_profile(client, "en")
-    first = start(client, profile)
-    assert assign(client, first, 1).status_code == 200
-    assert client.post(f"/api/attempts/{first}/reading/archive", json={}).status_code == 200
-    retake = start(client, profile)
-    for _ in range(2):
-        assert assign(client, retake, 1).status_code == 503
-    assert db.execute(
-        "SELECT id FROM reading_deliveries WHERE attempt_id=%s", (retake,)
-    ).fetchone() is None
-
-    def replenish():
-        return list(inventory.replenish(db, ["en"], ["screening"], 1, 1, 1, waiting_only=True))
-
-    job, = replenish()
-    assert job["compatible"] == job["target"] == 1
-    assert job["waiting"] and job["module_id"] and not replenish()
-    ready = assign(client, retake, 1).json()["reading"]
-    assert ready["state"] == "ready_to_start" and ready["deadline_at"] is None
-    _, body, reading = begin(client, retake)
-    assert body["delivery_id"] == ready["delivery_id"]
-    original_ids = {p["id"] for p in original["public_module"]["passages"]}
-    assert original_ids.isdisjoint(p["id"] for p in reading["module"]["passages"])
-
-
 def test_timeout_and_concurrent_save(timed, monkeypatch, database):
     client, db = timed
     monkeypatch.setitem(policy_v3.DURATIONS, "screening", 2)
@@ -592,19 +555,6 @@ def test_timeout_and_concurrent_save(timed, monkeypatch, database):
             db.execute(sql)
 
 
-@pytest.mark.parametrize("version", ["2.0.0", "2.1.0", "2.2.0"])
-def test_generation_matrix(timed, monkeypatch, version):
-    monkeypatch.setenv("READING_TIMED_SKILL", version)
-    get_settings.cache_clear()
-    _, db = timed
-    for lang in ("en",):
-        for band in configuration.BLUEPRINT_IDS:
-            module = stock(db, band, lang)
-            assert module["status"] == "accepted"
-            assert module["skill_version"] == version
-            assert [c["operation"] for c in module["provenance"]["calls"]] == ["generate", "review"]
-
-
 def test_snapshot_reads_shared_assets_once_and_reloads_for_new_attempts(monkeypatch):
     from pathlib import Path
 
@@ -620,9 +570,9 @@ def test_snapshot_reads_shared_assets_once_and_reloads_for_new_attempts(monkeypa
         return data
 
     monkeypatch.setattr(Path, "read_bytes", read)
-    first = configuration.current_config("en", skill_version="2.1.0")
+    first = configuration.current_config("en")
     assert len(reads) == 1
-    second = configuration.current_config("en", skill_version="2.1.0")
+    second = configuration.current_config("en")
     assert len(reads) == 2
     assert first.source_manifest != second.source_manifest
     assert first.blueprint_hashes == second.blueprint_hashes
@@ -662,8 +612,8 @@ def test_flexible_wire_and_pinned_snapshot():
         "abcde"
     )
 
-    old = configuration.current_config("en", skill_version="2.0.0")
-    new = configuration.current_config("en", skill_version="2.1.0")
+    old = historical_config("en", skill_version="2.0.0")
+    new = historical_config("en", skill_version="2.1.0")
     assert old.skill_hash != new.skill_hash
     for snapshot in (old, new):
         assert (

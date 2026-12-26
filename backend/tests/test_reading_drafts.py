@@ -8,7 +8,7 @@ import psycopg
 import pytest
 from psycopg.rows import dict_row
 from pydantic import ValidationError
-from reading_fixtures import FakeProvider, correct_responses
+from reading_fixtures import SegmentedProvider, correct_responses
 
 from app.assessment.reading import bank, inventory, skill
 from app.assessment.reading.assembly import (
@@ -301,7 +301,8 @@ def test_reviewer_citation_sloppiness_falls_back_to_validated_key_evidence(monke
     raw = blind_draft(draft)
     review_item = next(row for row in raw["units"] if "evidence" in row)
     review_item["evidence"]["anchors"] = [
-        {"paragraph": review_item["evidence"]["anchors"][0]["paragraph"], "text": "fabricated reason"}
+        {"paragraph": review_item["evidence"]["anchors"][0]["paragraph"],
+         "text": "fabricated reason"}
     ]
     review = assemble_review(ReviewDraft.model_validate(raw), result)
     validate_review(result.candidate, review)
@@ -362,15 +363,15 @@ def test_shared_pool_circuit_and_recovery(database):
 
 
 def test_rate_limit_budget_preserves_generation_and_review(database, monkeypatch):
-    class Limited(FakeProvider):
+    class Limited(SegmentedProvider):
         def complete(self, schema, operation, data, system):
-            if not self.calls or self.calls[-1][0] != operation:
+            if operation == "review" and not any(op == "review" for op, _, _ in self.calls):
                 self.calls.append((operation, data, system))
                 raise bank.ProviderError("rate_limit", metadata={"http_status": 429})
             return super().complete(schema, operation, data, system)
 
     settings = bank.get_settings().model_copy(
-        update={"reading_max_calls_per_module": 2, "reading_max_http_attempts": 4}
+        update={"reading_max_calls_per_module": 3, "reading_max_http_attempts": 4}
     )
     monkeypatch.setattr(bank, "get_settings", lambda: settings)
     monkeypatch.setattr(bank, "sleep", lambda delay: None)
@@ -378,11 +379,11 @@ def test_rate_limit_budget_preserves_generation_and_review(database, monkeypatch
     content = Limited()
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         result = bank.generate(db, "en", "B2", content, fixture=True)
-        assert result.module_id
+        assert result.module_id, result.reasons
         trace = db.execute(
             "SELECT provenance FROM reading_modules WHERE id=%s", (result.module_id,)
         ).fetchone()["provenance"]
-    assert trace["content_operations"] == 2
+    assert trace["content_operations"] == 3
     assert trace["request_budget_used"] == 4
     assert [op for op, _, _ in content.calls] == ["generate", "generate", "review", "review"]
 
@@ -400,25 +401,26 @@ def test_impossible_competency_pairing_is_rejected():
 
 
 def test_replenishment_excludes_fixtures_and_serializes_workers(database, monkeypatch):
+    from app.assessment.reading.claims import band_claim
+
     migrate(database)
     with (
         psycopg.connect(database, autocommit=True, row_factory=dict_row) as db,
         psycopg.connect(database, autocommit=True, row_factory=dict_row) as other,
     ):
-        assert bank.generate(db, "en", "B2", FakeProvider(), fixture=True).module_id
+        assert bank.generate(db, "en", "B2", SegmentedProvider(), fixture=True).module_id
         assert next(inventory.inventory(db, "en", ["B2"]))["compatible"] == 0
         assert not inventory.metrics(db)
-
-        def reject(*args):
-            return bank.GenerationResult("test", None, ("review_clarity",))
-
-        monkeypatch.setattr(bank, "generate", reject)
-        args = (["en"], ["B2", "C1"], 1, 1, 1)
-        jobs = inventory.replenish(db, *args)
-        assert next(jobs)["blueprint"] == "B2"
-        assert list(inventory.replenish(other, *args)) == [{"status": "busy"}]
-        assert list(jobs) == []
-        assert len(list(inventory.replenish(other, *args))) == 1
+        monkeypatch.setattr(
+            bank, "generate", lambda *args, **kwargs: bank.GenerationResult(
+                "test", None, ("review_clarity",),
+            ),
+        )
+        args = (["en"], ["B2"], 0, 1, 1)
+        with band_claim(db, "en", "B2") as locked:
+            assert locked
+            assert list(inventory.replenish(other, *args)) == [{"status": "busy"}]
+        assert list(inventory.replenish(other, *args))[0]["blueprint"] == "B2"
 
 
 def test_worker_recovers_after_outage_and_stops_at_compatible_targets(database, monkeypatch):
@@ -426,22 +428,21 @@ def test_worker_recovers_after_outage_and_stops_at_compatible_targets(database, 
     generate = bank.generate
     seeds = iter(range(50, 60))
 
-    def offline(db, language, blueprint, content):
+    def offline(db, language, blueprint, content, **kwargs):
         seed = next(seeds)
         if seed == 50:
             return bank.GenerationResult("outage", None, ("circuit_open",))
-        return generate(db, language, blueprint, FakeProvider(seed=seed))
+        return generate(db, language, blueprint, SegmentedProvider(seed=seed), **kwargs)
 
     monkeypatch.setattr(bank, "generate", offline)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        bands = ["screening", "B2"]
-        args = (db, ["en"], bands, 5, 3, 2)
+        bands = ["B2"]
+        args = (db, ["en"], bands, 0, 2, 1)
         assert [r["reasons"] for r in inventory.replenish(*args)] == [("circuit_open",)]
-        for _ in range(4):
-            batch = list(inventory.replenish(*args))
-            assert len(batch) == 2 and all(r["module_id"] for r in batch), batch
+        assert list(inventory.replenish(*args))[0]["module_id"]
+        assert list(inventory.replenish(*args))[0]["module_id"]
         assert list(inventory.replenish(*args)) == []
-        assert [r["compatible"] for r in inventory.inventory(db, "en", bands)] == [5, 3]
+        assert [r["compatible"] for r in inventory.inventory(db, "en", bands)] == [2]
         db.execute(
             """UPDATE reading_modules SET status='retired' WHERE id=(
                SELECT id FROM reading_modules WHERE blueprint_id='B2' LIMIT 1)"""
@@ -453,14 +454,11 @@ def test_worker_recovers_after_outage_and_stops_at_compatible_targets(database, 
 def test_worker_rechecks_external_stock_before_spending_budget(database, monkeypatch):
     migrate(database)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        generate = bank.generate
-        monkeypatch.setattr(
-            bank, "generate", lambda *_: bank.GenerationResult("test", None, ("review_clarity",))
-        )
-        jobs = inventory.replenish(db, ["en"], ["B2", "C1", "C2"], 1, 1, 2)
-        assert next(jobs)["blueprint"] == "B2"
-        assert generate(db, "en", "C1", FakeProvider()).module_id
-        assert [row["blueprint"] for row in jobs] == ["C2"]
+        snapshot = inventory._snapshot("en")
+        assert list(inventory.phased_pending(db, "en", ["B2"], 1, snapshot, False))
+        assert bank.generate(db, "en", "B2", SegmentedProvider()).module_id
+        monkeypatch.setattr(bank, "generate", lambda *_: pytest.fail("Stock already filled"))
+        assert inventory.generate_band(db, "en", "B2", 1, snapshot, False) is None
 
 
 def investigation_fixture(language, blueprint, seed, monkeypatch):
@@ -596,67 +594,41 @@ def test_reviewer_reports_unsolved_without_inventing_answer(reason, code, monkey
         validate_review(result.candidate, review)
 
 
-def test_recovered_review_keeps_call_defect_without_failing_candidate(database):
-    migrate(database)
-    content = FakeProvider(defects=(None, "malformed", None))
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "screening", content, fixture=True)
-        assert result.module_id
-        trace = db.execute(
-            "SELECT provenance FROM reading_modules WHERE id=%s", (result.module_id,)
-        ).fetchone()["provenance"]
-    assert trace["calls"][1]["failure_stage"] == "draft_schema"
-    assert "failed" not in trace["stages"].values()
-    assert trace["stages"]["review"] == "passed"
-
-
-def test_invalid_reviewer_output_retries_public_only_and_never_refines(database):
-    migrate(database)
-    content = FakeProvider(defects=(None, "malformed", "malformed"))
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "screening", content, fixture=True)
-        assert result.module_id is None
-        row = db.execute("SELECT status, provenance FROM reading_modules").fetchone()
-    assert [operation for operation, _, _ in content.calls] == ["generate", "review", "review"]
-    assert content.calls[1][1] == content.calls[2][1]
-    assert row["status"] == "rejected"
-    assert row["provenance"]["calls"][-1]["failure_stage"] == "draft_schema"
-    assert row["provenance"]["trace_usage"]["operations"] == 3
-
-
-def test_review_can_retry_with_last_call_after_rate_limit(database, monkeypatch):
-    class Throttled(FakeProvider):
+@pytest.mark.parametrize("failures", [1, 3])
+def test_review_contract_failures_retry_frozen_public_input(database, failures):
+    class MalformedReviewer(SegmentedProvider):
         def complete(self, schema, operation, data, system):
-            if operation == "review" and len(self.calls) == 1:
-                self.calls.append((operation, data, system))
-                raise bank.ProviderError("rate_limit", metadata={"retry_after": "25"})
-            return super().complete(schema, operation, data, system)
+            value, model, usage = super().complete(schema, operation, data, system)
+            if operation == "review":
+                assert "private_answers" not in data and "previous_draft" not in data
+                if sum(op == "review" for op, _, _ in self.calls) <= failures:
+                    value = {"unknown": "invalid"}
+            return value, model, usage
 
-    delays = []
-    settings = bank.get_settings().model_copy(update={"reading_max_calls_per_module": 3})
-    monkeypatch.setattr(bank, "get_settings", lambda: settings)
-    monkeypatch.setattr(bank, "sleep", delays.append)
+    content = MalformedReviewer()
     migrate(database)
-    content = Throttled()
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "screening", content, fixture=True)
-    assert result.module_id
-    assert delays == [25]
-    assert [op for op, _, _ in content.calls] == ["generate", "review", "review"]
-    assert content.calls[1] == content.calls[2]
+        result = bank.generate(db, "en", "B2", content, fixture=True)
+        row = db.execute("SELECT status,provenance FROM reading_modules").fetchone()
+    calls = row["provenance"]["calls"]
+    assert calls[2]["failure_code"] == "schema_validation"
+    assert row["provenance"]["recovery_events"][0]["terminal"] is False
+    if failures == 1:
+        assert result.module_id and row["status"] == "accepted"
+    else:
+        assert row["status"] == "validating" and "review_pending" in result.reasons
+    assert all(op != "refine" for op, _, _ in content.calls)
 
 
 def test_generation_reserves_blind_review_capacity(database, monkeypatch):
-    from app.config import get_settings
-
-    settings = get_settings().model_copy(update={"reading_max_calls_per_module": 3})
+    settings = bank.get_settings().model_copy(update={"reading_max_calls_per_module": 2})
     monkeypatch.setattr(bank, "get_settings", lambda: settings)
+    content = SegmentedProvider()
     migrate(database)
-    content = FakeProvider(defects=(None, "disagreement"))
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "screening", content, fixture=True)
-    assert result.module_id is None
-    assert [operation for operation, _, _ in content.calls] == ["generate", "review"]
+        result = bank.generate(db, "en", "B2", content, fixture=True)
+        assert not result.module_id and result.reasons == ("call_budget",)
+        assert not content.calls
 
 
 def test_strict_schema_keeps_closed_discriminated_answer_and_evidence_variants():
@@ -750,7 +722,7 @@ def test_pin_allocations_binds_each_family_branch_to_its_own_slots():
         props = fields["properties"][q["slot"]]["properties"]
         assert props["slot"]["enum"] == [q["slot"]]
         assert props["family"]["enum"] == [q["family"]]
-    review = bank._slot_schema(bank.ReviewDraft.model_json_schema(), questions, review=True)
+    review = bank._slot_schema(ReviewDraft.model_json_schema(), questions, review=True)
     units = bank._strict_schema(review, keep_constraints=True)["properties"]["units"]
     for q in questions:
         choices = units["properties"][q["slot"]]["anyOf"]
@@ -810,33 +782,6 @@ def test_repair_draft_turns_a_word_for_the_punctuation_set_into_the_empty_set():
     assert bank._repair_punctuation_set("’") == "’"
 
 
-def test_out_of_scope_refinement_is_rejected_without_widening_next_scope(database):
-    class DriftingProvider(FakeProvider):
-        def complete(self, schema, operation, data, system):
-            result, model, usage = super().complete(schema, operation, data, system)
-            refinements = [payload for op, payload, _ in self.calls if op == "refine"]
-            if operation == "refine" and len(refinements) == 1:
-                question = next(
-                    q for q in result["questions"] if q["slot"] not in data["repair_scope"]
-                )
-                question["justification"] = "Out-of-scope change."
-            return result, model, usage
-
-    content = DriftingProvider(defects=(None, "disagreement"))
-    migrate(database)
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "screening", content, fixture=True)
-        assert result.module_id
-        rows = db.execute(
-            "SELECT status, provenance FROM reading_modules ORDER BY generated_at"
-        ).fetchall()
-    assert [row["status"] for row in rows] == ["rejected", "rejected", "accepted"]
-    first, second = [data for op, data, _ in content.calls if op == "refine"]
-    assert first["repair_scope"] == second["repair_scope"]
-    assert first["previous_draft"] == second["previous_draft"]
-    assert rows[1]["provenance"]["defects"][0]["code"] == "refinement_scope"
-
-
 def test_whole_passage_absence_and_local_labels(monkeypatch):
     ctx, allocations, slots, _, draft = investigation_fixture("en", "screening", 1, monkeypatch)
     raw = draft.model_dump()
@@ -881,50 +826,13 @@ def test_whole_passage_absence_and_local_labels(monkeypatch):
         validate_candidate(result.candidate, ctx, allocations)
 
 
-def test_openrouter_probe_settings_and_post_cap():
-    from reading_live_probe import Budget, operation_settings
-
-    from app.assessment.text_ai.adapters import ADAPTERS
-    from app.assessment.text_ai.configuration import ProviderError, resolve_reading
-    from app.config import Settings
-
-    settings = Settings(_env_file=None, openrouter_api_key="fixture-only-key")
-    settings = settings.model_copy(update=operation_settings())
-    for op, effort in (("generate", "low"), ("review", "medium"), ("refine", "low")):
-        config = resolve_reading(settings, op)
-        body = ADAPTERS["openrouter"].body(config, [], "Draft", {}, {})
-        assert body["reasoning"] == {"effort": effort}
-        assert body["max_tokens"] == 12000
-        assert body["provider"]["allow_fallbacks"] is False
-    budget = Budget(12)
-    for _ in range(12):
-        budget.claim()
-    with pytest.raises(ProviderError, match="configuration"):
-        budget.claim()
-    assert budget.count == 12
-
-
-def test_probe_assignment_verification_keeps_learner_operations_in_isolated_bank(database):
-    from reading_fixtures import stock
-    from reading_live_probe import verify_screening_delivery
-
-    migrate(database)
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        module_id, _ = stock(db, "en", "screening", 104)
-    assert verify_screening_delivery(database, module_id, "en", "http://localhost:3000") == {
-        "assignment_status": 200,
-        "retake_status": 503,
-    }
-
-
 def test_concurrent_duplicate_candidates_only_approve_once(database, monkeypatch):
     from app.config import get_settings
 
     migrate(database)
     settings = get_settings().model_copy(
         update={
-            "reading_generation_attempts": 1,
-            "reading_max_calls_per_module": 2,
+            "reading_max_calls_per_module": 3,
         }
     )
     monkeypatch.setattr(bank, "get_settings", lambda: settings)
@@ -934,7 +842,7 @@ def test_concurrent_duplicate_candidates_only_approve_once(database, monkeypatch
 
     def stock_same_input(_):
         with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-            return bank.generate(db, "en", "screening", FakeProvider(seed=112), fixture=True)
+            return bank.generate(db, "en", "B2", SegmentedProvider(seed=112), fixture=True)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(stock_same_input, range(2)))

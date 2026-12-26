@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
+from psycopg.rows import dict_row
 
 from app.assessment.writing.text_ai.configuration import Overrides
 from app.auth.router import _attempts
@@ -47,7 +48,6 @@ def site(database, monkeypatch):
 
     migrate(database)
     monkeypatch.setenv("DATABASE_URL", database)
-    monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", "false")
     get_settings.cache_clear()
     get_pool.cache_clear()
     _attempts.clear()
@@ -68,3 +68,14 @@ def signin(client, messages, email="learner@example.org"):
     assert client.post("/api/auth/verify", json={"token": messages[-1]}).status_code == 400
     assert client.post("/api/auth/login", json=data).status_code == 200
     return client.get("/api/auth/me").json()["id"]
+
+
+@pytest.fixture
+def configured_reading_site(site, database, monkeypatch):
+    client, mail = site
+    monkeypatch.setenv("APP_ENVIRONMENT", "test")
+    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "fixture")
+    get_settings.cache_clear()
+    signin(client, mail)
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        yield client, db

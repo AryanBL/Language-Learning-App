@@ -24,6 +24,8 @@ from app.assessment.reading.draft_contracts import (
     TextEvidence,
     UnsolvedQuestion,
 )
+from app.assessment.reading.profiles import is_weighted
+from app.assessment.reading.sentences import Sentence, sentence_index
 from app.assessment.reading.skill import (
     ADAPTIVE_SKILLS,
     FLEXIBLE_SKILLS,
@@ -32,13 +34,10 @@ from app.assessment.reading.skill import (
     ReadingSkillContext,
 )
 from app.assessment.reading.text import ReadingError, normalization, word_count
-from app.assessment.reading.sentences import Sentence, sentence_index
-from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
 from . import draft_contracts_v2 as timed
-from . import policy_v6
 from .allocation import expand_slots
 from .contracts import MATCHING
 

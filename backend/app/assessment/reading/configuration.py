@@ -11,14 +11,13 @@ from pydantic import TypeAdapter, ValidationError
 from app.assessment.contracts import BANDS, Contract, Language
 from app.assessment.reading import policy, policy_v3, policy_v4, policy_v5, policy_v6, text
 from app.assessment.reading.contracts import (
-    BLUEPRINT_VERSION,
     CONTRACT_VERSION,
     RUBRIC,
     AssessmentVersions,
     PrivateAnswer,
     PublicModule,
 )
-from app.assessment.reading.profiles import WEIGHTED_SKILLS, is_weighted
+from app.assessment.reading.profiles import MODERN, WEIGHTED_SKILLS
 from app.assessment.reading.skill import Blueprint, SkillSources, load_blueprint_contexts
 from app.config import get_settings
 from app.footprints import traced
@@ -79,24 +78,22 @@ OUTPUT_CONTRACTS[policy_v6.SKILL] = OUTPUT_CONTRACTS["2.3.0"]
 OUTPUT_CONTRACTS["2.6.0"] = OUTPUT_CONTRACTS["2.3.0"]
 
 
+def require_active_skill(version: str) -> str:
+    if version != MODERN.skill_version:
+        raise text.ReadingError(
+            f"Unsupported reading generation skill {version!r}. "
+            f"Use {MODERN.skill_version} or remove READING_TIMED_SKILL."
+        )
+    return version
+
+
 @traced
 def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
-    timed = skill_version in ("2.0.0", "2.1.0", "2.2.0", "2.3.0", *WEIGHTED_SKILLS) or (
-        skill_version is None and get_settings().reading_diagnostic_v3_enabled
+    skill_version = require_active_skill(
+        get_settings().reading_timed_skill if skill_version is None else skill_version
     )
-    version = "2.0.0" if timed else BLUEPRINT_VERSION
-    if timed and skill_version is None:
-        skill_version = get_settings().reading_timed_skill
-    adaptive = skill_version == "2.2.0"
-    phased = skill_version == "2.3.0"
-    weighted = is_weighted(skill_version)
-    ids = policy_v6.BLUEPRINTS if weighted else policy_v5.BANDS if phased else BLUEPRINT_IDS
-    engine = (
-        policy_v6 if weighted else policy_v5 if phased else policy_v4 if adaptive else policy_v3
-    )
-    snapshot_version: Literal[1, 2, 3, 4, 5] = (
-        policy_v6.SNAPSHOT if weighted else 4 if phased else 3 if adaptive else 2 if timed else 1
-    )
+    version = "2.0.0"
+    ids = policy_v6.BLUEPRINTS
     blueprints = {}
     manifest: dict[str, str] = {}
     sources = SkillSources(skill_version)
@@ -117,9 +114,9 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
 
     return AssessmentConfig(
         rubric_version=RUBRIC,
-        phase_settings=policy_v5.settings(get_settings()) if phased else None,
-        snapshot_version=snapshot_version,
-        timing_policy=engine.TIMING if timed else None,
+        phase_settings=None,
+        snapshot_version=policy_v6.SNAPSHOT,
+        timing_policy=policy_v6.TIMING,
         language=language,
         skill_version=contexts["generate"].skill_version,
         skill_hash=manifest["SKILL.md"],
@@ -127,17 +124,9 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
         blueprint_hashes={key: manifest[f"blueprints/{key}.yaml"] for key in ids},
         competency_version=blueprints[ids[0]].definition.competency_version,
         competency_hash=manifest["references/competencies.yaml"],
-        output_contract_version=skill_version
-        if weighted
-        else "2.3.0"
-        if phased
-        else "2.2.0"
-        if adaptive
-        else "2.0.0"
-        if timed
-        else CURRENT_CONTRACT,
-        routing_policy=engine.VERSION if timed else CURRENT_ROUTING,
-        scoring_policy=engine.SCORING_VERSION if timed else CURRENT_SCORING,
+        output_contract_version=skill_version,
+        routing_policy=policy_v6.VERSION,
+        scoring_policy=policy_v6.SCORING_VERSION,
         source_manifest=manifest,
         blueprints=blueprints,
     )

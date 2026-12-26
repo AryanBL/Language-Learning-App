@@ -1,7 +1,7 @@
 """Deterministic review acceptance and refinement decisions."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable
 
 
 @dataclass(frozen=True)
@@ -44,8 +44,8 @@ def review_quality_issues(quality: dict, findings: Iterable[dict]) -> list[str]:
     }
     recorded = list(findings)
     issues = []
-    for field, dimension in dimensions.items():
-        if quality.get(field) is not False:
+    for name, dimension in dimensions.items():
+        if quality.get(name) is not False:
             continue
         explained = any(
             finding.get("dimension") == dimension
@@ -54,7 +54,7 @@ def review_quality_issues(quality: dict, findings: Iterable[dict]) -> list[str]:
             for finding in recorded
         )
         if not explained:
-            issues.append(f"review_quality_{field}")
+            issues.append(f"review_quality_{name}")
     return issues
 
 
@@ -126,13 +126,16 @@ def requires_independent_evidence(provenance: dict[str, str], unit_id: str) -> b
     return provenance.get(unit_id) not in {"reviewer_selected", "reviewer_resolved"}
 
 
-def acceptance(findings: Iterable[FindingRef], *, evidence_sources: dict[str, str] | None = None) -> dict:
+def acceptance(
+    findings: Iterable[FindingRef], *, evidence_sources: dict[str, str] | None = None,
+) -> dict:
     items = list(findings)
     blocking = blocking_findings(items)
     warnings_ = warnings(items)
+    codes = [finding.code for finding in blocking]
     result = {
         "accepted": not blocking,
-        "blocking": [finding.code for finding in blocking],
+        "blocking": codes,
         "warnings": warnings_,
     }
     if evidence_sources and any(
@@ -140,7 +143,7 @@ def acceptance(findings: Iterable[FindingRef], *, evidence_sources: dict[str, st
         for source in evidence_sources.values()
     ):
         result["accepted"] = False
-        result["blocking"].append("unverified_evidence")
+        codes.append("unverified_evidence")
     return result
 
 

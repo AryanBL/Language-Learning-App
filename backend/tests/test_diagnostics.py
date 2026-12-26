@@ -37,6 +37,9 @@ def start(client, language, skill):
 
 @pytest.mark.parametrize("skill", ["reading", "writing"])
 def test_whole_attempt(fixture_site, site, database, skill, monkeypatch):
+    from app.assessment import diagnostics
+
+    monkeypatch.setattr(diagnostics, "attempt_rubric", lambda _: "cefr-1")
     lang = "en"
     c = fixture_site
     path = start(c, lang, skill)
@@ -179,6 +182,9 @@ def test_untrusted_text_and_insufficient_attempt(fixture_site):
 
 
 def test_failed_generation_retry_limit(fixture_site, monkeypatch):
+    from app.assessment import diagnostics
+
+    monkeypatch.setattr(diagnostics, "attempt_rubric", lambda _: "cefr-1")
     c = fixture_site
     path = start(c, "en", "reading")
 

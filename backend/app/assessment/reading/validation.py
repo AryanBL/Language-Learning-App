@@ -670,8 +670,10 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
     )
     source: dict[str, str] = {}
     for item in review.evidence_provenance:
-        unit_id = item.unit_id if hasattr(item, "unit_id") else item["unit_id"]
-        origin = item.source if hasattr(item, "source") else item["source"]
+        if isinstance(item, dict):
+            unit_id, origin = item["unit_id"], item["source"]
+        else:
+            unit_id, origin = item.unit_id, item.source
         require(unit_id in keys, "review_provenance_unit")
         require(unit_id not in source, "review_provenance_duplicate")
         require(
@@ -685,8 +687,10 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
             require(not result.unanswerable, "review_unanswerable")
             require(not result.external_knowledge, "review_external_knowledge")
             unit = units[result.unit_id]
-            require(result.answer is not None, "review_missing_answer")
-            require(result.evidence is not None, "review_missing_evidence")
+            if result.answer is None:
+                raise ReadingError("review_missing_answer")
+            if result.evidence is None:
+                raise ReadingError("review_missing_evidence")
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
             validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
             rules = keys[result.unit_id].normalization

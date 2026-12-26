@@ -10,15 +10,13 @@ from time import monotonic
 import psycopg
 from psycopg.rows import dict_row
 
-from app.assessment.contracts import BANDS
-
-from . import bank, inventory, prefetch
-from .profiles import WEIGHTED_SKILLS
+from . import bank, inventory, policy_v6, prefetch
 
 logger = logging.getLogger(__name__)
 
 
 def serve(settings):
+    bank.configuration.require_active_skill(settings.reading_timed_skill)
     stop = Event()
 
     def shutdown(signum, frame):
@@ -53,37 +51,11 @@ def serve(settings):
                 logger.warning("Reading prefetch cycle failed")
             stop.wait(interval)
 
-    phased = settings.reading_diagnostic_v3_enabled and settings.reading_timed_skill in {
-        "2.3.0",
-        *WEIGHTED_SKILLS,
-    }
     background = None
-    if phased and settings.reading_prefetch_enabled:
+    if settings.reading_prefetch_enabled:
         background = Thread(target=prefetch_loop, name="reading-prefetch")
         background.start()
     try:
-        if not phased:
-            while not stop.is_set():
-                delay = interval
-                try:
-                    with connect() as db:
-                        results = list(
-                            inventory.replenish(
-                                db,
-                                [language],
-                                ["screening", *BANDS],
-                                5,
-                                target,
-                                1,
-                                waiting_only=settings.reading_waiting_only,
-                            )
-                        )
-                    if any("module_id" in row and not row["module_id"] for row in results):
-                        delay = 300
-                except Exception:
-                    logger.warning("Reading legacy inventory cycle failed")
-                stop.wait(delay)
-            return
         _foreground(settings, stop, connect, generate)
     finally:
         stop.set()
@@ -151,20 +123,13 @@ def _foreground(settings, stop, connect, generate):
 
                         submit_recovery(max(0, size - len(active) - int(prefer_generation)))
                         if len(active) < size:
-                            snapshots = inventory.foreground_snapshots(db, language)
-                            pending = [
-                                (row, snapshot)
-                                for snapshot, demand_only in snapshots
-                                for row, _ in inventory.phased_pending(
-                                    db,
-                                    language,
-                                    snapshot.obj["blueprints"],
-                                    settings.reading_stock_per_band,
-                                    snapshot,
-                                    demand_only or settings.reading_waiting_only,
-                                )
-                            ]
-                            for row, snapshot in sorted(
+                            snapshot = inventory._snapshot(language)
+                            pending = inventory.phased_pending(
+                                db, language, snapshot.obj["blueprints"],
+                                settings.reading_stock_per_band, snapshot,
+                                settings.reading_waiting_only,
+                            )
+                            for row, _ in sorted(
                                 pending, key=lambda x: (not x[0]["waiting"], x[0]["compatible"])
                             ):
                                 band = row["blueprint"]
@@ -182,19 +147,17 @@ def _foreground(settings, stop, connect, generate):
 
 def health(db, settings):
     """Read compatibility, active route cooldowns and recent persisted activity."""
-    from app.assessment.text_ai.configuration import ProviderError, resolve_reading
+    from app.assessment.text_ai.configuration import ProviderError
 
     from . import reliability
 
     language = settings.reading_worker_language
-    snapshots = list(inventory.foreground_snapshots(db, language))
+    snapshot = inventory._snapshot(language)
     stock = list(inventory.inventory(
-        db, language, ["screening", *BANDS], per_band=settings.reading_stock_per_band,
-        snapshot=snapshots[0][0],
+        db, language, policy_v6.BLUEPRINTS, per_band=settings.reading_stock_per_band,
+        snapshot=snapshot,
     ))
     waiting = {row["blueprint"] for row in stock if row["waiting"]}
-    for snapshot, _ in snapshots[1:]:
-        waiting.update(inventory.stages.waiting_blueprints(db, language, snapshot))
     pending = db.execute(
         """SELECT count(*) AS count FROM reading_modules WHERE language=%s
            AND status='validating' AND provenance->>'outcome'='review_pending'""",
@@ -204,7 +167,8 @@ def health(db, settings):
     configuration_errors = []
     for operation in ("generate", "review", "refine"):
         try:
-            config = resolve_reading(settings, operation)
+            effective = bank.content_settings(settings, operation, segment="passage")
+            config = bank.resolve_content(effective, operation)
         except ProviderError as exc:
             configuration_errors.append({"operation": operation, "code": exc.code})
         else:

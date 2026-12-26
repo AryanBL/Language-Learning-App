@@ -6,11 +6,10 @@ from typing import Literal, Protocol
 from pydantic import Field
 
 from . import draft_contracts_v2 as timed
-from . import policy_v6
-from .profiles import is_weighted
 from .contracts import EXTRACTIVE, MATCHING, Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
-from .draft_contracts import DraftFinding, DraftParagraph, Ref
+from .draft_contracts import DraftParagraph, Ref
+from .profiles import is_weighted
 
 
 class PassageOnly(Contract):
@@ -42,13 +41,15 @@ class Refinement230(Generation230):
     """Validated after merging the scoped replacement with the preserved source."""
 
 
-class Finding230(DraftFinding):
+class Finding230(Contract):
     dimension: ReviewDimension | Literal["difficulty"]
+    affected: list[Ref]
+    reason: Text
 
 
-class Review230(timed.Review):
-    difficulty_fit: bool
+class Review230(timed.ReviewSolution):
     findings: list[Finding230]
+    difficulty_fit: bool
 
 
 class Retriever(Protocol):

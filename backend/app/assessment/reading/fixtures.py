@@ -16,8 +16,6 @@ from app.assessment.reading.skill import (
 from app.assessment.reading.text import word_count
 from app.assessment.text_ai.configuration import ProviderError
 
-from . import policy_v6
-
 ENGLISH = (
     "At first, the application arrived in a sealed envelope that someone left by the main door.",
     "Several neighbours hoped to share the equipment, although the old timetable made that hard.",

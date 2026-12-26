@@ -6,6 +6,7 @@ from random import Random
 from . import prefetch, stages
 from .allocation import allocate
 from .compatibility import distinct_metadata, find_pair
+from .profiles import MODERN
 from .skill import load_reading_skill
 from .text import ReadingError
 
@@ -39,13 +40,13 @@ def bank_pairs(db, language, snapshot):
     ).fetchall()
 
 
-def blueprint(language, band, skill_version="2.3.0"):
+def blueprint(language, band, skill_version=MODERN.skill_version):
     return load_reading_skill(
         "generate", language, band, "2.0.0", skill_version=skill_version
     ).blueprint
 
 
-def pair_jobs(language, rows, seed, skill_version="2.3.0"):
+def pair_jobs(language, rows, seed, skill_version=MODERN.skill_version):
     if rows:
         # Keep one viable passage. Try other stock if its metadata rules out all plans.
         for counterpart in rows:

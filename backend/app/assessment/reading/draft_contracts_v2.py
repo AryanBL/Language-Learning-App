@@ -126,7 +126,7 @@ class ReviewedGap(Contract):
     evidence: TextEvidence
 
 
-class Review(Contract):
+class ReviewSolution(Contract):
     units: list[
         Annotated[
             ReviewedChoice
@@ -140,4 +140,7 @@ class Review(Contract):
         ]
     ]
     quality: ReviewQuality
+
+
+class Review(ReviewSolution):
     findings: list[DraftFinding]

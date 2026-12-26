@@ -36,7 +36,16 @@ def server():
     for model in (Settings, Overrides):
         model.model_config["env_file"] = None
     get_settings.cache_clear()
+    from app.assessment import diagnostics
     from app.main import app
+
+    current_rubric = diagnostics.attempt_rubric
+
+    def rubric(skill):
+        if skill == "reading" and os.getenv("BROWSER_LEGACY_READING_FIXTURE") == "1":
+            return "cefr-1"
+        return current_rubric(skill)
+
     trace_file = os.getenv("BROWSER_COMMUNICATION_TRACE_FILE")
     if trace_file:
         from app import communication_trace
@@ -74,6 +83,7 @@ def server():
             draft.replace(mailbox)
 
     with (
+        patch.object(diagnostics, "attempt_rubric", rubric),
         patch.object(provider, "request", request),
         patch.object(writing_evaluation, "evaluate", writing_evaluate),
         patch.object(auth, "send_verification", deliver),
@@ -87,42 +97,8 @@ def server():
         )
 
 
-def seed_reading(db):
-    sys.path.insert(0, str(ROOT / "backend" / "tests"))
-    from reading_fixtures import stock
-
-    from app.assessment.reading import bank
-    from app.assessment.reading.skill import select_allocations
-
-    def choose(blueprint, **_):
-        allocation = select_allocations(blueprint)
-        if blueprint.id == "screening":
-            allocation[1].families = [
-                "MATCHING_HEADINGS",
-                "TRUE_FALSE_NOT_GIVEN",
-                "SHORT_ANSWER",
-                "MULTIPLE_CHOICE",
-            ]
-            allocation[0].families = [
-                "MULTIPLE_CHOICE",
-                "TRUE_FALSE_NOT_GIVEN",
-                "SHORT_ANSWER",
-                "REFERENCE_IDENTIFICATION",
-            ]
-            allocation[0].competencies = ["R01","R02","R02","R06"]
-            allocation[1].competencies = ["R05","R02","R02","R04"]
-        return allocation
-
-    with patch.object(bank, "select_allocations", choose):
-        stock(db, "en", "screening", 71)
-    for seed in (30, 42, 91):
-        stock(db, "en", "A1", seed)
-
-
 def main():
     configured = os.getenv("BROWSER_WORKFLOWS")
-    if not configured and os.getenv("BROWSER_READING_V2") == "1":
-        configured = "reading.cjs"
     journeys = (
         [(configured, os.getenv("BROWSER_WRITING_V2") == "1")] if configured else
         [("workflow.cjs,three_skill.cjs", False), ("writing_v2.cjs", True)]
@@ -167,11 +143,9 @@ def run(workdir, scripts, writing):
         "READING_REFINEMENT_REASONING_EFFORT": " ",
         "READING_REVIEW_TEMPERATURE": " ",
         "AUDIO_PROVIDER": "fixture",
-        "READING_DIAGNOSTIC_V3_ENABLED": "true" if scripts=="reading_v3.cjs" else "false",
-        "READING_TIMED_SKILL": "2.2.0",
-        "READING_DIAGNOSTIC_V2_ENABLED": "true"
-        if os.getenv("BROWSER_READING_V2") == "1"
-        else "false",
+        "READING_TIMED_SKILL": "2.6.0",
+        "RUN_LIVE_AI_TESTS": "0",
+        "BROWSER_LEGACY_READING_FIXTURE": "1" if "workflow.cjs" in scripts.split(",") else "0",
         "APP_ENVIRONMENT": "test",
         "COMMUNICATION_TRACE": "false",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
@@ -207,18 +181,16 @@ def run(workdir, scripts, writing):
                     owner,
                     ProfileCreate(learning_language="en", support_language="en"),
                 )
-                if os.getenv("BROWSER_READING_V2") == "1":
+                if "reading_weighted.cjs" in scripts.split(","):
+                    from app.assessment.reading import bank, supply_plan
+
                     with patch.dict(os.environ, env):
                         get_settings.cache_clear()
-                        seed_reading(db)
-                    get_settings.cache_clear()
-                if scripts=="reading_v3.cjs":
-                    from app.assessment.reading import bank
-                    with patch.dict(os.environ,env):
-                        get_settings.cache_clear()
-                        for band in ("screening","B1","B1","A2"):
-                            result = bank.generate(db, "en", band, bank.ConfiguredContent())
-                            assert result.module_id,result.reasons
+                        jobs = supply_plan.pair_jobs("en", [], "browser-v2.6.0")
+                        for band, constraints in jobs.items():
+                            result = bank.generate(db, "en", band, bank.ConfiguredContent(),
+                                                   **constraints)
+                            assert result.module_id, result.reasons
                     get_settings.cache_clear()
             processes.append(
                 subprocess.Popen(

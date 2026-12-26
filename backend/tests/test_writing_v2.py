@@ -870,7 +870,19 @@ def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_
     if not shutil.which(get_settings().fixture_speech_command):
         pytest.skip("Install eSpeak NG or set FIXTURE_SPEECH_COMMAND")
     client, _, _ = writing_site
-    monkeypatch.setenv("READING_DIAGNOSTIC_V2_ENABLED", str(reading_v2))
+    from reading_fixtures import historical_config
+
+    from app.assessment import diagnostics
+    from app.assessment.reading import configuration
+
+    rubric = diagnostics.attempt_rubric
+    if reading_v2:
+        monkeypatch.setattr(configuration, "current_config", historical_config)
+    else:
+        monkeypatch.setattr(
+            diagnostics, "attempt_rubric",
+            lambda skill: "cefr-1" if skill == "reading" else rubric(skill),
+        )
     get_settings.cache_clear()
     profile = new_profile(client)
     group = client.post(profile + "/diagnostics", json={"request_id": str(uuid4())}).json()

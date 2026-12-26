@@ -6,13 +6,13 @@ group level and severity is explicit, so the backend never has to infer
 blocking status from an overall boolean.
 """
 
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import Field, model_validator
 
 from .contracts import Contract, ReviewDimension, Text
 from .draft_contracts import Ref
-from .draft_contracts_v2 import Review as SolvedReview
+from .draft_contracts_v2 import ReviewSolution
 
 Severity = Literal["critical", "major", "minor"]
 DifficultyScope = Literal["passage", "local", "question"]
@@ -52,5 +52,5 @@ class Finding(Contract):
         return self
 
 
-class Review(SolvedReview):
+class Review(ReviewSolution):
     findings: list[Finding]

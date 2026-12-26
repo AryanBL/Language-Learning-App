@@ -11,7 +11,6 @@ from app.assessment.reading.contracts import RUBRIC, ReadingResult, ReportView
 from app.assessment.reading.reports import report_view
 from app.assessment.repository import evidence
 from app.assessment.writing import repository as writing
-from app.config import get_settings
 from app.footprints import traced
 from app.profiles.service import owned_profile
 
@@ -232,9 +231,7 @@ def finalize(db, diagnostic):
 
 
 def attempt_rubric(skill):
-    if skill == "reading" and (
-        get_settings().reading_diagnostic_v2_enabled or get_settings().reading_diagnostic_v3_enabled
-    ):
+    if skill == "reading":
         return RUBRIC
     return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
 

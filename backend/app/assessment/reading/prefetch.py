@@ -6,11 +6,9 @@ from psycopg.types.json import Jsonb
 
 from app.config import get_settings
 
-from . import bank
 from .claims import band_claim
 from .compatibility import compatible_pair as compatible_pair
 from .compatibility import find_pair
-from .profiles import WEIGHTED_SKILLS
 
 logger = logging.getLogger(__name__)
 
@@ -94,20 +92,14 @@ def release(db, attempt):
 
 
 def run_one(db, language="en"):
-    """Reserve bank supply or generate C2 in its own worker slot."""
-    cfg = get_settings()
-    if (
-        not cfg.reading_prefetch_enabled
-        or not cfg.reading_diagnostic_v3_enabled
-        or cfg.reading_timed_skill not in {"2.3.0", *WEIGHTED_SKILLS}
-    ):
-        return
-    with band_claim(db, language, "C2") as locked:
-        if locked:
-            _run_claimed(db, cfg, language)
+    """Offer existing compatible bank stock to historical two-phase attempts."""
+    if get_settings().reading_prefetch_enabled:
+        with band_claim(db, language, "C2") as locked:
+            if locked:
+                _run_claimed(db, language)
 
 
-def _run_claimed(db, cfg, language):
+def _run_claimed(db, language):
     with db.transaction():
         a = db.execute("""SELECT a.* FROM assessment_attempts a JOIN reading_prefetch j ON
             j.attempt_id=a.id
@@ -120,25 +112,8 @@ def _run_claimed(db, cfg, language):
             FOR UPDATE OF a,j SKIP LOCKED""", (language,)).fetchone()
         if not a or reserve(db, a):
             return
-        job = db.execute(
-            """UPDATE reading_prefetch SET status='working',tries=tries+1,
-            lease_until=now()+%s*interval '1 second' WHERE attempt_id=%s RETURNING tries""",
-            (cfg.reading_module_deadline_seconds + 30, a["id"]),
-        ).fetchone()
-    try:
-        if job["tries"] <= 2:
-            bank.generate(
-                db, a["language"], "C2", bank.ConfiguredContent(),
-                snapshot=Jsonb(a["reading_config"]),
-            )
-            with db.transaction():
-                db.execute("SELECT FROM assessment_attempts WHERE id=%s FOR UPDATE", (a["id"],))
-                if reserve(db, a):
-                    return
-    except Exception:
-        logger.warning("Reading prefetch failed")
-    db.execute(
-        """UPDATE reading_prefetch SET status='failed' WHERE attempt_id=%s AND
-            status='working' AND tries=%s""",
-        (a["id"], job["tries"]),
-    )
+        db.execute(
+            """UPDATE reading_prefetch SET status='failed' WHERE attempt_id=%s
+               AND status IN ('queued','working')""",
+            (a["id"],),
+        )

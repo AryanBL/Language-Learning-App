@@ -17,8 +17,8 @@ from yaml.nodes import MappingNode  # type: ignore[import-untyped]
 from app.assessment.contracts import BANDS, Band, Contract, Language
 from app.assessment.reading import policy_v6
 from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveFamily, Family
-from app.assessment.reading.text import ReadingError, require
 from app.assessment.reading.profiles import WEIGHTED_SKILLS
+from app.assessment.reading.text import ReadingError, require
 from app.footprints import traced
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"

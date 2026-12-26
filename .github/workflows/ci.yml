@@ -4,6 +4,7 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     env:
+      RUN_LIVE_AI_TESTS: "0"
       PROFILE_TEST_DATABASE_URL: postgresql://language:language_dev_only@localhost:5432/language
     services:
       postgres:
@@ -34,6 +35,7 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     env:
+      RUN_LIVE_AI_TESTS: "0"
       PROFILE_TEST_DATABASE_URL: postgresql://language:language_dev_only@127.0.0.1:5432/language
     services:
       postgres:
@@ -76,6 +78,4 @@ jobs:
           export BROWSER_ASSETS="$RUNNER_TEMP/lingo-screenshots"
           mkdir -p "$BROWSER_ASSETS"
           PYTHONPATH=. python tests/browser/run.py
-          BROWSER_READING_V2=1 PYTHONPATH=. python tests/browser/run.py
-          BROWSER_WORKFLOWS=reading_v3.cjs PYTHONPATH=. python tests/browser/run.py
-
+          BROWSER_WORKFLOWS=reading_weighted.cjs PYTHONPATH=. python tests/browser/run.py

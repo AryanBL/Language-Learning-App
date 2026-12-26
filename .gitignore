@@ -20,3 +20,17 @@ docs/*.fdb_latexmk
 
 private-audio/
 backend/logs/
+
+
+# Local runtime output and private diagnostic captures
+/logs/
+/logs-backup-*/
+/.reading-diagnostics/
+/artifacts/reading-diagnostic-*/
+/artifacts/reading-backend-diagnostics/
+/backend/.coverage
+/.coverage
+/backend/htmlcov/
+/htmlcov/
+/*.sqlite3
+/backend/*.sqlite3

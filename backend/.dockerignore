@@ -7,3 +7,13 @@ tests
 *.pyc
 archive
 logs
+# Historical skill source is used by compatibility fixtures in the checkout.
+app/skills/reading-diagnostic/versions/1.0.0
+app/skills/reading-diagnostic/versions/2.0.0
+app/skills/reading-diagnostic/versions/2.1.0
+app/skills/reading-diagnostic/versions/2.2.0
+app/skills/reading-diagnostic/versions/2.3.0
+app/skills/reading-diagnostic/versions/2.5.0
+app/skills/reading-diagnostic/evals
+app/skills/reading-diagnostic/instructions
+app/skills/reading-diagnostic/examples

@@ -15,23 +15,6 @@ def _snapshot(language):
     return Jsonb(configuration.current_config(language).model_dump(mode="json"))
 
 
-def foreground_snapshots(db, language):
-    current = _snapshot(language)
-    yield current, False
-    if current.obj["snapshot_version"] != policy_v6.SNAPSHOT:
-        return
-    for row in db.execute(
-        """SELECT DISTINCT a.reading_config FROM assessment_attempts a
-           JOIN language_profiles p ON p.id=a.profile_id
-           LEFT JOIN diagnostics g ON g.id=a.diagnostic_id
-           WHERE a.language=%s AND a.reading_config->>'snapshot_version'='4'
-           AND a.state='generating' AND a.reading_abandoned_at IS NULL
-           AND p.archived_at IS NULL AND g.abandoned_at IS NULL AND g.completed_at IS NULL""",
-        (language,),
-    ):
-        yield Jsonb(row["reading_config"]), True
-
-
 def inventory(db, language, blueprints, screening=5, per_band=3, *, snapshot=None, gaps=None):
     if snapshot is None:
         snapshot = _snapshot(language)
@@ -116,17 +99,10 @@ def phased_pending(db, language, blueprints, target, snapshot, waiting_only, *, 
 
 
 def generate_band(db, language, band, target, snapshot, waiting_only, *, pair_stock=True):
+    configuration.require_active_skill(snapshot.obj.get("skill_version", ""))
     with band_claim(db, language, band) as locked:
         if not locked:
             return {"status": "busy"}
-        if band == "C2" and db.execute(
-            """SELECT 1 FROM reading_prefetch j JOIN assessment_attempts a ON a.id=j.attempt_id
-               JOIN reading_phases b ON b.attempt_id=a.id AND b.stage=1
-               WHERE a.language=%s AND j.status='queued' AND b.submitted_at IS NULL
-               AND b.deadline_at>now() LIMIT 1""",
-            (language,),
-        ).fetchone() and configuration.get_settings().reading_prefetch_enabled:
-            return None
         pending = list(phased_pending(
             db, language, [band], target, snapshot, waiting_only, pair_stock=pair_stock,
         ))
@@ -141,104 +117,28 @@ def generate_band(db, language, band, target, snapshot, waiting_only, *, pair_st
 
 def replenish(db, languages, blueprints, screening, per_band, limit, *, waiting_only=False):
     snapshots = {lang: _snapshot(lang) for lang in languages}
-    if all(s.obj.get("snapshot_version") in (4, policy_v6.SNAPSHOT) for s in snapshots.values()):
-        pair_stock = set(supply_plan.BASE) <= set(blueprints)
-        skipped = set()
-        while limit > 0:
-            pending = [
-                row for lang, snap in snapshots.items()
-                for row, _ in phased_pending(
-                    db, lang, blueprints, per_band, snap, waiting_only, pair_stock=pair_stock,
-                )
-                if (lang, row["blueprint"]) not in skipped
-            ]
-            if not pending:
-                break
-            row = min(pending, key=lambda row: (not row["waiting"], row["compatible"]))
-            lang, band = row["language"], row["blueprint"]
-            result = generate_band(
-                db, lang, band, per_band, snapshots[lang], waiting_only, pair_stock=pair_stock,
-            )
-            if result is not None:
-                yield result
-                limit -= "module_id" in result
-            if not result or not result.get("module_id") or row["waiting"]:
-                skipped.add((lang, band))
-        return
-    yield from _legacy_replenish(
-        db, languages, blueprints, screening, per_band, limit, snapshots, waiting_only
-    )
-
-
-def _legacy_replenish(
-    db, languages, blueprints, screening, per_band, limit, snapshots, waiting_only
-):
-    # Session lock covers the inventory recheck and generation without an open transaction.
-    lock = db.execute(
-        "SELECT pg_try_advisory_lock(14270824,hashtext(current_schema())) AS locked"
-    ).fetchone()
-    if not lock["locked"]:
-        yield {"status": "busy"}
-        return
-    try:
+    pair_stock = set(supply_plan.BASE) <= set(blueprints)
+    skipped = set()
+    while limit > 0:
         pending = [
-            item
-            for lang, snapshot in snapshots.items()
-            for item in inventory(db, lang, blueprints, screening, per_band, snapshot=snapshot)
-            if item["waiting"] or (not waiting_only and item["compatible"] < item["target"])
+            row for lang, snap in snapshots.items()
+            for row, _ in phased_pending(
+                db, lang, blueprints, per_band, snap, waiting_only, pair_stock=pair_stock,
+            )
+            if (lang, row["blueprint"]) not in skipped
         ]
-        # A consistently rejected band must not monopolize every bounded worker cycle.
-        attempts = db.execute(
-            """SELECT language, blueprint_id, max(generated_at) AS latest
-               FROM reading_modules
-               WHERE NOT coalesce((provenance->>'fixture')::boolean,false)
-               GROUP BY language, blueprint_id"""
-        ).fetchall()
-        last = {(r["language"], r["blueprint_id"]): r["latest"] for r in attempts}
-
-        def priority(item):
-            latest = last.get((item["language"], item["blueprint"]))
-            return (
-                not item["waiting"],
-                item["compatible"],
-                latest is not None,
-                item["blueprint"] != "screening" if latest is None else False,
-                latest,
-            )
-
-        pending.sort(key=priority)
-        while pending and limit > 0:
-            row = pending.pop(0)
-            # The terminal harness and operator CLI can publish modules outside this
-            # worker lock. Recheck after potentially slow calls for earlier bands.
-            language = row["language"]
-            row = next(
-                inventory(
-                    db,
-                    language,
-                    [row["blueprint"]],
-                    screening,
-                    per_band,
-                    snapshot=snapshots[language],
-                )
-            )
-            if not row["waiting"] and (waiting_only or row["compatible"] >= row["target"]):
-                continue
-            limit -= 1
-            result = bank.generate(db, language, row["blueprint"], bank.ConfiguredContent())
-            yield {**row, **asdict(result)}
-            if result.module_id:
-                if not waiting_only and row["compatible"] + 1 < row["target"]:
-                    pending.append(row)
-            elif result.reasons[-1] in bank.TRANSIENT_ERRORS | bank.PERMANENT_ERRORS | {
-                "module_deadline",
-                "circuit_open",
-            }:
-                break
-    finally:
-        # PostgreSQL releases session locks on disconnect. Keep the original error.
-        if not db.closed:
-            db.execute("SELECT pg_advisory_unlock(14270824,hashtext(current_schema()))")
+        if not pending:
+            break
+        row = min(pending, key=lambda row: (not row["waiting"], row["compatible"]))
+        lang, band = row["language"], row["blueprint"]
+        result = generate_band(
+            db, lang, band, per_band, snapshots[lang], waiting_only, pair_stock=pair_stock,
+        )
+        if result is not None:
+            yield result
+            limit -= "module_id" in result
+        if not result or not result.get("module_id") or row["waiting"]:
+            skipped.add((lang, band))
 
 
 def metrics(db):

@@ -8,12 +8,10 @@ import psycopg
 import pytest
 from psycopg.rows import dict_row
 from pydantic import BaseModel, ValidationError
-from reading_fixtures import FakeProvider
 
 from app.assessment import provider as legacy_provider
 from app.assessment.reading import bank
 from app.assessment.reading.__main__ import inspect_operations, main
-from app.assessment.reading.draft_contracts import GenerationDraft, RefinementDraft, ReviewDraft
 from app.assessment.text_ai import transport
 from app.assessment.text_ai.capabilities import BASE_URLS
 from app.assessment.text_ai.configuration import ProviderError, resolve_reading
@@ -788,8 +786,8 @@ def test_openrouter_outage_does_not_change_configured_provider(database, http_mo
     primary = settings(
         ai_default_provider="openrouter",
         ai_default_model="meta/muse-ember-1.1:free",
+        reading_passage_attempts=1,
         openrouter_api_key="secret-openrouter-key",
-        reading_kilo_fallback=True,
         reading_free_spacing_seconds=0,
         reading_module_deadline_seconds=30,
     )
@@ -797,6 +795,7 @@ def test_openrouter_outage_does_not_change_configured_provider(database, http_mo
 
     def exchange(req):
         assert req.url.host == "openrouter.ai"
+        assert json.loads(req.content)["model"] == "meta/muse-ember-1.1:free"
         return httpx.Response(429, headers={"Retry-After": "86400"}, json={})
 
     mock = http_mock(exchange)
@@ -806,235 +805,10 @@ def test_openrouter_outage_does_not_change_configured_provider(database, http_mo
     mock.assert_called_once()
 
 
-@pytest.mark.parametrize("band", ["C2", "A1", "A2"])
-@pytest.mark.parametrize(
-    ("version", "router", "review_model"),
-    [
-        ("2.0.0", False, None),
-        ("2.1.0", False, None),
-        ("2.1.0", True, None),
-        ("2.1.0", False, "nvidia/nemotron-3.5-super-vl"),
-    ],
-)
-def test_timed_reading_wire_roundtrip(
-    database, http_mock, monkeypatch, tmp_path, band, version, router, review_model
-):
-    """Run strict slot schemas including a real merge/re-review, without network I/O."""
-    from jsonschema import validate
-    from pydantic import SecretStr
-
-    from app.assessment.reading.fixtures import blind_draft, timed_draft
-    from app.config import get_settings
-
-    migrate(database)
-    monkeypatch.setenv("READING_DIAGNOSTIC_V3_ENABLED", "true")
-    monkeypatch.setenv("READING_TIMED_SKILL", version)
-    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "full")
-    monkeypatch.setenv("DIAGNOSTIC_LLM_LOG_DIR", str(tmp_path))
-    get_settings.cache_clear()
-    s = settings(
-        ai_default_provider="custom",
-        ai_default_model="nvidia/nemotron-3.5-super-vl:free",
-        custom_base_url="https://api.kilo.ai/api/gateway",
-        ai_output_mode="strict_json_schema",
-        reading_free_spacing_seconds=0,
-    )
-    operations = []
-    draft = None
-    if router:
-        s = s.model_copy(update={
-            "openrouter_api_key": SecretStr("test-router-secret"),
-            **{
-                f"reading_{op}_{key}": value
-                for op in ("generation", "refinement")
-                for key, value in {
-                    "provider": "openrouter",
-                    "model": "z-ai/glm-5.3:free",
-                    "thinking": True,
-                    "reasoning_effort": "low",
-                }.items()
-            },
-        })
-    if review_model:
-        s = s.model_copy(update={
-            "openrouter_api_key": SecretStr("test-router-secret"),
-            "reading_review_provider": "openrouter",
-            "reading_review_model": review_model,
-            "reading_refinement_provider": "openrouter",
-            "reading_refinement_model": "deepseek/deepseek-v4.1-flash",
-            "reading_refinement_output_mode": "json_object",
-        })
-
-    def exchange(req):
-        nonlocal draft
-        body = json.loads(req.content)
-        system, user = body["messages"]
-        data = json.loads(user["content"])
-        op = data["operation"]
-        if router and op != "review":
-            assert req.url.host == "openrouter.ai"
-            assert body["reasoning"] == {"enabled": True, "effort": "low"}
-            assert req.headers["authorization"] == "Bearer test-router-secret"
-        elif router:
-            assert req.url.host == "api.kilo.ai"
-            assert "test-router-secret" not in req.headers.get("authorization", "")
-        operations.append(op)
-        if review_model and op == "refine":
-            assert req.url.host == "openrouter.ai"
-            assert body["response_format"] == {"type": "json_object"}
-            schema = json.loads(system["content"].rsplit("\n", 1)[-1])
-        else:
-            schema = body["response_format"]["json_schema"]["schema"]
-        assert "_candidate_id" not in data
-        assert data["skill_version"] == version
-        if version == "2.1.0":
-            assert "MANDATORY for" not in system["content"]
-            assert "words EACH" not in system["content"]
-            if op == "review":
-                assert "Independently solve" in system["content"]
-                assert "previous_content" not in data
-                assert "blind_findings" not in data
-        if op == "generate":
-            draft = timed_draft(dict(data, _candidate_id="demonstration"))
-            value = draft.model_dump()
-            if band != "C2":
-                paragraph = value["passages"][1]["paragraphs"][1]
-                # Keep both occurrences away from the resolvable second-sentence start.
-                paragraph["text"] = "Note. " + paragraph["text"] + " It is useful."
-            for name in ("passages", "questions"):
-                value[name] = {q["slot"]: q for q in value[name]}
-        elif op == "refine":
-            assert "only replacements" in system["content"]
-            if band == "C2":
-                assert len(data["repair_scope"]) == 1
-                slot = data["repair_scope"][0]
-                q = next(q for q in draft.questions if q.slot == slot)
-                q.justification = "Rechecked the two independent excerpts."
-                value = {"questions": {slot: q.model_dump()}}
-            else:
-                assert data["defects"][0]["code"] == "reference_context"
-                affected = {
-                    q.slot: q.model_dump() for q in draft.questions if q.slot.startswith("q-b-")
-                }
-                assert set(data["repair_scope"]) == {"passage-b", *affected}
-                value = {
-                    "passages": {"passage-b": draft.passages[1].model_dump()},
-                    "questions": affected,
-                }
-        else:
-            assert "public" in data and "previous_draft" not in data
-            for key in ("answer", "anchors", "justification", "normalization", "evidence"):
-                assert f'"{key}":' not in user["content"]
-            if review_model:
-                assert req.url.host == "openrouter.ai"
-                assert body["model"] == review_model
-                affected = schema["$defs"]["DraftFinding"]["properties"]["affected"]
-                assert set(affected["items"]["enum"]) == {
-                    item["slot"]
-                    for kind in ("questions", "passages")
-                    for item in data["public"][kind]
-                }
-            value = blind_draft(draft, disagreement=len(operations) == 2)
-            value["units"] = {u["question"]: u for u in value["units"]}
-        if op != "review":
-            for passage in value.get("passages", {}).values():
-                if passage["groups"]:
-                    passage["groups"] = {g["ref"]: g for g in passage["groups"]}
-        def omit_empty_sentence_ids(node):
-            if isinstance(node, dict):
-                if node.get("sentence_ids") == []:
-                    del node["sentence_ids"]
-                for child in node.values():
-                    omit_empty_sentence_ids(child)
-            elif isinstance(node, list):
-                for child in node:
-                    omit_empty_sentence_ids(child)
-
-        omit_empty_sentence_ids(value)
-        validate(value, schema)
-        return httpx.Response(200, json=reply(body["model"], text=json.dumps(value)))
-
-    http_mock(exchange)
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        provider = bank.ConfiguredContent()
-        provider.settings = s
-        result = bank.generate(db, "en", band, provider)
-        assert result.module_id, result.reasons
-    expected = ["generate", "review"] if band == "C2" else ["generate"]
-    assert operations == [*expected, "refine", "review"]
-    path = tmp_path / "reading/calls.jsonl"
-    assert "test-router-secret" not in path.read_text()
-    events = [json.loads(line) for line in path.read_text().splitlines()]
-    assert {e["trace_id"] for e in events} == {result.trace_id}
-    requests = [e for e in events if e["event"] == "request"]
-    replies = [e for e in events if e["event"] == "response"]
-    assert [r["operation"] for r in requests] == operations
-    assert [r["call_id"] for r in requests] == [r["call_id"] for r in replies]
-    assert all(r["payload"]["response_format"] for r in requests)
-    assert all(r["payload"]["raw"] and r["payload"]["parsed"] for r in replies)
-    assert any(e["event"] == "rejection" for e in events)
-    assert "payload" not in (tmp_path / "performance.jsonl").read_text()
-
-
-def test_bank_mixed_providers_refinement_and_blind_review(database, http_mock, monkeypatch):
-    migrate(database)
-    s = settings(
-        reading_generation_provider="deepseek",
-        reading_generation_model="deepseek-flash",
-        deepseek_api_key="test-deepseek-key",
-        reading_review_provider="qwen",
-        reading_review_model="qwen3.5-plus",
-        reading_review_thinking=False,
-        qwen_api_key="test-qwen-key",
-        reading_refinement_model="gpt-5-mini",
-        reading_refinement_reasoning_effort="minimal",
-        reading_max_calls_per_module=4,
-    )
-    monkeypatch.setattr(bank, "get_settings", lambda: s)
-    fake = FakeProvider(defects=(None, "disagreement", None, None))
-    requests = []
-
-    def exchange(req):
-        body = json.loads(req.content)
-        system, user = body["messages"]
-        data = json.loads(user["content"])
-        op = data.pop("operation")
-        requests.append((op, body["model"]))
-        schema = {"generate": GenerationDraft, "refine": RefinementDraft, "review": ReviewDraft}[op]
-        value, _, _ = fake.complete(schema, op, data, system["content"])
-        return httpx.Response(
-            200,
-            json=reply(
-                body["model"],
-                text=json.dumps(value),
-                usage={"prompt_tokens": 101, "completion_tokens": 90},
-            ),
-        )
-
-    http_mock(exchange)
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "B1", bank.ConfiguredContent())
-        assert result.module_id, result.reasons
-        rows = db.execute(
-            "SELECT provenance FROM reading_modules ORDER BY (provenance->>'retry_count')::int"
-        ).fetchall()
-    assert requests == [
-        ("generate", "deepseek-flash"),
-        ("review", "qwen3.5-plus"),
-        ("refine", "gpt-5-mini"),
-        ("review", "qwen3.5-plus"),
-    ]
-    first, last = (r["provenance"] for r in rows)
-    assert first["calls"][-1]["validation_failure"] and not last["fixture"]
-    assert last["calls"][0]["output_mode"] == "strict_json_schema"
-    assert last["trace_usage"]["total_tokens"] == {"observations": 4, "sum": 764}
-    assert last["trace_usage"]["requests_attempted"] == 4
-
-
 @pytest.mark.parametrize(
     ("kind", "attempts", "candidates", "reason"),
     [
-        ("contract", 2, 2, "schema_validation"),
+        ("contract", 2, 1, "schema_validation"),
         ("permanent", 1, 1, "invalid_credentials"),
         ("quota", 1, 1, "promotion_quota_exhausted"),
         ("transient", 2, 1, "rate_limit"),
@@ -1045,7 +819,7 @@ def test_bank_failed_call_provenance_and_budget(
 ):
     migrate(database)
     # Reserve room for a review, even when generation has failed on every attempt.
-    s = settings(reading_max_calls_per_module=3)
+    s = settings(reading_max_calls_per_module=4)
     monkeypatch.setattr(bank, "get_settings", lambda: s)
     delays = []
     monkeypatch.setattr(bank, "sleep", delays.append)
@@ -1063,7 +837,7 @@ def test_bank_failed_call_provenance_and_budget(
             error["code"] = "PROMOTION_MODEL_LIMIT_REACHED"
         mock = http_mock(lambda _: httpx.Response(status, json={"error": error}))
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        result = bank.generate(db, "en", "B1", bank.ConfiguredContent())
+        result = bank.generate(db, "en", "B2", bank.ConfiguredContent())
         assert result.module_id is None and result.reasons == (reason,) * candidates
         last = db.execute(
             "SELECT provenance FROM reading_modules "
@@ -1080,7 +854,6 @@ def test_bank_failed_call_provenance_and_budget(
         assert last["retry_count"] == 0
         assert [c["outcome"] for c in last["calls"]] == ["rate_limit", "rate_limit"]
         assert [c["retry_count"] for c in last["calls"]] == [0, 1]
-        assert mock.call_args_list[0].args[0].content == mock.call_args_list[1].args[0].content
     if kind == "contract":
         assert call["validation_failure"] == "schema_validation"
         assert {"path": ["passages"], "type": "missing"} in call["schema_errors"]

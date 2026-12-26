@@ -5,8 +5,8 @@ is built once from the canonical paragraph text and travels with the frozen
 passage, so a later tokenizer change cannot change an existing citation.
 """
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 
 SENTENCE_INDEX_VERSION = "sentence-index-1"
 _ABBREVIATIONS = frozenset({

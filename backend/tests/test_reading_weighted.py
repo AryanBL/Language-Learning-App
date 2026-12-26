@@ -5,16 +5,15 @@ from uuid import uuid4
 import pytest
 from test_reading_phases import answers
 from test_reading_v2 import make_profile, start
-from test_reading_v3 import timed as timed_site  # noqa: F401
 
 from app.assessment.contracts import BANDS
 from app.assessment.reading import inventory, policy_v6
 from app.assessment.reading.assembly import assemble, slot_table
 from app.assessment.reading.fixtures import timed_draft
+from app.assessment.reading.profiles import MODERN
 from app.assessment.reading.skill import load_reading_skill, select_allocations
 from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_public
-from app.config import get_settings
 
 
 def placement(correct):
@@ -45,7 +44,9 @@ def test_weighted_floor_and_difficulty_evidence():
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
 def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
-    ctx = load_reading_skill("generate", "en", blueprint, "2.0.0", skill_version=policy_v6.SKILL)
+    ctx = load_reading_skill(
+        "generate", "en", blueprint, "2.0.0", skill_version=MODERN.skill_version,
+    )
     for _ in range(100):
         allocations = select_allocations(ctx.blueprint, randomize=True)
         for allocation in allocations:
@@ -59,11 +60,13 @@ def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
 def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
-    ctx = load_reading_skill("generate", "en", blueprint, "2.0.0", skill_version=policy_v6.SKILL)
+    ctx = load_reading_skill(
+        "generate", "en", blueprint, "2.0.0", skill_version=MODERN.skill_version,
+    )
     allocations = select_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
-    draft = timed_draft(dict(slots=slots, skill_version=policy_v6.SKILL, _candidate_id=uid))
+    draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))
     public = assemble(draft, ctx, slots, uid).candidate.public
     validate_public(public, ctx, allocations)
     unit = public.scoring_units[0]
@@ -77,11 +80,11 @@ def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
 
 
 def test_duplicate_prompt_identifies_the_repeated_unit():
-    ctx = load_reading_skill("generate", "en", "B2", "2.0.0", skill_version=policy_v6.SKILL)
+    ctx = load_reading_skill("generate", "en", "B2", "2.0.0", skill_version=MODERN.skill_version)
     allocations = select_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
-    draft = timed_draft(dict(slots=slots, skill_version=policy_v6.SKILL, _candidate_id=uid))
+    draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))
     public = assemble(draft, ctx, slots, uid).candidate.public
     first = public.scoring_units[0]
     second = next(u for u in public.scoring_units[1:] if u.passage_id == first.passage_id)
@@ -95,10 +98,7 @@ def test_duplicate_prompt_identifies_the_repeated_unit():
 def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mode):
     from app.assessment.diagnostics import finalize
 
-    client, db = request.getfixturevalue("timed_site")
-    monkeypatch.setenv("READING_TIMED_SKILL", policy_v6.SKILL)
-    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
-    get_settings.cache_clear()
+    client, db = request.getfixturevalue("configured_reading_site")
     profile = make_profile(client)
     if mode == "combined":
         group = client.post(
@@ -196,7 +196,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         result = completed_group["result"]["skills"]["reading"]["reading"]
         assert client.get(attempt_path).json()["reading"]["result"] == result
     assert result["result_version"] == 3
-    assert result["assessment_versions"]["skill_version"] == policy_v6.SKILL
+    assert result["assessment_versions"]["skill_version"] == MODERN.skill_version
     evidence = result["weighted"]
     assert evidence["max_points"] == 70
     if mode == "timeout":
@@ -209,21 +209,25 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         )
 
 
-def test_weighted_rollout_still_stocks_pinned_two_phase_attempt(request, monkeypatch):
-    client, db = request.getfixturevalue("timed_site")
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.3.0")
-    get_settings.cache_clear()
-    attempt = start(client, make_profile(client))
+def test_pinned_two_phase_attempt_keeps_historical_stock(request, monkeypatch):
+    from psycopg.types.json import Jsonb
+    from reading_fixtures import historical_config, seed_historical
+
+    from app.assessment.reading import configuration
+
+    client, db = request.getfixturevalue("configured_reading_site")
+    legacy = historical_config("en", skill_version="2.3.0")
+    with monkeypatch.context() as patch:
+        patch.setattr(configuration, "current_config", lambda _: legacy)
+        attempt = start(client, make_profile(client))
     path = f"/api/attempts/{attempt}/reading/v4/phases"
     assert client.post(path, json={"stage": 1}).status_code == 202
 
-    monkeypatch.setenv("READING_TIMED_SKILL", policy_v6.SKILL)
-    get_settings.cache_clear()
-    (current, _), (legacy, demand_only) = inventory.foreground_snapshots(db, "en")
-    assert current.obj["skill_version"] == policy_v6.SKILL
-    assert legacy.obj["skill_version"] == "2.3.0" and demand_only
+    with pytest.raises(ReadingError, match="Unsupported reading generation skill"):
+        inventory.generate_band(db, "en", "B2", 3, Jsonb(legacy.model_dump(mode="json")), True)
     for band in policy_v6.BLUEPRINTS:
-        generated = inventory.generate_band(db, "en", band, 3, legacy, demand_only)
-        assert generated["module_id"], generated
+        seed_historical(db, "en", band, skill_version="2.3.0", fixture=False)
+    rows = list(inventory.inventory(db, "en", policy_v6.BLUEPRINTS))
+    assert [(row["accepted"], row["compatible"]) for row in rows] == [(1, 0), (1, 0)]
     ready = client.post(path, json={"stage": 1}).json()["reading"]
     assert (ready["version"], ready["question_count"]) == (4, 26)

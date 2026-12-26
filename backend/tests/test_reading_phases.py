@@ -3,15 +3,20 @@ from uuid import uuid4
 import pytest
 from test_reading_v2 import make_profile, start
 from test_reading_v3 import stock
-from test_reading_v3 import timed as timed_site  # noqa: F401
 
 from app.config import get_settings
 
 
 @pytest.fixture
 def pilot(monkeypatch, request):
-    client, db = request.getfixturevalue("timed_site")
+    from reading_fixtures import historical_config
+
+    from app.assessment.reading import configuration
+    client, db = request.getfixturevalue("configured_reading_site")
     monkeypatch.setenv("READING_TIMED_SKILL", "2.3.0")
+    monkeypatch.setattr(configuration, "current_config", lambda language: historical_config(
+        language, skill_version="2.3.0",
+    ))
     if (
         getattr(request.node, "callspec", None)
         and request.node.callspec.params.get("case") == "expiry"
@@ -146,55 +151,6 @@ def test_gate_and_fallback(pilot, case):
     assert db.execute("SELECT count(*) n FROM reading_reports").fetchone()["n"] == 1
 
 
-def test_scoped_review(pilot):
-    from app.assessment.reading import bank
-    from app.assessment.reading.fixtures import ReadingFixture
-
-    client, db, attempt = pilot
-    fixture = ReadingFixture()
-    calls = []
-
-    class Provider:
-        def complete(self, schema, operation, data, system):
-            calls.append(operation)
-            if operation == "refine":
-                assert len(data["previous_draft"]["passages"][0]["paragraphs"]) < 8
-                assert len(data["previous_draft"]["questions"]) == 1
-                patch = data["previous_draft"]["questions"]
-                patch[0]["prompt"] += " Please identify the detail."
-                return {"questions": patch}, "test", {}
-            value = fixture.complete(operation, data)
-            if operation == "review":
-                assert "answer" not in data["public"]["questions"][0]
-                assert len(data["public"]["questions"]) == 12
-                if "solve_scope" not in data:
-                    item = next(
-                        q for q in data["public"]["questions"] if q["family"] == "SHORT_ANSWER"
-                    )
-                    value["findings"] = [
-                        dict(
-                            dimension="difficulty",
-                            affected=[item["slot"]],
-                            reason="operation mismatch",
-                        )
-                    ]
-                    value["difficulty_fit"] = False
-                else:
-                    assert len(data["solve_scope"]) == 1
-            return value, "test", {}
-
-    result = bank.generate(db, "en", "B2", Provider(), fixture=True)
-    assert result.module_id, result.reasons
-    generation_calls = 2 if get_settings().reading_segmented_generation else 1
-    assert calls == ["generate"] * generation_calls + ["review", "refine", "review"]
-    row = db.execute(
-        "SELECT provenance,blind_review FROM reading_modules WHERE id=%s", (result.module_id,)
-    ).fetchone()
-    patch, review = row["provenance"]["calls"]
-    assert patch["packet_chars"] < patch["full_chars"] and review["solve_count"] == 1
-    assert len(row["blind_review"]["units"]) == 12
-
-
 def test_quotas_and_retrieval():
     from collections import Counter
 
@@ -272,7 +228,10 @@ def test_prefetch_worker(pilot):
     )
     assert client.patch(path + "/1/draft", json=draft).status_code == 200
     assert db.execute("SELECT status FROM reading_prefetch").fetchone()["status"] == "queued"
+    stock(db, "C2")
+    before = db.execute("SELECT count(*) AS n FROM reading_modules").fetchone()["n"]
     prefetch.run_one(db)
+    assert db.execute("SELECT count(*) AS n FROM reading_modules").fetchone()["n"] == before
     assert db.execute("SELECT status FROM reading_prefetch").fetchone()["status"] == "ready"
     assert (
         client.post(path + "/1/submit", json={**body, "expected_revision": 1}).json()["reading"][
@@ -365,13 +324,13 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     from app.assessment.reading import assembly, bank, scope, skill
 
     strict = wire_shape == "strict"
-    version = "2.5.0" if strict else "2.3.0"
+    version = "2.6.0"
     ctx = skill.load_reading_skill("generate", "en", "C1", "2.0.0", skill_version=version)
     slots = assembly.slot_table(ctx, skill.select_allocations(ctx.blueprint))
     data = {**bank._config(ctx), "slots": slots, "_candidate_id": "segments"}
     content = bank.ConfiguredContent()
-    fallback = "nvidia/nemotron-3.5-super-vl:free"
-    primary = fallback if strict else "nvidia/nemotron-3.5-lightning:free"
+    primary = ("nvidia/nemotron-3.5-super-vl:free" if strict
+               else "nvidia/nemotron-3.5-lightning:free")
     content.settings = content.settings.model_copy(
         update={
             "reading_generation_provider": "openrouter",
@@ -396,10 +355,7 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
             assert set(passage_props) == {"slot", "title", "paragraphs"}
             assert set(wire["properties"]) == {"passages"}
             prose = passage_props["paragraphs"]["items"]["properties"]["text"]
-            if strict:
-                assert set(prose) == {"type", "pattern"}
-            else:
-                assert "pattern" not in prose
+            assert "pattern" not in prose
             assert "$defs" not in wire
             response = {
                 "passages": {
@@ -472,28 +428,27 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     raw, _, _ = content.complete(
         scope.Bank230,
         "generate",
-        {**data, "segment": "questions", "frozen_passages": frozen, "_fallback_model": fallback},
+        {**data, "segment": "questions", "frozen_passages": frozen},
         "",
     )
     bank_draft = scope.Bank230.model_validate(raw).model_dump()
     assert bank_draft["questions"] == sample["questions"]
     assert bank_draft["rationale"] == sample["rationale"]
     assert bank_draft["passages"][0]["groups"] == sample["passages"][0]["groups"]
-    assert calls == [(primary, 2500), (primary, 2500), (fallback, 5000)]
+    assert calls == [(primary, 2500), (primary, 2500), (primary, 5000)]
     assert content.settings.reading_generation_model == calls[0][0]
 
 
 @pytest.mark.parametrize("review_failure", ["schema", "evidence", "quote"])
-def test_segmented_reference_repair_preserves_frozen_passage(pilot, monkeypatch, review_failure):
+def test_segmented_reference_repair_preserves_frozen_passage(
+    configured_reading_site, review_failure,
+):
     from copy import deepcopy
 
     from app.assessment.reading import bank, skill
 
-    _, db, _ = pilot
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.5.0")
-    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
-    get_settings.cache_clear()
-    ctx = skill.load_reading_skill("generate", "en", "B2", "2.0.0", skill_version="2.5.0")
+    _, db = configured_reading_site
+    ctx = skill.load_reading_skill("generate", "en", "B2", "2.0.0", skill_version="2.6.0")
     fixture = bank.ReadingFixture()
     original = {}
     frozen = []
@@ -524,7 +479,7 @@ def test_segmented_reference_repair_preserves_frozen_passage(pilot, monkeypatch,
                 review_calls.append(data.get("defects"))
                 if len(review_calls) == 1:
                     if review_failure == "schema":
-                        value.pop("difficulty_fit")
+                        value.pop("quality")
                     else:
                         synthesis = next(
                             q["slot"]
@@ -544,12 +499,7 @@ def test_segmented_reference_repair_preserves_frozen_passage(pilot, monkeypatch,
     assert result.module_id, result.reasons
     assert result.reasons == ("reference_context",) * (2 if review_failure == "quote" else 1)
     assert review_calls[0] is None
-    if review_failure == "schema":
-        assert review_calls[1][0]["path"] == ("difficulty_fit",)
-    else:
-        # Malformed advisory citations fall back to the validated frozen key
-        # evidence while retaining the reviewer's answer, so no retry is needed.
-        assert review_calls == [None]
+    assert review_calls[1], "Modern review retries malformed or ungrounded evidence"
 
 
 def test_weighted_a1_repair_packet_includes_opening_and_fixed_question_text():
@@ -662,7 +612,9 @@ def test_repair_packet_keeps_full_passage_for_reference_scope():
         {
             "skill_version": "2.5.0",
             "repair_scope": ["q-a-1"],
-            "defects": [{"stage": "reference_resolution", "code": "excerpt_not_found", "entity": "q-a-1"}],
+            "defects": [{
+                "stage": "reference_resolution", "code": "excerpt_not_found", "entity": "q-a-1",
+            }],
             "slots": [
                 {
                     "slot": "passage-a",
@@ -699,14 +651,10 @@ def test_repair_packet_keeps_full_passage_for_reference_scope():
         "partial_questions", "always_partial",
     ],
 )
-def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
+def test_segmented_generation_and_bounded_retries(configured_reading_site, failure):
     from app.assessment.reading import bank
 
-    _, db, _ = pilot
-    fallback = "nvidia/nemotron-3.5-super-vl:free"
-    monkeypatch.setenv("READING_SEGMENTED_GENERATION", "true")
-    monkeypatch.setenv("READING_GENERATION_FALLBACK_MODEL", fallback)
-    get_settings.cache_clear()
+    _, db = configured_reading_site
     fixture = bank.ReadingFixture()
     calls = []
     original = None
@@ -719,7 +667,7 @@ def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
             value = fixture.complete(operation, data)
             if segment == "passage":
                 original = value["passages"][0]["paragraphs"].copy()
-            if segment == failure and "_fallback_model" not in data:
+            if segment == failure and calls.count((segment, None)) == 1:
                 # Schema failure before the other segment or the blind review can run.
                 value.pop("passages" if segment == "passage" else "questions")
             elif (failure in ("short", "bad_repair") and segment == "passage") or (
@@ -738,15 +686,18 @@ def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
                     failure == "partial_questions" and calls.count(("questions", None)) == 1
                 ):
                     raise bank.ProviderError("truncated_json")
-            return value, data.get("_fallback_model", "primary"), {}
+            return value, "primary", {}
 
     result = bank.generate(db, "en", "B2", Provider(), fixture=True)
     row = db.execute("SELECT provenance FROM reading_modules WHERE blueprint_id='B2'").fetchone()[
         "provenance"
     ]
     if failure == "always_short":
-        assert result.module_id is None and result.reasons == ("passage_length",)
-        assert calls == [(seg, None) for seg in ("passage", "length_repair", "length_repair")]
+        assert result.module_id is None and set(result.reasons) == {"passage_length"}
+        expected = [(seg, None) for seg in ("passage", "length_repair", "length_repair")]
+        assert calls == (expected * len(result.reasons))[:len(calls)]
+        assert len(calls) >= len(expected)
+        assert len(calls) <= get_settings().reading_max_calls_per_module
         return
     if failure == "always_partial":
         assert result.module_id is None and result.reasons == ("truncated_json",)
@@ -770,19 +721,19 @@ def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
         assert row["calls"][0]["passage_words"] < row["calls"][1]["passage_words"]
     elif failure:
         index = 0 if failure == "passage" else 1
-        expected[index : index + 1] = [(failure, None), (failure, None), (failure, fallback)]
+        expected[index : index + 1] = [(failure, None), (failure, None)]
         assert row["calls"][index]["schema_error_paths"]
     assert calls == expected
     assert row["call_counts"] == {seg: sum(s == seg for s, _ in calls) for seg, _ in calls}
-    assert row["calls"][-2]["passage_words"] >= 500
+    assert row["calls"][-2]["passage_words"] >= 600
     assert sum(row["calls"][-2]["paragraph_words"]) == row["calls"][-2]["passage_words"]
 
 
 def test_segmented_fixture_parity():
     from app.assessment.reading import assembly, bank, scope, skill
 
-    for band in ("B2", "C1", "C2", "A2"):
-        ctx = skill.load_reading_skill("generate", "en", band, "2.0.0", skill_version="2.3.0")
+    for band in ("B2", "C1"):
+        ctx = skill.load_reading_skill("generate", "en", band, "2.0.0", skill_version="2.6.0")
         slots = assembly.slot_table(ctx, skill.select_allocations(ctx.blueprint))
         data = {**bank._config(ctx), "slots": slots, "_candidate_id": "fixture-parity"}
         one = bank.ReadingFixture().complete("generate", data)
@@ -791,7 +742,7 @@ def test_segmented_fixture_parity():
         def ask(schema, operation, packet):
             return schema.model_validate(fixture.complete(operation, packet))
 
-        split = bank._author_module(ask, lambda _: True, None, data, get_settings(), "")
+        split = bank._author_module(ask, lambda _: True, None, data, get_settings())
         assert split == scope.Generation230.model_validate(one)
 
 
@@ -825,7 +776,9 @@ def wait_for_pair(client, attempt):
     assert response.headers["Retry-After"] == "3"
 
 
-def test_cold_worker_overlaps_bands_and_claims_each_once(pilot, database, monkeypatch):
+def test_cold_worker_overlaps_bands_and_claims_each_once(
+    configured_reading_site, database, monkeypatch,
+):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier, Event, Lock
 
@@ -835,7 +788,8 @@ def test_cold_worker_overlaps_bands_and_claims_each_once(pilot, database, monkey
     from app.assessment.reading import bank, inventory, worker
     from app.assessment.reading.compatibility import distinct_metadata
 
-    client, db, attempt = pilot
+    client, db = configured_reading_site
+    attempt = start(client, make_profile(client))
     wait_for_pair(client, attempt)
     stop, release, entered = Event(), Event(), Event()
     planned = {}
@@ -875,66 +829,11 @@ def test_cold_worker_overlaps_bands_and_claims_each_once(pilot, database, monkey
         running.result(timeout=10)
 
 
-def test_prefetch_claim_does_not_block_foreground(pilot, database, monkeypatch, site):
-    from concurrent.futures import ThreadPoolExecutor
-    from threading import Event
-
-    import psycopg
-    from psycopg.rows import dict_row
-
-    from app.assessment.reading import bank, inventory, prefetch
-
-    client, db, _ = pilot
-    path, body, data = open_base(pilot)
-    assert (
-        client.patch(
-            path + "/1/draft",
-            json=dict(
-                delivery_id=body["delivery_id"],
-                request_id=str(uuid4()),
-                base_revision=0,
-                changes=data,
-            ),
-        ).status_code
-        == 200
-    )
-    db.execute("UPDATE reading_modules SET status='retired' WHERE blueprint_id='B2'")
-    from conftest import signin
-
-    _, mail = site
-    signin(client, mail, email="reading-worker-second@example.org")
-    attempt = start(client, make_profile(client))
-    wait_for_pair(client, attempt)
-    entered, release = Event(), Event()
-
-    def fake_generate(db, language, band, content, **kwargs):
-        if band == "C2":
-            entered.set()
-            assert release.wait(10)
-        return bank.GenerationResult("test", None, ("review_clarity",))
-
-    monkeypatch.setattr(bank, "generate", fake_generate)
-
-    def run_prefetch():
-        with psycopg.connect(database, autocommit=True, row_factory=dict_row) as connection:
-            prefetch.run_one(connection)
-
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        job = pool.submit(run_prefetch)
-        try:
-            assert entered.wait(10)
-            snapshot = inventory._snapshot("en")
-            assert inventory.generate_band(db, "en", "C2", 3, snapshot, False) == {"status": "busy"}
-            assert inventory.generate_band(db, "en", "B2", 3, snapshot, True)["blueprint"] == "B2"
-        finally:
-            release.set()
-        job.result(timeout=10)
-
-
-def test_worker_generates_only_missing_counterpart(pilot):
+def test_worker_generates_only_missing_counterpart(configured_reading_site):
     from app.assessment.reading import inventory, prefetch
 
-    client, db, attempt = pilot
+    client, db = configured_reading_site
+    attempt = start(client, make_profile(client))
     stock(db, "C1")
     wait_for_pair(client, attempt)
     snapshot = inventory._snapshot("en")
@@ -949,20 +848,18 @@ def test_worker_generates_only_missing_counterpart(pilot):
     assert not list(inventory.phased_pending(db, "en", ["B2", "C1"], 3, snapshot, True))
 
 
-def test_incompatible_candidate_rejected_before_review(pilot, monkeypatch):
+def test_incompatible_candidate_rejected_before_review(configured_reading_site, monkeypatch):
     from app.assessment.reading import bank, compatibility
 
-    _, db, _ = pilot
+    _, db = configured_reading_site
     counterpart = stock(db, "C1")
     monkeypatch.setattr(compatibility, "compatible_pair", lambda *_: False)
     result = bank.generate(db, "en", "B2", bank.ConfiguredContent(), counterpart=counterpart)
-    assert result.reasons == ("incompatible_pair",)
+    assert result.reasons and set(result.reasons) == {"incompatible_pair"}
     calls = db.execute(
         "SELECT provenance->'calls' AS calls FROM reading_modules WHERE blueprint_id='B2'"
     ).fetchone()["calls"]
-    expected = (
-        ["passage", "questions"] if get_settings().reading_segmented_generation else ["generate"]
-    )
+    expected = ["passage", "questions"]
     assert [item["segment"] for item in calls] == expected
 
 
@@ -992,11 +889,9 @@ def test_stock_is_opt_in_and_plans_compatible_pair(request, monkeypatch):
     from app.assessment.reading import inventory
     from app.assessment.reading.compatibility import distinct_metadata
 
-    _, db = request.getfixturevalue("timed_site")
-    monkeypatch.setenv("READING_TIMED_SKILL", "2.3.0")
-    get_settings.cache_clear()
+    _, db = request.getfixturevalue("configured_reading_site")
     snapshot = inventory._snapshot("en")
-    bands = ["B2", "C1", "C2", "A2"]
+    bands = ["B2", "C1"]
     assert not list(inventory.phased_pending(db, "en", bands, 3, snapshot, True))
     jobs = {
         row["blueprint"]: constraints

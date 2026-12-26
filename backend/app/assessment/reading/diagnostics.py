@@ -33,11 +33,10 @@ def _defects(row: dict) -> list[dict]:
 
 
 def _categories(row: dict) -> set[str]:
-    categories = {
-        event.get("category") for event in _events(row) if event.get("category")
+    return {
+        value for entry in (*_events(row), *_defects(row))
+        if isinstance(value := entry.get("category"), str)
     }
-    categories.update(defect.get("category") for defect in _defects(row) if defect.get("category"))
-    return categories
 
 
 def _accepted(row: dict) -> bool:
@@ -75,11 +74,11 @@ def _final_categories(row: dict) -> set[str]:
         return set()
     defects = _defects(row)
     if defects:
-        return {defect.get("category") for defect in defects if defect.get("category")}
+        return {value for defect in defects if isinstance(value := defect.get("category"), str)}
     events = _events(row)
     terminal = [event for event in events if event.get("terminal")]
     chosen = terminal[-1:] if terminal else events[-1:]
-    return {event.get("category") for event in chosen if event.get("category")}
+    return {value for event in chosen if isinstance(value := event.get("category"), str)}
 
 
 def _call_counts(row: dict) -> dict[str, int]:
@@ -218,9 +217,9 @@ def summarize(rows: list[dict]) -> dict:
     )
     calls = [sum(_call_counts(row).values()) for row in accepted]
     latencies = [
-        (row.get("provenance") or {}).get("trace_time_to_complete_ms")
-        for row in accepted
-        if (row.get("provenance") or {}).get("trace_time_to_complete_ms") is not None
+        value for row in accepted
+        if isinstance(value := (row.get("provenance") or {}).get("trace_time_to_complete_ms"),
+                      int | float)
     ]
 
     generation_contract_rows = [

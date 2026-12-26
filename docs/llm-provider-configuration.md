@@ -1,6 +1,6 @@
 # Text model configuration
 
-The backend uses OpenAI-compatible Chat Completions for text requests. Set a default provider and model in the root `.env`. Reading V2 can override them for generation, independent review, and refinement. Writing, listening text, and other text features use the shared default. Listening audio has separate settings.
+The backend uses OpenAI-compatible Chat Completions for text requests. Set a default provider and model in the root `.env`. Reading v2.6.0 can override them for generation, independent review, and refinement. Writing, listening text, and other text features use the shared default. Listening audio has separate settings.
 
 ## Choose a provider
 
@@ -29,34 +29,6 @@ READING_REVIEW_CREDENTIAL_ALIAS=review
 ```
 
 A blank stage provider inherits `AI_DEFAULT_PROVIDER`, which falls back to legacy `AI_PROVIDER`. A blank stage model uses the model for its selected provider. For the shared provider, the lookup is `AI_DEFAULT_MODEL` followed by its provider default. For another provider, the lookup is its `<PROVIDER>_MODEL` or the `model` in its named entry. Set the stage’s `MODEL` explicitly when that provider has no default. Generation model overrides apply only to generation.
-
-### Reading V2 on Kilo Muse
-
-With the anonymous Kilo endpoint above, pin the model for all three reading operations. This uses the Kilo adapter and keyed strict JSON schemas. Leave the stage `THINKING` settings blank.
-
-```dotenv
-READING_GENERATION_PROVIDER=custom
-READING_GENERATION_MODEL=meta/muse-ember-1.1:free
-READING_GENERATION_REASONING_EFFORT=low
-READING_GENERATION_OUTPUT_MODE=strict_json_schema
-READING_GENERATION_TEMPERATURE=0.25
-READING_GENERATION_MAX_COMPLETION_TOKENS=12000
-READING_REVIEW_PROVIDER=custom
-READING_REVIEW_MODEL=meta/muse-ember-1.1:free
-READING_REVIEW_REASONING_EFFORT=low
-READING_REVIEW_OUTPUT_MODE=strict_json_schema
-READING_REVIEW_TEMPERATURE=0.2
-READING_REFINEMENT_PROVIDER=custom
-READING_REFINEMENT_MODEL=meta/muse-ember-1.1:free
-READING_REFINEMENT_REASONING_EFFORT=low
-READING_REFINEMENT_OUTPUT_MODE=strict_json_schema
-READING_REFINEMENT_TEMPERATURE=0.3
-READING_CALL_TIMEOUT_SECONDS=360
-READING_MAX_COMPLETION_TOKENS=50000
-READING_KILO_FALLBACK=false
-```
-
-Recreate the API after changing `.env`. Run `docker compose exec -T api python -m app.assessment.reading validate` to confirm `custom`, the pinned model and `credential_present: false` for each operation. `READING_KILO_FALLBACK` is for OpenRouter as primary; it switches to anonymous Kilo Nemotron with reasoning disabled when OpenRouter is unavailable.
 
 ### Separate providers for generation, review, and refinement
 
@@ -89,7 +61,7 @@ Use `READING_GENERATION_`, `READING_REVIEW_`, or `READING_REFINEMENT_` before ea
 | --- | --- |
 | `TEMPERATURE`, `TOP_P`, `TOP_K`, `FREQUENCY_PENALTY`, `PRESENCE_PENALTY` | Sends the configured sampling values. Blank values are omitted. |
 | `THINKING`, `REASONING_EFFORT`, `THINKING_BUDGET` | Sends a boolean, a provider-specific effort name, or a positive token budget using the selected adapter’s conventions. Blank values are omitted. |
-| `MAX_COMPLETION_TOKENS` | Defaults to `READING_MAX_COMPLETION_TOKENS`. |
+| `MAX_COMPLETION_TOKENS` | Defaults to `READING_MAX_COMPLETION_TOKENS` for review and refinement. Segmented generation uses `READING_PASSAGE_MAX_COMPLETION_TOKENS` and `READING_QUESTIONS_MAX_COMPLETION_TOKENS`. |
 | `TIMEOUT_SECONDS`, `DEADLINE_SECONDS` | Timeout defaults to `READING_CALL_TIMEOUT_SECONDS`. The deadline defaults to the effective timeout and bounds the full request. |
 | `OUTPUT_MODE` | Inherits `AI_OUTPUT_MODE` if blank. Set `auto`, `strict_json_schema`, `json_schema`, `json_object`, `function`, or `prompt_json`. |
 | `REQUEST_PARAMETERS` | Optional JSON object of extra provider fields. Stage keys override keys in `AI_REQUEST_PARAMETERS`. JSON null and blank strings omit the field. |
@@ -117,39 +89,4 @@ The shared resolver separates model defaults, endpoints, credentials, adapter se
 
 Tests mock the provider connection, including anonymous Kilo requests, per-stage overrides, all output modes, and parameter rejection without retry or fallback. Offline validation checks configuration. Provider access, quota, parameter support, and model quality still depend on the endpoint. APIs using a different protocol require a dedicated adapter.
 
-### Reading 2.3.0 with a paid compatible endpoint
-
-Use `phase-metrics` for the provider model and operation before tuning output
-caps and timeouts. Compare p50 and p95 for successful calls, inspect transport
-failures separately, and include all four operations when sizing the module
-deadline. The scoped re-review has its own cap and timeout settings. Output
-caps should accommodate observed successful completion lengths with headroom.
-
-Use a paid endpoint using the generic custom adapter:
-
-- Keep `READING_TIMED_SKILL=2.3.0`.
-- Set `READING_GENERATION_OUTPUT_MODE=json_object`,
-  `READING_REVIEW_OUTPUT_MODE=json_object`, and
-  `READING_REFINEMENT_OUTPUT_MODE=json_object` when the route supports JSON
-  Object mode. The schema is still supplied in the system prompt; `json_object`
-  only prevents malformed JSON syntax.
-- Set `READING_GENERATION_REASONING_EFFORT=none`,
-  `READING_REVIEW_REASONING_EFFORT=none`, and
-  `READING_REFINEMENT_REASONING_EFFORT=none` to stop billable reasoning tokens
-  from making each call take 40-120 seconds. On `gpt-6-luna`, `THINKING=false`
-  was accepted but did not disable reasoning; `REASONING_EFFORT=none` did.
-- Set `READING_CUSTOM_SPACING_SECONDS=0` to remove local spacing and
-  `READING_CUSTOM_RETRY_BASE_SECONDS=2` to start exponential retries at about
-  two seconds. Provider Retry-After headers continue to apply. The generic
-  custom adapter controls these overrides; Kilo and built-in adapters keep
-  their existing defaults.
-- Keep quality-rejection retries responsive with
-  `READING_REJECTION_BACKOFF_SECONDS=2` and size the worker deadlines below
-  `READING_DIAGNOSTIC_WAIT_SECONDS` so a stuck provider fails visibly instead
-  of silently consuming the whole wait budget.
-
-The [GapGPT model list](https://aigap.app/platform-v2/pricing) lists
-`gpt-6-luna`. An isolated run received HTTP 404 when requesting `gpt-luna-6`.
-On the GapGPT route, both `response_format: {"type":"json_object"}` and
-`reasoning_effort: "none"` were verified to be accepted and to eliminate
-reasoning tokens.
+See the [reading operations guide](reading/README.md) for v2.6.0 budgets, recovery and replay.

@@ -340,6 +340,7 @@ def complete(
     adapt_schema=None,
     max_bytes=MAX_RESPONSE_BYTES,
     reading_metadata=False,
+    exchange=None,
 ):
     started = monotonic()
     metadata.update(config.metadata(), request_attempted=False, http_attempts=0)
@@ -414,7 +415,9 @@ def complete(
         with llm_log.exchange(operation, config.provider, body, config.credential,
                               config.timeout_seconds, config.deadline_seconds) as log:
             try:
-                status, raw = asyncio.run(_exchange(config, body, metadata, max_bytes, deadline))
+                status, raw = asyncio.run(
+                    (exchange or _exchange)(config, body, metadata, max_bytes, deadline)
+                )
                 log.update(raw=raw, http_status=status)
                 if (
                     status == 200
