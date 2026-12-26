@@ -1,0 +1,114 @@
+{
+  "passages": [
+    {
+      "slot": "passage-a",
+      "title": "Laundry Room Rules",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "The laundry room in Building C is open from 7:00 to 22:00 every day. Please clean the dryer after each use. Put your clothes in the basket, not on the floor."
+        },
+        {
+          "ref": "b",
+          "text": "The washing machines take tokens only. Buy tokens at the front desk for two euros each. Do not leave clothes in a machine for more than one hour after the cycle ends."
+        },
+        {
+          "ref": "c",
+          "text": "The room has one iron and one ironing board. Return the iron to the shelf when you finish. If something breaks, tell the caretaker, Mr. Silva, in flat 4B. He repairs things on Tuesdays and Fridays."
+        }
+      ],
+      "heading_groups": []
+    },
+    {
+      "slot": "passage-b",
+      "title": "The Bakery on Mill Street",
+      "paragraphs": [
+        {
+          "ref": "B1",
+          "text": "For thirty years, the bakery on Mill Street opened at six every morning. Old Mr. Hale baked the bread himself, and the whole street smelled of it. Last spring he retired, and his daughter Nora took over the shop."
+        },
+        {
+          "ref": "B2",
+          "text": "Nora changed many things. She painted the shop yellow, put the cakes in the window and started selling coffee. Some neighbours were unhappy. \"It is not the same,\" said Mrs. Pike. But the bread is still good, and now there is a place to sit."
+        },
+        {
+          "ref": "B3",
+          "text": "On Saturdays, Nora plays music and children come for free cookies. The street feels busier now. Mr. Hale himself comes on Fridays for a coffee and a chat. \"She kept the ovens,\" he says, \"and that is what matters.\""
+        }
+      ],
+      "heading_groups": [
+        {
+          "ref": "headings-b",
+          "reuse": true,
+          "headings": [
+            {
+              "ref": "H1",
+              "text": "A new owner"
+            },
+            {
+              "ref": "H2",
+              "text": "Changes inside the shop"
+            },
+            {
+              "ref": "H3",
+              "text": "The street reacts"
+            },
+            {
+              "ref": "H4",
+              "text": "Weekend visitors"
+            },
+            {
+              "ref": "H5",
+              "text": "Old habits remain"
+            },
+            {
+              "ref": "H6",
+              "text": "The smell of bread"
+            },
+            {
+              "ref": "H7",
+              "text": "A place to sit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slot": "q-a-1",
+      "prompt": "What is the main purpose of this notice?",
+      "justification": "",
+      "family": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "ref": "a",
+          "text": "to explain the rules for using the laundry room"
+        },
+        {
+          "ref": "b",
+          "text": "to sell washing tokens to residents"
+        },
+        {
+          "ref": "c",
+          "text": "to introduce the caretaker's repair service"
+        },
+        {
+          "ref": "d",
+          "text": "to complain about dirty floors"
+        }
+      ],
+      "answer": "a",
+      "evidence": {
+        "kind": "text",
+        "anchors": [
+          {
+            "paragraph": "a",
+            "text": "Please clean the dryer after each use. Put your clothes in the basket, not on the floor."
+          }
+        ]
+      }
+    }
+  ],
+  "rationale": "placeholder"
+}

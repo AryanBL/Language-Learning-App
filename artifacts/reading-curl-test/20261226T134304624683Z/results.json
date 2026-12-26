@@ -1,0 +1,25 @@
+[
+  {
+    "operation": "preflight",
+    "model": "prime-intellect/intellect-4:free",
+    "route": "primeintellect/mxfp8",
+    "free_requests_remaining": 50,
+    "zero_price_verified": true
+  },
+  {
+    "operation": "01-generation",
+    "http_status": 200,
+    "curl_exit": 0,
+    "latency_seconds": 45.394,
+    "model": "prime-intellect/intellect-4:free",
+    "upstream": "PrimeIntellect",
+    "finish_reason": "stop",
+    "prompt_tokens": 3491,
+    "completion_tokens": 6390,
+    "reasoning_tokens": 5742,
+    "total_tokens": 9881,
+    "cost": 0,
+    "json_valid": true,
+    "schema_valid": true
+  }
+]

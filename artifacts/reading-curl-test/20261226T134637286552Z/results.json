@@ -1,0 +1,15 @@
+[
+  {
+    "operation": "preflight",
+    "model": "z-ai/glm-5.3:free",
+    "route": "decart/fp4",
+    "free_requests_remaining": 49,
+    "zero_price_verified": true
+  },
+  {
+    "operation": "01-generation",
+    "http_status": 429,
+    "curl_exit": 0,
+    "latency_seconds": 1.052
+  }
+]
