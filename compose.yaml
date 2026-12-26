@@ -20,14 +20,17 @@ services:
       - "127.0.0.1:8025:8025"
   reading-worker:
     # Opt in with `--profile reading-bank`; default compose startup must not
-    # generate or review diagnostic content.
+    # generate or review diagnostic content. Start manually with:
+    # docker compose --profile reading-bank up -d reading-worker
     profiles: ["reading-bank"]
+    build: ./backend
     image: language-learning-app-api:local
     env_file: .env
     volumes:
       - diagnostic_logs:/srv/logs
     environment:
       DATABASE_URL: postgresql://language:language_dev_only@db:5432/language
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
       RUN_LIVE_AI_TESTS: ${RUN_LIVE_AI_TESTS:-0}
       READING_WORKER_LANGUAGE: ${READING_WORKER_LANGUAGE:-en}
       READING_WAITING_ONLY: ${READING_WAITING_ONLY:-1}
@@ -35,8 +38,12 @@ services:
       READING_GENERATION_CONCURRENCY: ${READING_GENERATION_CONCURRENCY:-2}
       READING_STOCK_PER_BAND: ${READING_STOCK_PER_BAND:-3}
     depends_on:
+      db:
+        condition: service_healthy
       api:
         condition: service_healthy
+      frontend:
+        condition: service_started
     # Active calls finish within the module deadline on shutdown.
     stop_grace_period: ${READING_MODULE_DEADLINE_SECONDS:-900}s
     command: ["python", "-m", "app.assessment.reading", "worker"]
