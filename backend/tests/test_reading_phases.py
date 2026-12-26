@@ -462,6 +462,13 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     monkeypatch.setattr(bank.transport, "complete", transport)
     raw, _, _ = content.complete(scope.Passage230, "generate", {**data, "segment": "passage"}, "")
     frozen = scope.Passage230.model_validate(raw).model_dump()["passages"]
+    repair, _, _ = content.complete(
+        scope.Passage230, "generate", {
+            **data, "segment": "length_repair", "previous_passages": frozen,
+            "passage_word_counts": bank._passage_metrics(frozen),
+        }, "",
+    )
+    assert scope.Passage230.model_validate(repair).model_dump()["passages"] == frozen
     raw, _, _ = content.complete(
         scope.Bank230,
         "generate",
@@ -472,7 +479,7 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     assert bank_draft["questions"] == sample["questions"]
     assert bank_draft["rationale"] == sample["rationale"]
     assert bank_draft["passages"][0]["groups"] == sample["passages"][0]["groups"]
-    assert calls == [(primary, 2500), (fallback, 5000)]
+    assert calls == [(primary, 2500), (primary, 2500), (fallback, 5000)]
     assert content.settings.reading_generation_model == calls[0][0]
 
 
@@ -687,7 +694,10 @@ def test_repair_packet_keeps_full_passage_for_reference_scope():
 
 
 @pytest.mark.parametrize(
-    "failure", [None, "passage", "questions", "short", "bad_repair", "always_short"]
+    "failure", [
+        None, "passage", "questions", "short", "bad_repair", "always_short",
+        "partial_questions", "always_partial",
+    ],
 )
 def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
     from app.assessment.reading import bank
@@ -724,6 +734,10 @@ def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
                     value["passages"][0]["extra"] = "filtered by the schema"
             if segment == "questions":
                 assert data["frozen_passages"][0]["paragraphs"] == original
+                if failure == "always_partial" or (
+                    failure == "partial_questions" and calls.count(("questions", None)) == 1
+                ):
+                    raise bank.ProviderError("truncated_json")
             return value, data.get("_fallback_model", "primary"), {}
 
     result = bank.generate(db, "en", "B2", Provider(), fixture=True)
@@ -734,9 +748,19 @@ def test_segmented_generation_and_fallback(pilot, monkeypatch, failure):
         assert result.module_id is None and result.reasons == ("passage_length",)
         assert calls == [(seg, None) for seg in ("passage", "length_repair", "length_repair")]
         return
+    if failure == "always_partial":
+        assert result.module_id is None and result.reasons == ("truncated_json",)
+        assert calls == [(seg, None) for seg in ("passage", "questions", "questions")]
+        assert row["passage_verdicts"][0]["outcome"] == "frozen"
+        assert row["trace_usage"]["validation_failures"] == 0
+        return
     assert result.module_id, result.reasons
     expected = [(seg, None) for seg in ("passage", "questions", "review")]
-    if failure == "bad_repair":
+    if failure == "partial_questions":
+        expected.insert(1, ("questions", None))
+        assert row["calls"][1]["outcome"] == "truncated_json"
+        assert row["calls"][1]["category"] == "execution"
+    elif failure == "bad_repair":
         expected[1:1] = [("length_repair", None), ("length_repair", None)]
         assert row["last_rejection"] == "schema_validation"
         assert row["calls"][1]["schema_error_paths"]

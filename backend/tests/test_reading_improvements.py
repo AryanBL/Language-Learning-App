@@ -775,6 +775,7 @@ def test_passage_all_permitted_counts_accepted():
     class FakePara:
         def __init__(self, ref):
             self.ref = ref
+            self.text = f"Sample paragraph {ref}."
     class FakePassage:
         def __init__(self, refs, slot):
             self.slot = slot
@@ -804,6 +805,7 @@ def test_passage_count_outside_blueprint_rejected():
     class FakePara:
         def __init__(self, ref):
             self.ref = ref
+            self.text = f"Sample paragraph {ref}."
 
     class FakePassage:
         def __init__(self, refs, slot):
@@ -847,6 +849,7 @@ def test_passage_duplicate_paragraph_identifiers_rejected():
     class FakePara:
         def __init__(self, ref):
             self.ref = ref
+            self.text = f"Sample paragraph {ref}."
 
     class FakePassage:
         def __init__(self, refs, slot):
@@ -877,6 +880,7 @@ def test_passage_contiguous_identifier_assumptions():
     class FakePara:
         def __init__(self, ref):
             self.ref = ref
+            self.text = f"Sample paragraph {ref}."
 
     class FakePassage:
         def __init__(self, refs, slot):
@@ -1501,13 +1505,207 @@ def test_segmented_generation_restores_review_input(recovery_database, monkeypat
         assert provider.calls[-1] == original
 
 
-def test_recovery_permanent_provider_failure_is_terminal(recovery_database):
+def test_recovery_configuration_failure_defers_pending_candidate(recovery_database):
     with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
         pending, _ = _pending(db)
         reviewer = FailingReviewer("configuration")
         assert bank.resume_review(db, pending["id"], reviewer).reasons == ("configuration",)
         row = _reading_rows(db)[-1]
-        assert row["status"] == "rejected"
-        assert row["provenance"]["recovery"]["outcome"] == "recovery_permanent_failure"
+        assert row["status"] == "validating"
+        assert row["candidate"] == pending["candidate"]
+        assert row["provenance"]["outcome"] == "review_pending"
+        assert row["provenance"]["recovery"]["last_failure_category"] == "execution"
         assert not inventory.pending_review_modules(db, "en")
         assert reviewer.calls == 1
+
+
+@pytest.mark.parametrize("interrupt", ["before_request", "during_request", "before_persist"])
+def test_resume_interrupted_refinement_preserves_repair_scope(
+    recovery_database, monkeypatch, interrupt,
+):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, provider = _pending(db)
+
+        class Refiner:
+            def __init__(self):
+                self.calls = []
+                self.slot = None
+
+            def complete(self, schema, operation, data, system):
+                self.calls.append(operation)
+                if operation == "refine" and interrupt == "during_request" and self.calls.count(
+                    "refine"
+                ) == 1:
+                    raise RuntimeError("interrupted")
+                raw, model, usage = provider.complete(schema, operation, data, system)
+                if self.calls == ["review"]:
+                    self.slot = next(
+                        unit["slot"] for unit in data["public"]["questions"]
+                        if unit["family"] == "MULTIPLE_CHOICE"
+                    )
+                    raw["findings"].append({
+                        "dimension": "clarity", "severity": "major",
+                        "affected": [self.slot], "reason": "The context is unclear.",
+                    })
+                if operation == "refine":
+                    assert data["repair_scope"] == [self.slot]
+                    raw["questions"][0]["prompt"] += " Consider the context."
+                return raw, model, usage
+
+        def interrupted(*args, **kwargs):
+            raise RuntimeError("interrupted")
+
+        refiner = Refiner()
+        with monkeypatch.context() as first:
+            if interrupt == "before_request":
+                first.setattr(scoped, "packet", interrupted)
+            elif interrupt == "before_persist":
+                first.setattr(bank, "_freeze_review_input", interrupted)
+            with pytest.raises(RuntimeError, match="interrupted"):
+                bank.resume_review(db, pending["id"], refiner)
+        row = _reading_rows(db)[-1]
+        assert row["candidate"] == pending["candidate"]
+        recovery = row["provenance"]["recovery"]
+        assert recovery["repair"]["scope"] == [refiner.slot]
+        assert recovery.get("refinements", 0) == int(interrupt != "before_request")
+        assert refiner.calls.count("review") == 1
+
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as restarted:
+        result = bank.resume_review(restarted, pending["id"], refiner)
+        assert not result.reasons
+        assert refiner.calls[-2:] == ["refine", "review"]
+        row = _reading_rows(restarted)[-1]
+        assert row["status"] == "accepted"
+        assert row["public_module"]["passages"] == pending["candidate"]["public"]["passages"]
+        before = pending["candidate"]["public"]["scoring_units"]
+        after = row["public_module"]["scoring_units"]
+        assert sum(a != b for a, b in zip(before, after, strict=True)) == 1
+        assert row["provenance"]["recovery"]["refinement_state"] == "persisted"
+        assert row["provenance"]["recovery"]["refinements"] == (
+            1 if interrupt == "before_request" else 2
+        )
+
+
+def test_recovery_accounts_for_multiple_http_attempts(recovery_database, monkeypatch):
+    class TwoAttempts:
+        max_http_attempts_per_operation = 2
+        calls = 0
+
+        def complete(self, *args):
+            self.calls += 1
+            raise bank.ProviderError("timeout", metadata={
+                "request_attempted": True, "http_attempts": 2,
+            })
+
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        original = pending["provenance"]
+        cap = original["request_budget_used"] + 3
+        monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", str(cap))
+        get_settings.cache_clear()
+        provider = TwoAttempts()
+        bank.resume_review(db, pending["id"], provider)
+        result = _reading_rows(db)[-1]["provenance"]
+        assert result["content_operations"] == original["content_operations"] + 1
+        assert result["request_budget_used"] == cap - 1
+        assert result["calls"][-1]["http_attempts"] == 2
+        assert result["outcome"] == "recovery_exhausted"
+        assert provider.calls == 1
+
+
+def test_recovery_deadline_expires_before_dispatch(recovery_database, monkeypatch):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        reviewer = FailingReviewer()
+        times = iter((0.0, 1000.0, 1001.0))
+        monkeypatch.setattr(bank, "monotonic", lambda: next(times))
+        result = bank.resume_review(db, pending["id"], reviewer)
+        assert result.reasons == ("module_deadline",)
+        assert reviewer.calls == 0
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "validating"
+        assert row["provenance"]["request_budget_used"] == pending["provenance"][
+            "request_budget_used"
+        ]
+
+
+def test_semantic_review_recovery_cannot_bypass_enabled_checker(recovery_database):
+    from app.assessment.reading.duplicates import SemanticResult
+
+    class Semantic:
+        calls = 0
+
+        def compare(self, module, originals):
+            self.calls += 1
+            return SemanticResult(duplicate=False, clusters=("fixture-cluster",))
+
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        provider = RecoveryFixture()
+        semantic = Semantic()
+        result = bank.generate(db, "en", "B2", provider, fixture=True, semantic=semantic)
+        assert "review_pending" in result.reasons
+        pending = _reading_rows(db)[-1]
+        provider.pending = False
+        result = bank.resume_review(db, pending["id"], provider)
+        assert result.reasons == ("semantic_provider_unavailable",)
+        assert _reading_rows(db)[-1]["candidate"] == pending["candidate"]
+        db.execute(
+            "UPDATE reading_modules SET provenance = provenance #- '{recovery,next_eligible_at}' "
+            "WHERE id=%s", (pending["id"],),
+        )
+        result = bank.resume_review(db, pending["id"], provider, semantic=semantic)
+        assert not result.reasons and semantic.calls == 1
+        row = _reading_rows(db)[-1]
+        assert row["semantic_clusters"] == ["fixture-cluster"]
+        assert row["duplicate_checks"]["semantic_status"] == "executed"
+
+
+def test_interrupted_refinement_with_exhausted_budget_is_not_reviewed_again(recovery_database):
+    from psycopg.types.json import Jsonb
+
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        pending, _ = _pending(db)
+        provenance = pending["provenance"]
+        question = provenance["review_input"]["slots"][0]["questions"][0]["slot"]
+        provenance["recovery"].update(
+            refinements=for_skill("2.6.0").max_refinements,
+            unresolved_educational_defect="review_clarity",
+            repair={"state": "requested", "code": "review_clarity", "scope": [question]},
+        )
+        with db.transaction():
+            db.execute(
+                "UPDATE reading_modules SET provenance=%s WHERE id=%s",
+                (Jsonb(provenance), pending["id"]),
+            )
+        reviewer = FailingReviewer()
+        assert bank.resume_review(db, pending["id"], reviewer).reasons == ("review_clarity",)
+        assert reviewer.calls == 0
+        row = _reading_rows(db)[-1]
+        assert row["status"] == "rejected"
+        assert row["provenance"]["recovery"]["refinement_state"] == "budget_exhausted"
+
+
+def test_worker_health_queries_run_in_read_only_transaction(recovery_database):
+    from app.assessment.reading.worker import health
+
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        _pending(db)
+        with db.transaction():
+            db.execute("SET TRANSACTION READ ONLY")
+            report = health(db, get_settings())
+        assert report["pending_candidates"] == 1
+        assert report["inventory"]
+        assert report["last_acceptance"] is None
+
+
+def test_generation_deadline_before_first_dispatch_is_recorded(recovery_database, monkeypatch):
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        provider = RecoveryFixture()
+        starts = iter([0.0, 0.0])
+        monkeypatch.setattr(bank, "monotonic", lambda: next(starts, 1000.0))
+        result = bank.generate(db, "en", "B2", provider, fixture=True)
+        assert not result.module_id and result.reasons == ("module_deadline",)
+        assert not provider.calls
+        row = _reading_rows(db)[-1]
+        assert row["provenance"]["request_budget_used"] == 0
+        assert row["provenance"]["defects"][0]["category"] == "execution"

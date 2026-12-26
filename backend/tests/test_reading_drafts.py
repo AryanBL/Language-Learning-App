@@ -343,8 +343,8 @@ def test_shared_pool_circuit_and_recovery(database):
         second = reliability.acquire(db, "free", 0, monotonic() + 60)
         third = reliability.acquire(db, "free", 0, monotonic() + 60)
         error = bank.ProviderError("rate_limit", metadata={"retry_after": "75"})
-        reliability.report(db, "free", 0, second, error)
-        reliability.report(db, "free", 0, third, error)
+        reliability.report(db, "free", 0, second, error, cooldown=120)
+        reliability.report(db, "free", 0, third, error, cooldown=120)
         reliability.report(db, "free", 0, first)
         with pytest.raises(bank.ProviderError, match="circuit_open") as exc:
             reliability.acquire(db, "free", 0, monotonic() + 100)

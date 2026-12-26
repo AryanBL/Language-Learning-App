@@ -67,6 +67,72 @@ COUNT_PREFIX = re.compile(
 )
 
 
+# Restrict automatic stripping to recognizable countable entities. Quantities
+# with units, qualifiers, modifiers or compound numbers stay with the author.
+_COUNT_NOUNS = (
+    "researchers|participants|people|students|teachers|workers|volunteers|"
+    "residents|visitors|children|adults|patients|members|teams|groups|"
+    "schools|buildings|books|trees|samples|sites|species|trials|experiments"
+)
+_COUNT_EXTRACT = re.compile(rf"([0-9]+) ({_COUNT_NOUNS})")
+_COUNT_QUALIFIER = (
+    r"about|around|approximately|roughly|nearly|over|under|at least|at most|"
+    r"up to|more than|less than|as many as|fewer than|between|from|to|minus|or"
+)
+
+
+def _grounded_count(evidence: str, phrase: str) -> bool:
+    exact = re.escape(phrase)
+    return bool(re.search(rf"(?<![\w.,+/−–—-]){exact}(?![\w/−–—-])", evidence)) and not (
+        re.search(rf"\b(?:{_COUNT_QUALIFIER}) {exact}\b", evidence, re.IGNORECASE)
+        or re.search(rf"\b{exact} (?:or (?:more|fewer|less)|and a half)\b", evidence)
+    )
+
+
+def normalize_count_variants(candidate: Candidate, record: list[dict]) -> Candidate:
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
+    keys = []
+    for key in candidate.private_answers:
+        unit = units.get(key.unit_id)
+        variants = key.answer
+        rules = key.normalization
+        keys.append(key)
+        if (
+            not isinstance(unit, ShortAnswer) or rules is None
+            or not isinstance(variants, list) or not 1 <= len(variants) < 8
+            or unit.response.max_words < 1
+        ):
+            continue
+        prompt = normal(unit.prompt)
+        question = COUNT_QUESTION.match(prompt)
+        match = _COUNT_EXTRACT.fullmatch(variants[0])
+        if not question or not match or not prompt.endswith("?"):
+            continue
+        count, noun = match.groups()
+        subject = prompt[question.end():].split()
+        if (
+            len(subject) < 2 or subject[0] != noun or subject[1] in {"and", "or"}
+            or re.search(
+                r"\b(units?|exact format|digits?|spell|words only|include|with|per)\b", prompt,
+            )
+            or count in variants or any(value != variants[0] for value in variants)
+            or contains_extract(normalization(unit.prompt, rules), count)
+            or not any(
+                _grounded_count(normalization(span.text, rules), variants[0])
+                for span in key.evidence.anchors
+            )
+        ):
+            continue
+        keys[-1] = key.model_copy(update={"answer": [*variants, count]})
+        record.append({
+            "rule": "count_variant", "field": "private_answers.answer",
+            "question": key.unit_id, "transformed": True, "validation_passed": None,
+        })
+    return candidate.model_copy(update={"private_answers": keys}) if keys != (
+        candidate.private_answers
+    ) else candidate
+
+
 def distinct(values):
     values = list(values)
     return len(values) == len(set(values))

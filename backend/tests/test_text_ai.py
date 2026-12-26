@@ -783,51 +783,27 @@ def test_fixture_and_cli_output(monkeypatch, capsys):
     assert not inspect_operations(mixed)[1]
 
 
-@pytest.mark.parametrize("headers,primary_attempts", [({}, 2), ({"Retry-After": "86400"}, 1)])
-def test_openrouter_outage_falls_back_to_anonymous_kilo(
-    database, http_mock, monkeypatch, headers, primary_attempts
-):
+def test_openrouter_outage_does_not_change_configured_provider(database, http_mock, monkeypatch):
     migrate(database)
     primary = settings(
         ai_default_provider="openrouter",
         ai_default_model="meta/muse-ember-1.1:free",
         openrouter_api_key="secret-openrouter-key",
-        custom_api_key="other-credential",
         reading_kilo_fallback=True,
         reading_free_spacing_seconds=0,
-        reading_max_calls_per_module=2,
-        reading_max_http_attempts=4,
+        reading_module_deadline_seconds=30,
     )
     monkeypatch.setattr(bank, "get_settings", lambda: primary)
-    monkeypatch.setattr(bank, "sleep", lambda delay: None)
-    monkeypatch.setattr(bank.reliability, "acquire", lambda *args: None)
-    fake = FakeProvider()
-    routes = []
 
     def exchange(req):
-        routes.append(req.url.host)
-        if req.url.host == "openrouter.ai":
-            return httpx.Response(429, headers=headers, json={"error": {"code": 429}})
-        assert req.url.host == "api.kilo.ai"
-        assert "authorization" not in req.headers
-        body = json.loads(req.content)
-        assert body["model"] == "nvidia/nemotron-3.5-super-vl:free"
-        assert body["reasoning"] == {"effort": "none"}
-        system, user = body["messages"]
-        data = json.loads(user["content"])
-        op = data.pop("operation")
-        raw, _, _ = fake.complete(None, op, data, system["content"])
-        for field in ("questions", "passages", "units"):
-            if field in raw:
-                ref = "question" if field == "units" else "slot"
-                raw[field] = {item[ref]: item for item in raw[field]}
-        return httpx.Response(200, json=reply(body["model"], text=json.dumps(raw)))
+        assert req.url.host == "openrouter.ai"
+        return httpx.Response(429, headers={"Retry-After": "86400"}, json={})
 
-    http_mock(exchange)
+    mock = http_mock(exchange)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
         result = bank.generate(db, "en", "B2", bank.ConfiguredContent())
-        assert result.module_id, result.reasons
-    assert routes == ["openrouter.ai"] * primary_attempts + ["api.kilo.ai"] * 2
+        assert not result.module_id and result.reasons == ("rate_limit",)
+    mock.assert_called_once()
 
 
 @pytest.mark.parametrize("band", ["C2", "A1", "A2"])
@@ -964,6 +940,17 @@ def test_timed_reading_wire_roundtrip(
             for passage in value.get("passages", {}).values():
                 if passage["groups"]:
                     passage["groups"] = {g["ref"]: g for g in passage["groups"]}
+        def omit_empty_sentence_ids(node):
+            if isinstance(node, dict):
+                if node.get("sentence_ids") == []:
+                    del node["sentence_ids"]
+                for child in node.values():
+                    omit_empty_sentence_ids(child)
+            elif isinstance(node, list):
+                for child in node:
+                    omit_empty_sentence_ids(child)
+
+        omit_empty_sentence_ids(value)
         validate(value, schema)
         return httpx.Response(200, json=reply(body["model"], text=json.dumps(value)))
 
@@ -1135,3 +1122,125 @@ def test_reading_report_preserves_only_url_citations(http_mock, stream):
     metadata = {}
     assert transport.complete(Example, "report", {}, "skill", config, metadata)[0]["answer"] == "ok"
     assert metadata["citations"] == [url]
+
+
+@pytest.mark.parametrize(
+    ("status", "text", "finish", "details", "expected"),
+    [
+        (200, None, "length", {"reasoning_tokens": 3000}, "reasoning_only_truncated"),
+        (200, '{"answer":', "length", {"content_tokens": 3000}, "truncated_json"),
+        (200, '{"answer":"ok"}', "length", {}, "content_truncated"),
+        (200, None, "length", {}, "truncated"),
+        (200, " ", "stop", {}, "empty_response"),
+        (200, '{"answer":', "stop", {}, "invalid_json"),
+        (400, None, None, {}, "context_window_exhausted"),
+        (402, None, None, {}, "payment_required"),
+        (503, None, None, {}, "provider_error"),
+    ],
+)
+def test_reading_response_failure_attribution(http_mock, status, text, finish, details, expected):
+    config = resolve_reading(settings(
+        custom_base_url="https://api.kilo.ai/api/gateway",
+        reading_generation_provider="custom", reading_generation_model="kilo-auto/free",
+        reading_generation_thinking=False, reading_generation_max_completion_tokens=3000,
+    ), "generate")
+    actual = "fixture/actual-model"
+    payload = reply(
+        actual, text=text, finish=finish,
+        usage={"completion_tokens": 3000, "completion_tokens_details": details},
+    ) if status == 200 else {
+        "error": {"code": "context_length_exceeded" if status == 400 else status}
+    }
+    mock = http_mock(lambda _: httpx.Response(status, json=payload))
+    metadata = {}
+    with pytest.raises(ProviderError, match=f"^{expected}$"):
+        transport.complete(Example, "generate", {}, "fixture", config, metadata,
+                           reading_metadata=True)
+    mock.assert_called_once()
+    assert metadata["requested_model"] == "kilo-auto/free"
+    assert metadata["operation"] == "generate" and metadata["http_attempts"] == 1
+    assert metadata["max_completion_tokens"] == 3000
+    assert metadata["routed_reasoning_control"] == "unverified"
+    assert metadata["wire_reasoning"] == {"reasoning": {"effort": "none"}}
+    if status == 200:
+        assert metadata["actual_model"] == actual
+        assert metadata["finish_reason"] == finish
+        assert metadata["usage"]["completion_tokens"] == 3000
+        assert metadata["usage"].get("content_tokens") == details.get("content_tokens")
+    if expected == "reasoning_only_truncated":
+        assert metadata["reasoning_control"] == "reasoning_observed_despite_disable"
+
+
+def test_reading_persistent_circuit_suppresses_requests(database, http_mock, monkeypatch):
+    from time import monotonic
+
+    from app.assessment.reading import reliability
+
+    migrate(database)
+    s = settings(reading_provider_failure_threshold=1, reading_provider_cooldown_seconds=8)
+    monkeypatch.setattr(bank, "get_settings", lambda: s)
+    outcome = {"status": 402, "payload": {}}
+
+    def exchange(_):
+        return httpx.Response(outcome["status"], json=outcome["payload"])
+
+    mock = http_mock(exchange)
+
+    def invoke(db, expected, model=None):
+        provider = bank.ConfiguredContent()
+        if model:
+            provider.settings = s.model_copy(update={"reading_generation_model": model})
+        provider.db, provider.deadline = db, monotonic() + 10
+        if expected is None:
+            return provider.complete(Example, "generate", {}, "fixture")
+        with pytest.raises(ProviderError, match=f"^{expected}$"):
+            provider.complete(Example, "generate", {}, "fixture")
+        return provider.metadata
+
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as first:
+        config = resolve_reading(s, "generate")
+        with reliability.route_claim(first, config):
+            with psycopg.connect(database, autocommit=True, row_factory=dict_row) as worker:
+                invoke(worker, "route_busy")
+        assert mock.call_count == 0
+        invoke(first, "payment_required")
+        outcome.update(status=200, payload=reply("fixture/fallback-free"))
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as restarted:
+        blocked = invoke(restarted, "circuit_open")
+        assert 800 < blocked["retry_after"] <= 900
+        assert blocked["circuit_reason"] == "payment_required"
+        assert mock.call_count == 1
+        invoke(restarted, None, "unrelated-model")
+        restarted.execute("UPDATE reading_provider_cooldowns SET available_at=now()")
+        invoke(restarted, None)
+        assert restarted.execute(
+            "SELECT max(failures) AS failures FROM reading_provider_cooldowns"
+        ).fetchone()["failures"] == 0
+    assert mock.call_count == 3
+
+
+def test_reading_full_review_scoped_review_and_refine_budgets(monkeypatch):
+    s = settings(
+        reading_generation_max_completion_tokens=3200,
+        reading_review_max_completion_tokens=4200,
+        reading_scoped_review_max_completion_tokens=5200,
+        reading_refinement_max_completion_tokens=6200,
+    )
+    monkeypatch.setattr(bank, "get_settings", lambda: s)
+    observed = []
+
+    def complete(schema, operation, packet, system, config, metadata, **kwargs):
+        observed.append((operation, config.max_completion_tokens))
+        return {}, config.model, {}
+
+    monkeypatch.setattr(bank.transport, "complete", complete)
+    content = bank.ConfiguredContent()
+    for operation, packet in [
+        ("generate", {}), ("review", {}),
+        ("review", {"skill_version": "2.6.0", "solve_scope": ["q-a-1"]}),
+        ("refine", {}),
+    ]:
+        content.complete(Example, operation, packet, "fixture")
+    assert observed == [
+        ("generate", 3200), ("review", 4200), ("review", 5200), ("refine", 6200),
+    ]

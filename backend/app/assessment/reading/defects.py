@@ -29,6 +29,9 @@ class Severity(StrEnum):
 EXECUTION_CODES = frozenset({
     "timeout", "rate_limit", "connection", "provider_error", "circuit_open",
     "module_deadline", "quota_exhausted", "promotion_quota_exhausted",
+    "payment_required", "invalid_credentials", "configuration", "unsupported_model",
+    "unsupported_parameters", "route_busy", "reasoning_only_truncated", "content_truncated",
+    "truncated_json", "empty_response", "truncated", "context_window_exhausted",
 })
 CONTRACT_CODES = frozenset({
     "invalid_json", "schema_validation", "canonical_schema", "contract_version",

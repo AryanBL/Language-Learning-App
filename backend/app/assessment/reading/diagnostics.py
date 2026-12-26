@@ -103,6 +103,21 @@ def summarize(rows: list[dict]) -> dict:
     events = [event for row in rows for event in _events(row)]
     outcomes = Counter(_outcome(row) for row in rows)
 
+    normalization_rules: Counter[str] = Counter()
+    validated_normalization_rules: Counter[str] = Counter()
+    for row in rows:
+        provenance = row.get("provenance") or {}
+        records = [
+            *provenance.get("normalizations", []),
+            *(record for call in provenance.get("calls", [])
+              for record in call.get("normalizations", [])),
+        ]
+        for record in records:
+            if isinstance(record, dict) and isinstance(record.get("rule"), str):
+                normalization_rules[record["rule"]] += 1
+                if record.get("validation_passed"):
+                    validated_normalization_rules[record["rule"]] += 1
+
     def rate(part: int, whole: int) -> float | None:
         return round(part / whole, 4) if whole else None
 
@@ -264,6 +279,11 @@ def summarize(rows: list[dict]) -> dict:
         "educational_repair_success": len(educational_resolved),
         "educational_repair_success_rate": rate(
             len(educational_resolved), len(educational_incidence)
+        ),
+        "deterministic_normalizations": dict(normalization_rules),
+        "validated_normalizations": dict(validated_normalization_rules),
+        "review_recovery_claims": sum(
+            meta.get("claims", meta.get("attempts", 0)) for meta in recovery
         ),
         "review_pending": len(pending),
         "review_pending_rate": rate(len(pending), total),

@@ -79,6 +79,7 @@ def main():
     stock = commands.add_parser("generate", help="Generate and independently review one module")
     stock.add_argument("language", choices=("en",))
     stock.add_argument("blueprint", choices=("screening", *BANDS))
+    commands.add_parser("worker-health", help="Read worker inventory, activity and cooldowns")
     commands.add_parser("phase-metrics", help="Pilot operation, placement and reservation metrics")
     commands.add_parser("metrics", help="Aggregate real generation traces by route and band")
     commands.add_parser("diagnostics", help="Aggregate acceptance, failure categories and recovery")
@@ -147,6 +148,15 @@ def main():
         from .worker import serve
 
         serve(settings)
+        return 0
+    if args.command == "worker-health":
+        from .worker import health
+
+        with psycopg.connect(settings.dsn, autocommit=True, row_factory=dict_row,
+                             connect_timeout=3) as db, db.transaction():
+            db.execute("SET TRANSACTION READ ONLY")
+            db.execute("SET LOCAL statement_timeout = '4s'")
+            print(json.dumps(health(db, settings), default=str))
         return 0
     with psycopg.connect(settings.dsn, autocommit=True, row_factory=dict_row) as db:
         if args.command == "phase-metrics":

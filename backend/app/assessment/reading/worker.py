@@ -123,12 +123,13 @@ def _foreground(settings, stop, connect, generate):
                     ):
                         reasons = result.get("reasons", ())
                         reason = reasons[-1] if reasons else "unknown"
-                        delay = (
-                            300
-                            if reason in bank.PERMANENT_ERRORS
-                            else settings.reading_rejection_backoff_seconds
-                        )
-                        logger.warning("Reading %s rejected (%s)", key, reason)
+                        if reason in bank.PERMANENT_ERRORS:
+                            delay = settings.reading_provider_configuration_cooldown_seconds
+                        elif reason in bank.reliability.ROUTE_BLOCKED:
+                            delay = settings.reading_provider_cooldown_seconds
+                        else:
+                            delay = settings.reading_rejection_backoff_seconds
+                        logger.warning("Reading %s could not replenish (%s)", key, reason)
                         backoff[key] = monotonic() + delay
                     else:
                         backoff.pop(key, None)
@@ -177,3 +178,69 @@ def _foreground(settings, stop, connect, generate):
                 except Exception:
                     logger.warning("Reading foreground inventory cycle failed")
             stop.wait(interval)
+
+
+def health(db, settings):
+    """Read compatibility, active route cooldowns and recent persisted activity."""
+    from app.assessment.text_ai.configuration import ProviderError, resolve_reading
+
+    from . import reliability
+
+    language = settings.reading_worker_language
+    snapshots = list(inventory.foreground_snapshots(db, language))
+    stock = list(inventory.inventory(
+        db, language, ["screening", *BANDS], per_band=settings.reading_stock_per_band,
+        snapshot=snapshots[0][0],
+    ))
+    waiting = {row["blueprint"] for row in stock if row["waiting"]}
+    for snapshot, _ in snapshots[1:]:
+        waiting.update(inventory.stages.waiting_blueprints(db, language, snapshot))
+    pending = db.execute(
+        """SELECT count(*) AS count FROM reading_modules WHERE language=%s
+           AND status='validating' AND provenance->>'outcome'='review_pending'""",
+        (language,),
+    ).fetchone()["count"]
+    route_names: set[str] = set()
+    configuration_errors = []
+    for operation in ("generate", "review", "refine"):
+        try:
+            config = resolve_reading(settings, operation)
+        except ProviderError as exc:
+            configuration_errors.append({"operation": operation, "code": exc.code})
+        else:
+            route_names.add(reliability.route_identity(config))
+    routes = db.execute(
+        """SELECT route,failures,blocked,failure_code,actual_model,operation,available_at,
+                  available_at>now() AS cooling_down
+           FROM reading_provider_cooldowns WHERE route=ANY(%s) AND failures>0""",
+        (sorted(route_names),),
+    ).fetchall()
+    activity = db.execute(
+        """SELECT status,blueprint_id,generated_at,accepted_at,
+                  provenance->>'outcome' AS outcome,
+                  coalesce(provenance->'recovery'->>'last_failure_code',
+                      provenance->'defects'->0->>'code') AS failure_code,
+                  coalesce(provenance->'recovery'->>'last_failure_category',
+                      provenance->'defects'->0->>'category') AS failure_category,
+                  CASE WHEN coalesce(accepted_at,
+                      (provenance->'recovery'->>'last_recovery_at')::timestamptz,
+                      generated_at)>=now()-interval '15 minutes' THEN true ELSE false END AS recent
+           FROM reading_modules WHERE language=%s
+             AND NOT coalesce((provenance->>'fixture')::boolean,false)
+           ORDER BY coalesce(accepted_at,
+               (provenance->'recovery'->>'last_recovery_at')::timestamptz, generated_at) DESC
+           LIMIT 10""",
+        (language,),
+    ).fetchall()
+    latest_acceptance = db.execute(
+        """SELECT blueprint_id,accepted_at FROM reading_modules WHERE language=%s
+           AND accepted_at IS NOT NULL AND NOT coalesce((provenance->>'fixture')::boolean,false)
+           ORDER BY accepted_at DESC LIMIT 1""",
+        (language,),
+    ).fetchone()
+    return {
+        "inventory": stock, "waiting_bands": sorted(waiting), "pending_candidates": pending,
+        "waiting_only": settings.reading_waiting_only, "routes": routes,
+        "configuration_errors": configuration_errors, "recent_activity": activity,
+        "last_acceptance": latest_acceptance,
+    }

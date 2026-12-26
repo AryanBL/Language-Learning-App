@@ -30,6 +30,10 @@ def _elapsed(start):
 
 def _error_code(status, error):
     code = error.get("code")
+    if status == 402:
+        return "payment_required"
+    if code in ("context_length_exceeded", "context_window_exceeded"):
+        return "context_window_exhausted"
     if status == 429 and code == "PROMOTION_MODEL_LIMIT_REACHED":
         return "promotion_quota_exhausted"
     if code == "FreeUsageLimitError":
@@ -56,7 +60,7 @@ def _error_code(status, error):
     if code in ("model_not_found", "invalid_model", "unsupported_model", 1211):
         return "unsupported_model"
     if (
-        code in ("unsupported_parameter", "unsupported_value", "context_length_exceeded", 1210)
+        code in ("unsupported_parameter", "unsupported_value", 1210)
         or (status in (400, 422) and isinstance(error.get("param"), str) and error["param"])
     ):
         return "unsupported_parameters"
@@ -81,6 +85,7 @@ def _chat_events(raw, max_bytes):
     parts = []
     annotations = []
     reason = None
+    reasoning_present = False
     for line in raw.splitlines():
         if not line or line.startswith(b":"):
             continue
@@ -107,6 +112,9 @@ def _chat_events(raw, max_bytes):
             delta = choice.get("delta", {})
             if not isinstance(delta, dict) or delta.get("tool_calls"):
                 raise ProviderError("invalid_output")
+            reasoning_present |= any(
+                bool(delta.get(field)) for field in ("reasoning", "reasoning_content")
+            )
             if isinstance(delta.get("annotations"), list):
                 annotations.extend(delta["annotations"])
             if delta.get("refusal"):
@@ -120,6 +128,8 @@ def _chat_events(raw, max_bytes):
     else:
         raise ProviderError("connection")
     data["choices"] = [{"message": {"content": "".join(parts)}, "finish_reason": reason}]
+    if reasoning_present:
+        data["choices"][0]["message"]["reasoning_present"] = True
     if annotations:
         data["choices"][0]["message"]["annotations"] = annotations
     result = json.dumps(data, ensure_ascii=False).encode()
@@ -140,6 +150,7 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                 if monotonic() >= deadline:
                     raise ProviderError("timeout")
                 metadata["request_attempted"] = True
+                metadata["http_attempts"] = 1
                 async with client.stream(
                     "POST", config.endpoint, headers=headers, json=body
                 ) as res:
@@ -189,6 +200,12 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
         usage_fields=config.capability.usage_fields,
         pricing=config.pricing,
     )
+    if reading_metadata:
+        usage_details = as_object(data.get("usage"))
+        completion_details = as_object(usage_details.get("completion_tokens_details"))
+        content_tokens = completion_details.get("content_tokens")
+        if type(content_tokens) is int and 0 <= content_tokens <= 2**53 - 1:
+            usage["content_tokens"] = content_tokens
     metadata["usage"] = usage
     if status != 200 or data.get("error"):
         error = as_object(data.get("error")) or data
@@ -230,14 +247,44 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
                 "error",
                 "network_error",
                 "insufficient_system_resource",
+                "context_length_exceeded",
+                "context_window_exceeded",
                 "aborted",
             }
         ):
             metadata["finish_reason"] = reason
         if message.get("refusal") or reason in ("content_filter", "sensitive", "refusal"):
             raise ProviderError("model_refusal")
+        content = message.get("content")
+        if config.output_mode == "function" and message.get("tool_calls"):
+            calls = message["tool_calls"]
+            if isinstance(calls, list) and calls:
+                content = as_object(as_object(calls[0]).get("function")).get("arguments")
+        reasoning = bool(usage.get("reasoning_tokens")) or any(
+            bool(message.get(field))
+            for field in ("reasoning", "reasoning_content", "reasoning_present")
+        )
+        if (
+            reading_metadata and reasoning
+            and metadata.get("reasoning_control") == "disable_requested"
+        ):
+            metadata["reasoning_control"] = "reasoning_observed_despite_disable"
+        if reason in ("context_length_exceeded", "context_window_exceeded"):
+            raise ProviderError("context_window_exhausted")
         if reason == "length":
-            raise ProviderError("truncated")
+            if not reading_metadata:
+                raise ProviderError("truncated")
+            if isinstance(content, str) and content.strip():
+                try:
+                    _decode(content)
+                except ProviderError:
+                    raise ProviderError("truncated_json") from None
+                raise ProviderError("content_truncated")
+            raise ProviderError("reasoning_only_truncated" if reasoning else "truncated")
+        if reading_metadata and reason == "stop" and not message.get("tool_calls") and (
+            content is None or isinstance(content, str) and not content.strip()
+        ):
+            raise ProviderError("empty_response")
         if reason in ("error", "network_error", "insufficient_system_resource", "aborted"):
             raise ProviderError("provider_error")
         if config.output_mode == "function" and reason in ("tool_calls", "stop"):
@@ -286,7 +333,9 @@ def complete(
     reading_metadata=False,
 ):
     started = monotonic()
-    metadata.update(config.metadata(), request_attempted=False)
+    metadata.update(config.metadata(), request_attempted=False, http_attempts=0)
+    if reading_metadata:
+        metadata["operation"] = operation
     outcome = "returned"
     try:
         full_schema = schema.model_json_schema()
@@ -341,6 +390,14 @@ def complete(
                 )
                 if key in body and key not in config.extra_parameters
             }
+        if reading_metadata:
+            if config.adapter == "kilo" and config.model == "kilo-auto/free":
+                metadata["routed_reasoning_control"] = "unverified"
+            wire = metadata.get("wire_reasoning", {})
+            if config.thinking is False or config.reasoning_effort == "none":
+                metadata["reasoning_control"] = (
+                    "disable_requested" if wire else "disable_unsupported"
+                )
         deadline = started + config.deadline_seconds
         if monotonic() >= deadline:
             raise ProviderError("timeout")
@@ -366,14 +423,21 @@ def complete(
                 return result
             finally:
                 for field in ("http_status", "request_latency_ms", "retry_after", "usage",
-                              "actual_model", "finish_reason"):
+                              "actual_model", "finish_reason", "wire_reasoning",
+                              "reasoning_control", "routed_reasoning_control", "http_attempts"):
                     if field in metadata:
                         log[field] = metadata[field]
     except ProviderError as exc:
         outcome = exc.code
         exc.metadata.update({
             name: metadata[name]
-            for name in ("request_attempted", "http_status", "retry_after", "upstream_throttle")
+            for name in (
+                "request_attempted", "http_status", "retry_after", "upstream_throttle",
+                *((
+                    "http_attempts", "actual_model", "finish_reason", "usage",
+                    "reasoning_control", "routed_reasoning_control",
+                ) if reading_metadata else ()),
+            )
             if name in metadata
         })
         raise
