@@ -1,0 +1,377 @@
+{
+  "provenance": "Sanitized historical responses. Prose and extractive answer text replaced. Slot order, families, refs, counts, matching banks and punctuation metadata are original. Provider reasoning and other envelope fields omitted.",
+  "packet": {
+    "operation": "generate",
+    "language": "en",
+    "target_band": null,
+    "skill_version": "1.1.0",
+    "blueprint_id": "screening",
+    "blueprint_version": "1.0.0",
+    "draft_version": "1.0.0",
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "A2",
+        "genre": "practical_guide",
+        "topic": "shared facilities",
+        "purpose": "instructions",
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R01"
+          },
+          {
+            "slot": "q-a-2",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "competency": "R03"
+          },
+          {
+            "slot": "q-a-3",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "competency": "R06"
+          },
+          {
+            "slot": "q-a-4",
+            "family": "SENTENCE_COMPLETION",
+            "competency": "R06"
+          }
+        ]
+      },
+      {
+        "slot": "passage-b",
+        "band": "B1",
+        "genre": "short_narrative",
+        "topic": "everyday changes",
+        "purpose": "leisure",
+        "questions": [
+          {
+            "slot": "q-b-1",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "competency": "R03"
+          },
+          {
+            "slot": "q-b-2",
+            "family": "MATCHING_HEADINGS",
+            "competency": "R03"
+          },
+          {
+            "slot": "q-b-3",
+            "family": "SHORT_ANSWER",
+            "competency": "R04"
+          },
+          {
+            "slot": "q-b-4",
+            "family": "REFERENCE_IDENTIFICATION",
+            "competency": "R05"
+          }
+        ]
+      }
+    ],
+    "previous_content": []
+  },
+  "responses": {
+    "muse_ember": {
+      "artifact_id": "20261213T184541216926Z",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "route": "meta",
+      "draft": {
+        "passages": [
+          {
+            "slot": "passage-a",
+            "title": "Redacted text",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "b",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "c",
+                "text": "Redacted text"
+              }
+            ],
+            "heading_groups": []
+          },
+          {
+            "slot": "passage-b",
+            "title": "Redacted text",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "b",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "c",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "d",
+                "text": "Redacted text"
+              }
+            ],
+            "heading_groups": [
+              {
+                "ref": "g1",
+                "reuse": true,
+                "headings": [
+                  {
+                    "ref": "h1",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "h2",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "h3",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "h4",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "h5",
+                    "text": "Redacted text"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "prompt": "Redacted text",
+            "justification": "Redacted text",
+            "family": "MULTIPLE_CHOICE",
+            "options": [
+              {
+                "ref": "a",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "b",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "c",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "d",
+                "text": "Redacted text"
+              }
+            ],
+            "answer": "a",
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "a",
+                  "text": "Redacted text"
+                },
+                {
+                  "paragraph": "c",
+                  "text": "Redacted text"
+                }
+              ]
+            }
+          },
+          {
+            "slot": "q-a-2",
+            "prompt": "Redacted text",
+            "justification": "Redacted text",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "judgment": {
+              "answer": "TRUE",
+              "evidence": {
+                "kind": "text",
+                "anchors": [
+                  {
+                    "paragraph": "a",
+                    "text": "Redacted text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "slot": "q-a-3",
+            "prompt": "Redacted text",
+            "justification": "Redacted text",
+            "family": "TRUE_FALSE_NOT_GIVEN",
+            "judgment": {
+              "answer": "TRUE",
+              "evidence": {
+                "kind": "text",
+                "anchors": [
+                  {
+                    "paragraph": "b",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "paragraph": "b",
+                    "text": "Redacted text"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "slot": "q-a-4",
+            "prompt": "Redacted text",
+            "justification": "Redacted text",
+            "family": "SENTENCE_COMPLETION",
+            "answer": [
+              "redacted"
+            ],
+            "normalization": {
+              "ignore_case": true,
+              "surrounding_punctuation": "none"
+            },
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "b",
+                  "text": "Redacted text"
+                }
+              ]
+            }
+          }
+        ],
+        "rationale": "Redacted text"
+      }
+    },
+    "intellect_4": {
+      "artifact_id": "20261226T134304624683Z",
+      "model": "prime-intellect/intellect-4:free",
+      "provider": "PrimeIntellect",
+      "route": "primeintellect/mxfp8",
+      "draft": {
+        "passages": [
+          {
+            "slot": "passage-a",
+            "title": "Redacted text",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "b",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "c",
+                "text": "Redacted text"
+              }
+            ],
+            "heading_groups": []
+          },
+          {
+            "slot": "passage-b",
+            "title": "Redacted text",
+            "paragraphs": [
+              {
+                "ref": "B1",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "B2",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "B3",
+                "text": "Redacted text"
+              }
+            ],
+            "heading_groups": [
+              {
+                "ref": "headings-b",
+                "reuse": true,
+                "headings": [
+                  {
+                    "ref": "H1",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H2",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H3",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H4",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H5",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H6",
+                    "text": "Redacted text"
+                  },
+                  {
+                    "ref": "H7",
+                    "text": "Redacted text"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "prompt": "Redacted text",
+            "justification": "",
+            "family": "MULTIPLE_CHOICE",
+            "options": [
+              {
+                "ref": "a",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "b",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "c",
+                "text": "Redacted text"
+              },
+              {
+                "ref": "d",
+                "text": "Redacted text"
+              }
+            ],
+            "answer": "a",
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "a",
+                  "text": "Redacted text"
+                }
+              ]
+            }
+          }
+        ],
+        "rationale": "Redacted text"
+      }
+    }
+  }
+}

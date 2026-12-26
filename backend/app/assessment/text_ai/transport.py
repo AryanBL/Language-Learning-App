@@ -69,12 +69,21 @@ def _error_code(status, error):
     return "provider_error"
 
 
-def _decode(raw):
+def _decode(raw, *, unique_keys=False):
     def invalid_constant(_):
         raise ValueError("Non-JSON constant")
 
+    def unique_object(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate JSON object key")
+        return result
+
     try:
-        return json.loads(raw, parse_constant=invalid_constant)
+        return json.loads(
+            raw, parse_constant=invalid_constant,
+            object_pairs_hook=unique_object if unique_keys else None,
+        )
     except (ValueError, RecursionError, UnicodeError):
         raise ProviderError("invalid_json") from None
 
@@ -310,7 +319,7 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             and isinstance(item.get("url_citation"), dict)
             and isinstance(item["url_citation"].get("url"), str)
         ]
-    value = _decode(content)
+    value = _decode(content, unique_keys=reading_metadata)
     if reading_metadata:
         metadata["response_json_decoded"] = True
     if not isinstance(value, dict):

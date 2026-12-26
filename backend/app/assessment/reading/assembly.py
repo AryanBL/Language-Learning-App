@@ -631,6 +631,35 @@ def _build_question(
     }
 
 
+def check_draft_allocation(draft, slots):
+    """Resolve the response against the allocation, independent of wire order."""
+    raw_passages = indexed(draft.passages, "slot")
+    raw_questions = indexed(draft.questions, "slot")
+    expected_questions = {q["slot"]: q for s in slots for q in s["questions"]}
+    for collection, actual, expected in (
+        ("passages", raw_passages, {s["slot"] for s in slots}),
+        ("questions", raw_questions, expected_questions.keys()),
+    ):
+        if actual.keys() != expected:
+            missing = sorted(expected - actual.keys())
+            raise DraftFailure(Defect(
+                "reference_resolution", "allocation", missing[0] if missing else None,
+                path=(collection,), observed="slot_set",
+            ))
+    for ref, spec in expected_questions.items():
+        question = raw_questions[ref]
+        attributes = ("family", "group") if isinstance(question, DraftMatching | timed.Match) else (
+            "family",
+        )
+        for attribute in attributes:
+            if attribute in spec and getattr(question, attribute, None) != spec[attribute]:
+                raise DraftFailure(Defect(
+                    "reference_resolution", "allocation", ref, path=("questions", ref, attribute),
+                    observed=f"wrong_{attribute}",
+                ))
+    return raw_passages, raw_questions
+
+
 @traced
 def assemble(
     draft: GenerationDraft,
@@ -642,12 +671,7 @@ def assemble(
     previous_draft: GenerationDraft | None = None,
     replaces: str | None = None,
 ) -> Assembly:
-    raw_passages = indexed(draft.passages, "slot")
-    raw_questions = indexed(draft.questions, "slot")
-    if raw_passages.keys() != {s["slot"] for s in slots} or raw_questions.keys() != {
-        q["slot"] for s in slots for q in s["questions"]
-    }:
-        raise failure("allocation")
+    raw_passages, raw_questions = check_draft_allocation(draft, slots)
     passages: dict[str, PassageRefs] = {}
     questions: dict[str, QuestionRefs] = {}
     keys = []
@@ -673,8 +697,6 @@ def assemble(
             qref = definition["slot"]
             try:
                 question = raw_questions[qref]
-                if question.family != definition["family"]:
-                    raise failure("allocation")
                 built, key = _build_question(
                     question,
                     definition,

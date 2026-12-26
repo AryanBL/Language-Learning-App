@@ -7,7 +7,7 @@ Offline validation (no network):
 Live inference is opt-in and limited to three POSTs per run (one per schema):
   python reading_schema_comparison.py --live
 
-Requires curl and jsonschema. Reuses reading_v2_curl_test.py's generation request.
+Requires curl and jsonschema. Uses the archived legacy screening request.
 """
 import argparse
 import copy
@@ -27,6 +27,10 @@ import reading_v2_curl_test as base
 API = base.BASE
 MAX_POSTS = 6
 EXPERIMENTS = ("A", "B", "C")
+LEGACY_REQUEST = (
+    base.ROOT / "artifacts" / "reading-curl-test" / "20261213T184541216926Z"
+    / "01-generation.request.json"
+)
 
 
 def load_key(path):
@@ -43,7 +47,7 @@ def load_key(path):
 
 
 def make_bodies():
-    original = copy.deepcopy(base.GENERATION_TEMPLATE)
+    original = base.load_file(LEGACY_REQUEST)
     ctx = json.loads(original["messages"][1]["content"])
     question_slots = [q for p in ctx["slots"] for q in p["questions"]]
     families = {q["slot"]: q["family"] for q in question_slots}
@@ -86,6 +90,7 @@ class Comparison:
         self.posts = 0
         self.key = None
         self.rows = []
+        self.model = None
 
     def curl(self, method, url, *, auth=False, body=None, label=None, timeout=30):
         if method == "POST":
@@ -197,6 +202,7 @@ class Comparison:
 
     def run(self):
         bodies = make_bodies()
+        self.model = bodies["A"]["model"]
         from jsonschema import Draft202012Validator
         for body in bodies.values():
             Draft202012Validator.check_schema(body["response_format"]["json_schema"]["schema"])
@@ -239,11 +245,17 @@ class Comparison:
             writer.writeheader()
             writer.writerows(self.rows)
         summaries = {x["experiment"]: x for x in self.rows}
-        descriptions = {"A": "Original array-based schema", "B": "Exact array-length constraints", "C": "Required slot-specific objects and predetermined question families"}
+        descriptions = {
+            "A": "Original array-based schema",
+            "B": "Exact array-length constraints",
+            "C": "Exact array lengths and slot-specific families",
+        }
         lines = ["# Reading schema comparison", "", f"- Created (UTC): {dt.datetime.now(dt.timezone.utc).isoformat()}",
                  f"- Mode: {'offline fixture validation' if self.args.offline_fixture else 'live cURL'}",
-                 f"- Inference POSTs: {self.posts + self.args.prior_post_attempts} total ({self.posts} in this invocation; ceiling {MAX_POSTS} per invocation)", f"- Model: `{base.GENERATION_TEMPLATE['model']}`",
-                 "- Inference parameters: unchanged from `reading_v2_curl_test.py` (temperature 0.25, reasoning low, max tokens 12000)",
+                 f"- Inference POSTs: {self.posts + self.args.prior_post_attempts} total "
+                 f"({self.posts} in this invocation; ceiling {MAX_POSTS} per invocation)",
+                 f"- Model: `{self.model}`",
+                 "- Archived inference settings (temperature 0.25, reasoning low, 12000 tokens)",
                  "- Provider restrictions: Meta route only; `allow_fallbacks=false`; zero-price caps retained", "",
                  "| Experiment | Schema change | JSON | Schema | Latency (s) | Prompt tokens | Completion tokens | Reasoning tokens | Total tokens | Cost |",
                  "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]

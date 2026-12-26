@@ -527,13 +527,21 @@ def _slot_schema(
     return _prune_defs(schema) if segment == "questions" else schema
 
 
-def _unpack_slots(raw, field, slots, ref):
+def _unpack_slots(raw, field, slots, ref, *, records=None):
     items = raw.get(field)
     if (
         isinstance(items, dict)
         and items.keys() == {q["slot"] for q in slots}
         and all(isinstance(item, dict) for item in items.values())
     ):
+        if ref == "slot" and all(item.get(ref, key) == key for key, item in items.items()):
+            bound = []
+            for spec in slots:
+                key = spec["slot"]
+                item = dict(items[key])
+                _bind_slot(item, field, key, records)
+                bound.append(item)
+            return {**raw, field: bound}
         if all(item.get(ref) == key for key, item in items.items()):
             return {**raw, field: [items[q["slot"]] for q in slots]}
         prompts = {slot["slot"]: slot.get("prompt") for slot in slots}
@@ -543,6 +551,18 @@ def _unpack_slots(raw, field, slots, ref):
             # A matching prompt echo carries no competing slot information.
             repaired = {key: {**item, "question": key} for key, item in items.items()}
             return {**raw, field: [repaired[q["slot"]] for q in slots]}
+    return raw
+
+
+def _unpack_generation_slots(raw, slots, *, passage_only=False, records):
+    fields = [("passages", slots)]
+    if not passage_only:
+        fields.insert(0, ("questions", [q for p in slots for q in p["questions"]]))
+    for field, allocated in fields:
+        unpacked = _unpack_slots(raw, field, allocated, "slot", records=records)
+        if unpacked is not raw:
+            records.append(f"unpack_{field}")
+            raw = unpacked
     return raw
 
 
@@ -611,6 +631,13 @@ def _options_agree_with_canonical(echoed, canonical):
 def _bind_reference(item, field, ref):
     if item.setdefault(field, ref) != ref:
         raise DraftFailure(Defect("draft_schema", "invalid_reference"))
+
+
+def _bind_slot(item, field, key, records):
+    missing = "slot" not in item
+    _bind_reference(item, "slot", key)
+    if missing and records is not None:
+        records.append({"rule": "bind_enclosing_slot", "field": field, "slot": key})
 
 
 def _key_patch_slots(items):
@@ -875,7 +902,7 @@ def _normalize_generate_shape(raw, slots, *, segment=None, records=None):
         if isinstance(items, dict):
             for slot, item in items.items():
                 if isinstance(item, dict):
-                    _bind_reference(item, "slot", slot)
+                    _bind_slot(item, field, slot, records)
 
     passages = normalized.get("passages")
     if isinstance(passages, dict):
@@ -918,7 +945,6 @@ def _normalize_generate_shape(raw, slots, *, segment=None, records=None):
         for slot, item in questions.items():
             if not isinstance(item, dict):
                 continue
-            _bind_reference(item, "slot", slot)
             if str(item.get("family", "")).startswith("MATCHING_"):
                 echoed = item.get("options")
                 if isinstance(echoed, list):
@@ -1323,26 +1349,16 @@ def _repair_draft(raw, public=None, *, records=None):
     ):
         if key in raw:
             raw.pop(key)
-    passages = raw.get("passages")
-    if isinstance(passages, dict):
-        converted = []
-        for key, item in passages.items():
-            if isinstance(item, dict):
+    for field in ("passages", "questions"):
+        items = raw.get(field)
+        if isinstance(items, dict) and all(isinstance(item, dict) for item in items.values()):
+            converted = []
+            for key, item in items.items():
                 item = deepcopy(item)
-                _bind_reference(item, "slot", key)
+                _bind_slot(item, field, key, records)
                 converted.append(item)
-        raw["passages"] = converted
-        passages = raw["passages"]
-    questions = raw.get("questions")
-    if isinstance(questions, dict):
-        converted = []
-        for key, item in questions.items():
-            if isinstance(item, dict):
-                item = deepcopy(item)
-                _bind_reference(item, "slot", key)
-                converted.append(item)
-        raw["questions"] = converted
-        questions = raw["questions"]
+            raw[field] = converted
+    passages, questions = raw.get("passages"), raw.get("questions")
     _strip_authoring_word_count(raw, records if records is not None else [])
     if isinstance(passages, list):
         for passage in passages:
@@ -2696,17 +2712,16 @@ class ConfiguredContent:
                     if normalized != raw:
                         normalizations.append("normalize_generation_shape")
                         raw = normalized
-                if not passage_only:
+                if not review:
+                    raw = _unpack_generation_slots(
+                        raw, data["slots"], passage_only=passage_only, records=normalizations,
+                    )
+                elif not passage_only:
                     unpacked = _unpack_slots(
-                        raw, field, questions, "question" if review else "slot"
+                        raw, field, questions, "question"
                     )
                     if unpacked is not raw:
                         normalizations.append(f"unpack_{field}")
-                        raw = unpacked
-                if not review:
-                    unpacked = _unpack_slots(raw, "passages", data["slots"], "slot")
-                    if unpacked is not raw:
-                        normalizations.append("unpack_passages")
                         raw = unpacked
             return raw, model, usage
         except ProviderError as exc:
