@@ -1,0 +1,444 @@
+[
+  {
+    "label": "full-b2-kilo-supervl-20261228",
+    "blueprint": "B2",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 6,
+    "elapsed_ms": 85993,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "failed"
+    },
+    "reasons": [
+      "duplicate_span",
+      "excerpt_not_found",
+      "duplicate_span",
+      "duplicate_span"
+    ],
+    "defects": [
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-8",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 6,
+      "request_budget_used": 6,
+      "call_counts": {
+        "refine": 1
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 19949,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 24054,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 4105,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 24054,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 19949,
+          "observations": 6
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "e64896ff-b6e0-4071-b06a-f170ecdfe029"
+    ]
+  },
+  {
+    "label": "full-b2-kilo-supervl-json-20261228",
+    "blueprint": "B2",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "json_object",
+    "posts_used": 9,
+    "elapsed_ms": 175584,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "failed"
+    },
+    "reasons": [
+      "schema_validation",
+      "duplicate_span",
+      "duplicate_span"
+    ],
+    "defects": [
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-3",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      },
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-4",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      },
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-5",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      },
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-6",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      },
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-7",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      },
+      {
+        "code": "duplicate_span",
+        "path": [
+          "evidence"
+        ],
+        "stage": "reference_resolution",
+        "entity": "q-a-8",
+        "category": "structural",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint."
+      }
+    ],
+    "first_failing_stage": "json_decoding",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 9,
+      "request_budget_used": 9,
+      "call_counts": {
+        "refine": 1
+      },
+      "trace_usage": {
+        "operations": 9,
+        "input_tokens": {
+          "sum": 26951,
+          "observations": 9
+        },
+        "total_tokens": {
+          "sum": 36114,
+          "observations": 9
+        },
+        "output_tokens": {
+          "sum": 9163,
+          "observations": 9
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "requests_attempted": 9,
+        "responses_received": 9,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "validation_failures": 8,
+        "reported_total_tokens": {
+          "sum": 36114,
+          "observations": 9
+        },
+        "uncached_input_tokens": {
+          "sum": 26951,
+          "observations": 9
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "c18c3460-e3bf-4ed3-9fa0-4ea900e1aa63",
+      "db778a21-5315-47da-a020-ee3748227f60"
+    ]
+  },
+  {
+    "label": "full-c1-kilo-supervl-20261228",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 5,
+    "elapsed_ms": 73813,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "failed"
+    },
+    "reasons": [
+      "reference_target",
+      "reference_target",
+      "excerpt_not_found",
+      "reference_target"
+    ],
+    "defects": [
+      {
+        "code": "reference_target",
+        "path": [],
+        "stage": "reference_resolution",
+        "entity": "q-a-6",
+        "category": "structural",
+        "expected": "Cite the public expression and the exact text of the chosen option.",
+        "observed": null,
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Cite the public expression and the exact text of the chosen option."
+      }
+    ],
+    "first_failing_stage": "reference_resolution",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "refine": 1
+      },
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 18604,
+          "observations": 5
+        },
+        "total_tokens": {
+          "sum": 22190,
+          "observations": 5
+        },
+        "output_tokens": {
+          "sum": 3586,
+          "observations": 5
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "requests_attempted": 5,
+        "responses_received": 5,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "validation_failures": 4,
+        "reported_total_tokens": {
+          "sum": 22190,
+          "observations": 5
+        },
+        "uncached_input_tokens": {
+          "sum": 18604,
+          "observations": 5
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "f3ca907a-b371-487d-9279-70c31d0dbe79"
+    ]
+  },
+  {
+    "label": "full-c1-kilo-supervl-json-20261228",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "json_object",
+    "posts_used": 8,
+    "elapsed_ms": 103282,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "passage_draft": "passed",
+      "passage_length_check": "failed"
+    },
+    "reasons": [
+      "passage_length",
+      "passage_length",
+      "passage_length"
+    ],
+    "defects": [
+      {
+        "code": "passage_length",
+        "path": [
+          "passages",
+          0,
+          "paragraphs"
+        ],
+        "stage": "passage_length_check",
+        "entity": "passage-a",
+        "category": "structural",
+        "expected": "600–750 prose words; aim for 675",
+        "observed": "508",
+        "severity": null,
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "600–750 prose words; aim for 675"
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 8,
+      "request_budget_used": 8,
+      "call_counts": {
+        "passage": 1
+      },
+      "trace_usage": {
+        "operations": 8,
+        "input_tokens": {
+          "sum": 11808,
+          "observations": 8
+        },
+        "total_tokens": {
+          "sum": 16992,
+          "observations": 8
+        },
+        "output_tokens": {
+          "sum": 5184,
+          "observations": 8
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 8
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 8
+        },
+        "requests_attempted": 8,
+        "responses_received": 8,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 8
+        },
+        "validation_failures": 8,
+        "reported_total_tokens": {
+          "sum": 16992,
+          "observations": 8
+        },
+        "uncached_input_tokens": {
+          "sum": 11808,
+          "observations": 8
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "65c296f5-97d4-497f-8458-cb510afe0d42",
+      "86403cb3-25ec-42aa-a28c-fc30c2d50a57",
+      "f30465f9-2490-48b1-8d6f-312fb103fd6c"
+    ]
+  }
+]

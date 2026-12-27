@@ -1,0 +1,525 @@
+{
+  "kilo_super_vl": {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "stop_reason": null,
+    "aggregate": {
+      "total": 12,
+      "schema_valid": 11,
+      "contract_valid": 0,
+      "correct": 1,
+      "incorrect": 0,
+      "inconclusive": 11,
+      "true_positive": 1,
+      "false_positive": 0,
+      "true_negative": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "f1": {
+        "value": 1.0,
+        "numerator": 2,
+        "denominator": 2
+      },
+      "clean_case_acceptance": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 2
+      },
+      "defective_case_rejection": {
+        "value": 0.1,
+        "numerator": 1,
+        "denominator": 10
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "errors": {
+        "contract": 11
+      },
+      "answer_accuracy": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "evidence": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "findings": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "clean",
+        "posts_used": 1,
+        "expected_acceptance": true,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "review_quality_free_of_cross_item_leakage",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "wrong_key",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "review_quality_free_of_cross_item_leakage",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "ambiguous",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "unanswerable",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "unsupported_inference",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "review_quality_free_of_cross_item_leakage",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "implausible_distractor",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "multiple_answers",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "review_quality_fair_and_accessible",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "leakage",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "difficulty",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "competency",
+        "posts_used": 1,
+        "expected_acceptance": false,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "duplicate_span",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "advisory",
+        "posts_used": 1,
+        "expected_acceptance": true,
+        "accepted": null,
+        "decision": null,
+        "schema_valid": true,
+        "contract_valid": false,
+        "error_source": "contract",
+        "review_error": "review_quality_writing_burden_appropriate",
+        "normalizations": [
+          "unpack_review_slots"
+        ],
+        "defects": null,
+        "structural_failure": null,
+        "findings": null
+      },
+      {
+        "case": "invalid_evidence",
+        "posts_used": 0,
+        "expected_acceptance": false,
+        "accepted": false,
+        "decision": "correct_rejection",
+        "schema_valid": null,
+        "contract_valid": null,
+        "error_source": null,
+        "review_error": null,
+        "normalizations": null,
+        "defects": null,
+        "structural_failure": "excerpt_not_found",
+        "findings": null
+      }
+    ]
+  },
+  "openrouter_super_vl": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "json_object",
+    "stop_reason": "provider_error:rate_limit",
+    "aggregate": {
+      "total": 1,
+      "schema_valid": 0,
+      "contract_valid": 0,
+      "correct": 0,
+      "incorrect": 0,
+      "inconclusive": 1,
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_case_acceptance": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "defective_case_rejection": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "errors": {
+        "provider": 1
+      },
+      "answer_accuracy": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "evidence": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "findings": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "clean",
+        "posts_used": 1,
+        "error_source": "provider",
+        "review_error": "rate_limit"
+      }
+    ]
+  },
+  "probe_flint": {
+    "provider": "kilo",
+    "model": "recursive/flint-v1.1:free",
+    "output_mode": "json_object",
+    "stop_reason": "provider_error:configuration",
+    "aggregate": {
+      "total": 1,
+      "schema_valid": 0,
+      "contract_valid": 0,
+      "correct": 0,
+      "incorrect": 0,
+      "inconclusive": 1,
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_case_acceptance": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "defective_case_rejection": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "errors": {
+        "provider": 1
+      },
+      "answer_accuracy": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "evidence": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "findings": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "clean",
+        "posts_used": 1,
+        "error_source": "provider",
+        "review_error": "configuration"
+      }
+    ]
+  }
+}
