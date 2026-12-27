@@ -33,6 +33,8 @@ PERMANENT_ERRORS = frozenset(
         "promotion_quota_exhausted",
         "unsupported_model",
         "unsupported_parameters",
+        "routing_parameters_unsupported",
+        "response_format_unsupported",
     }
 )
 

@@ -28,6 +28,32 @@ def _elapsed(start):
     return round((monotonic() - start) * 1000)
 
 
+def _request_incompatibility(config, status, error):
+    """Only explicit request-format rejections qualify for a second dispatch."""
+    message = str(error.get("message") or "").lower()
+    param = error.get("param")
+    if (
+        config.adapter == "openrouter" and status == 404
+        and message.startswith("no endpoints found that can handle the requested parameters")
+    ):
+        return "routing_parameters"
+    if status not in (400, 422):
+        return None
+    if (
+        error.get("code") not in ("unsupported_parameter", "unsupported_value", 1210)
+        and not any(word in message for word in ("unsupported", "not supported", "unrecognized"))
+    ):
+        return None
+    if isinstance(param, str):
+        root = param.split(".", 1)[0]
+        if root in {
+            "response_format", "reasoning", "reasoning_effort", "thinking", "thinking_budget",
+            "enable_thinking", "temperature",
+        }:
+            return root
+    return None
+
+
 def _error_code(status, error):
     code = error.get("code")
     if status == 402:
@@ -160,11 +186,15 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                     raise ProviderError("timeout")
                 metadata["request_attempted"] = True
                 metadata["http_attempts"] = 1
+                if on_dispatch := metadata.get("_on_dispatch"):
+                    on_dispatch(metadata)
                 async with client.stream(
                     "POST", config.endpoint, headers=headers, json=body
                 ) as res:
                     metadata["request_latency_ms"] = _elapsed(started)
                     metadata["http_status"] = res.status_code
+                    if on_headers := metadata.get("_on_headers"):
+                        on_headers(metadata)
                     if res.status_code in (429, 503) and (delay := res.headers.get("retry-after")):
                         metadata["retry_after"] = delay.strip()[:64]
                     raw = bytearray()
@@ -186,8 +216,19 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
         raise ProviderError("timeout") from None
     except (httpx.InvalidURL, httpx.UnsupportedProtocol, httpx.LocalProtocolError):
         raise ProviderError("configuration") from None
-    except httpx.HTTPError:
+    except httpx.HTTPError as exc:
+        # httpcore wraps socket errors under the HTTPX transport error.
+        from socket import gaierror
+
+        cause: BaseException | None = exc
+        while cause is not None:
+            if isinstance(cause, gaierror):
+                raise ProviderError("dns_failure") from None
+            cause = cause.__cause__
         raise ProviderError("connection") from None
+    finally:
+        if metadata["request_attempted"]:
+            metadata.setdefault("request_latency_ms", _elapsed(started))
 
 
 @traced
@@ -212,6 +253,11 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
     if reading_metadata:
         usage_details = as_object(data.get("usage"))
         completion_details = as_object(usage_details.get("completion_tokens_details"))
+        reported_total = usage_details.get("total_tokens")
+        if type(reported_total) is int and 0 <= reported_total <= 2**53 - 1:
+            usage["reported_total_tokens"] = reported_total
+        if "reasoning" not in config.capability.usage_fields:
+            usage.pop("non_reasoning_output_tokens", None)
         content_tokens = completion_details.get("content_tokens")
         if type(content_tokens) is int and 0 <= content_tokens <= 2**53 - 1:
             usage["content_tokens"] = content_tokens
@@ -225,6 +271,14 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             details = as_object(error.get("metadata")) or {}
             if "temporarily rate-limited upstream" in str(details.get("raw", "")):
                 metadata["upstream_throttle"] = True
+        if reading_metadata and code in {"configuration", "unsupported_parameters"}:
+            issue = _request_incompatibility(config, status, error)
+            if issue:
+                metadata["compatibility_issue"] = issue
+                code = {
+                    "routing_parameters": "routing_parameters_unsupported",
+                    "response_format": "response_format_unsupported",
+                }.get(issue, "unsupported_parameters")
         param = error.get("param")
         safe_param = (
             param if code == "unsupported_parameters"
@@ -273,6 +327,10 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             bool(message.get(field))
             for field in ("reasoning", "reasoning_content", "reasoning_present")
         )
+        if reading_metadata:
+            metadata["response_content_present"] = bool(
+                isinstance(content, str) and content.strip()
+            )
         if (
             reading_metadata and reasoning
             and metadata.get("reasoning_control") == "disable_requested"
@@ -447,7 +505,7 @@ def complete(
                 "request_attempted", "http_status", "retry_after", "upstream_throttle",
                 *((
                     "http_attempts", "actual_model", "finish_reason", "usage",
-                    "reasoning_control", "routed_reasoning_control",
+                    "reasoning_control", "routed_reasoning_control", "compatibility_issue",
                 ) if reading_metadata else ()),
             )
             if name in metadata

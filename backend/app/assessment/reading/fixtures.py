@@ -513,6 +513,11 @@ class ReadingFixture:
             self.draft = timed_draft(data)
             value = self.draft.model_dump()
             segment = data.get("segment")
+            if segment == "length_repair" and "passage_repair" in data:
+                refs = {row["ref"] for row in data["passage_repair"]["paragraphs"]}
+                return {"replacements": [
+                    para for para in value["passages"][0]["paragraphs"] if para["ref"] in refs
+                ]}
             if segment in ("passage", "length_repair"):
                 return {
                     "passages": [

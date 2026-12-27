@@ -6,6 +6,7 @@ from contextlib import nullcontext
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from random import uniform
 from string import ascii_lowercase
 from time import monotonic, sleep
@@ -99,7 +100,9 @@ SCHEMA_IDS = dict(
 )
 
 # Retry the same operation before attempting another candidate.
-TRANSIENT_ERRORS = frozenset({"rate_limit", "timeout", "connection", "provider_error"})
+TRANSIENT_ERRORS = frozenset(
+    {"rate_limit", "timeout", "connection", "dns_failure", "provider_error"}
+)
 TRANSIENT_RETRIES = 2
 
 def _safe_word_aim(words: dict) -> int:
@@ -139,6 +142,8 @@ def _request_charge(call, reserved):
     actual = call.get("http_attempts")
     if type(actual) is int and actual >= 0:
         return actual
+    if "inference_attempts" in call:
+        return len(call["inference_attempts"])
     if call.get("request_attempted") is False:
         return 0
     return reserved
@@ -1680,44 +1685,156 @@ def _segment_prompt(segment, data):
         )
         return instructions
     words = plan["words"]
-    bounds = plan["paragraphs"]
-    low_count = bounds.get("min", bounds["max"])
-    high_count = bounds["max"]
-    count = high_count
-    paragraph_range = (
-        f"exactly {count}"
-        if low_count == high_count
-        else f"between {low_count} and {high_count}"
-    )
-    aim = words["target"]
-    instructions = (
-        f"\nWrite an English {plan['genre']} about {plan['topic']}. "
-        f"The reading purpose is {plan['purpose']}. Choose a specific context and develop "
-        f"connected ideas. {plan['complexity']} "
-        f"Use {paragraph_range} paragraphs labeled consecutively from a. "
-        f"Write {words['min']} to {words['max']} prose words excluding the title. "
-        f"Aim for about {aim} words. Let paragraph lengths follow the content. "
-        "Return only passages, with slot, title and paragraphs in each entry. "
-        "Each paragraph has exactly two fields, ref and text."
-    )
     if segment == "length_repair":
-        counts = data["passage_word_counts"]
-        current = counts["passage_words"]
-        verb = "Add" if current < aim else "Remove"
-        paragraph_counts = ", ".join(
-            f"{ref}: {actual}" for ref, actual in zip(ascii_lowercase, counts["paragraph_words"])
+        repair = data["passage_repair"]
+        action = "Expand" if repair["target_words"] > repair["original_words"] else "Compress"
+        return (
+            f"\n{action} only the listed paragraph refs in the supplied {plan['genre']}. "
+            f"The passage has {repair['original_words']} words. Aim for "
+            f"{repair['target_words']} after assembly ({words['min']}–{words['max']} required). "
+            "Follow the advisory changes and development objectives in passage_repair. "
+            "Preserve the topic, chronology, viewpoint, facts, attribution and transitions. "
+            "For compression, combine redundant explanations and preserve details needed "
+            "for the allocated reading operations. For expansion, develop the existing ideas "
+            "with concrete context, examples or consequences. Avoid filler and invented claims. "
+            "Return only replacements, each with ref and complete replacement text."
         )
-        instructions += (
-            f"\nRevise the supplied passage, which contains {current} prose words. "
-            f"{verb} about {abs(aim - current)} words to reach roughly {aim}, within "
-            f"{words['min']}–{words['max']} words. "
-            f"Actual words by paragraph: {paragraph_counts}. Keep natural "
-            "differences in paragraph length. Preserve the title, paragraph order, existing "
-            "facts, attribution and relationships. Return the full revised passage."
+    bounds = plan["paragraphs"]
+    count = (bounds["min"] + bounds["max"]) // 2
+    advisory = data.get("passage_plan") or _development_plan(plan, count)
+    return (
+        f"\nWrite an English {plan['genre']} about {plan['topic']}. "
+        f"The reading purpose is {plan['purpose']}. {plan['complexity']} "
+        f"Write {words['min']}–{words['max']} prose words excluding the title. "
+        f"Aim for {advisory['target_words']} words. Follow the advisory "
+        "development plan, adapting its objectives to your specific situation. "
+        f"The allowed paragraph count is {plan['paragraphs']['min']}–{plan['paragraphs']['max']}. "
+        "Develop complete prose, including explanations, examples, qualifications or consequences "
+        "that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics "
+        "and citations. Use a fresh title. Return only passages with slot, title and paragraphs. "
+        "Each paragraph has consecutive ref and text."
+    ) + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
+
+
+def _development_plan(plan, count):
+    genre = plan["genre"].lower()
+    if any(term in genre for term in ("narrative", "story", "memoir", "account")):
+        opening, middle, closing = (
+            "Establish the setting, viewpoint and stakes",
+            (
+                "Show the initial situation through a concrete detail",
+                "Develop an event and its cause",
+                "Show a character's choice through action",
+                "Develop the consequences of that choice",
+                "Complicate the situation with a new constraint",
+                "Connect the turning point to earlier clues",
+            ),
+            "Resolve the sequence and show what changed",
+        )
+    elif any(term in genre for term in ("argument", "opinion", "editorial", "essay")):
+        opening, middle, closing = (
+            "Frame the question and establish the writer's position",
+            (
+                "Explain the background and competing interests",
+                "Develop the first reason and its basis",
+                "Show how a concrete example supports the reason",
+                "Develop an alternative view fairly",
+                "Qualify the claim in light of a limitation",
+                "Compare the implications of the two views",
+            ),
+            "Draw a qualified conclusion from the preceding reasons",
         )
     else:
-        instructions += "\nUse a fresh title."
-    return instructions + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
+        opening, middle, closing = (
+            "Introduce the subject through a specific situation",
+            (
+                "Explain the relevant background",
+                "Explain how the central process works",
+                "Make that explanation concrete with an example",
+                "Compare another case or perspective",
+                "Explain a constraint, exception or complication",
+                "Connect earlier details to an implication",
+            ),
+            "Explain the wider significance using the details already developed",
+        )
+    objectives = [opening, *middle[: count - 2], closing]
+    if len(objectives) < count:
+        objectives.insert(-1, "Develop a related implication or contrasting example")
+    target = plan["words"]["target"]
+    base, remainder = divmod(target, count)
+    return {
+        "target_words": target,
+        "reading_opportunities": list(
+            dict.fromkeys(
+                plan.get("operations", {}).get(
+                    q.get("competency"), q.get("competency", q["family"])
+                )
+                for q in plan["questions"]
+            )
+        ),
+        "paragraphs": [
+            {
+                "ref": ref,
+                "objective": objective,
+                "advisory_words": base + (i < remainder),
+            }
+            for i, (ref, objective) in enumerate(zip(ascii_lowercase, objectives))
+        ],
+    }
+
+
+def _repair_plan(plan, passage, counts):
+    rows = _development_plan(plan, len(passage["paragraphs"]))
+    target = rows["target_words"]
+    current = counts["passage_words"]
+    expand = current < target
+    remaining = abs(target - current)
+    ranked = []
+    for row, actual in zip(rows["paragraphs"], counts["paragraph_words"], strict=True):
+        difference = row["advisory_words"] - actual
+        capacity = max(0, difference if expand else -difference)
+        ranked.append((capacity, row, actual))
+    selected = []
+    for capacity, row, actual in sorted(ranked, key=lambda entry: -entry[0]):
+        amount = min(remaining, capacity)
+        if not amount:
+            break
+        selected.append(
+            {**row, "original_words": actual, "change": amount if expand else -amount}
+        )
+        remaining -= amount
+    return {
+        "original_words": current,
+        "target_words": target,
+        "reading_opportunities": rows["reading_opportunities"],
+        "paragraphs": sorted(selected, key=lambda row: row["ref"]),
+    }
+
+
+def _apply_passage_repair(passage, patch, data):
+    expected = {row["ref"] for row in data["passage_repair"]["paragraphs"]}
+    replacements = {p.ref: p for p in patch.replacements}
+    if expected != replacements.keys() or len(replacements) != len(patch.replacements):
+        raise DraftFailure(
+            Defect(
+                "draft_schema",
+                "schema_validation",
+                path=("replacements",),
+                observed="repair_scope",
+            )
+        )
+    original = passage.passages[0]
+    repaired = scoped.Passage230(
+        passages=[
+            scoped.PassageOnly(
+                slot=original.slot,
+                title=original.title,
+                paragraphs=[replacements.get(p.ref, p) for p in original.paragraphs],
+            )
+        ]
+    )
+    _check_segment_slots(repaired, data)
+    return repaired
 
 
 def _check_segment_slots(output, data):
@@ -1881,73 +1998,77 @@ def _emit_passage_verdicts(verdicts):
 
 def _author_module(ask, room, record_failure, details, settings):
     def request(schema, segment, data, attempts, reserve):
-        data = {**data, "segment": segment}
+        data = {**data, "segment": segment, "_http_reserve": reserve}
         for index in range(attempts):
             try:
                 return ask(schema, "generate", data)
             except DraftFailure as exc:
                 code = str(exc)
                 if code == "schema_validation":
-                    data = {**data, "defects": [defect.record() for defect in exc.defects]}
+                    data = {
+                        **data,
+                        "defects": [defect.record() for defect in exc.defects],
+                    }
                 retryable = (
                     {"schema_validation", "invalid_json"}
-                    | TRANSIENT_ERRORS | reliability.OPERATION_RETRIES
+                    | TRANSIENT_ERRORS
+                    | reliability.OPERATION_RETRIES
                 )
                 if index + 1 < attempts and code in retryable and room(1 + reserve):
                     record_failure(exc, terminal=False)
                     continue
                 raise
 
-    passage = request(scoped.Passage230, "passage", details, settings.reading_passage_attempts, 2)
     plan = details["slots"][0]
     words = plan["words"]
+    bounds = plan["paragraphs"]
+    count = (bounds["min"] + bounds["max"]) // 2
+    passage_plan = {**plan, "operations": details.get("_reading_operations", {})}
+    passage = request(
+        scoped.Passage230,
+        "passage",
+        {**details, "passage_plan": _development_plan(passage_plan, count)},
+        settings.reading_passage_attempts,
+        2,
+    )
     error = None
     for repair in range(settings.reading_length_repairs + 1):
         frozen = passage.model_dump()["passages"]
         counts = _passage_metrics(frozen)
         if error is None:
-            if passage_length_ok(
-                counts["passage_words"],
-                words["min"],
-                words["max"],
-            ):
-                llm_log.event(
-                    "passage_draft_verdict",
-                    passage_slot=plan["slot"],
-                    outcome="accepted",
-                    stage="passage_length_check",
-                    passage_words=counts["passage_words"],
-                    word_range={"min": words["min"], "max": words["max"]},
-                )
-                break
-            error = DraftFailure(Defect("passage_length_check", "passage_length", plan["slot"]))
+            valid = passage_length_ok(
+                counts["passage_words"], words["min"], words["max"]
+            )
             llm_log.event(
                 "passage_draft_verdict",
-                failed=True,
+                failed=not valid,
                 passage_slot=plan["slot"],
-                outcome="rejected",
+                outcome="accepted" if valid else "rejected",
                 stage="passage_length_check",
-                reason="passage_length",
+                reason=None if valid else "passage_length",
                 passage_words=counts["passage_words"],
                 word_range={"min": words["min"], "max": words["max"]},
+            )
+            if valid:
+                break
+            error = DraftFailure(
+                Defect("passage_length_check", "passage_length", plan["slot"])
             )
         if repair == settings.reading_length_repairs or not room(3):
             raise error
         record_failure(error, terminal=False)
+        audit = _repair_plan(passage_plan, frozen[0], counts)
         try:
             passage = ask(
-                scoped.Passage230,
+                scoped.ParagraphRepair,
                 "generate",
                 {
                     **details,
                     "segment": "length_repair",
+                    "_http_reserve": 2,
                     "previous_passages": frozen,
-                    "passage_word_counts": counts,
-                    **(
-                        {"defects": [defect.record() for defect in error.defects]}
-                        if str(error) == "schema_validation"
-                        else {}
-                    ),
+                    "passage_repair": audit,
+                    "defects": [defect.record() for defect in error.defects],
                 },
             )
         except DraftFailure as exc:
@@ -1956,7 +2077,9 @@ def _author_module(ask, room, record_failure, details, settings):
             error = exc
         else:
             error = None
-    question_data = {**details, "frozen_passages": frozen}
+    question_data = {
+        key: value for key, value in details.items() if key != "_reading_operations"
+    } | {"frozen_passages": frozen}
     question_data["sentence_index"] = [
         {"id": sentence.id, "paragraph": sentence.paragraph, "text": sentence.text}
         for sentence in sentence_index(
@@ -1985,17 +2108,32 @@ def content_settings(settings, operation, *, segment=None, scoped_review=False):
     if operation == "generate" and segment in ("passage", "length_repair", "questions"):
         tokens = (
             settings.reading_questions_max_completion_tokens
-            if segment == "questions" else settings.reading_passage_max_completion_tokens
+            if segment == "questions"
+            else settings.reading_passage_max_completion_tokens
         )
-        return settings.model_copy(update={"reading_generation_max_completion_tokens": tokens})
+        stage_model = {
+            "passage": settings.reading_passage_model,
+            "length_repair": settings.reading_passage_repair_model
+            or settings.reading_passage_model,
+            "questions": settings.reading_questions_model,
+        }[segment]
+        return settings.model_copy(
+            update={
+                "reading_generation_max_completion_tokens": tokens,
+                "reading_generation_model": stage_model.strip()
+                or settings.reading_generation_model,
+            }
+        )
     if operation == "review" and scoped_review:
         timeout = settings.reading_scoped_review_timeout_seconds
-        return settings.model_copy(update={
-            "reading_review_timeout_seconds": timeout,
-            "reading_review_deadline_seconds": timeout,
-            "reading_review_max_completion_tokens":
-                settings.reading_scoped_review_max_completion_tokens,
-        })
+        tokens = settings.reading_scoped_review_max_completion_tokens
+        return settings.model_copy(
+            update={
+                "reading_review_timeout_seconds": timeout,
+                "reading_review_deadline_seconds": timeout,
+                "reading_review_max_completion_tokens": tokens,
+            }
+        )
     return settings
 
 
@@ -2014,6 +2152,75 @@ def resolve_content(settings, operation, *, require_credentials=True):
     return config
 
 
+def _stage_pins(settings):
+    """Fingerprint resolved, credential-free role configuration for pending candidates."""
+    pins = {}
+    for operation, segment, scoped_review in (
+        ("generate", "passage", False),
+        ("generate", "length_repair", False),
+        ("generate", "questions", False),
+        ("review", None, False),
+        ("review", "scoped_review", True),
+        ("refine", None, False),
+    ):
+        role = segment or operation
+        effective = content_settings(
+            settings, operation, segment=segment, scoped_review=scoped_review
+        )
+        try:
+            config = resolve_content(effective, operation, require_credentials=False)
+        except ProviderError as exc:
+            # Preserve enough to distinguish an incompatible role from any valid route.
+            pins[role] = {"error": exc.code, "parameter": exc.parameter}
+            continue
+        inputs = {
+            **config.metadata(),
+            "endpoint": config.endpoint,
+            "token_field": config.token_field,
+            "explicit_thinking": config.explicit_thinking,
+            "requested_effort": config.reasoning_effort,
+            "request_parameters": config.extra_parameters,
+        }
+        pins[role] = {
+            "digest": sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+        }
+    return pins
+
+
+def _compatible_alternative(config, issue, *, optional_disable):
+    """Change only controls identified by an explicit wire-format rejection."""
+    alternative = config
+    if issue in {"response_format", "routing_parameters"}:
+        modes = config.capability.thinking_output_modes if config.thinking else None
+        modes = modes or config.capability.output_modes
+        if config.output_mode in {"strict_json_schema", "json_schema", "json_object"}:
+            mode = (
+                "json_object"
+                if (config.output_mode != "json_object" and "json_object" in modes)
+                else "prompt_json"
+            )
+            if mode in modes:
+                alternative = replace(alternative, output_mode=mode)
+    if optional_disable and issue in {
+        "reasoning",
+        "reasoning_effort",
+        "thinking",
+        "enable_thinking",
+        "routing_parameters",
+    }:
+        alternative = replace(
+            alternative,
+            explicit_thinking=None,
+            thinking=config.capability.thinking_default,
+        )
+    if issue == "temperature" and "temperature" in config.sampling:
+        alternative = replace(
+            alternative,
+            sampling={k: v for k, v in config.sampling.items() if k != "temperature"},
+        )
+    return alternative if alternative != config else None
+
+
 class ConfiguredContent:
     max_http_attempts_per_operation = 1
 
@@ -2025,6 +2232,8 @@ class ConfiguredContent:
         self.metadata: dict[str, Any] = {}
         self.deadline: float | None = None
         self.db = None
+        self.compatibility_room = None
+        self.persist_attempt = None
 
     @traced
     def complete(self, schema, operation, data, system):
@@ -2036,7 +2245,7 @@ class ConfiguredContent:
             profile = for_skill(data.get("skill_version"))
             phased = data.get("skill_version") in SCOPED_SKILLS
             segment = data.get("segment")
-            passage_only = segment in ("passage", "length_repair")
+            passage_only = segment == "passage"
             if operation == "generate" and segment in ("passage", "length_repair", "questions"):
                 system += _segment_prompt(segment, data)
                 if any(d["code"] == "schema_validation" for d in data.get("defects", ())):
@@ -2055,9 +2264,20 @@ class ConfiguredContent:
             settings = content_settings(
                 settings, operation, segment=segment, scoped_review=bool(data.get("solve_scope")),
             )
+            configured = resolve_reading(
+                settings, operation, require_credentials=self.require_credentials,
+            )
             config = resolve_content(
                 settings, operation, require_credentials=self.require_credentials,
             )
+            optional_disable = (
+                configured.explicit_thinking is None and config.explicit_thinking is False
+            )
+            mandatory_disable = (
+                configured.explicit_thinking is False or configured.reasoning_effort == "none"
+            )
+            if mandatory_disable and config.adapter == "kilo" and config.model == "kilo-auto/free":
+                raise ProviderError("unsupported_parameters", "thinking")
             self.metadata.update(
                 config.metadata(), operation=operation, request_attempted=False, http_attempts=0,
             )
@@ -2091,6 +2311,8 @@ class ConfiguredContent:
                 or config.adapter == "kilo"
                 or (flexible and config.adapter in ("custom", "deepseek"))
             )
+            keyed_route = keyed
+            keyed = keyed and segment != "length_repair"
             review = operation == "review"
             questions = []
             if review and phased and profile.severity_findings:
@@ -2549,12 +2771,19 @@ class ConfiguredContent:
                         }
                     if data.get("draft_version") == "2.0.0" and operation in ("review", "refine"):
                         _ground_retry(full, data)
-                return _strict_schema(full, keep_constraints=keyed)
+                if segment == "length_repair":
+                    refs = [row["ref"] for row in data["passage_repair"]["paragraphs"]]
+                    full["$defs"]["DraftParagraph"]["properties"]["ref"] = {"enum": refs}
+                    full["properties"]["replacements"].update(
+                        minItems=len(refs), maxItems=len(refs),
+                    )
+                return _strict_schema(full, keep_constraints=keyed or segment == "length_repair")
 
             paced = self.db is not None and self.deadline is not None
-            spacing = self.settings.reading_free_spacing_seconds if keyed else 0
-            if keyed and phased and self.settings.reading_custom_spacing_seconds is not None:
-                spacing = self.settings.reading_custom_spacing_seconds
+            spacing = self.settings.reading_free_spacing_seconds if keyed_route else 0
+            custom_spacing = self.settings.reading_custom_spacing_seconds
+            if keyed_route and phased and custom_spacing is not None:
+                spacing = custom_spacing
             threshold = self.settings.reading_provider_failure_threshold
             claim = reliability.route_claim(self.db, config) if paced else nullcontext()
             with claim as route:
@@ -2570,20 +2799,93 @@ class ConfiguredContent:
                     config = replace(config, deadline_seconds=min(config.deadline_seconds, left))
                 error = None
                 returned = False
+                attempts = []
+                transport_config = config
+
+                def record(metadata, outcome):
+                    entry = {
+                        k: v for k, v in metadata.items()
+                        if not k.startswith("_")
+                        and k not in {"request_attempted", "http_attempts", "citations"}
+                    }
+                    entry.update(
+                        segment=segment or operation, operation=operation, method="POST",
+                        outcome=outcome, attempt=len(attempts),
+                        compatibility_retry=len(attempts) > 1,
+                    )
+                    attempts[-1] = entry
+                    if self.persist_attempt is not None:
+                        self.persist_attempt(attempts)
+
                 try:
                     packet = {key: value for key, value in data.items() if not key.startswith("_")}
-                    if passage_only:
+                    if segment in ("passage", "length_repair"):
                         packet["slots"] = [{"slot": data["slots"][0]["slot"]}]
-                        packet.pop("passage_word_counts", None)
-                    raw, model, usage = transport.complete(
-                        schema, operation, packet, system, config, self.metadata,
-                        adapt_schema=adapt, reading_metadata=True,
-                        **({"exchange": self.exchange} if self.exchange is not None else {}),
-                    )
-                    returned = True
-                except ProviderError as exc:
-                    error = exc
-                    raise
+                    for index in range(2):
+                        if self.deadline is not None:
+                            left = self.deadline - monotonic()
+                            if left <= 0:
+                                raise ProviderError("module_deadline")
+                            transport_config = replace(
+                                transport_config,
+                                deadline_seconds=min(transport_config.deadline_seconds, left),
+                            )
+                        wire = {}
+
+                        def dispatched(metadata):
+                            attempts.append({})
+                            record(metadata, "interrupted")
+
+                        wire["_on_dispatch"] = dispatched
+                        wire["_on_headers"] = lambda metadata: record(metadata, "interrupted")
+                        outcome = "interrupted"
+                        try:
+                            raw, model, usage = transport.complete(
+                                schema, operation, packet, system, transport_config, wire,
+                                adapt_schema=adapt, reading_metadata=True,
+                                exchange=self.exchange,
+                            )
+                            if mandatory_disable and (
+                                not wire.get("wire_reasoning")
+                                or wire.get("reasoning_control")
+                                == "reasoning_observed_despite_disable"
+                            ):
+                                raise ProviderError("unsupported_parameters", "thinking")
+                            outcome = "returned"
+                        except ProviderError as exc:
+                            outcome = exc.code
+                            error = exc
+                        finally:
+                            if wire.get("request_attempted") is True:
+                                if len(attempts) == index:
+                                    attempts.append({})
+                                record(wire, outcome)
+                            self.metadata = {k: v for k, v in wire.items() if not k.startswith("_")}
+                            self.metadata.update(
+                                inference_attempts=attempts, http_attempts=len(attempts),
+                                request_attempted=bool(attempts),
+                            )
+                        if outcome == "returned":
+                            returned = True
+                            error = None
+                            break
+                        assert error is not None
+                        alternative = _compatible_alternative(
+                            transport_config, wire.get("compatibility_issue"),
+                            optional_disable=optional_disable,
+                        )
+                        has_room = self.compatibility_room is None or self.compatibility_room()
+                        if (
+                            index or not alternative or not wire.get("request_attempted")
+                            or not has_room
+                        ):
+                            raise error
+                        if paced:
+                            reservation = reliability.acquire(
+                                self.db, route, spacing, self.deadline, threshold=threshold,
+                                probe_cooldown=self.settings.reading_provider_cooldown_seconds,
+                            )
+                        transport_config = alternative
                 finally:
                     if paced and (returned or error and error.code in reliability.ROUTE_FAILURES):
                         reliability.report(
@@ -2643,7 +2945,13 @@ class ConfiguredContent:
                         raw = unpacked
             return raw, model, usage
         except ProviderError as exc:
-            self.metadata.update(exc.metadata)
+            for key, value in exc.metadata.items():
+                self.metadata.setdefault(key, value)
+            exc.metadata.update({
+                key: self.metadata[key]
+                for key in ("request_attempted", "http_attempts", "inference_attempts")
+                if key in self.metadata
+            })
             if exc.parameter:
                 self.metadata["error_parameter"] = exc.parameter
                 if exc.code == "unsupported_parameters" and exc.parameter in {
@@ -2707,6 +3015,17 @@ def _trace(ctx):
         else ctx.blueprint_version,
         "draft_contract_id": f"reading-{ctx.operation}-draft",
     }
+
+
+def _check_frozen_prose(previous, successor):
+    before = {p.slot: (p.title, p.paragraphs) for p in previous.passages}
+    after = {p.slot: (p.title, p.paragraphs) for p in successor.passages}
+    if before != after:
+        changed = sorted(
+            ref for ref in before.keys() | after.keys() if before.get(ref) != after.get(ref)
+        )
+        slot = changed[0]
+        raise DraftFailure(Defect("refinement", "refinement_scope", slot))
 
 
 def _check_refinement(original, successor):
@@ -3069,6 +3388,14 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
         )
         return GenerationResult(None, None, (code,))
 
+    if (
+        isinstance(content, ConfiguredContent) and provenance.get("stage_configuration")
+        and provenance["stage_configuration"] != _stage_pins(content.settings)
+    ):
+        return fail(
+            "review_pending", FailureCategory.EXECUTION, "stage_configuration_changed",
+            retry=True, delay=settings.reading_provider_configuration_cooldown_seconds,
+        )
     if provenance.get("semantic_required") and semantic is None:
         return fail(
             "review_pending", FailureCategory.EXECUTION, "semantic_provider_unavailable",
@@ -3208,6 +3535,17 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
         llm_log.bind(
             operation=operation, segment=operation, attempt=counts[operation], call_id=None,
         )
+        if isinstance(content, ConfiguredContent):
+            def persist_attempt(entries):
+                call["inference_attempts"] = entries
+                provenance["request_budget_used"] = request_base + len(entries)
+                persist()
+
+            request_base = provenance["request_budget_used"] - reservation_size
+            reserve = 1 if operation == "refine" else 0
+            content.compatibility_room = lambda: request_base + 2 + reserve <= http_limit
+            content.persist_attempt = persist_attempt
+        charged = provenance["request_budget_used"]
         call_started = monotonic()
         try:
             if monotonic() >= deadline:
@@ -3248,13 +3586,12 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
                 if isinstance(record, dict):
                     record["operation"] = operation
             actual = _request_charge(call, reservation_size)
-            provenance["request_budget_used"] += actual - reservation_size
+            provenance["request_budget_used"] = charged + actual - reservation_size
+            if isinstance(content, ConfiguredContent):
+                content.persist_attempt = content.compatibility_room = None
             provenance["content_operations"] += _operation_charge(call) - 1
             if operation == "refine" and call.get("request_attempted") is False:
                 meta["refinements"] -= 1
-            usage_total["requests_attempted"] = usage_total.get("requests_attempted", 0) + int(
-                call.get("request_attempted") is True
-            )
             call["latency_ms"] = round((monotonic() - call_started) * 1000)
             provenance["trace_time_to_complete_ms"] = (
                 provenance.get("trace_time_to_complete_ms", 0) + call["latency_ms"]
@@ -3264,7 +3601,7 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
                     total = usage_total.setdefault(key, {"sum": 0, "observations": 0})
                     total["sum"] += value["sum"]
                     total["observations"] += value["observations"]
-                elif key == "validation_failures":
+                elif key != "operations":
                     usage_total[key] = usage_total.get(key, 0) + value
             llm_log.event(
                 "attempt_end", duration_ms=call["latency_ms"], outcome=call["outcome"],
@@ -3384,6 +3721,7 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
             )
             previous_draft = scoped.Generation230.model_validate(previous)
             enforce_preservation(previous_draft, successor_draft, scope)
+            _check_frozen_prose(previous_draft, successor_draft)
             # Assemble with a fresh ID namespace so changed items cannot reuse
             # old IDs. The bank row and its candidate identity stay stable.
             successor = assemble(
@@ -3564,6 +3902,12 @@ def generate(
         if title:
             previous_content = (*previous_content, title)
     slots = slot_table(ctx, allocations)
+    reading_operations = dict(
+        line.split(": ", 1)
+        for fragment in ctx.instruction_fragments
+        if fragment.sources == ("references/competencies.yaml",)
+        for line in fragment.content.splitlines()
+    )
     sample = _duplicate_sample(contexts["review"])
     trace_id = llm_log.trace_id()
     reasons: list[str] = []
@@ -3593,6 +3937,9 @@ def generate(
             and monotonic() < deadline
         )
 
+    stage_configuration = (
+        _stage_pins(content.settings) if isinstance(content, ConfiguredContent) else None
+    )
     carry_delay = 0.0
     initial_review = None
     extras = (
@@ -3619,6 +3966,7 @@ def generate(
         llm_log.event("candidate")
         provenance = {
             "trace_id": trace_id,
+            "stage_configuration": stage_configuration,
             "retry_count": attempt,
             "fixture": fixture,
             "semantic_required": semantic is not None,
@@ -3725,6 +4073,8 @@ def generate(
                     sources=[r["source"] for r in examples],
                     supplement_chars=len(json.dumps(examples)),
                 )
+                if segment == "length_repair":
+                    call["passage_repair"] = deepcopy(data["passage_repair"])
                 provenance["calls"].append(call)
                 trace_calls.append(call)
                 llm_log.bind(segment=segment, attempt=call["attempt"], call_id=None)
@@ -3735,6 +4085,19 @@ def generate(
                     request_chars=len(json.dumps(data, ensure_ascii=False, default=str)),
                     transport_retry=retry,
                 )
+                if isinstance(content, ConfiguredContent):
+                    def persist_attempt(entries):
+                        call["inference_attempts"] = entries
+                        count = requests - reservation_size + len(entries)
+                        provenance["request_budget_used"] = count
+                        db.execute(
+                            "UPDATE reading_modules SET provenance=%s WHERE id=%s",
+                            (Jsonb(provenance), module_id),
+                        )
+
+                    reserve = data.get("_http_reserve", 1 if operation == "refine" else 0)
+                    content.compatibility_room = lambda: requests + 1 + reserve <= http_limit
+                    content.persist_attempt = persist_attempt
                 start = monotonic()
                 raw = None
                 try:
@@ -3780,8 +4143,29 @@ def generate(
                             footprint("reading.bank.draft_schema_rejected")
                         raise
                     call["schema_valid"] = True
-                    if data.get("segment"):
+                    if segment == "length_repair":
+                        original = scoped.Passage230.model_validate(
+                            {"passages": data["previous_passages"]}
+                        )
+                        report = call["passage_repair"]
+                        report["returned_refs"] = [p.ref for p in output.replacements]
+                        repaired = _apply_passage_repair(original, output, data)
+                        metrics = _passage_metrics(repaired.model_dump()["passages"])
+                        actual = metrics["passage_words"]
+                        words = data["slots"][0]["words"]
+                        valid = passage_length_ok(actual, words["min"], words["max"])
+                        report.update(
+                            repaired_words=actual,
+                            outcome="accepted" if valid else "passage_length",
+                        )
+                        output = repaired
+                    elif data.get("segment"):
                         _check_segment_slots(output, data)
+                        if segment == "questions":
+                            call["question_slots"] = len(output.questions)
+                            call["matching_groups"] = sum(
+                                g["family"] in MATCHING for g in data["slots"][0]["groups"]
+                            )
                     provenance["stages"][f"{segment}_draft"] = "passed"
                     llm_log.event("validated", payload=output.model_dump())
                     return output
@@ -3831,9 +4215,15 @@ def generate(
                     raise
                 finally:
                     if isinstance(content, ConfiguredContent):
+                        content.persist_attempt = content.compatibility_room = None
                         call.update(
                             {k: v for k, v in content.metadata.items() if k != "normalizations"}
                         )
+                    if segment == "length_repair":
+                        call["passage_repair"].setdefault("outcome", call.get("outcome"))
+                        call["passage_repair"]["http_attempts"] = call.get("http_attempts")
+                        call["passage_repair"]["logical_operations"] = _operation_charge(call)
+                        llm_log.event("passage_repair", **call["passage_repair"])
                     requests += _request_charge(call, reservation_size) - reservation_size
                     calls += _operation_charge(call) - 1
                     provenance.update(content_operations=calls, request_budget_used=requests)
@@ -3993,44 +4383,17 @@ def generate(
                     blind_findings=review_findings,
                 )
             if op == "generate":
-                draft = _author_module(ask, room, record_failure, details, settings)
+                draft = _author_module(
+                    ask, room, record_failure,
+                    {**details, "_reading_operations": reading_operations}, settings,
+                )
                 provenance["stages"]["generate_draft"] = "passed"
             else:
                 draft = ask(scoped.Refinement230, op, details)
             if op == "refine":
                 assert previous is not None
                 enforce_preservation(previous, draft, scope)
-                # Preserve frozen passage prose when only matching-group or
-                # question-level defects are being repaired. Group options and
-                # dependent questions may change, but passage paragraphs must
-                # stay identical so a group-only repair never regenerates prose.
-                if feedback and all(
-                    defect.code
-                    in {
-                        "missing_distractor",
-                        "heading_group",
-                        "group_members",
-                        "group_reuse",
-                        "group_headers",
-                        "group_options",
-                        "review_distractors",
-                    }
-                    for defect in feedback
-                ):
-                    prev_passages = {p.slot: p for p in previous.passages}
-                    new_passages = {p.slot: p for p in draft.passages}
-                    for slot in prev_passages:
-                        if slot in scope and slot in new_passages:
-                            old_paras = [
-                                (p.ref, p.text) for p in prev_passages[slot].paragraphs
-                            ]
-                            new_paras = [
-                                (p.ref, p.text) for p in new_passages[slot].paragraphs
-                            ]
-                            if old_paras != new_paras:
-                                raise DraftFailure(
-                                    Defect("refinement", "refinement_scope", slot)
-                                )
+                _check_frozen_prose(previous, draft)
             original = previous_assembly if op == "refine" else None
             try:
                 result = assemble(

@@ -144,6 +144,9 @@ class Settings(BaseSettings):
     reading_passage_attempts: int = Field(default=2, ge=1, le=3)
     reading_question_attempts: int = Field(default=2, ge=1, le=3)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
+    reading_passage_model: str = ""
+    reading_passage_repair_model: str = ""
+    reading_questions_model: str = ""
     reading_passage_max_completion_tokens: PositiveInt = 2500
     reading_questions_max_completion_tokens: PositiveInt = 5000
     reading_waiting_only: bool = True

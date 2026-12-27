@@ -16,6 +16,8 @@ a final rejection.
 
 from collections import Counter
 
+from . import ledger
+
 ACCEPTED = {"accepted"}
 BUDGET_OUTCOMES = {"budget", "call_budget", "recovery_exhausted"}
 EDUCATIONAL = "educational"
@@ -315,6 +317,7 @@ def summarize(rows: list[dict]) -> dict:
         "passage_call_attempts": passage_calls,
         "generation_call_attempts": generation_calls,
         "outcomes": dict(sorted(outcomes.items())),
+        "operation_ledger": ledger.campaign(rows),
         "events_by_category": dict(
             Counter(e.get("category") for e in events if e.get("category"))
         ),

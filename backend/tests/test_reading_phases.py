@@ -349,6 +349,13 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
         assert not config.thinking and not config.web_search
         assert "_fallback_model" not in packet
         calls.append((config.model, config.max_completion_tokens))
+        metadata["wire_reasoning"] = {"reasoning": {"effort": "none"}}
+        if model is scope.ParagraphRepair:
+            refs = {row["ref"] for row in packet["passage_repair"]["paragraphs"]}
+            assert set(wire["properties"]) == {"replacements"}
+            return {"replacements": [
+                p for p in sample["passages"][0]["paragraphs"] if p["ref"] in refs
+            ]}, config.model, {}
         if model is scope.Passage230:
             passage_props = wire["properties"]["passages"]["properties"]["passage-a"]["properties"]
             assert "questions" not in packet["slots"][0]
@@ -419,12 +426,13 @@ def test_segment_wire_shapes_and_routes(monkeypatch, wire_shape):
     raw, _, _ = content.complete(scope.Passage230, "generate", {**data, "segment": "passage"}, "")
     frozen = scope.Passage230.model_validate(raw).model_dump()["passages"]
     repair, _, _ = content.complete(
-        scope.Passage230, "generate", {
+        scope.ParagraphRepair, "generate", {
             **data, "segment": "length_repair", "previous_passages": frozen,
-            "passage_word_counts": bank._passage_metrics(frozen),
+            "passage_repair": {"original_words": 500, "target_words": 675,
+                               "paragraphs": [{"ref": "b"}]},
         }, "",
     )
-    assert scope.Passage230.model_validate(repair).model_dump()["passages"] == frozen
+    assert scope.ParagraphRepair.model_validate(repair).replacements[0].ref == "b"
     raw, _, _ = content.complete(
         scope.Bank230,
         "generate",
@@ -671,15 +679,18 @@ def test_segmented_generation_and_bounded_retries(configured_reading_site, failu
                 # Schema failure before the other segment or the blind review can run.
                 value.pop("passages" if segment == "passage" else "questions")
             elif (failure in ("short", "bad_repair") and segment == "passage") or (
-                failure == "always_short" and segment in ("passage", "length_repair")
+                failure == "always_short" and segment == "passage"
             ):
                 value["passages"][0]["paragraphs"] = [
                     {**p, "text": "Short text."} for p in original
                 ]
             if segment == "length_repair":
-                assert data["passage_word_counts"]["passage_words"] < 100
+                assert data["passage_repair"]["original_words"] < 100
+                if failure == "always_short":
+                    for paragraph in value["replacements"]:
+                        paragraph["text"] = "Short text."
                 if failure == "bad_repair" and calls.count(("length_repair", None)) == 1:
-                    value["passages"][0]["extra"] = "filtered by the schema"
+                    value["replacements"][0]["extra"] = "unexpected field"
             if segment == "questions":
                 assert data["frozen_passages"][0]["paragraphs"] == original
                 if failure == "always_partial" or (
@@ -718,7 +729,9 @@ def test_segmented_generation_and_bounded_retries(configured_reading_site, failu
     elif failure == "short":
         expected.insert(1, ("length_repair", None))
         assert row["last_rejection"] == "passage_length"
-        assert row["calls"][0]["passage_words"] < row["calls"][1]["passage_words"]
+        assert (
+            row["calls"][0]["passage_words"] < row["calls"][1]["passage_repair"]["repaired_words"]
+        )
     elif failure:
         index = 0 if failure == "passage" else 1
         expected[index : index + 1] = [(failure, None), (failure, None)]

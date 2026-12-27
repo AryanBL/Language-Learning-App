@@ -18,6 +18,10 @@ class PassageOnly(Contract):
     paragraphs: list[DraftParagraph]
 
 
+class ParagraphRepair(Contract):
+    replacements: list[DraftParagraph] = Field(min_length=1, max_length=9)
+
+
 class GroupsOnly(Contract):
     slot: Ref
     groups: list[timed.Group]

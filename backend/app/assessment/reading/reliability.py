@@ -11,7 +11,7 @@ from app.assessment import llm_log
 from app.assessment.text_ai.configuration import PERMANENT_ERRORS, ProviderError
 
 ROUTE_FAILURES = PERMANENT_ERRORS | {
-    "rate_limit", "timeout", "connection", "provider_error",
+    "rate_limit", "timeout", "connection", "dns_failure", "provider_error",
     "reasoning_only_truncated", "empty_response",
 }
 OPERATION_RETRIES = {"content_truncated", "truncated_json"}

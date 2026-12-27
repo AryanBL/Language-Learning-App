@@ -1,0 +1,437 @@
+"""Offline v2.6.0 reviewer cases and measurements using the production blind projection."""
+
+from collections import Counter
+from copy import deepcopy
+from dataclasses import dataclass, field
+from pathlib import Path
+from time import monotonic
+from typing import Any
+
+from . import bank, draft_contracts_v3, scope
+from .defects import DraftFailure, FailureCategory
+from .skill import select_allocations
+from .text import ReadingError, matches
+
+
+@dataclass(frozen=True)
+class Finding:
+    dimension: str
+    slot: str
+    severity: str
+
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    changes: dict = field(default_factory=dict)
+    slot: int = 5
+    findings: tuple[Finding, ...] = ()
+    unsolved: bool = False
+    structural_failure: str | None = None
+
+
+CASES = (
+    Case("clean"),
+    Case("wrong_key", {"answer": "b"}),
+    Case(
+        "ambiguous",
+        {"prompt": "What is the author discussing?"},
+        findings=(Finding("clarity", "q-a-5", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "unanswerable",
+        {"prompt": "How many visits did the completed trial record?"},
+        findings=(Finding("clarity", "q-a-5", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "unsupported_inference",
+        {"prompt": "What does the article imply about the mayor's salary?"},
+        findings=(Finding("external_knowledge", "q-a-5", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "implausible_distractor",
+        {"distractor": "Build a railway under the moon."},
+        findings=(Finding("distractors", "q-a-5", "major"),),
+    ),
+    Case(
+        "multiple_answers",
+        {"distractor": "Test a staffed evening at one branch first."},
+        findings=(Finding("clarity", "q-a-5", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "leakage",
+        {"prompt": "The author wants a limited trial. Who or what decides its value?"},
+        slot=9,
+        findings=(Finding("leakage", "q-a-9", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "difficulty",
+        {"prompt": "Which option begins with the word Test?"},
+        slot=10,
+        findings=(Finding("difficulty", "q-a-10", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "competency",
+        {"prompt": "Which option includes both the words visits and delays?"},
+        slot=10,
+        findings=(Finding("competency", "q-a-10", "major"),),
+        unsolved=True,
+    ),
+    Case(
+        "advisory",
+        {"prompt": "What central proposal is propounded in the article?"},
+        findings=(Finding("clarity", "q-a-5", "minor"),),
+    ),
+    Case(
+        "invalid_evidence",
+        {
+            "evidence": {
+                "kind": "text",
+                "anchors": [
+                    {"paragraph": "a", "text": "The library has never lent any books."},
+                ],
+            }
+        },
+        structural_failure="excerpt_not_found",
+    ),
+)
+
+
+def _article():
+    path = Path(__file__).with_name("benchmark") / "library.md"
+    title, *paragraphs = path.read_text(encoding="utf-8").strip().split("\n\n")
+    return title, [
+        {"ref": ref, "text": paragraph}
+        for ref, paragraph in zip("abcdefgh", paragraphs, strict=True)
+    ]
+
+
+def _source():
+    ctx = bank.load_blueprint_contexts("en", "B2", "2.0.0", skill_version="2.6.0")["generate"]
+    allocations = select_allocations(ctx.blueprint)
+    slots = bank.slot_table(ctx, allocations)
+    title, paragraphs = _article()
+
+    def anchor(ref, text):
+        return {"paragraph": ref, "text": text}
+
+    def item(index, prompt, answer, *anchors, **extra):
+        return {
+            "slot": f"q-a-{index}",
+            "family": slots[0]["questions"][index - 1]["family"],
+            "prompt": prompt,
+            "answer": answer,
+            "justification": "See cited text.",
+            "evidence": {"kind": "text", "anchors": list(anchors)},
+            **extra,
+        }
+
+    def options(*texts):
+        return [{"ref": ref, "text": value} for ref, value in zip("abcd", texts, strict=True)]
+
+    group = slots[0]["groups"][0]["ref"]
+    questions = [
+        item(
+            1,
+            "Which street is the library on?",
+            ["King Street"],
+            anchor("a", "On King Street,"),
+            normalization={"ignore_case": True, "surrounding_punctuation": ""},
+        ),
+        item(
+            2,
+            "What colour is the return box?",
+            ["blue"],
+            anchor("a", "Its blue return box"),
+            normalization={"ignore_case": True, "surrounding_punctuation": ""},
+        ),
+        item(
+            3,
+            'What does "slack" mean in paragraph c?',
+            "b",
+            anchor("c", "slack in the staffing rota"),
+            options=options(
+                "A dispute over duties",
+                "Some available capacity",
+                "A payment due soon",
+                "A break in communication",
+            ),
+        ),
+        item(
+            4,
+            "What does the opening pronoun in the second sentence of paragraph b refer to?",
+            "a",
+            expression=anchor("b", "It"),
+            referent=anchor("b", "The evening bus"),
+            additional_anchors=[],
+            options=options("The evening bus", "the library", "That gap", "a residential street"),
+        ),
+        item(
+            5,
+            "What is the main proposal of the article?",
+            "a",
+            anchor("a", "the council should test a narrower extension at this branch first"),
+            options=options(
+                "Test a limited extension before deciding whether to expand.",
+                "Replace the staffed desk with automated borrowing.",
+                "Extend opening by the same amount at every branch.",
+                "Move the library to a more accessible residential street.",
+            ),
+        ),
+        item(
+            6,
+            "The branch is a useful site for a trial partly because",
+            "a",
+            anchor("b", "someone can reach the reading room and leave again"),
+            group=group,
+        ),
+        item(
+            7,
+            "The housing form in paragraph d shows that",
+            "b",
+            anchor(
+                "d", "A reader who cannot finish an online housing form gains little from a locker"
+            ),
+            group=group,
+        ),
+        item(
+            8,
+            "Paragraph f qualifies the trial proposal by considering how",
+            "c",
+            anchor("f", "some people who already rely on a staffed desk may have to wait"),
+            group=group,
+        ),
+        item(
+            9,
+            "When should the later closing time become permanent, in the author's view?",
+            "c",
+            anchor(
+                "f", "it improves access without creating a comparable barrier earlier in the day"
+            ),
+            options=options(
+                "When the first evening brings a large crowd.",
+                "When all branches agree to follow the same schedule.",
+                "When it improves access without a similar loss earlier in the day.",
+                "When book loans account for most evening visits.",
+            ),
+        ),
+        item(
+            10,
+            "How does paragraph g qualify what paragraph f asks the trial to measure?",
+            "a",
+            anchor(
+                "f", "record delays in the existing service alongside visits during the extension"
+            ),
+            anchor("g", "the same timetable can produce different access in two places"),
+            options=options(
+                "Test visits and delays locally, then consider transport before transferring.",
+                "Repeat the same head count at each branch before measuring service delays.",
+                "Adjust local transport until each branch can copy the initial schedule.",
+                "Include only visitors who can reach all branches at the same time.",
+            ),
+        ),
+    ]
+    questions[3].pop("evidence")
+    return (
+        ctx,
+        allocations,
+        slots,
+        {
+            "passages": [
+                {
+                    "slot": "passage-a",
+                    "title": title,
+                    "paragraphs": paragraphs,
+                    "groups": [
+                        {
+                            "ref": group,
+                            "instructions": "Choose the best ending.",
+                            "headers": [],
+                            "reuse": False,
+                            "options": options(
+                                "people can get there and back after work.",
+                                "some visitors need the help of a staff member.",
+                                "earlier visitors might face longer waits.",
+                                "afternoon deliveries might become more frequent.",
+                            ),
+                        }
+                    ],
+                }
+            ],
+            "questions": questions,
+            "rationale": "Manually authored B2 reviewer benchmark.",
+        },
+    )
+
+
+def _assemble(raw, ctx, allocations, slots):
+    draft = bank._validate_response(scope.Generation230, raw)
+    assembly = bank.assemble(draft, ctx, slots, "89f114a8-5f87-4bdc-8200-e177c0423a58")
+    return bank._validate_assembly(assembly, ctx, allocations, {}, "benchmark")
+
+
+def _rate(numerator, denominator):
+    return {
+        "value": numerator / denominator if denominator else None,
+        "numerator": numerator,
+        "denominator": denominator,
+    }
+
+
+def _evidence_locations(evidence):
+    if evidence is None:
+        return None
+    return (
+        {(a.paragraph_id, a.start, a.end, a.text) for a in evidence.anchors},
+        set(evidence.searched_paragraph_ids),
+        bool(evidence.support_absent),
+        bool(evidence.contradiction_absent),
+    )
+
+
+def _evaluate(case, reviewer, source, clean):
+    ctx, allocations, slots, base = source
+    raw = deepcopy(base)
+    item = raw["questions"][case.slot - 1]
+    item.update({k: v for k, v in case.changes.items() if k != "distractor"})
+    if "distractor" in case.changes:
+        item["options"][1]["text"] = case.changes["distractor"]
+    result: dict[str, Any] = {"case": case.name}
+    try:
+        assembly = _assemble(raw, ctx, allocations, slots)
+    except DraftFailure as exc:
+        # Structural cases are measured at the validation boundary, without calling a reviewer.
+        return result | {"structural_failure": str(exc), "review_requested": False}
+    packet = {"public": bank._review_projection(assembly, ctx.skill_version)}
+    started = monotonic()
+    value, usage = reviewer(
+        draft_contracts_v3.Review,
+        "review",
+        bank._config(ctx) | packet,
+        bank.load_blueprint_contexts(
+            "en",
+            "B2",
+            "2.0.0",
+            skill_version=ctx.skill_version,
+        )["review"].compile(families={q["family"] for q in raw["questions"]}),
+    )
+    result.update(
+        review_requested=True, latency_ms=round((monotonic() - started) * 1000), usage=usage
+    )
+    try:
+        draft = bank._validate_response(draft_contracts_v3.Review, value)
+    except DraftFailure as exc:
+        return result | {"schema_valid": False, "review_error": str(exc)}
+    result["schema_valid"] = True
+    try:
+        bank._check_review_contract(draft, bank.for_skill(ctx.skill_version))
+        review = bank._assemble_review(draft, assembly, ctx.skill_version, {})
+    except (DraftFailure, ReadingError) as exc:
+        return result | {"contract_valid": False, "review_error": str(exc)}
+    result["contract_valid"] = True
+    clean_keys = {key.unit_id: key for key in clean.candidate.private_answers}
+    candidate_keys = {key.unit_id: key for key in assembly.candidate.private_answers}
+    questions = {q.public["id"]: slot for slot, q in assembly.questions.items()}
+    assessed = case.slot - 1
+    unsolved_id = assembly.candidate.public.scoring_units[assessed].id if case.unsolved else None
+    reviewed = {unit.unit_id: unit for unit in review.units}
+    correct_answers = sum(
+        unit_id in reviewed
+        and (
+            reviewed[unit_id].answer is None
+            if unit_id == unsolved_id
+            else reviewed[unit_id].answer is not None and matches(key, reviewed[unit_id].answer)
+        )
+        for unit_id, key in clean_keys.items()
+    )
+    agreement = sum(
+        unit_id in reviewed
+        and reviewed[unit_id].answer is not None
+        and matches(key, reviewed[unit_id].answer)
+        for unit_id, key in candidate_keys.items()
+    )
+    # Alternative grounding requires adjudication beyond the saved exact spans.
+    evidence_correct = sum(
+        unit_id in reviewed
+        and _evidence_locations(reviewed[unit_id].evidence) == _evidence_locations(key.evidence)
+        for unit_id, key in clean_keys.items()
+        if unit_id != unsolved_id
+    )
+    actual = Counter(
+        (finding.dimension, questions.get(target, target), finding.severity)
+        for finding in review.findings
+        for target in finding.affected_ids
+    )
+    expected = Counter((f.dimension, f.slot, f.severity) for f in case.findings)
+    actual_targets = Counter((d, slot) for (d, slot, _), n in actual.items() for _ in range(n))
+    expected_targets = Counter((d, slot) for (d, slot, _), n in expected.items() for _ in range(n))
+    tp = sum((actual_targets & expected_targets).values())
+    fp, fn = sum(actual_targets.values()) - tp, sum(expected_targets.values()) - tp
+    severity = sum((actual & expected).values())
+    actionable = sum(
+        bool(f.reason.strip() and f.affected_ids)
+        and (f.dimension != "difficulty" or f.severity == "minor" or bool(f.reading_operation))
+        for f in review.findings
+    )
+    try:
+        bank.validate_review(assembly.candidate, review)
+    except ReadingError as exc:
+        stage = "review_quality" if exc.args[0].startswith("review_") else "review_contract"
+        defect = bank.Defect(stage, str(exc)).classified()
+        accepted = False if defect.category == FailureCategory.EDUCATIONAL else None
+        result["review_error"] = str(exc)
+    else:
+        accepted = True
+    expected_acceptance = "answer" not in case.changes and not any(
+        f.severity in {"major", "critical"} for f in case.findings
+    )
+    return result | {
+        "answer_accuracy": _rate(correct_answers, len(clean_keys)),
+        "answer_agreement": _rate(agreement, len(candidate_keys)),
+        "exact_evidence_accuracy": _rate(evidence_correct, len(clean_keys) - case.unsolved),
+        "findings": {"true_positive": tp, "false_positive": fp, "false_negative": fn},
+        "precision": _rate(tp, tp + fp),
+        "recall": _rate(tp, tp + fn),
+        "f1": _rate(2 * tp, 2 * tp + fp + fn),
+        "severity_accuracy": _rate(severity, tp),
+        "finding_target_accuracy": _rate(tp, sum(actual_targets.values())),
+        "mechanical_actionability": _rate(actionable, len(review.findings)),
+        "expected_acceptance": expected_acceptance,
+        "accepted": accepted,
+        "false_rejection": _rate(
+            int(accepted is False), int(expected_acceptance and accepted is not None)
+        )
+        if expected_acceptance
+        else _rate(0, 0),
+        "false_acceptance": _rate(
+            int(accepted is True), int(not expected_acceptance and accepted is not None)
+        )
+        if not expected_acceptance
+        else _rate(0, 0),
+    }
+
+
+def run(reviewer, cases=CASES, *, repeats=1):
+    """Measure caller-supplied responses without a default provider or generation call."""
+    if repeats < 1:
+        raise ValueError("At least one repetition is required")
+    source = _source()
+    ctx, allocations, slots, raw = source
+    clean = _assemble(raw, ctx, allocations, slots)
+    results = []
+    for case in cases:
+        runs = [_evaluate(case, reviewer, source, clean) for _ in range(repeats)]
+        # Agreement of validated decisions across repetitions, excluding inconclusive responses.
+        decisive = [r["accepted"] for r in runs if r.get("accepted") is not None]
+        pairs = len(decisive) * (len(decisive) - 1) // 2
+        consistent = sum(n * (n - 1) // 2 for n in Counter(decisive).values())
+        results.append(
+            {"case": case.name, "runs": runs, "decision_consistency": _rate(consistent, pairs)}
+        )
+    return results

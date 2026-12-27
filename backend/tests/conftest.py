@@ -1,11 +1,13 @@
 import os
+import socket
+from ipaddress import ip_address
 from uuid import uuid4
 
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from psycopg import sql
-from psycopg.conninfo import make_conninfo
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.rows import dict_row
 
 from app.assessment.writing.text_ai.configuration import Overrides
@@ -28,11 +30,54 @@ def isolate_dotenv(monkeypatch):
     get_settings.cache_clear()
 
 
+def _local_host(host):
+    if host in {"localhost", None}:
+        return True
+    try:
+        return ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+@pytest.fixture(autouse=True)
+def offline_network(monkeypatch, isolate_dotenv):
+    if os.environ.get("RUN_LIVE_AI_TESTS") == "1":
+        return
+    monkeypatch.setenv("RUN_LIVE_AI_TESTS", "0")
+
+    def only_local_connect(original):
+        def connect(sock, address):
+            if sock.family in (socket.AF_INET, socket.AF_INET6) and not _local_host(address[0]):
+                raise AssertionError("Offline test attempted an external connection")
+            return original(sock, address)
+        return connect
+
+    resolve = socket.getaddrinfo
+
+    def local_lookup(host, *args, **kwargs):
+        if not _local_host(host):
+            raise AssertionError("Offline test attempted an external DNS lookup")
+        return resolve(host, *args, **kwargs)
+
+    monkeypatch.setattr(socket.socket, "connect", only_local_connect(socket.socket.connect))
+    monkeypatch.setattr(socket.socket, "connect_ex", only_local_connect(socket.socket.connect_ex))
+    monkeypatch.setattr(socket, "getaddrinfo", local_lookup)
+
+
 @pytest.fixture
 def database():
     base = os.getenv("PROFILE_TEST_DATABASE_URL")
     if not base:
         pytest.skip("PROFILE_TEST_DATABASE_URL required for isolated PostgreSQL schemas")
+    connection = conninfo_to_dict(base)
+    if os.environ.get("RUN_LIVE_AI_TESTS") != "1":
+        host = connection.get("host", "")
+        address = connection.get("hostaddr")
+        if (
+            not host or (not host.startswith("/") and not _local_host(host))
+            or (address is not None and not _local_host(address)) or "service" in connection
+        ):
+            pytest.fail("Offline integration requires an explicit local PostgreSQL DSN")
     schema = "sprint_test_" + uuid4().hex
     with psycopg.connect(base, autocommit=True) as db:
         db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))

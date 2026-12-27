@@ -98,7 +98,9 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
         schema = body["response_format"]["json_schema"]["schema"]
         if segment in ("passage", "length_repair"):
-            assert set(schema["properties"]) == {"passages"}
+            assert set(schema["properties"]) == (
+                {"passages"} if segment == "passage" else {"replacements"}
+            )
             assert "natural reading-assessment passage" in body["messages"][0]["content"]
             # The compact transport packet omits authoring slots. Supply the exact slots
             # from the allocation captured by the diagnostic before its first exchange.
@@ -148,6 +150,18 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         assert recorded["bank_approval_completed"], recorded
         assert seen == ["passage", "length_repair", "questions", "refine", "review"]
     if mode == "recover":
+        with diagnostic.disposable_bank(database) as db:
+            pending = trace["pending"]
+            diagnostic.checkpoint(db, pending)
+            content = bank.ConfiguredContent(
+                exchange=lambda *_: pytest.fail("Changed review route"),
+            )
+            content.settings = content.settings.model_copy(
+                update={"reading_review_model": "gpt-4.1"},
+            )
+            held = bank.resume_review(db, pending["id"], content)
+            assert held.reasons == ("stage_configuration_changed",)
+
         fail_review = False
         trace = trace | {
             "entry_point": "resume_review", "exchanges": [], "candidate_ids": [],

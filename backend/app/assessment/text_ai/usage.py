@@ -128,6 +128,8 @@ TRACE_METRICS = (
     "input_tokens",
     "output_tokens",
     "total_tokens",
+    "reported_total_tokens",
+    "content_tokens",
     "cached_input_tokens",
     "uncached_input_tokens",
     "cache_write_tokens",
@@ -140,13 +142,22 @@ TRACE_METRICS = (
 
 def summarize(calls: list[dict]) -> dict:
     """Sum observed fields and include coverage so partial totals remain identifiable."""
+    attempts = [
+        attempt for call in calls
+        for attempt in (call["inference_attempts"] if "inference_attempts" in call else [call])
+    ]
     summary: dict[str, Any] = {
         "operations": len(calls),
-        "requests_attempted": sum(call.get("request_attempted") is True for call in calls),
+        "requests_attempted": sum(
+            len(call["inference_attempts"]) if "inference_attempts" in call else
+            call.get("http_attempts", int(call.get("request_attempted") is True))
+            for call in calls
+        ),
+        "responses_received": sum(type(attempt.get("http_status")) is int for attempt in attempts),
         "validation_failures": sum(bool(call.get("validation_failure")) for call in calls),
     }
     for name in TRACE_METRICS:
-        values = [call["usage"][name] for call in calls if name in call.get("usage", {})]
+        values = [entry["usage"][name] for entry in attempts if name in entry.get("usage", {})]
         if values:
             summary[name] = {"sum": sum(values), "observations": len(values)}
     return summary

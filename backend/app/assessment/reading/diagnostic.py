@@ -24,7 +24,7 @@ from app.assessment.text_ai.configuration import (
 from app.config import get_settings
 from app.migrate import migrate
 
-from . import bank, configuration, policy_v6
+from . import bank, configuration, ledger, policy_v6
 from .profiles import MODERN
 from .skill import Allocation, select_allocations
 
@@ -262,6 +262,9 @@ def outcome(row, *, partial=False):
             "content_operations", "request_budget_used", "call_counts", "trace_usage",
         )},
         "stages": stages, "defects": defects,
+        "first_failing_stage": next((
+            event["stage"] for event in provenance.get("recovery_events", ()) if event.get("stage")
+        ), defects[0].get("stage") if defects else None),
         "recovery": provenance.get("recovery"),
     }
 
@@ -291,6 +294,9 @@ def run(db, trace, *, replay, save=lambda: None):
         "SELECT * FROM reading_modules ORDER BY generated_at DESC, id DESC LIMIT 1"
     ).fetchone()
     summary = outcome(row, partial=partial)
+    summary["operation_ledger"] = ledger.campaign(db.execute(
+        "SELECT status,provenance FROM reading_modules ORDER BY generated_at,id"
+    ).fetchall())
     if result:
         summary["reasons"] = list(result.reasons)
     if not replay:
