@@ -14,7 +14,7 @@ The Compose database listens on host port `6432` by default, avoiding a conflict
 test -f .env || cp .env.example .env
 ```
 
-For live reading diagnostics, set `RUN_LIVE_AI_TESTS=1` in `.env` and configure reading generation, review, refinement and feedback to use your provider. The existing GapGPT configuration uses the `custom` adapter with `https://api.gapgpt.ir/v1`. The worker makes provider calls while stocking passages.
+Reading bank generation requires an explicit provider and model for generation, review and refinement. Offline Reading verification uses synthetic fixtures or replay with `RUN_LIVE_AI_TESTS=0`.
 
 Start the complete app with one command.
 
@@ -40,7 +40,7 @@ The frontend server connects to the API at `http://api:8000` inside Docker. Brow
 
 Open the landing page at http://localhost:3000. Register and open the verification email at http://localhost:8025. Sign in and choose separate interface, learning and support languages, then save study preferences. Start or resume the three-skill diagnostic. Scored evidence becomes available when the diagnostic closes or is archived. Generate a learning roadmap from a completed diagnostic and choose a milestone or its next recommended activity. Saved diagnostics and practice can be reopened after refresh or sign-in. Retry keeps the submitted response. Standalone skill diagnostics are available from the dashboard.
 
-Configure a text provider and model in the root `.env`. Built-in providers use standard endpoints. You can also configure an OpenAI-compatible endpoint and select providers and models independently for reading generation, review and refinement. [Text provider configuration and migration](docs/llm-provider-configuration.md) · [Reading operations](docs/reading/README.md) An unconfigured provider leaves a recoverable failure. Set `OPENAI_AUDIO_MODEL` and `OPENAI_AUDIO_VOICE` for the server-only Realtime speech adapter. Compose persists WAV files in the private `assessment_audio` volume. For a fixture-based local demonstration, set `APP_ENVIRONMENT=development`, `AI_DEFAULT_PROVIDER=fixture` and `AUDIO_PROVIDER=fixture` before starting the API. Fixture mode uses synthetic tasks and audible English eSpeak NG recordings. Compose installs eSpeak NG. For a host-run backend, install eSpeak NG or point `FIXTURE_SPEECH_COMMAND` to an existing executable. Every fixture attempt identifies its source. Production settings reject fixture mode. The live provider and the educational accuracy of the estimates still require verification.
+Configure a text provider and model in the root `.env`. Built-in providers use standard endpoints. You can also configure an OpenAI-compatible endpoint and select providers and models independently for reading generation, review and refinement. [Text provider configuration and migration](docs/llm-provider-configuration.md) · [Reading operations](docs/reading/README.md) Missing Reading stage configuration stops bank generation with an explicit error. Set `OPENAI_AUDIO_MODEL` and `OPENAI_AUDIO_VOICE` for the server-only Realtime speech adapter. Compose persists WAV files in the private `assessment_audio` volume. For a fixture-based local demonstration, set `APP_ENVIRONMENT=development`, `AI_DEFAULT_PROVIDER=fixture` and `AUDIO_PROVIDER=fixture` before starting the API. Fixture mode uses synthetic tasks and audible English eSpeak NG recordings. Compose installs eSpeak NG. For a host-run backend, install eSpeak NG or point `FIXTURE_SPEECH_COMMAND` to an existing executable. For fixture Reading bank generation, set all three Reading stage providers to `fixture` and their models to `synthetic-v1`. Every fixture attempt identifies its source. Production settings reject fixture mode. The live provider and the educational accuracy of the estimates still require verification.
 
 For a host API, start only the db and mailpit services and use the following commands. The container runs the same migration entry point. The browser and API must use the same hostname for cookies. Set `FRONTEND_ORIGIN` to the exact browser origin, and `NEXT_PUBLIC_API_URL` for a different API address. Enable secure cookies under HTTPS. Example Compose database credentials are for local development.
 
@@ -56,7 +56,7 @@ For a local production frontend build, run `npm run build` then `npm run start -
 
 For feature-flagged writing, see the [Writing Diagnostics V2 guide](docs/writing-diagnostics-v2.md) for no-key setup, learner flows, bank operations, testing and calibration.
 
-Reading v2.6.0 is the only supported generation version. Its single timed assessment covers A1-C2 with two independently reviewed, ten-question passages. Use the reading worker for ongoing inventory and the production-aligned diagnostic for offline replay. See the [reading operations guide](docs/reading/README.md) and [historical archive](archive/reading/README.md).
+Reading v2.6.0 is the only supported generation version. Its single timed assessment covers A1-C2 with two independently reviewed, ten-question passages. Use the reading worker for ongoing inventory and the production-aligned diagnostic for offline replay. See the [reading operations guide](docs/reading/README.md) and [historical archive](docs/reading/archive/README.md).
 
 ## Trace frontend API traffic locally
 
@@ -83,7 +83,7 @@ Synchronous FastAPI routes borrow Psycopg 3 connections. Bind all values using `
 
 Append a new numbered SQL file in `backend/migrations`. Run the migration command from `backend`. It takes a transaction-level advisory lock, validates the ordered history and SHA-256 digests, then commits the batch atomically. Keep deployed files immutable. Back up the target before deployment and rehearse an upgrade on a copy. The migrator needs schema creation privileges to verify a legacy catalog in a private reference schema.
 
-Fresh installations apply all migrations in order. Reading migrations retain historical snapshots, bank records, and result compatibility. The latest reading migrations add the weighted single-stage assessment, v2.6.0 bank compatibility, and persistent provider state.
+Fresh installations apply all migrations in order. Migration 022 retires historical Reading attempts and bank records and enforces the current weighted contract. It preserves profiles, writing, listening and combined report identities. The API and worker share a persistent volume for Reading attempt journals.
 
 ## Verification
 
@@ -101,7 +101,7 @@ npm run typecheck
 npm run build
 ```
 
-For browser verification, build the frontend, provide Chromium and install `puppeteer-core@23.11.1` and `axe-core@4.14.1` in a tooling directory. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` pointing to the installed package and `AXE_SCRIPT` pointing to axe’s `axe.min.js`. Ports 3000 and 8000 must be free. The runner uses a private schema, a synthetic verification mailbox and temporary audio. It exercises both learning languages, English/Persian layout, practice, refresh, re-login and reassessment. For retained screenshots, set `BROWSER_ASSETS` to an output directory. Alternate ports require `BROWSER_API_PORT`, `BROWSER_FRONTEND_PORT` and a matching build-time API URL.
+For browser verification, build the frontend, provide Chromium and install `puppeteer-core@23.11.1` and `axe-core@4.14.1` in a tooling directory. From `backend`, run `PYTHONPATH=. .venv/bin/python tests/browser/run.py` with `PROFILE_TEST_DATABASE_URL`, `CHROMIUM`, `PUPPETEER_MODULE` pointing to the installed package and `AXE_SCRIPT` pointing to axe’s `axe.min.js`. Ports 3000 and 8000 must be free. The runner uses a private schema, a synthetic verification mailbox, temporary audio and seeded weighted Reading modules. It exercises English learning content, English/Persian layout, practice, refresh, re-login and reassessment. For retained screenshots, set `BROWSER_ASSETS` to an output directory. Alternate ports require `BROWSER_API_PORT`, `BROWSER_FRONTEND_PORT` and a matching build-time API URL.
 
 If registration cannot connect, open the app at `http://localhost:3000` and check `http://localhost:8000/health/ready`. If readiness is unavailable, run `docker compose ps -a` and `docker compose logs --tail=100 api db` from the repository root, then restart with `docker compose up --build`. For passage generation problems, check `docker compose --profile reading-bank logs --tail=100 reading-worker`. If the frontend image build fails while downloading npm packages, check access to the npm registry and retry the startup command. The default browser origin uses `localhost`. If you change the development host or port, set the API's `FRONTEND_ORIGIN` to the same origin and set `NEXT_PUBLIC_API_URL` to the API address on that hostname before restarting or rebuilding Next.js.
 

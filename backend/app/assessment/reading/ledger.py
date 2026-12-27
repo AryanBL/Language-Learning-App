@@ -11,18 +11,14 @@ def campaign(rows: list[dict]) -> dict[str, Any]:
     by_stage: Counter[str] = Counter()
     by_route: Counter[tuple] = Counter()
     outcomes: Counter[str] = Counter()
-    legacy_attempts = 0
-    unknown = 0
+    operations_without_attempt_records = 0
     returned_content = 0
     decoded = 0
     for call in calls:
         entries = call.get("inference_attempts")
-        if entries is None:
-            count = call.get("http_attempts", int(call.get("request_attempted") is True))
-            unknown += int("http_attempts" not in call and "request_attempted" not in call)
-            legacy_attempts += count
-            entries = [call] * count
-        for entry in entries:
+        if entries is None and call.get("request_attempted") is not False:
+            operations_without_attempt_records += 1
+        for entry in entries or ():
             returned_content += int(entry.get("response_content_present") is True)
             decoded += int(entry.get("response_json_decoded") is True)
             by_stage[entry.get("segment") or entry.get("operation") or "unknown"] += 1
@@ -41,8 +37,7 @@ def campaign(rows: list[dict]) -> dict[str, Any]:
         "logical_operations_completed": sum(
             bool(call.get("outcome") and call["outcome"] != "interrupted") for call in calls
         ),
-        "open_or_unverified_legacy_operations": unknown,
-        "legacy_attempts_without_rows": legacy_attempts,
+        "operations_without_attempt_records": operations_without_attempt_records,
         "approved_candidates": sum(row.get("status") == "accepted" for row in rows),
         "preflight_requests": None,  # Separate phase, absent from bank provenance.
         "resources": summarize(calls),

@@ -8,25 +8,26 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import TypeAdapter, ValidationError
 
-from app.assessment.contracts import BANDS, Contract, Language
-from app.assessment.reading import policy, policy_v3, policy_v4, policy_v5, policy_v6, text
+from app.assessment.contracts import Contract, Language
+from app.assessment.reading import policy_v6, text
 from app.assessment.reading.contracts import (
-    CONTRACT_VERSION,
     RUBRIC,
     AssessmentVersions,
     PrivateAnswer,
     PublicModule,
 )
-from app.assessment.reading.profiles import MODERN, WEIGHTED_SKILLS
-from app.assessment.reading.skill import Blueprint, SkillSources, load_blueprint_contexts
+from app.assessment.reading.profiles import MODERN
+from app.assessment.reading.skill import (
+    BLUEPRINT_VERSION,
+    Blueprint,
+    SkillSources,
+    load_blueprint_contexts,
+)
 from app.config import get_settings
 from app.footprints import traced
 
 CONFIGURATION_UNAVAILABLE = "Reading assessment configuration unavailable"
-BLUEPRINT_IDS = ("screening", *BANDS)
-CURRENT_ROUTING = policy.VERSION
-CURRENT_SCORING = text.SCORING_VERSION
-CURRENT_CONTRACT = CONTRACT_VERSION
+BLUEPRINT_IDS = policy_v6.BLUEPRINTS
 
 
 class BlueprintPin(Contract):
@@ -35,7 +36,7 @@ class BlueprintPin(Contract):
 
 
 class AssessmentConfig(AssessmentVersions):
-    snapshot_version: Literal[1, 2, 3, 4, 5]
+    snapshot_version: Literal[5]
     language: Language
     source_manifest: dict[str, str]
     blueprints: dict[str, BlueprintPin]
@@ -60,22 +61,7 @@ class Runtime:
     output: OutputContract
 
 
-# Keep registered modules and schemas intact. Deploy a new version by adding a
-# registry entry and changing the current selection for new attempts only.
-ROUTING_POLICIES = {"reading-routing-2": policy, policy_v3.VERSION: policy_v3}
-SCORING_POLICIES = {"reading-objective-1": text, policy_v3.SCORING_VERSION: policy_v3}
-OUTPUT_CONTRACTS = {"1.0.0": OutputContract(PublicModule, TypeAdapter(list[PrivateAnswer]))}
-ROUTING_POLICIES[policy_v4.VERSION] = policy_v4
-SCORING_POLICIES[policy_v4.SCORING_VERSION] = policy_v4
-ROUTING_POLICIES[policy_v5.VERSION] = policy_v5
-SCORING_POLICIES[policy_v5.SCORING_VERSION] = policy_v5
-ROUTING_POLICIES[policy_v6.VERSION] = policy_v6
-SCORING_POLICIES[policy_v6.SCORING_VERSION] = policy_v6
-OUTPUT_CONTRACTS["2.3.0"] = OUTPUT_CONTRACTS["2.2.0"] = OUTPUT_CONTRACTS["2.0.0"] = OutputContract(
-    PublicModule, TypeAdapter(list[PrivateAnswer])
-)
-OUTPUT_CONTRACTS[policy_v6.SKILL] = OUTPUT_CONTRACTS["2.3.0"]
-OUTPUT_CONTRACTS["2.6.0"] = OUTPUT_CONTRACTS["2.3.0"]
+OUTPUT = OutputContract(PublicModule, TypeAdapter(list[PrivateAnswer]))
 
 
 def require_active_skill(version: str) -> str:
@@ -92,11 +78,11 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
     skill_version = require_active_skill(
         get_settings().reading_timed_skill if skill_version is None else skill_version
     )
-    version = "2.0.0"
+    version = BLUEPRINT_VERSION
     ids = policy_v6.BLUEPRINTS
     blueprints = {}
     manifest: dict[str, str] = {}
-    sources = SkillSources(skill_version)
+    sources = SkillSources()
     for identifier in ids:
         contexts = load_blueprint_contexts(
             language, identifier, version, skill_version=skill_version, sources=sources
@@ -114,7 +100,6 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
 
     return AssessmentConfig(
         rubric_version=RUBRIC,
-        phase_settings=None,
         snapshot_version=policy_v6.SNAPSHOT,
         timing_policy=policy_v6.TIMING,
         language=language,
@@ -137,71 +122,14 @@ def resolve(snapshot, language, rubric) -> Runtime:
     try:
         config = AssessmentConfig.model_validate(snapshot)
         ids = BLUEPRINT_IDS
-        if config.snapshot_version == policy_v6.SNAPSHOT:
-            ids = policy_v6.BLUEPRINTS
-            text.require(
-                config.phase_settings is None
-                and config.skill_version == config.output_contract_version
-                and config.skill_version in WEIGHTED_SKILLS
-                and config.routing_policy == policy_v6.VERSION
-                and config.scoring_policy == policy_v6.SCORING_VERSION
-                and config.timing_policy == policy_v6.TIMING
-                and config.blueprint_version == "2.0.0",
-                "incompatible_snapshot",
-            )
-        elif config.snapshot_version == 4:
-            ids = policy_v5.BANDS
-            text.require(
-                config.phase_settings
-                and config.skill_version == config.output_contract_version == "2.3.0"
-                and config.routing_policy == policy_v5.VERSION
-                and config.scoring_policy == policy_v5.SCORING_VERSION
-                and config.timing_policy == policy_v5.TIMING
-                and config.blueprint_version == "2.0.0",
-                "incompatible_snapshot",
-            )
-        elif config.snapshot_version == 3:
-            text.require(
-                (
-                    config.skill_version,
-                    config.output_contract_version,
-                    config.routing_policy,
-                    config.scoring_policy,
-                    config.timing_policy,
-                    config.blueprint_version,
-                )
-                == (
-                    "2.2.0",
-                    "2.2.0",
-                    policy_v4.VERSION,
-                    policy_v4.SCORING_VERSION,
-                    policy_v4.TIMING,
-                    "2.0.0",
-                ),
-                "incompatible_snapshot",
-            )
-        elif config.snapshot_version == 2:
-            text.require(
-                (
-                    config.timing_policy,
-                    config.routing_policy,
-                    config.scoring_policy,
-                    config.output_contract_version,
-                    config.blueprint_version,
-                )
-                == (
-                    policy_v3.TIMING,
-                    policy_v3.VERSION,
-                    policy_v3.SCORING_VERSION,
-                    "2.0.0",
-                    "2.0.0",
-                ),
-                "incompatible_snapshot",
-            )
-            text.require(config.skill_version in ("2.0.0", "2.1.0"), "incompatible_snapshot")
-        routing = ROUTING_POLICIES[config.routing_policy]
-        scoring = SCORING_POLICIES[config.scoring_policy]
-        output = OUTPUT_CONTRACTS[config.output_contract_version]
+        text.require(
+            config.skill_version == config.output_contract_version == MODERN.skill_version
+            and config.routing_policy == policy_v6.VERSION
+            and config.scoring_policy == policy_v6.SCORING_VERSION
+            and config.timing_policy == policy_v6.TIMING
+            and config.blueprint_version == BLUEPRINT_VERSION,
+            "incompatible_snapshot",
+        )
         if (
             config.rubric_version != rubric
             or config.language != language
@@ -218,7 +146,7 @@ def resolve(snapshot, language, rubric) -> Runtime:
             raise text.ReadingError("incompatible_snapshot")
     except (ValidationError, KeyError, text.ReadingError):
         raise HTTPException(409, CONFIGURATION_UNAVAILABLE) from None
-    return Runtime(config, routing, scoring, output)
+    return Runtime(config, policy_v6, policy_v6, OUTPUT)
 
 
 @traced

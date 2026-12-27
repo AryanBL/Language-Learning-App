@@ -40,6 +40,11 @@ def _local_host(host):
 
 
 @pytest.fixture(autouse=True)
+def isolate_reading_attempt_journal(monkeypatch, tmp_path):
+    monkeypatch.setenv("READING_ATTEMPT_LOG_DIRECTORY", str(tmp_path / "reading-attempts"))
+
+
+@pytest.fixture(autouse=True)
 def offline_network(monkeypatch, isolate_dotenv):
     if os.environ.get("RUN_LIVE_AI_TESTS") == "1":
         return
@@ -119,7 +124,9 @@ def signin(client, messages, email="learner@example.org"):
 def configured_reading_site(site, database, monkeypatch):
     client, mail = site
     monkeypatch.setenv("APP_ENVIRONMENT", "test")
-    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "fixture")
+    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
+        monkeypatch.setenv(f"READING_{role}_PROVIDER", "fixture")
+        monkeypatch.setenv(f"READING_{role}_MODEL", "synthetic-v1")
     get_settings.cache_clear()
     signin(client, mail)
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:

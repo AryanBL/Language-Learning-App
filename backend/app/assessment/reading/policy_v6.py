@@ -1,13 +1,14 @@
-"""Weighted placement for the single-stage 2.5.0 reading assessment."""
+"""Scoring and weighted placement for Reading v2.6.0."""
 
+from collections import Counter
 from typing import Final
 
 from app.assessment.contracts import BANDS
 
-from .contracts import WeightedBandCount
-from .policy_v5 import score as score
+from . import text
+from .contracts import Answered, ModuleEvidence, WeightedBandCount
 
-SKILL = "2.5.0"
+SKILL = "2.6.0"
 SNAPSHOT: Final = 5
 VERSION = "reading-routing-6"
 SCORING_VERSION = "reading-objective-6"
@@ -42,3 +43,49 @@ def placement(counts):
         "A1",
     )
     return level, points, maximum
+
+
+def score(public, keys, responses):
+    groups = {g.id: g for g in public.groups}
+    scores = {}
+    for unit in public.scoring_units:
+        response = responses[unit.id]
+        if response["status"] in ("timeout_unanswered", "learner_skipped"):
+            scores[unit.id] = response["status"]
+            continue
+        answer = Answered.model_validate(response)
+        if not text.response_valid(unit, answer, groups):
+            scores[unit.id] = "invalid_answer"
+        elif text.matches(keys[unit.id], answer.answer):
+            scores[unit.id] = "answered_correctly"
+        else:
+            scores[unit.id] = "answered_incorrectly"
+
+    for group in public.groups:
+        if group.reuse_headings or not group.options:
+            continue
+        members = [unit.id for unit in public.scoring_units if unit.task_id == group.id]
+        choices = {uid: responses[uid].get("answer") for uid in members}
+        counts = Counter(choices.values())
+        for uid, answer in choices.items():
+            if answer and counts[answer] > 1:
+                scores[uid] = "invalid_answer"
+    return scores
+
+
+def evidence(public, scores, groups, reason):
+    units = public.scoring_units
+    correct = {unit.competency for unit in units if scores[unit.id] == "answered_correctly"}
+    missing = [g for g in groups if not correct.intersection(g)]
+    outcomes = Counter(scores.values())
+    points = outcomes["answered_correctly"]
+    return ModuleEvidence(
+        stage=1, band=public.target_band, passage_bands=[public.target_band],
+        passage_scores=[points], passage_totals=[len(units)],
+        passage_answered=[points + outcomes["answered_incorrectly"]], total_correct=points,
+        outcomes=dict(outcomes), submission_reason=reason,
+        competencies_sampled=sorted({unit.competency for unit in units}),
+        competencies_correct=sorted(correct),
+        competency_groups_supported=[g for g in groups if g not in missing],
+        competency_groups_not_supported=missing,
+    )

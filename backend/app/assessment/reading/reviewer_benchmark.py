@@ -7,7 +7,8 @@ from pathlib import Path
 from time import monotonic
 from typing import Any
 
-from . import bank, draft_contracts_v3, scope
+from . import bank, review_contract, scope
+from .authoring import IndependentSolve
 from .defects import DraftFailure, FailureCategory
 from .skill import select_allocations
 from .text import ReadingError, matches
@@ -113,7 +114,7 @@ def _article():
 
 
 def _source():
-    ctx = bank.load_blueprint_contexts("en", "B2", "2.0.0", skill_version="2.6.0")["generate"]
+    ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
     allocations = select_allocations(ctx.blueprint)
     slots = bank.slot_table(ctx, allocations)
     title, paragraphs = _article()
@@ -271,7 +272,7 @@ def _source():
 
 
 def _assemble(raw, ctx, allocations, slots):
-    draft = bank._validate_response(scope.Generation230, raw)
+    draft = bank._validate_response(scope.GenerationResponse, raw)
     assembly = bank.assemble(draft, ctx, slots, "89f114a8-5f87-4bdc-8200-e177c0423a58")
     return bank._validate_assembly(assembly, ctx, allocations, {}, "benchmark")
 
@@ -295,32 +296,55 @@ def _evidence_locations(evidence):
     )
 
 
-def _evaluate(case, reviewer, source, clean):
+def _evaluate(case, reviewer, source, clean, critic):
     ctx, allocations, slots, base = source
     raw = deepcopy(base)
     item = raw["questions"][case.slot - 1]
     item.update({k: v for k, v in case.changes.items() if k != "distractor"})
     if "distractor" in case.changes:
         item["options"][1]["text"] = case.changes["distractor"]
-    result: dict[str, Any] = {"case": case.name}
+    expected_acceptance = (
+        case.structural_failure is None
+        and "answer" not in case.changes
+        and not any(f.severity in {"major", "critical"} for f in case.findings)
+    )
+    result: dict[str, Any] = {"case": case.name, "expected_acceptance": expected_acceptance}
     try:
         assembly = _assemble(raw, ctx, allocations, slots)
     except DraftFailure as exc:
-        # Structural cases are measured at the validation boundary, without calling a reviewer.
-        return result | {"structural_failure": str(exc), "review_requested": False}
+        expected_failure = str(exc) == case.structural_failure
+        return result | {
+            "structural_failure": str(exc), "review_requested": False,
+            "accepted": False if expected_failure else None,
+            "decision": "correct_rejection" if expected_failure else None,
+            "error_source": None if expected_failure else "benchmark_ground_truth",
+        }
+    if case.structural_failure is not None:
+        return result | {"review_requested": False, "error_source": "backend_projection"}
     packet = {"public": bank._review_projection(assembly, ctx.skill_version)}
     started = monotonic()
-    value, usage = reviewer(
-        draft_contracts_v3.Review,
-        "review",
-        bank._config(ctx) | packet,
-        bank.load_blueprint_contexts(
-            "en",
-            "B2",
-            "2.0.0",
-            skill_version=ctx.skill_version,
-        )["review"].compile(families={q["family"] for q in raw["questions"]}),
-    )
+    context = bank._config(ctx) | packet
+    instructions = bank.load_blueprint_contexts(
+        "en", "B2", ctx.blueprint_version, skill_version=ctx.skill_version,
+    )["review"].compile(families={q["family"] for q in raw["questions"]})
+    try:
+        if critic is None:
+            value, usage = reviewer(review_contract.Review, "review", context, instructions)
+        else:
+            solved, solve_usage = reviewer(
+                IndependentSolve, "solve", deepcopy(context), instructions,
+            )
+            criticized, critic_usage = critic(
+                review_contract.Criticism, "critique", deepcopy(context), instructions,
+            )
+            if set(solved) != {"units"} or set(criticized) != {"quality", "findings"}:
+                return result | {"review_requested": True, "error_source": "contract",
+                                 "review_error": "invalid_split_review_response"}
+            value = solved | criticized
+            usage = {"solve": solve_usage, "critique": critic_usage}
+    except bank.ProviderError as exc:
+        return result | {"review_requested": True, "error_source": "provider",
+                         "review_error": exc.code}
     result.update(
         review_requested=True, latency_ms=round((monotonic() - started) * 1000), usage=usage
     )
@@ -330,7 +354,7 @@ def _evaluate(case, reviewer, source, clean):
     except DraftFailure as exc:
         return result | {
             "schema_valid": result.get("schema_valid", False), "contract_valid": False,
-            "review_error": str(exc), "normalizations": records,
+            "review_error": str(exc), "normalizations": records, "error_source": "contract",
             "defects": [defect.record() for defect in exc.defects],
         }
     result["normalizations"] = records
@@ -339,7 +363,11 @@ def _evaluate(case, reviewer, source, clean):
         bank._check_review_contract(draft, bank.for_skill(ctx.skill_version))
         review = bank._assemble_review(draft, assembly, ctx.skill_version, {})
     except (DraftFailure, ReadingError) as exc:
-        return result | {"contract_valid": False, "review_error": str(exc)}
+        return result | {
+            "contract_valid": False,
+            "review_error": str(exc),
+            "error_source": "contract",
+        }
     result["contract_valid"] = True
     clean_keys = {key.unit_id: key for key in clean.candidate.private_answers}
     candidate_keys = {key.unit_id: key for key in assembly.candidate.private_answers}
@@ -362,13 +390,23 @@ def _evaluate(case, reviewer, source, clean):
         and matches(key, reviewed[unit_id].answer)
         for unit_id, key in candidate_keys.items()
     )
-    # Alternative grounding requires adjudication beyond the saved exact spans.
-    evidence_correct = sum(
-        unit_id in reviewed
-        and _evidence_locations(reviewed[unit_id].evidence) == _evidence_locations(key.evidence)
-        for unit_id, key in clean_keys.items()
-        if unit_id != unsolved_id
-    )
+    # Match exact saved spans. Alternative valid grounding requires adjudication.
+    evidence_tp = evidence_fp = evidence_fn = evidence_correct = 0
+    for unit_id, key in clean_keys.items():
+        if unit_id == unsolved_id:
+            continue
+        actual_evidence = _evidence_locations(reviewed[unit_id].evidence)
+        expected_evidence = _evidence_locations(key.evidence)
+        evidence_correct += actual_evidence == expected_evidence
+        if actual_evidence is None:
+            evidence_fn += len(key.evidence.anchors) or len(key.evidence.searched_paragraph_ids)
+            continue
+        for actual_refs, expected_refs in zip(
+            actual_evidence[:2], expected_evidence[:2], strict=True
+        ):
+            evidence_tp += len(actual_refs & expected_refs)
+            evidence_fp += len(actual_refs - expected_refs)
+            evidence_fn += len(expected_refs - actual_refs)
     actual = Counter(
         (finding.dimension, questions.get(target, target), finding.severity)
         for finding in review.findings
@@ -392,17 +430,23 @@ def _evaluate(case, reviewer, source, clean):
         defect = bank.Defect(stage, str(exc)).classified()
         accepted = False if defect.category == FailureCategory.EDUCATIONAL else None
         result["review_error"] = str(exc)
+        if accepted is None:
+            result["error_source"] = "contract"
     else:
         accepted = True
-    expected_acceptance = "answer" not in case.changes and not any(
-        f.severity in {"major", "critical"} for f in case.findings
-    )
     decision = {
         (True, True): "correct_acceptance", (False, False): "correct_rejection",
         (True, False): "incorrect_acceptance", (False, True): "incorrect_rejection",
     }.get((accepted, expected_acceptance))
     return result | {
         "decision": decision,
+        "error_source": result.get("error_source") or (
+            "model" if decision and decision.startswith("incorrect") else None
+        ),
+        "evidence": {"true_positive": evidence_tp, "false_positive": evidence_fp,
+                     "false_negative": evidence_fn},
+        "evidence_precision": _rate(evidence_tp, evidence_tp + evidence_fp),
+        "evidence_recall": _rate(evidence_tp, evidence_tp + evidence_fn),
         "answer_accuracy": _rate(correct_answers, len(clean_keys)),
         "answer_agreement": _rate(agreement, len(candidate_keys)),
         "exact_evidence_accuracy": _rate(evidence_correct, len(clean_keys) - case.unsolved),
@@ -428,7 +472,7 @@ def _evaluate(case, reviewer, source, clean):
     }
 
 
-def run(reviewer, cases=CASES, *, repeats=1):
+def run(reviewer, cases=CASES, *, repeats=1, critic=None):
     """Measure caller-supplied responses without a default provider or generation call."""
     if repeats < 1:
         raise ValueError("At least one repetition is required")
@@ -437,7 +481,7 @@ def run(reviewer, cases=CASES, *, repeats=1):
     clean = _assemble(raw, ctx, allocations, slots)
     results = []
     for case in cases:
-        runs = [_evaluate(case, reviewer, source, clean) for _ in range(repeats)]
+        runs = [_evaluate(case, reviewer, source, clean, critic) for _ in range(repeats)]
         # Agreement of validated decisions across repetitions, excluding inconclusive responses.
         decisive = [r["accepted"] for r in runs if r.get("accepted") is not None]
         pairs = len(decisive) * (len(decisive) - 1) // 2
@@ -446,3 +490,47 @@ def run(reviewer, cases=CASES, *, repeats=1):
             {"case": case.name, "runs": runs, "decision_consistency": _rate(consistent, pairs)}
         )
     return results
+
+
+
+def summarize(results):
+    """Derive counts and denominators from the per-case records."""
+    rows = [row for result in results for row in result["runs"]]
+    tp = sum(row.get("decision") == "correct_rejection" for row in rows)
+    fp = sum(row.get("decision") == "incorrect_rejection" for row in rows)
+    tn = sum(row.get("decision") == "correct_acceptance" for row in rows)
+    fn = sum(row.get("decision") == "incorrect_acceptance" for row in rows)
+    clean = sum(row["expected_acceptance"] is True for row in rows)
+    defects = len(rows) - clean
+    aggregate = {
+        "total": len(rows),
+        "schema_valid": sum(row.get("schema_valid") is True for row in rows),
+        "contract_valid": sum(row.get("contract_valid") is True for row in rows),
+        "correct": tp + tn, "incorrect": fp + fn,
+        "inconclusive": len(rows) - tp - tn - fp - fn,
+        "true_positive": tp, "false_positive": fp, "true_negative": tn, "false_negative": fn,
+        "precision": _rate(tp, tp + fp), "recall": _rate(tp, tp + fn),
+        "f1": _rate(2 * tp, 2 * tp + fp + fn),
+        "clean_case_acceptance": _rate(tn, clean),
+        "defective_case_rejection": _rate(tp, defects),
+        "false_positive_rate": _rate(fp, fp + tn),
+        "false_negative_rate": _rate(fn, fn + tp),
+        "errors": dict(Counter(row["error_source"] for row in rows if row.get("error_source"))),
+        "answer_accuracy": _rate(
+            sum(row.get("answer_accuracy", {}).get("numerator", 0) for row in rows),
+            sum(row.get("answer_accuracy", {}).get("denominator", 0) for row in rows),
+        ),
+    }
+    for metric in ("evidence", "findings"):
+        totals = Counter()
+        for row in rows:
+            totals.update(row.get(metric, {}))
+        hit, wrong, missed = (totals[name] for name in (
+            "true_positive", "false_positive", "false_negative",
+        ))
+        aggregate[metric] = {
+            "true_positive": hit, "false_positive": wrong, "false_negative": missed,
+            "precision": _rate(hit, hit + wrong), "recall": _rate(hit, hit + missed),
+            "f1": _rate(2 * hit, 2 * hit + wrong + missed),
+        }
+    return aggregate

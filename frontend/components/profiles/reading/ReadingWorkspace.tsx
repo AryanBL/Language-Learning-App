@@ -31,53 +31,6 @@ export type TimedSession = {
 const local = (locale: Interface) => (en: string, fa: string) =>
   locale === "fa" ? fa : en;
 
-export function ReadingReady({
-  locale,
-  reading,
-  busy,
-  start,
-}: {
-  locale: Interface;
-  reading: ReadingView;
-  busy: boolean;
-  start: () => void;
-}) {
-  const t = local(locale);
-  return (
-    <section className="reading-ready">
-      <h4>
-        {t("Your reading assessment is ready", "آزمون خواندن شما آماده است")}
-      </h4>
-      <strong>
-        {reading.passage_count} {t(reading.passage_count === 1 ? "passage" : "passages", "متن")} ·{" "}
-        {reading.question_count} {t("questions", "پرسش")} ·{" "}
-        {(reading.duration_seconds ?? 0) / 60} {t("minutes", "دقیقه")}
-      </strong>
-      <p>
-        {t(
-          "Read each passage. Use Previous, Next or the question numbers to move freely. You can skip, flag and change answers before submitting.",
-          "هر متن را بخوانید. با قبلی، بعدی یا شمارهٔ پرسش‌ها جابه‌جا شوید. تا پیش از ثبت می‌توانید پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
-        )}
-      </p>
-      <p>
-        {t(
-          "Once you start, the timer cannot be paused, even if you leave. Answers save automatically. When time runs out, only saved answers are submitted. Unanswered questions receive no credit.",
-          "پس از شروع، حتی با خروج از صفحه زمان متوقف نمی‌شود. پاسخ‌ها خودکار ذخیره می‌شوند. در پایان زمان فقط پاسخ‌های ذخیره‌شده ثبت می‌شوند. پرسش‌های بی‌پاسخ امتیازی ندارند.",
-        )}
-      </p>
-      <p>
-        {t(
-          "You cannot change answers after submission or expiration.",
-          "پس از ثبت یا پایان زمان، پاسخ‌ها قابل تغییر نیستند.",
-        )}
-      </p>
-      <button type="button" disabled={busy} onClick={start}>
-        {t("Start assessment", "شروع آزمون")}
-      </button>
-    </section>
-  );
-}
-
 export function QuestionNavigation({
   index,
   total,
@@ -515,15 +468,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
       </footer>
       {review && !locked && (
         <ConfirmDialog
-          title={session.version === 4 || session.version === 5
-            ? session.purpose === "base" || passages.length === 2
-              ? t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟")
-              : session.purpose === "probe"
-                ? t("Submit this short reading check?", "این بررسی کوتاه خواندن ثبت شود؟")
-                : session.purpose === "challenge"
-                  ? t("Submit this C2 challenge?", "این چالش C2 ثبت شود؟")
-                  : t("Submit this reading assessment?", "این ارزیابی خواندن ثبت شود؟")
-            : t("Submit this stage?", "این مرحله ثبت شود؟")}
+          title={t("Submit both passages?", "پاسخ‌های هر دو متن ثبت شوند؟")}
           onCancel={() => setReview(false)}
         >
           <p>
@@ -554,15 +499,7 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
                 void submit();
               }}
             >
-              {session.version === 4 || session.version === 5
-                ? session.purpose === "base" || passages.length === 2
-                  ? t("Submit both passages", "ثبت هر دو متن")
-                  : session.purpose === "probe"
-                    ? t("Submit short reading check", "ثبت بررسی کوتاه")
-                    : session.purpose === "challenge"
-                      ? t("Submit C2 challenge", "ثبت چالش C2")
-                      : t("Submit reading assessment", "ثبت ارزیابی خواندن")
-                : t("Submit stage", "ثبت مرحله")}
+              {t("Submit both passages", "ثبت هر دو متن")}
             </button>
           </div>
         </ConfirmDialog>

@@ -1,6 +1,6 @@
 # Text model configuration
 
-The backend uses OpenAI-compatible Chat Completions for text requests. Set a default provider and model in the root `.env`. Reading v2.6.0 can override them for generation, independent review, and refinement. Writing, listening text, and other text features use the shared default. Listening audio has separate settings.
+The backend uses OpenAI-compatible Chat Completions for text requests. Writing, listening text, and other text features use the shared default. Reading v2.6.0 requires an explicit provider and model for generation, independent review and refinement. Listening audio has separate settings.
 
 ## Choose a provider
 
@@ -25,10 +25,11 @@ AI_CUSTOM_PROVIDERS={"local":{"base_url":"http://inference:8000/v1","model":"new
 AI_DEFAULT_PROVIDER=local
 AI_CREDENTIALS={"qwen-workspace":{"review":"<workspace-key>"}}
 READING_REVIEW_PROVIDER=qwen-workspace
+READING_REVIEW_MODEL=qwen3.5-plus
 READING_REVIEW_CREDENTIAL_ALIAS=review
 ```
 
-A blank stage provider inherits `AI_DEFAULT_PROVIDER`, which falls back to legacy `AI_PROVIDER`. A blank stage model uses the model for its selected provider. For the shared provider, the lookup is `AI_DEFAULT_MODEL` followed by its provider default. For another provider, the lookup is its `<PROVIDER>_MODEL` or the `model` in its named entry. Set the stage’s `MODEL` explicitly when that provider has no default. Generation model overrides apply only to generation.
+Set both `PROVIDER` and `MODEL` for every Reading bank stage. A blank selection fails configuration validation. Optional passage, passage-repair and question models inherit the explicit generation model when blank.
 
 ### Separate providers for generation, review, and refinement
 
@@ -74,7 +75,7 @@ Use extra JSON for provider options such as a seed. Core fields such as the mode
 
 1. Remove `OPENAI_BASE_URL`, `OPENROUTER_BASE_URL`, `DEEPSEEK_BASE_URL`, `QWEN_BASE_URL`, `ZAI_BASE_URL`, and `MOONSHOT_BASE_URL`. Keep your API keys and provider model defaults.
 2. If a removed variable pointed to a regional, workspace, or alternate host, move that URL to `CUSTOM_BASE_URL` or to a named entry in `AI_CUSTOM_PROVIDERS`. Move the endpoint’s key to `CUSTOM_API_KEY`, the named entry, or a named stage credential. Point the affected stage or shared default to the new provider name. Set the entry’s `adapter` when you need the original provider’s wire conventions.
-3. If refinement previously relied on the generation model, set `READING_REFINEMENT_MODEL` explicitly or move the model to the shared default. If an unregistered model previously relied on strict schema output, set the output mode explicitly.
+3. Set the provider and model pairs for generation, review and refinement. If an unregistered model uses strict schema output, set the stage's output mode explicitly.
 4. Recreate the API container after editing `.env`. For a host-run backend, restart the process. From `backend`, inspect settings without sending a provider request.
 
 ```sh

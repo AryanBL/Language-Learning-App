@@ -1,17 +1,13 @@
 import json
 from copy import deepcopy
-from uuid import uuid4
 
-import psycopg
 import pytest
-from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from app.assessment.reading import bank, configuration, diagnostic, inventory
+from app.assessment.reading import bank, configuration, diagnostic
 from app.assessment.reading.fixtures import ReadingFixture
 from app.assessment.reading.text import ReadingError
 from app.config import get_settings
-from app.migrate import migrate
 
 
 @pytest.mark.parametrize("old", ["1.0.0", "1.1.0", "2.0.0", "2.3.0", "2.5.0"])
@@ -33,39 +29,12 @@ def test_retired_feature_flags_cannot_select_an_old_pipeline(monkeypatch):
     current = configuration.current_config("en")
     assert current.skill_version == current.output_contract_version == "2.6.0"
     assert tuple(current.blueprints) == ("B2", "C1")
-    assert current.blueprint_version == "2.0.0"
+    assert current.blueprint_version == "2.6.0"
 
 
-def test_legacy_pending_record_is_rejected_without_provider_access(database):
-    migrate(database)
-    module_id = str(uuid4())
-    provenance = {
-        "outcome": "review_pending",
-        "review_input": {"old_context": True},
-        "calls": [{"outcome": "timeout"}],
-    }
-    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
-        db.execute(
-            """INSERT INTO reading_modules (id,language,blueprint_id,blueprint_version,
-               skill_version,blueprint_hash,status,provenance)
-               VALUES (%s,'en','B2','2.0.0','2.5.0','historical','candidate',%s)""",
-            (module_id, Jsonb(provenance)),
-        )
-        db.execute(
-            """UPDATE reading_modules SET status='validating',candidate='{}',
-               blind_review='{"status":"inconclusive"}' WHERE id=%s""",
-            (module_id,),
-        )
-        assert inventory.pending_review_modules(db, "en")[0]["skill_version"] == "2.5.0"
-        result = bank.resume_review(db, module_id, None)
-        assert not result.module_id and result.reasons == ("unsupported_reading_skill_version",)
-        row = db.execute("SELECT * FROM reading_modules").fetchone()
-        assert row["status"] == "rejected" and row["accepted_at"] is None
-        assert row["skill_version"] == "2.5.0"
-        assert row["blind_review"] == {"status": "inconclusive"}
-        assert row["provenance"]["review_input"] == provenance["review_input"]
-        assert row["provenance"]["calls"] == provenance["calls"]
-        assert not inventory.pending_review_modules(db, "en")
+def test_old_blueprint_is_not_resolved():
+    with pytest.raises(ReadingError, match="unsupported_blueprint_version"):
+        bank.load_blueprint_contexts("en", "B2", "2.0.0", skill_version="2.6.0")
 
 
 def test_missing_replay_is_rejected_before_provider_or_database(monkeypatch, tmp_path, capsys):
@@ -80,8 +49,9 @@ def test_missing_replay_is_rejected_before_provider_or_database(monkeypatch, tmp
 
 @pytest.mark.parametrize("mode", ["full", "partial", "tampered", "pending", "recover"])
 def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path, mode):
-    monkeypatch.setenv("AI_DEFAULT_PROVIDER", "openai")
-    monkeypatch.setenv("AI_DEFAULT_MODEL", "gpt-4.1-mini")
+    for role in ("GENERATION", "REVIEW", "REFINEMENT"):
+        monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
+        monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
     monkeypatch.setenv("OPENAI_API_KEY", "offline-test-credential")
     monkeypatch.setenv("DIAGNOSTIC_LLM_LOG", "off")
     get_settings.cache_clear()
@@ -122,7 +92,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         if segment == "refine":
             assert packet["previous_draft"]["passages"][0]["paragraphs"] == frozen_paragraphs
             assert len(packet["sentences"]) == len(frozen_paragraphs)
-            value = {"questions": [original]}
+            value = {"questions": {original["slot"]: original}}
         else:
             value = fixture.complete(operation, packet | {"_candidate_id": "wire-replay-offline"})
         if segment == "passage":
@@ -133,7 +103,6 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
                              if q["family"] == "REFERENCE_IDENTIFICATION")
             original.update(deepcopy(reference))
             reference["expression"]["text"] = "She"
-            value["word_count"] = 1
         if segment == "review":
             public = packet["public"]
             assert public["passages"][0]["paragraphs"] == frozen_paragraphs
@@ -238,7 +207,7 @@ def test_historical_shapes_cannot_pass_modern_segment_validation():
     fixture = json.loads(
         (Path(__file__).parent / "fixtures" / "reading_curl_slot_failures.json").read_text()
     )
-    ctx = bank.load_blueprint_contexts("en", "B2", "2.0.0", skill_version="2.6.0")["generate"]
+    ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
     slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
     raw = deepcopy(fixture["responses"]["intellect_4"]["draft"])
     # The historical reply used invalid paragraph refs. Modern validation rejects the
@@ -247,11 +216,11 @@ def test_historical_shapes_cannot_pass_modern_segment_validation():
     passage_only = {key: passage[key] for key in ("slot", "title", "paragraphs")}
     passage_only["slot"] = slots[0]["slot"]
     with pytest.raises(bank.DraftFailure, match="schema_validation"):
-        typed = bank._validate_response(bank.scoped.Passage230, {"passages": [passage_only]})
+        typed = bank._validate_response(bank.scoped.PassageResponse, {"passages": [passage_only]})
         bank._check_segment_slots(typed, {"slots": slots, "segment": "passage"})
     historical_questions = fixture["responses"]["muse_ember"]["draft"]["questions"]
     with pytest.raises(bank.DraftFailure, match="schema_validation"):
-        typed = bank._validate_response(bank.scoped.Bank230, {
+        typed = bank._validate_response(bank.scoped.QuestionResponse, {
             "passages": [{"slot": slots[0]["slot"], "groups": []}],
             "questions": historical_questions, "rationale": "Historical incomplete allocation",
         })

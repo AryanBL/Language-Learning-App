@@ -5,7 +5,6 @@ from subprocess import CompletedProcess
 
 import pytest
 
-from app.assessment.reading import bank, scope
 from app.assessment.reading.contracts import (
     Candidate,
     Evidence,
@@ -16,9 +15,8 @@ from app.assessment.reading.contracts import (
     ShortAnswer,
     Span,
 )
-from app.assessment.reading.defects import DraftFailure
 from app.assessment.reading.text import matches
-from app.assessment.reading.validation import normalize_count_variants, passage_length_ok
+from app.assessment.reading.validation import normalize_count_variants
 
 
 @pytest.mark.parametrize(
@@ -79,48 +77,10 @@ def test_safe_count_variants(question, answers, evidence, extra):
     assert candidate.private_answers[0].answer == answers
 
 
-@pytest.mark.parametrize("actual", [150, 675, 800])
-def test_authoring_metadata_cannot_override_actual_passage_length(actual):
-    raw = {"passages": [{
-        "slot": "p1", "title": "Title", "word_count": 675,
-        "paragraphs": [{"ref": "a", "text": " ".join(["word"] * actual)}],
-    }]}
-    records = []
-    normalized = bank._repair_draft(raw, records=records)
-    output = bank._validate_response(scope.Passage230, normalized, records=records)
-    metrics = bank._passage_metrics(output.model_dump()["passages"])
-    assert metrics["passage_words"] == actual
-    assert passage_length_ok(actual, 600, 750) == (actual == 675)
-    assert records == [{
-        "rule": "authoring_word_count", "field": "passages.0.word_count",
-        "transformed": True, "validation_passed": True,
-    }]
 
 
-@pytest.mark.parametrize("extra", [{"word_count": "675"}, {"unrecognized": 675}])
-def test_authoring_shape_remains_strict(extra):
-    raw = {"passages": [{
-        "slot": "p1", "title": "Title", "paragraphs": [{"ref": "a", "text": "A story."}],
-        **extra,
-    }]}
-    with pytest.raises(DraftFailure, match="schema_validation"):
-        bank._validate_response(scope.Passage230, bank._repair_draft(raw))
 
 
-def test_refinement_strips_only_recognized_count_metadata():
-    draft = {"passages": [{
-        "slot": "p1", "title": "Title", "paragraphs": [{"ref": "a", "text": "Earlier."}],
-    }], "questions": [], "rationale": "Reason"}
-    replacement = {
-        **draft["passages"][0], "title": "Revised", "word_count": 675,
-    }
-    records = []
-    result = bank._merge_patch({"passages": {"p1": replacement}}, draft, {"p1"}, records=records)
-    assert result["passages"][0]["title"] == "Revised"
-    assert "word_count" not in result["passages"][0]
-    assert records[0]["rule"] == "authoring_word_count"
-    with pytest.raises(DraftFailure, match="schema_validation"):
-        bank._merge_patch({"passages": {"p1": replacement}, "unexpected": 3}, draft, {"p1"})
 
 
 @pytest.fixture
@@ -199,31 +159,8 @@ def test_monitor_only_runs_read_only_commands(
     ]
 
 
-def test_canonical_public_word_count_is_preserved():
-    canonical = {
-        "scoring_units": [],
-        "passages": [{"id": "p1", "word_count": 675, "title": "Title", "paragraphs": []}],
-    }
-    assert bank._repair_draft(canonical)["passages"][0]["word_count"] == 675
 
 
-def test_normalization_diagnostics_track_validation_without_a_rejection():
-    from app.assessment.reading.diagnostics import summarize
-
-    row = {
-        "status": "accepted",
-        "provenance": {
-            "normalizations": [{"rule": "count_variant", "validation_passed": True}],
-            "calls": [{"normalizations": [
-                {"rule": "authoring_word_count", "validation_passed": False},
-                "normalize_generation_shape",
-            ]}],
-        },
-    }
-    stats = summarize([row])
-    assert stats["deterministic_normalizations"] == {"count_variant": 1, "authoring_word_count": 1}
-    assert stats["validated_normalizations"] == {"count_variant": 1}
-    assert stats["final_educational_rejection"] == 0
 
 
 def test_monitor_reports_missing_executable_and_configuration(

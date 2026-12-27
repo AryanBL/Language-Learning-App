@@ -3,8 +3,7 @@ from time import sleep
 from uuid import uuid4
 
 import pytest
-from test_reading_phases import answers
-from test_reading_v2 import make_profile, start
+from reading_test_support import answers, make_profile, start
 
 from app.assessment.contracts import BANDS
 from app.assessment.reading import inventory, policy_v6
@@ -45,7 +44,7 @@ def test_weighted_floor_and_difficulty_evidence():
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
 def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
     ctx = load_reading_skill(
-        "generate", "en", blueprint, "2.0.0", skill_version=MODERN.skill_version,
+        "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
     for _ in range(100):
         allocations = select_allocations(ctx.blueprint, randomize=True)
@@ -61,7 +60,7 @@ def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
 def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
     ctx = load_reading_skill(
-        "generate", "en", blueprint, "2.0.0", skill_version=MODERN.skill_version,
+        "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
     allocations = select_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
@@ -80,7 +79,7 @@ def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
 
 
 def test_duplicate_prompt_identifies_the_repeated_unit():
-    ctx = load_reading_skill("generate", "en", "B2", "2.0.0", skill_version=MODERN.skill_version)
+    ctx = load_reading_skill("generate", "en", "B2", "2.6.0", skill_version=MODERN.skill_version)
     allocations = select_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
@@ -125,7 +124,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         guard = db.execute(
             "SELECT pg_get_functiondef('reading_phase_guard'::regproc) AS ddl"
         ).fetchone()["ddl"]
-        db.execute(guard.replace("THEN 1800", "THEN 2"))
+        db.execute(guard.replace("1800*","2*"))
     ready = client.post(phases, json={"stage": 1}).json()["reading"]
     assert ready["version"] == 5 and ready["max_stages"] == 1
     assert (ready["passage_count"], ready["question_count"], ready["module"]) == (2, 20, None)
@@ -152,9 +151,8 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
     assert view["state"] == "complete" and view["completed_units"] == 20
     assert client.post(phases, json={"stage": 2}).status_code == 409
     decision = client.post(attempt_path + "/reading/v4/decision", json={"decision": "start"})
-    assert decision.status_code == 409
+    assert decision.status_code == 404
     assert db.execute("SELECT count(*) AS n FROM reading_phases").fetchone()["n"] == 1
-    assert not db.execute("SELECT FROM reading_prefetch").fetchone()
     assert db.execute("SELECT count(*) AS n FROM reading_reports").fetchone()["n"] == 1
     result = view["result"]
     if mode == "combined":
@@ -207,27 +205,3 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         assert (result["level"], evidence["reason"], evidence["correct"], evidence["points"]) == (
             "C2", "manual", 20, 70,
         )
-
-
-def test_pinned_two_phase_attempt_keeps_historical_stock(request, monkeypatch):
-    from psycopg.types.json import Jsonb
-    from reading_fixtures import historical_config, seed_historical
-
-    from app.assessment.reading import configuration
-
-    client, db = request.getfixturevalue("configured_reading_site")
-    legacy = historical_config("en", skill_version="2.3.0")
-    with monkeypatch.context() as patch:
-        patch.setattr(configuration, "current_config", lambda _: legacy)
-        attempt = start(client, make_profile(client))
-    path = f"/api/attempts/{attempt}/reading/v4/phases"
-    assert client.post(path, json={"stage": 1}).status_code == 202
-
-    with pytest.raises(ReadingError, match="Unsupported reading generation skill"):
-        inventory.generate_band(db, "en", "B2", 3, Jsonb(legacy.model_dump(mode="json")), True)
-    for band in policy_v6.BLUEPRINTS:
-        seed_historical(db, "en", band, skill_version="2.3.0", fixture=False)
-    rows = list(inventory.inventory(db, "en", policy_v6.BLUEPRINTS))
-    assert [(row["accepted"], row["compatible"]) for row in rows] == [(1, 0), (1, 0)]
-    ready = client.post(path, json={"stage": 1}).json()["reading"]
-    assert (ready["version"], ready["question_count"]) == (4, 26)

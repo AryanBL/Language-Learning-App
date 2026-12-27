@@ -1,5 +1,0 @@
-# Independently review a module
-
-Solve each public question from its passage before judging quality. For a selected response report the visible reference or TFNG code. For an extractive response report one independently chosen exact extract. Supply exact, unambiguous excerpts from named paragraphs. For a reference item include both the public expression and the selected referent in the evidence. For NOT_GIVEN, inspect every paragraph in order and separately explain absence of support and contradiction.
-
-Report UNSOLVED with the appropriate reason when ambiguity, answerability, outside knowledge or insufficient evidence prevents a defensible answer. Report the quality flags and educational findings in the same response. Scope findings to passage or question slots. Check CEFR plausibility, competency fit, distractors, leakage, accessibility, genre, clarity, writing burden and independence. Blind agreement is one content-quality signal. Reliable measurement requires separate expert review and empirical evaluation.

@@ -57,11 +57,11 @@ def inspect_operations(settings):
                 output[label].update(error="configuration", parameter="credential")
                 valid = False
         except ProviderError as exc:
+            provider = exc.metadata.get("provider")
             status = credential_status(
-                settings,
-                exc.metadata["provider"],
+                settings, provider,
                 getattr(settings, f"reading_{OPERATIONS[operation]}_credential_alias"),
-            )
+            ) if provider else {}
             output[label] = {
                 **exc.metadata,
                 **status,
@@ -184,7 +184,7 @@ def main():
                             row
                             for lang in languages
                             for row in inventory.inventory(
-                                db, lang, blueprints, 0, args.per_band
+                                db, lang, blueprints, args.per_band
                             )
                         ],
                         indent=2,
@@ -196,7 +196,6 @@ def main():
                 db,
                 languages,
                 blueprints,
-                0,
                 args.per_band,
                 args.limit,
                 waiting_only=args.waiting_only,

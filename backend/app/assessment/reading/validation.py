@@ -21,10 +21,7 @@ from app.assessment.reading.contracts import (
 )
 from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.skill import (
-    ADAPTIVE_SKILLS,
     COMPATIBLE,
-    FLEXIBLE_SKILLS,
-    SCOPED_SKILLS,
     Allocation,
     ReadingSkillContext,
     covers,
@@ -174,12 +171,20 @@ def validate_evidence(
             and evidence.contradiction_absent is None,
             "missing_evidence",
         )
-    require(distinct(span.id for span in evidence.anchors), "duplicate_span")
+    require(distinct((span.paragraph_id, span.start, span.end) for span in evidence.anchors),
+            "duplicate_span")
     for span in evidence.anchors:
         validate_span(span, passage)
     if unit.competency == "R09":
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
+    if isinstance(unit, MatchingHeading) and unit.family == "MATCHING_HEADINGS":
+        require(
+            any(span.paragraph_id == unit.response.paragraph_id for span in evidence.anchors),
+            "paragraph_evidence_mismatch",
+        )
     if isinstance(unit, ReferenceIdentification):
+        if not isinstance(answer, str):
+            raise ReadingError("reference_span")
         anchors = {span.id: span for span in evidence.anchors}
         require(
             anchors.get(unit.response.expression.id) == unit.response.expression
@@ -194,6 +199,27 @@ def validate_evidence(
             ),
             "reference_target",
         )
+        expression = unit.response.expression
+        target = anchors[answer]
+        positions = {paragraph.id: index for index, paragraph in enumerate(passage.paragraphs)}
+        require(
+            (positions[target.paragraph_id], target.end)
+            <= (positions[expression.paragraph_id], expression.start),
+            "reference_target",
+        )
+    if isinstance(unit, ShortAnswer | SentenceCompletion):
+        answers = [answer] if isinstance(answer, str) else answer
+        require(
+            all(
+                any(
+                    contains_extract(span.text.casefold(), value.casefold())
+                    for span in evidence.anchors
+                )
+                for value in answers
+            ),
+            "extract_not_in_passage",
+        )
+
 
 
 def passage_length_ok(count: int, minimum: int, maximum: int, *, relaxed: bool = False) -> bool:
@@ -213,14 +239,6 @@ def validate_public(
     require(public.target_band == bp.target_band, "band_mismatch")
     require(len(public.passages) == bp.passage_count, "passage_count")
     require(len(public.scoring_units) == bp.scoring_unit_count, "scoring_unit_count")
-    if ctx.skill_version == "2.3.0":
-        from .policy_v5 import labels
-
-        require(
-            [u.difficulty for u in public.scoring_units]
-            == labels(bp.id, [u.model_dump() for u in public.scoring_units]),
-            "difficulty_mix",
-        )
     entities = [
         *public.passages,
         *public.scoring_units,
@@ -248,12 +266,6 @@ def validate_public(
     except ValueError:
         raise ReadingError("language_mismatch") from None
     for ordinal, (passage, spec) in enumerate(zip(public.passages, bp.specs, strict=True), 1):
-        if ctx.skill_version in ("2.2.0", "2.3.0"):
-            require(
-                {u.difficulty for u in public.scoring_units if u.passage_id == passage.id}
-                == {"FOUNDATION", "CORE", "STRETCH"},
-                "difficulty_mix",
-            )
         with validation_entity(passage.id):
             require(
                 passage.ordinal == ordinal and passage.target_band == spec.band, "band_mismatch"
@@ -261,8 +273,7 @@ def validate_public(
             require(
                 word_count(passage.text) == passage.word_count
                 and (
-                    ctx.skill_version not in SCOPED_SKILLS
-                    or passage_length_ok(
+                    passage_length_ok(
                         passage.word_count, spec.words.min, spec.words.max, relaxed=relaxed
                     )
                 ),
@@ -355,54 +366,53 @@ def validate_public(
     groups = {g.id: g for g in public.groups}
     for group in public.groups:
         with validation_entity(group.id):
-            if bp.version == "2.0.0":
-                members = [u for u in public.scoring_units if u.task_id == group.id]
+            members = [u for u in public.scoring_units if u.task_id == group.id]
+            require(
+                2 <= len(members) <= 4
+                and bool((group.instructions or "").strip())
+                and len({u.family for u in members}) == 1
+                and all(u.passage_id == group.passage_id for u in members),
+                "group_members",
+            )
+            family = members[0].family
+            if family in {
+                "MATCHING_HEADINGS",
+                "MATCHING_SENTENCE_ENDINGS",
+            }:
+                require(not group.reuse_headings, "group_reuse")
+            if family == "TABLE_COMPLETION":
+                columns = len(group.headers)
+                maximum = 4
                 require(
-                    2 <= len(members) <= 4
-                    and bool((group.instructions or "").strip())
-                    and len({u.family for u in members}) == 1
-                    and all(u.passage_id == group.passage_id for u in members),
-                    "group_members",
-                )
-                family = members[0].family
-                if ctx.skill_version in FLEXIBLE_SKILLS and family in {
-                    "MATCHING_HEADINGS",
-                    "MATCHING_SENTENCE_ENDINGS",
-                }:
-                    require(not group.reuse_headings, "group_reuse")
-                if family == "TABLE_COMPLETION":
-                    columns = len(group.headers)
-                    maximum = 4 if ctx.skill_version in FLEXIBLE_SKILLS else 2
-                    require(
-                        2 <= columns <= maximum
-                        and all(h.strip() for h in group.headers)
-                        and all(
-                            len(cells) == columns
-                            and all(cell.strip() for cell in cells)
-                            and "___" in cells[-1]
-                            for cells in (u.prompt.split("|") for u in members)
-                        ),
-                        "table_shape",
-                    )
-                else:
-                    require(not group.headers, "group_headers")
-                if family not in MATCHING:
-                    require(not group.options, "group_options")
-                    continue
-                if family == "MATCHING_INFORMATION":
-                    require(group.reuse_headings, "group_reuse")
-                    continue
-                require(len(group.options) > len(members), "missing_distractor")
-                require(
-                    all(
-                        option.text.strip(" .").casefold()
-                        not in {"spare", "distractor", "placeholder"}
-                        for option in group.options
+                    2 <= columns <= maximum
+                    and all(h.strip() for h in group.headers)
+                    and all(
+                        len(cells) == columns
+                        and all(cell.strip() for cell in cells)
+                        and "___" in cells[-1]
+                        for cells in (u.prompt.split("|") for u in members)
                     ),
-                    "placeholder_option",
+                    "table_shape",
                 )
-                if family != "MATCHING_HEADINGS":
-                    continue
+            else:
+                require(not group.headers, "group_headers")
+            if family not in MATCHING:
+                require(not group.options, "group_options")
+                continue
+            if family == "MATCHING_INFORMATION":
+                require(group.reuse_headings, "group_reuse")
+                continue
+            require(len(group.options) > len(members), "missing_distractor")
+            require(
+                all(
+                    option.text.strip(" .").casefold()
+                    not in {"spare", "distractor", "placeholder"}
+                    for option in group.options
+                ),
+                "placeholder_option",
+            )
+            if family != "MATCHING_HEADINGS":
+                continue
             targets = [
                 u
                 for u in public.scoring_units
@@ -469,8 +479,7 @@ def validate_candidate(
     candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
 ):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
-    if ctx.skill_version in ADAPTIVE_SKILLS:
-        require(candidate.contract_version == ctx.skill_version, "contract_version")
+    require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
     validate_public(public, ctx, allocations, relaxed=relaxed)
     passages = {p.id: p for p in public.passages}
@@ -529,7 +538,7 @@ def validate_candidate(
                         if count and count.end() < len(value):
                             require(count.group() in key.answer, "count_variant")
                 for value in key.answer:
-                    if bp.version == "2.0.0" and (word_count(value) > 1 or len(value) >= 5):
+                    if (word_count(value) > 1 or len(value) >= 5):
                         other = [
                             s
                             for u in public.scoring_units
@@ -592,75 +601,10 @@ def validate_candidate(
 
 @traced
 def validate_review(candidate: Candidate, review: Review, *, warnings: list[str] | None = None):
-    if candidate.skill_version == "2.6.0":
-        return _validate_review_severity(candidate, review, warnings=warnings)
-    if candidate.skill_version in ADAPTIVE_SKILLS:
-        require(review.contract_version == candidate.skill_version, "contract_version")
-    keys = {k.unit_id: k for k in candidate.private_answers}
-    public = candidate.public
-    passages = {p.id: p for p in public.passages}
-    units = {u.id: u for u in public.scoring_units}
-    require(
-        len(review.units) == len(keys) and {r.unit_id for r in review.units} == keys.keys(),
-        "review_coverage",
-    )
-    for result in review.units:
-        with validation_entity(result.unit_id):
-            require(not result.ambiguous, "review_ambiguous")
-            require(not result.unanswerable, "review_unanswerable")
-            require(not result.external_knowledge, "review_external_knowledge")
-            unit = units[result.unit_id]
-            if result.answer is None or result.evidence is None:
-                if warnings is not None:
-                    if result.answer is not None:
-                        require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-                    warnings.append("review_missing_evidence")
-                    continue
-                raise ReadingError("review_missing_evidence")
-            require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
-            rules = keys[result.unit_id].normalization
-            if rules is not None:
-                require(
-                    any(
-                        contains_extract(
-                            normalization(span.text, rules),
-                            normalization(result.answer, rules),
-                        )
-                        for span in result.evidence.anchors
-                    ),
-                    "review_extract_evidence",
-                )
-    for finding in review.findings:
-        code = "review_" + finding.dimension
-        if warnings is None or finding.dimension not in {
-            "cefr",
-            "competency",
-            "difficulty",
-            "distractors",
-            "topic",
-        }:
-            raise ReadingError(code)
-        warnings.append(code)
-    quality = review.quality.model_dump()
-    if warnings is not None:
-        for field in (
-            "cefr_plausible",
-            "competency_fit",
-            "topic_and_genre_fit",
-            "distractors_plausible",
-        ):
-            if not quality.pop(field):
-                warnings.append("review_quality_" + field)
-    require(all(quality.values()), "review_quality")
-
-
-
-def _validate_review_severity(candidate: Candidate, review: Review, *, warnings: list[str] | None):
     """Acceptance for the severity contract. Minor findings are advisory."""
     from .decisions import difficulty_verdict_issue, review_contract_issues, review_quality_issues
 
-    require(review.contract_version == candidate.skill_version, "contract_version")
+    require(review.contract_version == candidate.skill_version == "2.6.0", "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
     passages = {p.id: p for p in candidate.public.passages}
     units = {u.id: u for u in candidate.public.scoring_units}
@@ -677,7 +621,7 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
         require(unit_id in keys, "review_provenance_unit")
         require(unit_id not in source, "review_provenance_duplicate")
         require(
-            origin in {"reviewer_selected", "reviewer_resolved"},
+            origin in {"reviewer_selected", "reviewer_resolved", "unavailable"},
             "review_unverified_evidence",
         )
         source[unit_id] = origin
@@ -705,7 +649,7 @@ def _validate_review_severity(candidate: Candidate, review: Review, *, warnings:
                     "review_extract_evidence",
                 )
             require(
-                result.unit_id in source,
+                source.get(result.unit_id) in {"reviewer_selected", "reviewer_resolved"},
                 "review_unverified_evidence",
             )
     quality = review.quality.model_dump()

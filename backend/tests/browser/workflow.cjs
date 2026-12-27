@@ -30,72 +30,29 @@ const assets = process.env.BROWSER_ASSETS;
     }
     const screenshot = async file => (await page.$('.previous-diagnostics .diagnostic')).screenshot({path:path.join(assets,file)});
     await openStandalone();
-    for (const language of ['en']) {
-      for (const skill of ['reading','writing']) {
-        await button(language==='en' ? (skill==='reading'?'Reading':'Writing') : (skill==='reading'?'خواندن':'نوشتن'));
-        for (let n=1;n<=5;n++) {
-          await page.waitForFunction(n => document.querySelector('.previous-diagnostics .diagnostic-task small')?.textContent.includes(' '+n+' ·'),{},n);
-          await ready();
-          assert.equal(await page.$eval('.previous-diagnostics .answer-field',el=>el.dir),'ltr');
-          if (skill === 'reading') {
-            if (n===1) {
-              await page.select('#interface-language','fa');
-              await page.waitForSelector('.learner-workspace[dir="rtl"]');
-              for (const width of [360, 390, 768, 1024, 1440]) {
-                await page.setViewport({width, height:844});
-                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-                  'English reading should fit at ' + width);
-              }
-              await page.setViewport({width:390,height:844});
-              assert.equal(await page.$eval('html', el => el.lang), 'fa');
-              assert.equal(await page.$eval('html', el => getComputedStyle(el).direction), 'rtl');
-              for (const selector of ['blockquote', 'legend', '.answer-field']) {
-                const languageAndDirection = await page.$eval('.previous-diagnostics .diagnostic-task ' + selector, el =>
-                  [el.closest('[lang]').lang, getComputedStyle(el).direction]);
-                assert.deepEqual(languageAndDirection, ['en', 'ltr']);
-              }
-              assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-              await page.evaluate(() => document.fonts.ready);
-              await screenshot('reading-rtl.png');
-              await page.click('.previous-diagnostics .diagnostic input[value="0"]');
-              await page.click('.theme-control');
-              await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-              await page.waitForFunction(() => document.getAnimations().every(animation =>
-                animation.playState !== 'running' || animation.effect?.getTiming().iterations === Infinity));
-              if (process.env.AXE_SCRIPT) {
-                await page.addScriptTag({path: process.env.AXE_SCRIPT});
-                const violations = await page.evaluate(async () => (await window.axe.run('.previous-diagnostics', {
-                  runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']},
-                })).violations.map(issue => issue.id));
-                assert.deepEqual(violations, [], 'English reading in Persian dark mode');
-              }
-              await screenshot('reading-fa-en-mobile-dark.png');
-              await page.select('#interface-language','en');
-              await page.waitForSelector('.learner-workspace[dir="ltr"]');
-              await page.click('.theme-control');
-            }
-            await page.click('.previous-diagnostics .diagnostic input[value="'+((n-1)%4)+'"]');
-          } else {
-            const answer = 'I would like to explain the new plan and give my reasons for making this change.';
-            await page.type('.previous-diagnostics .diagnostic textarea',answer);
-          }
-          await page.click('.previous-diagnostics .diagnostic form button');
-          if (n===1 && skill==='writing' && language==='en') {
-            await page.waitForFunction(()=>document.querySelector('.previous-diagnostics .diagnostic')?.textContent.includes('Retry processing'));
-            await page.reload(); await openStandalone();
-            assert.match(await page.$eval('.previous-diagnostics .diagnostic textarea',e=>e.value),/new plan/);
-            await screenshot('retry.png');
-            await button('Retry processing');
-          }
-        }
-        await page.waitForFunction(()=>document.querySelector('.previous-diagnostics .diagnostic progress')?.value===5);
-        await page.reload(); await openStandalone();
-        assert.equal(await page.$eval('.previous-diagnostics .diagnostic progress',p=>p.value),5);
-        assert.equal(await page.$$eval('.previous-diagnostics .diagnostic details',els=>els.length),5);
-        await page.click('.previous-diagnostics .diagnostic details summary');
-        if (skill==='writing' && language==='en') await screenshot('writing-result.png');
-        console.log(language,skill,'completed and restored');
+    await button('Writing');
+    const answer = 'I would like to explain the new plan and give my reasons for making this change.';
+    for (let n = 1; n <= 5; n++) {
+      await page.waitForFunction(n => document.querySelector('.previous-diagnostics .diagnostic-task small')?.textContent.includes(' ' + n + ' ·'), {}, n);
+      await ready();
+      assert.equal(await page.$eval('.previous-diagnostics .answer-field', el => el.dir), 'ltr');
+      await page.type('.previous-diagnostics .diagnostic textarea', answer);
+      await page.click('.previous-diagnostics .diagnostic form button');
+      if (n === 1) {
+        await page.waitForFunction(() => document.querySelector('.previous-diagnostics .diagnostic')?.textContent.includes('Retry processing'));
+        await page.reload();
+        await openStandalone();
+        assert.match(await page.$eval('.previous-diagnostics .diagnostic textarea', e => e.value), /new plan/);
+        await screenshot('retry.png');
+        await button('Retry processing');
       }
     }
+    await page.waitForFunction(() => document.querySelector('.previous-diagnostics .diagnostic progress')?.value === 5);
+    await page.reload();
+    await openStandalone();
+    assert.equal(await page.$eval('.previous-diagnostics .diagnostic progress', p => p.value), 5);
+    assert.equal(await page.$$eval('.previous-diagnostics .diagnostic details', elements => elements.length), 5);
+    await page.click('.previous-diagnostics .diagnostic details summary');
+    await screenshot('writing-result.png');
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

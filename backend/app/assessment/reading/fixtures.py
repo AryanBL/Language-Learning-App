@@ -4,15 +4,8 @@ from random import Random
 from string import ascii_lowercase
 from typing import Any
 
-from app.assessment.reading.contracts import Candidate, ReviewQuality
-from app.assessment.reading.draft_contracts import GenerationDraft
-from app.assessment.reading.profiles import is_modern, is_weighted
-from app.assessment.reading.skill import (
-    SCOPED_SKILLS,
-    Allocation,
-    load_reading_skill,
-    select_allocations,
-)
+from app.assessment.reading.contracts import ReviewQuality
+from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.text import word_count
 from app.assessment.text_ai.configuration import ProviderError
 
@@ -36,297 +29,12 @@ ENGLISH = (
 )
 
 
-def _span(passage, paragraph, fragment, name):
-    offset = paragraph["text"].index(fragment)
-    return {
-        "id": name,
-        "passage_id": passage["id"],
-        "paragraph_id": paragraph["id"],
-        "start": offset,
-        "end": offset + len(fragment),
-        "text": fragment,
-    }
-
-
-def _unit(passage, index, family, competency, spec, language, group):
-    paragraphs = passage["paragraphs"]
-    para_idx = index % len(paragraphs)
-    paragraph = paragraphs[para_idx]
-    stem = "cupboard"
-    fragment = f"{stem}-{para_idx + 1}"
-    unit_id = f"{paragraph['id']}-unit-{index}"
-    prompt = f"What detail is given in paragraph {para_idx + 1}?"
-    extract = _span(passage, paragraph, fragment, unit_id + "-extract")
-    anchors = [extract]
-    normalization = None
-    if family in ("SENTENCE_COMPLETION", "SHORT_ANSWER"):
-        answer = [fragment]
-        normalization = {"ignore_case": True, "surrounding_punctuation": ""}
-        response = {"max_words": spec.extractive_max_words.get(family, 40)}
-        if family == "SENTENCE_COMPLETION":
-            prompt += " Write ___ to complete the note."
-    elif family == "TRUE_FALSE_NOT_GIVEN":
-        labels = ("True", "False", "Not given")
-        answer = "TRUE"
-        response = {
-            "options": [
-                {"id": name, "text": label}
-                for name, label in zip(("TRUE", "FALSE", "NOT_GIVEN"), labels, strict=True)
-            ]
-        }
-    elif family == "REFERENCE_IDENTIFICATION":
-        answer = extract["id"]
-        expression = _span(passage, paragraph, "label", unit_id + "-expression")
-        anchors.append(expression)
-        response = {
-            "expression": expression,
-            "options": [
-                {"id": answer, "text": fragment},
-                {"id": "other", "text": "shed"},
-            ],
-        }
-    elif family == "MATCHING_HEADINGS":
-        answer = group["options"][index % len(group["options"])]["id"]
-        response = {"group_id": group["id"], "paragraph_id": paragraph["id"]}
-    else:
-        answer = "first"
-        labels = ("Window", "Door", "Chair", "Garden")
-        response = {
-            "options": [
-                {"id": name, "text": label}
-                for name, label in zip(("first", "second", "third", "fourth"), labels, strict=True)
-            ]
-        }
-    if competency == "R09":
-        other = paragraphs[(index + 2) % len(paragraphs)]
-        anchors.append(_span(passage, other, "label", unit_id + "-far"))
-    unit = {
-        "id": unit_id,
-        "passage_id": passage["id"],
-        "target_band": passage["target_band"],
-        "family": family,
-        "competency": competency,
-        "response": response,
-        "prompt": prompt,
-    }
-    key = {
-        "unit_id": unit_id,
-        "answer": answer,
-        "normalization": normalization,
-        "justification": "Synthetic technical fixture.",
-        "evidence": {
-            "anchors": anchors,
-            "searched_paragraph_ids": [],
-            "support_absent": None,
-            "contradiction_absent": None,
-        },
-    }
-    return unit, key
-
-
-def synthetic(ctx, *, seed=1, allocations=None, candidate_id="synthetic", replaces=None):
-    rng = Random(seed)
-    blueprint = ctx.blueprint
-    allocations = allocations or select_allocations(blueprint)
-    passages, units, groups, keys = [], [], [], []
-    for i, (spec, allocation) in enumerate(zip(blueprint.specs, allocations, strict=True), 1):
-        passage_id = f"passage-{i}"
-        paragraphs = []
-        for j in range(4):
-            starter = f"The label reads cupboard-{j + 1}."
-            sentences = [starter]
-            goal = spec.words.target // 4
-            while word_count(" ".join(sentences)) < goal:
-                sentence = rng.choice(ENGLISH)
-                if word_count(" ".join([*sentences, sentence])) > goal + 3:
-                    break
-                sentences.append(sentence)
-            while word_count(" ".join(sentences)) < goal:
-                sentences.append(rng.choice(("finally", "later", "there")))
-            paragraphs.append({"id": f"{passage_id}-p{j + 1}", "text": " ".join(sentences)})
-        passage = {
-            "id": passage_id,
-            "ordinal": i,
-            "target_band": spec.band,
-            "genre": allocation.genre,
-            "topic": allocation.topic,
-            "reading_purpose": spec.genre_purposes[allocation.genre],
-            "title": f"Test passage {i}",
-            "paragraphs": paragraphs,
-            "word_count": sum(word_count(p["text"]) for p in paragraphs),
-        }
-        passages.append(passage)
-        group = {
-            "id": passage_id + "-headings",
-            "passage_id": passage_id,
-            "reuse_headings": True,
-            "options": [{"id": f"h{k}", "text": f"Heading {k + 1}"} for k in range(5)],
-        }
-        used = False
-        for index, (family, competency) in enumerate(
-            zip(
-                allocation.families,
-                allocation.competencies,
-                strict=True,
-            )
-        ):
-            unit, key = _unit(passage, index, family, competency, spec, ctx.language, group)
-            units.append(unit)
-            keys.append(key)
-            used |= family == "MATCHING_HEADINGS"
-        if used:
-            groups.append(group)
-    return Candidate.model_validate(
-        {
-            "candidate_id": candidate_id,
-            "skill_version": ctx.skill_version,
-            "contract_id": "reading-module-candidate",
-            "contract_version": "1.0.0",
-            "public": {
-                "language": ctx.language,
-                "target_band": blueprint.target_band,
-                "passages": passages,
-                "scoring_units": units,
-                "groups": groups,
-                "blueprint_id": ctx.blueprint_id,
-                "blueprint_version": ctx.blueprint_version,
-            },
-            "private_answers": keys,
-            "generation": {"rationale": "Synthetic test data", "replaces_candidate_id": replaces},
-        }
-    )
-
-
-def blind_result(candidate):
-    return {
-        "contract_id": "reading-module-review",
-        "contract_version": "1.0.0",
-        "findings": [],
-        "quality": dict.fromkeys(ReviewQuality.model_fields, True),
-        "units": [
-            {
-                "unit_id": key.unit_id,
-                "answer": key.answer if isinstance(key.answer, str) else key.answer[0],
-                "evidence": key.evidence.model_dump(),
-                "ambiguous": False,
-                "unanswerable": False,
-                "external_knowledge": False,
-            }
-            for key in candidate.private_answers
-        ],
-    }
-
-
-def draft_from_candidate(candidate: Candidate, slots: list[dict]) -> GenerationDraft:
-    """Project authored and synthetic fixtures onto the production draft interface."""
-    passages, questions = [], []
-    keys = {key.unit_id: key for key in candidate.private_answers}
-    for passage, slot in zip(candidate.public.passages, slots, strict=True):
-        paragraph_refs = dict(zip((p.id for p in passage.paragraphs), ascii_lowercase))
-        groups = [g for g in candidate.public.groups if g.passage_id == passage.id]
-        group_refs = dict(zip((g.id for g in groups), ascii_lowercase))
-        heading_refs = {g.id: dict(zip((o.id for o in g.options), ascii_lowercase)) for g in groups}
-
-        def quoted(span):
-            return {"paragraph": paragraph_refs[span.paragraph_id], "text": span.text}
-
-        passages.append(
-            {
-                "slot": slot["slot"],
-                "title": passage.title,
-                "paragraphs": [
-                    {"ref": paragraph_refs[p.id], "text": p.text} for p in passage.paragraphs
-                ],
-                "heading_groups": [
-                    {
-                        "ref": group_refs[g.id],
-                        "reuse": g.reuse_headings,
-                        "headings": [
-                            {"ref": heading_refs[g.id][o.id], "text": o.text} for o in g.options
-                        ],
-                    }
-                    for g in groups
-                ],
-            }
-        )
-        units = [u for u in candidate.public.scoring_units if u.passage_id == passage.id]
-        for unit, definition in zip(units, slot["questions"], strict=True):
-            raw = unit.response.model_dump()
-            key = keys[unit.id]
-            anchors = key.evidence.anchors
-            evidence: dict[str, Any] = {
-                "kind": "text",
-                "anchors": [quoted(span) for span in anchors],
-            }
-            payload = {
-                "slot": definition["slot"],
-                "family": unit.family,
-                "prompt": unit.prompt,
-                "justification": key.justification,
-            }
-            if unit.family == "TRUE_FALSE_NOT_GIVEN":
-                if key.answer == "NOT_GIVEN":
-                    evidence = {
-                        "kind": "not_given",
-                        "nearby": [quoted(span) for span in anchors],
-                        "searched": [
-                            paragraph_refs[r] for r in key.evidence.searched_paragraph_ids
-                        ],
-                        "support_absent": key.evidence.support_absent,
-                        "contradiction_absent": key.evidence.contradiction_absent,
-                    }
-                payload["judgment"] = {"answer": key.answer, "evidence": evidence}
-            elif unit.family in {"SENTENCE_COMPLETION", "SHORT_ANSWER"}:
-                assert key.normalization is not None
-                payload.update(
-                    answer=key.answer,
-                    evidence=evidence,
-                    normalization=key.normalization.model_dump(),
-                )
-            elif unit.family == "MATCHING_HEADINGS":
-                assert isinstance(key.answer, str)
-                group_id = raw["group_id"]
-                payload.update(
-                    group=group_refs[group_id],
-                    paragraph=paragraph_refs[raw["paragraph_id"]],
-                    answer=heading_refs[group_id][key.answer],
-                    evidence=evidence,
-                )
-            else:
-                assert isinstance(key.answer, str)
-                options = dict(zip((o["id"] for o in raw["options"]), ascii_lowercase))
-                payload.update(
-                    answer=options[key.answer],
-                    options=[{"ref": options[o["id"]], "text": o["text"]} for o in raw["options"]],
-                )
-                if unit.family == "REFERENCE_IDENTIFICATION":
-                    by_id = {anchor.id: anchor for anchor in anchors}
-                    expression = by_id[raw["expression"]["id"]]
-                    referent = by_id[key.answer]
-                    payload.update(
-                        expression=quoted(expression),
-                        referent=quoted(referent),
-                        additional_anchors=[
-                            quoted(a) for a in anchors if a.id not in {expression.id, referent.id}
-                        ],
-                    )
-                else:
-                    payload["evidence"] = evidence
-            questions.append(payload)
-    return GenerationDraft.model_validate(
-        {
-            "passages": passages,
-            "questions": questions,
-            "rationale": candidate.generation.rationale,
-        }
-    )
-
-
 def blind_draft(draft, *, disagreement=False):
     reviews = []
     for question in draft.model_dump()["questions"]:
         family = question["family"]
-        review = {"family": family, "question": question["slot"]}
+        review = {"family": family, "question": question["slot"],
+                  "explanation": "Synthetic fixture evidence supports this response."}
         if family in ("TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"):
             review["judgment"] = question["judgment"]
         elif family == "REFERENCE_IDENTIFICATION":
@@ -362,6 +70,7 @@ def blind_draft(draft, *, disagreement=False):
                 "family": "UNSOLVED",
                 "question": reviews[0]["question"],
                 "reason": "ambiguous",
+                "explanation": "Synthetic disagreement case.",
             }
     return {
         "units": reviews,
@@ -372,8 +81,8 @@ def blind_draft(draft, *, disagreement=False):
 
 def timed_draft(data):
     """Local schema exercise only. Unique records keep technical fixtures distinct."""
+    from .authoring import Generation
     from .contracts import EXTRACTIVE, MATCHING
-    from .draft_contracts_v2 import Generation
 
     rng = Random(data["_candidate_id"])
     passages = []
@@ -391,17 +100,14 @@ def timed_draft(data):
                     positions[i] = 1
 
         def fragment(i):
-            if data.get("skill_version") in SCOPED_SKILLS:
-                return f"{prefix}-{i:02d}"
-            return f"{prefix}-{i}"
+            return f"{prefix}-{i:02d}"
 
         paragraphs = []
         for j, ref in enumerate(refs):
             words = [fragment(i) for i, position in enumerate(positions) if position == j]
-            start = "The register lists "
+            text = "The register lists " + ", ".join(words or [fragment(j)]) + "."
             if j == 1:
-                start = "The register is open. It lists "
-            text = start + ", ".join(words or [fragment(j)]) + "."
+                text += " It is open."
             target = round(slot["words"]["target"] / count)
             sentences = ENGLISH
             if j == 1:
@@ -441,8 +147,7 @@ def timed_draft(data):
                 anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
             evidence = dict(kind="text", anchors=anchors)
             prompt = f"What detail is given in the text at number {i + 1}?"
-            if data.get("skill_version") in SCOPED_SKILLS:
-                prompt = f"What {prefix} detail appears at number {i + 1}?"
+            prompt = f"What {prefix} detail appears at number {i + 1}?"
             item: dict[str, Any] = dict(
                 slot=q["slot"], family=family, prompt=prompt, justification="Fixture"
             )
@@ -455,10 +160,13 @@ def timed_draft(data):
             elif family == "REFERENCE_IDENTIFICATION":
                 item.update(
                     expression=dict(paragraph="b", text="It"),
-                    referent=anchor,
+                    referent=dict(paragraph="b", text="The register"),
                     additional_anchors=[],
                     answer="a",
-                    options=[dict(ref="a", text=fragment(i)), dict(ref="b", text="B")],
+                    options=[
+                        dict(ref="a", text="The register"),
+                        dict(ref="b", text="The building"),
+                    ],
                 )
             elif family in EXTRACTIVE:
                 if family != "SHORT_ANSWER":
@@ -499,73 +207,39 @@ class ReadingFixture:
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
             review = blind_draft(self.draft)
-            if data.get("skill_version") in SCOPED_SKILLS:
-                if not is_modern(data.get("skill_version")):
-                    review["difficulty_fit"] = True
-                if data.get("solve_scope"):
-                    review["units"] = [
-                        u for u in review["units"] if u["question"] in data["solve_scope"]
-                    ]
             return review
-        if data.get("draft_version") == "2.0.0":
-            if operation == "refine":
-                return data["previous_draft"]
-            self.draft = timed_draft(data)
-            value = self.draft.model_dump()
-            segment = data.get("segment")
-            if segment == "length_repair" and "passage_repair" in data:
-                refs = {row["ref"] for row in data["passage_repair"]["paragraphs"]}
-                return {"replacements": [
-                    para for para in value["passages"][0]["paragraphs"] if para["ref"] in refs
-                ]}
-            if segment in ("passage", "length_repair"):
-                return {
-                    "passages": [
-                        {key: passage[key] for key in ("slot", "title", "paragraphs")}
-                        for passage in value["passages"]
-                    ]
-                }
-            if segment == "questions":
-                from .draft_contracts_v2 import Generation
-
-                value["passages"] = [
-                    {**passage, "groups": authored["groups"]}
-                    for passage, authored in zip(
-                        data["frozen_passages"], value["passages"], strict=True
-                    )
-                ]
-                self.draft = Generation.model_validate(value)
-                value["passages"] = [
-                    {key: passage[key] for key in ("slot", "groups")}
+        if operation == "refine":
+            return {"questions": {
+                question["slot"]: question for question in data["previous_draft"]["questions"]
+                if question["slot"] in data["repair_scope"]
+            }}
+        self.draft = timed_draft(data)
+        value = self.draft.model_dump()
+        segment = data.get("segment")
+        if segment == "length_repair" and "passage_repair" in data:
+            refs = {row["ref"] for row in data["passage_repair"]["paragraphs"]}
+            return {"replacements": [
+                para for para in value["passages"][0]["paragraphs"] if para["ref"] in refs
+            ]}
+        if segment in ("passage", "length_repair"):
+            return {
+                "passages": [
+                    {key: passage[key] for key in ("slot", "title", "paragraphs")}
                     for passage in value["passages"]
                 ]
-            return value
-        if operation == "refine":
-            self.draft = GenerationDraft.model_validate(data["previous_draft"])
-            return self.draft.model_dump()
-        ctx = load_reading_skill(
-            operation,
-            data["language"],
-            data["blueprint_id"],
-            data["blueprint_version"],
-        )
-        candidate_id = data["_candidate_id"]
-        allocations = [
-            Allocation(
-                genre=p["genre"],
-                topic=p["topic"],
-                families=[q["family"] for q in p["questions"]],
-                competencies=[q["competency"] for q in p["questions"]],
-            )
-            for p in data["slots"]
-        ]
-        self.draft = draft_from_candidate(
-            synthetic(
-                ctx,
-                seed=int(candidate_id.replace("-", ""), 16),
-                allocations=allocations,
-                candidate_id=candidate_id,
-            ),
-            data["slots"],
-        )
-        return self.draft.model_dump()
+            }
+        if segment == "questions":
+            from .authoring import Generation
+
+            value["passages"] = [
+                {**passage, "groups": authored["groups"]}
+                for passage, authored in zip(
+                    data["frozen_passages"], value["passages"], strict=True
+                )
+            ]
+            self.draft = Generation.model_validate(value)
+            value["passages"] = [
+                {key: passage[key] for key in ("slot", "groups")}
+                for passage in value["passages"]
+            ]
+        return value

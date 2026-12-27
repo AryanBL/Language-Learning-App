@@ -1,6 +1,3 @@
-# Reading diagnostic skill
+# Reading skill
 
-Active generation uses the [v2.6.0 assets](versions/2.6.0/SKILL.md) and
-the reading bank pipeline. The repository operations guide is
-`docs/reading/README.md`. The checkout retains historical source assets
-for compatibility fixtures.
+The current skill and blueprint version are both 2.6.0. The backend loads the B2 and C1 definitions in `blueprints/` and the generation, review and refinement instructions in `versions/2.6.0/`. See the [Reading runtime guide](../../../../docs/reading/README.md).

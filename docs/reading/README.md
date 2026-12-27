@@ -1,91 +1,33 @@
-# Reading assessment operations
+# Reading v2.6.0
 
-Reading v2.6.0 is the single supported active generation version. A new
-attempt pins blueprint 2.0.0, weighted routing and scoring policies, and
-the v2.6.0 content contract. The bank stocks B2 and C1 blueprints. Each has
-one passage and ten allocated questions spanning A1–C2. The learner sees both
-passages in one timed stage.
+Reading v2.6.0 serves a single timed assessment with a B2 passage and a C1 passage. Each passage supplies ten scoring items allocated across A1 through C2. The learner submits one saved revision. The backend computes the weighted score and records the evidence before requesting feedback.
 
-The production allocator assigns compatible question families, competencies,
-difficulty bands and reading operations before authoring. The pipeline
-generates and validates the passage, applies bounded length repair as needed,
-and persists the frozen prose. It then generates the allocated questions,
-normalizes and validates the responses, resolves sentence evidence, and
-projects a public-only packet for an independent reviewer. A blocking defect
-can trigger scoped refinement and re-review. Acceptance also requires shared
-duplicate checks and a successful bank write.
+## Bank execution
 
-## Worker and provider configuration
+The foreground worker rechecks demand while holding a PostgreSQL band lock. A new generation attempt creates a private journal and resolves v2.6.0 stage configuration and a pinned blueprint. The block allocator chooses feasible question families, ties each slot to its competency and difficulty, and validates family, extraction, selection and coverage constraints before authoring begins. B2 and C1 use the expanded definitions in the skill's `blueprints/` directory.
 
-Apply database migrations through the normal application migration process.
-Keep the configured stage providers and models in the root environment. See
-[text model configuration](../llm-provider-configuration.md) for stage-level
-model, provider, credential, and output-mode settings.
+The authoring stages generate, measure and if necessary repair a passage. The worker freezes the validated passage and its sentence index before asking for the allocated questions. It stores raw responses before decoding and typed responses before proceeding. The backend assembles stable IDs and validates the passage, allocation, keys and evidence before blind review.
 
-`READING_TIMED_SKILL` is optional and accepts only `2.6.0` for generation.
-Delete old values of that variable or set it to `2.6.0`. Remove retired
-`READING_DIAGNOSTIC_V2_ENABLED`, `READING_DIAGNOSTIC_V3_ENABLED`,
-`READING_SEGMENTED_GENERATION`, `READING_RELAXED_PILOT_VALIDATION`,
-`READING_GENERATION_FALLBACK_MODEL` and `READING_KILO_FALLBACK` entries
-when maintaining local configuration.
+The reviewer gets the complete passage, the indexed sentences, all public questions, options and the competency definitions. It solves every slot first and then evaluates the assessment. The same response carries independently anchored answers and severity-classified findings. Finding targets and evidence references must resolve against the public packet. Minor findings appear as advisory feedback.
 
-From `backend`, inspect settings with
-`python -m app.assessment.reading validate` and read bank state with
-`python -m app.assessment.reading worker-health`. The latter reads inventory,
-route cooldowns and recent persisted activity. With provider usage explicitly
-authorized, the Compose worker can be started using
-`RUN_LIVE_AI_TESTS=1 docker compose --profile reading-bank up -d reading-worker`.
-Keep `READING_WAITING_ONLY=1` for on-demand replenishment. The optional
-`READING_STOCK_PER_BAND` and `READING_GENERATION_CONCURRENCY` settings control
-inventory targets and parallel capacity.
+A question-level defect may trigger a scoped patch. The backend computes scope from the affected slots and their matching-bank dependencies. Patches contain only the requested question slots. A new candidate is needed when the passage contains the defect. Each revision of a frozen candidate goes through full blind review and the same approval function as the first version. Approval rechecks the allocation, candidate and reviewer verdict, then runs the duplicate and database compatibility gates.
 
-Passage and question token ceilings are controlled separately. Independent
-review, scoped re-review and refinement have their own settings. The module
-deadline, operation and HTTP request caps bound the full lifecycle.
-The persistent route circuit breaker enforces cooldowns for provider
-failures, including payment-required responses. It keeps the configured route
-and records actual usage and attempts. Recovery uses the remaining budget and
-the original allocation, frozen passage and review context. Recovery preserves
-a locally valid candidate after a reviewer execution or response-contract
-failure. Unsupported historical pending rows become terminal on their next
-eligible recovery claim, with the original skill, candidate and diagnostic
-information retained.
+## Evidence
 
-## Diagnostic and offline replay
+Citations use the existing paragraph letters and sentence IDs. A quotation must match the text within its named paragraph. A sentence ID resolves using its indexed offsets, including when a sentence appears twice. Negative absence claims require a search of every paragraph. Extractive evidence must contain the answer within its allowed word limit. Reference evidence must locate the expression and the selected antecedent. R09 synthesis must cite distinct paragraphs. Deterministic validation checks these requirements. The reviewer evaluates semantic support, alternative answers, synthesis sufficiency, difficulty, competency alignment and cross-item clues.
 
-Use the repository Python environment from the repository root. Supply a
-disposable PostgreSQL database over an explicit local Unix socket. The
-diagnostic creates and removes its own schema.
+## Persistence and offline tests
 
-```bash
-RUN_LIVE_AI_TESTS=0 backend/.venv/bin/python scripts/reading_diagnostic.py \
-  --replay .reading-diagnostics/example \
-  --database 'host=/tmp/example-pg port=54837 dbname=postgres'
-```
+The migration keeps the weighted bank, one timed phase per learner attempt, phase save receipts, accommodations, report queue and provider cooldown state. It removes older bank contents and obsolete Reading deliveries, draft tables and speculative challenge jobs. The migration retains profile and account rows, writing and listening attempts and the existing IDs of combined reports referenced by roadmaps. Historical combined placements with retired Reading evidence are marked withheld.
 
-A replay reads `trace.json`, validates version and lifecycle context, restores
-the recorded allocation and checks each outgoing request against its recorded
-request. The saved response then goes through the production decoder,
-normalization, validation and review. Restore matching provider route and
-resource settings to rebuild the original request shape. A missing or
-incompatible trace is reported as unreplayable. An unfinished trace may replay
-up to its last complete exchange. Approval in this command applies to its
-isolated bank.
+Review recovery uses the stored configuration, allocation, frozen document and prior candidate. PostgreSQL claim locks and the attempt directory lock exclude concurrent recovery. Call reservations are persisted before dispatch. The original operation, HTTP and deadline budgets constrain recovery.
 
-When live evaluation is explicitly authorized, `--live --artifacts
-.reading-diagnostics/<run>` records a new trace with the same production
-pipeline. It requires `RUN_LIVE_AI_TESTS=1`. A separate eligible recovery run
-can record from a saved pending trace with `--recover-from <run>`. Raw provider
-payloads and frozen assessment material are private operational data. Keep
-captures under the ignored `.reading-diagnostics/` location.
+- [Attempt logging and sanitized example](attempt-logging.md)
+- [Provider settings](provider-compatibility.md)
+- [Reviewer benchmark](reviewer-benchmark.md)
+- [Archived passage repair analysis](passage-generation-improvements.md)
+- [Runtime audit](legacy-audit.md)
+- [Implementation report](implementation-report.md)
+- [Historical reports](archive/README.md)
 
-## Historical compatibility
-
-Older generation versions are retired. Existing attempts use their stored
-snapshots, banked modules, answer keys and scoring policies. Historical stock
-is compatible with its original attempt configuration and excluded from
-v2.6.0 inventory. Historical two-phase prefetch can reserve compatible existing
-modules. A pinned attempt with no compatible stock can be archived through the
-application so the learner can start a current attempt. Database migrations
-and existing results remain available. Historical source, diagnostics and
-recordings are documented in the [archive](../../archive/reading/README.md).
+From `backend/`, run `RUN_LIVE_AI_TESTS=0 pytest`. Set `PROFILE_TEST_DATABASE_URL` to a disposable local PostgreSQL database to exercise migrations, worker recovery and the learner API. The test suite creates isolated schemas and blocks external network access in offline tests.

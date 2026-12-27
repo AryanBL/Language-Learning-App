@@ -137,7 +137,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
       let value = await request();
       setAttempt(value);
       // A single answer can need one evaluation and one generation. Explicit retry after failure.
-      for (let n = 0; advance && !value.reading && n < 2 && ["generating", "evaluating"].includes(value.state); n++) {
+      for (let n = 0; advance && value.skill !== "reading" && n < 2 && ["generating", "evaluating"].includes(value.state); n++) {
         const operation = value.state === "generating" ? "generate" : "evaluate";
         const prior = value.state;
         value = await api<Attempt>("/api/attempts/" + value.id + "/process",
@@ -278,7 +278,7 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
     {attempt?.reading && <ReadingModule<Attempt> key={attempt.id} reading={attempt.reading}
       attempt={attempt.id} locale={locale} standalone={!attemptId} readOnly={readOnly}
       onChange={updateReading}/>}
-    {attempt && !attempt.reading && <>
+    {attempt && attempt.skill !== "reading" && <>
       <div className="task-progress">
         <span>{label("Tasks completed", "تکالیف انجام‌شده")}{" "}
           <bdi>{new Intl.NumberFormat(locale).format(attempt.history.length)}</bdi></span>
@@ -309,16 +309,8 @@ export default function Diagnostics({ profile, locale, attemptId, onUpdate, read
             }}
             onError={grant => void act(() => api<Attempt>(audioPath + "/audio-error",
               post({ request_id: grant })), false)}/>}
-        {attempt.skill === "reading" && <p className="reading-instruction">
-          {label("Read the passage, then choose one answer.", "متن رو بخون و یه جواب انتخاب کن.")}
-        </p>}
-        {attempt.skill === "reading" ? <div className="reading-study">
-          {passageBlock}
-          {answerBlock && <div className="reading-questions">{answerBlock}</div>}
-        </div> : <>
-          {passageBlock}
-          {answerBlock}
-        </>}
+        {passageBlock}
+        {answerBlock}
       </div>}
       {review.map(h => <details className="evidence" key={h.ordinal}><summary>{label("Evidence", "شواهد")} {new Intl.NumberFormat(locale).format(h.ordinal)} · <bdi>{h.band}</bdi> · {verdict(h.verdict!)}</summary>
         <div dir="ltr" lang={attempt.language}><p>{h.prompt}</p><blockquote>{h.feedback.selected ?? h.answer}</blockquote>

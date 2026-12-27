@@ -4,13 +4,13 @@ import logging
 import signal
 from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
-from threading import Event, Thread
+from threading import Event
 from time import monotonic
 
 import psycopg
 from psycopg.rows import dict_row
 
-from . import bank, inventory, policy_v6, prefetch
+from . import bank, inventory, policy_v6
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +25,6 @@ def serve(settings):
     for signum in (signal.SIGTERM, signal.SIGINT):
         signal.signal(signum, shutdown)
     language = settings.reading_worker_language
-    interval = settings.reading_worker_poll_seconds
     target = settings.reading_stock_per_band
 
     def connect():
@@ -42,25 +41,19 @@ def serve(settings):
                 return None
             return inventory.generate_band(db, language, band, target, snapshot, waiting_only)
 
-    def prefetch_loop():
-        while not stop.is_set():
-            try:
-                with connect() as db:
-                    prefetch.run_one(db, language)
-            except Exception:
-                logger.warning("Reading prefetch cycle failed")
-            stop.wait(interval)
+    with connect() as db:
+        def accepted_candidate(module_id):
+            row = db.execute(
+                "SELECT provenance FROM reading_modules WHERE id=%s AND accepted_at IS NOT NULL",
+                (module_id,),
+            ).fetchone()
+            return row["provenance"] if row else None
 
-    background = None
-    if settings.reading_prefetch_enabled:
-        background = Thread(target=prefetch_loop, name="reading-prefetch")
-        background.start()
+        bank.attempt_log.mark_stale(settings.reading_attempt_log_directory, accepted_candidate)
     try:
         _foreground(settings, stop, connect, generate)
     finally:
         stop.set()
-        if background:
-            background.join()
 
 
 def _recover_pending(connect, stop, module_id):
@@ -84,6 +77,9 @@ def _foreground(settings, stop, connect, generate):
                 del active[key]
                 try:
                     result = job.result()
+                except OSError:
+                    logger.error("Reading attempt journal persistence failed for %s", key)
+                    backoff[key] = monotonic() + 30
                 except Exception:
                     logger.warning("Reading task failed for %s", key)
                     backoff[key] = monotonic() + 30

@@ -1,5 +1,6 @@
 """Run from backend. Requires a built frontend, Node, Puppeteer and Chromium."""
 
+import json
 import os
 import secrets
 import subprocess
@@ -33,18 +34,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def server():
-    for model in (Settings, Overrides):
-        model.model_config["env_file"] = None
-    get_settings.cache_clear()
-    from app.assessment import diagnostics
     from app.main import app
-
-    current_rubric = diagnostics.attempt_rubric
-
-    def rubric(skill):
-        if skill == "reading" and os.getenv("BROWSER_LEGACY_READING_FIXTURE") == "1":
-            return "cefr-1"
-        return current_rubric(skill)
 
     trace_file = os.getenv("BROWSER_COMMUNICATION_TRACE_FILE")
     if trace_file:
@@ -83,7 +73,6 @@ def server():
             draft.replace(mailbox)
 
     with (
-        patch.object(diagnostics, "attempt_rubric", rubric),
         patch.object(provider, "request", request),
         patch.object(writing_evaluation, "evaluate", writing_evaluate),
         patch.object(auth, "send_verification", deliver),
@@ -145,7 +134,6 @@ def run(workdir, scripts, writing):
         "AUDIO_PROVIDER": "fixture",
         "READING_TIMED_SKILL": "2.6.0",
         "RUN_LIVE_AI_TESTS": "0",
-        "BROWSER_LEGACY_READING_FIXTURE": "1" if "workflow.cjs" in scripts.split(",") else "0",
         "APP_ENVIRONMENT": "test",
         "COMMUNICATION_TRACE": "false",
         "WRITING_DIAGNOSTIC_V2_ENABLED": "true" if writing else "false",
@@ -154,6 +142,7 @@ def run(workdir, scripts, writing):
         "BROWSER_MAILBOX": str(workdir / "mailbox"),
         "BROWSER_ASSETS": str(captures),
         "AUDIO_DIRECTORY": str(workdir / "audio"),
+        "READING_ATTEMPT_LOG_DIRECTORY": str(workdir / "reading-attempts"),
     }
     if os.getenv("BROWSER_COMMUNICATION_TRACE") == "1":
         env["COMMUNICATION_TRACE"] = "true"
@@ -181,16 +170,28 @@ def run(workdir, scripts, writing):
                     owner,
                     ProfileCreate(learning_language="en", support_language="en"),
                 )
-                if "reading_weighted.cjs" in scripts.split(","):
+                reading_journeys = {"reading_weighted.cjs", "three_skill.cjs", "writing_v2.cjs"}
+                if reading_journeys.intersection(scripts.split(",")):
                     from app.assessment.reading import bank, supply_plan
 
+                    answers = {}
                     with patch.dict(os.environ, env):
                         get_settings.cache_clear()
                         jobs = supply_plan.pair_jobs("en", [], "browser-v2.6.0")
-                        for band, constraints in jobs.items():
+                        for position, band in enumerate(("B2", "C1"), 1):
                             result = bank.generate(db, "en", band, bank.ConfiguredContent(),
-                                                   **constraints)
+                                                   **jobs[band])
                             assert result.module_id, result.reasons
+                            module = db.execute(
+                                "SELECT frozen_keys FROM reading_modules WHERE id=%s",
+                                (result.module_id,),
+                            ).fetchone()
+                            for key in module["frozen_keys"]:
+                                answer = key["answer"]
+                                answers[f"{position}_{key['unit_id']}"] = (
+                                    answer[0] if isinstance(answer, list) else answer
+                                )
+                    env["BROWSER_READING_FIXTURE_ANSWERS"] = json.dumps(answers)
                     get_settings.cache_clear()
             processes.append(
                 subprocess.Popen(
@@ -237,6 +238,9 @@ def run(workdir, scripts, writing):
 
 
 if __name__ == "__main__":
+    for model in (Settings, Overrides):
+        model.model_config["env_file"] = None
+    get_settings.cache_clear()
     if sys.argv[1:] == ["serve"] and get_settings().app_environment == "test":
         server()
     else:

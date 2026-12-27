@@ -1,12 +1,14 @@
 """Expand compact block choices instead of enumerating all unit permutations."""
 
+from collections import Counter
 from itertools import groupby, product
 from random import SystemRandom
 from string import ascii_lowercase
 
+from . import policy_v6
 from .compatibility import distinct_metadata
 from .contracts import EXTRACTIVE, GROUP_GAPS, MATCHING
-from .skill import COMPATIBLE, Allocation, Blueprint, covers, family_counts, family_mix
+from .skill import BLUEPRINT_VERSION, COMPATIBLE, Allocation, covers, family_counts, family_mix
 from .text import ReadingError, require
 
 NAMES = {
@@ -35,49 +37,9 @@ def blocks(values):
         yield [NAMES[n] for n in names.split("/")], ["R" + s for s in skills.split(",")]
 
 
-def timed_blueprint(base, design):
-    specs = []
-    for source, row in zip(
-        [s for s in base["passage_specs"] for _ in range(s["count"])], design, strict=True
-    ):
-        families = {name: 4 for choices, _ in blocks(row["blocks"]) for name in choices}
-        limit = source["extractive_max_words"]["SHORT_ANSWER"]
-        count = sum(len(skills) for _, skills in blocks(row["blocks"]))
-        specs.append(
-            dict(
-                source,
-                count=1,
-                scoring_units_per_passage=count,
-                blocks=row["blocks"],
-                difficulty_quota=row.get("difficulty_quota", []),
-                difficulty_bands=row.get("difficulty_bands", {}),
-                words=dict(zip(("min", "target", "max"), row["words"], strict=True)),
-                paragraphs=dict(zip(("min", "max"), row["paragraphs"], strict=True)),
-                family_max_units_per_passage=families,
-                extractive_units_per_passage={"min": 0, "max": 3},
-                extractive_max_words={f: limit for f in families if f in EXTRACTIVE},
-            )
-        )
-    total = sum(s["scoring_units_per_passage"] for s in specs)
-    minimum = 1 if len(specs) == 1 else 2 if base["id"] == "screening" else 3
-    bp = Blueprint.model_validate(
-        dict(
-            base,
-            version="2.0.0",
-            passage_specs=specs,
-            scoring_unit_count=total,
-            min_distinct_families=3 if len(specs) == 1 else 4 if total == 10 else 5,
-            selected_units={"min": total - 5, "max": total - minimum},
-            extractive_units={"min": minimum, "max": 5},
-        )
-    )
-    allocate(bp, False)
-    return bp
-
-
 def validate_revision(bp, allocations):
     """A supplied plan must be a permutation of the same legal task blocks."""
-    require(bp.version == "2.0.0" and len(allocations) == len(bp.specs), "allocation")
+    require(bp.version == BLUEPRINT_VERSION and len(allocations) == len(bp.specs), "allocation")
     require(_valid_mix(bp, allocations), "allocation")
     for spec, plan in zip(bp.specs, allocations, strict=True):
         require(
@@ -116,13 +78,18 @@ def _valid_mix(bp, allocations):
         and max(map(fam.count, set(fam))) <= 4
         and covers(sum((a.competencies for a in allocations), []), bp.module_competency_groups)
         and all(
-            family_counts(a.families, s) and covers(a.competencies, bp.groups(s.band))
+            family_counts(a.families, s)
+            and all(c in COMPATIBLE[f] and c in s.difficulty_bands
+                    for f, c in zip(a.families, a.competencies, strict=True))
+            and Counter(s.difficulty_bands[c] for c in a.competencies) == policy_v6.QUOTAS[bp.id]
             for a, s in zip(allocations, bp.specs, strict=True)
         )
     )
 
 
 def allocate(bp, randomize, *, exclude=(), metadata=None):
+    require(bp.version == BLUEPRINT_VERSION and bp.id in policy_v6.BLUEPRINTS,
+            "unsupported_blueprint_version")
     rng = SystemRandom()
     pools = []
     for spec in bp.specs:

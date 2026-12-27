@@ -139,10 +139,9 @@ def default_identity(settings: Settings) -> tuple[str, str]:
 
 
 def reading_providers(settings: Settings) -> set[str]:
-    default_provider, _ = default_identity(settings)
     return {
-        getattr(settings, f"reading_{operation}_provider") or default_provider
-        for operation in OPERATIONS.values()
+        provider for operation in OPERATIONS.values()
+        if (provider := getattr(settings, f"reading_{operation}_provider")) is not None
     }
 
 
@@ -372,13 +371,12 @@ def resolve_reading(
     def options(name):
         return getattr(settings, prefix + name)
 
-    default_provider, default_model = default_identity(settings)
-    provider = options("provider") or default_provider
+    provider = options("provider")
+    if provider is None:
+        raise ProviderError("configuration", prefix + "provider")
     model = options("model").strip()
     if not model:
-        model = (
-            default_model if provider == default_provider else _provider_model(settings, provider)
-        )
+        raise ProviderError("configuration", prefix + "model")
     safe = {
         "configuration_version": 1,
         "provider": redact_model(settings, provider),
@@ -386,7 +384,7 @@ def resolve_reading(
     }
     try:
         timeout = options("timeout_seconds") or settings.reading_call_timeout_seconds
-        # The inherited legacy ceiling stays in force unless the operation overrides its timeout.
+        # A stage can set a separate deadline or use its timeout for both limits.
         deadline = options("deadline_seconds") or timeout
         config = _resolve(
             settings,
@@ -412,9 +410,7 @@ def resolve_reading(
         return config
     except ProviderError as exc:
         if exc.parameter == "model" and safe["requested_model"] is None:
-            safe["hint"] = (
-                f"Set {prefix.upper()}MODEL or configure a default model for the selected provider."
-            )
+            safe["hint"] = f"Set {prefix.upper()}MODEL to a valid model identifier."
         exc.metadata.update(safe, request_attempted=False)
         raise
 

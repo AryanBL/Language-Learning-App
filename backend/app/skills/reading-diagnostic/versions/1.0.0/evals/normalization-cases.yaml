@@ -1,9 +1,0 @@
-# The expected result is membership in the frozen key after permitted normalization.
-- {id: en-space-and-case, language: en, answer: "  RETURN   shelf ", accepted: ["return shelf"], ignore_case: true, matches: true}
-- {id: en-case-significant, language: en, answer: march, accepted: [March], ignore_case: false, matches: false}
-- {id: en-surrounding-punctuation-disabled, language: en, answer: "return shelf.", accepted: ["return shelf"], matches: false}
-- {id: en-surrounding-punctuation-explicit, language: en, answer: "return shelf.", accepted: ["return shelf"], allow_surrounding_punctuation: true, permitted_surrounding_punctuation: ".", matches: true}
-- {id: en-unspecified-synonym, language: en, answer: return rack, accepted: [return shelf], matches: false}
-- {id: en-apostrophe-variant, language: en, answer: "don’t", accepted: ["don't"], matches: true}
-- {id: en-preserve-hyphen, language: en, answer: " follow-up ", accepted: [follow-up], word_count: 1, matches: true}
-- {id: en-change-hyphen, language: en, answer: follow up, accepted: [follow-up], word_count: 2, matches: false}

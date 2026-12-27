@@ -35,7 +35,7 @@ def start(client, language, skill):
     return "/api/attempts/" + a["id"]
 
 
-@pytest.mark.parametrize("skill", ["reading", "writing"])
+@pytest.mark.parametrize("skill", ["writing"])
 def test_whole_attempt(fixture_site, site, database, skill, monkeypatch):
     from app.assessment import diagnostics
 
@@ -186,7 +186,7 @@ def test_failed_generation_retry_limit(fixture_site, monkeypatch):
 
     monkeypatch.setattr(diagnostics, "attempt_rubric", lambda _: "cefr-1")
     c = fixture_site
-    path = start(c, "en", "reading")
+    path = start(c, "en", "writing")
 
     def fail(op, ctx):
         raise provider.ProviderError("invalid_output")

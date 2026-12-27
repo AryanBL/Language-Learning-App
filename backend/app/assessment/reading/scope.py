@@ -1,13 +1,12 @@
 """Private deterministic dependencies and a separate, read-only public supplement."""
 
 import re
-from typing import Literal, Protocol
+from typing import Protocol
 
 from pydantic import Field
 
-from . import draft_contracts_v2 as timed
-from .contracts import EXTRACTIVE, MATCHING, Contract, ReviewDimension, Text
-from .defects import Defect, DraftFailure
+from . import authoring as timed
+from .contracts import EXTRACTIVE, MATCHING, Contract, Text
 from .draft_contracts import DraftParagraph, Ref
 from .profiles import is_modern, is_weighted
 from .sentences import annotated_passage
@@ -28,33 +27,22 @@ class GroupsOnly(Contract):
     groups: list[timed.Group]
 
 
-class Passage230(Contract):
+class PassageResponse(Contract):
     passages: list[PassageOnly] = Field(min_length=1, max_length=1)
 
 
-class Bank230(Contract):
+class QuestionResponse(Contract):
     passages: list[GroupsOnly] = Field(min_length=1, max_length=1)
     questions: list[timed.QuestionDraft]
     rationale: Text
 
 
-class Generation230(timed.Generation):
+class GenerationResponse(timed.Generation):
     """The slot plan owns immutable labels. The author supplies the reading operations."""
 
 
-class Refinement230(Generation230):
+class RefinementResponse(GenerationResponse):
     """Validated after merging the scoped replacement with the preserved source."""
-
-
-class Finding230(Contract):
-    dimension: ReviewDimension | Literal["difficulty"]
-    affected: list[Ref]
-    reason: Text
-
-
-class Review230(timed.ReviewSolution):
-    findings: list[Finding230]
-    difficulty_fit: bool
 
 
 class Retriever(Protocol):
@@ -206,10 +194,3 @@ def packet(details):
             )
         )
     return packet
-
-
-def combine_review(current, previous, scope):
-    units = {u.question: u for u in current.units}
-    if set(units) != scope or len(current.units) != len(scope):
-        raise DraftFailure(Defect("review", "review_coverage"))
-    return current.model_copy(update={"units": [units.get(u.question, u) for u in previous.units]})

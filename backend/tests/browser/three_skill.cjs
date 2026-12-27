@@ -57,8 +57,17 @@ async function assertCommunicationTrace() {
   const ready = () => page.waitForSelector(skillStep + '[aria-busy="false"]');
   const screenshot = async file => page.screenshot({path: path.join(assets, file)});
   async function noOverflow() {
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      'document should fit the viewport');
+    const sizes = await page.evaluate(() => {
+      const {scrollWidth} = document.documentElement;
+      if (scrollWidth <= innerWidth) return {width: innerWidth, scrollWidth};
+      const overflowing = [...document.querySelectorAll('body *')].filter(el => {
+        const bounds = el.getBoundingClientRect();
+        return bounds.width && (bounds.left < -1 || bounds.right > innerWidth + 1) &&
+          !el.closest('.reading-numbers');
+      }).slice(0, 10).map(el => [el.tagName, el.getAttribute('class')]);
+      return {width: innerWidth, scrollWidth, overflowing};
+    });
+    assert.ok(sizes.scrollWidth <= sizes.width, `document should fit the viewport ${JSON.stringify(sizes)}`);
   }
   async function audit(label) {
     if (!process.env.AXE_SCRIPT) return;
@@ -208,8 +217,30 @@ async function assertCommunicationTrace() {
 
       for (const skill of ['reading', 'writing', 'listening']) {
         await ready();
-        await button(skillStep, fa ? 'ادامه' : 'Continue');
-        for (let n = 1; n <= 5; n++) {
+        if (skill === 'reading') {
+          await button(skillStep, fa ? 'آماده‌سازی ارزیابی خواندن' : 'Prepare reading assessment');
+          const started = page.waitForResponse(response =>
+            response.url().endsWith('/reading/v4/phases/1/start') && response.ok());
+          await button(skillStep, fa ? 'شروع ارزیابی خواندن' : 'Start reading assessment');
+          const {reading} = await (await started).json();
+          const keys = JSON.parse(process.env.BROWSER_READING_FIXTURE_ANSWERS);
+          assert.equal(reading.module.scoring_units.length, 20);
+          await noOverflow();
+          for (const [index, unit] of reading.module.scoring_units.entries()) {
+            const answer = keys[unit.id];
+            assert.ok(answer);
+            await page.locator(`.reading-numbers button:nth-child(${index + 1})`).click();
+            const field = `${skillStep} fieldset[data-number="${index + 1}"]`;
+            await page.waitForSelector(field, {visible: true});
+            if (unit.response.max_words) await page.type(`${field} input[type="text"]`, answer);
+            else if (unit.response.options) {
+              await page.click(`${field} input[value="${answer}"]`);
+            } else await page.select(`${field} select`, answer);
+          }
+          await button(skillStep, fa ? 'بازبینی و ثبت' : 'Review and submit');
+          await button('dialog[open]', fa ? 'ثبت هر دو متن' : 'Submit both passages');
+        } else await button(skillStep, fa ? 'ادامه' : 'Continue');
+        for (let n = 1; skill !== 'reading' && n <= 5; n++) {
           await page.waitForFunction((sel, n) =>
             document.querySelector(sel + ' .diagnostic-task small')?.textContent.includes(' ' + n + ' ·'),
           {}, skillStep, n).catch(async error => {
@@ -257,7 +288,7 @@ async function assertCommunicationTrace() {
           skill === 'writing' ? (fa ? 'شنیدن' : 'Listening') : '');
       }
       await page.waitForFunction(() => document.querySelector('.result-panel [aria-current]')?.textContent === 'C2');
-      await page.click('.diagnostic-stepper li:first-child button');
+      await page.click('.diagnostic-stepper li:nth-child(2) button');
       await ready();
       assert.equal(await page.$$eval(skillStep + ' details.evidence', rows => rows.length), 5);
       await page.click(skillStep + ' details.evidence summary');

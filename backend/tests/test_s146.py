@@ -75,9 +75,16 @@ def process(c, path, op, ordinal):
     return res.json()
 
 
-def run_group(c, group, lang, *, errors=False):
+def run_group(c, group, lang, *, monkeypatch, errors=False):
+    from reading_test_support import complete_weighted_reading
+
+
     for sub in group["attempts"]:
         skill = sub["skill"]
+        if skill == "reading":
+            result = complete_weighted_reading(c, sub["id"], monkeypatch)
+            assert result.status_code == 200, result.text
+            continue
         path = "/api/attempts/" + sub["id"]
         for ordinal in range(1, 6):
             value = process(c, path, "generate", ordinal)
@@ -146,7 +153,7 @@ def test_english_diagnostic_to_roadmap_to_practice(
     scope = profile(c, lang, budget, purpose)
     c.patch("/api/me/settings", json={"interface_language": "fa"})
     group = start(c, scope)
-    report = run_group(c, group, lang, errors=budget == 24)
+    report = run_group(c, group, lang, monkeypatch=monkeypatch, errors=budget == 24)
     collection = scope + "/roadmaps"
     assert c.get(collection).json()["versions"] == []
     with monkeypatch.context() as patch:
@@ -196,7 +203,7 @@ def test_english_diagnostic_to_roadmap_to_practice(
 
     if True:
         fresh = start(c, scope)
-        run_group(c, fresh, lang)
+        run_group(c, fresh, lang, monkeypatch=monkeypatch)
         newer = c.post(collection, json={}).json()["versions"]
         assert newer[0]["version"] == 2 and newer[0]["accepted_at"] is None
         assert newer[1]["id"] == version["id"] and newer[1]["completed"] == 1
@@ -270,7 +277,7 @@ def test_audio_missing_provider_error_concurrent_replays_and_archive(
 def test_archive_closes_pending_operations_and_serializes_with_group_writes(learner, database):
     profile_id = profile(learner, "en", 15, "travel")
     group = start(learner, profile_id)
-    attempt = group["attempts"][0]["id"]
+    attempt = group["attempts"][2]["id"]
     owner = learner.get("/api/auth/me").json()["id"]
     with (
         psycopg.connect(database, autocommit=True, row_factory=dict_row) as writer,

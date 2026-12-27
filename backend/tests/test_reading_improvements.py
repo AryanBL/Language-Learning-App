@@ -25,13 +25,12 @@ from app.assessment.reading.decisions import (
 from app.assessment.reading.defects import Defect, DraftFailure, FailureCategory
 from app.assessment.reading.diagnostics import summarize
 from app.assessment.reading.draft_contracts import (
-    ReviewDraft,
     TextEvidence,
-    UnsolvedQuestion,
 )
-from app.assessment.reading.draft_contracts_v3 import Finding
 from app.assessment.reading.fixtures import ReadingFixture, blind_draft
 from app.assessment.reading.profiles import MODERN, for_skill
+from app.assessment.reading.review_contract import Finding
+from app.assessment.reading.review_contract import Review as ReviewDraft
 from app.assessment.reading.sentences import sentence_index
 from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_evidence, validate_review
@@ -41,7 +40,8 @@ from app.migrate import migrate
 
 def test_profiles_and_categories_are_explicit():
     assert for_skill("2.6.0") is MODERN
-    assert for_skill("2.5.0") is not MODERN
+    with pytest.raises(ReadingError, match="unsupported_reading_skill_version"):
+        for_skill("2.5.0")
     assert not MODERN.per_paragraph_word_limits
     defect = Defect("provider_transport", "timeout")
     assert defect.classified().category is FailureCategory.EXECUTION
@@ -86,37 +86,10 @@ def test_sentence_ids_resolve_to_canonical_spans():
         _evidence(TextEvidence(sentence_ids=["a9"]), refs, "ns", "label")
 
 
-def test_reviewer_fallback_is_not_independent_evidence(monkeypatch):
-    from test_reading_drafts import investigation_fixture
-
-    from app.assessment.reading.assembly import assemble
-
-    ctx, allocations, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
-    result = assemble(draft, ctx, slots, "fallback")
-    raw = blind_draft(draft)
-    unit = next(item for item in raw["units"] if item.get("evidence", {}).get("anchors"))
-    unit["evidence"] = {
-        "kind": "text",
-        "anchors": [{"paragraph": "a", "text": "phrase absent from the passage entirely"}],
-    }
-    draft_review = ReviewDraft.model_validate(raw)
-    provenance = {}
-    assemble_review(draft_review, result, evidence_provenance=provenance)
-    assert "generator_fallback" in provenance.values()
-    assert not any(
-        unit_id != next(k for k, v in provenance.items() if v == "generator_fallback")
-        and source == "generator_fallback"
-        for unit_id, source in provenance.items()
-    )
-    assert acceptance([], evidence_sources=provenance)["accepted"] is False
-    with pytest.raises(Exception):
-        assemble_review(
-            draft_review, result, strict_evidence=True, evidence_provenance={}
-        )
 
 
 def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
-    from test_reading_drafts import investigation_fixture
+    from reading_test_support import investigation_fixture
 
     from app.assessment.reading.assembly import assemble
 
@@ -144,7 +117,7 @@ def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
 
 
 def test_wrong_answer_never_passes_even_with_warnings(monkeypatch):
-    from test_reading_drafts import investigation_fixture
+    from reading_test_support import investigation_fixture
 
     from app.assessment.reading.assembly import assemble
 
@@ -209,7 +182,8 @@ def test_260_modern_profile_all_flags():
     assert profile.max_review_attempts == 3
     assert profile.max_refinements == 3
     assert profile.repeat_before_regenerate == 2
-    assert for_skill("2.5.0") is not MODERN
+    with pytest.raises(ReadingError, match="unsupported_reading_skill_version"):
+        for_skill("2.5.0")
 
 
 def test_260_paragraph_schema_enforces_counts_not_per_paragraph_regex():
@@ -252,7 +226,7 @@ def test_260_legacy_difficulty_fit_needs_structured_finding():
 
 
 def test_260_validate_review_blocks_unverified_evidence(monkeypatch):
-    from test_reading_drafts import investigation_fixture
+    from reading_test_support import investigation_fixture
 
     from app.assessment.reading.assembly import assemble, assemble_review
 
@@ -292,28 +266,10 @@ def test_260_minor_difficulty_finding_needs_no_blocking_metadata():
     ) == ["difficulty_actionability"]
 
 
-def test_260_review_repair_accepts_finding_aliases_and_severity_case():
-    raw = {
-        "units": [],
-        "findings": [{
-            "dimension": "clarity",
-            "severity": " Minor ",
-            "affected_ids": ["q-a-1"],
-            "evidence_ids": ["e1"],
-            "reason": "slightly awkward",
-            "extra": "ignored",
-        }],
-    }
-    repaired = bank._repair_draft(raw, {"questions": []})
-    finding = repaired["findings"][0]
-    assert finding["affected"] == ["q-a-1"]
-    assert finding["evidence"] == ["e1"]
-    assert finding["severity"] == "minor"
-    assert Finding.model_validate(finding).severity == "minor"
 
 
 def test_260_advisory_quality_and_minor_findings_never_block(monkeypatch):
-    from test_reading_drafts import investigation_fixture
+    from reading_test_support import investigation_fixture
 
     from app.assessment.reading.assembly import assemble, assemble_review
 
@@ -606,174 +562,17 @@ def test_diagnostics_multiple_failures_dont_distort_candidate_rates():
 # --- Part D: Normalization regression tests ---
 
 
-def test_normalization_identical_matching_options_removed_safely():
-    """Identical redundant matching-option echoes are removed."""
-    raw = {
-        "questions": {
-            "q-a-1": {
-                "slot": "q-a-1",
-                "family": "MATCHING_INFORMATION",
-                "group": "g-a",
-                "answer": "a",
-                "options": [
-                    {"ref": "a", "text": "Economic benefits"},
-                    {"ref": "b", "text": "Environmental challenges"},
-                ],
-            }
-        },
-        "passages": {
-            "passage-a": {
-                "slot": "passage-a",
-                "groups": [
-                    {
-                        "ref": "g-a",
-                        "family": "MATCHING_INFORMATION",
-                        "options": [
-                            {"ref": "a", "text": "Economic benefits"},
-                            {"ref": "b", "text": "Environmental challenges"},
-                        ],
-                    }
-                ],
-            }
-        },
-    }
-    previous = deepcopy(raw)
-    out = bank._normalize_patch(raw, previous)
-    q = out["questions"]["q-a-1"]
-    assert "options" not in q, "Identical echo should be removed"
-
-
-def test_normalization_conflicting_matching_options_detected():
-    """Conflicting matching options are NOT silently removed."""
-    raw = {
-        "questions": [
-            {
-                "slot": "q-a-1",
-                "family": "MATCHING_INFORMATION",
-                "group": "g-a",
-                "answer": "a",
-                "options": [
-                    {"ref": "a", "text": "Environmental challenges"},
-                    {"ref": "b", "text": "Economic benefits"},
-                ],
-            }
-        ],
-        "passages": [
-            {
-                "slot": "passage-a",
-                "groups": [
-                    {
-                        "ref": "g-a",
-                        "family": "MATCHING_INFORMATION",
-                        "options": [
-                            {"ref": "a", "text": "Economic benefits"},
-                            {"ref": "b", "text": "Environmental challenges"},
-                        ],
-                    }
-                ],
-            }
-        ],
-    }
-    previous = deepcopy(raw)
-    out = bank._normalize_patch(raw, previous)
-    q = out["questions"]["q-a-1"]
-    assert "options" in q, "Conflicting echo should be preserved"
-
-
-def test_normalization_empty_definition_removed_safely():
-    """Empty definition metadata is removed safely."""
-    raw = {
-        "passages": [
-            {
-                "slot": "passage-a",
-                "groups": [
-                    {
-                        "ref": "g-a",
-                        "options": [{"ref": "a", "text": "X", "definition": None}],
-                    }
-                ],
-            }
-        ]
-    }
-    out = bank._repair_draft(deepcopy(raw))
-    group = out["passages"][0]["groups"][0]
-    option = group["options"][0]
-    assert "definition" not in option
-
-
-def test_normalization_redundant_authoring_metadata_removed():
-    """Backend-owned metadata is removed."""
-    raw = {
-        "passages": [
-            {
-                "slot": "passage-a",
-                "metadata": {"source": "pilot"},
-                "word_count": 150,
-                "paragraphs": [{"ref": "a", "text": "Text."}],
-            }
-        ],
-        "questions": [
-            {"slot": "q-a-1", "family": "MULTIPLE_CHOICE", "competency": "R02", "max_words": 5}
-        ],
-    }
-    out = bank._repair_draft(deepcopy(raw))
-    assert "metadata" not in out["passages"][0]
-    assert "word_count" not in out["passages"][0]
-    assert "competency" not in out["questions"][0]
-    assert "max_words" not in out["questions"][0]
-
-
-def test_normalization_conflicting_slot_identifiers_not_accepted():
-    """Conflicting paragraph refs cannot silently change evidence references."""
-    raw = {
-        "passages": [
-            {
-                "paragraphs": [
-                    {"ref": "a", "text": "First."},
-                    {"ref": "a", "text": "Duplicate."},
-                    {"ref": "c", "text": "Third."},
-                ]
-            }
-        ]
-    }
-    with pytest.raises(DraftFailure, match="duplicate_reference"):
-        bank._repair_draft(deepcopy(raw))
 
 
 
-def test_normalization_ambiguous_mapping_not_guessed():
-    """Ambiguous answer mappings (different refs, same text) are not guessed."""
-    raw = {
-        "questions": [
-            {
-                "slot": "q-a-1",
-                "family": "MATCHING_INFORMATION",
-                "group": "g-a",
-                "answer": "x",
-                "options": [{"ref": "x", "text": "Economic benefits"}],
-            }
-        ],
-        "passages": [
-            {
-                "slot": "passage-a",
-                "groups": [
-                    {
-                        "ref": "g-a",
-                        "family": "MATCHING_INFORMATION",
-                        "options": [
-                            {"ref": "a", "text": "Economic benefits"},
-                            {"ref": "b", "text": "Environmental challenges"},
-                        ],
-                    }
-                ],
-            }
-        ],
-    }
-    previous = deepcopy(raw)
-    out = bank._normalize_patch(raw, previous)
-    q = out["questions"]["q-a-1"]
-    # Different ref "x" is not in canonical group -> ambiguous, keep options
-    assert "options" in q
+
+
+
+
+
+
+
+
 
 
 # --- Part D: Passage generation regression tests ---
@@ -1006,38 +805,6 @@ def test_not_given_missing_or_duplicate_refs_rejected():
         pass
 
 
-def test_unsolved_question_records_unavailable_evidence():
-    """Unsolved questions record unavailable evidence in provenance."""
-    from app.assessment.reading.draft_contracts import ReviewDraft
-
-    # Build a minimal review draft with one unsolved unit
-    raw = {
-        "units": [
-            {"family": "UNSOLVED", "question": "q-x-1", "reason": "insufficient_evidence"}
-        ],
-        "quality": dict.fromkeys(["cefr_plausible", "competency_fit", "distractors_plausible",
-                                  "free_of_cross_item_leakage", "fair_and_accessible",
-                                  "topic_and_genre_fit", "writing_burden_appropriate",
-                                  "passages_independent"], True),
-        "findings": [],
-    }
-    # ReviewDraft requires 8 units; we test provenance recording separately
-    # by verifying UnsolvedQuestion is correctly discriminated.
-    try:
-        ReviewDraft.model_validate(raw)
-        assert False, "Expected validation error for wrong unit count"
-    except Exception:
-        pass  # Expected: ReviewDraft requires exactly 8 units
-
-    # Verify UnsolvedQuestion discriminates correctly
-    unsolved = UnsolvedQuestion(family="UNSOLVED", question="q-x-1", reason="insufficient_evidence")
-    assert unsolved.family == "UNSOLVED"
-    assert unsolved.reason == "insufficient_evidence"
-
-    # In assemble_review, unsolved questions set provenance[unit_id] = "unavailable"
-    provenance = {}
-    provenance.setdefault("unit-x", "unavailable")
-    assert "unavailable" in provenance.values()
 
 def test_matching_group_dependencies_expanded():
     """Matching-group expansion includes all member questions."""
@@ -1351,16 +1118,15 @@ def test_review_key_conflict_cannot_reassign_an_answer():
         "q-a-2": {"question": "q-a-1", "answer": "b"},
     }}
     slots = [{"slot": "q-a-1"}, {"slot": "q-a-2"}]
-    assert bank._unpack_slots(raw, "units", slots, "question") == raw
+    with pytest.raises(DraftFailure, match="invalid_reference"):
+        bank._unpack_slots(raw, "units", slots, "question")
 
 
 def test_generation_paragraph_key_conflict_cannot_reassign_evidence():
-    raw = {"passages": {"passage-a": {"paragraphs": {
-        "a": {"ref": "b", "text": "The original source."},
-        "b": {"ref": "a", "text": "A different source."},
-    }}}}
+    slots = [{"slot": "passage-a"}]
+    raw = {"passages": {"passage-a": {"slot": "passage-b"}}}
     with pytest.raises(DraftFailure, match="invalid_reference"):
-        bank._normalize_generate_shape(raw, [{"slot": "passage-a", "questions": []}])
+        bank._unpack_generation_slots(raw, slots, passage_only=True, records=[])
 
 
 def test_resume_review_refines_only_affected_questions(recovery_database):
@@ -1387,7 +1153,7 @@ def test_resume_review_refines_only_affected_questions(recovery_database):
                     })
                 if operation == "refine":
                     assert data["repair_scope"] == [self.slot]
-                    raw["questions"][0]["prompt"] += " Consider the context."
+                    raw["questions"][self.slot]["prompt"] += " Consider the context."
                 return raw, model, usage
 
         refiner = Refiner()
@@ -1482,18 +1248,6 @@ def test_worker_limits_pending_submissions(monkeypatch):
     assert submitted == [0, 1]
 
 
-def test_matching_option_echoes_cannot_cross_groups():
-    groups = [
-        {"ref": "g-a", "options": [{"ref": "a", "text": "first group"}]},
-        {"ref": "g-b", "options": [{"ref": "a", "text": "second group"}]},
-    ]
-    source = [{"slot": "passage-a", "groups": groups}]
-    canonical = bank._canonical_options_for_group(source, "g-b", "passage-a")
-    assert bank._options_agree_with_canonical(groups[1]["options"], canonical)
-    assert not bank._options_agree_with_canonical(groups[0]["options"], canonical)
-    assert not bank._options_agree_with_canonical(
-        groups[0]["options"] + groups[1]["options"], canonical,
-    )
 
 
 def test_segmented_generation_restores_review_input(recovery_database, monkeypatch):
@@ -1550,7 +1304,7 @@ def test_resume_interrupted_refinement_preserves_repair_scope(
                     })
                 if operation == "refine":
                     assert data["repair_scope"] == [self.slot]
-                    raw["questions"][0]["prompt"] += " Consider the context."
+                    raw["questions"][self.slot]["prompt"] += " Consider the context."
                 return raw, model, usage
 
         def interrupted(*args, **kwargs):
@@ -1602,7 +1356,13 @@ def test_recovery_accounts_for_multiple_http_attempts(recovery_database, monkeyp
         pending, _ = _pending(db)
         original = pending["provenance"]
         cap = original["request_budget_used"] + 3
-        monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", str(cap))
+        db.execute(
+            """UPDATE reading_modules SET provenance=jsonb_set(
+                provenance, '{budgets,http}', to_jsonb(%s::int)
+            ) WHERE id=%s""",
+            (cap, pending["id"]),
+        )
+        monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", str(cap + 10))
         get_settings.cache_clear()
         provider = TwoAttempts()
         bank.resume_review(db, pending["id"], provider)
@@ -1624,7 +1384,7 @@ def test_recovery_deadline_expires_before_dispatch(recovery_database, monkeypatc
         assert result.reasons == ("module_deadline",)
         assert reviewer.calls == 0
         row = _reading_rows(db)[-1]
-        assert row["status"] == "validating"
+        assert row["status"] == "rejected"
         assert row["provenance"]["request_budget_used"] == pending["provenance"][
             "request_budget_used"
         ]

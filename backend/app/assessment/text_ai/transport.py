@@ -179,6 +179,8 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
     if config.credential:
         headers["Authorization"] = "Bearer " + config.credential.get_secret_value()
     started = monotonic()
+    raw: bytearray | None = None
+    body_complete = False
     try:
         async with asyncio.timeout(deadline - monotonic()):
             async with httpx.AsyncClient(timeout=timeout, follow_redirects=False) as client:
@@ -211,6 +213,7 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                                 raise ProviderError(_error_code(res.status_code, {}))
                             raise ProviderError("oversize")
                         raw.extend(chunk)
+                    body_complete = True
                     return res.status_code, raw
     except (TimeoutError, httpx.TimeoutException):
         raise ProviderError("timeout") from None
@@ -227,17 +230,23 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
             cause = cause.__cause__
         raise ProviderError("connection") from None
     finally:
+        if raw is not None and (raw or body_complete) and (capture := metadata.get("_on_body")):
+            capture(raw, status=metadata["http_status"], complete=body_complete)
+            metadata["_body_persisted"] = True
         if metadata["request_attempted"]:
             metadata.setdefault("request_latency_ms", _elapsed(started))
 
 
 @traced
 def _response(config, raw, status, metadata, name, *, reading_metadata=False):
+    capture = metadata.get("_on_content")
     try:
         data = _decode(raw)
     except ProviderError:
         if status != 200:
             raise ProviderError(_error_code(status, {})) from None
+        if capture is not None:
+            capture(bytes(raw).decode("utf-8", "replace"))
         raise ProviderError("invalid_response") from None
     if not isinstance(data, dict):
         raise ProviderError(_error_code(status, {}) if status != 200 else "invalid_response")
@@ -323,6 +332,8 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             calls = message["tool_calls"]
             if isinstance(calls, list) and calls:
                 content = as_object(as_object(calls[0]).get("function")).get("arguments")
+        if capture is not None and content is not None:
+            capture(content)
         reasoning = bool(usage.get("reasoning_tokens")) or any(
             bool(message.get(field))
             for field in ("reasoning", "reasoning_content", "reasoning_present")
@@ -487,6 +498,8 @@ def complete(
                 status, raw = asyncio.run(
                     (exchange or _exchange)(config, body, metadata, max_bytes, deadline)
                 )
+                if not metadata.get("_body_persisted") and (capture := metadata.get("_on_body")):
+                    capture(raw, status=status, complete=True)
                 log.update(raw=raw, http_status=status)
                 if (
                     status == 200

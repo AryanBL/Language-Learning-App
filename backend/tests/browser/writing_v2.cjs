@@ -81,9 +81,11 @@ const en = 'I can help at the library on Friday.\n\nCould we meet by the entranc
     await page.waitForSelector('#learning-content');
     await page.evaluate(() => location.hash = 'diagnostic');
     await page.waitForSelector('.previous-diagnostics summary', {visible: true});
-    if (await page.$eval('.previous-diagnostics', element => !element.open)) {
+    if (await page.$eval('.previous-diagnostics', element => element.open)) {
       await page.click('.previous-diagnostics summary');
+      await page.waitForSelector('.previous-diagnostics:not([open])');
     }
+    await page.click('.previous-diagnostics summary');
     await click(fa ? 'نوشتن' : 'Writing', '.previous-diagnostics');
   }
   async function type(text) {
@@ -214,22 +216,23 @@ const en = 'I can help at the library on Friday.\n\nCould we meet by the entranc
     }, api);
     assert.equal(placement.result.speaking, 'unassessed');
     assert.deepEqual(placement.attempts.map(step => step.writing_v2), [false, true, false]);
-    for (const skill of ['reading', 'listening']) {
-      const current = '.skill-step';
-      await click('Continue', current);
-      for (let ordinal = 1; ordinal <= 5; ordinal++) {
-        await page.waitForFunction(ordinal =>
-          document.querySelector('.skill-step .diagnostic-task small')?.textContent.includes(' ' + ordinal + ' ·'),
-        {}, ordinal);
-        if (skill === 'listening') {
-          await click('Play recording', current);
-          await page.waitForFunction(() => document.querySelector('.skill-step audio')?.currentTime > .18);
-        }
-        await page.click(current + ' input[value="' + ((ordinal - 1) % 4) + '"]');
-        await page.click(current + ' form button');
-      }
+    const current = '.skill-step';
+    await click('Prepare reading assessment', current);
+    await click('Start reading assessment', current);
+    await click('Review and submit', current);
+    await click('Submit both passages', 'dialog[open]');
+    await click('Continue', current);
+    for (let ordinal = 1; ordinal <= 5; ordinal++) {
+      await page.waitForFunction(ordinal =>
+        document.querySelector('.skill-step .diagnostic-task small')?.textContent.includes(' ' + ordinal + ' ·'),
+      {}, ordinal);
+      await click('Play recording', current);
+      await page.waitForFunction(() => document.querySelector('.skill-step audio')?.currentTime > .18);
+      await page.click(current + ' input[value="' + ((ordinal - 1) % 4) + '"]');
+      await page.click(current + ' form button');
     }
-    await page.waitForFunction(() => document.querySelector('.result-panel h3')?.textContent.includes('Placement withheld'));
+    await page.waitForFunction(() => [...document.querySelectorAll('.result-panel h3')]
+      .some(heading => heading.textContent.includes('Placement withheld')));
     await page.click('.diagnostic-stepper li:nth-child(2) button');
     await textAt('.writing-result', 'Writing result was inconclusive');
     await audit('Completed combined diagnostic with inconclusive writing');

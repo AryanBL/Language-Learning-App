@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -24,7 +25,7 @@ from app.assessment.text_ai.configuration import (
 from app.config import get_settings
 from app.migrate import migrate
 
-from . import bank, configuration, ledger, policy_v6
+from . import attempt_log, bank, configuration, ledger, policy_v6
 from .profiles import MODERN
 from .skill import Allocation, select_allocations
 
@@ -145,7 +146,7 @@ def load_trace(directory):
             or (trace["entry_point"] == "resume_review" and not trace["pending"])
         ):
             raise Unreplayable("Trace lacks a supported v2.6.0 lifecycle context")
-        configuration.AssessmentConfig.model_validate(trace["snapshot"])
+        configuration.resolve(trace["snapshot"], "en", bank.RUBRIC)
         if trace["entry_point"] == "resume_review" and (
             trace["pending"]["provenance"]["review_input"]["config"] != trace["snapshot"]
         ):
@@ -180,9 +181,9 @@ def disposable_bank(dsn):
     host = connection.get("host", "")
     if (
         connection.get("service") or connection.get("hostaddr")
-        or not host.startswith("/") or "," in host
+        or (not host.startswith("/") and host not in {"127.0.0.1", "::1"}) or "," in host
     ):
-        raise ValueError("Provide an explicit disposable PostgreSQL Unix-socket DSN")
+        raise ValueError("Provide an explicit disposable local PostgreSQL DSN")
     schema = f"reading_diagnostic_{uuid4().hex}"
     identifier = sql.Identifier(schema)
     with psycopg.connect(dsn, autocommit=True, connect_timeout=3) as base:
@@ -198,13 +199,27 @@ def disposable_bank(dsn):
 
 def checkpoint(db, row):
     """Restore only the saved pending row into the empty diagnostic bank."""
-    pending = row["provenance"]
+    pending = deepcopy(row["provenance"])
     if (
         row["skill_version"] != MODERN.skill_version
         or pending["outcome"] != "review_pending"
         or pending.get("semantic_required")
     ):
         raise Unreplayable("Checkpoint is not a self-contained modern pending candidate")
+    journal = attempt_log.AttemptLog.create(
+        get_settings().reading_attempt_log_directory,
+        parent=pending.get("attempt_log_id"), reading_skill_version=row["skill_version"],
+        blueprint_version=row["blueprint_version"], cefr_level=row["blueprint_id"],
+        language=row["language"],
+    )
+    try:
+        journal.event("review", "diagnostic-checkpoint", status="passed",
+                      data={"candidate": row["candidate"], "review_input": pending["review_input"]},
+                      section="Question generation")
+        journal.finish("pending", provenance=pending)
+    finally:
+        journal.close()
+    pending["attempt_log_id"] = journal.id
     db.execute(
         """INSERT INTO reading_modules (id,language,blueprint_id,blueprint_version,
            skill_version,blueprint_hash,status,generated_at,provenance)

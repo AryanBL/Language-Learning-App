@@ -101,7 +101,6 @@ class Settings(BaseSettings):
     diagnostic_llm_log_dir: str = "logs/diagnostics"
     diagnostic_llm_log_bytes: int = Field(default=25_000_000, ge=1024)
     diagnostic_llm_log_backups: int = Field(default=4, ge=1, le=50)
-    diagnostic_llm_log_attempts: int = Field(default=50, ge=1, le=1000)
     openai_api_key: SecretStr | None = None
     openai_model: str = ""
     deepseek_api_key: SecretStr | None = None
@@ -154,12 +153,7 @@ class Settings(BaseSettings):
     reading_custom_spacing_seconds: float | None = Field(default=None, ge=0, le=120)
     reading_custom_retry_base_seconds: float = Field(default=15, ge=0, le=60)
     reading_rejection_backoff_seconds: float = Field(default=5, ge=0, le=300)
-    reading_prefetch_enabled: bool = True
     reading_similarity_enabled: bool = False
-    reading_offer_seconds: int = Field(default=86400, ge=1)
-    reading_reservation_grace_seconds: int = Field(default=300, ge=1)
-    reading_scoped_review_timeout_seconds: Seconds = 120
-    reading_scoped_review_max_completion_tokens: PositiveInt = 9000
     reading_expiration_interval: float = Field(default=2, ge=0.25, le=60)
 
     reading_report_provider: OptionalProvider = "openrouter"
@@ -239,6 +233,7 @@ class Settings(BaseSettings):
     reading_call_timeout_seconds: Seconds = 30
     reading_max_calls_per_module: int = Field(default=10, ge=2, le=16)
     reading_max_http_attempts: int | None = Field(default=None, ge=2, le=24)
+    reading_attempt_log_directory: str = "artifacts/reading-attempts"
     reading_provider_failure_threshold: int = Field(default=2, ge=1, le=10)
     reading_provider_cooldown_seconds: int = Field(default=60, ge=1, le=3600)
     reading_provider_configuration_cooldown_seconds: int = Field(default=900, ge=60, le=86400)

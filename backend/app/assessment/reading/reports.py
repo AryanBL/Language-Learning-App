@@ -56,7 +56,7 @@ def generate(result, breakdown, *, trace_id=None):
     metadata = {}
     with llm_log.capture("reading", trace_id=trace_id, operation="report"):
         config = resolve_reading(get_settings(), "report")
-        if result.get("result_version") in (2, 3) and config.thinking:
+        if config.thinking:
             config = resolve_reading(
                 get_settings().model_copy(
                     update={
@@ -72,17 +72,10 @@ def generate(result, breakdown, *, trace_id=None):
             "Respect missing answers and never change the placement. "
             "Return plain text fields without Markdown. "
         )
-        if result.get("result_version") == 2:
-            instructions += (
-                "Discuss the final level and each supplied phase only. "
-                "Never mention an unattempted challenge. "
-                "Treat difficulty as relative to the passage band. "
-            )
-        elif result.get("weighted"):
-            instructions += (
-                "Explain the weighted score and use the per-question CEFR difficulty counts. "
-                "An A1 floor with zero valid answers provides no evidence of strengths. "
-            )
+        instructions += (
+            "Explain the weighted score and use the per-question CEFR difficulty counts. "
+            "An A1 floor with zero valid answers provides no evidence of strengths. "
+        )
         if config.web_search:
             instructions += (
                 "Use web search to find one to three relevant learning activities. "
@@ -96,11 +89,7 @@ def generate(result, breakdown, *, trace_id=None):
             Feedback,
             "report",
             {k: result[k] for k in ("level", "status", "modules", "reasons")}
-            | {"difficulty": breakdown}
-            | {
-                key: result[key]
-                for key in ("base", "challenge", "probe", "weighted") if key in result
-            },
+            | {"difficulty": breakdown, "weighted": result["weighted"]},
             instructions,
             config,
             metadata,
@@ -123,24 +112,7 @@ def run_one():
         ).fetchone()
         if not job:
             return False
-        breakdown = db.execute(
-            """SELECT u->>'difficulty' difficulty,d.scores->>(u->>'id') outcome,count(*) units
-               FROM reading_deliveries d JOIN reading_modules m ON m.id=d.module_id,
-               jsonb_array_elements(m.public_module->'scoring_units') u
-               WHERE d.attempt_id=%s AND d.voided_at IS NULL GROUP BY 1,2""",
-            (job["attempt_id"],),
-        ).fetchall()
-        if job["reading_result"].get("result_version") == 2:
-            breakdown = {
-                band: counts
-                for phase in ("base", "challenge", "probe")
-                for band, counts in job["reading_result"]
-                .get(phase, {})
-                .get("difficulty", {})
-                .items()
-            }
-        elif weighted := job["reading_result"].get("weighted"):
-            breakdown = weighted["difficulty"]
+        breakdown = job["reading_result"]["weighted"]["difficulty"]
     report = error = None
     status = "ready"
     try:

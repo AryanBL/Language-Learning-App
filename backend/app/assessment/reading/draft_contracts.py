@@ -5,9 +5,8 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from app.assessment.contracts import Contract
-from app.assessment.reading.contracts import Normalization, ReviewDimension, ReviewQuality, Text
+from app.assessment.reading.contracts import Normalization, Text
 
-DRAFT_VERSION = "1.0.0"
 Ref = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,31}$")]
 ChoiceCode = Literal["TRUE", "FALSE"]
 DraftExtract = Annotated[str, Field(min_length=1, max_length=300)]
@@ -61,19 +60,6 @@ class DraftParagraph(Contract):
     text: Text
 
 
-class DraftHeadingGroup(Contract):
-    ref: Ref
-    reuse: bool
-    headings: Annotated[list[DraftOption], Field(min_length=2)]
-
-
-class DraftPassage(Contract):
-    slot: Ref
-    title: Text | None
-    paragraphs: Annotated[list[DraftParagraph], Field(min_length=1)]
-    heading_groups: list[DraftHeadingGroup]
-
-
 class DraftQuestion(Contract):
     slot: Ref
     prompt: Text
@@ -116,61 +102,32 @@ class DraftReference(DraftQuestion):
     additional_anchors: list[Excerpt]
 
 
-Question = Annotated[
-    DraftMultipleChoice | DraftTFNG | DraftMatching | DraftExtractive | DraftReference,
-    Field(discriminator="family"),
-]
+class IndependentAnswer(Contract):
+    explanation: Text
+    confidence: Literal["high", "medium", "low"] | None = None
 
 
-class GenerationDraft(Contract):
-    passages: Annotated[list[DraftPassage], Field(min_length=2, max_length=2)]
-    questions: Annotated[list[Question], Field(min_length=8, max_length=8)]
-    rationale: Text
-
-
-class RefinementDraft(GenerationDraft):
-    """A complete draft in the same backend-owned slots as its predecessor."""
-
-
-class ReviewedChoice(Contract):
+class ReviewedChoice(IndependentAnswer):
     family: Literal["MULTIPLE_CHOICE", "MATCHING_HEADINGS", "REFERENCE_IDENTIFICATION"]
     question: Ref
     answer: Ref
     evidence: TextEvidence
 
 
-class ReviewedTFNG(Contract):
+class ReviewedTFNG(IndependentAnswer):
     family: Literal["TRUE_FALSE_NOT_GIVEN"]
     question: Ref
     judgment: TFNGJudgment
 
 
-class ReviewedExtract(Contract):
+class ReviewedExtract(IndependentAnswer):
     family: Literal["SENTENCE_COMPLETION", "SHORT_ANSWER"]
     question: Ref
     answer: DraftExtract
     evidence: TextEvidence
 
 
-class UnsolvedQuestion(Contract):
+class UnsolvedQuestion(IndependentAnswer):
     family: Literal["UNSOLVED"]
     question: Ref
     reason: Literal["ambiguous", "unanswerable", "insufficient_evidence", "external_knowledge"]
-
-
-ReviewItem = Annotated[
-    ReviewedChoice | ReviewedTFNG | ReviewedExtract | UnsolvedQuestion,
-    Field(discriminator="family"),
-]
-
-
-class DraftFinding(Contract):
-    dimension: ReviewDimension
-    affected: list[Ref]
-    reason: Text
-
-
-class ReviewDraft(Contract):
-    units: Annotated[list[ReviewItem], Field(min_length=8, max_length=8)]
-    quality: ReviewQuality
-    findings: list[DraftFinding]

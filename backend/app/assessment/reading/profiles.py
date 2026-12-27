@@ -27,19 +27,6 @@ class ValidationProfile:
     repeat_before_regenerate: int
 
 
-LEGACY = ValidationProfile(
-    skill_version="legacy",
-    per_paragraph_word_limits=True,
-    require_sentence_ids=False,
-    severity_findings=False,
-    independent_evidence=False,
-    preserve_candidate_on_review_failure=False,
-    difficulty_requires_finding=True,
-    max_review_attempts=2,
-    max_refinements=2,
-    repeat_before_regenerate=99,
-)
-
 MODERN = ValidationProfile(
     skill_version="2.6.0",
     per_paragraph_word_limits=False,
@@ -53,22 +40,20 @@ MODERN = ValidationProfile(
     repeat_before_regenerate=2,
 )
 
-MODERN_SKILLS = frozenset({MODERN.skill_version})
-WEIGHTED_SKILLS = frozenset({"2.5.0", *MODERN_SKILLS})
-
-
 def for_skill(skill_version: str | None) -> ValidationProfile:
-    if skill_version in MODERN_SKILLS:
-        return MODERN
-    return LEGACY
+    if skill_version != MODERN.skill_version:
+        from .text import ReadingError
+
+        raise ReadingError("unsupported_reading_skill_version")
+    return MODERN
 
 
 def is_modern(skill_version: str | None) -> bool:
-    return skill_version in MODERN_SKILLS
+    return skill_version == MODERN.skill_version
 
 
 def is_weighted(skill_version: str | None) -> bool:
-    return skill_version in WEIGHTED_SKILLS
+    return skill_version == MODERN.skill_version
 
 
 def recovery_for(category: FailureCategory) -> str:

@@ -79,10 +79,10 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
     content = _content(mode=mode, exchange=exchange)
     if invalid == "duplicate_member":
         with pytest.raises(ProviderError, match="invalid_json"):
-            content.complete(scope.Passage230, "generate", data, "")
+            content.complete(scope.PassageResponse, "generate", data, "")
         return
-    raw, _, _ = content.complete(scope.Passage230, "generate", data, "")
-    passage = bank._validate_response(scope.Passage230, raw)
+    raw, _, _ = content.complete(scope.PassageResponse, "generate", data, "")
+    passage = bank._validate_response(scope.PassageResponse, raw)
     if invalid == "bad_identifier":
         with pytest.raises(bank.DraftFailure, match="schema_validation"):
             bank._check_segment_slots(passage, data)
@@ -161,7 +161,7 @@ def test_one_compatibility_retry(status, code, param, message, mode, required, r
             },
         })
     if retry:
-        content.complete(scope.Passage230, "generate", data, "")
+        content.complete(scope.PassageResponse, "generate", data, "")
         first, second = sent
         assert first["model"] == second["model"]
         assert first.get("provider") == second.get("provider")
@@ -177,7 +177,7 @@ def test_one_compatibility_retry(status, code, param, message, mode, required, r
             assert first["temperature"] == 0.3 and "temperature" not in second
     else:
         with pytest.raises(ProviderError):
-            content.complete(scope.Passage230, "generate", data, "")
+            content.complete(scope.PassageResponse, "generate", data, "")
         assert len(sent) == 1
     entries = content.metadata["inference_attempts"]
     assert len(entries) == len(sent) == content.metadata["http_attempts"]
@@ -204,7 +204,7 @@ def test_compatibility_stops_at_budget_or_one_retry(room):
     content = _content(exchange=exchange)
     content.compatibility_room = lambda: room
     with pytest.raises(ProviderError, match="response_format_unsupported"):
-        content.complete(scope.Passage230, "generate", data, "")
+        content.complete(scope.PassageResponse, "generate", data, "")
     assert len(sent) == (2 if room else 1)
 
 
@@ -238,7 +238,7 @@ def test_mock_transport_records_dispatch_and_redacts_auth(monkeypatch):
     content = _content()
     content.persist_attempt = lambda rows: dispatched.append(deepcopy(rows))
     with pytest.raises(ProviderError, match="reasoning_only_truncated"):
-        content.complete(scope.Passage230, "generate", data, "")
+        content.complete(scope.PassageResponse, "generate", data, "")
     assert [rows[0]["outcome"] for rows in dispatched] == [
         "interrupted",
         "interrupted",
@@ -295,7 +295,7 @@ def test_targeted_passage_assembly_and_scope(delta):
     assert "d" in refs
     assert all((row["change"] < 0) == (delta > 0) for row in scope_plan["paragraphs"])
     replacements = [p for p in raw["passages"][0]["paragraphs"] if p["ref"] in refs]
-    passage = scope.Passage230.model_validate(original)
+    passage = scope.PassageResponse.model_validate(original)
     patch = scope.ParagraphRepair.model_validate({"replacements": replacements})
     repaired = bank._apply_passage_repair(passage, patch, repair_data)
     actual = bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"]
@@ -317,7 +317,7 @@ def test_targeted_passage_assembly_and_scope(delta):
 
 def test_benchmark_blind_contract_and_measurement():
     ctx, _, _, raw = reviewer_benchmark._source()
-    solved = blind_draft(scope.Generation230.model_validate(raw))
+    solved = blind_draft(scope.GenerationResponse.model_validate(raw))
     seen = []
 
     def reviewer(schema, operation, packet, system):
@@ -346,6 +346,39 @@ def test_benchmark_blind_contract_and_measurement():
     assert len(seen) == 2 * (len(reviewer_benchmark.CASES) - 1)
 
 
+def test_split_benchmark_uses_same_blind_packet_and_decisions():
+    _, _, _, raw = reviewer_benchmark._source()
+    solved = blind_draft(scope.GenerationResponse.model_validate(raw))
+    cases = reviewer_benchmark.CASES
+    calls = []
+
+    def combined(schema, operation, packet, system):
+        assert operation == "review"
+        calls.append((operation, packet))
+        return deepcopy(solved), {}
+
+    def solve(schema, operation, packet, system):
+        assert operation == "solve"
+        calls.append((operation, packet))
+        return {"units": deepcopy(solved["units"])}, {}
+
+    def criticize(schema, operation, packet, system):
+        assert operation == "critique"
+        calls.append((operation, packet))
+        return {k: deepcopy(solved[k]) for k in ("quality", "findings")}, {}
+
+    single = reviewer_benchmark.summarize(reviewer_benchmark.run(combined, cases))
+    split = reviewer_benchmark.summarize(reviewer_benchmark.run(solve, cases, critic=criticize))
+    assert single == split
+    count = len(cases) - 1  # The invalid citation case is rejected before inference.
+    assert len(calls) == 3 * count
+    for (operation, packet), (_, solve_packet), (_, critic_packet) in zip(
+        calls[:count], calls[count::2], calls[count + 1::2], strict=True,
+    ):
+        assert operation == "review"
+        assert packet == solve_packet == critic_packet
+
+
 def test_offline_guard_blocks_real_external_dns():
     assert os.environ["RUN_LIVE_AI_TESTS"] == "0"
     with pytest.raises(AssertionError, match="external DNS"):
@@ -354,7 +387,7 @@ def test_offline_guard_blocks_real_external_dns():
 
 def test_benchmark_counts_correct_and_false_findings():
     _, _, _, raw = reviewer_benchmark._source()
-    solve = blind_draft(scope.Generation230.model_validate(raw))
+    solve = blind_draft(scope.GenerationResponse.model_validate(raw))
     examples = tuple(
         case for case in reviewer_benchmark.CASES
         if case.name in {"clean", "implausible_distractor"}
@@ -378,7 +411,7 @@ def test_benchmark_counts_correct_and_false_findings():
 
 def test_frozen_prose_is_immutable_even_for_a_group_scope():
     _, _, _, raw = reviewer_benchmark._source()
-    original = scope.Generation230.model_validate(raw)
+    original = scope.GenerationResponse.model_validate(raw)
     revised = original.model_copy(deep=True)
     revised.passages[0].groups[0].options[0].text = "A revised matching option."
     bank._check_frozen_prose(original, revised)
@@ -391,7 +424,7 @@ def _review_case():
     ctx, allocations, slots, raw = reviewer_benchmark._source()
     assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
     data = {"public": bank._review_projection(assembly, ctx.skill_version)}
-    return ctx, assembly, data, blind_draft(scope.Generation230.model_validate(raw))
+    return ctx, assembly, data, blind_draft(scope.GenerationResponse.model_validate(raw))
 
 
 def _key_review(raw, *, embed=False):
@@ -403,28 +436,6 @@ def _key_review(raw, *, embed=False):
     return {**raw, "units": keys}
 
 
-@pytest.mark.parametrize("shape", ["list", "keyed", "embedded", "wrapped", "relocated", "split"])
-def test_review_normalization_preserves_complete_reviews(shape):
-    _, _, data, raw = _review_case()
-    canonical = bank.reviewed.Review.model_validate(raw)
-    if shape in {"keyed", "embedded", "relocated", "split"}:
-        raw = _key_review(raw, embed=shape == "embedded")
-    if shape == "wrapped":
-        raw = {"review": raw}
-    if shape == "relocated":
-        raw["units"]["quality"] = raw.pop("quality")
-        raw["units"]["findings"] = raw["findings"]
-    if shape == "split":
-        raw["q-a-3"] = raw["units"].pop("q-a-3")
-    snapshot = deepcopy(raw)
-    records = []
-    normalized = bank._normalize_review(raw, data, records)
-    assert raw == snapshot
-    assert bank._normalize_review(normalized, data, []) == normalized
-    records.clear()
-    assert bank._validate_review_response(raw, data, records) == canonical
-    assert all(record["validation_passed"] for record in records)
-    assert bool(records) == (shape != "list")
 
 
 @pytest.mark.parametrize(
@@ -435,10 +446,10 @@ def test_review_normalization_preserves_complete_reviews(shape):
         ("unexpected", "unexpected_review_unit", ("units", "<unexpected>")),
         ("duplicate", "duplicate_review_identifier", ("units", 10, "question")),
         ("string", "invalid_review_unit_type", ("units", "q-a-1")),
-        ("wrapper", "conflicting_review_wrapper", ("review",)),
-        ("quality", "conflicting_review_metadata", ("quality",)),
-        ("findings", "conflicting_review_metadata", ("findings",)),
-        ("alias", "conflicting_review_alias", ("findings", 0, "affected")),
+        ("wrapper", "schema_validation", ("findings",)),
+        ("quality", "unexpected_review_unit", ("units", "<unexpected>")),
+        ("findings", "unexpected_review_unit", ("units", "<unexpected>")),
+        ("alias", "schema_validation", ("findings", 0, "dimension")),
         ("no_answer", "schema_validation", ("units", 0, "SHORT_ANSWER", "answer")),
         ("no_evidence", "schema_validation", ("units", 0, "SHORT_ANSWER", "evidence")),
         ("no_flag", "schema_validation", ("quality", "cefr_plausible")),
@@ -493,39 +504,16 @@ def test_incomplete_or_conflicting_reviews_remain_blocking(damage, code, path):
         assert defect.actual_type == "missing"
 
 
-def test_review_aliases_reordering_and_evidence_independence():
-    ctx, assembly, data, raw = _review_case()
-    raw["findings"] = [{
-        "dimension": "clarity", "severity": "Minor", "reason": "The wording could be clearer.",
-        "affected": ["q-a-1"], "affected_ids": ["q-a-1"], "evidence_ids": ["a1"],
-    }]
-    raw["units"].reverse()
-    draft = bank._validate_review_response(raw, data, [])
-    assert [unit.question for unit in draft.units] == list(bank._review_scope(data))
-    assert draft.findings[0].affected == ["q-a-1"]
-    assert draft.findings[0].evidence == ["a1"]
-
-    unit = next(unit for unit in raw["units"] if unit["family"] == "REFERENCE_IDENTIFICATION")
-    unit["evidence"]["sentence_ids"] = ["z9"]
-    draft = bank._validate_review_response(raw, data, [])
-    with pytest.raises(bank.DraftFailure, match="invalid_reference") as exc:
-        bank._assemble_review(draft, assembly, ctx.skill_version, {})
-    assert exc.value.defects[0].invalid_reference == "z9"
-    assert exc.value.defects[0].entity == unit["question"]
 
 
 @pytest.mark.parametrize(
     "mode", ["strict_json_schema", "json_schema", "json_object", "prompt_json", "function"],
 )
-@pytest.mark.parametrize("scoped", [False, True])
-def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode, scoped):
+def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode):
     ctx, assembly, data, raw = _review_case()
-    scope_ids = {"q-a-1", "q-a-2"}
-    if scoped:
-        data["solve_scope"] = sorted(scope_ids)
-        raw["units"] = [unit for unit in raw["units"] if unit["question"] in scope_ids]
     raw["units"][0] = {
         "question": raw["units"][0]["question"], "family": "UNSOLVED", "reason": "ambiguous",
+        "explanation": "Two answer interpretations remain plausible.",
     }
     value = _key_review(raw)
     data["defects"] = [
@@ -558,8 +546,8 @@ def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode, sco
         units = schema["properties"]["units"]
         assert set(units["required"]) == set(bank._review_scope(data))
         branches = units["properties"]["q-a-1"]["anyOf"]
-        assert branches[0]["required"] == ["family", "answer", "evidence"]
-        assert branches[1]["required"] == ["family", "reason"]
+        assert {"family", "answer", "evidence", "explanation"} <= set(branches[0]["required"])
+        assert {"family", "reason", "explanation"} <= set(branches[1]["required"])
         quality = schema["$defs"]["ReviewQuality"]
         assert set(quality["required"]) == set(raw["quality"])
         assert len(quality["required"]) == 8
@@ -618,23 +606,3 @@ def test_review_does_not_invent_missing_reference_evidence():
     draft = bank._validate_review_response(raw, data, [])
     with pytest.raises(bank.DraftFailure, match="reference_target"):
         bank._assemble_review(draft, assembly, ctx.skill_version, {})
-
-
-def test_review_not_given_wrapper_preserves_every_explicit_search_reference():
-    _, _, data, raw = _review_case()
-    item = data["public"]["questions"][0]
-    item["family"] = "TRUE_FALSE_NOT_GIVEN"
-    searched = [para["ref"] for para in data["public"]["passages"][0]["paragraphs"]]
-    evidence = {
-        "searched": searched, "support_absent": "No affirmative statement.",
-        "contradiction_absent": "No opposing claim.", "nearby": [],
-    }
-    raw["units"][0] = {
-        "question": item["slot"], "family": item["family"],
-        "judgment": {
-            "answer": "NOT_GIVEN",
-            "evidence": {"answer": "NOT_GIVEN", "evidence": evidence},
-        },
-    }
-    draft = bank._validate_review_response(raw, data, [])
-    assert draft.units[0].judgment.evidence.model_dump() == evidence | {"kind": "not_given"}

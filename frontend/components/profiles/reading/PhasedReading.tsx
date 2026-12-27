@@ -11,7 +11,6 @@ import { ReadingWorkspace } from "./ReadingWorkspace";
 import {
   copy,
   formatDuration,
-  type ReadingPurpose,
   type ReadingViewV4,
 } from "./model";
 
@@ -24,24 +23,11 @@ type ResponseReading = {
   delivery_id?: string | null;
 };
 
-const purposeTitle: Record<ReadingPurpose, [string, string]> = {
-  base: ["Reading assessment", "ارزیابی خواندن"],
-  probe: ["Short reading check", "بررسی کوتاه خواندن"],
-  challenge: ["C2 challenge", "چالش C2"],
-};
-
-function readingTitle(reading: ReadingViewV4, locale: Interface) {
-  return reading.version === 5
-    ? copy(locale)("Reading assessment", "ارزیابی خواندن")
-    : purposeTitle[reading.purpose ?? "base"][locale === "fa" ? 1 : 0];
-}
-
 function ActiveHeader({ reading, locale }: { reading: ReadingViewV4; locale: Interface }) {
   const t = copy(locale);
-  const purpose = reading.purpose ?? "base";
   return <>
     <h3>
-      {readingTitle(reading, locale)}
+      {t("Reading assessment", "ارزیابی خواندن")}
       {!!reading.passage_count && !!reading.question_count && <small>
         {" · "}{reading.passage_count} {t(
           reading.passage_count === 1 ? "passage" : "passages",
@@ -49,14 +35,6 @@ function ActiveHeader({ reading, locale }: { reading: ReadingViewV4; locale: Int
         )}{" · "}{reading.question_count} {t("questions", "پرسش")}
       </small>}
     </h3>
-    {purpose === "challenge" && <p>{t(
-      "This timed C2 challenge can only raise your placement.",
-      "این چالش زمان‌دار C2 فقط می‌تواند سطح شما را بالاتر ببرد.",
-    )}</p>}
-    {purpose === "probe" && <p>{t(
-      "Read one short passage to finish your placement between A1 and A2.",
-      "برای مشخص شدن سطح نهایی بین A1 و A2 یک متن کوتاه بخوانید.",
-    )}</p>}
   </>;
 }
 
@@ -64,30 +42,21 @@ function PhaseIntro({ reading, locale, busy, start }: {
   reading: ReadingViewV4; locale: Interface; busy: boolean; start: () => void;
 }) {
   const t = copy(locale);
-  const purpose = reading.purpose ?? "base";
   const duration = formatDuration(reading.duration_seconds, locale);
   return <section className="reading-ready">
-    <h4>{readingTitle(reading, locale)}</h4>
+    <h4>{t("Reading assessment", "ارزیابی خواندن")}</h4>
     <strong>
       {reading.passage_count} {t(reading.passage_count === 1 ? "passage" : "passages", "متن")} ·{" "}
       {reading.question_count} {t("questions", "پرسش")} · {duration} {t("minutes", "دقیقه")}
     </strong>
-    {purpose === "base" ? <>
-      <p>{t(
-        "Read both passages and answer their questions. Both passages share one timer.",
-        "هر دو متن و پرسش‌هایشان را بخوانید. هر دو متن یک زمان‌سنج مشترک دارند.",
-      )}</p>
-      <p>{t(
-        "You can move freely between questions, skip, flag and change answers before submitting.",
-        "می‌توانید میان پرسش‌ها جابه‌جا شوید و پیش از ثبت، پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
-      )}</p>
-    </> : purpose === "probe" ? <p>{t(
-      "This short check finishes your reading placement between A1 and A2.",
-      "این بررسی کوتاه سطح نهایی خواندن شما را بین A1 و A2 مشخص می‌کند.",
-    )}</p> : <p>{t(
-      "This timed passage can raise your placement to C2. It cannot lower your current placement.",
-      "این متن زمان‌دار می‌تواند سطح شما را به C2 برساند. سطح فعلی شما پایین نمی‌آید.",
-    )}</p>}
+    <p>{t(
+      "Read both passages and answer their questions. Both passages share one timer.",
+      "هر دو متن و پرسش‌هایشان را بخوانید. هر دو متن یک زمان‌سنج مشترک دارند.",
+    )}</p>
+    <p>{t(
+      "You can move freely between questions, skip, flag and change answers before submitting.",
+      "می‌توانید میان پرسش‌ها جابه‌جا شوید و پیش از ثبت، پرسش‌ها را رد یا نشانه‌گذاری کنید و پاسخ‌ها را تغییر دهید.",
+    )}</p>
     <p>{t(
       "Once you start, the timer cannot be paused. Answers save automatically. When time runs out, only saved answers are submitted.",
       "پس از شروع، زمان متوقف نمی‌شود. پاسخ‌ها خودکار ذخیره می‌شوند و در پایان زمان فقط پاسخ‌های ذخیره‌شده ثبت می‌شوند.",
@@ -97,48 +66,8 @@ function PhaseIntro({ reading, locale, busy, start }: {
       "پس از ثبت یا پایان زمان، پاسخ‌ها قابل تغییر نیستند.",
     )}</p>
     <button type="button" disabled={busy} onClick={start}>
-      {t(
-        purpose === "base" ? "Start reading assessment" : purpose === "probe" ? "Start short reading check" : "Start C2 challenge",
-        purpose === "base" ? "شروع ارزیابی خواندن" : purpose === "probe" ? "شروع بررسی کوتاه" : "شروع چالش C2",
-      )}
+      {t("Start reading assessment", "شروع ارزیابی خواندن")}
     </button>
-  </section>;
-}
-
-function ChallengeOffer({ reading, locale, busy, decide }: {
-  reading: ReadingViewV4; locale: Interface; busy: boolean;
-  decide: (decision: "start" | "skip") => void;
-}) {
-  const t = copy(locale);
-  const duration = formatDuration(reading.duration_seconds, locale);
-  return <section className="reading-ready">
-    <h3>{t("Your reading placement", "سطح خواندن شما")} ·{" "}
-      <bdi>{reading.base_placement ?? "C1"}</bdi></h3>
-    <p>{t(
-      "You answered every question correctly. You can try one more timed passage for C2, or keep your current placement. Your placement can only go up.",
-      "به همهٔ پرسش‌ها درست پاسخ دادید. می‌توانید برای C2 یک متن زمان‌دار دیگر بخوانید یا سطح فعلی را نگه دارید. سطح شما فقط می‌تواند بالاتر برود.",
-    )}</p>
-    {!!reading.duration_seconds && <p>
-      {t("The timer starts when you choose the challenge.", "با انتخاب چالش زمان‌سنج شروع می‌شود.")}{" "}
-      <bdi>{duration}</bdi> {t("minutes", "دقیقه")}
-    </p>}
-    {reading.offer_expires_at && <p>
-      {t(
-        "If you do not choose, your current placement becomes final at",
-        "اگر انتخاب نکنید، سطح فعلی در این زمان نهایی می‌شود:",
-      )}{" "}
-      <time dateTime={reading.offer_expires_at}>
-        {new Date(reading.offer_expires_at).toLocaleString(locale === "fa" ? "fa-IR" : "en")}
-      </time>
-    </p>}
-    <div className="profile-actions">
-      <button type="button" disabled={busy} onClick={() => decide("start")}>
-        {t("Start timed challenge", "شروع چالش زمان‌دار")}
-      </button>
-      <button type="button" className="secondary" disabled={busy} onClick={() => decide("skip")}>
-        {t("Keep my placement", "ثبت سطح فعلی")}
-      </button>
-    </div>
   </section>;
 }
 
@@ -158,7 +87,6 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
   const assignment = "/reading/v4/phases";
   const acting = useRef(false);
   const refreshing = useRef(false);
-  const autoProbe = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState<Failure | null>(null);
@@ -228,18 +156,6 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
     await send(assignment, { stage: reading.stage });
   }, [assignment, reading.stage, send]);
 
-  const probePending = reading.state === "ready_to_assign" &&
-    reading.stage === 2 && reading.purpose === "probe";
-
-  // The base decides whether a probe exists. Once the backend returns that phase,
-  // request its passage without making the learner discover another "stage".
-  useEffect(() => {
-    if (readOnly || !probePending) return;
-    const key = `${attempt}:2:probe`;
-    if (autoProbe.current === key) return;
-    autoProbe.current = key;
-    void assignPhase();
-  }, [assignPhase, attempt, probePending, readOnly]);
 
   // Assignment can reserve a slot while the worker creates content. Retry with the
   // POST the backend exposes for assignment; GET alone cannot create the phase.
@@ -249,31 +165,12 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
     return () => window.clearInterval(timer);
   }, [assignPhase, readOnly, reading.state, waiting]);
 
-  // Scoring and challenge-offer creation happen asynchronously on the server.
+  // The server completes scoring after submission.
   useEffect(() => {
     if (readOnly || reading.state !== "evaluating") return;
     const timer = window.setInterval(() => void refresh(true), 2500);
     return () => window.clearInterval(timer);
   }, [readOnly, reading.state, refresh]);
-
-  // Refresh around the offer deadline and when a backgrounded tab returns.
-  useEffect(() => {
-    if (readOnly || reading.state !== "challenge_choice" ||
-      !reading.offer_expires_at || !reading.server_now) return;
-    const remaining = Date.parse(reading.offer_expires_at) - Date.parse(reading.server_now);
-    const timer = window.setTimeout(
-      () => void refresh(true),
-      Math.min(60000, Math.max(500, remaining + 250)),
-    );
-    const sync = () => void refresh(true);
-    window.addEventListener("focus", sync);
-    window.addEventListener("online", sync);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("focus", sync);
-      window.removeEventListener("online", sync);
-    };
-  }, [readOnly, reading.offer_expires_at, reading.server_now, reading.state, refresh]);
 
   const failureNotice = error === "stale" ? <Notice tone="error">
     {t(
@@ -314,12 +211,6 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
       "Reading assessment completed. Your evidence will be available when the full diagnostic is complete.",
       "ارزیابی خواندن کامل شد. شواهد شما پس از تکمیل کل ارزیابی در دسترس خواهد بود.",
     )}</Notice>;
-  } else if (reading.state === "challenge_choice" && !readOnly) {
-    content = <>
-      <ChallengeOffer reading={reading} locale={locale} busy={busy}
-        decide={decision => void send("/reading/v4/decision", { decision })} />
-      {failureNotice}
-    </>;
   } else if (reading.state === "evaluating") {
     content = <>
       <h3>{t("Checking your reading answers…", "داریم پاسخ‌های خواندن شما را بررسی می‌کنیم…")}</h3>
@@ -363,25 +254,6 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
         }}
         onChange={onChange as (updated: { reading: import("../ReadingModule").ReadingView | null }) => Promise<void>} />
     </div>;
-  } else if (reading.state === "ready_to_assign" && probePending && !readOnly) {
-    content = <>
-      <h3>{t("Preparing your short reading check…", "داریم بررسی کوتاه خواندن را آماده می‌کنیم…")}</h3>
-      <Skeleton label={t(
-        "Your base result calls for a short check to finish placement. We will continue automatically when the passage is ready.",
-        "نتیجهٔ پایه به یک بررسی کوتاه برای تعیین سطح نهایی نیاز دارد. به‌محض آماده شدن متن، به‌طور خودکار ادامه می‌دهیم.",
-      )} />
-      {error === "network" && <Notice tone="error">
-        {t(
-          "Preparing the short check did not finish. Try again.",
-          "آماده‌سازی بررسی کوتاه کامل نشد. دوباره تلاش کنید.",
-        )}{" "}
-        <button type="button" className="secondary" disabled={busy || waiting}
-          onClick={() => void assignPhase()}>
-          {t("Try again", "تلاش دوباره")}
-        </button>
-      </Notice>}
-      {error === "stale" && failureNotice}
-    </>;
   } else if (reading.state === "ready_to_assign" && !readOnly) {
     const pending = waiting || busy;
     content = <>
@@ -390,12 +262,9 @@ export default function PhasedReading<T extends { reading: ResponseReading | nul
         "Preparing your reading assessment. We are checking again automatically.",
         "داریم ارزیابی خواندن را آماده می‌کنیم و به‌طور خودکار دوباره بررسی می‌کنیم.",
       )} /> : <section className="reading-ready">
-        <p>{reading.version === 5 ? t(
+        <p>{t(
           "Read two passages with 10 questions each in one timed session. Questions range from A1 to C2, and harder questions are worth more points.",
           "در یک نوبت زمان‌دار دو متن بخوانید و به ۱۰ پرسش برای هر متن پاسخ دهید. سطح پرسش‌ها از A1 تا C2 است و پرسش‌های دشوارتر امتیاز بیشتری دارند.",
-        ) : t(
-          "This assessment starts with a base reading assessment. If your result needs a short follow-up check, it will be offered next.",
-          "این ارزیابی با یک ارزیابی پایهٔ خواندن شروع می‌شود. اگر نتیجه به بررسی کوتاه نیاز داشته باشد، در ادامه ارائه می‌شود.",
         )}</p>
         <button type="button" disabled={busy} onClick={() => void assignPhase()}>
           {t("Prepare reading assessment", "آماده‌سازی ارزیابی خواندن")}

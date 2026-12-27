@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from collections import Counter, deque
@@ -54,35 +55,22 @@ def records(path):
 
 
 def attempt_runs(root):
-    if not root.exists():
-        return []
     rows = []
-    for child in root.iterdir():
-        if not child.is_dir():
-            continue
-        summary = child / "summary.json"
-        if not summary.exists():
-            continue
+    for summary in root.glob("*/*/*/attempt-*/attempt.json"):
         try:
             data = json.loads(summary.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            rows.append((data["created"]["timestamp_utc"], data["attempt_id"], summary, data))
+        except (OSError, ValueError, KeyError, TypeError):
             continue
-        if not isinstance(data, dict):
-            continue
-        rows.append(data)
-    rows.sort(
-        key=lambda row: (
-            row.get("finished_at") or row.get("started_at") or "",
-            row.get("trace_id") or "",
-        ),
-        reverse=True,
-    )
-    return rows
+    return sorted(rows, reverse=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log-dir", type=Path, help="Read host-run logs instead of Compose")
+    parser.add_argument(
+        "--attempt-root", type=Path, help="Read Reading journals from this directory"
+    )
     parser.add_argument("--skill", choices=["reading", "listening", "writing"], default="reading")
     parser.add_argument("--trace", help="Exact trace ID, including rotated logs")
     parser.add_argument(
@@ -91,13 +79,13 @@ def main():
     parser.add_argument(
         "--attempts",
         action="store_true",
-        help="List readable reading attempt runs, or print a trace's summary JSON",
+        help="List Reading journals or show the report for the attempt UUID given in --trace",
     )
     parser.add_argument(
         "--call",
         type=int,
         metavar="N",
-        help="Print the Nth pretty-printed reading API call JSON for --trace",
+        help="Print the Nth Reading operation result for the attempt UUID given in --trace",
     )
     args = parser.parse_args()
     if args.payloads and not args.trace:
@@ -108,7 +96,7 @@ def main():
         parser.error("--call uses a positive call number")
     if (args.attempts or args.call is not None) and args.skill != "reading":
         parser.error("--attempts and --call are available for reading logs only")
-    if not args.log_dir:
+    if not args.log_dir and not args.attempt_root:
         if not args.trace and not args.attempts and not status():
             return
         sys.stdout.flush()
@@ -125,6 +113,8 @@ def main():
                     "-",
                     "--log-dir",
                     "/srv/logs/diagnostics",
+                    "--attempt-root",
+                    "/srv/reading-attempts",
                     *sys.argv[1:],
                 ],
                 stdin=source,
@@ -132,41 +122,31 @@ def main():
                 check=True,
             )
         return
-    attempts_root = args.log_dir / "reading" / "attempts"
     if args.call is not None or args.attempts:
-        if args.call is not None:
-            calls = sorted((attempts_root / args.trace / "calls").glob("*.json"))
-            if not calls:
-                print("No readable API call files recorded for this trace.")
+        root = args.attempt_root or Path(os.getenv(
+            "READING_ATTEMPT_LOG_DIRECTORY", "artifacts/reading-attempts",
+        ))
+        runs = attempt_runs(root)
+        if args.trace:
+            match = next((row for row in runs if row[1] == args.trace), None)
+            if match is None:
+                raise SystemExit("Reading attempt UUID not found.")
+            directory = match[2].parent
+            if args.call is None:
+                print((directory / "README.md").read_text(encoding="utf-8").rstrip())
                 return
+            calls = sorted(directory.glob("events/*-operation-finished.json"))
             if args.call > len(calls):
-                raise SystemExit(f"Trace has {len(calls)} recorded API calls.")
+                raise SystemExit(f"Attempt has {len(calls)} recorded operation results.")
             print(calls[args.call - 1].read_text(encoding="utf-8").rstrip())
             return
-        if args.trace:
-            summary = attempts_root / args.trace / "summary.json"
-            if not summary.exists():
-                print("No readable attempt summary recorded for this trace.")
-                return
-            print(summary.read_text(encoding="utf-8").rstrip())
-            return
-        runs = attempt_runs(attempts_root)
+        for created, identifier, _, row in runs[:15]:
+            print(created, identifier, row["final_status"], f"operations={row['operation_count']}")
         if not runs:
-            print("No readable reading attempt runs recorded.")
-            return
-        for row in runs[:15]:
-            totals = row.get("totals", {})
-            usage = totals.get("usage", {}).get("total_tokens", {})
-            result = row.get("result") or {}
-            print(
-                row.get("finished_at") or row.get("started_at"),
-                row.get("trace_id"),
-                row.get("status"),
-                f"calls={totals.get('api_calls', 0)}",
-                f"tokens={usage.get('sum', '?')}",
-                f"accepted={result.get('accepted')}",
-            )
+            print("No Reading attempt journals recorded.")
         return
+    if not args.log_dir:
+        parser.error("--attempt-root requires --attempts or --call")
     path = (
         args.log_dir / args.skill / "calls.jsonl"
         if args.payloads

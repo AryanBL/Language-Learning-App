@@ -54,7 +54,7 @@
 .language-options label:has(:checked) { background: var(--soft); border-color: var(--primary); color: var(--primary-hover); }
 .language-options label:has(:disabled) { opacity: .65; cursor: default; }
 
-.diagnostic-overview { display: grid; gap: .95rem; }
+.diagnostic-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: .95rem; }
 .diagnostic-banner { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .7rem 1.5rem; border-radius: var(--radius); padding: clamp(1rem, 3.4vw, 2rem); background: var(--report); color: var(--report-text); }
 .diagnostic-banner h2 { font-size: clamp(1.5rem, 2.7vw, 2.35rem); }
 .diagnostic-banner p { margin-block: .65rem 0; max-inline-size: 33rem; color: var(--report-muted); }

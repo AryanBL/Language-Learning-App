@@ -10,7 +10,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, ValidationError
 
 from app.assessment import provider as legacy_provider
-from app.assessment.reading import bank
+from app.assessment.reading import bank, reviewer_benchmark, scope
 from app.assessment.reading.__main__ import inspect_operations, main
 from app.assessment.text_ai import transport
 from app.assessment.text_ai.capabilities import BASE_URLS
@@ -52,6 +52,11 @@ def settings(**overrides):
         "app_environment": "test",
         "openai_model": "gpt-4.1-mini",
         "openai_api_key": "test-openai-key",
+        **{
+            f"reading_{stage}_{field}": value
+            for stage in ("generation", "review", "refinement")
+            for field, value in (("provider", "openai"), ("model", "gpt-4.1-mini"))
+        },
     }
     return Settings(**{**defaults, **overrides})
 
@@ -80,16 +85,17 @@ def http_mock(monkeypatch):
     return install
 
 
-def test_dotenv_inheritance_and_operation_credentials(tmp_path):
+def test_dotenv_stage_configuration_and_operation_credentials(tmp_path):
     env_file = tmp_path / "reading.env"
     env_file.write_text(
         "AI_PROVIDER=openai\nAI_DEFAULT_PROVIDER=deepseek\nAI_DEFAULT_MODEL=deepseek-flash\n"
         "DEEPSEEK_API_KEY=test-deepseek-key\nQWEN_API_KEY=test-qwen-key\n"
-        "QWEN_MODEL=qwen3.5-plus\n"
+        "READING_GENERATION_PROVIDER=deepseek\nREADING_GENERATION_MODEL=deepseek-flash\n"
         'AI_CREDENTIALS={"qwen":{"separate":"test-review-key"}}\n'
         "READING_CALL_TIMEOUT_SECONDS=45\nREADING_GENERATION_TEMPERATURE=\n"
         "READING_GENERATION_THINKING=\nREADING_GENERATION_TOP_K=\n"
-        "READING_REVIEW_PROVIDER=qwen\nREADING_REVIEW_CREDENTIAL_ALIAS=separate\n"
+        "READING_REVIEW_PROVIDER=qwen\nREADING_REVIEW_MODEL=qwen3.5-plus\n"
+        "READING_REVIEW_CREDENTIAL_ALIAS=separate\n"
         "READING_REVIEW_THINKING=false\nREADING_REVIEW_TIMEOUT_SECONDS=10.5\n"
         "READING_REVIEW_DEADLINE_SECONDS=12\nREADING_REVIEW_TOP_K=0\n"
         "READING_REFINEMENT_PROVIDER=openai\nREADING_REFINEMENT_MODEL=gpt-5-mini\n"
@@ -119,15 +125,15 @@ def test_dotenv_inheritance_and_operation_credentials(tmp_path):
     assert operations["review"]["requested_model"] == "qwen3.5-plus"
 
 
-def test_legacy_defaults_and_named_profiles():
-    s = settings(reading_generation_model="legacy-model")
+def test_explicit_stage_models_and_named_profiles():
+    s = settings(reading_generation_model="new-model")
     assert resolve_reading(s, "refine").model == "gpt-4.1-mini"
     assert resolve_reading(s, "review").model == "gpt-4.1-mini"
     assert resolve_reading(s, "generate").output_mode == "prompt_json"
-    cfg = resolve_reading(settings(ai_default_model="unregistered"), "generate")
+    cfg = resolve_reading(settings(reading_generation_model="unregistered"), "generate")
     assert cfg.model == "unregistered" and cfg.output_mode == "prompt_json"
     s = settings(
-        ai_default_model="approved-snapshot",
+        reading_generation_model="approved-snapshot",
         ai_model_profiles={
             "openai:approved-snapshot": "gpt-4.1-mini",
         },
@@ -135,8 +141,8 @@ def test_legacy_defaults_and_named_profiles():
     cfg = resolve_reading(s, "generate")
     assert cfg.model == "approved-snapshot" and cfg.capability.max_output_tokens == 32768
     s = settings(
-        ai_default_provider="deepseek",
-        deepseek_model="deepseek-v4-flash",
+        reading_generation_provider="deepseek",
+        reading_generation_model="deepseek-v4-flash",
         deepseek_api_key="test-deepseek-key",
     )
     assert resolve_reading(s, "generate").metadata()["model_alias_for"] == "deepseek-flash"
@@ -225,7 +231,7 @@ def test_kilo_presets_remain_available_for_anonymous_requests(http_mock):
     assert not resolve_reading(production, "generate").credential_required
 
 
-def test_blank_stages_inherit_anonymous_kilo_router(tmp_path, http_mock):
+def test_blank_stages_fail_and_explicit_anonymous_kilo_routes_work(tmp_path, http_mock):
     env_file = tmp_path / "reading.env"
     env_file.write_text(
         "AI_DEFAULT_PROVIDER=custom\nAI_DEFAULT_MODEL=kilo-auto/free\n"
@@ -237,6 +243,13 @@ def test_blank_stages_inherit_anonymous_kilo_router(tmp_path, http_mock):
         "READING_GENERATION_TEMPERATURE=\nREADING_GENERATION_THINKING=\n"
     )
     s = Settings(_env_file=env_file)
+    operations, valid = inspect_operations(s)
+    assert not valid and all(row["error"] == "configuration" for row in operations.values())
+    s = s.model_copy(update={
+        f"reading_{stage}_{field}": value
+        for stage in ("generation", "review", "refinement")
+        for field, value in (("provider", "custom"), ("model", "kilo-auto/free"))
+    })
     operations, valid = inspect_operations(s)
     assert valid
     assert {row["requested_model"] for row in operations.values()} == {"kilo-auto/free"}
@@ -267,6 +280,8 @@ def test_named_endpoint_parameters_and_shared_legacy_transport(tmp_path, http_mo
         '"model":"org/never-registered+v2","api_key":"secret-edge-key",'
         '"max_tokens_field":"max_completion_tokens"}}\n'
         'AI_REQUEST_PARAMETERS={"seed":100,"blank":" ","nested":{"vendor":true}}\n'
+        "READING_REVIEW_PROVIDER=example-edge\n"
+        "READING_REVIEW_MODEL=org/never-registered+v2\n"
         'READING_REVIEW_REQUEST_PARAMETERS={"seed":9,"top_a":0.4,"nested":null}\n'
         "READING_REVIEW_TEMPERATURE=2.5\nREADING_REVIEW_TOP_P=0.8\n"
         "READING_REVIEW_TOP_K=12\nREADING_REVIEW_PRESENCE_PENALTY=-0.3\n"
@@ -311,14 +326,14 @@ def test_named_endpoint_parameters_and_shared_legacy_transport(tmp_path, http_mo
 def test_provider_override_requires_its_own_model():
     s = settings(
         ai_default_provider="openai", ai_default_model="unrelated-model",
-        reading_review_provider="deepseek", deepseek_api_key="test-key",
+        reading_review_provider="deepseek", reading_review_model="", deepseek_api_key="test-key",
+        deepseek_model="new/deepseek-version",
     )
     operations, valid = inspect_operations(s)
-    assert not valid and operations["review"]["parameter"] == "model"
-    assert operations["review"]["requested_model"] is None
-    s = s.model_copy(update={"deepseek_model": "new/deepseek-version"})
+    assert not valid and operations["review"]["parameter"] == "reading_review_model"
+    s = s.model_copy(update={"reading_review_model": "new/deepseek-version"})
     assert resolve_reading(s, "review").model == "new/deepseek-version"
-    assert resolve_reading(s, "refine").model == "unrelated-model"
+    assert resolve_reading(s, "refine").model == "gpt-4.1-mini"
 
 
 def test_named_provider_can_reuse_a_dedicated_adapter():
@@ -332,6 +347,7 @@ def test_named_provider_can_reuse_a_dedicated_adapter():
         },
         ai_credentials={"regional-qwen": {"private": "named-test-key"}},
         reading_review_provider="regional-qwen",
+        reading_review_model="qwen3.5-plus",
         reading_review_credential_alias="private",
         reading_review_thinking=False,
     )
@@ -347,7 +363,7 @@ def test_named_provider_can_reuse_a_dedicated_adapter():
 )
 def test_unknown_model_accepts_explicit_output_modes(mode, http_mock):
     cfg = resolve_reading(settings(
-        ai_default_model="new-provider/new-model/v7", reading_generation_output_mode=mode,
+        reading_generation_model="new-provider/new-model/v7", reading_generation_output_mode=mode,
     ), "generate")
 
     def exchange(req):
@@ -374,7 +390,7 @@ def test_unknown_model_accepts_explicit_output_modes(mode, http_mock):
 
 def test_unknown_parameter_rejection_does_not_change_request_or_retry(http_mock):
     cfg = resolve_reading(settings(
-        ai_default_model="new-router-v7", reading_generation_temperature=3,
+        reading_generation_model="new-router-v7", reading_generation_temperature=3,
         reading_generation_output_mode="json_object",
     ), "generate")
 
@@ -396,7 +412,7 @@ def test_unknown_parameter_rejection_does_not_change_request_or_retry(http_mock)
 @pytest.mark.parametrize("extra", [{"model": "other-model"}, {"stream": True}, {"temperature": 1}])
 def test_extra_parameters_cannot_override_a_managed_field(extra, http_mock):
     cfg = resolve_reading(settings(
-        ai_default_model="new-router-v7", reading_generation_temperature=0.5,
+        reading_generation_model="new-router-v7", reading_generation_temperature=0.5,
         ai_request_parameters=extra,
     ), "generate")
     mock = http_mock(lambda _: pytest.fail("Conflicting requests must fail before HTTP"))
@@ -525,8 +541,8 @@ def test_extra_parameters_cannot_override_a_managed_field(extra, http_mock):
 )
 def test_provider_serialization(http_mock, provider, model, extra, mode, token_field, wire):
     s = settings(
-        ai_default_provider=provider,
-        ai_default_model=model,
+        reading_generation_provider=provider,
+        reading_generation_model=model,
         custom_base_url="https://endpoint.test/version/",
         **{
             f"{provider}_api_key": "test-key",
@@ -613,14 +629,21 @@ def test_provider_serialization(http_mock, provider, model, extra, mode, token_f
     ],
 )
 def test_reject_unsupported_before_any_http(provider, model, options, parameter, monkeypatch):
+    settings_options = {
+        ("reading_passage_max_completion_tokens" if key == "max_completion_tokens"
+         else f"reading_generation_{key}"): value
+        for key, value in options.items()
+    }
     s = settings(
-        ai_default_provider=provider,
-        ai_default_model=model,
-        **{f"reading_generation_{key}": val for key, val in options.items()},
+        reading_generation_provider=provider,
+        reading_generation_model=model,
+        **settings_options,
     )
     monkeypatch.setattr(bank, "get_settings", lambda: s)
     with patch.object(httpx, "AsyncClient") as client, pytest.raises(ProviderError) as err:
-        bank.ConfiguredContent().complete(Example, "generate", {}, "instructions")
+        ctx, _, slots, _ = reviewer_benchmark._source()
+        data = bank._config(ctx) | {"segment": "passage", "slots": slots}
+        bank.ConfiguredContent().complete(scope.PassageResponse, "generate", data, "instructions")
     assert err.value.code == "unsupported_parameters" and err.value.parameter == parameter
     assert err.value.metadata["request_attempted"] is False
     client.assert_not_called()
@@ -658,8 +681,8 @@ def test_function_and_custom_json_schema(http_mock):
     cfg = resolve_reading(s, "generate")
     assert transport.complete(Example, "generate", {}, "skill", cfg, {})[0]["answer"] == "from tool"
     s = settings(
-        ai_default_provider="custom",
-        ai_default_model="local",
+        reading_generation_provider="custom",
+        reading_generation_model="local",
         custom_base_url="http://localhost:9000/v1",
         custom_api_key="test-custom-key",
         ai_model_profiles={"custom:local": "json_schema"},
@@ -749,10 +772,15 @@ def test_transport_caps_deadline_and_connection(http_mock):
         (lambda _: httpx.Response(200, content=b" " * 201), "oversize", {}),
     ):
         mock = http_mock(callback)
+        received = []
         with pytest.raises(ProviderError, match=code):
             transport.complete(
-                Example, "generate", {}, "skill", replace(cfg, **changes), {}, max_bytes=200
+                Example, "generate", {}, "skill", replace(cfg, **changes),
+                {"_on_body": lambda raw, **info: received.append((bytes(raw), info))},
+                max_bytes=200,
             )
+        if code == "oversize":
+            assert received == [(b" " * 200, {"status": 200, "complete": False})]
         mock.assert_called_once()
 
     for exception, code in ((httpx.ConnectError, "connection"), (httpx.ReadTimeout, "timeout")):
@@ -769,7 +797,11 @@ def test_transport_caps_deadline_and_connection(http_mock):
 def test_fixture_and_cli_output(monkeypatch, capsys):
     with pytest.raises(ValidationError):
         settings(app_environment="production", reading_review_provider="fixture")
-    s = settings(ai_default_provider="fixture")
+    s = settings(**{
+        f"reading_{stage}_{field}": value
+        for stage in ("generation", "review", "refinement")
+        for field, value in (("provider", "fixture"), ("model", "synthetic-v1"))
+    })
     monkeypatch.setattr("app.assessment.reading.__main__.get_settings", lambda: s)
     monkeypatch.setattr("sys.argv", ["reading", "validate"])
     assert main() == 0
@@ -784,8 +816,8 @@ def test_fixture_and_cli_output(monkeypatch, capsys):
 def test_openrouter_outage_does_not_change_configured_provider(database, http_mock, monkeypatch):
     migrate(database)
     primary = settings(
-        ai_default_provider="openrouter",
-        ai_default_model="meta/muse-ember-1.1:free",
+        reading_generation_provider="openrouter",
+        reading_generation_model="meta/muse-ember-1.1:free",
         reading_passage_attempts=1,
         openrouter_api_key="secret-openrouter-key",
         reading_free_spacing_seconds=0,
@@ -958,6 +990,8 @@ def test_reading_persistent_circuit_suppresses_requests(database, http_mock, mon
         return httpx.Response(outcome["status"], json=outcome["payload"])
 
     mock = http_mock(exchange)
+    ctx, _, slots, _ = reviewer_benchmark._source()
+    data = bank._config(ctx) | {"segment": "passage", "slots": slots}
 
     def invoke(db, expected, model=None):
         provider = bank.ConfiguredContent()
@@ -965,9 +999,9 @@ def test_reading_persistent_circuit_suppresses_requests(database, http_mock, mon
             provider.settings = s.model_copy(update={"reading_generation_model": model})
         provider.db, provider.deadline = db, monotonic() + 10
         if expected is None:
-            return provider.complete(Example, "generate", {}, "fixture")
+            return provider.complete(scope.PassageResponse, "generate", data, "fixture")
         with pytest.raises(ProviderError, match=f"^{expected}$"):
-            provider.complete(Example, "generate", {}, "fixture")
+            provider.complete(scope.PassageResponse, "generate", data, "fixture")
         return provider.metadata
 
     with psycopg.connect(database, autocommit=True, row_factory=dict_row) as first:
@@ -992,28 +1026,16 @@ def test_reading_persistent_circuit_suppresses_requests(database, http_mock, mon
     assert mock.call_count == 3
 
 
-def test_reading_full_review_scoped_review_and_refine_budgets(monkeypatch):
+def test_reading_stage_budgets_are_independent():
     s = settings(
-        reading_generation_max_completion_tokens=3200,
+        reading_passage_max_completion_tokens=3200,
+        reading_questions_max_completion_tokens=5200,
         reading_review_max_completion_tokens=4200,
-        reading_scoped_review_max_completion_tokens=5200,
         reading_refinement_max_completion_tokens=6200,
     )
-    monkeypatch.setattr(bank, "get_settings", lambda: s)
-    observed = []
-
-    def complete(schema, operation, packet, system, config, metadata, **kwargs):
-        observed.append((operation, config.max_completion_tokens))
-        return {}, config.model, {}
-
-    monkeypatch.setattr(bank.transport, "complete", complete)
-    content = bank.ConfiguredContent()
-    for operation, packet in [
-        ("generate", {}), ("review", {}),
-        ("review", {"skill_version": "2.6.0", "solve_scope": ["q-a-1"]}),
-        ("refine", {}),
-    ]:
-        content.complete(Example, operation, packet, "fixture")
-    assert observed == [
-        ("generate", 3200), ("review", 4200), ("review", 5200), ("refine", 6200),
-    ]
+    for operation, segment, expected in (
+        ("generate", "passage", 3200), ("generate", "length_repair", 3200),
+        ("generate", "questions", 5200), ("review", None, 4200), ("refine", None, 6200),
+    ):
+        resolved = resolve_reading(bank.content_settings(s, operation, segment=segment), operation)
+        assert resolved.max_completion_tokens == expected

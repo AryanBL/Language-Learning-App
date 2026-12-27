@@ -1,9 +1,8 @@
 import type { Interface, Language, ReadingFeedbackView } from "@/lib/profiles";
 
-export type ReadingPurpose = "base" | "probe" | "challenge";
+export type ReadingPurpose = "base";
 export type ReadingState =
   | "ready_to_assign"
-  | "challenge_choice"
   | "ready_to_start"
   | "evaluating"
   | "in_progress"
@@ -52,8 +51,6 @@ export type ReadingSessionModule = {
 export type ModuleEvidence = {
   stage: number;
   band: string | null;
-  classification: string;
-  supported: boolean;
   passage_totals?: number[];
   outcomes?: Record<string, number>;
   passage_bands: string[];
@@ -66,24 +63,9 @@ export type ModuleEvidence = {
   competency_groups_not_supported: string[][];
 };
 
-export type PhaseEvidence = {
-  purpose: ReadingPurpose;
-  correct: number;
-  valid: number;
-  reason: "manual" | "timeout" | "abandoned";
-  modules: ModuleEvidence[];
-  difficulty: Record<string, Record<string, { correct: number; total: number }>>;
-  fixture: boolean;
-  placement: string | null;
-  perfect?: boolean;
-};
-
 export type ReadingResult = {
-  result_version?: number;
-  weighted?: WeightedEvidence;
-  base?: PhaseEvidence;
-  probe?: PhaseEvidence;
-  challenge?: PhaseEvidence;
+  result_version: 3;
+  weighted: WeightedEvidence;
   label?: string;
   status: "supported" | "below_a1" | "inconclusive";
   level: string | null;
@@ -104,12 +86,10 @@ export type WeightedEvidence = {
 };
 
 export type ReadingViewV4 = ReadingFeedbackView & {
-  version: 4 | 5;
+  version: 5;
   stage: number;
   purpose?: ReadingPurpose;
   state: ReadingState;
-  base_placement?: string | null;
-  offer_expires_at?: string;
   waiting_for_content?: boolean;
   submission_reason?: string;
   completed_units: number;

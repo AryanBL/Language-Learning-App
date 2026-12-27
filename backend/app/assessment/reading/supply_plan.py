@@ -16,10 +16,6 @@ BASE = ("B2", "C1")
 def demand(db, language, snapshot):
     jobs = {}
     for attempt in stages.waiting_attempts(db, language, snapshot):
-        if attempt["probe"]:
-            if not prefetch.supply(db, attempt, ["A2"]):
-                jobs.setdefault("A2", {})
-            continue
         rows = prefetch.supply(db, attempt, list(BASE))
         if find_pair(rows):
             continue
@@ -42,7 +38,7 @@ def bank_pairs(db, language, snapshot):
 
 def blueprint(language, band, skill_version=MODERN.skill_version):
     return load_reading_skill(
-        "generate", language, band, "2.0.0", skill_version=skill_version
+        "generate", language, band, "2.6.0", skill_version=skill_version
     ).blueprint
 
 

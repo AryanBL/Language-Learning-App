@@ -157,6 +157,8 @@ class Defect:
     expected_count: int | None = None
     actual_count: int | None = None
     invalid_reference: str | None = None
+    available_identifiers: tuple[str, ...] = ()
+    expected: str | None = None
 
     def classified(self) -> "Defect":
         category = self.category or categorize(self.stage, self.code)
@@ -165,14 +167,19 @@ class Defect:
     def record(self) -> dict[str, Any]:
         item = asdict(self)
         for field in ("expected_type", "actual_type", "missing_ids", "expected_count",
-                      "actual_count", "invalid_reference"):
+                      "actual_count", "invalid_reference", "available_identifiers"):
             if item[field] is None or item[field] == ():
                 del item[field]
         item["category"] = (self.category or categorize(self.stage, self.code)).value
         if self.severity is not None:
             item["severity"] = self.severity.value
-        item["expected"] = GUIDANCE.get(
+        item["expected"] = self.expected or GUIDANCE.get(
             self.code, "Conform to the supplied contract and blueprint."
+        )
+        item["required_correction"] = item["expected"]
+        item["immutable_fields"] = (
+            ["passage", "question_id", "question", "options"]
+            if self.stage.startswith("review") else ["allocation", "unaffected_slots"]
         )
         return item
 

@@ -9,8 +9,8 @@ from pydantic import Field
 from app.assessment.contracts import Band, Contract, Language
 
 RUBRIC = "reading-module-1"
-CONTRACT_VERSION = "1.0.0"
-BLUEPRINT_VERSION = "1.0.0"
+CONTRACT_VERSION = "2.6.0"
+BLUEPRINT_VERSION = "2.6.0"
 Id = Annotated[str, Field(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$")]
 Text = Annotated[str, Field(min_length=1, max_length=6000)]
 Competency = Literal["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"]
@@ -210,9 +210,9 @@ class GenerationMetadata(Contract):
 
 class Candidate(Contract):
     candidate_id: Id
-    skill_version: str
+    skill_version: Literal["2.6.0"]
     contract_id: Literal["reading-module-candidate"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0", "2.6.0"]
+    contract_version: Literal["2.6.0"]
     public: PublicModule
     private_answers: list[PrivateAnswer]
     generation: GenerationMetadata
@@ -249,6 +249,11 @@ class ReviewedUnit(Contract):
     unit_id: Id
     answer: Text | None
     evidence: Evidence | None
+    explanation: Text
+    confidence: Literal["high", "medium", "low"] | None = None
+    unsolved_reason: Literal[
+        "ambiguous", "unanswerable", "insufficient_evidence", "external_knowledge"
+    ] | None = None
     ambiguous: bool
     unanswerable: bool
     external_knowledge: bool
@@ -268,13 +273,13 @@ class ReviewQuality(Contract):
 class EvidenceProvenance(Contract):
     unit_id: Id
     source: Literal[
-        "reviewer_selected", "reviewer_resolved", "generator_fallback", "unavailable"
+        "reviewer_selected", "reviewer_resolved", "unavailable"
     ]
 
 
 class Review(Contract):
     contract_id: Literal["reading-module-review"]
-    contract_version: Literal["1.0.0", "2.0.0", "2.2.0", "2.3.0", "2.5.0", "2.6.0"]
+    contract_version: Literal["2.6.0"]
     units: list[ReviewedUnit]
     quality: ReviewQuality
     findings: list[ReviewFinding]
@@ -301,16 +306,6 @@ class StageRequest(Contract):
     stage: int = Field(ge=1, le=4)
 
 
-class StageSubmission(Contract):
-    delivery_id: UUID = Field(strict=False)
-    responses: Annotated[dict[Id, LearnerResponse], Field(max_length=8)]
-
-
-Classification = Literal[
-    "strong", "strong_unsupported", "supported", "weak", "indeterminate", "screening"
-]
-
-
 class ModuleEvidence(Contract):
     passage_totals: list[int] | None = Field(default=None, exclude_if=lambda v: v is None)
     outcomes: dict[str, int] | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -321,23 +316,13 @@ class ModuleEvidence(Contract):
     passage_scores: list[int]
     passage_answered: list[int] | None = Field(default=None, exclude_if=lambda value: value is None)
     total_correct: int
-    classification: Classification
-    supported: bool
     competencies_sampled: list[Competency]
     competencies_correct: list[Competency]
     competency_groups_supported: list[list[Competency]]
     competency_groups_not_supported: list[list[Competency]]
 
 
-class PhaseSettings(Contract):
-    prefetch: bool
-    retrieval: bool
-    offer_seconds: int = Field(gt=0)
-    grace_seconds: int = Field(gt=0)
-
-
 class AssessmentVersions(Contract):
-    phase_settings: PhaseSettings | None = Field(default=None, exclude_if=lambda v: v is None)
     timing_policy: str | None = Field(default=None, exclude_if=lambda v: v is None)
     rubric_version: str
     skill_version: str
@@ -370,24 +355,9 @@ class WeightedEvidence(Contract):
     placement: Band
 
 
-class PhaseEvidence(Contract):
-    purpose: Literal["base", "probe", "challenge"]
-    correct: int
-    valid: int
-    reason: Literal["manual", "timeout", "abandoned"]
-    modules: list[ModuleEvidence]
-    difficulty: dict[Band, dict[str, DifficultyCount]]
-    fixture: bool
-    placement: Band | None
-    perfect: bool | None = Field(default=None, exclude_if=lambda v: v is None)
-
-
 class ReadingResult(Contract):
-    result_version: Literal[2, 3] | None = Field(default=None, exclude_if=lambda v: v is None)
-    weighted: WeightedEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
-    base: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
-    probe: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
-    challenge: PhaseEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
+    result_version: Literal[3] = 3
+    weighted: WeightedEvidence
     label: Literal["Provisional reading estimate"] = "Provisional reading estimate"
     status: Literal["supported", "below_a1", "inconclusive"]
     level: Band | None
@@ -422,14 +392,10 @@ class ReportView(Contract):
 
 
 class ReadingView(ReportView):
-    purpose: Literal["base", "probe", "challenge"] | None = Field(
-        default=None, exclude_if=lambda v: v is None
-    )
-    base_placement: str | None = Field(default=None, exclude_if=lambda v: v is None)
-    offer_expires_at: datetime | None = Field(default=None, exclude_if=lambda v: v is None)
+    purpose: Literal["base"] = "base"
     waiting_for_content: bool = False
-    max_stages: int = 4
-    version: int = 2
+    max_stages: Literal[1] = 1
+    version: Literal[5] = 5
     question_count: int = 0
     passage_count: int = 0
     duration_seconds: int | None = None
@@ -443,7 +409,6 @@ class ReadingView(ReportView):
     stage: int
     state: Literal[
         "ready_to_assign",
-        "challenge_choice",
         "ready_to_start",
         "evaluating",
         "in_progress",

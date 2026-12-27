@@ -862,27 +862,13 @@ def test_bank_generation_blind_review_and_bounded_refinement(
             assert calls == ["generate"] * 4
 
 
-@pytest.mark.parametrize("reading_v2", [False, True])
-def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_v2):
-    import test_reading_v2 as reading
+def test_combined_supported_report_finalizes(writing_site, monkeypatch):
+    from reading_test_support import complete_weighted_reading
     from test_s146 import process
 
     if not shutil.which(get_settings().fixture_speech_command):
         pytest.skip("Install eSpeak NG or set FIXTURE_SPEECH_COMMAND")
     client, _, _ = writing_site
-    from reading_fixtures import historical_config
-
-    from app.assessment import diagnostics
-    from app.assessment.reading import configuration
-
-    rubric = diagnostics.attempt_rubric
-    if reading_v2:
-        monkeypatch.setattr(configuration, "current_config", historical_config)
-    else:
-        monkeypatch.setattr(
-            diagnostics, "attempt_rubric",
-            lambda skill: "cefr-1" if skill == "reading" else rubric(skill),
-        )
     get_settings.cache_clear()
     profile = new_profile(client)
     group = client.post(profile + "/diagnostics", json={"request_id": str(uuid4())}).json()
@@ -896,19 +882,9 @@ def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_
     diagnostic = "/api/diagnostics/" + group["id"]
     assert client.get(diagnostic).json()["result"]["skills"]["writing"]["level"] is None
     for step in (group["attempts"][0], group["attempts"][2]):
-        if reading_v2 and step["skill"] == "reading":
-            with get_pool().connection() as db:
-                modules = [
-                    reading.stock(db, "en", key, seed)[1]
-                    for key, seed in (("screening", 11), ("B2", 58), ("C1", 87))
-                ]
-            for stage, module in enumerate(modules, 1):
-                view = reading.assign(client, step["id"], stage).json()["reading"]
-                answers = reading.correct_responses(module)
-                if stage == 3:
-                    answers = dict.fromkeys(answers, {"status": "learner_skipped"})
-                result = reading.submit(client, step["id"], stage, view["delivery_id"], answers)
-                assert result.status_code == 200, result.text
+        if step["skill"] == "reading":
+            result = complete_weighted_reading(client, step["id"], monkeypatch)
+            assert result.status_code == 200, result.text
             assert result.json()["reading"]["result"] is None
             continue
         attempt = "/api/attempts/" + step["id"]
@@ -926,8 +902,7 @@ def test_combined_supported_report_finalizes(writing_site, monkeypatch, reading_
     assert final["completed_at"]
     assert final["result"]["overall"] == "A2" and final["result"]["speaking"] == "unassessed"
     assert final["result"]["skills"]["writing"]["status"] == "supported"
-    if reading_v2:
-        assert final["result"]["skills"]["reading"]["reading"]["level"] == "B2"
+    assert final["result"]["skills"]["reading"]["reading"]["level"] == "C2"
     assert client.get(path).json()["report"]["level"] == "A2"
     assert client.get(diagnostic).json()["revisions"] == final["revisions"]
     roadmap = client.post(profile + "/roadmaps", json={})

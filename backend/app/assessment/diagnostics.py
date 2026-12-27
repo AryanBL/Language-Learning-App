@@ -21,8 +21,8 @@ NOTICE = (
 )
 LIMITATIONS = [
     NOTICE,
-    "Five sampled tasks per skill provide limited coverage. Difficulty and rubrics "
-    "require calibration with representative learners. No course progression is recorded.",
+    "Reading uses two passages with questions across A1 to C2. Writing and listening use five "
+    "tasks each. The samples and cutoffs require calibration with representative learners.",
 ]
 
 
@@ -55,6 +55,27 @@ class Placement(Contract):
     priorities: list[str]
     limitations: list[str]
     fixture: bool
+
+
+def _reading_evidence(db, attempt_id):
+    rows = db.execute(
+        """SELECT item.id AS item_id,unit->>'difficulty' AS task_band,
+                  unit->>'competency' AS criterion,
+                  CASE phase.scores->>item.id WHEN 'answered_correctly' THEN 'meets'
+                       ELSE 'below' END AS verdict
+           FROM reading_phases phase
+           CROSS JOIN LATERAL (VALUES (1,phase.first_module),(2,phase.second_module))
+             AS assigned(position,module_id)
+           JOIN reading_modules m ON m.id=assigned.module_id
+           CROSS JOIN LATERAL jsonb_array_elements(m.public_module->'scoring_units')
+             WITH ORDINALITY AS question(unit,ordinal)
+           CROSS JOIN LATERAL (SELECT assigned.position || '_' || (unit->>'id') AS id) item
+           WHERE phase.attempt_id=%s AND phase.scores->>item.id IN
+             ('answered_correctly','answered_incorrectly')
+           ORDER BY assigned.position,question.ordinal""",
+        (attempt_id,),
+    ).fetchall()
+    return [VerdictSummary.model_validate(row) for row in rows]
 
 
 @traced
@@ -91,7 +112,7 @@ def placement(db, attempts, *, review_available=True) -> Placement:
                 status=reading.status if reading else "incomplete",
                 rubric_version=RUBRIC,
                 diverse_evidence=bool(reading and reading.level),
-                evidence=[],
+                evidence=_reading_evidence(db, attempt["id"]) if reading else [],
                 reading=reading,
                 **(report_view(db, attempt["id"]) if reading else {}),
             )
@@ -147,6 +168,12 @@ def placement(db, attempts, *, review_available=True) -> Placement:
             ).fetchone()
         )
 
+    if "reading" not in skills:
+        skills["reading"] = SkillReport(
+            attempt_id="", level=None, status="incomplete", rubric_version=RUBRIC,
+            diverse_evidence=False, evidence=[],
+        )
+
     def priority(skill):
         entry = skills[skill]
         return BANDS.index(entry.level) if entry.status == "supported" else -1
@@ -161,7 +188,6 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         # Operational or evidence gaps do not establish an area of weakness.
         weaknesses = [s for s in weaknesses
                       if skills[s].status in ("supported", "below_a1")]
-    reading = skills["reading"].reading
     return Placement(
         language=attempts[0]["language"],
         speaking="unassessed",
@@ -174,14 +200,7 @@ def placement(db, attempts, *, review_available=True) -> Placement:
         weaknesses=weaknesses,
         limitations=(
             [NOTICE, "Writing uses adaptive samples. Reading, writing and listening estimates "
-             "require calibration with representative learners."] if writing_v2 else
-            [NOTICE, "Reading uses two passages with questions across A1 to C2. "
-             "Writing and listening use five tasks each. The samples and cutoffs require "
-             "calibration with representative learners."] if reading and reading.weighted else
-            [NOTICE, "Reading uses passage-based modules with follow-up checks when needed. "
-             "Writing and listening use five tasks each. The samples and cutoffs require "
-             "calibration with representative learners."]
-            if skills["reading"].rubric_version == RUBRIC else LIMITATIONS
+             "require calibration with representative learners."] if writing_v2 else LIMITATIONS
         ),
         fixture=fixture,
     )
@@ -236,6 +255,19 @@ def attempt_rubric(skill):
     return LISTENING_RUBRIC if skill == "listening" else "cefr-1"
 
 
+def _create_attempt(db, profile, diagnostic, skill, language, support_language):
+    rubric = attempt_rubric(skill)
+    db.execute(
+        """INSERT INTO assessment_attempts
+           (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
+            diagnostic_id,reading_config)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s,%s)
+           ON CONFLICT (diagnostic_id,skill) DO NOTHING""",
+        (uuid4(), profile, uuid4(), skill, language, support_language, rubric, diagnostic,
+         snapshot_for_start(rubric, language)),
+    )
+
+
 @traced
 def start(db, owner, profile, request_id):
     with db.transaction():
@@ -266,24 +298,7 @@ def start(db, owner, profile, request_id):
                 writing.create(db, profile, uuid4(), p.learning_language, p.support_language,
                                diagnostic)
                 continue
-            rubric = attempt_rubric(skill)
-            db.execute(
-                """INSERT INTO assessment_attempts
-                   (id,profile_id,request_id,skill,language,support_language,rubric_version,state,
-                    diagnostic_id,reading_config)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,'generating',%s,%s)""",
-                (
-                    uuid4(),
-                    profile,
-                    uuid4(),
-                    skill,
-                    p.learning_language,
-                    p.support_language,
-                    rubric,
-                    diagnostic,
-                    snapshot_for_start(rubric, p.learning_language),
-                ),
-            )
+            _create_attempt(db, profile, diagnostic, skill, p.learning_language, p.support_language)
         return diagnostic
 
 
@@ -305,7 +320,8 @@ def list_sessions(db, owner, profile):
 def detail(db, owner, diagnostic):
     with db.transaction():
         session = db.execute(
-            """SELECT d.id,d.created_at,d.completed_at,d.abandoned_at FROM diagnostics d JOIN
+            """SELECT d.id,d.created_at,d.completed_at,d.abandoned_at,d.profile_id,
+               p.learning_language,p.support_language FROM diagnostics d JOIN
                language_profiles p ON p.id=d.profile_id WHERE d.id=%s
                AND p.owner_id=%s AND p.archived_at IS NULL FOR SHARE OF d""",
             (diagnostic, owner),
@@ -313,6 +329,16 @@ def detail(db, owner, diagnostic):
         if not session:
             raise HTTPException(404, "Diagnostic not found")
         attempts = children(db, diagnostic)
+        if (
+            not session["completed_at"]
+            and not session["abandoned_at"]
+            and all(attempt["skill"] != "reading" for attempt in attempts)
+        ):
+            _create_attempt(
+                db, session["profile_id"], diagnostic, "reading",
+                session["learning_language"], session["support_language"],
+            )
+            attempts = children(db, diagnostic)
         reports = db.execute(
             """SELECT revision,policy_version,report,justification,created_at
                FROM diagnostic_reports WHERE diagnostic_id=%s ORDER BY revision DESC""",
@@ -330,13 +356,19 @@ def detail(db, owner, diagnostic):
             if reports
             else placement(db, attempts, review_available=review_available).model_dump()
         )
-        if reports and session["completed_at"] and "reading" in current["skills"]:
+        if (
+            reports and session["completed_at"]
+            and current["skills"].get("reading", {}).get("attempt_id")
+        ):
             # Refresh asynchronous feedback without rewriting a frozen revision.
             reading = current["skills"]["reading"]
             current["skills"] = {**current["skills"], "reading": {
                 **reading, **report_view(db, reading["attempt_id"])
             }}
-        return {**session, "attempts": attempts, "result": current, "revisions": reports}
+        return {
+            **{key: session[key] for key in ("id", "created_at", "completed_at", "abandoned_at")},
+            "attempts": attempts, "result": current, "revisions": reports,
+        }
 
 
 @traced
