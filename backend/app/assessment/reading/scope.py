@@ -9,7 +9,8 @@ from . import draft_contracts_v2 as timed
 from .contracts import EXTRACTIVE, MATCHING, Contract, ReviewDimension, Text
 from .defects import Defect, DraftFailure
 from .draft_contracts import DraftParagraph, Ref
-from .profiles import is_weighted
+from .profiles import is_modern, is_weighted
+from .sentences import annotated_passage
 
 
 class PassageOnly(Contract):
@@ -150,8 +151,10 @@ def packet(details):
     # Judgments require a complete absence/contradiction search. Synthesis must
     # see every paragraph so its two anchors can come from distinct ones, and
     # repair of a reviewer disagreement needs the full text to recheck the key.
+    modern = is_modern(details.get("skill_version"))
     full = (
-        passage["slot"] in scope
+        modern
+        or passage["slot"] in scope
         or any("judgment" in q for q in questions)
         or any(q.get("competency") == "R09" for q in planned)
         or any(q.get("family") == "REFERENCE_IDENTIFICATION" for q in planned)
@@ -184,6 +187,10 @@ def packet(details):
         "previous_content": [],
         "previous_draft": {"passages": [part], "questions": questions},
     }
+    if modern:
+        packet["sentences"] = annotated_passage(
+            {p["ref"]: p["text"] for p in part["paragraphs"]}
+        )
     if any(q["family"] in EXTRACTIVE for q in plan["questions"]):
         fixed_questions = [q for q in prev["questions"] if q["slot"] not in scope]
         fixed_groups = [g for g in passage["groups"] if g["ref"] not in groups]

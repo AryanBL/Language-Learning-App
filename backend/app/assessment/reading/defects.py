@@ -125,6 +125,14 @@ GUIDANCE = {
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
     "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
     "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",
+    "review_coverage": "Return one unit for each requested question, including missing_ids.",
+    "unexpected_review_unit": "Return only the requested question slots.",
+    "duplicate_review_identifier": "Return exactly one unit per requested question.",
+    "conflicting_review_identifier": "Use the object key, or the same identifier in question.",
+    "invalid_review_unit_type": "Return a unit with an answer and evidence or an UNSOLVED reason.",
+    "conflicting_review_metadata": "Return one quality object and one findings array at the root.",
+    "conflicting_review_wrapper": "Return only units, quality and findings at the root.",
+    "conflicting_review_alias": "Use one canonical field for each value.",
     "review_disagreement": "Recheck the answer and grounding for the affected question.",
     "review_ambiguous": "Revise the item so only one answer is defensible.",
     "review_unanswerable": "Make the question answerable from its assigned passage.",
@@ -143,6 +151,12 @@ class Defect:
     observed: str | None = None
     category: FailureCategory | None = None
     severity: Severity | None = None
+    expected_type: str | None = None
+    actual_type: str | None = None
+    missing_ids: tuple[str, ...] = ()
+    expected_count: int | None = None
+    actual_count: int | None = None
+    invalid_reference: str | None = None
 
     def classified(self) -> "Defect":
         category = self.category or categorize(self.stage, self.code)
@@ -150,6 +164,10 @@ class Defect:
 
     def record(self) -> dict[str, Any]:
         item = asdict(self)
+        for field in ("expected_type", "actual_type", "missing_ids", "expected_count",
+                      "actual_count", "invalid_reference"):
+            if item[field] is None or item[field] == ():
+                del item[field]
         item["category"] = (self.category or categorize(self.stage, self.code)).value
         if self.severity is not None:
             item["severity"] = self.severity.value
@@ -189,7 +207,14 @@ DIAGNOSTIC_FIELDS = frozenset({
 })
 
 
-def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
+def json_type(value):
+    return {
+        dict: "object", list: "array", str: "string", bool: "boolean",
+        type(None): "null", int: "number", float: "number",
+    }.get(type(value), "unknown")
+
+
+def schema_defects(schema, error: ValidationError, stage: str, *, with_types=False) -> list[Defect]:
     known: set[str] = set()
 
     def visit(value):
@@ -199,6 +224,8 @@ def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
                     known.update(child)
                 if key in {"literal", "const"} and isinstance(child, str):
                     known.add(child)
+                if with_types and key == "discriminator":
+                    known.update(child.get("mapping", ()))
                 visit(child)
         elif isinstance(value, list):
             for child in value:
@@ -206,13 +233,37 @@ def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
 
     visit(schema.model_json_schema())
     defects = []
-    for entry in error.errors(include_url=False, include_context=False, include_input=False)[
+    for entry in error.errors(include_url=False, include_context=False, include_input=with_types)[
         :MAX_DEFECTS
     ]:
         location = list(entry["loc"])
         if entry["type"] == "extra_forbidden":
             named = location[-1] if location else None
-            location = location if named in DIAGNOSTIC_FIELDS else location[:-1]
+            location = location if named in DIAGNOSTIC_FIELDS or (
+                with_types and named in known
+            ) else location[:-1]
+        expected_type = None
+        actual_type = None
+        issue_type = entry["type"]
+        if with_types:
+            expected_type = {
+                "dict_type": "object", "model_type": "object", "list_type": "array",
+                "string_type": "string", "bool_type": "boolean",
+            }.get(entry["type"])
+            if entry["type"] == "missing" and location and isinstance(location[-1], str):
+                expected_type = {
+                    "units": "object", "quality": "object", "findings": "array",
+                    "question": "string", "answer": "string", "reason": "string",
+                    "evidence": "object", "judgment": "object",
+                }.get(location[-1])
+                if location[0] == "quality" and len(location) == 2:
+                    expected_type = "boolean"
+                actual_type = "missing"
+            elif expected_type:
+                actual_type = json_type(entry.get("input"))
+                if location == ["units"]:
+                    expected_type = "object"
+                    issue_type = "invalid_type"
         defects.append(
             Defect(
                 stage,
@@ -221,7 +272,9 @@ def schema_defects(schema, error: ValidationError, stage: str) -> list[Defect]:
                     part if isinstance(part, int) or part in known else "<field>"
                     for part in location[:12]
                 ),
-                observed=entry["type"],
+                observed=issue_type,
+                expected_type=expected_type,
+                actual_type=actual_type,
             )
         )
     return defects

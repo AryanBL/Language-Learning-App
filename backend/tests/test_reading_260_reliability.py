@@ -385,3 +385,256 @@ def test_frozen_prose_is_immutable_even_for_a_group_scope():
     revised.passages[0].paragraphs[0].text = "A different opening."
     with pytest.raises(bank.DraftFailure, match="refinement_scope"):
         bank._check_frozen_prose(original, revised)
+
+
+def _review_case():
+    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    data = {"public": bank._review_projection(assembly, ctx.skill_version)}
+    return ctx, assembly, data, blind_draft(scope.Generation230.model_validate(raw))
+
+
+def _key_review(raw, *, embed=False):
+    keys = {}
+    for unit in raw["units"]:
+        row = dict(unit)
+        slot = row["question"] if embed else row.pop("question")
+        keys[slot] = row
+    return {**raw, "units": keys}
+
+
+@pytest.mark.parametrize("shape", ["list", "keyed", "embedded", "wrapped", "relocated", "split"])
+def test_review_normalization_preserves_complete_reviews(shape):
+    _, _, data, raw = _review_case()
+    canonical = bank.reviewed.Review.model_validate(raw)
+    if shape in {"keyed", "embedded", "relocated", "split"}:
+        raw = _key_review(raw, embed=shape == "embedded")
+    if shape == "wrapped":
+        raw = {"review": raw}
+    if shape == "relocated":
+        raw["units"]["quality"] = raw.pop("quality")
+        raw["units"]["findings"] = raw["findings"]
+    if shape == "split":
+        raw["q-a-3"] = raw["units"].pop("q-a-3")
+    snapshot = deepcopy(raw)
+    records = []
+    normalized = bank._normalize_review(raw, data, records)
+    assert raw == snapshot
+    assert bank._normalize_review(normalized, data, []) == normalized
+    records.clear()
+    assert bank._validate_review_response(raw, data, records) == canonical
+    assert all(record["validation_passed"] for record in records)
+    assert bool(records) == (shape != "list")
+
+
+@pytest.mark.parametrize(
+    ("damage", "code", "path"),
+    [
+        ("identifier", "conflicting_review_identifier", ("units", "q-a-1", "question")),
+        ("missing", "review_coverage", ("units",)),
+        ("unexpected", "unexpected_review_unit", ("units", "<unexpected>")),
+        ("duplicate", "duplicate_review_identifier", ("units", 10, "question")),
+        ("string", "invalid_review_unit_type", ("units", "q-a-1")),
+        ("wrapper", "conflicting_review_wrapper", ("review",)),
+        ("quality", "conflicting_review_metadata", ("quality",)),
+        ("findings", "conflicting_review_metadata", ("findings",)),
+        ("alias", "conflicting_review_alias", ("findings", 0, "affected")),
+        ("no_answer", "schema_validation", ("units", 0, "SHORT_ANSWER", "answer")),
+        ("no_evidence", "schema_validation", ("units", 0, "SHORT_ANSWER", "evidence")),
+        ("no_flag", "schema_validation", ("quality", "cefr_plausible")),
+        ("no_findings", "schema_validation", ("findings",)),
+        ("wrong_family", "allocation", ("units", 0, "family")),
+    ],
+)
+def test_incomplete_or_conflicting_reviews_remain_blocking(damage, code, path):
+    _, _, data, raw = _review_case()
+    unit = raw["units"][0]
+    if damage in {"identifier", "missing", "unexpected", "string", "quality", "findings"}:
+        raw = _key_review(raw, embed=True)
+    if damage == "identifier":
+        raw["units"]["q-a-1"]["question"] = "q-a-2"
+    elif damage == "missing":
+        del raw["units"]["q-a-1"]
+    elif damage == "unexpected":
+        raw["units"]["q-a-11"] = unit
+    elif damage == "duplicate":
+        raw["units"].append(unit)
+    elif damage == "string":
+        raw["units"]["q-a-1"] = "King Street"
+    elif damage == "wrapper":
+        raw = {"review": raw, "quality": raw["quality"]}
+    elif damage == "quality":
+        raw["units"]["quality"] = raw["quality"] | {"cefr_plausible": False}
+    elif damage == "findings":
+        raw["units"]["findings"] = [{}]
+    elif damage == "alias":
+        raw["findings"] = [{"affected_ids": ["q-a-2"], "affected": ["q-a-1"]}]
+    elif damage == "no_answer":
+        del unit["answer"]
+    elif damage == "no_evidence":
+        del unit["evidence"]
+    elif damage == "no_flag":
+        del raw["quality"]["cefr_plausible"]
+    elif damage == "no_findings":
+        del raw["findings"]
+    elif damage == "wrong_family":
+        unit["family"] = "SENTENCE_COMPLETION"
+    with pytest.raises(bank.DraftFailure, match=code) as exc:
+        bank._validate_review_response(raw, data, [])
+    defect = exc.value.defects[0]
+    assert defect.path == path
+    if damage == "missing":
+        assert (defect.expected_count, defect.actual_count, defect.missing_ids) == (
+            10, 9, ("q-a-1",),
+        )
+    if damage == "string":
+        assert (defect.expected_type, defect.actual_type) == ("object", "string")
+    if damage.startswith("no_"):
+        assert defect.actual_type == "missing"
+
+
+def test_review_aliases_reordering_and_evidence_independence():
+    ctx, assembly, data, raw = _review_case()
+    raw["findings"] = [{
+        "dimension": "clarity", "severity": "Minor", "reason": "The wording could be clearer.",
+        "affected": ["q-a-1"], "affected_ids": ["q-a-1"], "evidence_ids": ["a1"],
+    }]
+    raw["units"].reverse()
+    draft = bank._validate_review_response(raw, data, [])
+    assert [unit.question for unit in draft.units] == list(bank._review_scope(data))
+    assert draft.findings[0].affected == ["q-a-1"]
+    assert draft.findings[0].evidence == ["a1"]
+
+    unit = next(unit for unit in raw["units"] if unit["family"] == "REFERENCE_IDENTIFICATION")
+    unit["evidence"]["sentence_ids"] = ["z9"]
+    draft = bank._validate_review_response(raw, data, [])
+    with pytest.raises(bank.DraftFailure, match="invalid_reference") as exc:
+        bank._assemble_review(draft, assembly, ctx.skill_version, {})
+    assert exc.value.defects[0].invalid_reference == "z9"
+    assert exc.value.defects[0].entity == unit["question"]
+
+
+@pytest.mark.parametrize(
+    "mode", ["strict_json_schema", "json_schema", "json_object", "prompt_json", "function"],
+)
+@pytest.mark.parametrize("scoped", [False, True])
+def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode, scoped):
+    ctx, assembly, data, raw = _review_case()
+    scope_ids = {"q-a-1", "q-a-2"}
+    if scoped:
+        data["solve_scope"] = sorted(scope_ids)
+        raw["units"] = [unit for unit in raw["units"] if unit["question"] in scope_ids]
+    raw["units"][0] = {
+        "question": raw["units"][0]["question"], "family": "UNSOLVED", "reason": "ambiguous",
+    }
+    value = _key_review(raw)
+    data["defects"] = [
+        bank.Defect("draft_schema", "schema_validation", path=("findings",),
+                    expected_type="array", actual_type="missing").record()
+    ]
+
+    async def exchange(config, body, metadata, max_bytes, deadline):
+        packet = json.loads(body["messages"][-1]["content"])
+        assert packet["public"] == bank._review_projection(assembly, ctx.skill_version)
+        assert len(packet["public"]["passages"][0]["paragraphs"]) == 8
+        assert len(packet["public"]["passages"][0]["sentences"]) == 8
+        assert len(packet["public"]["questions"]) == 10
+        assert packet["defects"] == json.loads(json.dumps(data["defects"]))
+        forbidden = {"private_answers", "answer", "evidence", "justification", "ground_truth"}
+        assert all(not forbidden & row.keys() for row in packet["public"]["questions"])
+        prompt = body["messages"][0]["content"]
+        assert "Always return findings" in prompt
+        assert "units is an object keyed" in prompt
+        if mode in {"strict_json_schema", "json_schema"}:
+            schema = body["response_format"]["json_schema"]["schema"]
+        elif mode == "function":
+            schema = body["tools"][0]["function"]["parameters"]
+        else:
+            assert body.get("response_format") == (
+                {"type": "json_object"} if mode == "json_object" else None
+            )
+            schema = json.loads(prompt.rsplit("\n", 1)[-1])
+        assert set(schema["required"]) == {"units", "quality", "findings"}
+        units = schema["properties"]["units"]
+        assert set(units["required"]) == set(bank._review_scope(data))
+        branches = units["properties"]["q-a-1"]["anyOf"]
+        assert branches[0]["required"] == ["family", "answer", "evidence"]
+        assert branches[1]["required"] == ["family", "reason"]
+        quality = schema["$defs"]["ReviewQuality"]
+        assert set(quality["required"]) == set(raw["quality"])
+        assert len(quality["required"]) == 8
+        targets = schema["$defs"]["Finding"]["properties"]["affected"]["items"]["enum"]
+        assert set(targets) == {q["slot"] for q in packet["public"]["questions"]} | {"passage-a"}
+        if mode in {"json_schema", "json_object", "prompt_json"}:
+            assert "scope" not in schema["$defs"]["Finding"]["required"]
+        metadata.update(request_attempted=True, http_attempts=1, http_status=200)
+        if mode == "function":
+            response = json.loads(_reply("", reason="tool_calls"))
+            response["choices"][0]["message"]["tool_calls"] = [{
+                "type": "function",
+                "function": {"name": "Review", "arguments": json.dumps(value)},
+            }]
+            return 200, json.dumps(response).encode()
+        return 200, _reply(json.dumps(value))
+
+    content = _content(exchange=exchange)
+    content.settings = content.settings.model_copy(update={
+        "reading_review_provider": "openrouter",
+        "reading_review_model": "nvidia/nemotron-3.5-super-vl:free",
+        "reading_review_output_mode": mode,
+    })
+    decoded, _, _ = content.complete(bank.reviewed.Review, "review", bank._config(ctx) | data, "")
+    draft = bank._validate_review_response(decoded, data, [])
+    assert draft.units[0].family == "UNSOLVED"
+
+
+def test_review_duplicate_json_member_is_distinct_from_canonical_rejection():
+    ctx, _, data, _ = _review_case()
+
+    async def exchange(config, body, metadata, max_bytes, deadline):
+        return 200, _reply('{"units":{"q-a-1":{},"q-a-1":{}}}')
+
+    content = _content(exchange=exchange)
+    content.settings = content.settings.model_copy(update={
+        "reading_review_provider": "openrouter",
+        "reading_review_model": "nvidia/nemotron-3.5-super-vl:free",
+        "reading_review_output_mode": "json_object",
+    })
+    with pytest.raises(ProviderError, match="duplicate_json_member"):
+        content.complete(bank.reviewed.Review, "review", bank._config(ctx) | data, "")
+
+
+def test_review_does_not_invent_missing_reference_evidence():
+    ctx, assembly, data, raw = _review_case()
+    unit = next(unit for unit in raw["units"] if unit["family"] == "REFERENCE_IDENTIFICATION")
+    options = next(
+        q["options"] for q in data["public"]["questions"] if q["slot"] == unit["question"]
+    )
+    selected = next(o["text"] for o in options if o["ref"] == unit["answer"])
+    unit["evidence"]["anchors"] = [
+        anchor for anchor in unit["evidence"]["anchors"] if anchor["text"] == selected
+    ]
+    assert len(unit["evidence"]["anchors"]) == 1
+    draft = bank._validate_review_response(raw, data, [])
+    with pytest.raises(bank.DraftFailure, match="reference_target"):
+        bank._assemble_review(draft, assembly, ctx.skill_version, {})
+
+
+def test_review_not_given_wrapper_preserves_every_explicit_search_reference():
+    _, _, data, raw = _review_case()
+    item = data["public"]["questions"][0]
+    item["family"] = "TRUE_FALSE_NOT_GIVEN"
+    searched = [para["ref"] for para in data["public"]["passages"][0]["paragraphs"]]
+    evidence = {
+        "searched": searched, "support_absent": "No affirmative statement.",
+        "contradiction_absent": "No opposing claim.", "nearby": [],
+    }
+    raw["units"][0] = {
+        "question": item["slot"], "family": item["family"],
+        "judgment": {
+            "answer": "NOT_GIVEN",
+            "evidence": {"answer": "NOT_GIVEN", "evidence": evidence},
+        },
+    }
+    draft = bank._validate_review_response(raw, data, [])
+    assert draft.units[0].judgment.evidence.model_dump() == evidence | {"kind": "not_given"}

@@ -95,14 +95,14 @@ def _error_code(status, error):
     return "provider_error"
 
 
-def _decode(raw, *, unique_keys=False):
+def _decode(raw, *, unique_keys=False, duplicate_code="invalid_json"):
     def invalid_constant(_):
         raise ValueError("Non-JSON constant")
 
     def unique_object(pairs):
         result = dict(pairs)
         if len(result) != len(pairs):
-            raise ValueError("Duplicate JSON object key")
+            raise ProviderError(duplicate_code)
         return result
 
     try:
@@ -377,7 +377,13 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             and isinstance(item.get("url_citation"), dict)
             and isinstance(item["url_citation"].get("url"), str)
         ]
-    value = _decode(content, unique_keys=reading_metadata)
+    value = _decode(
+        content, unique_keys=reading_metadata,
+        duplicate_code=(
+            "duplicate_json_member" if reading_metadata and metadata.get("operation") == "review"
+            else "invalid_json"
+        ),
+    )
     if reading_metadata:
         metadata["response_json_decoded"] = True
     if not isinstance(value, dict):
@@ -396,6 +402,7 @@ def complete(
     *,
     strict_schema=None,
     adapt_schema=None,
+    adapt_wire_schema=False,
     max_bytes=MAX_RESPONSE_BYTES,
     reading_metadata=False,
     exchange=None,
@@ -423,12 +430,16 @@ def complete(
         )
         prompt_modes = ("json_object", "prompt_json")
         if (
-            needs_strict or (reading_metadata and config.output_mode in prompt_modes)
+            adapt_wire_schema or needs_strict or (
+                reading_metadata and config.output_mode in prompt_modes
+            )
         ) and adapt_schema is not None and strict_schema is None:
             strict_schema = adapt_schema(full_schema)
         prompt_schema = (
             strict_schema
-            if reading_metadata and config.output_mode in prompt_modes and strict_schema
+            if strict_schema and (
+                adapt_wire_schema or reading_metadata and config.output_mode in prompt_modes
+            )
             else full_schema
         )
         body = ADAPTERS[config.adapter].body(

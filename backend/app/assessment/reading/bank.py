@@ -49,6 +49,7 @@ from app.assessment.reading.defects import (
     DraftFailure,
     FailureCategory,
     Severity,
+    json_type,
     schema_defects,
 )
 from app.assessment.reading.draft_contracts import (
@@ -159,7 +160,10 @@ def _operation_charge(call):
 
 
 def _provider_failure(exc):
-    stage = "json_decoding" if exc.code == "invalid_json" else "provider_transport"
+    stage = (
+        "json_decoding" if exc.code in {"invalid_json", "duplicate_json_member"}
+        else "provider_transport"
+    )
     return DraftFailure(Defect(stage, exc.code))
 
 
@@ -268,6 +272,7 @@ def _slot_schema(
     word_pattern=True,
     flat_bank=False,
     sentence_evidence=False,
+    bind_review_keys=False,
 ):
     """Require one object per allocated slot, including an independent UNSOLVED path."""
     schema = deepcopy(schema)
@@ -322,7 +327,11 @@ def _slot_schema(
     def branch(family, slot):
         item = deepcopy(definitions[mapping[family].split("/")[-1]])
         props = item["properties"]
-        props["question" if review else "slot"] = {"type": "string", "enum": [slot]}
+        if bind_review_keys:
+            del props["question"]
+            item["required"].remove("question")
+        else:
+            props["question" if review else "slot"] = {"type": "string", "enum": [slot]}
         props["family"] = {"type": "string", "enum": [family]}
         return item
 
@@ -1255,6 +1264,213 @@ def _repair_option_extras(options):
             option.pop("definition")
 
 
+def _review_scope(data):
+    questions = data["public"]["questions"]
+    scope = set(data["solve_scope"]) if "solve_scope" in data else None
+    return {q["slot"]: q for q in questions if scope is None or q["slot"] in scope}
+
+
+def _normalize_review(raw, data, records):
+    """Normalize documented v2.6.0 representations using only public context."""
+    if not isinstance(raw, dict):
+        return raw
+    raw = deepcopy(raw)
+    expected = _review_scope(data)
+    public = data["public"]
+
+    def action(name, path, original, canonical, entity=None, *, rejected=False):
+        records.append({
+            "action": name, "path": path, "entity": entity,
+            "original": original, "canonical": canonical,
+            "validation_passed": False, "rejected": rejected,
+        })
+
+    def conflict(code, path, entity=None, observed=None):
+        action(code, path, "conflicting values", None, entity, rejected=True)
+        raise DraftFailure(Defect("draft_schema", code, entity, path=path, observed=observed))
+
+    def move(source, target, old, new, action_name, path, entity=None):
+        if old not in source:
+            return
+        if new in target and json.dumps(target[new], sort_keys=True) != json.dumps(
+            source[old], sort_keys=True,
+        ):
+            conflict(
+                "conflicting_review_metadata" if new in {"quality", "findings"}
+                else "conflicting_review_alias",
+                (*path, new), entity,
+            )
+        target[new] = source.pop(old)
+        action(action_name, (*path, new), old, new, entity)
+
+    if "review" in raw and isinstance(raw["review"], dict):
+        if len(raw) != 1:
+            conflict("conflicting_review_wrapper", ("review",))
+        raw = raw["review"]
+        action("unwrap_review", ("review",), "wrapped object", "root object")
+
+    units = raw.get("units")
+    if isinstance(units, dict):
+        for field in ("quality", "findings"):
+            move(units, raw, field, field, "relocate_review_metadata", ())
+        # One recorded response closed the units object early. Only explicit,
+        # allocated slot keys can be continued at the root.
+        for slot in expected:
+            if slot in raw:
+                if slot in units:
+                    conflict("duplicate_review_identifier", ("units", slot), slot)
+                move(raw, units, slot, slot, "relocate_review_unit", ("units",), slot)
+        bound = []
+        for slot, item in units.items():
+            path = ("units", slot if slot in expected else "<unexpected>")
+            if slot not in expected:
+                raise DraftFailure(Defect(
+                    "draft_schema", "unexpected_review_unit", path=path,
+                    missing_ids=tuple(q for q in expected if q not in units),
+                ))
+            if not isinstance(item, dict):
+                raise DraftFailure(Defect(
+                    "draft_schema", "invalid_review_unit_type", slot, path=path,
+                    expected_type="object", actual_type=json_type(item),
+                ))
+            if "question" in item and item["question"] != slot:
+                embedded = item["question"]
+                conflict(
+                    "conflicting_review_identifier", (*path, "question"), slot,
+                    observed=embedded if isinstance(embedded, str) and embedded in expected
+                    else json_type(embedded) if not isinstance(embedded, str) else "<unexpected>",
+                )
+            if "question" not in item:
+                item["question"] = slot
+                action("bind_review_identifier", (*path, "question"), "object key", slot, slot)
+            bound.append(item)
+        units = raw["units"] = bound
+        action("unpack_review_units", ("units",), "keyed object", "list")
+
+    if not isinstance(units, list):
+        return raw
+    for index, unit in enumerate(units):
+        if not isinstance(unit, dict) or not isinstance(unit.get("question"), str):
+            continue
+        slot = unit["question"]
+        item = expected.get(slot)
+        if item is None:
+            continue
+        for field in ("prompt", "expression"):
+            if field in unit and field in item and unit[field] == item[field]:
+                unit.pop(field)
+                action("remove_public_echo", ("units", index, field), field, None, slot)
+        path = ("units", index)
+        judgment = unit.get("judgment")
+        container = judgment if isinstance(judgment, dict) else unit
+        evidence_path = (*path, "judgment") if container is judgment else path
+        evidence = container.get("evidence")
+        before = deepcopy(evidence)
+        if (
+            container.get("answer") == "NOT_GIVEN"
+            and isinstance(evidence, dict) and evidence.keys() == {"answer", "evidence"}
+            and evidence["answer"] == "NOT_GIVEN" and isinstance(evidence["evidence"], dict)
+        ):
+            evidence = container["evidence"] = evidence["evidence"]
+        if isinstance(evidence, dict):
+            if "kind" not in evidence:
+                if evidence.keys() & {"anchors", "sentence_ids"} or {
+                    "paragraph", "text",
+                } <= evidence.keys():
+                    evidence["kind"] = "text"
+                elif "searched" in evidence:
+                    evidence["kind"] = "not_given"
+            if (
+                evidence.get("kind") == "text"
+                and set(evidence) <= {"kind", "paragraph", "text", "sentence_ids"}
+                and {"paragraph", "text"} <= evidence.keys()
+            ):
+                evidence["anchors"] = [
+                    {"paragraph": evidence.pop("paragraph"), "text": evidence.pop("text")}
+                ]
+            if container is unit and evidence.get("kind") == "text":
+                move(unit, evidence, "sentence_ids", "sentence_ids", "relocate_review_citations",
+                     (*evidence_path, "evidence"), slot)
+        if evidence != before:
+            action("normalize_review_evidence", (*evidence_path, "evidence"),
+                   "alternate citation object", "citation object", slot)
+        if item["family"] == unit.get("family") and (options := _review_options(public, item)):
+            original = unit.get("answer")
+            _repair_choice_answer(unit, options)
+            if unit.get("answer") != original:
+                action("bind_public_option", (*path, "answer"), "option text", "option ref", slot)
+
+    findings = raw.get("findings")
+    if isinstance(findings, list):
+        for index, finding in enumerate(findings):
+            if not isinstance(finding, dict):
+                continue
+            path = ("findings", index)
+            for field in ("affected", "evidence"):
+                move(finding, finding, field + "_ids", field, "canonicalize_review_alias", path)
+            severity = finding.get("severity")
+            if isinstance(severity, str) and severity != severity.strip().lower():
+                finding["severity"] = severity.strip().lower()
+                action(
+                    "canonicalize_review_severity", (*path, "severity"),
+                    "severity label", "lowercase label",
+                )
+
+    ids = [unit.get("question") if isinstance(unit, dict) else None for unit in units]
+    if (
+        ids != list(expected) and len(ids) == len(expected)
+        and all(isinstance(slot, str) for slot in ids) and set(ids) == expected.keys()
+    ):
+        by_slot = dict(zip(ids, units, strict=True))
+        raw["units"] = [by_slot[slot] for slot in expected]
+        action("order_review_units", ("units",), "reviewer order", "allocation order")
+    return raw
+
+
+def _validate_review_response(raw, data, records, *, audit=None):
+    normalized = _normalize_review(raw, data, records)
+    expected = _review_scope(data)
+    try:
+        draft = _validate_response(
+            reviewed.Review, normalized, records=records, review_feedback=True,
+        )
+    except DraftFailure as exc:
+        defects = []
+        for defect in exc.defects:
+            if len(defect.path) > 1 and defect.path[0] == "units" and isinstance(
+                defect.path[1], int
+            ):
+                unit = normalized["units"][defect.path[1]]
+                slot = unit.get("question") if isinstance(unit, dict) else None
+                if isinstance(slot, str) and slot in expected:
+                    defect = replace(defect, entity=slot)
+            defects.append(defect)
+        raise DraftFailure(*defects) from None
+    if audit is not None:
+        audit["schema_valid"] = True
+    seen = set()
+    for index, unit in enumerate(draft.units):
+        slot = unit.question
+        path = ("units", index, "question")
+        if slot not in expected:
+            raise DraftFailure(Defect("draft_schema", "unexpected_review_unit", path=path))
+        if slot in seen:
+            raise DraftFailure(Defect(
+                "draft_schema", "duplicate_review_identifier", slot, path=path,
+            ))
+        seen.add(slot)
+        if unit.family not in {expected[slot]["family"], "UNSOLVED"}:
+            raise DraftFailure(Defect(
+                "draft_schema", "allocation", slot, path=("units", index, "family"),
+            ))
+    if missing := tuple(slot for slot in expected if slot not in seen):
+        raise DraftFailure(Defect(
+            "draft_schema", "review_coverage", path=("units",), missing_ids=missing,
+            expected_count=len(expected), actual_count=len(seen),
+        ))
+    return draft
+
+
 def _repair_draft(raw, public=None, *, records=None):
     """Recover the content defects guidance cannot prevent.
 
@@ -1481,7 +1697,7 @@ def _repair_punctuation_set(value: str) -> str:
     return "" if value.strip().casefold() in {"none", "none."} else value
 
 
-def _strict_schema(schema, *, keep_constraints=False):
+def _strict_schema(schema, *, keep_constraints=False, require_all=True):
     """Adapt Pydantic's discriminated unions to the strict transport subset.
 
     With ``keep_constraints`` the value keywords survive outside union members:
@@ -1524,7 +1740,7 @@ def _strict_schema(schema, *, keep_constraints=False):
             result["properties"] = {
                 field: adapt(child, strip) for field, child in value["properties"].items()
             }
-            if value.get("type") == "object":
+            if require_all and value.get("type") == "object":
                 result["required"] = list(result["properties"])
         if "$defs" in value:
             result["$defs"] = {
@@ -2312,10 +2528,32 @@ class ConfiguredContent:
                 or (flexible and config.adapter in ("custom", "deepseek"))
             )
             keyed_route = keyed
-            keyed = keyed and segment != "length_repair"
+            modern_review = operation == "review" and schema is reviewed.Review
+            keyed = modern_review or keyed and segment != "length_repair"
             review = operation == "review"
-            questions = []
-            if review and phased and profile.severity_findings:
+            questions = list(_review_scope(data).values()) if modern_review else []
+            if modern_review:
+                system += (
+                    "\nReturn one object with exactly three fields: units, quality, and findings. "
+                    "units is an object keyed by the exact requested slots. Each key identifies "
+                    "one unit. Omit the question field inside that unit. Use the assigned family "
+                    "or the UNSOLVED family and a reason. Return all eight boolean quality flags. "
+                    "Always return findings. Use an empty array only when your independent "
+                    "evaluation identifies no findings. Keep quality and findings beside units. "
+                    "Do not wrap the response. "
+                    "For choice and matching answers use exact option or paragraph refs. "
+                    "For verdicts use the judgment object with its answer and evidence. "
+                    "For text evidence cite stable sentence_ids or exact paragraph/text anchors. "
+                    "For reference identification, cite both the expression and the selected "
+                    "antecedent. For synthesis cite two different paragraphs. "
+                    f"Requested slots: {', '.join(q['slot'] for q in questions)}."
+                )
+                if data.get("defects"):
+                    system += (
+                        "\nUse the structural defects in the input to return a complete review. "
+                        "Solve independently again from the public passage and questions."
+                    )
+            if review and not modern_review and phased and profile.severity_findings:
                 system += (
                     "\nReturn units, quality and findings. Every finding must include "
                     "severity (critical, major or minor), a nonempty affected list of exact "
@@ -2355,7 +2593,7 @@ class ConfiguredContent:
                     )
                     if keyed:
                         system += " Key passages by passage slot."
-            if keyed and not passage_only:
+            if keyed and not passage_only and not modern_review:
                 questions = (
                     data["public"]["questions"]
                     if review
@@ -2737,6 +2975,7 @@ class ConfiguredContent:
                         and profile.per_paragraph_word_limits,
                         flat_bank=flat_bank,
                         sentence_evidence=profile.require_sentence_ids,
+                        bind_review_keys=modern_review,
                     )
                     if operation == "refine":
                         full = _patch_schema(full, data["repair_scope"])
@@ -2765,11 +3004,13 @@ class ConfiguredContent:
                         affected["items"] = {
                             "type": "string",
                             "enum": [
-                                *(q["slot"] for q in questions),
+                                *(q["slot"] for q in data["public"]["questions"]),
                                 *(p["slot"] for p in data["public"]["passages"]),
                             ],
                         }
-                    if data.get("draft_version") == "2.0.0" and operation in ("review", "refine"):
+                    if not modern_review and data.get("draft_version") == "2.0.0" and (
+                        operation in ("review", "refine")
+                    ):
                         _ground_retry(full, data)
                 if segment == "length_repair":
                     refs = [row["ref"] for row in data["passage_repair"]["paragraphs"]]
@@ -2777,7 +3018,14 @@ class ConfiguredContent:
                     full["properties"]["replacements"].update(
                         minItems=len(refs), maxItems=len(refs),
                     )
-                return _strict_schema(full, keep_constraints=keyed or segment == "length_repair")
+                return _strict_schema(
+                    full, keep_constraints=keyed or segment == "length_repair",
+                    require_all=(
+                        not modern_review or transport_config.output_mode == "strict_json_schema"
+                        or transport_config.output_mode == "function"
+                        and transport_config.capability.function_strict
+                    ),
+                )
 
             paced = self.db is not None and self.deadline is not None
             spacing = self.settings.reading_free_spacing_seconds if keyed_route else 0
@@ -2842,7 +3090,8 @@ class ConfiguredContent:
                         try:
                             raw, model, usage = transport.complete(
                                 schema, operation, packet, system, transport_config, wire,
-                                adapt_schema=adapt, reading_metadata=True,
+                                adapt_schema=adapt, adapt_wire_schema=modern_review,
+                                reading_metadata=True,
                                 exchange=self.exchange,
                             )
                             if mandatory_disable and (
@@ -2936,7 +3185,7 @@ class ConfiguredContent:
                     raw = _unpack_generation_slots(
                         raw, data["slots"], passage_only=passage_only, records=normalizations,
                     )
-                elif not passage_only:
+                elif not passage_only and not modern_review:
                     unpacked = _unpack_slots(
                         raw, field, questions, "question"
                     )
@@ -3170,14 +3419,16 @@ def _review_projection(assembly, skill_version):
     return projection
 
 
-def _validate_response(schema, normalized, *, records=()):
+def _validate_response(schema, normalized, *, records=(), review_feedback=False):
     for item in records:
         if isinstance(item, dict):
             item["validation_passed"] = False
     try:
         output = schema.model_validate(normalized)
     except ValidationError as exc:
-        raise DraftFailure(*schema_defects(schema, exc, "draft_schema")) from None
+        raise DraftFailure(
+            *schema_defects(schema, exc, "draft_schema", with_types=review_feedback)
+        ) from None
     if re.search(r"\\u00(?:0[0-8bef]|1[0-9a-f])", output.model_dump_json()):
         raise DraftFailure(Defect("draft_schema", "invalid_control_character"))
     for item in records:
@@ -3562,8 +3813,11 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
                 records.extend(content.metadata.get("normalizations", ()))
             if previous is not None:
                 raw = _merge_patch(raw, previous, scope, records=records)
-            normalized = _repair_draft(deepcopy(raw), data.get("public"), records=records)
-            output = _validate_response(schema, normalized, records=records)
+            if schema is reviewed.Review:
+                output = _validate_review_response(raw, data, records, audit=call)
+            else:
+                normalized = _repair_draft(deepcopy(raw), data.get("public"), records=records)
+                output = _validate_response(schema, normalized, records=records)
             call["schema_valid"] = True
             llm_log.event("validated", payload=output.model_dump())
             return output
@@ -3632,6 +3886,7 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
                     provenance["evidence_provenance"] = dict(evidence_provenance)
                     validate_review(candidate, review, warnings=review_warnings)
                 except DraftFailure as exc:
+                    defects = exc
                     defect = exc.defects[0]
                 except ReadingError as exc:
                     # A solved review may still violate the evidence contract. Retry
@@ -3651,15 +3906,17 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
                     category == FailureCategory.CONTRACT
                     or defect.code in reliability.OPERATION_RETRIES
                 )
+                next_feedback = [item.record() for item in defects.defects]
                 if (
                     retry_response
+                    and next_feedback != data.get("defects")
                     and review_attempt + 1 < profile.max_review_attempts
                     and room(1)
                 ):
                     provenance.setdefault("recovery_events", []).append({
                         **defect.record(), "operation": "review", "terminal": False,
                     })
-                    data["defects"] = [defect.record()]
+                    data["defects"] = next_feedback
                     continue
                 if meta["attempts"] >= max_attempts or not budget_room(1):
                     return fail("recovery_exhausted", category, defect.code)
@@ -4126,15 +4383,17 @@ def generate(
                         and not data.get("frozen_passages")
                     ):
                         call.update(_passage_metrics(raw["passages"]))
-                    normalized = _repair_draft(
-                        deepcopy(raw), data.get("public"), records=call["normalizations"],
-                    )
-                    if normalized != raw:
-                        call["normalizations"].append("repair_draft")
+                    records = call["normalizations"]
                     try:
-                        output = _validate_response(
-                            schema, normalized, records=call["normalizations"],
-                        )
+                        if schema is reviewed.Review:
+                            output = _validate_review_response(raw, data, records, audit=call)
+                        else:
+                            normalized = _repair_draft(
+                                deepcopy(raw), data.get("public"), records=records,
+                            )
+                            if normalized != raw:
+                                records.append("repair_draft")
+                            output = _validate_response(schema, normalized, records=records)
                     except DraftFailure as exc:
                         if str(exc) == "schema_validation":
                             call["schema_errors"] = [
@@ -4172,7 +4431,7 @@ def generate(
                 except ProviderError as exc:
                     call.update(exc.metadata, outcome=exc.code)
                     stage = "provider_transport"
-                    if exc.code == "invalid_json":
+                    if exc.code in {"invalid_json", "duplicate_json_member"}:
                         stage = "json_decoding"
                     elif isinstance(content, ConfiguredContent) and content.metadata.get(
                         "response_json_decoded"
@@ -4186,7 +4445,7 @@ def generate(
                         or exc.code in reliability.OPERATION_RETRIES
                         # A valid JSON route can still occasionally emit malformed text.
                         # Retry that once before discarding a whole candidate chain.
-                        or (exc.code == "invalid_json" and retry == 0)
+                        or (exc.code in {"invalid_json", "duplicate_json_member"} and retry == 0)
                     )
                     if (
                         retryable
@@ -4467,8 +4726,10 @@ def generate(
                         "canonical_schema",
                         "review_assembly",
                     }
+                    next_feedback = [defect.record() for defect in exc.defects]
                     if (
                         review_attempt + 1 < review_limit
+                        and next_feedback != review_data.get("defects")
                         and room(1)
                         and str(exc) not in PERMANENT_ERRORS | TRANSIENT_ERRORS
                         and str(exc) not in {"circuit_open", "module_deadline"}
@@ -4478,7 +4739,7 @@ def generate(
                         record_failure(exc, terminal=False)
                         review_data = {
                             **review_data,
-                            "defects": [defect.record() for defect in exc.defects],
+                            "defects": next_feedback,
                         }
                         continue
                     reviewer_response_failed = True

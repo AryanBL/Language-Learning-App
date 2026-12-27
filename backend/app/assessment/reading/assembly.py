@@ -1,7 +1,7 @@
 """Resolve a typed reading draft without changing its educational decisions."""
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 from typing import Any
 
@@ -415,7 +415,34 @@ def _citation_parts(excerpt, passage):
     return result
 
 
-def _evidence(draft: TextEvidence | AbsenceEvidence, passage, namespace, label, *, expression=None):
+def _evidence(
+    draft: TextEvidence | AbsenceEvidence, passage, namespace, label, *, expression=None,
+    review_path=None,
+):
+    if review_path is not None:
+        if isinstance(draft, AbsenceEvidence):
+            references = [
+                (ref, passage.paragraphs, ("searched", index))
+                for index, ref in enumerate(draft.searched)
+            ] + [
+                (excerpt.paragraph, passage.paragraphs, ("nearby", index, "paragraph"))
+                for index, excerpt in enumerate(draft.nearby)
+            ]
+        else:
+            references = [
+                (ref, passage.sentences, ("sentence_ids", index))
+                for index, ref in enumerate(draft.sentence_ids)
+            ] + [
+                (anchor.paragraph, passage.paragraphs, ("anchors", index, "paragraph"))
+                for index, anchor in enumerate(draft.anchors)
+            ]
+        for ref, available, path in references:
+            if ref not in available:
+                safe_ref = ref if re.fullmatch(r"[a-z][0-9]{0,3}", ref) else "<invalid>"
+                raise DraftFailure(Defect(
+                    "review_response_evidence", "invalid_reference", path=(*review_path, *path),
+                    invalid_reference=safe_ref,
+                ))
     if isinstance(draft, AbsenceEvidence):
         return {
             "anchors": [
@@ -861,11 +888,6 @@ def assemble_review(
                 limit = question.public["response"].get("max_words")
                 if limit and not 0 < word_count(answer) <= limit:
                     raise failure("review_word_limit", stage="review_response_evidence")
-                key = next(
-                    row
-                    for row in assembly.candidate.private_answers
-                    if row.unit_id == question.public["id"]
-                )
                 # Citations in the advisory review are formatting evidence, not
                 # the candidate's frozen key. A free reviewer may paraphrase,
                 # mix paragraph letters or cite only one paragraph for R09.
@@ -885,11 +907,13 @@ def assemble_review(
                     "duplicate_span",
                 }
                 try:
-                    evidence_draft = (
-                        item.judgment.evidence
-                        if isinstance(item, ReviewedTFNG | timed.ReviewedClaim)
-                        else item.evidence
-                    )
+                    evidence_path: tuple[str, ...]
+                    if isinstance(item, ReviewedTFNG | timed.ReviewedClaim):
+                        evidence_draft = item.judgment.evidence
+                        evidence_path = ("judgment", "evidence")
+                    else:
+                        evidence_draft = item.evidence
+                        evidence_path = ("evidence",)
                     evidence = _evidence(
                         evidence_draft,
                         question.passage,
@@ -900,6 +924,7 @@ def assemble_review(
                             if question.passage.timed
                             else None
                         ),
+                        review_path=evidence_path if strict_evidence else None,
                     )
                     if item.family == "REFERENCE_IDENTIFICATION":
                         _review_reference(evidence, question, chosen)
@@ -914,6 +939,17 @@ def assemble_review(
                         raise failure(str(exc), stage="review_response_evidence") from None
                 except DraftFailure as exc:
                     code = str(exc)
+                    if strict_evidence:
+                        if code in citation_defects:
+                            raise DraftFailure(
+                                *(replace(defect, stage="review_response_evidence")
+                                  for defect in exc.defects)
+                            ) from None
+                        raise
+                    key = next(
+                        row for row in assembly.candidate.private_answers
+                        if row.unit_id == question.public["id"]
+                    )
                     disagrees_on_absence = (
                         code == "not_given_scope"
                         and isinstance(key.answer, str)
@@ -921,10 +957,6 @@ def assemble_review(
                     )
                     if code not in citation_defects and not disagrees_on_absence:
                         raise
-                    if strict_evidence:
-                        raise DraftFailure(
-                            Defect("review_response_evidence", code)
-                        ) from None
                     evidence = key.evidence.model_dump()
                     provenance[question.public["id"]] = "generator_fallback"
                 else:

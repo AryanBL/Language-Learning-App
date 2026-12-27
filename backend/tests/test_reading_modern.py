@@ -89,8 +89,11 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
     original = {}
     seen = []
     fail_review = mode in {"pending", "recover"}
+    fail_once_in_recovery = False
+    frozen_paragraphs = None
 
     async def exchange(config, body, metadata, max_bytes, deadline):
+        nonlocal fail_once_in_recovery, frozen_paragraphs
         packet = json.loads(body["messages"][-1]["content"])
         operation = packet.pop("operation")
         segment = packet.get("segment", operation)
@@ -109,11 +112,19 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
                                                skill_version=snapshot.skill_version)["generate"]
             plans = [bank.Allocation.model_validate(row) for row in trace["allocations"][0]]
             packet["slots"] = bank.slot_table(ctx, plans)
-        packet["_candidate_id"] = "wire-replay-offline"
+        if segment == "questions":
+            frozen_paragraphs = packet["frozen_passages"][0]["paragraphs"]
+            count = packet["slots"][0]["paragraphs"]
+            assert count["min"] <= len(frozen_paragraphs) <= count["max"]
+            assert set(p["ref"] for p in frozen_paragraphs) == {
+                sentence["paragraph"] for sentence in packet["sentence_index"]
+            }
         if segment == "refine":
+            assert packet["previous_draft"]["passages"][0]["paragraphs"] == frozen_paragraphs
+            assert len(packet["sentences"]) == len(frozen_paragraphs)
             value = {"questions": [original]}
         else:
-            value = fixture.complete(operation, packet)
+            value = fixture.complete(operation, packet | {"_candidate_id": "wire-replay-offline"})
         if segment == "passage":
             for paragraph in value["passages"][0]["paragraphs"]:
                 paragraph["text"] = "Too short."
@@ -124,9 +135,26 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             reference["expression"]["text"] = "She"
             value["word_count"] = 1
         if segment == "review":
-            assert "private_answers" not in packet and "answers" not in packet["public"]
-            if fail_review:
-                value = {"invalid": True}
+            public = packet["public"]
+            assert public["passages"][0]["paragraphs"] == frozen_paragraphs
+            assert len(public["passages"][0]["sentences"]) == len(frozen_paragraphs)
+            assert len(public["questions"]) == 10
+            assert set(packet) <= {
+                "language", "target_band", "skill_version", "blueprint_id",
+                "blueprint_version", "draft_version", "public", "defects",
+            }
+            assert all(
+                not {"answer", "evidence", "justification"} & question.keys()
+                for question in public["questions"]
+            )
+            if packet.get("defects"):
+                defect, = packet["defects"]
+                assert defect["path"] == ["findings"]
+                assert defect["expected_type"] == "array"
+                assert defect["actual_type"] == "missing"
+            if fail_review or fail_once_in_recovery:
+                del value["findings"]
+                fail_once_in_recovery = False
         raw = {
             "model": config.model, "usage": {"prompt_tokens": 2, "completion_tokens": 3},
             "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(value)}}],
@@ -146,6 +174,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
     if mode in {"pending", "recover"}:
         assert recorded["outcome"] == "awaiting_independent_review"
         assert not recorded["bank_approval_completed"]
+        assert seen.count("review") == 2  # Repeated identical structural defects stop early.
     else:
         assert recorded["bank_approval_completed"], recorded
         assert seen == ["passage", "length_repair", "questions", "refine", "review"]
@@ -163,6 +192,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             assert held.reasons == ("stage_configuration_changed",)
 
         fail_review = False
+        fail_once_in_recovery = True
         trace = trace | {
             "entry_point": "resume_review", "exchanges": [], "candidate_ids": [],
             "allocations": [], "finished": False,

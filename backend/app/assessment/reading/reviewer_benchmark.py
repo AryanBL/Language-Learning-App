@@ -324,10 +324,16 @@ def _evaluate(case, reviewer, source, clean):
     result.update(
         review_requested=True, latency_ms=round((monotonic() - started) * 1000), usage=usage
     )
+    records: list[dict] = []
     try:
-        draft = bank._validate_response(draft_contracts_v3.Review, value)
+        draft = bank._validate_review_response(value, packet, records, audit=result)
     except DraftFailure as exc:
-        return result | {"schema_valid": False, "review_error": str(exc)}
+        return result | {
+            "schema_valid": result.get("schema_valid", False), "contract_valid": False,
+            "review_error": str(exc), "normalizations": records,
+            "defects": [defect.record() for defect in exc.defects],
+        }
+    result["normalizations"] = records
     result["schema_valid"] = True
     try:
         bank._check_review_contract(draft, bank.for_skill(ctx.skill_version))
@@ -391,7 +397,12 @@ def _evaluate(case, reviewer, source, clean):
     expected_acceptance = "answer" not in case.changes and not any(
         f.severity in {"major", "critical"} for f in case.findings
     )
+    decision = {
+        (True, True): "correct_acceptance", (False, False): "correct_rejection",
+        (True, False): "incorrect_acceptance", (False, True): "incorrect_rejection",
+    }.get((accepted, expected_acceptance))
     return result | {
+        "decision": decision,
         "answer_accuracy": _rate(correct_answers, len(clean_keys)),
         "answer_agreement": _rate(agreement, len(candidate_keys)),
         "exact_evidence_accuracy": _rate(evidence_correct, len(clean_keys) - case.unsolved),
