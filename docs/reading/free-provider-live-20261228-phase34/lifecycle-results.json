@@ -1,0 +1,745 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "tested_commit": "9af8e69931894252677737a72873ba74c67390c6",
+  "route": "Kilo nvidia/nemotron-3.5-super-vl:free, strict_json_schema, thinking disabled",
+  "posts_used": 13,
+  "budget_remaining": 36,
+  "method": "Production diagnostic.run on disposable PostgreSQL schema via production pipeline (generate -> length check/repair -> question feasibility/preflight -> questions -> independent review -> approval); not mocked.",
+  "b2": {
+    "label": "lifecycle-b2-kilo-supervl-strict",
+    "blueprint": "B2",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 7,
+    "elapsed_ms": 127092,
+    "outcome": "blocking_structural_defect",
+    "approved": false,
+    "provider_failure": false,
+    "first_failing_stage": "passage_length_check",
+    "defects": [
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-1"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-1",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage contains no referential slot with a single defensible grammatical or discourse antecedent that supports a distinct question at A2 level without relying on a generic pronoun like \"they\" or \"it\", which violates the slot requirement.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-2"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-2",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage lacks explicit complementary textual clues that jointly warrant a conclusion left unstated at B1 level; implications are distributed rather than linked by clear complementary cues.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-3"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-3",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage does not present an identifiable claim with distinct reason or evidence support that can be developed into defensible sentence-endings at B2 level within a matching framework.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-4"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-4",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage shows no discernible function, contrast, qualification or progression in discourse structure that supports distinct C2-level sentence-endings with unique completions.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      }
+    ],
+    "resource_accounting": {
+      "content_operations": 7,
+      "request_budget_used": 7,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1,
+        "question_feasibility": 1
+      },
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 6065,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "7988e600-9762-4ab1-bcb4-0f6266e4f28e",
+      "9df9edab-189a-41b4-80ef-a076d2d9b168"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "cb074da4-8665-48b8-af34-2b6e3f71dbcc",
+        "status": "rejected",
+        "attempt_log_id": "7988e600-9762-4ab1-bcb4-0f6266e4f28e",
+        "passage_words_sequence": [
+          421,
+          850,
+          679
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "passed",
+          "question_feasibility": "failed",
+          "question_feasibility_draft": "passed"
+        },
+        "last_rejection": "infeasible_question_slot",
+        "calls": [
+          {
+            "segment": "passage",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": "421",
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": {
+                  "improved": true,
+                  "passage_words": 850,
+                  "paragraph_words": [
+                    118,
+                    111,
+                    100,
+                    109,
+                    109,
+                    101,
+                    103,
+                    99
+                  ],
+                  "distance_to_range": 100
+                },
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": null,
+            "failure_stage": null,
+            "failure_code": null,
+            "defects": []
+          },
+          {
+            "segment": "question_feasibility",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "question_feasibility",
+            "failure_code": "infeasible_question_slot",
+            "defects": [
+              {
+                "code": "infeasible_question_slot",
+                "stage": "question_feasibility",
+                "entity": "q-a-1",
+                "path": [
+                  "questions",
+                  "q-a-1"
+                ],
+                "observed": {
+                  "reason": "no_defensible_reference",
+                  "repair": null,
+                  "candidates": {
+                    "ref-1": "invalid_reference_type"
+                  }
+                },
+                "expected": "Develop passage support for the allocated reading operation.",
+                "required_correction": "Develop passage support for the allocated reading operation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidate_id": "fabe698c-d239-4ce3-8315-0bff32e880fa",
+        "status": "rejected",
+        "attempt_log_id": "9df9edab-189a-41b4-80ef-a076d2d9b168",
+        "passage_words_sequence": [
+          331,
+          650
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "passed",
+          "question_feasibility": "failed",
+          "question_feasibility_draft": "passed"
+        },
+        "last_rejection": "infeasible_question_slot",
+        "calls": [
+          {
+            "segment": "passage",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": "331",
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": null,
+            "failure_stage": null,
+            "failure_code": null,
+            "defects": []
+          },
+          {
+            "segment": "question_feasibility",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "question_feasibility",
+            "failure_code": "infeasible_question_slot",
+            "defects": [
+              {
+                "code": "infeasible_question_slot",
+                "stage": "question_feasibility",
+                "entity": "q-a-1",
+                "path": [
+                  "questions",
+                  "q-a-1"
+                ],
+                "observed": {
+                  "reason": "The passage contains no referential slot with a single defensible grammatical or discourse antecedent that supports a distinct question at A2 level without relying on a generic pronoun like \"they\" or \"it\", which violates the slot requirement.",
+                  "allocation_recovery": true
+                },
+                "expected": "Develop passage support for the allocated reading operation.",
+                "required_correction": "Develop passage support for the allocated reading operation."
+              },
+              {
+                "code": "infeasible_question_slot",
+                "stage": "question_feasibility",
+                "entity": "q-a-2",
+                "path": [
+                  "questions",
+                  "q-a-2"
+                ],
+                "observed": {
+                  "reason": "The passage lacks explicit complementary textual clues that jointly warrant a conclusion left unstated at B1 level; implications are distributed rather than linked by clear complementary cues.",
+                  "allocation_recovery": true
+                },
+                "expected": "Develop passage support for the allocated reading operation.",
+                "required_correction": "Develop passage support for the allocated reading operation."
+              },
+              {
+                "code": "infeasible_question_slot",
+                "stage": "question_feasibility",
+                "entity": "q-a-3",
+                "path": [
+                  "questions",
+                  "q-a-3"
+                ],
+                "observed": {
+                  "reason": "The passage does not present an identifiable claim with distinct reason or evidence support that can be developed into defensible sentence-endings at B2 level within a matching framework.",
+                  "allocation_recovery": true
+                },
+                "expected": "Develop passage support for the allocated reading operation.",
+                "required_correction": "Develop passage support for the allocated reading operation."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "paired_module_learner_delivery": {
+      "live_reached": false,
+      "reason": "No candidate was approved, so no paired module or learner delivery existed to validate.",
+      "offline_regression_evidence": "test_reading_weighted.py::test_single_stage_reports_and_preserves_saved_draft[perfect|timeout|combined] passed (3 passed, 0 live POSTs), including compatible_pair and learner scoring."
+    }
+  },
+  "c1": {
+    "label": "lifecycle-c1-kilo-supervl-strict",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 6,
+    "elapsed_ms": 114100,
+    "outcome": "blocking_structural_defect",
+    "approved": false,
+    "provider_failure": false,
+    "first_failing_stage": "passage_length_check",
+    "defects": [
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-8"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-8",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "no_defensible_reference",
+          "repair": null,
+          "candidates": {
+            "q-a-8-cand-1": "antecedent_word_limit"
+          }
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      }
+    ],
+    "resource_accounting": {
+      "content_operations": 6,
+      "request_budget_used": 6,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1,
+        "question_feasibility": 1
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 15705,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 20904,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 5199,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 20904,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 15705,
+          "observations": 6
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "10710fa5-15a5-48a3-a84a-2b8126e9fcba",
+      "6208cec4-d99f-4ada-9438-ab4f93e8bf80"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "80b2de58-0900-4ff7-85a4-e668d21a8db6",
+        "status": "rejected",
+        "attempt_log_id": "10710fa5-15a5-48a3-a84a-2b8126e9fcba",
+        "passage_words_sequence": [
+          392,
+          503,
+          593
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "failed"
+        },
+        "last_rejection": "passage_length",
+        "calls": [
+          {
+            "segment": "passage",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": "392",
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": {
+                  "improved": true,
+                  "passage_words": 503,
+                  "paragraph_words": [
+                    61,
+                    61,
+                    60,
+                    68,
+                    66,
+                    66,
+                    60,
+                    61
+                  ],
+                  "distance_to_range": 97
+                },
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": {
+                  "improved": true,
+                  "passage_words": 593,
+                  "paragraph_words": [
+                    78,
+                    72,
+                    76,
+                    77,
+                    76,
+                    75,
+                    68,
+                    71
+                  ],
+                  "distance_to_range": 7
+                },
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "candidate_id": "68c02709-57a7-4857-8552-6a14f326ffd1",
+        "status": "rejected",
+        "attempt_log_id": "6208cec4-d99f-4ada-9438-ab4f93e8bf80",
+        "passage_words_sequence": [
+          432,
+          686
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "passed",
+          "question_feasibility": "failed",
+          "question_feasibility_draft": "passed"
+        },
+        "last_rejection": "infeasible_question_slot",
+        "calls": [
+          {
+            "segment": "passage",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "passage_length_check",
+            "failure_code": "passage_length",
+            "defects": [
+              {
+                "code": "passage_length",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "observed": "432",
+                "expected": "600–750 prose words; aim for 675",
+                "required_correction": "600–750 prose words; aim for 675"
+              }
+            ]
+          },
+          {
+            "segment": "length_repair",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": null,
+            "failure_stage": null,
+            "failure_code": null,
+            "defects": []
+          },
+          {
+            "segment": "question_feasibility",
+            "operation": "generate",
+            "outcome": "returned",
+            "category": "structural",
+            "failure_stage": "question_feasibility",
+            "failure_code": "infeasible_question_slot",
+            "defects": [
+              {
+                "code": "infeasible_question_slot",
+                "stage": "question_feasibility",
+                "entity": "q-a-8",
+                "path": [
+                  "questions",
+                  "q-a-8"
+                ],
+                "observed": {
+                  "reason": "no_defensible_reference",
+                  "repair": null,
+                  "candidates": {
+                    "q-a-8-cand-1": "antecedent_word_limit"
+                  }
+                },
+                "expected": "Develop passage support for the allocated reading operation.",
+                "required_correction": "Develop passage support for the allocated reading operation."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "paired_module_learner_delivery": {
+      "live_reached": false,
+      "reason": "No candidate was approved, so no paired module or learner delivery existed to validate.",
+      "offline_regression_evidence": "test_reading_weighted.py::test_single_stage_reports_and_preserves_saved_draft[perfect|timeout|combined] passed (3 passed, 0 live POSTs), including compatible_pair and learner scoring."
+    }
+  },
+  "summary": {
+    "approved": 0,
+    "rejected_structural": 2,
+    "provider_failures": 0,
+    "main_blockers": [
+      "Draft passages are systematically under the hard 600-750 word range (331-432 words initial).",
+      "Length repair is non-monotonic and can overshoot (421->850->679) or stop short (392->503->593 after two repairs).",
+      "Question feasibility/preflight rejects allocated slots for no defensible reference/antecedent mismatch once a passage passes length.",
+      "Neither lifecycle reached independent review, targeted repair, or approval."
+    ]
+  }
+}

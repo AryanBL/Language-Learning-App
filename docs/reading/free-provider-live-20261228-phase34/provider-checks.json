@@ -1,0 +1,175 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "tested_commit": "9af8e69931894252677737a72873ba74c67390c6",
+  "branch": "reading-skill-revise",
+  "checked_at_utc": "2026-12-28T16:02:00Z",
+  "inference_posts_used": 0,
+  "budget_remaining": 60,
+  "policy": {
+    "allowed": "free-eligible Gemini / OpenRouter / Kilo routes only",
+    "excluded": [
+      "gapgpt"
+    ],
+    "paid_models": false,
+    "paid_fallbacks": false,
+    "silent_switching": false,
+    "note": "No credentials included; OpenRouter key label redacted."
+  },
+  "checks": {
+    "gemini_models": {
+      "status": 200,
+      "latency_ms": 1294,
+      "count": 50,
+      "candidate_models": [
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+        "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image",
+        "gemini-3.1-flash-lite-image",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-transcribe",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts"
+      ]
+    },
+    "gemini_openai_models": {
+      "status": 200,
+      "latency_ms": 1068,
+      "count": 75
+    },
+    "openrouter_models": {
+      "status": 200,
+      "latency_ms": 3296,
+      "count": 18,
+      "free_models": [
+        "prime-intellect/intellect-4:free",
+        "google/lyria-4",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "particle-ai/particle-1:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "google/lyria-3-pro-preview",
+        "google/lyria-3-clip-preview",
+        "openrouter/free"
+      ]
+    },
+    "openrouter_key": {
+      "status": 200,
+      "latency_ms": 704,
+      "detail": {
+        "is_free_tier": true,
+        "limit": null,
+        "limit_remaining": null,
+        "usage": 0.014020942,
+        "usage_daily": 0,
+        "limit_reset": null
+      }
+    },
+    "kilo_models": {
+      "status": 200,
+      "latency_ms": 3020,
+      "detail": {
+        "count": 482
+      },
+      "free_candidates": [
+        "kilo-auto/free",
+        "prime-intellect/intellect-4:free",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "particle-ai/particle-1:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ]
+    },
+    "kilo_user": {
+      "status": 405,
+      "latency_ms": 622,
+      "detail": {},
+      "free_candidates": []
+    },
+    "kilo_credits": {
+      "status": 405,
+      "latency_ms": 2374,
+      "detail": {},
+      "free_candidates": []
+    }
+  },
+  "qualified_route": {
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "thinking": false,
+    "valid": true,
+    "operations": {
+      "generation": {
+        "provider": "kilo",
+        "adapter": "kilo",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "deadline_seconds": 75.0,
+        "thinking": false,
+        "credential_present": true
+      },
+      "generation_questions": {
+        "provider": "kilo",
+        "adapter": "kilo",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 6500,
+        "timeout_seconds": 65.0,
+        "deadline_seconds": 75.0,
+        "thinking": false,
+        "credential_present": true
+      },
+      "review": {
+        "provider": "kilo",
+        "adapter": "kilo",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "thinking": false,
+        "credential_present": true
+      },
+      "refinement": {
+        "provider": "kilo",
+        "adapter": "kilo",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 7000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "thinking": false,
+        "credential_present": true
+      }
+    }
+  }
+}

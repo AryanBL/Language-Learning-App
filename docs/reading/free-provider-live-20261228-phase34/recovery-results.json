@@ -1,0 +1,132 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "tested_commit": "9af8e69931894252677737a72873ba74c67390c6",
+  "classification": "offline deterministic/mocked transport regression tests (zero live POSTs)",
+  "live_provider_failures_observed": 0,
+  "note": "All 24 live POSTs returned HTTP 200. Provider-failure recovery mechanisms were therefore exercised with the existing offline injected-failure and mocked-transport tests; transport/provider failures are not counted as content failures.",
+  "result": {
+    "passed": 28,
+    "failed": 0,
+    "total": 28
+  },
+  "scenarios": {
+    "timeout": {
+      "tests": [
+        "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[timeout]",
+        "backend/tests/test_reading_improvements.py::test_generation_deadline_before_first_dispatch_is_recorded",
+        "backend/tests/test_reading_improvements.py::test_recovery_deadline_expires_before_dispatch",
+        "backend/tests/test_reading_improvements.py::test_reviewer_timeout_preserves_candidate"
+      ],
+      "passed": 4
+    },
+    "429_rate_limit": {
+      "tests": [
+        "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[rate_limit]",
+        "backend/tests/test_reading_attempt_logging.py::test_retry_and_resume_preserve_original_review_artifacts"
+      ],
+      "passed": 2
+    },
+    "503_provider_error": {
+      "tests": [
+        "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[provider_error]"
+      ],
+      "passed": 1
+    },
+    "interrupted_generation": {
+      "tests": [
+        "backend/tests/test_reading_attempt_logging.py::test_open_journal_survives_restart_and_marks_interruption",
+        "backend/tests/test_reading_improvements.py::test_generation_deadline_before_first_dispatch_is_recorded",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[budget-infeasible_question_slot]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[coherence-passage_coherence]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[duplicate-repeated_paragraph]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[short-passage_length]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale-passage_version_mismatch]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale_ids-infeasible_question_slot]"
+      ],
+      "passed": 8
+    },
+    "interrupted_review": {
+      "tests": [
+        "backend/tests/test_reading_improvements.py::test_260_review_pending_preserved_on_reviewer_failure",
+        "backend/tests/test_reading_improvements.py::test_resume_review_matches_original_and_uses_real_approval",
+        "backend/tests/test_reading_improvements.py::test_reviewer_timeout_preserves_candidate"
+      ],
+      "passed": 3
+    },
+    "interrupted_refinement": {
+      "tests": [
+        "backend/tests/test_reading_improvements.py::test_interrupted_refinement_with_exhausted_budget_is_not_reviewed_again",
+        "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[before_persist]",
+        "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[before_request]",
+        "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[during_request]"
+      ],
+      "passed": 4
+    },
+    "concurrent_claims": {
+      "tests": [
+        "backend/tests/test_reading_improvements.py::test_concurrent_recovery_claim_atomic",
+        "backend/tests/test_reading_improvements.py::test_recovery_releases_claim_after_unexpected_error"
+      ],
+      "passed": 2
+    },
+    "duplicate_approval_prevention": {
+      "tests": [
+        "backend/tests/test_reading_attempt_logging.py::test_journal_error_prevents_bank_approval",
+        "backend/tests/test_reading_improvements.py::test_resume_review_matches_original_and_uses_real_approval",
+        "backend/tests/test_reading_improvements.py::test_resume_review_rejects_duplicate_with_shared_checks"
+      ],
+      "passed": 3
+    },
+    "retry_exhaustion": {
+      "tests": [
+        "backend/tests/test_reading_improvements.py::test_recovery_attempts_bounded",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[budget-infeasible_question_slot]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[coherence-passage_coherence]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[duplicate-repeated_paragraph]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[short-passage_length]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale-passage_version_mismatch]",
+        "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale_ids-infeasible_question_slot]"
+      ],
+      "passed": 7
+    },
+    "persisted_reservation": {
+      "tests": [
+        "backend/tests/test_reading_260_reliability.py::test_mock_transport_records_dispatch_and_redacts_auth",
+        "backend/tests/test_reading_improvements.py::test_recovery_accounts_for_multiple_http_attempts",
+        "backend/tests/test_reading_improvements.py::test_recovery_deadline_expires_before_dispatch",
+        "backend/tests/test_reading_improvements.py::test_resume_review_durable_budget_and_backoff"
+      ],
+      "passed": 4
+    }
+  },
+  "passed_tests": [
+    "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[rate_limit]",
+    "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[timeout]",
+    "backend/tests/test_reading_260_reliability.py::test_provider_cooldown_admission_charges_only_dispatched_posts[provider_error]",
+    "backend/tests/test_reading_260_reliability.py::test_mock_transport_records_dispatch_and_redacts_auth",
+    "backend/tests/test_reading_attempt_logging.py::test_open_journal_survives_restart_and_marks_interruption",
+    "backend/tests/test_reading_attempt_logging.py::test_retry_and_resume_preserve_original_review_artifacts",
+    "backend/tests/test_reading_attempt_logging.py::test_journal_error_prevents_bank_approval",
+    "backend/tests/test_reading_improvements.py::test_260_review_pending_preserved_on_reviewer_failure",
+    "backend/tests/test_reading_improvements.py::test_reviewer_timeout_preserves_candidate",
+    "backend/tests/test_reading_improvements.py::test_recovery_attempts_bounded",
+    "backend/tests/test_reading_improvements.py::test_resume_review_matches_original_and_uses_real_approval",
+    "backend/tests/test_reading_improvements.py::test_resume_review_durable_budget_and_backoff",
+    "backend/tests/test_reading_improvements.py::test_concurrent_recovery_claim_atomic",
+    "backend/tests/test_reading_improvements.py::test_resume_review_rejects_duplicate_with_shared_checks",
+    "backend/tests/test_reading_improvements.py::test_recovery_releases_claim_after_unexpected_error",
+    "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[before_request]",
+    "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[during_request]",
+    "backend/tests/test_reading_improvements.py::test_resume_interrupted_refinement_preserves_repair_scope[before_persist]",
+    "backend/tests/test_reading_improvements.py::test_recovery_accounts_for_multiple_http_attempts",
+    "backend/tests/test_reading_improvements.py::test_recovery_deadline_expires_before_dispatch",
+    "backend/tests/test_reading_improvements.py::test_interrupted_refinement_with_exhausted_budget_is_not_reviewed_again",
+    "backend/tests/test_reading_improvements.py::test_generation_deadline_before_first_dispatch_is_recorded",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[short-passage_length]",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[duplicate-repeated_paragraph]",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[coherence-passage_coherence]",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale-passage_version_mismatch]",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[stale_ids-infeasible_question_slot]",
+    "backend/tests/test_reading_opportunities.py::test_failed_recovery_never_reaches_question_generation[budget-infeasible_question_slot]"
+  ]
+}

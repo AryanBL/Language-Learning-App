@@ -1,0 +1,1552 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "stage": "F",
+  "classification": "offline_controlled_fixture",
+  "inference_posts": 0,
+  "note": "No live candidate reached the review/refinement stage: both B2 and C1 terminated at question feasibility. These runs exercise the existing controlled RepairScenario fixture through the production pipeline.",
+  "cases": [
+    {
+      "blueprint": "B2",
+      "mode": "distractor",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": true,
+      "reasons": [
+        "review_ambiguous"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 2,
+      "refine_count": 1,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-5"
+          ],
+          "defects": [
+            {
+              "code": "review_ambiguous",
+              "entity": "q-a-5",
+              "slot_id": "q-a-5",
+              "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-5"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_ambiguity",
+              "entity": "q-a-5",
+              "slot_id": "q-a-5",
+              "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-5"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_distractors",
+              "entity": "q-a-5",
+              "slot_id": "q-a-5",
+              "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-5"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "accepted",
+        "immutable_change": false,
+        "refinement_history_count": 0,
+        "unresolved_refinement": null,
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "C1",
+      "mode": "evidence",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": true,
+      "reasons": [
+        "review_evidence"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 2,
+      "refine_count": 1,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-1"
+          ],
+          "defects": [
+            {
+              "code": "review_evidence",
+              "entity": "q-a-1",
+              "slot_id": "q-a-1",
+              "question_id": "unit-3996f3bde7c359b58396609ac3557f1d",
+              "defective_field": [
+                "evidence"
+              ],
+              "repair_action": "correct_evidence",
+              "editable_fields": [
+                [
+                  "evidence"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-1"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "accepted",
+        "immutable_change": false,
+        "refinement_history_count": 0,
+        "unresolved_refinement": null,
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "B2",
+      "mode": "reference",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": true,
+      "reasons": [
+        "review_reference"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 2,
+      "refine_count": 1,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-4"
+          ],
+          "defects": [
+            {
+              "code": "review_reference",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-22c0ab4d712c68eaf16461346977bdc7",
+              "defective_field": [
+                "options"
+              ],
+              "repair_action": "reconstruct_reference",
+              "editable_fields": null,
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "accepted",
+        "immutable_change": false,
+        "refinement_history_count": 0,
+        "unresolved_refinement": null,
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "C1",
+      "mode": "synthesis",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": true,
+      "reasons": [
+        "review_synthesis"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 2,
+      "refine_count": 1,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-9"
+          ],
+          "defects": [
+            {
+              "code": "review_synthesis",
+              "entity": "q-a-9",
+              "slot_id": "q-a-9",
+              "question_id": "unit-20b2b36cd3a6dd4c712f71d4ba806728",
+              "defective_field": [
+                "evidence"
+              ],
+              "repair_action": "reconstruct_synthesis",
+              "editable_fields": null,
+              "repair_scope": [
+                "q-a-9"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "accepted",
+        "immutable_change": false,
+        "refinement_history_count": 0,
+        "unresolved_refinement": null,
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "B2",
+      "mode": "dependencies",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": true,
+      "reasons": [
+        "review_clarity",
+        "review_leakage"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 3,
+      "refine_count": 2,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-1"
+          ],
+          "defects": [
+            {
+              "code": "review_clarity",
+              "entity": "q-a-1",
+              "slot_id": "q-a-1",
+              "question_id": "unit-bfd347d2d11120ff2b05e63fc7f6c07d",
+              "defective_field": [
+                "prompt"
+              ],
+              "repair_action": "rewrite_prompt",
+              "editable_fields": [
+                [
+                  "prompt"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-1"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        },
+        {
+          "repair_scope": [
+            "q-a-1",
+            "q-a-5"
+          ],
+          "defects": [
+            {
+              "code": "review_leakage",
+              "entity": "q-a-1",
+              "slot_id": "q-a-1",
+              "question_id": "unit-bfd347d2d11120ff2b05e63fc7f6c07d",
+              "defective_field": [
+                "prompt"
+              ],
+              "repair_action": "resolve_question_dependency",
+              "editable_fields": null,
+              "repair_scope": [
+                "q-a-1",
+                "q-a-5"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_leakage",
+              "entity": "q-a-5",
+              "slot_id": "q-a-5",
+              "question_id": "unit-ce213a17a3cea5564babc45c36cdd0db",
+              "defective_field": [
+                "prompt"
+              ],
+              "repair_action": "resolve_question_dependency",
+              "editable_fields": null,
+              "repair_scope": [
+                "q-a-1",
+                "q-a-5"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "accepted",
+        "immutable_change": false,
+        "refinement_history_count": 1,
+        "unresolved_refinement": null,
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "C1",
+      "mode": "distractor_drift",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": false,
+      "reasons": [
+        "review_ambiguous",
+        "refinement_scope",
+        "refinement_scope"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "refine"
+      ],
+      "review_count": 1,
+      "refine_count": 2,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-4"
+          ],
+          "defects": [
+            {
+              "code": "review_ambiguous",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_ambiguity",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_distractors",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        },
+        {
+          "repair_scope": [
+            "q-a-4"
+          ],
+          "defects": [
+            {
+              "code": "review_ambiguous",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_ambiguity",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "review_distractors",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "b"
+              ],
+              "repair_action": "replace_distractor",
+              "editable_fields": [
+                [
+                  "options",
+                  "b"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            },
+            {
+              "code": "refinement_scope",
+              "entity": "q-a-4",
+              "slot_id": "q-a-4",
+              "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+              "defective_field": [
+                "options",
+                "c"
+              ],
+              "repair_action": "revise_question",
+              "editable_fields": null,
+              "repair_scope": [
+                "q-a-4"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "rejected",
+        "immutable_change": true,
+        "refinement_history_count": 2,
+        "unresolved_refinement": [
+          {
+            "code": "review_ambiguity",
+            "path": [
+              "questions",
+              "q-a-4",
+              "options",
+              "b"
+            ],
+            "stage": "review",
+            "entity": "q-a-4",
+            "family": "MULTIPLE_CHOICE",
+            "slot_id": "q-a-4",
+            "category": "educational",
+            "expected": "Revise the question so only one answer is defensible.",
+            "observed": {
+              "reason": "Option b is a second answer to the existing stem.",
+              "affected_ids": [
+                "unit-9c4d411074d1db5a6f7d369a2f6645fb"
+              ],
+              "relationship": null,
+              "affected_slots": [
+                "q-a-4"
+              ],
+              "evidence_identifiers": []
+            },
+            "severity": "blocking",
+            "competency": "R01",
+            "difficulty": "B1",
+            "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+            "repair_scope": [
+              "q-a-4"
+            ],
+            "repair_action": "replace_distractor",
+            "recoverability": "refine_question",
+            "defective_field": [
+              "options",
+              "b"
+            ],
+            "editable_fields": [
+              [
+                "options",
+                "b"
+              ]
+            ],
+            "passage_context": {
+              "passage": "passage-a",
+              "paragraphs": [
+                {
+                  "ref": "d",
+                  "text": "The anchors hold markers site-78095368-03. 3699626: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 3973896: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 1711823: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 7844546: The sandbank shifts south after storms, closing a channel that once reached the estuary. 4470876 8291969 3947272 7832351 8253424 5912729 5957450 3145463"
+                },
+                {
+                  "ref": "f",
+                  "text": "The anchors hold markers site-78095368-05. 6470358: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 383769: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 2369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 8546833: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 6813374 4379852 3791037 1775053 9545020 661773 8966133 4524456 8964369 5083434 7486942 3193091 4513089 7634760 2345465 3848189"
+                }
+              ],
+              "sentence_ids": [
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "f6"
+              ],
+              "question_prompt": "What site-78095368 detail appears at number 4?",
+              "full_passage_in_packet": true
+            },
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots",
+              "passage_version",
+              "competency",
+              "difficulty",
+              "unaffected_keys",
+              "unaffected_evidence"
+            ],
+            "required_correction": "Revise the question so only one answer is defensible.",
+            "supporting_evidence": {
+              "author": {
+                "kind": "text",
+                "anchors": [
+                  {
+                    "text": "site-78095368-03",
+                    "paragraph": "d"
+                  },
+                  {
+                    "text": "The anchors hold markers site-78095368-05",
+                    "paragraph": "f"
+                  }
+                ],
+                "sentence_ids": []
+              },
+              "independent": []
+            },
+            "reviewer_explanation": "Option b is a second answer to the existing stem.",
+            "available_identifiers": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "d5",
+              "d6",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "g6",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "i1",
+              "i2",
+              "i3",
+              "i4",
+              "i5",
+              "i6"
+            ]
+          },
+          {
+            "code": "review_distractors",
+            "path": [
+              "questions",
+              "q-a-4",
+              "options",
+              "b"
+            ],
+            "stage": "review",
+            "entity": "q-a-4",
+            "family": "MULTIPLE_CHOICE",
+            "slot_id": "q-a-4",
+            "category": "educational",
+            "expected": "Replace weak alternatives with plausible but unsupported readings.",
+            "observed": {
+              "reason": "One option is defensible.",
+              "affected_ids": [
+                "unit-9c4d411074d1db5a6f7d369a2f6645fb"
+              ],
+              "relationship": null,
+              "affected_slots": [
+                "q-a-4"
+              ],
+              "evidence_identifiers": []
+            },
+            "severity": "major",
+            "competency": "R01",
+            "difficulty": "B1",
+            "question_id": "unit-9c4d411074d1db5a6f7d369a2f6645fb",
+            "repair_scope": [
+              "q-a-4"
+            ],
+            "repair_action": "replace_distractor",
+            "recoverability": "refine_question",
+            "defective_field": [
+              "options",
+              "b"
+            ],
+            "editable_fields": [
+              [
+                "options",
+                "b"
+              ]
+            ],
+            "passage_context": {
+              "passage": "passage-a",
+              "paragraphs": [
+                {
+                  "ref": "d",
+                  "text": "The anchors hold markers site-78095368-03. 3699626: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 3973896: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 1711823: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 7844546: The sandbank shifts south after storms, closing a channel that once reached the estuary. 4470876 8291969 3947272 7832351 8253424 5912729 5957450 3145463"
+                },
+                {
+                  "ref": "f",
+                  "text": "The anchors hold markers site-78095368-05. 6470358: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 383769: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 2369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 8546833: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 6813374 4379852 3791037 1775053 9545020 661773 8966133 4524456 8964369 5083434 7486942 3193091 4513089 7634760 2345465 3848189"
+                }
+              ],
+              "sentence_ids": [
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "f6"
+              ],
+              "question_prompt": "What site-78095368 detail appears at number 4?",
+              "full_passage_in_packet": true
+            },
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots",
+              "passage_version",
+              "competency",
+              "difficulty",
+              "unaffected_keys",
+              "unaffected_evidence"
+            ],
+            "required_correction": "Replace weak alternatives with plausible but unsupported readings.",
+            "supporting_evidence": {
+              "author": {
+                "kind": "text",
+                "anchors": [
+                  {
+                    "text": "site-78095368-03",
+                    "paragraph": "d"
+                  },
+                  {
+                    "text": "The anchors hold markers site-78095368-05",
+                    "paragraph": "f"
+                  }
+                ],
+                "sentence_ids": []
+              },
+              "independent": []
+            },
+            "reviewer_explanation": "One option is defensible.",
+            "available_identifiers": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "d5",
+              "d6",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "g6",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "i1",
+              "i2",
+              "i3",
+              "i4",
+              "i5",
+              "i6"
+            ]
+          }
+        ],
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "C1",
+      "mode": "persistent",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": false,
+      "reasons": [
+        "review_clarity",
+        "review_clarity",
+        "review_clarity"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review",
+        "refine",
+        "review",
+        "refine",
+        "review"
+      ],
+      "review_count": 3,
+      "refine_count": 2,
+      "repair_requests": [
+        {
+          "repair_scope": [
+            "q-a-1"
+          ],
+          "defects": [
+            {
+              "code": "review_clarity",
+              "entity": "q-a-1",
+              "slot_id": "q-a-1",
+              "question_id": "unit-2e5e7d1bcc98beac45c7a7d644860938",
+              "defective_field": [
+                "prompt"
+              ],
+              "repair_action": "rewrite_prompt",
+              "editable_fields": [
+                [
+                  "prompt"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-1"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        },
+        {
+          "repair_scope": [
+            "q-a-1"
+          ],
+          "defects": [
+            {
+              "code": "review_clarity",
+              "entity": "q-a-1",
+              "slot_id": "q-a-1",
+              "question_id": "unit-2e5e7d1bcc98beac45c7a7d644860938",
+              "defective_field": [
+                "prompt"
+              ],
+              "repair_action": "rewrite_prompt",
+              "editable_fields": [
+                [
+                  "prompt"
+                ]
+              ],
+              "repair_scope": [
+                "q-a-1"
+              ],
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots",
+                "passage_version",
+                "competency",
+                "difficulty",
+                "unaffected_keys",
+                "unaffected_evidence"
+              ]
+            }
+          ]
+        }
+      ],
+      "final_module": {
+        "status": "rejected",
+        "immutable_change": false,
+        "refinement_history_count": 2,
+        "unresolved_refinement": [
+          {
+            "code": "review_clarity",
+            "path": [
+              "questions",
+              "q-a-1",
+              "prompt"
+            ],
+            "stage": "review",
+            "entity": "q-a-1",
+            "family": "SHORT_ANSWER",
+            "slot_id": "q-a-1",
+            "category": "educational",
+            "expected": "Narrow the prompt to one defensible answer from the passage.",
+            "observed": {
+              "reason": "The prompt needs an explicit criterion.",
+              "affected_ids": [
+                "unit-2e5e7d1bcc98beac45c7a7d644860938"
+              ],
+              "relationship": null,
+              "affected_slots": [
+                "q-a-1"
+              ],
+              "evidence_identifiers": []
+            },
+            "severity": "major",
+            "competency": "R02",
+            "difficulty": "A1",
+            "question_id": "unit-2e5e7d1bcc98beac45c7a7d644860938",
+            "repair_scope": [
+              "q-a-1"
+            ],
+            "repair_action": "rewrite_prompt",
+            "recoverability": "refine_question",
+            "defective_field": [
+              "prompt"
+            ],
+            "editable_fields": [
+              [
+                "prompt"
+              ]
+            ],
+            "passage_context": {
+              "passage": "passage-a",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "text": "The anchors hold markers site-9005324-00, site-9005324-01, site-9005324-09. 557213: The sandbank shifts south after storms, closing a channel that once reached the estuary. 4582713: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2511646: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 797876: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 4448679 7282165 7793866 7581720 9247265 7445805"
+                }
+              ],
+              "sentence_ids": [
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "a6"
+              ],
+              "question_prompt": "What site-9005324 detail appears at number 1? Apply reading criterion 1. Apply reading criterion 2.",
+              "full_passage_in_packet": true
+            },
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots",
+              "passage_version",
+              "competency",
+              "difficulty",
+              "unaffected_keys",
+              "unaffected_evidence"
+            ],
+            "required_correction": "Narrow the prompt to one defensible answer from the passage.",
+            "supporting_evidence": {
+              "author": {
+                "kind": "text",
+                "anchors": [
+                  {
+                    "text": "site-9005324-00",
+                    "paragraph": "a"
+                  }
+                ],
+                "sentence_ids": []
+              },
+              "independent": []
+            },
+            "reviewer_explanation": "The prompt needs an explicit criterion.",
+            "available_identifiers": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "d5",
+              "d6",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "g6",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "i1",
+              "i2",
+              "i3",
+              "i4",
+              "i5",
+              "i6"
+            ]
+          }
+        ],
+        "refinement_exhausted": null,
+        "final_rejection_reason": null
+      }
+    },
+    {
+      "blueprint": "B2",
+      "mode": "budget",
+      "classification": "offline_controlled_fixture",
+      "inference_posts": 0,
+      "approved": false,
+      "reasons": [
+        "review_clarity"
+      ],
+      "call_sequence": [
+        "passage",
+        "question_feasibility",
+        "reference_review",
+        "questions",
+        "review"
+      ],
+      "review_count": 1,
+      "refine_count": 0,
+      "repair_requests": [],
+      "final_module": {
+        "status": "rejected",
+        "immutable_change": false,
+        "refinement_history_count": 0,
+        "unresolved_refinement": null,
+        "refinement_exhausted": {
+          "scope": [
+            "q-a-1"
+          ],
+          "reason": "review_clarity",
+          "defects": [
+            {
+              "code": "review_clarity",
+              "path": [
+                "questions",
+                "q-a-1",
+                "prompt"
+              ],
+              "stage": "review",
+              "entity": "q-a-1",
+              "category": "educational",
+              "expected": "Narrow the prompt to one defensible answer from the passage.",
+              "observed": {
+                "reason": "The prompt needs an explicit criterion.",
+                "affected_ids": [
+                  "unit-25e6de41867212bb530130a9f0a958e5"
+                ],
+                "relationship": null,
+                "affected_slots": [
+                  "q-a-1"
+                ],
+                "evidence_identifiers": []
+              },
+              "severity": "major",
+              "recoverability": "refine_question",
+              "passage_context": {
+                "passage": "passage-a",
+                "paragraphs": [],
+                "sentence_ids": [],
+                "question_prompt": "What site-52802069 detail appears at number 1?",
+                "full_passage_in_packet": true
+              },
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "required_correction": "Narrow the prompt to one defensible answer from the passage.",
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i",
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "a6",
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7",
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "f6",
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6",
+                "i1",
+                "i2",
+                "i3",
+                "i4",
+                "i5",
+                "i6"
+              ]
+            }
+          ]
+        },
+        "final_rejection_reason": null
+      }
+    }
+  ],
+  "public_summary": {
+    "scope_demonstrated": {
+      "field_level": [
+        "B2 distractor (replace_distractor options.b -> accepted after fresh review)",
+        "C1 evidence (correct_evidence evidence -> accepted after fresh review)"
+      ],
+      "question_level": [
+        "B2 reference (reconstruct_reference -> accepted after fresh review)",
+        "C1 synthesis (reconstruct_synthesis -> accepted after fresh review)",
+        "B2 dependency cycle (rewrite_prompt then multi-slot resolve_question_dependency -> accepted after second fresh review)"
+      ],
+      "failed_repair": [
+        "C1 distractor_drift rejected by immutable field-scope enforcement",
+        "C1 persistent rejected after 2 repairs/3 reviews",
+        "B2 budget rejected when call budget exhausted before refinement"
+      ]
+    },
+    "fresh_review": "All successful repair cases ran a complete fresh full review after refinement (review_count = 1 + refine_count).",
+    "immutability": "Unaffected questions/passages stayed frozen in the controlled fixture; out-of-scope option drift triggered refinement_scope rejection.",
+    "live_repair_possible": false,
+    "label": "Controlled fixture / synthetic candidate; not live inference. Zero POSTs."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "tested_commit": "9af8e69931894252677737a72873ba74c67390c6",
+  "attempt_root": "artifacts/reading-live-v260/live-20261228-phase34/attempts (gitignored private working artifacts; raw journals not committed)",
+  "schema": "attempt logging schema version 1 (existing production AttemptLog)",
+  "live_attempt_count": 4,
+  "diagnostics_command": "backend/.venv/bin/python scripts/diagnostics.py --attempt-root artifacts/reading-live-v260/live-20261228-phase34/attempts --attempts",
+  "diagnostics_output": [
+    "2026-12-28T16:23:15.041768Z 6208cec4-d99f-4ada-9438-ab4f93e8bf80 rejected operations=3",
+    "2026-12-28T16:22:21.410775Z 10710fa5-15a5-48a3-a84a-2b8126e9fcba rejected operations=3",
+    "2026-12-28T16:21:16.091121Z 9df9edab-189a-41b4-80ef-a076d2d9b168 rejected operations=3",
+    "2026-12-28T16:19:59.542914Z 7988e600-9762-4ab1-bcb4-0f6266e4f28e rejected operations=4"
+  ],
+  "runs": [
+    {
+      "attempt_id": "10710fa5-15a5-48a3-a84a-2b8126e9fcba",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_utc": "2026-12-28T16:22:21.410775Z",
+      "completed_utc": "2026-12-28T16:23:15.014308Z",
+      "final_status": "rejected",
+      "operation_count": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "approval": "rejected"
+      },
+      "event_count": 33,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "allocation-resolved": 1,
+        "opportunity-blueprint": 1,
+        "operation-started": 3,
+        "wire-body": 3,
+        "wire-response": 3,
+        "http-result": 3,
+        "decoded-response": 3,
+        "validated-response": 3,
+        "operation-finished": 3,
+        "passage-validation": 3,
+        "validation-rejected": 3,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/28/attempt-10710fa5-15a5-48a3-a84a-2b8126e9fcba"
+    },
+    {
+      "attempt_id": "6208cec4-d99f-4ada-9438-ab4f93e8bf80",
+      "parent_attempt_id": "10710fa5-15a5-48a3-a84a-2b8126e9fcba",
+      "retry_number": 1,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_utc": "2026-12-28T16:23:15.041768Z",
+      "completed_utc": "2026-12-28T16:24:14.699419Z",
+      "final_status": "rejected",
+      "operation_count": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "rejected",
+        "approval": "rejected"
+      },
+      "event_count": 31,
+      "event_type_counts": {
+        "created": 1,
+        "allocation-resolved": 1,
+        "opportunity-blueprint": 1,
+        "operation-started": 3,
+        "wire-body": 3,
+        "wire-response": 3,
+        "http-result": 3,
+        "decoded-response": 3,
+        "validated-response": 3,
+        "operation-finished": 3,
+        "passage-validation": 2,
+        "validation-rejected": 2,
+        "preflight-verdict": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/28/attempt-6208cec4-d99f-4ada-9438-ab4f93e8bf80"
+    },
+    {
+      "attempt_id": "7988e600-9762-4ab1-bcb4-0f6266e4f28e",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_utc": "2026-12-28T16:19:59.542914Z",
+      "completed_utc": "2026-12-28T16:21:16.057757Z",
+      "final_status": "rejected",
+      "operation_count": 4,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "rejected",
+        "approval": "rejected"
+      },
+      "event_count": 41,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "allocation-resolved": 1,
+        "opportunity-blueprint": 1,
+        "operation-started": 4,
+        "wire-body": 4,
+        "wire-response": 4,
+        "http-result": 4,
+        "decoded-response": 4,
+        "validated-response": 4,
+        "operation-finished": 4,
+        "passage-validation": 3,
+        "validation-rejected": 3,
+        "preflight-verdict": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/28/attempt-7988e600-9762-4ab1-bcb4-0f6266e4f28e"
+    },
+    {
+      "attempt_id": "9df9edab-189a-41b4-80ef-a076d2d9b168",
+      "parent_attempt_id": "7988e600-9762-4ab1-bcb4-0f6266e4f28e",
+      "retry_number": 1,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_utc": "2026-12-28T16:21:16.091121Z",
+      "completed_utc": "2026-12-28T16:22:05.713422Z",
+      "final_status": "rejected",
+      "operation_count": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "rejected",
+        "approval": "rejected"
+      },
+      "event_count": 30,
+      "event_type_counts": {
+        "created": 1,
+        "allocation-resolved": 1,
+        "opportunity-blueprint": 1,
+        "operation-started": 3,
+        "wire-body": 3,
+        "wire-response": 3,
+        "http-result": 3,
+        "decoded-response": 3,
+        "validated-response": 3,
+        "operation-finished": 3,
+        "passage-validation": 2,
+        "validation-rejected": 2,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/28/attempt-9df9edab-189a-41b4-80ef-a076d2d9b168"
+    }
+  ],
+  "notes": [
+    "Both B2 and C1 each produced two candidate attempt journals; all four ended rejected with parent/retry lineage fields preserved.",
+    "Reviewer benchmark calls use ConfiguredContent directly and do not create generate() attempt journals; their provenance is the sanitized ledger, wire captures (private), and benchmark case JSON (sanitized public summary).",
+    "Raw wire/journals remain private and gitignored; only this sanitized manifest is committed."
+  ],
+  "diagnostics_readme_verification": {
+    "command": "backend/.venv/bin/python scripts/diagnostics.py --attempt-root artifacts/reading-live-v260/live-20261228-phase34/attempts --trace 7988e600-9762-4ab1-bcb4-0f6266e4f28e --attempts",
+    "verified": true,
+    "sections_present": [
+      "Attempt overview",
+      "Generation configuration",
+      "Passage generation",
+      "Passage revisions",
+      "Question generation",
+      "Rejection reasons",
+      "Final result"
+    ],
+    "note": "Diagnostics printed the human-readable README for the trace; raw journal excerpts intentionally omitted from committed artifacts."
+  }
+}

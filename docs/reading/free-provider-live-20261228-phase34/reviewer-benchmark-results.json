@@ -1,0 +1,721 @@
+{
+  "campaign_id": "free-provider-live-20261228-phase34",
+  "tested_commit": "9af8e69931894252677737a72873ba74c67390c6",
+  "provider": "kilo",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "strict_json_schema",
+  "thinking": false,
+  "completed_at": "2026-12-28T16:19:44.281438+00:00",
+  "stop_reason": null,
+  "posts_used": 11,
+  "route_and_mode": "Kilo nvidia/nemotron-3.5-super-vl:free, strict_json_schema, thinking disabled",
+  "notes": [
+    "All 11 live cases ran exactly one inference POST each (plus one zero-POST structural invalid_evidence case).",
+    "All 11 live outputs were schema-valid but contract-invalid, so their acceptance/rejection decisions are inconclusive, not correct or incorrect.",
+    "Contract failures occurred before semantic scoring; this route cannot supply a usable review verdict.",
+    "The zero-POST invalid_evidence structural case was correctly rejected offline without invoking a provider callback."
+  ],
+  "aggregate": {
+    "total": 12,
+    "total_cases": 12,
+    "review_requested": 11,
+    "structural_decisions": 1,
+    "schema_valid": 11,
+    "contract_valid": 0,
+    "correct": 1,
+    "incorrect": 0,
+    "inconclusive": 11,
+    "true_positive": 1,
+    "false_positive": 0,
+    "true_negative": 0,
+    "false_negative": 0,
+    "precision": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "recall": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "f1": {
+      "value": 1.0,
+      "numerator": 2,
+      "denominator": 2
+    },
+    "decisive_coverage": {
+      "value": 0.08333333333333333,
+      "numerator": 1,
+      "denominator": 12
+    },
+    "clean_case_acceptance": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2
+    },
+    "defective_case_rejection": {
+      "value": 0.1,
+      "numerator": 1,
+      "denominator": 10
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_negative_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "errors": {
+      "contract": 11
+    },
+    "answer_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "evidence_on_unsolved": 0,
+    "evidence": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "exact_evidence": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "contract_error_counts": {
+    "finding_dependency_targets": 1,
+    "whole_passage_evidence": 6,
+    "review_quality_distractors_plausible": 1,
+    "excerpt_not_found": 1,
+    "finding_leakage_targets": 2
+  },
+  "live_cases": [
+    {
+      "case": "clean",
+      "expected_acceptance": true,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "finding_dependency_targets",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 75410,
+      "defects": [
+        {
+          "stage": "review_contract",
+          "code": "finding_dependency_targets",
+          "entity": "module",
+          "path": [
+            "module"
+          ],
+          "observed": "finding_dependency_targets",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "questions",
+            "options"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_review"
+        }
+      ],
+      "decoded_summary": {
+        "finding_count": 2,
+        "finding_dimensions": [
+          "leakage",
+          "leakage"
+        ],
+        "finding_severities": [
+          "major",
+          "major"
+        ],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": false,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "wrong_key",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 86940,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "ambiguous",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 64041,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "unanswerable",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 66615,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "unsupported_inference",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "review_quality_distractors_plausible",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 61279,
+      "defects": [
+        {
+          "stage": "review_contract",
+          "code": "review_quality_distractors_plausible",
+          "entity": "module",
+          "path": [
+            "quality",
+            "distractors_plausible"
+          ],
+          "observed": {
+            "flag": false,
+            "matching_finding_indexes": []
+          },
+          "category": "contract",
+          "severity": null,
+          "expected": "Set distractors_plausible to false exactly when a supported distractors finding is present.",
+          "required_correction": "Set distractors_plausible to false exactly when a supported distractors finding is present.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "questions",
+            "options"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_review"
+        }
+      ],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": false,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "implausible_distractor",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 74284,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 1,
+        "finding_dimensions": [
+          "leakage"
+        ],
+        "finding_severities": [
+          "major"
+        ],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": false,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "multiple_answers",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 70749,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "leakage",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "whole_passage_evidence",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 53836,
+      "defects": [],
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": true,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "difficulty",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "excerpt_not_found",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 59934,
+      "defects": [
+        {
+          "stage": "review_response_evidence",
+          "code": "excerpt_not_found",
+          "entity": "q-a-10",
+          "path": [
+            "evidence",
+            "anchors",
+            0,
+            "text"
+          ],
+          "observed": {
+            "classification": "text_mismatch",
+            "passage_id": "passage-53c54429b6c252064bf9ff1f161e8b09",
+            "paragraph_id": "para-c7ca378b368ca8f66c9a66b2c59cbc97",
+            "matching_paragraph_refs": []
+          },
+          "category": "contract",
+          "severity": null,
+          "invalid_reference": "f",
+          "available_identifiers": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "expected": "Quote an exact substring of the specified paragraph.",
+          "required_correction": "Quote an exact substring of the specified paragraph.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "questions",
+            "options"
+          ],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_review"
+        }
+      ],
+      "decoded_summary": {
+        "finding_count": 1,
+        "finding_dimensions": [
+          "leakage"
+        ],
+        "finding_severities": [
+          "major"
+        ],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": false,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "competency",
+      "expected_acceptance": false,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "finding_leakage_targets",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 137035,
+      "defects": [
+        {
+          "stage": "review_contract",
+          "code": "finding_leakage_targets",
+          "entity": "module",
+          "path": [
+            "findings",
+            1,
+            "affected"
+          ],
+          "observed": {
+            "affected": [
+              "q-a-9"
+            ]
+          },
+          "category": "contract",
+          "severity": null,
+          "available_identifiers": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "expected": "Name both the clue question and the question it helps answer.",
+          "required_correction": "Name both the clue question and the question it helps answer.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "questions",
+            "options"
+          ],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_review"
+        }
+      ],
+      "decoded_summary": {
+        "finding_count": 2,
+        "finding_dimensions": [
+          "distractors",
+          "leakage"
+        ],
+        "finding_severities": [
+          "major",
+          "major"
+        ],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": false,
+          "free_of_cross_item_leakage": false,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "advisory",
+      "expected_acceptance": true,
+      "decision": null,
+      "error_source": "contract",
+      "review_error": "finding_leakage_targets",
+      "schema_valid": true,
+      "contract_valid": false,
+      "posts_used": 1,
+      "latency_ms": 67857,
+      "defects": [
+        {
+          "stage": "review_contract",
+          "code": "finding_leakage_targets",
+          "entity": "module",
+          "path": [
+            "findings",
+            0,
+            "affected"
+          ],
+          "observed": {
+            "affected": [
+              "q-a-9"
+            ]
+          },
+          "category": "contract",
+          "severity": null,
+          "available_identifiers": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "expected": "Name both the clue question and the question it helps answer.",
+          "required_correction": "Name both the clue question and the question it helps answer.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "questions",
+            "options"
+          ],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_review"
+        }
+      ],
+      "decoded_summary": {
+        "finding_count": 1,
+        "finding_dimensions": [
+          "leakage"
+        ],
+        "finding_severities": [
+          "major"
+        ],
+        "quality": {
+          "cefr_plausible": true,
+          "competency_fit": true,
+          "distractors_plausible": true,
+          "free_of_cross_item_leakage": false,
+          "fair_and_accessible": true,
+          "topic_and_genre_fit": true,
+          "writing_burden_appropriate": true,
+          "passages_independent": true
+        },
+        "units_marked_unsolved": 0
+      }
+    },
+    {
+      "case": "invalid_evidence",
+      "expected_acceptance": false,
+      "decision": "correct_rejection",
+      "error_source": null,
+      "review_error": null,
+      "schema_valid": null,
+      "contract_valid": null,
+      "posts_used": 0,
+      "latency_ms": null,
+      "defects": null,
+      "decoded_summary": {
+        "finding_count": 0,
+        "finding_dimensions": [],
+        "finding_severities": [],
+        "quality": {},
+        "units_marked_unsolved": 0
+      }
+    }
+  ],
+  "structural_zero_post_case": {
+    "case": "invalid_evidence",
+    "result": {
+      "case": "invalid_evidence",
+      "expected_acceptance": false,
+      "structural_failure": "excerpt_not_found",
+      "review_requested": false,
+      "accepted": false,
+      "decision": "correct_rejection",
+      "error_source": null
+    },
+    "posts_used": 0,
+    "provider_called": false,
+    "benchmark_cases": [
+      "clean",
+      "wrong_key",
+      "ambiguous",
+      "unanswerable",
+      "unsupported_inference",
+      "implausible_distractor",
+      "multiple_answers",
+      "leakage",
+      "difficulty",
+      "competency",
+      "advisory",
+      "invalid_evidence"
+    ]
+  }
+}
