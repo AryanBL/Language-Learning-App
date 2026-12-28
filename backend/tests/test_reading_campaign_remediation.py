@@ -70,3 +70,66 @@ def test_reported_ambiguity_blocks_even_when_answers_agree():
     assert result["decision"] == "correct_rejection"
     assert result["review_error"] == "review_ambiguity"
     assert result["findings"]["true_positive"] == 1
+
+
+@pytest.mark.parametrize(
+    ("citations", "contract_valid", "expected_counts"),
+    [
+        (["f3", "g3"], True, (2, 0, 0)),
+        (["f3", "g1"], True, (1, 1, 1)),
+        (["f3", "g3", "g4"], True, (2, 1, 0)),
+        (["f3"], False, None),
+        (["f3", "g99"], False, None),
+    ],
+)
+def test_synthesis_evidence_requires_both_relevant_contributions(
+    citations, contract_valid, expected_counts,
+):
+    def replay(schema, operation, packet, system):
+        passage = packet["public"]["passages"][0]
+        assert {p["ref"] for p in passage["paragraphs"]} >= {"f", "g"}
+        assert {"f3", "g3"} <= set(passage["sentence_ids"])
+        value = deepcopy(REPLAY["clean"])
+        value["units"]["q-a-10"]["evidence"] = {
+            "kind": "text", "anchors": [], "sentence_ids": citations,
+        }
+        return value, {}
+
+    clean = reviewer_benchmark.CASES[0]
+    result = reviewer_benchmark.run(replay, [clean])[0]["runs"][0]
+    assert result["contract_valid"] is contract_valid
+    if expected_counts is None:
+        assert "evidence" not in result
+        return
+    tp, fp, fn = expected_counts
+    # The other items contribute ten matches and the missing paragraph h claim.
+    assert result["evidence"] == {
+        "true_positive": 10 + tp, "false_positive": fp, "false_negative": 1 + fn,
+    }
+    assert result["evidence_precision"]["value"] == (10 + tp) / (10 + tp + fp)
+    assert result["evidence_recall"]["value"] == (10 + tp) / (11 + tp + fn)
+
+
+def test_aligned_citations_do_not_credit_incomplete_or_overbroad_quotes():
+    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    passage = assembly.questions["q-a-1"].passage
+    paragraph = passage.paragraphs["a"]
+    a1 = passage.sentences["a1"]
+    a2 = passage.sentences["a2"]
+
+    def location(start, end):
+        return (passage.public["id"], paragraph["id"], start, end)
+
+    expected = ({location(0, len("On King Street,"))}, set(), False, False)
+    actual = ({
+        location(a1.start, a2.end),
+        location(0, len("On King Street,")),
+    }, set(), False, False)
+    assert reviewer_benchmark._evidence_counts(actual, expected, passage, {}) == {
+        "true_positive": 1, "false_positive": 1, "false_negative": 0,
+    }
+    actual = ({location(0, len("On King"))}, set(), False, False)
+    assert reviewer_benchmark._evidence_counts(actual, expected, passage, {}) == {
+        "true_positive": 0, "false_positive": 1, "false_negative": 1,
+    }

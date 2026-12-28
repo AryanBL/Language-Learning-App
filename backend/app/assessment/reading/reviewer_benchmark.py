@@ -8,6 +8,7 @@ from time import monotonic
 from typing import Any
 
 from . import bank, review_contract, scope
+from .assembly import exact_offset
 from .authoring import IndependentSolve
 from .decisions import REJECTING_SEVERITIES
 from .defects import DraftFailure, FailureCategory, categorize
@@ -340,6 +341,84 @@ def _evidence_locations(evidence):
     )
 
 
+def _citation_fragments(locations, passage):
+    """Partition long citations using the same frozen index sent to the reviewer."""
+    refs = {paragraph["id"]: ref for ref, paragraph in passage.paragraphs.items()}
+    return {
+        (passage_id, paragraph_id, max(start, sentence.start), min(end, sentence.end))
+        for passage_id, paragraph_id, start, end in locations
+        for sentence in passage.sentences.values()
+        if sentence.paragraph == refs[paragraph_id]
+        and start < sentence.end and sentence.start < end
+    }
+
+
+def _evidence_counts(actual, expected, passage, alternatives):
+    """Score contained gold excerpts or curated equivalents, one match per claim."""
+    actual_text, actual_searched = actual[:2] if actual else (set(), set())
+    expected_text, expected_searched = expected[:2]
+    fragments = _citation_fragments(actual_text, passage)
+    claims = sorted(_citation_fragments(expected_text, passage))
+    options = [
+        [
+            fragment for fragment in sorted(fragments)
+            if any(
+                fragment[:2] == location[:2]
+                and fragment[2] <= location[2] and fragment[3] >= location[3]
+                for location in (claim, *alternatives.get(claim, ()))
+            )
+        ]
+        for claim in claims
+    ]
+    owners = {}
+
+    def assign(claim, visited):
+        for fragment in options[claim]:
+            if fragment in visited:
+                continue
+            visited.add(fragment)
+            if fragment not in owners or assign(owners[fragment], visited):
+                owners[fragment] = claim
+                return True
+        return False
+
+    for claim in range(len(claims)):
+        assign(claim, set())
+    # A full-sentence ID and a contained excerpt can refer to the same claim.
+    # An unrelated sentence, even inside a long citation, still counts as extra evidence.
+    equivalent = set().union(*(set(fragments_) for fragments_ in options))
+    duplicate_aliases = {
+        fragment for fragment in equivalent - owners.keys()
+        if any(
+            fragment in options[claim] and fragment[:2] == used[:2]
+            and (fragment[2] <= used[2] <= used[3] <= fragment[3]
+                 or used[2] <= fragment[2] <= fragment[3] <= used[3])
+            for used, claim in owners.items()
+        )
+    }
+    return Counter(
+        true_positive=len(owners) + len(actual_searched & expected_searched),
+        false_positive=len(fragments - owners.keys() - duplicate_aliases)
+        + len(actual_searched - expected_searched),
+        false_negative=len(claims) - len(owners) + len(expected_searched - actual_searched),
+    )
+
+
+def _annotated_alternatives(slot, passage, expected_text):
+    if slot != "q-a-10":
+        return {}
+    # Paragraph g's transport test is a concrete alternative to the general
+    # transferability claim. Paragraph f's measurement is still a separate requirement.
+    paragraph = passage.paragraphs["g"]
+    start, end = exact_offset(
+        paragraph["text"], "examine when people can reach the building and when they can leave",
+    )
+    return {
+        location: [(passage.public["id"], paragraph["id"], start, end)]
+        for location in expected_text if location[1] == paragraph["id"]
+    }
+
+
 def _evaluate(case, reviewer, source, clean, critic):
     ctx, allocations, slots, base = source
     raw = deepcopy(base)
@@ -444,23 +523,32 @@ def _evaluate(case, reviewer, source, clean, critic):
         and matches(key, reviewed[unit_id].answer)
         for unit_id, key in candidate_keys.items()
     )
-    # Match exact saved spans. Alternative valid grounding requires adjudication.
-    evidence_tp = evidence_fp = evidence_fn = evidence_correct = 0
+    evidence = Counter(true_positive=0, false_positive=0, false_negative=0)
+    exact_evidence = evidence.copy()
+    evidence_correct = evidence_on_unsolved = 0
     for unit_id, key in clean_keys.items():
-        if unit_id == unsolved_id:
-            continue
         actual_evidence = _evidence_locations(reviewed[unit_id].evidence)
+        if unit_id == unsolved_id:
+            if actual_evidence:
+                evidence_on_unsolved += len(actual_evidence[0]) + len(actual_evidence[1])
+            continue
         expected_evidence = _evidence_locations(key.evidence)
         evidence_correct += actual_evidence == expected_evidence
-        if actual_evidence is None:
-            evidence_fn += len(key.evidence.anchors) or len(key.evidence.searched_paragraph_ids)
-            continue
+        slot = questions[unit_id]
+        passage = assembly.questions[slot].passage
+        evidence.update(_evidence_counts(
+            actual_evidence, expected_evidence, passage,
+            _annotated_alternatives(slot, passage, expected_evidence[0]),
+        ))
         for actual_refs, expected_refs in zip(
-            actual_evidence[:2], expected_evidence[:2], strict=True
+            actual_evidence[:2] if actual_evidence else (set(), set()),
+            expected_evidence[:2], strict=True,
         ):
-            evidence_tp += len(actual_refs & expected_refs)
-            evidence_fp += len(actual_refs - expected_refs)
-            evidence_fn += len(expected_refs - actual_refs)
+            exact_evidence.update(
+                true_positive=len(actual_refs & expected_refs),
+                false_positive=len(actual_refs - expected_refs),
+                false_negative=len(expected_refs - actual_refs),
+            )
     actual = Counter(
         (finding.dimension, questions.get(target, target), finding.severity)
         for finding in review.findings
@@ -500,10 +588,15 @@ def _evaluate(case, reviewer, source, clean, critic):
         "error_source": result.get("error_source") or (
             "model" if decision and decision.startswith("incorrect") else None
         ),
-        "evidence": {"true_positive": evidence_tp, "false_positive": evidence_fp,
-                     "false_negative": evidence_fn},
-        "evidence_precision": _rate(evidence_tp, evidence_tp + evidence_fp),
-        "evidence_recall": _rate(evidence_tp, evidence_tp + evidence_fn),
+        "evidence": dict(evidence),
+        "exact_evidence": dict(exact_evidence),
+        "evidence_on_unsolved": evidence_on_unsolved,
+        "evidence_precision": _rate(
+            evidence["true_positive"], evidence["true_positive"] + evidence["false_positive"],
+        ),
+        "evidence_recall": _rate(
+            evidence["true_positive"], evidence["true_positive"] + evidence["false_negative"],
+        ),
         "answer_accuracy": _rate(correct_answers, len(clean_keys)),
         "answer_agreement": _rate(agreement, len(candidate_keys)),
         "exact_evidence_accuracy": _rate(evidence_correct, len(clean_keys) - case.unsolved),
@@ -586,8 +679,9 @@ def summarize(results):
             sum(row.get("answer_accuracy", {}).get("numerator", 0) for row in rows),
             sum(row.get("answer_accuracy", {}).get("denominator", 0) for row in rows),
         ),
+        "evidence_on_unsolved": sum(row.get("evidence_on_unsolved", 0) for row in rows),
     }
-    for metric in ("evidence", "findings"):
+    for metric in ("evidence", "exact_evidence", "findings"):
         totals = Counter()
         for row in rows:
             totals.update(row.get(metric, {}))
