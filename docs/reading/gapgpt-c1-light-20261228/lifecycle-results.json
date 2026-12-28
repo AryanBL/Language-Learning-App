@@ -16,7 +16,7 @@
   "database": "disposable PostgreSQL schema (created and dropped by diagnostic.disposable_bank)",
   "posts_used": 7,
   "outcome": "blocking_structural_defect",
-  "first_failing_stage": "passage_length_check",
+  "first_failing_stage": "question_feasibility",
   "passage_valid": true,
   "independent_review_passed": false,
   "approval_prerequisites_satisfied": false,
@@ -34,9 +34,10 @@
     "content_operations": 7,
     "request_budget_used": 7,
     "call_counts": {
-      "passage": 1,
-      "reference_review": 1,
-      "question_feasibility": 1
+      "passage": 2,
+      "length_repair": 1,
+      "question_feasibility": 2,
+      "reference_review": 2
     },
     "trace_usage": {
       "operations": 7,
@@ -453,9 +454,10 @@
       "content_operations": 7,
       "request_budget_used": 7,
       "call_counts": {
-        "passage": 1,
-        "reference_review": 1,
-        "question_feasibility": 1
+        "passage": 2,
+        "length_repair": 1,
+        "question_feasibility": 2,
+        "reference_review": 2
       },
       "trace_usage": {
         "operations": 7,
@@ -550,7 +552,7 @@
         "available_identifiers": []
       }
     ],
-    "first_failing_stage": "passage_length_check",
+    "first_failing_stage": "question_feasibility",
     "recovery": null,
     "operation_ledger": {
       "candidate_attempts": 2,
