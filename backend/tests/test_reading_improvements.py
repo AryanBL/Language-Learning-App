@@ -1021,7 +1021,8 @@ def test_resume_review_matches_original_and_uses_real_approval(recovery_database
         for field in ("module_hash", "passage_hashes", "semantic_clusters", "duplicate_checks"):
             assert row[field] == normal[field]
         assert row["provenance"]["recovery"]["outcome"] == "recovered_accepted"
-        assert row["provenance"]["trace_usage"]["total_tokens"]["sum"] == 3
+        initial = pending["provenance"]["trace_usage"]["total_tokens"]["sum"]
+        assert row["provenance"]["trace_usage"]["total_tokens"]["sum"] == initial + 1
         assert bank.resume_review(db, pending["id"], provider) is None
 
 

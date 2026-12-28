@@ -4,11 +4,43 @@ from pathlib import Path
 
 import pytest
 
-from app.assessment.reading import reviewer_benchmark
+from app.assessment.reading import bank, reviewer_benchmark, scope
+from app.config import get_settings
 
 REPLAY = json.loads(
     (Path(__file__).parent / "fixtures" / "reading_corrected_review_replay.json").read_text(),
 )
+
+
+def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
+    fixture = Path(__file__).parent / "fixtures" / "reading_corrected_c1_passage_replay.json"
+    replay = json.loads(fixture.read_text())
+    ctx = bank.load_blueprint_contexts("en", "C1", "2.6.0", skill_version="2.6.0")["generate"]
+    slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
+    data = {"slots": slots}
+    original = scope.PassageResponse.model_validate(
+        bank._unpack_generation_slots(replay["initial"], slots, passage_only=True, records=[]),
+    )
+    patches = iter(replay["repairs"])
+    repairs = []
+
+    def ask(schema, operation, packet):
+        assert schema is scope.ParagraphRepair and operation == "generate"
+        repairs.append(packet["passage_repair"]["original_words"])
+        passage = scope.PassageResponse.model_validate({"passages": packet["previous_passages"]})
+        patch = schema.model_validate(next(patches))
+        return bank._apply_passage_repair(passage, patch, packet)
+
+    frozen = bank._repair_passage(
+        ask, lambda _: True, lambda *args, **kwargs: None, data,
+        get_settings().model_copy(update={"reading_length_repairs": 2}), slots[0], original,
+    )
+    assert repairs == [247, 532]
+    assert bank._passage_metrics(frozen.model_dump()["passages"])["passage_words"] == 623
+    separate = scope.PassageResponse.model_validate(bank._unpack_generation_slots(
+        replay["next_candidate"], slots, passage_only=True, records=[],
+    ))
+    assert bank._passage_metrics(separate.model_dump()["passages"])["passage_words"] == 553
 
 
 @pytest.mark.parametrize(

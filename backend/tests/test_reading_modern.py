@@ -187,7 +187,9 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
                 diagnostic.run(db, loaded, replay=True)
             return
         replayed = diagnostic.run(db, loaded, replay=True)
-        row = db.execute("SELECT provenance FROM reading_modules").fetchone()["provenance"]
+        row = db.execute(
+            "SELECT public_module FROM reading_modules WHERE status='accepted'",
+        ).fetchone()
     if mode == "partial":
         assert replayed["partial"] and replayed["passage_valid"]
         assert not replayed["questions_projected"] and not replayed["bank_approval_completed"]
@@ -197,11 +199,16 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             replayed.pop("recovery")
             recorded.pop("recovery")
         assert replayed == recorded
-    packet = json.loads(trace["exchanges"][2]["request"]["messages"][-1]["content"]) if (
-        len(trace["exchanges"]) > 2
-    ) else None
-    if packet:
-        assert packet["frozen_passages"] == row["frozen_passages"]
+    if mode == "full":
+        packets = [
+            json.loads(entry["request"]["messages"][-1]["content"])
+            for entry in trace["exchanges"]
+        ]
+        packet = next(p for p in packets if p.get("segment") == "question_feasibility")
+        passage, = row["public_module"]["passages"]
+        assert [p["text"] for p in packet["frozen_passages"][0]["paragraphs"]] == [
+            p["text"] for p in passage["paragraphs"]
+        ]
 
 
 def test_historical_shapes_cannot_pass_modern_segment_validation():
