@@ -1,0 +1,101 @@
+{
+  "campaign_id": "gapgpt-c1-r06-e2e-20261228",
+  "attempt_log_root": "artifacts/reading-live-v260/live-20261228-r06-e2e/attempts",
+  "journal_count": 3,
+  "attempt_logs": [
+    {
+      "attempt_id": "0d08bc40-5f50-4ca1-8b30-6a48ad973033",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "final_status": "rejected",
+      "retry_reason": null,
+      "created": {
+        "timestamp_local": "2026-12-28T23:13:21.380281+03:30",
+        "timestamp_utc": "2026-12-28T19:43:21.380281Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-28T23:15:05.299371+03:30",
+        "timestamp_utc": "2026-12-28T19:45:05.299371Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "cefr_level": "C1",
+      "operation_count": 7,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "rejected",
+        "reference_review": "returned",
+        "approval": "rejected"
+      },
+      "failures": null
+    },
+    {
+      "attempt_id": "ccec4b70-920b-4cab-91fd-cf153e31b56f",
+      "parent_attempt_id": "eda305af-57df-4a2f-8202-5080e6f3d227",
+      "retry_number": 1,
+      "final_status": "rejected",
+      "retry_reason": null,
+      "created": {
+        "timestamp_local": "2026-12-28T23:17:31.340738+03:30",
+        "timestamp_utc": "2026-12-28T19:47:31.340738Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-28T23:18:48.174532+03:30",
+        "timestamp_utc": "2026-12-28T19:48:48.174532Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "cefr_level": "C1",
+      "operation_count": 5,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "draft_schema": "rejected",
+        "question_feasibility": "rejected",
+        "reference_review": "returned",
+        "refine": "rejected",
+        "approval": "rejected"
+      },
+      "failures": null
+    },
+    {
+      "attempt_id": "eda305af-57df-4a2f-8202-5080e6f3d227",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "final_status": "rejected",
+      "retry_reason": null,
+      "created": {
+        "timestamp_local": "2026-12-28T23:16:45.556534+03:30",
+        "timestamp_utc": "2026-12-28T19:46:45.556534Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-28T23:17:31.315905+03:30",
+        "timestamp_utc": "2026-12-28T19:47:31.315905Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "cefr_level": "C1",
+      "operation_count": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "approval": "rejected"
+      },
+      "failures": null
+    }
+  ]
+}

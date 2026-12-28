@@ -1,0 +1,66 @@
+{
+  "campaign_id": "gapgpt-c1-r06-e2e-20261228",
+  "date": "2026-12-28",
+  "branch": "reading-skill-revise",
+  "tested_commit": "427769be39cecd3d6f9225bbd3c26c06f83f1d12",
+  "provider": "gapgpt",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "model": "deepseek-v4.1-flash",
+  "output_mode": "json_object",
+  "thinking": false,
+  "blueprint": "C1",
+  "retry_policy": {
+    "max_candidate_retries": 2,
+    "max_candidate_attempts": 3
+  },
+  "total_posts_used": 15,
+  "total_cost_usd": 0.0208986,
+  "lifecycles": [
+    {
+      "label": "c1-r06-gapgpt-deepseek-v41-json-20261228",
+      "blueprint": "C1",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "output_mode": "json_object",
+      "posts_used": 7,
+      "cost_usd": 0.0106776,
+      "budget_spent_usd": 0.0106776,
+      "budget_remaining_usd": 0.0393224,
+      "halted_reason": null,
+      "retry_policy": {
+        "max_candidate_retries": 2,
+        "max_candidate_attempts": 3
+      },
+      "elapsed_ms": 104891,
+      "error": null,
+      "synced_attempts": 7,
+      "attempt_log_ids": [
+        "0d08bc40-5f50-4ca1-8b30-6a48ad973033"
+      ]
+    },
+    {
+      "label": "c1-r06-gapgpt-deepseek-v41-json-20261228-retry1",
+      "blueprint": "C1",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash",
+      "output_mode": "json_object",
+      "posts_used": 8,
+      "cost_usd": 0.010221,
+      "budget_spent_usd": 0.0208986,
+      "budget_remaining_usd": 0.0291014,
+      "halted_reason": null,
+      "retry_policy": {
+        "max_candidate_retries": 1,
+        "max_candidate_attempts": 2,
+        "campaign_attempt_plan": "retry1"
+      },
+      "elapsed_ms": 123455,
+      "error": null,
+      "synced_attempts": 8,
+      "attempt_log_ids": [
+        "ccec4b70-920b-4cab-91fd-cf153e31b56f",
+        "eda305af-57df-4a2f-8202-5080e6f3d227"
+      ]
+    }
+  ]
+}
