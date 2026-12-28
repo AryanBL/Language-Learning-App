@@ -112,7 +112,7 @@ def expand(scope, slots):
     return scope
 
 
-def packet(details):
+def packet(details, *, index=None):
     scope = set(details["repair_scope"])
     slot = details["slots"][0]
     prev = details["previous_draft"]
@@ -177,8 +177,11 @@ def packet(details):
     }
     if modern:
         packet["sentences"] = annotated_passage(
-            {p["ref"]: p["text"] for p in part["paragraphs"]}
+            {p["ref"]: p["text"] for p in part["paragraphs"]},
+            index=index.sentences if index is not None else None,
         )
+        if index is not None:
+            packet.update(index.packet())
     if any(q["family"] in EXTRACTIVE for q in plan["questions"]):
         fixed_questions = [q for q in prev["questions"] if q["slot"] not in scope]
         fixed_groups = [g for g in passage["groups"] if g["ref"] not in groups]

@@ -88,12 +88,9 @@ def categorize(stage: str, code: str) -> FailureCategory:
     return FailureCategory.STRUCTURAL
 
 GUIDANCE = {
-    "reference_context": (
-        "Edit the expression's paragraph. Start sentence two with the pronoun. Replace other "
-        "occurrences with explicit nouns, and refresh citations that depended on those words. "
-        "The selected pronoun must appear exactly once in that paragraph; if it is absent, "
-        "add it with a concrete antecedent."
-    ),
+    "reference_context": "Use a validated occurrence and its supporting frozen context.",
+    "infeasible_question_slot": "Develop passage support for the allocated reading operation.",
+    "whole_passage_evidence": "Cite different paragraphs for the overall interpretation.",
     "placeholder_option": "Replace each placeholder with a plausible unused matching option.",
     "paragraph_evidence_mismatch": (
         "Your quotation occurs in a different paragraph. Locate it again, correct the "

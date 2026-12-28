@@ -1,6 +1,7 @@
 """Resolve a typed reading draft without changing its educational decisions."""
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from hashlib import sha256
 from typing import Any
@@ -39,6 +40,7 @@ from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
 from . import authoring as author
+from . import preflight
 from .allocation import expand_slots
 from .contracts import MATCHING
 from .review_contract import Review as ReviewDraft
@@ -131,7 +133,7 @@ class PassageRefs:
     paragraphs: dict[str, dict]
     groups: dict[str, dict] = field(default_factory=dict)
     headings: dict[str, dict[str, dict]] = field(default_factory=dict)
-    sentences: dict[str, Sentence] = field(default_factory=dict)
+    sentences: Mapping[str, Sentence] = field(default_factory=dict)
 
     def excerpt_paragraph(self, ref: str, stage: str, path: tuple[str | int, ...]) -> dict:
         paragraph = self.paragraphs.get(ref)
@@ -208,6 +210,10 @@ class Assembly:
     candidate: Candidate
     passages: dict[str, PassageRefs]
     questions: dict[str, QuestionRefs]
+    preparation: preflight.Preparation | None = None
+
+    def sentence_indexes(self):
+        return {passage.public["id"]: passage.sentences for passage in self.passages.values()}
 
     def public_projection(self) -> dict:
         passages = []
@@ -329,7 +335,7 @@ def _options(drafts, namespace, slot, previous, *, shuffle=False):
     return options
 
 
-def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False):
+def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False, index=None):
     ref = draft.slot
     paragraphs = {
         label: retained_id(
@@ -353,7 +359,12 @@ def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False):
         previous.public if previous else None,
     )
     refs = PassageRefs(passage, paragraphs)
-    refs.sentences = sentence_index({label: row["text"] for label, row in paragraphs.items()})
+    if index is not None:
+        if not index.matches(draft.model_dump()):
+            raise failure("passage_version_mismatch")
+        refs.sentences = index.sentences
+    else:
+        refs.sentences = sentence_index({label: row["text"] for label, row in paragraphs.items()})
     groups = indexed(draft.groups, "ref")
     if groups.keys() != {g["ref"] for g in slot["groups"]}:
         raise failure("group_coverage")
@@ -529,16 +540,12 @@ def _reference_expression(draft, passage, namespace, slot, old):
         # Only resolve repetitions when we can name that position publicly.
         pronouns = ("It", "They", "He", "She")
         target = draft.expression.text
-        match = re.match(rf"^[^.!?]+[.!?]\s+({re.escape(target)})\b", source)
+        second = passage.sentences.get(f"{draft.expression.paragraph}2")
+        match = re.match(rf"{re.escape(target)}\b", second.text) if second else None
         if target in pronouns and match:
-            expression = {
-                "id": span_id,
-                "passage_id": passage.public["id"],
-                "paragraph_id": paragraph["id"],
-                "start": match.start(1),
-                "end": match.end(1),
-                "text": match.group(1),
-            }
+            expression = passage.resolved_span(
+                paragraph, span_id, second.start, second.start + match.end(),
+            )
             label = draft.expression.paragraph.upper()
             prompt = (
                 f"In paragraph {label}, what does “{target}” at the start of the "
@@ -559,11 +566,41 @@ def _reference_expression(draft, passage, namespace, slot, old):
     return retained_id(expression, previous), draft.prompt
 
 
+def _approved_reference(draft, passage, namespace, old, answer, preparation):
+    item = preflight.select_reference(draft, preparation.references)
+    candidate = item.candidate
+    index = preparation.index
+    if issue := preflight.approved_reference_issue(item, index):
+        raise DraftFailure(Defect("reference_resolution", "unapproved_reference", observed=issue))
+    expression = passage.resolved_span(
+        passage.paragraphs[candidate.target.paragraph],
+        identifier(namespace, "expression", draft.slot),
+        *preflight.mention_location(index, candidate.target),
+    )
+    expression = retained_id(expression, old.public["response"]["expression"] if old else None)
+    antecedent = passage.resolved_span(
+        passage.paragraphs[candidate.antecedent.paragraph], answer,
+        *preflight.mention_location(index, candidate.antecedent),
+    )
+    context = _evidence(
+        TextEvidence(sentence_ids=candidate.context_sentence_ids), passage, namespace, draft.slot,
+    )["anchors"]
+    locations = {(span["paragraph_id"], span["start"], span["end"])
+                 for span in (expression, antecedent)}
+    anchors = [expression, antecedent, *(
+        span for span in context
+        if (span["paragraph_id"], span["start"], span["end"]) not in locations
+    )]
+    prompt = preflight.reference_prompt(index, candidate)
+    return expression, prompt, _positive(anchors), item.review.explanation
+
+
 def _build_question(
-    draft, slot, passage, passage_spec, namespace, old
+    draft, slot, passage, passage_spec, namespace, old, preparation=None,
 ):
     ref = draft.slot
     prompt = draft.prompt
+    justification = draft.justification
     options: dict[str, dict] = {}
     rules = None
     if isinstance(draft, DraftTFNG | author.WriterClaim):
@@ -619,7 +656,12 @@ def _build_question(
         selected = lookup(options, draft.answer)
         answer = selected["id"]
         response = {"options": list(options.values())}
-        if isinstance(draft, DraftReference):
+        if isinstance(draft, DraftReference) and preparation is not None:
+            expression, prompt, evidence, justification = _approved_reference(
+                draft, passage, namespace, old, answer, preparation,
+            )
+            response["expression"] = expression
+        elif isinstance(draft, DraftReference):
             expression, prompt = _reference_expression(
                 draft, passage, namespace, ref, old
             )
@@ -692,7 +734,7 @@ def _build_question(
     return QuestionRefs(passage, public, options), {
         "unit_id": public["id"],
         "answer": answer,
-        "justification": draft.justification,
+        "justification": justification,
         "evidence": evidence,
         "normalization": rules,
     }
@@ -739,6 +781,7 @@ def assemble(
     previous: Assembly | None = None,
     previous_draft: author.Generation | None = None,
     replaces: str | None = None,
+    preparation: preflight.Preparation | None = None,
 ) -> Assembly:
     raw_passages, raw_questions = check_draft_allocation(draft, slots)
     passages: dict[str, PassageRefs] = {}
@@ -757,6 +800,7 @@ def assemble(
                 candidate_id,
                 previous.passages.get(ref) if previous else None,
                 shuffle=True,
+                index=preparation.index if preparation else None,
             )
         except DraftFailure as exc:
             defects.extend(exc.at(ref).defects)
@@ -773,6 +817,7 @@ def assemble(
                     spec,
                     candidate_id,
                     previous.questions.get(qref) if previous else None,
+                    preparation,
                 )
                 if "difficulty" in definition:
                     built.public["difficulty"] = definition["difficulty"]
@@ -806,7 +851,32 @@ def assemble(
             "generation": {"rationale": draft.rationale, "replaces_candidate_id": replaces},
         }
     )
-    return Assembly(candidate, passages, questions)
+    return Assembly(candidate, passages, questions, preparation)
+
+
+def verify_restored_references(draft, assembly):
+    preparation = assembly.preparation
+    keys = {key.unit_id: key for key in assembly.candidate.private_answers}
+    references = {item.slot: item for item in draft.questions if isinstance(item, DraftReference)}
+    if set(references) != {
+        slot for slot, question in assembly.questions.items()
+        if question.public["family"] == "REFERENCE_IDENTIFICATION"
+    }:
+        raise failure("unapproved_reference")
+    for slot, item in references.items():
+        question = assembly.questions[slot]
+        key = keys[question.public["id"]]
+        answer = question.options[item.answer]["id"]
+        expression, prompt, evidence, justification = _approved_reference(
+            item, question.passage, assembly.candidate.candidate_id, question, answer, preparation,
+        )
+        expected_spans = [span_location(Span.model_validate(span)) for span in evidence["anchors"]]
+        if (
+            answer != key.answer or expression != question.public["response"]["expression"]
+            or prompt != question.public["prompt"] or justification != key.justification
+            or expected_spans != [span_location(span) for span in key.evidence.anchors]
+        ):
+            raise failure("unapproved_reference")
 
 
 def _review_reference(evidence, question, answer):
@@ -958,6 +1028,7 @@ def assemble_review(
                             raise ReadingError("paragraph_evidence_mismatch")
                     validate_evidence(
                         Evidence.model_validate(evidence), answer, unit, passages[unit.passage_id],
+                        index=question.passage.sentences if assembly.preparation else None,
                     )
                 except ReadingError as exc:
                     raise DraftFailure(Defect(

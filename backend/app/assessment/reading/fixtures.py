@@ -107,7 +107,10 @@ def timed_draft(data):
             words = [fragment(i) for i, position in enumerate(positions) if position == j]
             text = "The register lists " + ", ".join(words or [fragment(j)]) + "."
             if j == 1:
-                text += " It is open."
+                text += (
+                    " It is open. The cabinet and the ledger are locked, and "
+                    "the noticeboard is covered."
+                )
             target = round(slot["words"]["target"] / count)
             sentences = ENGLISH
             if j == 1:
@@ -142,7 +145,7 @@ def timed_draft(data):
             ref = refs[positions[i]]
             anchor = dict(paragraph=ref, text=fragment(i))
             anchors = [anchor]
-            if q["competency"] == "R09":
+            if q["competency"] in {"R01", "R09"}:
                 other = paragraphs[(i + 2) % count]
                 anchors.append(dict(paragraph=other["ref"], text=other["text"].split(".")[0]))
             evidence = dict(kind="text", anchors=anchors)
@@ -165,7 +168,9 @@ def timed_draft(data):
                     answer="a",
                     options=[
                         dict(ref="a", text="The register"),
-                        dict(ref="b", text="The building"),
+                        dict(ref="b", text="The cabinet"),
+                        dict(ref="c", text="the ledger"),
+                        dict(ref="d", text="the noticeboard"),
                     ],
                 )
             elif family in EXTRACTIVE:
@@ -213,6 +218,57 @@ class ReadingFixture:
                 question["slot"]: question for question in data["previous_draft"]["questions"]
                 if question["slot"] in data["repair_scope"]
             }}
+        from . import preflight
+
+        if data.get("segment") == preflight.PLANNING:
+            draft = timed_draft(data)
+            sentences = data["sentence_index"]
+            rows, candidates = [], []
+            items = draft.model_dump()["questions"]
+            for slot, item in zip(data["slot_requirements"], items, strict=True):
+                if item["family"] == "REFERENCE_IDENTIFICATION":
+                    ids = ["b1", "b2", "b3"]
+                    candidates.append({
+                        "id": "ref-register", "slot": item["slot"], "reference_type": "pronoun",
+                        "target": {**item["expression"], "sentence_id": "b2"},
+                        "antecedent": {**item["referent"], "sentence_id": "b1"},
+                        "context_sentence_ids": ids,
+                        "grammatical_explanation": "It resumes the singular subject The register.",
+                        "distractors": [
+                            o["text"] for o in item["options"] if o["ref"] != item["answer"]
+                        ],
+                    })
+                else:
+                    evidence = item.get("judgment", item)["evidence"]
+                    ids = [
+                        next(sentence["id"] for sentence in sentences
+                             if sentence["paragraph"] == anchor["paragraph"]
+                             and anchor["text"] in sentence["text"])
+                        for anchor in evidence["anchors"]
+                    ]
+                rows.append({
+                    "slot": slot["slot"], "feasible": True, "evidence_sentence_ids": ids,
+                    "rationale": "Synthetic fixture has evidence for the assigned operation.",
+                })
+            return {
+                "passage_version": data["passage_version"], "slots": rows,
+                "reference_candidates": candidates,
+            }
+        if data.get("segment") == preflight.REVIEW:
+            return {
+                "passage_version": data["passage_version"],
+                "verdicts": [{
+                    "id": item["id"], "verdict": "unique",
+                    "resolved_antecedent": {
+                        "paragraph": "b", "sentence_id": "b1", "text": "The register",
+                    },
+                    "explanation": "It resumes the singular subject The register.",
+                    "distractors": [{
+                        "text": text, "plausible": True, "ruled_out": True,
+                        "explanation": "The object occurs later and is not described as open.",
+                    } for text in item["options"] if text != "The register"],
+                } for item in data["reference_candidates"]],
+            }
         self.draft = timed_draft(data)
         value = self.draft.model_dump()
         segment = data.get("segment")

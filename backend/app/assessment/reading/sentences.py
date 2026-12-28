@@ -5,8 +5,12 @@ is built once from the canonical paragraph text and travels with the frozen
 passage, so a later tokenizer change cannot change an existing citation.
 """
 
+import json
 import re
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+from types import MappingProxyType
 
 SENTENCE_INDEX_VERSION = "sentence-index-1"
 _ABBREVIATIONS = frozenset({
@@ -22,6 +26,65 @@ class Sentence:
     start: int
     end: int
     text: str
+
+
+@dataclass(frozen=True)
+class FrozenPassageIndex:
+    slot: str
+    title: str
+    paragraphs: Mapping[str, str]
+    sentences: Mapping[str, Sentence]
+    version: str
+
+    @classmethod
+    def freeze(cls, passage: dict):
+        paragraphs = {p["ref"]: p["text"] for p in passage["paragraphs"]}
+        return cls._from_sentences(passage, sentence_index(paragraphs))
+
+    @classmethod
+    def _from_sentences(cls, passage: dict, sentences: dict[str, Sentence]):
+        paragraphs = {p["ref"]: p["text"] for p in passage["paragraphs"]}
+        version = sha256(json.dumps([
+            SENTENCE_INDEX_VERSION, passage["slot"], passage["title"], list(paragraphs.items()),
+            [asdict(sentence) for sentence in sentences.values()],
+        ], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        return cls(
+            passage["slot"], passage["title"], MappingProxyType(paragraphs),
+            MappingProxyType(sentences), version,
+        )
+
+    def matches(self, passage: dict) -> bool:
+        return (
+            self.slot == passage["slot"]
+            and self.title == passage["title"]
+            and list(self.paragraphs.items()) == [
+                (p["ref"], p["text"]) for p in passage["paragraphs"]
+            ]
+        )
+
+    def packet(self) -> dict:
+        return {
+            "passage_version": self.version,
+            "sentence_index_version": SENTENCE_INDEX_VERSION,
+            "sentence_index": [asdict(sentence) for sentence in self.sentences.values()],
+        }
+
+    @classmethod
+    def restore(cls, passage: dict, packet: dict):
+        rows = [Sentence(**row) for row in packet["sentence_index"]]
+        index = cls._from_sentences(passage, {row.id: row for row in rows})
+        if (
+            packet["sentence_index_version"] != SENTENCE_INDEX_VERSION
+            or packet["passage_version"] != index.version
+            or len(rows) != len(index.sentences)
+        ):
+            raise ValueError("passage_version_mismatch")
+        for row in rows:
+            source = index.paragraphs[row.paragraph]
+            if not (0 <= row.start < row.end <= len(source)
+                    and source[row.start:row.end] == row.text):
+                raise ValueError("passage_version_mismatch")
+        return index
 
 
 def _ends_sentence(text: str, end: int) -> bool:
@@ -54,7 +117,7 @@ def split_sentences(text: str) -> list[tuple[int, int, str]]:
     value = tail.strip()
     if value:
         leading = len(tail) - len(tail.lstrip())
-        spans.append((start + leading, len(text), value))
+        spans.append((start + leading, len(text.rstrip()), value))
     return spans
 
 
@@ -73,7 +136,7 @@ def sentence_index(paragraphs: dict[str, str]) -> dict[str, Sentence]:
 
 
 def annotated_passage(
-    paragraphs: dict[str, str], *, index: dict[str, Sentence] | None = None,
+    paragraphs: dict[str, str], *, index: Mapping[str, Sentence] | None = None,
 ) -> list[dict]:
     if index is None:
         index = sentence_index(paragraphs)

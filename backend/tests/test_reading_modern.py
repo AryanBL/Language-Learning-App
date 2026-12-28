@@ -146,7 +146,10 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         assert seen.count("review") == 2  # Repeated identical structural defects stop early.
     else:
         assert recorded["bank_approval_completed"], recorded
-        assert seen == ["passage", "length_repair", "questions", "refine", "review"]
+        assert seen == [
+            "passage", "length_repair", "question_feasibility", "reference_review",
+            "questions", "refine", "review",
+        ]
     if mode == "recover":
         with diagnostic.disposable_bank(database) as db:
             pending = trace["pending"]

@@ -147,10 +147,11 @@ def validate_span(span: Span, passage: Passage):
     check_span_location(span, passage.id, text)
 
 
-def _canonical_citation(span, passage, path):
+def _canonical_citation(span, passage, path, index=None):
     paragraphs = {chr(ord("a") + i): p for i, p in enumerate(passage.paragraphs)}
     paragraph_ref = next(ref for ref, p in paragraphs.items() if p.id == span.paragraph_id)
-    index = sentence_index({paragraph_ref: paragraphs[paragraph_ref].text})
+    if index is None:
+        index = sentence_index({paragraph_ref: paragraphs[paragraph_ref].text})
     return (
         {"path": path, "span_id": span.id},
         span_record(span, index.values(), paragraph_ref),
@@ -162,6 +163,8 @@ def validate_evidence(
     answer: str | list[str],
     unit: ScoringUnit,
     passage: Passage,
+    *,
+    index=None,
 ):
     if isinstance(unit, TrueFalseNotGiven) and answer == "NOT_GIVEN":
         # The reviewer or generator must search the whole passage. Paragraph
@@ -193,13 +196,19 @@ def validate_evidence(
             j = seen[location]
             raise ReadingError("duplicate_span", entity=unit.id, observed=span_conflict(
                 unit.id,
-                _canonical_citation(evidence.anchors[j], passage, ("evidence", "anchors", j)),
-                _canonical_citation(span, passage, ("evidence", "anchors", i)),
+                _canonical_citation(
+                    evidence.anchors[j], passage, ("evidence", "anchors", j), index,
+                ),
+                _canonical_citation(span, passage, ("evidence", "anchors", i), index),
                 classification="exact_duplicate", rule="unique_resolved_evidence_per_question",
             ))
         seen[location] = i
     if unit.competency == "R09":
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
+    if index is not None and unit.competency == "R01":
+        require(
+            len({span.paragraph_id for span in evidence.anchors}) >= 2, "whole_passage_evidence",
+        )
     if isinstance(unit, MatchingHeading) and unit.family == "MATCHING_HEADINGS":
         require(
             any(span.paragraph_id == unit.response.paragraph_id for span in evidence.anchors),
@@ -237,9 +246,9 @@ def validate_evidence(
             raise ReadingError("reference_target", observed={
                 "classification": "invalid_semantic_reference", "reason": "antecedent_order",
                 "expression": _canonical_citation(
-                    expression, passage, ("response", "expression"),
+                    expression, passage, ("response", "expression"), index,
                 )[1],
-                "referent": _canonical_citation(target, passage, ("evidence", "anchors"))[1],
+                "referent": _canonical_citation(target, passage, ("evidence", "anchors"), index)[1],
             })
     if isinstance(unit, ShortAnswer | SentenceCompletion):
         answers = [answer] if isinstance(answer, str) else answer
@@ -510,7 +519,8 @@ def _visible_strings(public: PublicModule):
 
 @traced
 def validate_candidate(
-    candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
+    candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False,
+    sentence_indexes=None,
 ):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
     require(candidate.contract_version == ctx.skill_version, "contract_version")
@@ -533,6 +543,7 @@ def validate_candidate(
     }
     assigned_headings: dict[str, set[str]] = {}
     bp = ctx.blueprint
+    indexes = sentence_indexes or {}
     for unit in public.scoring_units:
         key = keys[unit.id]
         with validation_entity(unit.id):
@@ -545,7 +556,8 @@ def validate_candidate(
                 )
             passage = passages[unit.passage_id]
             require(bool(key.justification.strip()), "missing_justification")
-            validate_evidence(key.evidence, key.answer, unit, passage)
+            index = indexes.get(passage.id)
+            validate_evidence(key.evidence, key.answer, unit, passage, index=index)
             for i, span in enumerate(key.evidence.anchors):
                 path = ("evidence", "anchors", i)
                 other_id, other_span, other_path = spans.setdefault(span.id, (unit.id, span, path))
@@ -554,8 +566,9 @@ def validate_candidate(
                         unit.id,
                         _canonical_citation(
                             other_span, passages[other_span.passage_id], other_path,
+                            indexes.get(other_span.passage_id),
                         ),
-                        _canonical_citation(span, passage, path),
+                        _canonical_citation(span, passage, path, index),
                         other_question_id=other_id, classification="conflicting_span_id",
                         rule="one_location_per_span_id",
                     ))
@@ -647,7 +660,10 @@ def validate_candidate(
 
 
 @traced
-def validate_review(candidate: Candidate, review: Review, *, warnings: list[str] | None = None):
+def validate_review(
+    candidate: Candidate, review: Review, *, warnings: list[str] | None = None,
+    sentence_indexes=None,
+):
     """Acceptance for the severity contract. Minor findings are advisory."""
     from .decisions import difficulty_verdict_issue, review_contract_issues, review_quality_issues
 
@@ -683,7 +699,10 @@ def validate_review(candidate: Candidate, review: Review, *, warnings: list[str]
             if result.evidence is None:
                 raise ReadingError("review_missing_evidence")
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-            validate_evidence(result.evidence, result.answer, unit, passages[unit.passage_id])
+            validate_evidence(
+                result.evidence, result.answer, unit, passages[unit.passage_id],
+                index=(sentence_indexes or {}).get(unit.passage_id),
+            )
             rules = keys[result.unit_id].normalization
             if rules is not None:
                 require(
