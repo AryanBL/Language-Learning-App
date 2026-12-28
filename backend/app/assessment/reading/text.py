@@ -20,9 +20,10 @@ SCORING_VERSION = "reading-objective-1"
 class ReadingError(ValueError):
     """Stable diagnostic reason without content or answer keys."""
 
-    def __init__(self, code: str, *, entity: str | None = None):
+    def __init__(self, code: str, *, entity: str | None = None, observed: dict | None = None):
         super().__init__(code)
         self.entity = entity
+        self.observed = observed
 
 
 @contextmanager

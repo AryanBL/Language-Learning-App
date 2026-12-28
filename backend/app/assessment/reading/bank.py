@@ -2025,7 +2025,7 @@ def _check_refinement(original, successor):
 
 
 def _validation_defect(exc, stage, assembly: Assembly):
-    return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity)))
+    return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity), observed=exc.observed))
 
 
 def _review_defects(review, assembly, error):
@@ -2132,7 +2132,8 @@ def _review_projection(assembly, skill_version):
     configuration.require_active_skill(skill_version)
     for row, passage in zip(projection["passages"], assembly.passages.values(), strict=True):
         row["sentences"] = annotated_passage(
-            {ref: paragraph["text"] for ref, paragraph in passage.paragraphs.items()}
+            {ref: paragraph["text"] for ref, paragraph in passage.paragraphs.items()},
+            index=passage.sentences,
         )
     for item in projection["questions"]:
         item["contextual_scope"] = (
@@ -2292,6 +2293,13 @@ def _restore_assembly(candidate: Candidate, frozen: dict) -> Assembly:
     passages = {}
     for entry in frozen["passages"]:
         paragraphs = dict(entry["paragraphs"])
+        if list(paragraphs.values()) != entry["public"]["paragraphs"]:
+            raise DraftFailure(Defect(
+                "reference_resolution", "invalid_span", entry["slot"],
+                path=("review_input", "passages", entry["slot"], "paragraphs"),
+                observed={"classification": "passage_version_mismatch",
+                          "passage_id": entry["public"]["id"]},
+            ))
         passages[entry["slot"]] = PassageRefs(
             public=entry["public"],
             paragraphs=paragraphs,
@@ -2409,13 +2417,15 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
 
     def fail(
         outcome, category, code, *, retry=False, delay=None, duplicate_checks=None,
-        operation="review",
+        operation="review", defects=(),
     ):
         meta.update(last_failure_category=category.value, last_failure_code=code)
         event = {
             "stage": operation, "operation": operation, "code": code,
             "category": category.value, "attempt": meta.get("attempts", 0), "terminal": not retry,
         }
+        if defects:
+            event["defects"] = [defect.record() for defect in defects]
         provenance.setdefault("recovery_events", []).append(event)
         attempt_log.record(operation, "recovery-rejected", code=code, status="rejected",
                            data=event, section="Rejection reasons")
@@ -2519,6 +2529,11 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 )
                 persist()
         projection = _review_projection(assembly, skill_version)
+    except DraftFailure as exc:
+        return fail(
+            "recovery_unrecoverable", FailureCategory.STRUCTURAL, "invalid_recovery_input",
+            defects=exc.defects,
+        )
     except (HTTPException, KeyError, ValueError, TypeError):
         return fail("recovery_unrecoverable", FailureCategory.STRUCTURAL, "invalid_recovery_input")
 
@@ -3545,8 +3560,12 @@ def _generate(
                 previous_draft = previous.model_dump()
                 passage = previous_draft["passages"][0]
                 if passage["slot"] not in scope:
+                    reference_slots = {
+                        q["slot"] for q in previous_draft["questions"]
+                        if q["family"] == "REFERENCE_IDENTIFICATION"
+                    }
                     for defect in details["defects"]:
-                        if defect["code"] in {
+                        if defect["entity"] in reference_slots and defect["code"] in {
                             "reference_context",
                             "reference_target",
                             "excerpt_not_found",

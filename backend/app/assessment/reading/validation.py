@@ -19,7 +19,14 @@ from app.assessment.reading.contracts import (
     Span,
     TrueFalseNotGiven,
 )
+from app.assessment.reading.evidence import (
+    check_span_location,
+    span_conflict,
+    span_location,
+    span_record,
+)
 from app.assessment.reading.profiles import is_weighted
+from app.assessment.reading.sentences import sentence_index
 from app.assessment.reading.skill import (
     COMPATIBLE,
     Allocation,
@@ -136,12 +143,17 @@ def distinct(values):
 
 
 def validate_span(span: Span, passage: Passage):
-    text = next((p.text for p in passage.paragraphs if p.id == span.paragraph_id), "")
-    require(
-        span.passage_id == passage.id
-        and 0 <= span.start < span.end <= len(text)
-        and text[span.start : span.end] == span.text,
-        "invalid_span",
+    text = next((p.text for p in passage.paragraphs if p.id == span.paragraph_id), None)
+    check_span_location(span, passage.id, text)
+
+
+def _canonical_citation(span, passage, path):
+    paragraphs = {chr(ord("a") + i): p for i, p in enumerate(passage.paragraphs)}
+    paragraph_ref = next(ref for ref, p in paragraphs.items() if p.id == span.paragraph_id)
+    index = sentence_index({paragraph_ref: paragraphs[paragraph_ref].text})
+    return (
+        {"path": path, "span_id": span.id},
+        span_record(span, index.values(), paragraph_ref),
     )
 
 
@@ -171,10 +183,21 @@ def validate_evidence(
             and evidence.contradiction_absent is None,
             "missing_evidence",
         )
-    require(distinct((span.paragraph_id, span.start, span.end) for span in evidence.anchors),
-            "duplicate_span")
+    # Validate ownership and text before comparing any locations.
     for span in evidence.anchors:
         validate_span(span, passage)
+    seen = {}
+    for i, span in enumerate(evidence.anchors):
+        location = span_location(span)
+        if location in seen:
+            j = seen[location]
+            raise ReadingError("duplicate_span", entity=unit.id, observed=span_conflict(
+                unit.id,
+                _canonical_citation(evidence.anchors[j], passage, ("evidence", "anchors", j)),
+                _canonical_citation(span, passage, ("evidence", "anchors", i)),
+                classification="exact_duplicate", rule="unique_resolved_evidence_per_question",
+            ))
+        seen[location] = i
     if unit.competency == "R09":
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
     if isinstance(unit, MatchingHeading) and unit.family == "MATCHING_HEADINGS":
@@ -186,27 +209,38 @@ def validate_evidence(
         if not isinstance(answer, str):
             raise ReadingError("reference_span")
         anchors = {span.id: span for span in evidence.anchors}
-        require(
-            anchors.get(unit.response.expression.id) == unit.response.expression
-            and answer in anchors
-            and answer != unit.response.expression.id,
-            "reference_span",
-        )
-        require(
-            any(
-                option.id == answer and option.text.casefold() == anchors[option.id].text.casefold()
-                for option in unit.response.options
-            ),
-            "reference_target",
-        )
         expression = unit.response.expression
+        if anchors.get(expression.id) != expression or answer not in anchors:
+            raise ReadingError("reference_span", observed={
+                "classification": "missing_reference_anchor",
+                "expression_id": expression.id, "selected_option_id": answer,
+                "anchor_ids": list(anchors),
+            })
         target = anchors[answer]
+        if answer == expression.id or target.text.casefold() == expression.text.casefold():
+            code = "reference_span" if answer == expression.id else "reference_target"
+            raise ReadingError(code, observed={
+                "classification": "invalid_semantic_reference", "reason": "target_is_expression",
+            })
+        if not any(
+            option.id == answer and option.text.casefold() == target.text.casefold()
+            for option in unit.response.options
+        ):
+            raise ReadingError("reference_target", observed={
+                "classification": "invalid_semantic_reference",
+                "reason": "selected_option_referent_mismatch", "selected_option_id": answer,
+            })
         positions = {paragraph.id: index for index, paragraph in enumerate(passage.paragraphs)}
-        require(
-            (positions[target.paragraph_id], target.end)
-            <= (positions[expression.paragraph_id], expression.start),
-            "reference_target",
-        )
+        if (positions[target.paragraph_id], target.end) > (
+            positions[expression.paragraph_id], expression.start,
+        ):
+            raise ReadingError("reference_target", observed={
+                "classification": "invalid_semantic_reference", "reason": "antecedent_order",
+                "expression": _canonical_citation(
+                    expression, passage, ("response", "expression"),
+                )[1],
+                "referent": _canonical_citation(target, passage, ("evidence", "anchors"))[1],
+            })
     if isinstance(unit, ShortAnswer | SentenceCompletion):
         answers = [answer] if isinstance(answer, str) else answer
         require(
@@ -490,8 +524,10 @@ def validate_candidate(
         and keys.keys() == {u.id for u in public.scoring_units},
         "answer_coverage",
     )
-    spans: dict[str, Span] = {
-        unit.response.expression.id: unit.response.expression
+    spans = {
+        unit.response.expression.id: (
+            unit.id, unit.response.expression, ("response", "expression"),
+        )
         for unit in public.scoring_units
         if isinstance(unit, ReferenceIdentification)
     }
@@ -510,8 +546,19 @@ def validate_candidate(
             passage = passages[unit.passage_id]
             require(bool(key.justification.strip()), "missing_justification")
             validate_evidence(key.evidence, key.answer, unit, passage)
-            for span in key.evidence.anchors:
-                require(spans.setdefault(span.id, span) == span, "conflicting_span")
+            for i, span in enumerate(key.evidence.anchors):
+                path = ("evidence", "anchors", i)
+                other_id, other_span, other_path = spans.setdefault(span.id, (unit.id, span, path))
+                if other_span != span:
+                    raise ReadingError("conflicting_span", observed=span_conflict(
+                        unit.id,
+                        _canonical_citation(
+                            other_span, passages[other_span.passage_id], other_path,
+                        ),
+                        _canonical_citation(span, passage, path),
+                        other_question_id=other_id, classification="conflicting_span_id",
+                        rule="one_location_per_span_id",
+                    ))
             if isinstance(unit, SentenceCompletion | ShortAnswer):
                 rules = key.normalization
                 require(

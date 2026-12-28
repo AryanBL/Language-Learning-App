@@ -72,8 +72,11 @@ def sentence_index(paragraphs: dict[str, str]) -> dict[str, Sentence]:
     return result
 
 
-def annotated_passage(paragraphs: dict[str, str]) -> list[dict]:
-    index = sentence_index(paragraphs)
+def annotated_passage(
+    paragraphs: dict[str, str], *, index: dict[str, Sentence] | None = None,
+) -> list[dict]:
+    if index is None:
+        index = sentence_index(paragraphs)
     grouped: dict[str, list[str]] = {ref: [] for ref in paragraphs}
     for sentence in index.values():
         grouped[sentence.paragraph].append(f"[{sentence.id}] {sentence.text}")

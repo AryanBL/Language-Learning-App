@@ -10,6 +10,7 @@ from typing import Any
 from . import bank, review_contract, scope
 from .authoring import IndependentSolve
 from .defects import DraftFailure, FailureCategory
+from .evidence import span_location
 from .skill import select_allocations
 from .text import ReadingError, matches
 
@@ -289,7 +290,7 @@ def _evidence_locations(evidence):
     if evidence is None:
         return None
     return (
-        {(a.paragraph_id, a.start, a.end, a.text) for a in evidence.anchors},
+        {span_location(span) for span in evidence.anchors},
         set(evidence.searched_paragraph_ids),
         bool(evidence.support_absent),
         bool(evidence.contradiction_absent),

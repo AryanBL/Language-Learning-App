@@ -1,4 +1,4 @@
-"""Bounded reading diagnostics with no untrusted names, values, or text."""
+"""Bounded reading diagnostics using known fields and evidence coordinates."""
 
 from dataclasses import asdict, dataclass, replace
 from enum import StrEnum
@@ -114,6 +114,7 @@ GUIDANCE = {
     "allocation": "Use each supplied slot and its assigned question family exactly once.",
     "invalid_reference": "Select a reference owned by this passage, group, or question.",
     "duplicate_reference": "Give each entity in this scope a distinct reference.",
+    "duplicate_span": "Declare each evidence location only once per citation form and question.",
     "excerpt_not_found": "Quote an exact substring of the specified paragraph.",
     "excerpt_ambiguous": "Expand the excerpt until it has exactly one match in the paragraph.",
     "reference_target": "Cite the public expression and the exact text of the chosen option.",
@@ -148,7 +149,7 @@ class Defect:
     code: str
     entity: str | None = None
     path: tuple[str | int, ...] = ()
-    observed: str | None = None
+    observed: str | dict[str, Any] | None = None
     category: FailureCategory | None = None
     severity: Severity | None = None
     expected_type: str | None = None
