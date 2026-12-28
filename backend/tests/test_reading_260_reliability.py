@@ -4,13 +4,16 @@ import socket
 from copy import deepcopy
 
 import httpx
+import psycopg
 import pytest
+from psycopg.rows import dict_row
 from pydantic import SecretStr
 
-from app.assessment.reading import bank, ledger, reviewer_benchmark, scope
+from app.assessment.reading import bank, ledger, reliability, reviewer_benchmark, scope
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.text_ai.configuration import ProviderError
 from app.config import CustomProvider, get_settings
+from app.migrate import migrate
 
 
 def _content(
@@ -189,6 +192,137 @@ def test_one_compatibility_retry(status, code, param, message, mode, required, r
         "sum": 7 if retry else 2,
         "observations": len(sent),
     }
+
+
+@pytest.mark.parametrize(
+    ("provider", "status", "response", "outcome"),
+    [
+        ("gemini", 400, [{
+            "error": {"code": 400, "status": "INVALID_ARGUMENT", "message":
+                      "Thinking level MINIMAL is not supported for this model."},
+        }], "unsupported_parameters"),
+        ("kilo", 404, {"error": "The requested model is currently unavailable.",
+                       "error_type": "unavailable_model"}, "provider_error"),
+    ],
+)
+def test_recorded_compatibility_error_does_not_change_requested_model(
+    provider, status, response, outcome,
+):
+    seen = []
+
+    async def exchange(config, body, metadata, max_bytes, deadline):
+        seen.append(config.model)
+        metadata.update(request_attempted=True, http_attempts=1, http_status=status)
+        return status, json.dumps(response).encode()
+
+    data, _ = _passage()
+    model = "gemini-3.8-flash" if provider == "gemini" else "test-model:free"
+    content = _content(exchange=exchange)
+    content.settings = content.settings.model_copy(update={
+        "reading_generation_provider": provider,
+        "reading_generation_model": model,
+        "reading_generation_reasoning_effort": "minimal" if provider == "gemini" else "",
+        "ai_custom_providers": {
+            "gemini": CustomProvider(
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+            ),
+            "kilo": CustomProvider(base_url="https://api.kilo.ai/api/gateway"),
+        },
+    })
+    with pytest.raises(ProviderError, match=outcome) as error:
+        content.complete(scope.PassageResponse, "generate", data, "")
+    if provider == "gemini":
+        assert error.value.parameter == "reasoning_effort"
+    assert seen == [model]
+    assert bank._request_charge(content.metadata, 1) == 1
+
+
+@pytest.mark.parametrize("failure", ["rate_limit", "timeout", "provider_error"])
+def test_provider_cooldown_admission_charges_only_dispatched_posts(database, failure):
+    migrate(database)
+    data, passage = _passage()
+    dispatched = []
+
+    async def exchange(config, body, metadata, max_bytes, deadline):
+        dispatched.append(config.model)
+        metadata.update(request_attempted=True, http_attempts=1)
+        if len(dispatched) > 1:
+            metadata["http_status"] = 200
+            return 200, _reply(json.dumps(passage))
+        if failure == "timeout":
+            raise ProviderError("timeout")
+        status = 429 if failure == "rate_limit" else 503
+        metadata["http_status"] = status
+        return status, json.dumps({
+            "error": {
+                "message": "Provider returned error", "code": status,
+                "metadata": {"retry_after_seconds": 180},
+            },
+        }).encode()
+
+    content = _content(exchange=exchange)
+    content.settings = content.settings.model_copy(update={
+        "reading_provider_failure_threshold": 1 if failure != "rate_limit" else 2,
+        "reading_free_spacing_seconds": 0,
+    })
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        content.db = db
+        content.deadline = bank.monotonic() + 10
+        with pytest.raises(ProviderError, match=failure):
+            content.complete(scope.PassageResponse, "generate", data, "")
+        assert bank._request_charge(content.metadata, 1) == 1
+        with pytest.raises(ProviderError, match="circuit_open") as blocked:
+            content.complete(scope.PassageResponse, "generate", data, "")
+        assert blocked.value.metadata["circuit_reason"] == failure
+        assert bank._request_charge(content.metadata, 1) == 0
+        assert len(dispatched) == 1
+        if failure == "rate_limit":
+            assert 170 < blocked.value.metadata["retry_after"] <= 180
+        db.execute(
+            "UPDATE reading_provider_cooldowns SET available_at=clock_timestamp()",
+        )
+        content.complete(scope.PassageResponse, "generate", data, "")
+        assert len(dispatched) == 2
+        state = db.execute("SELECT blocked,failures FROM reading_provider_cooldowns").fetchone()
+        assert state == {"blocked": False, "failures": 0}
+
+
+def test_passage_preflight_skips_known_unavailable_questions_route(database):
+    migrate(database)
+    data, _ = _passage()
+    content = _content(
+        mode="json_object", exchange=lambda *_: pytest.fail("No passage request should be sent"),
+    )
+    content.settings = content.settings.model_copy(
+        update={"reading_questions_model": "nvidia/nemotron-3.5-lightning:free"},
+    )
+    questions = bank.resolve_content(
+        bank.content_settings(content.settings, "generate", segment="questions"), "generate",
+    )
+    with psycopg.connect(database, autocommit=True, row_factory=dict_row) as db:
+        content.db = db
+        content.deadline = bank.monotonic() + 10
+        route = reliability.route_identity(questions)
+        lease = reliability.acquire(db, route, 0, content.deadline)
+        reliability.report(db, route, 0, lease, ProviderError("rate_limit"))
+        with pytest.raises(ProviderError, match="circuit_open") as blocked:
+            content.complete(scope.PassageResponse, "generate", data, "")
+        assert blocked.value.metadata["preflight_stage"] == "questions"
+        assert bank._request_charge(content.metadata, 1) == 0
+
+
+def test_budget_uses_recorded_dispatches_when_transport_counters_disagree():
+    assert bank._request_charge({"http_attempts": 0, "request_attempted": True}, 1) == 1
+    assert bank._request_charge({"http_attempts": 1, "inference_attempts": [{}, {}]}, 1) == 2
+    assert bank._request_charge({"request_attempted": False}, 1) == 0
+    assert bank._request_charge({}, 1) == 1
+
+
+@pytest.mark.parametrize(
+    ("header", "expected"), [("120", 120), ("-5", 0), ("NaN", 0), ("1e99", 2**31 - 1)],
+)
+def test_retry_after_rejects_malformed_values_and_bounds_huge_delays(header, expected):
+    assert reliability.retry_after(header) == expected
 
 
 @pytest.mark.parametrize("room", [True, False])

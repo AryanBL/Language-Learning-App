@@ -843,15 +843,15 @@ def test_openrouter_outage_does_not_change_configured_provider(database, http_mo
         ("contract", 2, 1, "schema_validation"),
         ("permanent", 1, 1, "invalid_credentials"),
         ("quota", 1, 1, "promotion_quota_exhausted"),
-        ("transient", 2, 1, "rate_limit"),
+        ("throttle", 1, 1, "rate_limit"),
     ],
 )
 def test_bank_failed_call_provenance_and_budget(
     database, http_mock, monkeypatch, kind, attempts, candidates, reason
 ):
     migrate(database)
-    # Reserve room for a review, even when generation has failed on every attempt.
-    s = settings(reading_max_calls_per_module=4)
+    # Reserve the remaining stages while allowing one passage schema retry.
+    s = settings(reading_max_calls_per_module=bank.GENERATION_OPERATIONS + 1)
     monkeypatch.setattr(bank, "get_settings", lambda: s)
     delays = []
     monkeypatch.setattr(bank, "sleep", delays.append)
@@ -878,14 +878,12 @@ def test_bank_failed_call_provenance_and_budget(
     assert mock.call_count == attempts
     call = last["calls"][0]
     assert call["requested_model"] == "gpt-4.1-mini" and call["outcome"] == reason
-    assert last["trace_usage"]["requests_attempted"] == attempts
+    assert last["request_budget_used"] == attempts
     if kind == "quota":
         assert last["content_operations"] == 0 and not delays
-    if kind == "transient":
-        assert len(delays) == 1 and 15 <= delays[0] <= 16
-        assert last["retry_count"] == 0
-        assert [c["outcome"] for c in last["calls"]] == ["rate_limit", "rate_limit"]
-        assert [c["retry_count"] for c in last["calls"]] == [0, 1]
+    if kind == "throttle":
+        assert last["content_operations"] == 0 and not delays
+        assert [c["outcome"] for c in last["calls"]] == ["rate_limit"]
     if kind == "contract":
         assert call["validation_failure"] == "schema_validation"
         assert {"path": ["passages"], "type": "missing"} in call["schema_errors"]
@@ -897,7 +895,10 @@ def test_bank_failed_call_provenance_and_budget(
         assert "defects" not in first
         assert [
             {"path": entry["path"], "type": entry["observed"]} for entry in retry["defects"]
-        ] == call["schema_errors"]
+        ] == [
+            {"path": error["path"] or ["module"], "type": error["type"]}
+            for error in call["schema_errors"]
+        ]
         assert "untrusted_" not in json.dumps([last, retry])
 
 

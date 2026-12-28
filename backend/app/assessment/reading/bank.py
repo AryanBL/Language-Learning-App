@@ -107,6 +107,7 @@ SCHEMA_IDS = dict(
 TRANSIENT_ERRORS = frozenset(
     {"rate_limit", "timeout", "connection", "dns_failure", "provider_error"}
 )
+IMMEDIATE_RETRIES = TRANSIENT_ERRORS - {"rate_limit"}
 TRANSIENT_RETRIES = 2
 
 def _safe_word_aim(words: dict) -> int:
@@ -142,10 +143,10 @@ def _retry_delay(exc: ProviderError, attempt: int, base: float = 15) -> float:
 def _request_charge(call, reserved):
     """Unknown and interrupted requests consume their reservation, without fake telemetry."""
     actual = call.get("http_attempts")
-    if type(actual) is int and actual >= 0:
-        return actual
-    if "inference_attempts" in call:
-        return len(call["inference_attempts"])
+    journaled = len(call.get("inference_attempts", ()))
+    confirmed = actual if type(actual) is int and actual >= 0 else None
+    if confirmed is not None or journaled:
+        return max(confirmed or 0, journaled, int(call.get("request_attempted") is True))
     if call.get("request_attempted") is False:
         return 0
     return reserved
@@ -1382,7 +1383,7 @@ def _author_module(ask, room, record_failure, details, settings):
                     }
                 retryable = (
                     {"schema_validation", "invalid_json"}
-                    | TRANSIENT_ERRORS
+                    | IMMEDIATE_RETRIES
                     | reliability.OPERATION_RETRIES
                 )
                 if index + 1 < attempts and code in retryable and room(1 + reserve):
@@ -1489,6 +1490,11 @@ def content_settings(settings, operation, *, segment=None):
 def resolve_content(settings, operation, *, require_credentials=True):
     config = resolve_reading(settings, operation, require_credentials=require_credentials)
     if (
+        (config.explicit_thinking is False or config.reasoning_effort == "none")
+        and config.adapter == "kilo" and config.model == "kilo-auto/free"
+    ):
+        raise ProviderError("unsupported_parameters", "thinking")
+    if (
         config.thinking and config.explicit_thinking is None
         and not config.reasoning_effort and config.thinking_budget is None
         and config.capability.accepts_thinking_toggle and config.capability.can_disable_thinking
@@ -1501,17 +1507,20 @@ def resolve_content(settings, operation, *, require_credentials=True):
     return config
 
 
-def _stage_pins(settings):
+STAGE_ROUTES = (
+    ("generate", "passage"), ("generate", "length_repair"), ("generate", "questions"),
+    ("review", None), ("refine", None),
+)
+
+
+def _stage_pins(settings, *, require_credentials=False):
     """Fingerprint resolved, credential-free role configuration for pending candidates."""
     pins = {}
-    for operation, segment in (
-        ("generate", "passage"), ("generate", "length_repair"), ("generate", "questions"),
-        ("review", None), ("refine", None),
-    ):
+    for operation, segment in STAGE_ROUTES:
         role = segment or operation
         effective = content_settings(settings, operation, segment=segment)
         try:
-            config = resolve_content(effective, operation, require_credentials=False)
+            config = resolve_content(effective, operation, require_credentials=require_credentials)
         except ProviderError as exc:
             # Preserve enough to distinguish an incompatible role from any valid route.
             pins[role] = {"error": exc.code, "parameter": exc.parameter}
@@ -1632,8 +1641,6 @@ class ConfiguredContent:
             mandatory_disable = (
                 configured.explicit_thinking is False or configured.reasoning_effort == "none"
             )
-            if mandatory_disable and config.adapter == "kilo" and config.model == "kilo-auto/free":
-                raise ProviderError("unsupported_parameters", "thinking")
             self.metadata.update(
                 config.metadata(), operation=operation, request_attempted=False, http_attempts=0,
             )
@@ -1839,6 +1846,21 @@ class ConfiguredContent:
             if keyed_route and custom_spacing is not None:
                 spacing = custom_spacing
             threshold = self.settings.reading_provider_failure_threshold
+            if paced and passage_only:
+                questions_route = resolve_content(
+                    content_settings(self.settings, "generate", segment="questions"), "generate",
+                    require_credentials=self.require_credentials,
+                )
+                if reliability.route_identity(questions_route) != reliability.route_identity(
+                    config,
+                ):
+                    try:
+                        reliability.check_availability(
+                            self.db, questions_route, self.deadline, threshold=threshold,
+                        )
+                    except ProviderError as exc:
+                        exc.metadata["preflight_stage"] = "questions"
+                        raise
             claim = reliability.route_claim(self.db, config) if paced else nullcontext()
             with claim as route:
                 if paced:
@@ -2597,7 +2619,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 delay = min(300, 15 * 2 ** max(0, meta["attempts"] - 1))
             meta.update(
                 status="pending",
-                next_eligible_at=(datetime.now(UTC) + timedelta(seconds=delay)).isoformat(),
+                next_eligible_at=(datetime.now(UTC) + timedelta(
+                    seconds=min(delay, max(0, deadline - monotonic())),
+                )).isoformat(),
             )
             persist()
         else:
@@ -2622,7 +2646,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         return fail("recovery_exhausted", FailureCategory.BUDGET, "module_deadline")
     if (
         isinstance(content, ConfiguredContent) and provenance.get("stage_configuration")
-        and provenance["stage_configuration"] != _stage_pins(content.settings)
+        and provenance["stage_configuration"] != _stage_pins(
+            content.settings, require_credentials=content.require_credentials,
+        )
     ):
         return fail(
             "review_pending", FailureCategory.EXECUTION, "stage_configuration_changed",
@@ -2739,6 +2765,11 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             if provenance["request_budget_used"] == claim_http_start:
                 meta["attempts"] = attempt
             delay = max(1, reliability.retry_after(call.get("retry_after")))
+        elif code == "rate_limit":
+            delay = max(
+                settings.reading_provider_cooldown_seconds,
+                reliability.retry_after(call.get("retry_after")),
+            )
         elif code in PERMANENT_ERRORS:
             delay = settings.reading_provider_configuration_cooldown_seconds
         else:
@@ -3299,7 +3330,8 @@ def _generate(
         )
 
     stage_configuration = (
-        _stage_pins(content.settings) if isinstance(content, ConfiguredContent) else None
+        _stage_pins(content.settings, require_credentials=content.require_credentials)
+        if isinstance(content, ConfiguredContent) else None
     )
     if stage_configuration is not None:
         attempt_log.record("configuration", "stage-routes", data=stage_configuration,
@@ -3606,7 +3638,7 @@ def _generate(
                     if isinstance(content, ConfiguredContent):
                         retry_base = settings.reading_custom_retry_base_seconds
                     retryable = (
-                        exc.code in TRANSIENT_ERRORS
+                        exc.code in IMMEDIATE_RETRIES
                         or exc.code in reliability.OPERATION_RETRIES
                         # A valid JSON route can still occasionally emit malformed text.
                         # Retry that once before discarding a whole candidate chain.
@@ -4192,6 +4224,16 @@ def _generate(
                 provenance.setdefault("recovery", {}).update(
                     status="pending", first_pending_at=datetime.now(UTC).isoformat(),
                 )
+                if primary_defect.code == "rate_limit":
+                    delay = max(
+                        settings.reading_provider_cooldown_seconds,
+                        reliability.retry_after(trace_calls[-1].get("retry_after")),
+                    )
+                    provenance["recovery"]["next_eligible_at"] = (
+                        datetime.now(UTC) + timedelta(
+                            seconds=min(delay, max(0, deadline - monotonic())),
+                        )
+                    ).isoformat()
                 provenance["outcome"] = "review_pending"
                 provenance["review_failure"] = [
                     defect.record() for defect in error.defects

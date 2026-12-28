@@ -93,7 +93,7 @@ def _foreground(settings, stop, connect, generate):
                         reason = reasons[-1] if reasons else "unknown"
                         if reason in bank.PERMANENT_ERRORS:
                             delay = settings.reading_provider_configuration_cooldown_seconds
-                        elif reason in bank.reliability.ROUTE_BLOCKED:
+                        elif reason in bank.reliability.ROUTE_BLOCKED | {"rate_limit"}:
                             delay = settings.reading_provider_cooldown_seconds
                         else:
                             delay = settings.reading_rejection_backoff_seconds
@@ -161,12 +161,14 @@ def health(db, settings):
     ).fetchone()["count"]
     route_names: set[str] = set()
     configuration_errors = []
-    for operation in ("generate", "review", "refine"):
+    for operation, segment in bank.STAGE_ROUTES:
         try:
-            effective = bank.content_settings(settings, operation, segment="passage")
+            effective = bank.content_settings(settings, operation, segment=segment)
             config = bank.resolve_content(effective, operation)
         except ProviderError as exc:
-            configuration_errors.append({"operation": operation, "code": exc.code})
+            configuration_errors.append(
+                {"operation": operation, "stage": segment or operation, "code": exc.code},
+            )
         else:
             route_names.add(reliability.route_identity(config))
     routes = db.execute(

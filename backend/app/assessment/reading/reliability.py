@@ -19,6 +19,8 @@ ROUTE_BLOCKED = {"circuit_open", "route_busy"}
 
 
 def retry_after(value):
+    if isinstance(value, bool):
+        return 0
     try:
         seconds = float(value)
     except (ValueError, TypeError):
@@ -26,7 +28,35 @@ def retry_after(value):
             seconds = (parsedate_to_datetime(str(value)) - datetime.now(UTC)).total_seconds()
         except (ValueError, TypeError, OverflowError):
             return 0
-    return max(0, seconds) if isfinite(seconds) else 0
+    # Keep provider timestamps representable when storing cooldowns or adding Python timedeltas.
+    return min(2**31 - 1, max(0, seconds)) if isfinite(seconds) else 0
+
+
+def _route_state(db, route):
+    return db.execute(
+        """SELECT failures,blocked,failure_code,actual_model,operation,
+                  extract(epoch FROM available_at-clock_timestamp()) AS delay
+           FROM reading_provider_cooldowns WHERE route=%s""",
+        (route,),
+    ).fetchone()
+
+
+def _blocked(state, deadline, threshold):
+    if not state or state["delay"] <= 0:
+        return
+    delay = float(state["delay"])
+    if state["blocked"] or state["failures"] >= threshold or monotonic() + delay >= deadline:
+        raise ProviderError("circuit_open", metadata={
+            "retry_after": delay, "circuit_reason": state["failure_code"],
+            "consecutive_failures": state["failures"],
+            "circuit_actual_model": state["actual_model"],
+            "circuit_operation": state["operation"],
+        })
+
+
+def check_availability(db, config, deadline, *, threshold):
+    """Consult persisted route state without spending a request or taking a lease."""
+    _blocked(_route_state(db, route_identity(config)), deadline, threshold)
 
 
 def acquire(db, route, spacing, deadline, *, threshold=2, probe_cooldown=60):
@@ -42,22 +72,11 @@ def acquire(db, route, spacing, deadline, *, threshold=2, probe_cooldown=60):
         ).fetchone()
         if row:
             return row["available_at"]
-        state = db.execute(
-            """SELECT failures,blocked,failure_code,actual_model,operation,
-                      extract(epoch FROM available_at-clock_timestamp()) AS delay
-               FROM reading_provider_cooldowns WHERE route=%s""",
-            (route,),
-        ).fetchone()
-        delay = max(0.01, float(state["delay"]))
-        if state["blocked"] or state["failures"] >= threshold or monotonic() + delay >= deadline:
-            raise ProviderError("circuit_open", metadata={
-                "retry_after": delay, "circuit_reason": state["failure_code"],
-                "consecutive_failures": state["failures"],
-                "circuit_actual_model": state["actual_model"],
-                "circuit_operation": state["operation"],
-            })
-        with llm_log.phase("provider_cooldown", seconds=delay):
-            sleep(delay)
+        state = _route_state(db, route)
+        _blocked(state, deadline, threshold)
+        if state and state["delay"] > 0:
+            with llm_log.phase("provider_cooldown", seconds=float(state["delay"])):
+                sleep(float(state["delay"]))
 
 
 def report(
@@ -75,8 +94,12 @@ def report(
         )
     else:
         permanent = error.code in PERMANENT_ERRORS
+        throttle = error.code == "rate_limit" or (
+            error.code == "provider_error" and retry_after(error.metadata.get("retry_after")) > 0
+        )
         limit = configuration_cooldown if permanent else cooldown
-        hint = min(limit, retry_after(error.metadata.get("retry_after")))
+        # An upstream Retry-After can exceed our local circuit cooldown.
+        hint = retry_after(error.metadata.get("retry_after"))
         db.execute(
             """UPDATE reading_provider_cooldowns SET failures=failures+1,
                blocked=%s OR failures+1 >= %s, failure_code=%s, actual_model=%s, operation=%s,
@@ -85,8 +108,8 @@ def report(
                  * interval '1 second')
                WHERE route=%s""",
             (
-                permanent, threshold, error.code, actual_model, operation, hint,
-                permanent, threshold, limit, min(base, limit), route,
+                permanent or throttle, threshold, error.code, actual_model, operation, hint,
+                permanent or throttle, threshold, limit, min(base, limit), route,
             ),
         )
 

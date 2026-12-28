@@ -195,10 +195,10 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
                 ) as res:
                     metadata["request_latency_ms"] = _elapsed(started)
                     metadata["http_status"] = res.status_code
-                    if on_headers := metadata.get("_on_headers"):
-                        on_headers(metadata)
                     if res.status_code in (429, 503) and (delay := res.headers.get("retry-after")):
                         metadata["retry_after"] = delay.strip()[:64]
+                    if on_headers := metadata.get("_on_headers"):
+                        on_headers(metadata)
                     raw = bytearray()
                     llm_log.receiving(res.status_code, raw)
                     if body.get("stream") and res.headers.get("content-type", "").startswith(
@@ -248,6 +248,8 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
         if capture is not None:
             capture(bytes(raw).decode("utf-8", "replace"))
         raise ProviderError("invalid_response") from None
+    if reading_metadata and status != 200 and isinstance(data, list) and len(data) == 1:
+        data = data[0]
     if not isinstance(data, dict):
         raise ProviderError(_error_code(status, {}) if status != 200 else "invalid_response")
     if reading_metadata:
@@ -280,8 +282,21 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             details = as_object(error.get("metadata")) or {}
             if "temporarily rate-limited upstream" in str(details.get("raw", "")):
                 metadata["upstream_throttle"] = True
+            if reading_metadata and "retry_after" not in metadata:
+                delay = details.get("retry_after_seconds")
+                if type(delay) in (float, int) and 0 < delay <= 2**31 - 1:
+                    metadata["retry_after"] = delay
+        if reading_metadata and config.adapter == "kilo" and status in (404, 503):
+            if error.get("error_type") == "unavailable_model":
+                code = "provider_error"
         if reading_metadata and code in {"configuration", "unsupported_parameters"}:
-            issue = _request_incompatibility(config, status, error)
+            effort_rejected = status == 400 and bool(re.match(
+                r"^thinking level [a-z]+ is not supported for this model\b",
+                str(error.get("message", "")).lower(),
+            ))
+            issue = "reasoning_effort" if effort_rejected else _request_incompatibility(
+                config, status, error,
+            )
             if issue:
                 metadata["compatibility_issue"] = issue
                 code = {
@@ -289,6 +304,8 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
                     "response_format": "response_format_unsupported",
                 }.get(issue, "unsupported_parameters")
         param = error.get("param")
+        if reading_metadata and metadata.get("compatibility_issue") == "reasoning_effort":
+            param = param or "reasoning_effort"
         safe_param = (
             param if code == "unsupported_parameters"
             and isinstance(param, str)
