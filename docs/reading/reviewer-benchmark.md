@@ -24,6 +24,6 @@ The offline comparison reused the same clean response on the 12 corrected fixtur
 
 The clean fixture returns no findings. Its missed defects exercise false-negative accounting. Separate tests supply targeted fixture findings and assert the resulting rejection or advisory decision.
 
-The December 28 inputs and original expected labels are available with `run(..., campaign=True)`. The Task 3 report documents the cueing found in the original baseline and the saved-response replay. [Task 3 report](task-3-reviewer-refinement-report.md)
+For historical comparisons, `historical_scope=True` reproduces the benchmark's earlier evidence scope, which omitted the frozen-index requirement for distributed whole-passage citations. The current benchmark supplies the frozen index to the shared validator. `campaign=True` selects the archived inputs and labels from the earlier benchmark. The Task 3 report documents their original replay. [Task 3 report](task-3-reviewer-refinement-report.md)
 
 [Archived Kilo benchmark](archive/reviewer-benchmark-kilo-supervl-20261227.md)

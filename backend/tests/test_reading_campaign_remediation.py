@@ -66,7 +66,7 @@ def test_recorded_reviews_keep_contract_and_semantic_results_separate(name, acce
         )
         return deepcopy(REPLAY[name]), {}
 
-    result = reviewer_benchmark.run(replay, [case])[0]["runs"][0]
+    result = reviewer_benchmark.run(replay, [case], historical_scope=True)[0]["runs"][0]
     assert result["schema_valid"] and result["contract_valid"]
     assert result["accepted"] is accepted
     assert result.get("review_error") == code
@@ -94,7 +94,9 @@ def test_reported_ambiguity_blocks_even_when_answers_agree():
 
     def solve(schema, operation, packet, system):
         assert operation == "solve"
-        return {"units": deepcopy(REPLAY["clean"]["units"])}, {}
+        units = deepcopy(REPLAY["clean"]["units"])
+        units["q-a-5"]["evidence"]["sentence_ids"].append("h4")
+        return {"units": units}, {}
 
     result = reviewer_benchmark.run(solve, [case], critic=critic)[0]["runs"][0]
     assert result["schema_valid"] and result["contract_valid"]
@@ -122,6 +124,7 @@ def test_synthesis_evidence_requires_both_relevant_contributions(
         assert {p["ref"] for p in passage["paragraphs"]} >= {"f", "g"}
         assert {"f3", "g3"} <= set(passage["sentence_ids"])
         value = deepcopy(REPLAY["clean"])
+        value["units"]["q-a-5"]["evidence"]["sentence_ids"].append("h4")
         value["units"]["q-a-10"]["evidence"] = {
             "kind": "text", "anchors": [], "sentence_ids": citations,
         }
@@ -134,12 +137,20 @@ def test_synthesis_evidence_requires_both_relevant_contributions(
         assert "evidence" not in result
         return
     tp, fp, fn = expected_counts
-    # The other items contribute ten matches and the missing paragraph h claim.
+    # The other items contribute eleven matches, including the paragraph h claim.
     assert result["evidence"] == {
-        "true_positive": 10 + tp, "false_positive": fp, "false_negative": 1 + fn,
+        "true_positive": 11 + tp, "false_positive": fp, "false_negative": fn,
     }
-    assert result["evidence_precision"]["value"] == (10 + tp) / (10 + tp + fp)
-    assert result["evidence_recall"]["value"] == (10 + tp) / (11 + tp + fn)
+    assert result["evidence_precision"]["value"] == (11 + tp) / (11 + tp + fp)
+    assert result["evidence_recall"]["value"] == (11 + tp) / (11 + tp + fn)
+
+
+def test_current_benchmark_applies_frozen_whole_passage_evidence_contract():
+    result = reviewer_benchmark.run(
+        lambda *_: (deepcopy(REPLAY["clean"]), {}), [reviewer_benchmark.CASES[0]],
+    )[0]["runs"][0]
+    assert result["schema_valid"] and not result["contract_valid"]
+    assert result["review_error"] == "whole_passage_evidence"
 
 
 def test_aligned_citations_do_not_credit_incomplete_or_overbroad_quotes():

@@ -419,7 +419,7 @@ def _annotated_alternatives(slot, passage, expected_text):
     }
 
 
-def _evaluate(case, reviewer, source, clean, critic):
+def _evaluate(case, reviewer, source, clean, critic, *, historical_scope=False):
     ctx, allocations, slots, base = source
     raw = deepcopy(base)
     item = raw["questions"][case.slot - 1]
@@ -490,9 +490,12 @@ def _evaluate(case, reviewer, source, clean, critic):
         }
     result["normalizations"] = records
     result["schema_valid"] = True
+    indexes = None if historical_scope else assembly.sentence_indexes()
     try:
         bank._check_review_contract(draft, bank.for_skill(ctx.skill_version))
         review = bank._assemble_review(draft, assembly, ctx.skill_version, {})
+        if indexes is not None:
+            bank.validate_review_contract(assembly.candidate, review, sentence_indexes=indexes)
     except (DraftFailure, ReadingError) as exc:
         defects = [item.record() for item in exc.defects] if isinstance(exc, DraftFailure) else []
         return result | {
@@ -566,7 +569,7 @@ def _evaluate(case, reviewer, source, clean, critic):
         for f in review.findings
     )
     try:
-        bank.validate_review(assembly.candidate, review)
+        bank.validate_review(assembly.candidate, review, sentence_indexes=indexes)
     except ReadingError as exc:
         stage = "review_quality" if exc.args[0].startswith("review_") else "review_contract"
         defect = bank.Defect(stage, str(exc)).classified()
@@ -622,7 +625,7 @@ def _evaluate(case, reviewer, source, clean, critic):
     }
 
 
-def run(reviewer, cases=None, *, repeats=1, critic=None, campaign=False):
+def run(reviewer, cases=None, *, repeats=1, critic=None, campaign=False, historical_scope=False):
     """Measure caller-supplied responses without a default provider or generation call."""
     if repeats < 1:
         raise ValueError("At least one repetition is required")
@@ -633,7 +636,10 @@ def run(reviewer, cases=None, *, repeats=1, critic=None, campaign=False):
     clean = _assemble(raw, ctx, allocations, slots)
     results = []
     for case in cases:
-        runs = [_evaluate(case, reviewer, source, clean, critic) for _ in range(repeats)]
+        runs = [
+            _evaluate(case, reviewer, source, clean, critic, historical_scope=historical_scope)
+            for _ in range(repeats)
+        ]
         # Agreement of validated decisions across repetitions, excluding inconclusive responses.
         decisive = [r["accepted"] for r in runs if r.get("accepted") is not None]
         pairs = len(decisive) * (len(decisive) - 1) // 2
