@@ -19,7 +19,7 @@ REPLAY = json.loads(
         ("wrong_key", False, "review_disagreement"),
         ("unanswerable", False, "review_unanswerable"),
         ("leakage", False, "review_leakage"),
-        ("ambiguous", True, None),
+        ("ambiguous", False, "review_ambiguity"),
     ],
 )
 def test_recorded_reviews_keep_contract_and_semantic_results_separate(name, accepted, code):
@@ -39,7 +39,7 @@ def test_recorded_reviews_keep_contract_and_semantic_results_separate(name, acce
     assert result["accepted"] is accepted
     assert result.get("review_error") == code
     if name == "ambiguous":
-        assert result["decision"] == "incorrect_acceptance"
+        assert result["decision"] == "correct_rejection"
         assert result["findings"]["false_negative"] == 1
 
 

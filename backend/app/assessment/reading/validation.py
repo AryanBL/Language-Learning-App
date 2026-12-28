@@ -56,6 +56,14 @@ LEAKAGE = re.compile(
 )
 MODEL_DIRECTIVE = re.compile(r"(?im)^\s*(?:system|developer|assistant):\s+ignore\b")
 COUNT_QUESTION = re.compile(r"\bhow many ", re.IGNORECASE)
+TOPIC_QUESTION = re.compile(
+    r"what (?:is|was) (?:the (?:author|writer) discussing|being discussed"
+    r"|the (?:main )?topic (?:of (?:the )?(?:passage|text|article)))\?",
+)
+PROPOSED_ACTION = re.compile(
+    r"(?:test|try|extend|replace|move|increase|reduce|introduce|adopt|"
+    r"change|limit|require|offer|use)\b",
+)
 COUNT_UNIT = r"one|two|three|four|five|six|seven|eight|nine"
 COUNT_TENS = r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
 COUNT_SMALL = (
@@ -793,10 +801,18 @@ def validate_review(
         unit = units[result.unit_id]
         if unit.family != "MULTIPLE_CHOICE":
             continue
-        selected = next(option.text for option in unit.response.options if option.id == result.answer)
+        options = unit.response.options
+        selected = next(option.text for option in options if option.id == result.answer)
+        prompt = normal(unit.prompt)
         with validation_entity(unit.id):
+            # A topic-only stem is underspecified when every option prescribes an action.
+            if TOPIC_QUESTION.fullmatch(prompt):
+                require(
+                    not all(PROPOSED_ACTION.match(normal(option.text)) for option in options),
+                    "review_ambiguity",
+                )
             # A bare counting question requires an answer that supplies a quantity.
-            if COUNT_QUESTION.match(normal(unit.prompt)) and unit.prompt.rstrip().endswith("?"):
+            if COUNT_QUESTION.match(prompt) and prompt.endswith("?"):
                 require(
                     re.search(r"\d", selected) or re.search(
                         rf"\b(?:{COUNT_SMALL}|hundred|thousand|million|billion|dozen|"

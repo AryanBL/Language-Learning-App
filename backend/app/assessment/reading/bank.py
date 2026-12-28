@@ -2098,7 +2098,9 @@ def _review_defects(review, assembly, error):
         "review_disagreement", *("review_" + reason for reason in UNSOLVED_FLAGS.values()),
         *("review_" + finding.dimension for finding in blocking),
     }
-    if code not in verdicts and code in {"review_unanswerable", "review_leakage"}:
+    if code not in verdicts and code in {
+        "review_ambiguity", "review_unanswerable", "review_leakage",
+    }:
         related = (error.observed or {}).get("clue_unit")
         return DraftFailure(*(
             Defect(
