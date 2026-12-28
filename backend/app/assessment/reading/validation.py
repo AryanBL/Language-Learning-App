@@ -773,6 +773,7 @@ def validate_review(
 
     validate_review_contract(candidate, review, sentence_indexes=sentence_indexes)
     keys = {key.unit_id: key for key in candidate.private_answers}
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
     for result in review.units:
         with validation_entity(result.unit_id):
             if result.unsolved_reason is not None:
@@ -788,3 +789,47 @@ def validate_review(
             raise ReadingError("review_" + finding.dimension)
         if warnings is not None:
             warnings.append("review_" + finding.dimension)
+    for result in review.units:
+        unit = units[result.unit_id]
+        if unit.family != "MULTIPLE_CHOICE":
+            continue
+        selected = next(option.text for option in unit.response.options if option.id == result.answer)
+        with validation_entity(unit.id):
+            # A bare counting question requires an answer that supplies a quantity.
+            if COUNT_QUESTION.match(normal(unit.prompt)) and unit.prompt.rstrip().endswith("?"):
+                require(
+                    re.search(r"\d", selected) or re.search(
+                        rf"\b(?:{COUNT_SMALL}|hundred|thousand|million|billion|dozen|"
+                        r"none|both|half|several|a few|a couple|no|all|once|twice|thrice|"
+                        r"double|triple)\b",
+                        normal(selected),
+                    ),
+                    "review_unanswerable",
+                )
+            # Require enough of a verbatim answer to distinguish it from shared topic words.
+            phrase = re.sub(r"[^\w]+", " ", normal(selected)).strip()
+            if word_count(phrase) < 6:
+                continue
+            for other in units.values():
+                if other.id == unit.id:
+                    continue
+                # Only test statements in the prompt. Quoted labels and alternative
+                # choices require the reviewer's contextual judgment.
+                for statement in re.split(r"(?<=[.!])\s+", normal(other.prompt)):
+                    if statement.endswith((".", "!")) and _reveals_choice(statement, phrase):
+                        raise ReadingError(
+                            "review_leakage", entity=unit.id, observed={"clue_unit": other.id},
+                        )
+
+
+def _reveals_choice(statement, phrase):
+    clue = re.sub(r"[^\w]+", " ", statement).strip()
+    if clue == phrase:
+        return True
+    proposal = re.fullmatch(r"the (?:author|writer) (?:proposes|recommends) (.+)", clue)
+    if proposal is None:
+        return False
+    action, _, rest = phrase.partition(" ")
+    # Allow a simple change from imperative to gerund after an explicit attribution.
+    verb, _, content = proposal[1].partition(" ")
+    return content == rest and verb in {action, action + "ing", action.removesuffix("e") + "ing"}

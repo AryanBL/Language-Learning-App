@@ -376,10 +376,14 @@ def _evaluate(case, reviewer, source, clean, critic):
             value, usage = reviewer(review_contract.Review, "review", context, instructions)
         else:
             solved, solve_usage = reviewer(
-                IndependentSolve, "solve", deepcopy(context), instructions,
+                IndependentSolve, "solve", deepcopy(context), instructions
+                + "\nIn this pass return only units. Apply the per-item checks while solving.",
             )
             criticized, critic_usage = critic(
-                review_contract.Criticism, "critique", deepcopy(context), instructions,
+                review_contract.Criticism, "critique", deepcopy(context), instructions
+                + "\nIn this pass return only quality and findings. Independently solve the "
+                "items as needed to check the stems, alternatives and evidence. Then test "
+                "the full question set for leakage.",
             )
             if set(solved) != {"units"} or set(criticized) != {"quality", "findings"}:
                 return result | {"review_requested": True, "error_source": "contract",
@@ -490,6 +494,9 @@ def _evaluate(case, reviewer, source, clean, critic):
     }.get((accepted, expected_acceptance))
     return result | {
         "decision": decision,
+        "semantic_status": (
+            "accepted" if accepted is True else "rejected" if accepted is False else "inconclusive"
+        ),
         "error_source": result.get("error_source") or (
             "model" if decision and decision.startswith("incorrect") else None
         ),

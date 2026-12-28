@@ -2098,6 +2098,17 @@ def _review_defects(review, assembly, error):
         "review_disagreement", *("review_" + reason for reason in UNSOLVED_FLAGS.values()),
         *("review_" + finding.dimension for finding in blocking),
     }
+    if code not in verdicts and code in {"review_unanswerable", "review_leakage"}:
+        related = (error.observed or {}).get("clue_unit")
+        return DraftFailure(*(
+            Defect(
+                "review", code, ref, path=("questions", ref, "prompt"),
+                observed={"clue_slot": assembly.entity(related)} if related else None,
+                severity=Severity.BLOCKING,
+            )
+            for ref in (assembly.entity(identifier) for identifier in (error.entity, related))
+            if ref is not None
+        ))
     if code not in verdicts:
         return _validation_defect(error, "review_contract", assembly)
     keys = {key.unit_id: key for key in assembly.candidate.private_answers}
