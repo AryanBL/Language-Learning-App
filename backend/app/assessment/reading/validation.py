@@ -615,30 +615,26 @@ def validate_candidate(
                             require(count.group() in key.answer, "count_variant")
                 for value in key.answer:
                     if (word_count(value) > 1 or len(value) >= 5):
-                        other = [
-                            s
-                            for u in public.scoring_units
-                            if u.id != unit.id
-                            for s in [
-                                u.prompt,
-                                *(o.text for o in getattr(u.response, "options", [])),
-                            ]
+                        clues = [
+                            other.id for other in public.scoring_units if other.id != unit.id
+                            and any(
+                                contains_extract(normalization(text, rules), value)
+                                for text in (other.prompt, *(
+                                    o.text for o in getattr(other.response, "options", [])
+                                ))
+                            )
                         ]
-                        other.extend(
-                            s
+                        group_clue = any(
+                            contains_extract(normalization(text, rules), value)
                             for g in public.groups
-                            for s in [
-                                g.instructions or "",
-                                *g.headers,
-                                *(o.text for o in g.options),
-                            ]
+                            for text in (
+                                g.instructions or "", *g.headers, *(o.text for o in g.options)
+                            )
                         )
-                        require(
-                            not any(
-                                contains_extract(normalization(s, rules), value) for s in other
-                            ),
-                            "cross_question_leakage",
-                        )
+                        if clues or group_clue:
+                            raise ReadingError("cross_question_leakage", observed={
+                                "clue_units": clues, "shared_bank_clue": group_clue,
+                            })
                     require(
                         value == normalization(value, rules)
                         and 0 < word_count(value) <= unit.response.max_words,
@@ -747,7 +743,12 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
             if synthesis is not None:
                 require(
                     set(paragraphs) <= {span.paragraph_id for span in result.evidence.anchors}
-                    and (not synthesis.requires_combination or len(paragraphs) >= 2),
+                    and (
+                        not synthesis.requires_combination
+                        or len(paragraphs) >= 2 and distinct(
+                            normal(row.contribution) for row in synthesis.contributions
+                        )
+                    ),
                     "review_synthesis_context",
                 )
             rules = keys[result.unit_id].normalization
@@ -793,6 +794,22 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
             require(
                 len(set(finding.affected_ids) & units.keys()) >= 2,
                 "finding_leakage_targets",
+            )
+        if finding.relationship is not None or finding.dimension == "dependency":
+            require(
+                len(finding.affected_ids) >= 2 and set(finding.affected_ids) <= units.keys()
+                and (
+                    finding.dimension == "leakage"
+                    and finding.relationship in {"answer_leakage", "question_answer_dependency"}
+                    or finding.dimension == "dependency"
+                    and finding.relationship in {
+                        "semantic_dependency", "question_answer_dependency", "shared_evidence",
+                    }
+                    and (
+                        finding.relationship != "shared_evidence" or finding.severity == "advisory"
+                    )
+                ),
+                "finding_dependency_targets",
             )
         if finding.dimension == "difficulty" and finding.severity != "advisory":
             intended = {

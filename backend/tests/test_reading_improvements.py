@@ -800,8 +800,9 @@ def test_not_given_missing_or_duplicate_refs_rejected():
 
 
 
-def test_matching_group_dependencies_expanded():
-    """Matching-group expansion includes all member questions."""
+def test_shared_matching_bank_does_not_expand_question_repair():
+    from app.assessment.reading.assembly import repair_scope
+    from app.assessment.reading.defects import Defect
 
     slots = [
         {
@@ -818,16 +819,11 @@ def test_matching_group_dependencies_expanded():
             ],
         }
     ]
-    scope = {"q-a-1"}
-    expanded = scoped.expand(scope, slots)
-    assert "q-a-1" in expanded
-    assert "q-a-2" in expanded
-    assert "q-a-3" in expanded
-    assert "q-a-4" not in expanded  # Unrelated question not included
+    defects = [Defect("review", "review_clarity", "q-a-1")]
+    assert repair_scope(defects, slots) == {"q-a-1"}
 
 
-def test_group_only_repair_preserves_frozen_passage():
-    """Group-only repair adds passage slot for group access but prose is preserved."""
+def test_matching_bank_defect_preserves_frozen_passage_scope():
     from app.assessment.reading.assembly import repair_scope
     from app.assessment.reading.defects import Defect
 
@@ -845,11 +841,7 @@ def test_group_only_repair_preserves_frozen_passage():
         }
     ]
     defects = [Defect("review", "group_options", "q-a-1")]
-    scope = repair_scope(defects, slots)
-    # Passage slot is in scope so group options can be modified
-    assert "passage-a" in scope
-    # Member question is in scope
-    assert "q-a-1" in scope
+    assert repair_scope(defects, slots) == {"q-a-1"}
 
 
 def test_unaffected_questions_remain_unchanged():

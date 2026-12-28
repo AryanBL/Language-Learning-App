@@ -2195,8 +2195,13 @@ def _check_refinement(original, successor, scope=()):
     require(
         candidate.generation.replaces_candidate_id == before.candidate_id, "refinement_lineage"
     )
-    if before.public.passages != candidate.public.passages or before.public.groups != (
-        candidate.public.groups
+    before_index = original.preparation.index if original.preparation else None
+    after_index = successor.preparation.index if successor.preparation else None
+    if (
+        before.public.passages != candidate.public.passages
+        or before.public.groups != candidate.public.groups
+        or original.sentence_indexes() != successor.sentence_indexes()
+        or before_index != after_index
     ):
         raise DraftFailure(Defect("refinement", "refinement_scope", path=("passages",)))
     old_keys = {key.unit_id: key for key in before.private_answers}
@@ -2205,14 +2210,31 @@ def _check_refinement(original, successor, scope=()):
     for slot, old in original.questions.items():
         new = successor.questions[slot]
         unit_id = old.public["id"]
-        if unit_id != new.public["id"]:
-            raise DraftFailure(Defect("refinement", "refinement_scope", slot, path=("id",)))
+        for field in ("id", "family", "competency", "difficulty", "passage_id", "task_id"):
+            if old.public.get(field) != new.public.get(field):
+                raise DraftFailure(Defect(
+                    "refinement", "refinement_scope", slot, path=("questions", slot, field),
+                ))
         unchanged = old.public == new.public and old_keys[unit_id] == new_keys[unit_id]
         if slot not in scope and not unchanged:
             raise DraftFailure(Defect("refinement", "refinement_scope", slot))
 
 
 def _validation_defect(exc, stage, assembly: Assembly):
+    if str(exc) == "cross_question_leakage" and exc.observed:
+        target = assembly.entity(exc.entity)
+        clues = [assembly.entity(ref) for ref in exc.observed["clue_units"]]
+        # A visible clue can be fixed at its source. When it lives in an
+        # immutable option bank the extractive question has to change instead.
+        repair = [target] if exc.observed["shared_bank_clue"] else clues
+        return DraftFailure(*(
+            Defect(stage, str(exc), ref, path=("questions", ref, "prompt"), observed={
+                "clue_slot": ref if ref in clues else None,
+                "affected_slots": [target, *clues],
+                "reason": "A learner-visible question or bank gives away this extract.",
+            })
+            for ref in repair
+        ))
     return DraftFailure(Defect(stage, str(exc), assembly.entity(exc.entity), observed=exc.observed))
 
 
@@ -2230,12 +2252,39 @@ def _review_defects(review, assembly, error):
         return _validation_defect(error, "review_contract", assembly)
     keys = {key.unit_id: key for key in assembly.candidate.private_answers}
     records = []
+    option_ambiguities = {}
+    defective_options: dict[str, set[str]] = {}
     for unit in review.units:
         ref = assembly.entity(unit.unit_id)
         if unit.unsolved_reason is not None:
+            question = assembly.questions[ref]
+            key = keys[unit.unit_id].answer
+            keyed_option = next((row for row in unit.option_evaluations if row.option == key), None)
+            alternatives = [
+                row for row in unit.option_evaluations
+                if row.option != key and (row.defensible or row.ambiguous)
+            ]
+            if (
+                unit.unsolved_reason == "ambiguous" and len(alternatives) == 1
+                and keyed_option and keyed_option.support == "supported"
+                and keyed_option.defensible and not keyed_option.ambiguous
+                and question.public["family"] in {"MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT"}
+            ):
+                option_ambiguities[unit.unit_id] = next(
+                    choice for choice, row in question.options.items()
+                    if row["id"] == alternatives[0].option
+                )
+            option = option_ambiguities.get(unit.unit_id)
+            if option:
+                defective_options[unit.unit_id] = {option}
             records.append(Defect(
                 "review", "review_" + UNSOLVED_FLAGS[unit.unsolved_reason], ref,
-                path=("questions", ref, "prompt"), observed=unit.explanation,
+                path=("questions", ref, "options", option) if option else
+                ("questions", ref, "prompt"),
+                observed={
+                    "explanation": unit.explanation,
+                    "alternative": alternatives[0].model_dump(),
+                } if option else unit.explanation,
                 severity=Severity.BLOCKING,
             ))
         elif unit.answer is not None and not matches(keys[unit.unit_id], unit.answer):
@@ -2264,6 +2313,8 @@ def _review_defects(review, assembly, error):
             (ref for ref, row in question.options.items() if row["id"] == observed.get("option")),
             None,
         )
+        if option and str(issue) == "review_distractor":
+            defective_options.setdefault(issue.entity, set()).add(option)
         field = "evidence" if str(issue) == "review_synthesis" else "prompt"
         path = ("questions", ref, "options", option) if option else ("questions", ref, field)
         evidence = next(unit.evidence for unit in review.units if unit.unit_id == issue.entity)
@@ -2288,25 +2339,35 @@ def _review_defects(review, assembly, error):
             field = "prompt"
         for identifier in finding.affected_ids:
             ref = assembly.entity(identifier) or "module"
-            records.append(Defect(
-                "review", "review_" + finding.dimension, ref,
-                path=("questions" if ref.startswith("q-") else "passages", ref, field),
-                observed={
-                    "reason": finding.reason,
-                    "affected_ids": finding.affected_ids,
-                    "affected_slots": [
-                        slot for identifier in finding.affected_ids
-                        if (slot := assembly.entity(identifier)) is not None
-                    ],
-                    "evidence_identifiers": finding.evidence_ids,
-                    **finding.model_dump(include={
-                        "scope", "intended_difficulty", "estimated_difficulty", "reading_operation",
-                    }, exclude_none=True),
-                },
-                category=FailureCategory.EDUCATIONAL,
-                severity=Severity(finding.severity),
-            ))
-    return DraftFailure(*sorted(records, key=lambda row: row.code != code))
+            option = (
+                option_ambiguities.get(identifier) if finding.dimension == "ambiguity" else None
+            )
+            options = [option] if option else []
+            if finding.dimension == "distractors":
+                options = sorted(defective_options.get(identifier, ()))
+            root = ("questions" if ref.startswith("q-") else "passages", ref)
+            paths = [(*root, "options", choice) for choice in options] or [(*root, field)]
+            observed = {
+                "reason": finding.reason,
+                "affected_ids": finding.affected_ids,
+                "affected_slots": [
+                    slot for identifier in finding.affected_ids
+                    if (slot := assembly.entity(identifier)) is not None
+                ],
+                "evidence_identifiers": finding.evidence_ids,
+                "relationship": finding.relationship,
+                **finding.model_dump(include={
+                    "scope", "intended_difficulty", "estimated_difficulty", "reading_operation",
+                }, exclude_none=True),
+            }
+            records.extend(
+                Defect(
+                    "review", "review_" + finding.dimension, ref, path=path, observed=observed,
+                    category=FailureCategory.EDUCATIONAL, severity=Severity(finding.severity),
+                )
+                for path in paths
+            )
+    return DraftFailure(*sorted(records, key=lambda row: row.code != code), complete=True)
 
 
 @traced
@@ -2469,7 +2530,8 @@ def _assemble_review(draft, assembly, skill_version, evidence_provenance):
         raise _validation_defect(exc, "review_contract", assembly) from None
 
 
-def _log_review(candidate, review):
+def _log_review(assembly, review, provenance):
+    candidate = assembly.candidate
     keys = {item.unit_id: item for item in candidate.private_answers}
     attempt_log.record("review", "independent-answers", status="completed", data=[
         {
@@ -2481,6 +2543,11 @@ def _log_review(candidate, review):
         for unit in review.units
     ], section="Independent answers")
     attempt_log.record("review", "canonical-review", data=review, section="Reviews")
+    dependencies = refinement.dependency_links(assembly, review)
+    provenance["question_dependencies"] = dependencies
+    attempt_log.record("review", "question-dependencies", data={
+        "validated_slots": list(assembly.questions), "relationships": dependencies,
+    }, section="Reviews")
 
 
 def _log_refinement(before, after, scope):
@@ -3033,7 +3100,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     _check_review_contract(draft, profile)
                     review = _assemble_review(draft, assembly, skill_version, evidence_provenance)
                     review_record = review.model_dump()
-                    _log_review(candidate, review)
+                    _log_review(assembly, review, provenance)
                     provenance["evidence_provenance"] = dict(evidence_provenance)
                     validate_review(
                         candidate, review, warnings=review_warnings,
@@ -3109,7 +3176,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             if defect is None:
                 break
 
-            scope = repair_scope(list(defects.defects), slots, keep_reference_passage=True)
+            scope = repair_scope(list(defects.defects), slots)
             if not scope or scope.intersection(assembly.passages):
                 meta["refinement_state"] = "unrepairable"
                 return fail(
@@ -3117,11 +3184,11 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     defects=defects.defects,
                 )
             repair = {
-                "code": defect.code, "scope": sorted(scoped.expand(scope, slots)),
-                "defects": feedback_records(
-                    defects.defects, frozen["draft"]["passages"], frozen["draft"]["questions"],
+                "code": defect.code, "scope": sorted(scope),
+                "defects": refinement.repair_feedback(
+                    defects.defects, frozen["draft"], slots, scope, assembly,
+                    assembly.preparation.index,
                 ),
-                "blind_findings": [item.model_dump() for item in draft.findings],
                 "state": "awaiting_repair",
             }
             meta.update(repair=repair, unresolved_educational_defect=defect.code)
@@ -3161,7 +3228,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 "previous_draft": previous,
                 "repair_scope": sorted(scope),
                 "defects": repair["defects"],
-                "blind_findings": repair["blind_findings"],
+                "question_dependencies": provenance.get("question_dependencies", []),
                 **preparation.guidance(scope),
             }, index=preparation.index)
             if frozen["examples"]:
@@ -3175,6 +3242,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             refinement_version = refinement.attempt_version(
                 previous, successor_draft.model_dump(), scope, calls[-1].get("output_fingerprint"),
             )
+            refinement.enforce_edit_scope(
+                previous, successor_draft.model_dump(), scope, repair["defects"],
+            )
             if not refinement_version["changed_questions"]:
                 raise DraftFailure(Defect("refinement", "refinement_unchanged"))
             successor = assemble(
@@ -3182,15 +3252,11 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 previous_draft=previous_draft, replaces=candidate.candidate_id,
                 preparation=preparation,
             )
+            successor = _validate_assembly(successor, ctx, allocations, provenance, "refine")
             _check_refinement(assembly, successor, scope)
             next_candidate = successor.candidate.model_copy(update={
                 "candidate_id": candidate.candidate_id, "generation": candidate.generation,
             })
-            successor = _validate_assembly(
-                replace(successor, candidate=next_candidate), ctx, allocations, provenance,
-                "refine",
-            )
-            next_candidate = successor.candidate
         except (ReadingError, ValidationError) as exc:
             if isinstance(exc, DraftFailure):
                 failure = exc.defects[0]
@@ -3219,7 +3285,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 else (Defect("refinement", meta["refinement_failure"]),)
             )
             rejected = successor_draft.model_dump() if successor_draft else previous
-            records = feedback_records(attempt_defects, previous["passages"], rejected["questions"])
+            records = refinement.repair_feedback(
+                attempt_defects, rejected, slots, scope, assembly, assembly.preparation.index,
+            )
             version = refinement_version or refinement.attempt_version(
                 previous, None, scope,
                 calls[-1].get("output_fingerprint") if len(calls) > previous_call_count else None,
@@ -3236,10 +3304,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     "recovery_educational_rejection", FailureCategory.EDUCATIONAL, code,
                     defects=attempt_defects, operation="refine",
                 )
-            repair["defects"] = list({
-                (row["stage"], row["code"], row["entity"]): row
-                for row in [*repair["defects"], *records]
-            }.values())[:8]
+            repair["defects"] = refinement.merge_feedback(repair["defects"], records)
             persist()
             continue
 
@@ -3427,7 +3492,7 @@ def _generate(
     previous_id: str | None = None
     preparation: preflight.Preparation | None = None
     permitted_scope: set[str] = set()
-    review_findings: list[dict] = []
+    review_dependencies: list[dict] = []
     recovery_events: list[dict] = []
     calls = 0
     trace_calls: list[dict] = []
@@ -3948,9 +4013,9 @@ def _generate(
         draft = None
         result = None
         reviewer_response_failed = False
-        findings: list[dict] = []
         review_warnings: list[str] = []
         refinement_version = None
+        refinement_validated = False
         try:
             details: dict[str, Any] = {
                 "_candidate_id": module_id,
@@ -3983,10 +4048,11 @@ def _generate(
             if op == "refine":
                 assert previous is not None
                 previous_draft = previous.model_dump()
-                details["defects"] = feedback_records(
-                    feedback, previous_draft["passages"], previous_draft["questions"],
-                )
                 assert preparation is not None
+                details["defects"] = refinement.repair_feedback(
+                    feedback, previous_draft, slots, scope, previous_assembly, preparation.index,
+                    namespace=identifier_namespace,
+                )
                 preparation = preflight.for_refinement(
                     preparation, slots[0], previous_draft["questions"], scope, details["defects"],
                 )
@@ -4000,7 +4066,7 @@ def _generate(
                 details.update(
                     previous_draft=previous_draft,
                     repair_scope=sorted(scope),
-                    blind_findings=review_findings,
+                    question_dependencies=review_dependencies,
                     **preparation.guidance(scope),
                 )
             if op == "generate":
@@ -4019,6 +4085,9 @@ def _generate(
                 refinement_version = refinement.attempt_version(
                     previous_draft, draft.model_dump(), scope,
                     provenance["calls"][-1].get("output_fingerprint"),
+                )
+                refinement.enforce_edit_scope(
+                    previous_draft, draft.model_dump(), scope, details["defects"],
                 )
                 if not refinement_version["changed_questions"]:
                     raise DraftFailure(Defect("refinement", "refinement_unchanged"))
@@ -4062,10 +4131,6 @@ def _generate(
                 },
                 section="Question generation",
             )
-            db.execute(
-                "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
-                (Jsonb(candidate.model_dump()), module_id),
-            )
             try:
                 if op != "refine" or original is not None:
                     _check_refinement(original, result, scope)
@@ -4075,8 +4140,13 @@ def _generate(
                 raise
             except ReadingError as exc:
                 raise _validation_defect(exc, "educational_validation", result) from None
+            db.execute(
+                "UPDATE reading_modules SET status='validating',candidate=%s WHERE id=%s",
+                (Jsonb(candidate.model_dump()), module_id),
+            )
             provenance["stages"]["educational_validation"] = "passed"
             if op == "refine":
+                refinement_validated = True
                 _log_refinement(previous, draft, scope)
                 provenance["stages"]["refinement"] = "validated"
             if counterpart:
@@ -4144,7 +4214,8 @@ def _generate(
             if review is None or review_draft is None:
                 raise DraftFailure(Defect("review_assembly", "review_missing_answer"))
             review_record = review.model_dump()
-            _log_review(candidate, review)
+            _log_review(result, review, provenance)
+            review_dependencies = provenance["question_dependencies"]
             provenance["stages"]["review_assembly"] = "passed"
             db.execute(
                 "UPDATE reading_modules SET blind_review=%s WHERE id=%s",
@@ -4156,26 +4227,6 @@ def _generate(
                     sentence_indexes=result.sentence_indexes(),
                 )
             except ReadingError as exc:
-                findings = []
-                for item in review_draft.findings[:8]:
-                    data = item.model_dump()
-                    record = {
-                        "dimension": data["dimension"],
-                        "affected": data.get("affected", data.get("affected_ids", [])),
-                        "reason": data["reason"][:300],
-                    }
-                    for key in (
-                        "severity",
-                        "evidence",
-                        "scope",
-                        "intended_difficulty",
-                        "estimated_difficulty",
-                        "reading_operation",
-                    ):
-                        value = data.get(key)
-                        if value not in (None, [], ""):
-                            record[key] = value
-                    findings.append(record)
                 rejection = _review_defects(review, result, exc)
                 if op == "refine" and rejection.defects[0].classified().category == (
                     FailureCategory.EDUCATIONAL
@@ -4322,11 +4373,13 @@ def _generate(
                     previous_draft, None, scope, refine_call.get("output_fingerprint"),
                 )
                 rejected = draft.model_dump() if draft is not None else previous_draft
-                records = feedback_records(
-                    error.defects, previous_draft["passages"], rejected["questions"],
+                records = refinement.repair_feedback(
+                    error.defects, rejected, slots, scope, previous_assembly, preparation.index,
+                    namespace=identifier_namespace,
                 )
                 unresolved = refinement.record_rejection(
-                    refinement_history, attempt_version, details["defects"], records,
+                    refinement_history, {**attempt_version, "installed": refinement_validated},
+                    details["defects"], records,
                     stall_limit=profile.max_stalled_refinements,
                 )
                 if unresolved:
@@ -4389,6 +4442,26 @@ def _generate(
                 attempt_log.current().finish("pending", provenance=provenance)
                 reasons.append("review_pending")
                 break
+            next_scope = (
+                scope if op == "refine" and not refinement_validated
+                else repair_scope(list(error.defects), slots)
+            )
+            if (
+                next_scope and not next_scope.intersection(p["slot"] for p in slots)
+                and not provenance.get("unresolved_refinement")
+                and (
+                    not room(2) or attempt >= profile.max_refinements
+                    or op == "refine" and str(exc) == "infeasible_question_slot"
+                )
+            ):
+                exhausted = {
+                    "scope": sorted(next_scope),
+                    "reason": str(error),
+                    "defects": provenance.get("defects", []),
+                }
+                provenance["refinement_exhausted"] = exhausted
+                attempt_log.record("refine", "repair-exhausted", status="rejected",
+                                   data=exhausted, section="Refinement")
             db.execute(
                 """UPDATE reading_modules SET status='rejected',provenance=%s,duplicate_checks=%s
                    WHERE id=%s""",
@@ -4411,10 +4484,12 @@ def _generate(
             ):
                 break
             if str(exc) == "infeasible_question_slot":
+                if op == "refine":
+                    break
                 # Keep the legal allocation and seek a new passage that supports it.
                 preparation = None
                 previous, previous_assembly, previous_id = None, None, None
-                review_findings, permitted_scope = [], set()
+                review_dependencies, permitted_scope = [], set()
                 feedback = list(error.defects)
                 continue
             if str(exc) == "incompatible_task":
@@ -4423,30 +4498,27 @@ def _generate(
                 validate_revision(ctx.blueprint, allocations)
                 slots = slot_table(ctx, allocations)
                 previous, previous_assembly, previous_id = None, None, None
-                review_findings, feedback, permitted_scope = [], [], set()
+                review_dependencies, feedback, permitted_scope = [], [], set()
                 continue
             permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
-            if error.defects[0].stage == "refinement" or (op == "refine" and draft is None):
-                # Keep the last trusted source when the attempted replacement drifted.
+            if op == "refine" and not refinement_validated:
+                # Keep the trusted draft when a replacement fails a deterministic gate.
                 feedback = list({
-                    (d.stage, d.code, d.entity): d for d in [*feedback, *error.defects]
-                }.values())[:8]
+                    (d.stage, d.code, d.entity, d.path): d for d in [*feedback, *error.defects]
+                }.values())
                 continue
             if draft is not None and all(
                 defect.stage in permitted and defect.entity is not None for defect in error.defects
             ):
                 previous, previous_assembly, previous_id = draft, result, module_id
-                permitted_scope = repair_scope(
-                    list(error.defects), slots, keep_reference_passage=preparation is not None,
-                )
-                permitted_scope = scoped.expand(permitted_scope, slots)
+                permitted_scope = repair_scope(list(error.defects), slots)
                 # Full regeneration is required for passage defects. A scoped patch
                 # always sees and preserves the same frozen passage.
                 if permitted_scope.intersection(p["slot"] for p in slots):
                     permitted_scope = set()
-                review_findings = findings
             else:
-                previous, previous_assembly, previous_id, review_findings = None, None, None, []
+                previous, previous_assembly, previous_id = None, None, None
+                review_dependencies = []
                 permitted_scope = set()
             feedback = list(error.defects)
     if last_rejection is not None and attempt_log.current().status == "running":

@@ -1117,49 +1117,20 @@ def assemble_review(
 
 
 @traced
-def repair_scope(
-    defects: list[Defect], slots: list[dict], *, keep_reference_passage=False
-) -> set[str]:
+def repair_scope(defects: list[Defect], slots: list[dict]) -> set[str]:
     affected = {defect.entity for defect in defects}
-    # Include the passage and its dependants when the question needs new source text.
-    contexts = {d.entity for d in defects if d.code == "reference_context"}
-    missing = {d.entity for d in defects if d.code in {"excerpt_not_found", "excerpt_ambiguous"}}
-    group_codes = {
-        "missing_distractor",
-        "heading_group",
-        "group_members",
-        "group_reuse",
-        "group_headers",
-        "group_options",
-        "review_distractors",
-    }
-    grouped = {
-        question
-        for defect in defects
-        if defect.code in group_codes
-        for question in (defect.entity,)
-    }
-    for passage in slots:
-        for group in passage.get("groups", ()):
-            if (
-                group.get("family") in MATCHING
-                and grouped.intersection(group.get("questions", ()))
-            ):
-                affected.add(passage["slot"])
-        if any(
-            not keep_reference_passage
-            and (
-                q["slot"] in contexts
-                or (q["slot"] in missing and q["family"] == "REFERENCE_IDENTIFICATION")
-            )
-            for q in passage["questions"]
+    if "module" in affected:
+        return {passage["slot"] for passage in slots}
+    for defect in defects:
+        if defect.code in {"review_leakage", "review_dependency"} and isinstance(
+            defect.observed, dict,
         ):
-            affected.add(passage["slot"])
+            affected.update(defect.observed.get("affected_slots", ()))
     return {
         ref
         for passage in slots
         for ref in [passage["slot"], *(question["slot"] for question in passage["questions"])]
-        if ref in affected or passage["slot"] in affected or "module" in affected
+        if ref in affected
     }
 
 

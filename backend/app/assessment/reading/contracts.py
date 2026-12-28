@@ -236,6 +236,11 @@ ReviewDimension = Literal[
     "synthesis",
     "inference",
     "evidence",
+    "dependency",
+]
+
+QuestionRelationship = Literal[
+    "shared_evidence", "semantic_dependency", "answer_leakage", "question_answer_dependency"
 ]
 
 
@@ -263,6 +268,7 @@ class ReviewFinding(Contract):
     intended_difficulty: str | None = None
     estimated_difficulty: str | None = None
     reading_operation: str | None = None
+    relationship: QuestionRelationship | None = None
 
 
 class OptionEvaluation(Contract):

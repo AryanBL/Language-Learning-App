@@ -2,8 +2,187 @@
 
 import json
 from hashlib import sha256
+from itertools import combinations
 
+from .assembly import identifier
+from .defects import Defect, DraftFailure, feedback_records
 from .text import normal
+from .validation import review_prompt_issues
+
+
+def dependency_links(assembly, review):
+    """Track actual citation overlaps and relationships reported by the blind review."""
+    links = []
+    for left, right in combinations(review.units, 2):
+        if left.evidence and right.evidence and any(
+            a.paragraph_id == b.paragraph_id and a.start < b.end and b.start < a.end
+            for a in left.evidence.anchors for b in right.evidence.anchors
+        ):
+            links.append({
+                "relationship": "shared_evidence",
+                "slots": [assembly.entity(left.unit_id), assembly.entity(right.unit_id)],
+            })
+    for finding in review.findings:
+        relationship = finding.relationship
+        if finding.dimension == "leakage" and relationship is None:
+            relationship = "answer_leakage"
+        if relationship:
+            links.append({
+                "relationship": relationship,
+                "slots": [assembly.entity(ref) for ref in finding.affected_ids],
+            })
+    for issue in review_prompt_issues(assembly.candidate, review):
+        if str(issue) == "review_leakage":
+            link = {
+                "relationship": "answer_leakage",
+                "slots": [
+                    assembly.entity(issue.observed["clue_unit"]), assembly.entity(issue.entity),
+                ],
+            }
+            if link not in links:
+                links.append(link)
+    return links
+
+
+_EVIDENCE_DEFECTS = frozenset({
+    "review_evidence", "excerpt_not_found", "excerpt_ambiguous", "invalid_span",
+    "duplicate_span", "conflicting_span", "missing_evidence",
+})
+_PROMPT_DEFECTS = frozenset({
+    "review_ambiguous", "review_clarity", "duplicate_prompt", "placeholder_prompt",
+})
+
+
+def _edit_rule(record, question):
+    code = record["code"]
+    field = record["path"][2:]
+    observed = record.get("observed")
+    if question["family"] == "REFERENCE_IDENTIFICATION":
+        return "reconstruct_reference", None
+    if len(field) == 2 and code in (
+        "review_distractor", "review_distractors", "review_ambiguous", "review_ambiguity"
+    ):
+        if field[0] == "options" and any(o["ref"] == field[1] for o in question.get("options", [])):
+            return "replace_distractor", [field]
+    if code == "review_distractors" and question.get("options"):
+        return "revise_distractors", [
+            ["options", option["ref"]] for option in question["options"]
+            if option["ref"] != question["answer"]
+        ]
+    if code in _PROMPT_DEFECTS:
+        return "rewrite_prompt", [["prompt"]]
+    if code in _EVIDENCE_DEFECTS or code == "invalid_reference" and "evidence" in record["path"]:
+        evidence = ["judgment", "evidence"] if "judgment" in question else ["evidence"]
+        return "correct_evidence", [evidence]
+    if code == "review_disagreement":
+        fields = [["judgment"]] if "judgment" in question else [["answer"], ["evidence"]]
+        return "correct_answer_and_evidence", fields
+    if code == "review_synthesis" or code == "synthesis_span":
+        return "reconstruct_synthesis", None
+    if code in {"review_leakage", "review_dependency", "cross_question_leakage"}:
+        if isinstance(observed, dict) and observed.get("clue_slot") == question["slot"]:
+            return "remove_answer_clue", [["prompt"], ["options"]]
+        return "resolve_question_dependency", None
+    if code == "review_difficulty":
+        return "correct_reading_demand", None
+    if code == "review_competency":
+        return "regenerate_for_competency", None
+    return "revise_question", None
+
+
+def repair_feedback(defects, previous, slots, scope, assembly, index, *, namespace=None):
+    """Use canonical rejection records to describe the affected question and field."""
+    records = feedback_records(defects, previous["passages"], previous["questions"], index=index)
+    planned = {q["slot"]: q for passage in slots for q in passage["questions"]}
+    questions = _questions(previous, scope)
+    for record in records:
+        slot = record["entity"]
+        if slot not in questions:
+            continue
+        question = questions[slot]
+        observed = record["observed"]
+        detail = observed if isinstance(observed, dict) else {}
+        action, fields = _edit_rule(record, question)
+        path = record["path"]
+        if path[:2] == ["questions", slot]:
+            path = path[2:]
+        evidence = question.get("evidence") or question.get("judgment", {}).get("evidence")
+        record.update(
+            question_id=(
+                assembly.questions[slot].public["id"] if assembly
+                else identifier(namespace, "unit", slot)
+            ),
+            slot_id=slot,
+            family=planned[slot]["family"],
+            competency=planned[slot]["competency"],
+            difficulty=planned[slot]["difficulty"],
+            defective_field=path or ["question"],
+            reviewer_explanation=detail.get("explanation") or detail.get("reason") or observed,
+            supporting_evidence={
+                "author": evidence or {
+                    key: question[key] for key in ("expression", "referent", "additional_anchors")
+                    if key in question
+                },
+                "independent": detail.get("anchors") or detail.get("evidence_identifiers") or [],
+            },
+            repair_action=action,
+            editable_fields=fields,
+            repair_scope=sorted(scope),
+        )
+        record["immutable_fields"] += [
+            "passage_version", "competency", "difficulty", "unaffected_keys", "unaffected_evidence",
+        ]
+    return records
+
+
+def merge_feedback(before, after):
+    return list({
+        (row["stage"], row["code"], row["entity"], tuple(row["path"])): row
+        for row in [*before, *after]
+    }.values())
+
+
+def _changed_fields(before, after):
+    for key in sorted(before.keys() | after.keys()):
+        if before.get(key) == after.get(key):
+            continue
+        if key == "options":
+            left, right = before.get(key, []), after.get(key, [])
+            if [option["ref"] for option in left] == [option["ref"] for option in right]:
+                yield from (
+                    ("options", old["ref"]) for old, new in zip(left, right, strict=True)
+                    if old != new
+                )
+                continue
+        if key == "judgment":
+            yield from (
+                ("judgment", field) for field in sorted(before[key].keys() | after[key].keys())
+                if before[key].get(field) != after[key].get(field)
+            )
+            continue
+        yield (key,)
+
+
+def enforce_edit_scope(before, after, scope, defects):
+    """Compare actual changes to the backend's field-level repair plan."""
+    old, new = _questions(before, scope), _questions(after, scope)
+    for slot in sorted(scope):
+        rules = [
+            row["editable_fields"] for row in defects
+            if row.get("slot_id") == slot and row["code"] not in {
+                "refinement_scope", "refinement_unchanged",
+            }
+        ]
+        if not rules or None in rules:
+            continue
+        allowed = [("justification",), *(tuple(path) for rule in rules for path in rule)]
+        for path in _changed_fields(old[slot], new[slot]):
+            if not any(path[:len(prefix)] == prefix for prefix in allowed):
+                raise DraftFailure(Defect(
+                    "refinement", "refinement_scope", slot, path=("questions", slot, *path),
+                    observed={"field": list(path), "editable_fields": allowed},
+                    expected="Change only the question fields identified by the repair plan.",
+                ))
 
 
 def fingerprint(value):
@@ -44,7 +223,9 @@ def _defect_key(record):
         "review_ambiguity": "review_ambiguous",
         "review_answerability": "review_unanswerable",
     }.get(record["code"], record["code"])
-    return record["stage"], code, record.get("entity")
+    field = record.get("path", [])[2:]
+    option = field[1] if len(field) == 2 and field[0] == "options" else None
+    return record["stage"], code, record.get("entity"), option
 
 
 def record_rejection(history, version, previous_defects, current_defects, *, stall_limit):
@@ -60,6 +241,7 @@ def record_rejection(history, version, previous_defects, current_defects, *, sta
     severity = {"blocking": 2, "major": 1, "advisory": 0}
     improved = {
         key[2] for key in prior.keys() - current.keys()
+        if not any(k[2] == key[2] for k in current.keys() - prior.keys())
     } | {
         key[2] for key in persisted
         if severity.get(current[key].get("severity"), 2)

@@ -5,7 +5,14 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .authoring import IndependentSolve
-from .contracts import Contract, ReviewDimension, ReviewQuality, ReviewSeverity, Text
+from .contracts import (
+    Contract,
+    QuestionRelationship,
+    ReviewDimension,
+    ReviewQuality,
+    ReviewSeverity,
+    Text,
+)
 from .draft_contracts import Ref
 
 DifficultyScope = Literal["passage", "local", "question"]
@@ -21,6 +28,7 @@ class Finding(Contract):
     intended_difficulty: str | None = None
     estimated_difficulty: str | None = None
     reading_operation: str | None = None
+    relationship: QuestionRelationship | None = None
 
     @model_validator(mode="after")
     def actionable(self):

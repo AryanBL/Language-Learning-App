@@ -43,7 +43,7 @@ CONTRACT_CODES = frozenset({
     "review_word_limit", "review_extract_evidence", "review_quality",
     "review_option_coverage", "review_synthesis_context",
     "review_quality_consistency", "review_unit_consistency", "review_invalid_answer",
-    "finding_leakage_targets",
+    "finding_leakage_targets", "finding_dependency_targets",
     "finding_severity", "finding_target", "finding_reason", "finding_evidence",
     "difficulty_actionability", "unsubstantiated_difficulty",
 })
@@ -107,8 +107,10 @@ GUIDANCE = {
     ),
     "placeholder_prompt": "Replace the placeholder with a complete, answerable question.",
     "review_competency": "Test the assigned reading operation, not a simpler lookup.",
+    "review_difficulty": "Adjust the reasoning demand to the assigned difficulty in this slot.",
     "review_clarity": "Narrow the prompt to one defensible answer from the passage.",
     "review_leakage": "Use independent facts without revealing answers in other prompts.",
+    "review_dependency": "Make each question answerable on its own from the frozen passage.",
     "synthesis_span": "Cite exact evidence in two different paragraphs for synthesis.",
     "allocation": "Use each supplied slot and its assigned question family exactly once.",
     "invalid_reference": "Select a reference owned by this passage, group, or question.",
@@ -240,24 +242,26 @@ def default_path(code, entity):
     return ("passages", entity) if entity.startswith("passage-") else ("module",)
 
 
-def feedback_records(defects, passages, questions):
+def feedback_records(defects, passages, questions, *, index=None):
     """Attach frozen source context. Pass only the blind projection for review retries."""
     from .sentences import sentence_index
 
     by_slot = {q["slot"]: q for q in questions}
-    index = {p["slot"]: p for p in passages}
+    by_passage = {p["slot"]: p for p in passages}
     records = []
     for defect in defects:
         record = defect.record()
         records.append(record)
         question = by_slot.get(defect.entity, {})
-        passage = index.get(question.get("passage", defect.entity))
+        passage = by_passage.get(question.get("passage", defect.entity))
         if passage is None and len(passages) == 1:
             passage = passages[0]
         if passage is None:
             continue
         paragraphs = {p["ref"]: p["text"] for p in passage["paragraphs"]}
-        sentences = sentence_index(paragraphs)
+        sentences = index.sentences if index is not None and index.slot == passage["slot"] else (
+            sentence_index(paragraphs)
+        )
         record["available_identifiers"] = list(dict.fromkeys([
             *record["available_identifiers"], *paragraphs, *sentences,
         ]))
@@ -309,8 +313,8 @@ def feedback_records(defects, passages, questions):
 
 
 class DraftFailure(ReadingError):
-    def __init__(self, *defects: Defect):
-        self.defects = defects[:MAX_DEFECTS]
+    def __init__(self, *defects: Defect, complete=False):
+        self.defects = defects if complete else defects[:MAX_DEFECTS]
         super().__init__(self.defects[0].code)
 
     def at(self, entity: str) -> "DraftFailure":

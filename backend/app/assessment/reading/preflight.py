@@ -505,14 +505,22 @@ def instruction(stage):
 
 def for_refinement(preparation, plan, prior_questions, scope, defects):
     """Retire a rejected reference while retaining valid relationships in dependent items."""
-    affected = {
+    relationship_defects = {
         row["entity"] for row in defects
         if row["stage"] == "review" and row.get("entity") in scope
-        and row["code"] != "review_leakage"
+        and row["code"] in {"review_reference", "review_ambiguous", "review_ambiguity",
+                            "review_unanswerable", "review_disagreement"}
+    }
+    option_defects = {
+        row["entity"] for row in defects
+        if row["stage"] == "review" and row.get("entity") in scope
+        and row["code"] == "review_distractor"
     }
     retired = []
     for row in prior_questions:
-        if row["slot"] not in affected or row["family"] != "REFERENCE_IDENTIFICATION":
+        if row["slot"] not in relationship_defects | option_defects or (
+            row["family"] != "REFERENCE_IDENTIFICATION"
+        ):
             continue
         try:
             retired.append(
@@ -525,8 +533,13 @@ def for_refinement(preparation, plan, prior_questions, scope, defects):
         for item in preparation.references
         if not any(
             rejected.candidate.slot == item.candidate.slot
-            and rejected.candidate.target == item.candidate.target
-            and rejected.candidate.antecedent == item.candidate.antecedent
+            and (
+                rejected.candidate.slot in relationship_defects
+                and rejected.candidate.target == item.candidate.target
+                and rejected.candidate.antecedent == item.candidate.antecedent
+                or rejected.candidate.slot in option_defects
+                and rejected.candidate == item.candidate
+            )
             for rejected in retired
         )
     )

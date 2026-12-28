@@ -7,7 +7,7 @@ from typing import Protocol
 from pydantic import Field
 
 from . import authoring as timed
-from .contracts import EXTRACTIVE, MATCHING, Contract, Text
+from .contracts import EXTRACTIVE, Contract, Text
 from .draft_contracts import DraftParagraph, Ref
 from .profiles import is_modern, is_weighted
 from .sentences import annotated_passage
@@ -102,17 +102,6 @@ def supplement(source: Retriever, ctx, slots, budget=1400):
         return []
 
 
-def expand(scope, slots):
-    """Include dependent matching-group members without widening unrelated items."""
-    for passage in slots:
-        for group in passage.get("groups", ()):
-            if group.get("family") not in MATCHING:
-                continue
-            if scope.intersection(group["questions"]):
-                scope.update(group["questions"])
-    return scope
-
-
 def packet(details, *, index=None):
     scope = set(details["repair_scope"])
     slot = details["slots"][0]
@@ -183,17 +172,24 @@ def packet(details, *, index=None):
         )
         if index is not None:
             packet.update(index.packet())
-    interactions = any(
-        defect["code"] in {"review_leakage", "cross_question_leakage", "duplicate_prompt"}
-        for defect in details.get("defects", ())
-    )
-    if interactions:
+    dependencies = [
+        row for row in details.get("question_dependencies", ())
+        if row["relationship"] != "shared_evidence" and scope.intersection(row["slots"])
+    ]
+    packet["question_dependencies"] = dependencies
+    related = set().union(*(row["slots"] for row in dependencies))
+    for defect in details.get("defects", ()):
+        if isinstance(observed := defect.get("observed"), dict):
+            related.update(observed.get("affected_slots", ()))
+    if related - scope:
+        fixed = [q for q in prev["questions"] if q["slot"] in related - scope]
         packet["fixed_questions"] = [
             {key: value for key, value in question.items()
              if key in {"slot", "family", "prompt", "options", "group"}}
-            for question in prev["questions"] if question["slot"] not in scope
+            for question in fixed
         ]
-        packet["fixed_group_banks"] = [g for g in passage["groups"] if g["ref"] not in groups]
+        fixed_groups = {q.get("group") for q in fixed}
+        packet["fixed_group_banks"] = [g for g in passage["groups"] if g["ref"] in fixed_groups]
     if any(q["family"] in EXTRACTIVE for q in plan["questions"]):
         fixed_questions = [q for q in prev["questions"] if q["slot"] not in scope]
         fixed_groups = [g for g in passage["groups"] if g["ref"] not in groups]
