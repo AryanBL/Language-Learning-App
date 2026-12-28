@@ -490,6 +490,39 @@ def _unpack_generation_slots(raw, slots, *, passage_only=False, records):
     return raw
 
 
+def _feasibility_schema(schema, requirements):
+    definitions = schema["$defs"]
+    item = definitions["SlotFeasibility"]
+    del item["properties"]["slot"]
+    item["required"].remove("slot")
+    fields = {row["slot"]: {"$ref": "#/$defs/SlotFeasibility"} for row in requirements}
+    schema["properties"]["slots"] = {
+        "type": "object", "properties": fields, "required": list(fields),
+        "additionalProperties": False,
+    }
+    reference_slots = [
+        row["slot"] for row in requirements if row["family"] == "REFERENCE_IDENTIFICATION"
+    ]
+    if reference_slots:
+        definitions["ReferenceCandidate"]["properties"]["slot"] = {"enum": reference_slots}
+    return schema
+
+
+def _unpack_feasibility(raw, requirements, records):
+    if not isinstance(raw, dict):
+        return raw
+    rows = raw.get("slots")
+    if isinstance(rows, dict):
+        preflight.check_slot_ids(list(rows), requirements)
+        raw = _unpack_slots(raw, "slots", requirements, "slot")
+        records.append("unpack_feasibility_slots")
+    elif isinstance(rows, list) and all(
+        isinstance(row, dict) and isinstance(row.get("slot"), str) for row in rows
+    ):
+        preflight.check_slot_ids([row["slot"] for row in rows], requirements)
+    return raw
+
+
 def _patch_schema(schema, scope):
     """Only request replacements. The source draft remains authoritative elsewhere."""
     props = schema["properties"]
@@ -1775,6 +1808,8 @@ class ConfiguredContent:
                                 )
 
             def adapt(full):
+                if segment == preflight.PLANNING:
+                    full = _feasibility_schema(full, data["slot_requirements"])
                 if keyed:
                     full = _slot_schema(
                         full,
@@ -1832,7 +1867,7 @@ class ConfiguredContent:
                         minItems=len(refs), maxItems=len(refs),
                     )
                 return _strict_schema(
-                    full, keep_constraints=keyed or segment == "length_repair",
+                    full, keep_constraints=keyed or segment in ("length_repair", preflight.PLANNING),
                     require_all=(
                         not review or transport_config.output_mode == "strict_json_schema"
                         or transport_config.output_mode == "function"
@@ -1981,6 +2016,8 @@ class ConfiguredContent:
                             actual_model=self.metadata.get("actual_model"),
                         )
             normalizations = self.metadata.setdefault("normalizations", [])
+            if segment == preflight.PLANNING:
+                raw = _unpack_feasibility(raw, data["slot_requirements"], normalizations)
             if flat_bank and isinstance(raw, dict) and "groups" in raw and "passages" not in raw:
                 slot = data["slots"][0]["slot"]
                 raw = {**raw}
@@ -3586,6 +3623,8 @@ def _generate(
                         if schema is reviewed.Review:
                             output = _validate_review_response(raw, data, records, audit=call)
                         else:
+                            if segment == preflight.PLANNING:
+                                raw = _unpack_feasibility(raw, data["slot_requirements"], records)
                             output = _validate_response(schema, raw, records=records)
                     except DraftFailure as exc:
                         if str(exc) == "schema_validation":

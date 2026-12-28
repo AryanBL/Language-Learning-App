@@ -28,6 +28,17 @@ ENGLISH = (
     "Before the holidays, the committee asked residents to write one observation on a postcard.",
 )
 
+C1_PROSE = (
+    "A sheltered marina often disguises the force of a swell moving beneath its pontoons.",
+    "Buoys remain useful after sunset because reflective panels catch a flashlight beam.",
+    "At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull.",
+    "A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water.",
+    "The sandbank shifts south after storms, closing a channel that once reached the estuary.",
+    "During a neap tide, a shallow inlet may stay calm while the narrows become turbulent.",
+    "When the harbor mouth silts up, commercial crews follow a route marked by paired beacons.",
+    "Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk.",
+)
+
 
 def blind_draft(draft, *, disagreement=False):
     reviews = []
@@ -88,6 +99,13 @@ def timed_draft(data):
     passages = []
     questions = []
     for slot in data["slots"]:
+        advanced = slot["band"] == "C1"
+        antecedent = "The anchors" if advanced else "The register"
+        expression = "They" if advanced else "It"
+        distractors = (
+            ["The ropes", "the sails", "the oars"] if advanced else
+            ["The cabinet", "the ledger", "the noticeboard"]
+        )
         count = slot["paragraphs"]["max"]
         refs = ascii_lowercase[:count]
         prefix = f"site-{rng.randrange(10**8)}"
@@ -105,15 +123,18 @@ def timed_draft(data):
         paragraphs = []
         for j, ref in enumerate(refs):
             words = [fragment(i) for i, position in enumerate(positions) if position == j]
-            text = "The register lists " + ", ".join(words or [fragment(j)]) + "."
+            verb = "hold markers" if advanced else "lists"
+            text = f"{antecedent} {verb} " + ", ".join(words or [fragment(j)]) + "."
             if j == 1:
                 text += (
+                    " They are sunk. The ropes and the sails are dry, and the oars are ready."
+                    if advanced else
                     " It is open. The cabinet and the ledger are locked, and "
                     "the noticeboard is covered."
                 )
             target = round(slot["words"]["target"] / count)
-            sentences = ENGLISH
-            if j == 1:
+            sentences = C1_PROSE if advanced else ENGLISH
+            if j == 1 and not advanced:
                 sentences = tuple(s for s in sentences if "it" not in s.lower().rstrip(".").split())
             while word_count(text) + 18 <= target:
                 num = rng.randrange(10000000)
@@ -162,16 +183,12 @@ def timed_draft(data):
                 )
             elif family == "REFERENCE_IDENTIFICATION":
                 item.update(
-                    expression=dict(paragraph="b", text="It"),
-                    referent=dict(paragraph="b", text="The register"),
+                    expression=dict(paragraph="b", text=expression),
+                    referent=dict(paragraph="b", text=antecedent),
                     additional_anchors=[],
                     answer="a",
-                    options=[
-                        dict(ref="a", text="The register"),
-                        dict(ref="b", text="The cabinet"),
-                        dict(ref="c", text="the ledger"),
-                        dict(ref="d", text="the noticeboard"),
-                    ],
+                    options=[dict(ref=key, text=text) for key, text in
+                             zip("abcd", [antecedent, *distractors], strict=True)],
                 )
             elif family in EXTRACTIVE:
                 if family != "SHORT_ANSWER":
@@ -233,7 +250,7 @@ class ReadingFixture:
                         "target": {**item["expression"], "sentence_id": "b2"},
                         "antecedent": {**item["referent"], "sentence_id": "b1"},
                         "context_sentence_ids": ids,
-                        "grammatical_explanation": "It resumes the singular subject The register.",
+                        "grammatical_explanation": "The pronoun resumes the preceding subject.",
                         "distractors": [
                             o["text"] for o in item["options"] if o["ref"] != item["answer"]
                         ],
@@ -255,18 +272,19 @@ class ReadingFixture:
                 "reference_candidates": candidates,
             }
         if data.get("segment") == preflight.REVIEW:
+            antecedent = "The anchors" if data["slots"][0]["band"] == "C1" else "The register"
             return {
                 "passage_version": data["passage_version"],
                 "verdicts": [{
                     "id": item["id"], "verdict": "unique",
                     "resolved_antecedent": {
-                        "paragraph": "b", "sentence_id": "b1", "text": "The register",
+                        "paragraph": "b", "sentence_id": "b1", "text": antecedent,
                     },
-                    "explanation": "It resumes the singular subject The register.",
+                    "explanation": "The pronoun resumes the preceding subject.",
                     "distractors": [{
                         "text": text, "plausible": True, "ruled_out": True,
-                        "explanation": "The object occurs later and is not described as open.",
-                    } for text in item["options"] if text != "The register"],
+                        "explanation": "The object is introduced after the pronoun's clause.",
+                    } for text in item["options"] if text != antecedent],
                 } for item in data["reference_candidates"]],
             }
         self.draft = timed_draft(data)

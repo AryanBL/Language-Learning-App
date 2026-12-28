@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from app.assessment.reading import bank, reviewer_benchmark, scope
+from app.assessment.reading import bank, preflight, reviewer_benchmark, scope
+from app.assessment.reading.sentences import FrozenPassageIndex
 from app.config import get_settings
 
 REPLAY = json.loads(
@@ -37,10 +38,60 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     )
     assert repairs == [247, 532]
     assert bank._passage_metrics(frozen.model_dump()["passages"])["passage_words"] == 623
+    index = FrozenPassageIndex.freeze(frozen.passages[0].model_dump())
+    raw, requirements = replay["feasibility"], replay["slot_requirements"]
+    assert raw["passage_version"] == index.version
+    with pytest.raises(bank.DraftFailure, match="schema_validation") as caught:
+        bank._unpack_feasibility(raw, requirements, [])
+    assert caught.value.defects[0].observed == {"unexpected": ["q-a-6-ref"], "repeated": []}
+
+    # Replay the same per-slot content under the corrected wire shape. An independent
+    # reference review would still be required before this passage could reach questions.
+    keyed = {**raw, "slots": {
+        row["slot"]: {k: v for k, v in row.items() if k != "slot"}
+        for row in raw["slots"] if row["slot"] != "q-a-6-ref"
+    }}
+    response = preflight.FeasibilityResponse.model_validate(
+        bank._unpack_feasibility(keyed, requirements, []),
+    )
+    preflight.validate_feasibility(response, index, requirements)
+    assert preflight.eligible_references(response, index, requirements)[1] == {
+        "ref-a": "invalid_candidate_id_or_slot",
+    }
+    keyed["slots"]["q-a-6-ref"] = keyed["slots"]["q-a-6"]
+    with pytest.raises(bank.DraftFailure, match="schema_validation"):
+        bank._unpack_feasibility(keyed, requirements, [])
     separate = scope.PassageResponse.model_validate(bank._unpack_generation_slots(
         replay["next_candidate"], slots, passage_only=True, records=[],
     ))
     assert bank._passage_metrics(separate.model_dump()["passages"])["passage_words"] == 553
+
+
+def test_recorded_b2_repair_keeps_all_returned_words_and_still_misses_hard_floor():
+    fixture = Path(__file__).parent / "fixtures" / "reading_corrected_b2_passage_replay.json"
+    replay = json.loads(fixture.read_text())
+    ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
+    slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
+    plan = slots[0]
+    original = scope.PassageResponse.model_validate(
+        bank._unpack_generation_slots(replay["initial"], slots, passage_only=True, records=[]),
+    )
+    counts = bank._passage_metrics(original.model_dump()["passages"])
+    assert counts["passage_words"] == 403
+    patch = scope.ParagraphRepair.model_validate(replay["repair"])
+    recorded_scope = {"paragraphs": [{"ref": p.ref} for p in patch.replacements]}
+    repaired = bank._apply_passage_repair(
+        original, patch, {"slots": slots, "passage_repair": recorded_scope, "segment": "length_repair"},
+    )
+    assert repaired.passages[0].paragraphs == patch.replacements
+    assert bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"] == 458
+    assert not bank.passage_length_ok(458, plan["words"]["min"], plan["words"]["max"])
+
+    calibrated = bank._repair_plan(plan, original.passages[0].model_dump(), counts)
+    assert calibrated["minimum_change"] == 197
+    assert calibrated["unchanged_words"] + sum(
+        p["target_words"] for p in calibrated["paragraphs"]
+    ) == 675
 
 
 @pytest.mark.parametrize(

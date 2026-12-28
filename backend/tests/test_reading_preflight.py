@@ -296,18 +296,18 @@ def test_authoring_gates_questions_and_preserves_full_context(failure):
             if segment == "passage":
                 paragraph = value["passages"][0]["paragraphs"][1]
                 paragraph["text"] = paragraph["text"].replace(
-                    "It is open.",
-                    "This record is open.",
+                    "They are sunk.",
+                    "These fixtures are sunk.",
                 )
             if segment == preflight.PLANNING:
                 candidate = value["reference_candidates"][0]
-                candidate["target"]["text"] = "This record"
+                candidate["target"]["text"] = "These fixtures"
                 candidate["reference_type"] = "nominal"
             if segment == "questions":
                 item = next(
                     q for q in value["questions"] if q["family"] == "REFERENCE_IDENTIFICATION"
                 )
-                item["expression"]["text"] = "This record"
+                item["expression"]["text"] = "These fixtures"
         return schema.model_validate(value)
 
     if failure in {"slot", "semantic"}:
@@ -589,7 +589,14 @@ def test_preflight_transport_uses_configured_question_model(output_mode, monkeyp
         field = "slots" if stage == preflight.PLANNING else "verdicts"
         response = {"passage_version": packet["passage_version"], field: []}
         if stage == preflight.PLANNING:
-            response["reference_candidates"] = []
+            if output_mode == "strict_json_schema":
+                slots_schema = schema["properties"]["slots"]
+                assert slots_schema["required"] == ["q-a-1"]
+                assert slots_schema["additionalProperties"] is False
+                assert "slot" not in schema["$defs"]["SlotFeasibility"]["properties"]
+            response.update(slots={"q-a-1": {
+                "feasible": True, "evidence_sentence_ids": ["a1"], "rationale": "Explicit fact.",
+            }}, reference_candidates=[])
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
         return 200, json.dumps(
             {
@@ -613,6 +620,7 @@ def test_preflight_transport_uses_configured_question_model(output_mode, monkeyp
                 "skill_version": "2.6.0",
                 "segment": stage,
                 "passage_version": "wire-fixture",
+                "slot_requirements": [{"slot": "q-a-1", "family": "REFERENCE_IDENTIFICATION"}],
             },
             preflight.instruction(stage),
         )

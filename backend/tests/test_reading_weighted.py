@@ -8,6 +8,7 @@ from reading_test_support import answers, make_profile, start
 from app.assessment.contracts import BANDS
 from app.assessment.reading import inventory, policy_v6
 from app.assessment.reading.assembly import assemble, slot_table
+from app.assessment.reading.compatibility import compatible_pair
 from app.assessment.reading.fixtures import timed_draft
 from app.assessment.reading.profiles import MODERN
 from app.assessment.reading.skill import load_reading_skill, select_allocations
@@ -120,6 +121,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
             db.execute("SELECT * FROM reading_modules WHERE id=%s", (generated["module_id"],))
             .fetchone()
         )
+    assert compatible_pair(*modules)
     if mode == "timeout":
         guard = db.execute(
             "SELECT pg_get_functiondef('reading_phase_guard'::regproc) AS ddl"
