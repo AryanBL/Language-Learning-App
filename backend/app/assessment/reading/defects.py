@@ -46,12 +46,15 @@ CONTRACT_CODES = frozenset({
     "finding_leakage_targets", "finding_dependency_targets",
     "finding_severity", "finding_target", "finding_reason", "finding_evidence",
     "difficulty_actionability", "unsubstantiated_difficulty",
+    "reference_review_structure",
 })
 STRUCTURAL_CODES = frozenset({
     "passage_length", "allocation", "passage_count", "scoring_unit_count",
     "duplicate_id", "duplicate_prompt", "duplicate_option", "answer_length",
     "paragraph_count", "synthesis_span", "reference_target", "reference_span",
     "missing_evidence", "invalid_span", "duplicate_span", "table_shape",
+    "invalid_target_location", "ambiguous_target_occurrence", "invalid_antecedent_location",
+    "duplicate_distractor", "missing_distractor_support", "distractor_missing_from_passage",
 })
 
 
@@ -77,6 +80,9 @@ def categorize(stage: str, code: str) -> FailureCategory:
         "review_competency",
         "review_leakage",
         "review_quality",
+        "grammatical_distractor_mismatch", "semantic_distractor_mismatch",
+        "implausible_distractor", "unruled_out_distractor", "distractor_difficulty_mismatch",
+        "multiple_defensible_antecedents",
     }:
         return FailureCategory.EDUCATIONAL
     if code in STRUCTURAL_CODES or stage in {
@@ -90,6 +96,16 @@ def categorize(stage: str, code: str) -> FailureCategory:
     return FailureCategory.STRUCTURAL
 
 GUIDANCE = {
+    "invalid_target_location": "Correct the target's offsets and verify the frozen substring.",
+    "ambiguous_target_occurrence": "Select one occurrence and provide its exact offsets.",
+    "invalid_antecedent_location": "Correct the antecedent's paragraph and sentence coordinates.",
+    "grammatical_distractor_mismatch": "Replace the option with a grammatically compatible phrase.",
+    "semantic_distractor_mismatch": "Replace the option with one that can plausibly fill the role.",
+    "implausible_distractor": "Choose a competing interpretation that the context can eliminate.",
+    "unruled_out_distractor": "Reassess the option and decline the candidate if ambiguity remains.",
+    "duplicate_distractor": "Replace the duplicate or overlapping alternative.",
+    "multiple_defensible_antecedents": "Reconstruct the question around a unique relation.",
+    "distractor_difficulty_mismatch": "Match the allocated CEFR level and retain a unique answer.",
     "reference_context": "Use a validated occurrence and its supporting frozen context.",
     "infeasible_question_slot": "Develop passage support for the allocated reading operation.",
     "whole_passage_evidence": "Cite different paragraphs for the overall interpretation.",

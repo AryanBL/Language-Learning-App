@@ -32,11 +32,24 @@ class RepairScenario(Content):
         stage = data.get("segment", operation)
         if self.mode == "reference":
             self.reference_fixture(stage, data, response)
+        if self.mode == "reference_option":
+            self.reference_option_fixture(stage, response)
         if stage == "review":
             self.check_or_reject(data["public"], response)
         if stage == "refine":
             self.repair(data, response)
         return response, model, usage
+
+    def reference_option_fixture(self, stage, response):
+        if stage == "passage":
+            response["passages"][0]["paragraphs"][1]["text"] += " A journal stayed closed."
+        elif stage == preflight.PLANNING:
+            original = response["reference_candidates"][0]
+            first, *unaffected = original["distractors"]
+            response["reference_candidates"].append({
+                **original, "id": "ref-journal",
+                "distractors": [{**first, "text": "A journal"}, *unaffected],
+            })
 
     def reference_fixture(self, stage, data, response):
         if stage == "passage":
@@ -46,28 +59,40 @@ class RepairScenario(Content):
         elif stage == preflight.PLANNING:
             original = response["reference_candidates"][0]
             where = {
-                text: next(row["id"] for row in data["sentence_index"] if text in row["text"])
+                text: next(row for row in data["sentence_index"] if text in row["text"])
                 for text in ("An inspector visited", "She checked")
             }
             response["reference_candidates"].append({
                 **original, "id": "ref-inspector",
-                "target": {"paragraph": "b", "sentence_id": where["She checked"], "text": "She"},
+                "target": {
+                    "paragraph": "b", "sentence_id": where["She checked"]["id"], "text": "She",
+                    "start": where["She checked"]["start"],
+                    "end": where["She checked"]["start"] + 3,
+                },
                 "antecedent": {
-                    "paragraph": "b", "sentence_id": where["An inspector visited"],
+                    "paragraph": "b", "sentence_id": where["An inspector visited"]["id"],
                     "text": "An inspector",
                 },
-                "context_sentence_ids": list(where.values()),
+                "context_sentence_ids": [row["id"] for row in where.values()],
             })
         elif stage == preflight.REVIEW:
             candidate = next(row for row in data["reference_candidates"]
                              if row["id"] == "ref-inspector")
             verdict = next(row for row in response["verdicts"] if row["id"] == candidate["id"])
+            antecedent_sentence = next(
+                row["id"] for row in data["sentence_index"]
+                if row["paragraph"] == "b" and row["end"] < candidate["target"]["start"]
+                and row["end"] == candidate["target"]["start"] - 1
+            )
             verdict["resolved_antecedent"] = {
-                "paragraph": "b", "sentence_id": candidate["context_sentence_ids"][0],
-                "text": "An inspector",
+                "paragraph": "b", "sentence_id": antecedent_sentence, "text": "An inspector",
             }
+            correct = next(option["option_id"] for option in candidate["options"]
+                           if option["text"] == "An inspector")
+            evaluations = verdict["distractors"]
             verdict["distractors"] = [
-                row for row in verdict["distractors"] if row["text"] != "An inspector"
+                {**evaluations[0], "option_id": option["option_id"]}
+                for option in candidate["options"] if option["option_id"] != correct
             ]
 
     def check_or_reject(self, public, response):
@@ -93,6 +118,7 @@ class RepairScenario(Content):
             "distractor_drift": row["family"] == "MULTIPLE_CHOICE",
             "evidence": row["family"] == "SHORT_ANSWER",
             "reference": row["family"] == "REFERENCE_IDENTIFICATION",
+            "reference_option": row["family"] == "REFERENCE_IDENTIFICATION",
             "synthesis": row["competency"] == "R09",
             "dependencies": row["family"] == "SHORT_ANSWER",
             "budget": row["family"] == "SHORT_ANSWER",
@@ -121,6 +147,11 @@ class RepairScenario(Content):
             finding(response, "evidence", [self.target], "The key needs a more precise citation.")
         elif self.mode == "reference":
             finding(response, "reference", [self.target], "The original target is ambiguous.")
+        elif self.mode == "reference_option":
+            next(o for o in unit["option_evaluations"] if o["option"] == "b").update(
+                support="supported", defensible=True, ambiguous=True,
+                explanation="The cabinet could also have been open.",
+            )
         elif self.mode == "synthesis":
             unit["synthesis"]["requires_combination"] = False
             unit["synthesis"]["explanation"] = "One paragraph can answer this alone."
@@ -152,6 +183,7 @@ class RepairScenario(Content):
             assert reference["id"] == "ref-inspector"
             question = changes[self.target]
             question.update(
+                candidate_id=reference["id"],
                 expression={k: reference["target"][k] for k in ("paragraph", "text")},
                 referent={k: reference["antecedent"][k] for k in ("paragraph", "text")},
                 options=[
@@ -162,6 +194,12 @@ class RepairScenario(Content):
                     )
                 ],
             )
+        elif self.mode == "reference_option":
+            reference, = data["approved_references"]
+            assert reference["id"] == "ref-journal"
+            changes[self.target]["candidate_id"] = reference["id"]
+            option = next(row for row in changes[self.target]["options"] if row["ref"] == "b")
+            option["text"] = reference["distractors"][0]
         else:
             for question in changes.values():
                 question["prompt"] += f" Apply reading criterion {len(self.repairs)}."
@@ -174,6 +212,7 @@ class RepairScenario(Content):
     ("B2", "distractor", "replace_distractor"),
     ("C1", "evidence", "correct_evidence"),
     ("B2", "reference", "reconstruct_reference"),
+    ("B2", "reference_option", "replace_distractor"),
     ("C1", "synthesis", "reconstruct_synthesis"),
     ("B2", "dependencies", "rewrite_prompt"),
 ])
@@ -198,7 +237,7 @@ def test_targeted_repair_uses_frozen_source_and_fresh_full_review(local_bank, ba
         "family", "competency", "difficulty", "required_correction", "passage_context",
         "immutable_fields", "supporting_evidence", "reviewer_explanation",
     ))
-    if mode == "distractor":
+    if mode in {"distractor", "reference_option"}:
         before, after = [
             next(q for q in value["questions"] if q["slot"] == scenario.target)
             for value in scenario.reviews
@@ -207,6 +246,8 @@ def test_targeted_repair_uses_frozen_source_and_fresh_full_review(local_bank, ba
         assert [o for o in before["options"] if o["ref"] != "b"] == [
             o for o in after["options"] if o["ref"] != "b"
         ]
+        if mode == "reference_option":
+            assert before["expression"] == after["expression"]
     rows = local_bank.execute(
         "SELECT status, candidate, provenance, frozen_keys FROM reading_modules "
         "ORDER BY generated_at",

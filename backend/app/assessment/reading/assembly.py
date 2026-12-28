@@ -567,16 +567,16 @@ def _reference_expression(draft, passage, namespace, slot, old):
     return retained_id(expression, previous), draft.prompt
 
 
-def _approved_reference(draft, passage, namespace, old, answer, preparation):
+def _approved_reference(draft, passage, namespace, old, answer, preparation, difficulty):
     item = preflight.select_reference(draft, preparation.references)
     candidate = item.candidate
     index = preparation.index
-    if issue := preflight.approved_reference_issue(item, index):
+    if issue := preflight.approved_reference_issue(item, index, difficulty):
         raise DraftFailure(Defect("reference_resolution", "unapproved_reference", observed=issue))
     expression = passage.resolved_span(
         passage.paragraphs[candidate.target.paragraph],
         identifier(namespace, "expression", draft.slot),
-        *preflight.mention_location(index, candidate.target),
+        *preflight.target_location(index, candidate.target),
     )
     expression = retained_id(expression, old.public["response"]["expression"] if old else None)
     antecedent = passage.resolved_span(
@@ -659,7 +659,7 @@ def _build_question(
         response = {"options": list(options.values())}
         if isinstance(draft, DraftReference) and preparation is not None:
             expression, prompt, evidence, justification = _approved_reference(
-                draft, passage, namespace, old, answer, preparation,
+                draft, passage, namespace, old, answer, preparation, slot["difficulty"],
             )
             response["expression"] = expression
         elif isinstance(draft, DraftReference):
@@ -869,6 +869,7 @@ def verify_restored_references(draft, assembly):
         answer = question.options[item.answer]["id"]
         expression, prompt, evidence, justification = _approved_reference(
             item, question.passage, assembly.candidate.candidate_id, question, answer, preparation,
+            question.public["difficulty"],
         )
         expected_spans = [span_location(Span.model_validate(span)) for span in evidence["anchors"]]
         if (

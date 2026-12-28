@@ -188,6 +188,7 @@ def _source(*, campaign=False):
             expression=anchor("b", "It"),
             referent=anchor("b", "The evening bus"),
             additional_anchors=[],
+            candidate_id="ref-evening-bus",
             options=options("The evening bus", "the library", "That gap", "a residential street"),
         ),
         item(

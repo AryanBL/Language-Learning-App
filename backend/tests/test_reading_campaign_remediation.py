@@ -81,13 +81,24 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
         row["slot"]: {k: v for k, v in row.items() if k != "slot"}
         for row in raw["slots"] if row["slot"] != "q-a-6-ref"
     }}
+    # Add the required annotations to the archived proposal for the current contract.
+    proposal, = keyed["reference_candidates"]
+    target = proposal["target"]
+    target.update(start=index.sentences[target["sentence_id"]].start,
+                  end=index.sentences[target["sentence_id"]].start + len(target["text"]))
+    proposal["distractors"] = [{
+        "text": text,
+        "initial_plausibility": "A competing phrase from the discussion.",
+        "shared_features": "A singular phrase.",
+        "elimination": "The context assigns it a different role.",
+        "evidence_sentence_ids": ["d2"],
+    } for text in proposal["distractors"]]
     response = preflight.FeasibilityResponse.model_validate(
         bank._unpack_feasibility(keyed, requirements, []),
     )
     preflight.validate_feasibility(response, index, requirements)
-    assert preflight.eligible_references(response, index, requirements)[1] == {
-        "ref-a": "invalid_candidate_id_or_slot",
-    }
+    _, rejected = preflight.eligible_references(response, index, requirements)
+    assert [row.code for row in rejected["ref-a"]] == ["invalid_candidate_id_or_slot"]
     candidate = response.reference_candidates[0].model_copy(update={"slot": "q-a-6"})
     assert preflight.reference_issue(candidate, index) == "invalid_target_location"
     candidate.target.text = "Their shared certainty"

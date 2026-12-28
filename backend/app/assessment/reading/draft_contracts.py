@@ -100,6 +100,7 @@ class DraftExtractive(DraftQuestion):
 
 class DraftReference(DraftQuestion):
     family: Literal["REFERENCE_IDENTIFICATION"]
+    candidate_id: Ref
     options: Annotated[list[DraftOption], Field(min_length=2)]
     answer: Ref
     expression: Excerpt

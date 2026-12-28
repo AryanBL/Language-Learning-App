@@ -44,17 +44,38 @@ def indexed_passage(frozen):
     return FrozenPassageIndex.freeze(frozen)
 
 
+def locate(index, paragraph, sentence_id, text):
+    sentence = index.sentences.get(sentence_id)
+    offset = sentence.text.find(text) if sentence else -1
+    start = sentence.start + offset if offset >= 0 else -1
+    return {"paragraph": paragraph, "sentence_id": sentence_id, "text": text,
+            "start": start, "end": start + len(text)}
+
+
+def distractor(text, evidence="b1"):
+    return {
+        "text": text,
+        "initial_plausibility": "This entity figures in the same scene.",
+        "shared_features": "It agrees in number and is inanimate.",
+        "elimination": "The evidence gives it a different role.",
+        "evidence_sentence_ids": [evidence],
+    }
+
+
 @pytest.fixture
-def proposal():
+def proposal(indexed_passage):
     return {
         "id": "ref-1",
         "slot": "q-a-1",
         "reference_type": "pronoun",
-        "target": {"paragraph": "a", "sentence_id": "a2", "text": "It"},
+        "target": locate(indexed_passage, "a", "a2", "It"),
         "antecedent": {"paragraph": "a", "sentence_id": "a1", "text": "the backup generator"},
         "context_sentence_ids": ["a1", "a2", "b1", "b2"],
         "grammatical_explanation": "The generator alone can start to supply power.",
-        "distractors": ["The concrete wall", "The control panel", "The cooling fan"],
+        "distractors": [
+            distractor(text)
+            for text in ("The concrete wall", "The control panel", "The cooling fan")
+        ],
     }
 
 
@@ -66,22 +87,32 @@ def verdict(candidate, *, decision="unique", resolved=None, plausible=True, rule
         explanation="Only the generating unit can supply power when the grid fails.",
         distractors=[
             preflight.DistractorVerdict(
-                text=text,
-                plausible=plausible,
+                option_id=option_id,
+                grammatically_compatible=True,
+                semantically_compatible=True,
+                contextually_plausible=plausible,
                 ruled_out=ruled_out,
+                difficulty_appropriate=True,
                 explanation="The passage gives this entity a different role.",
+                evidence_sentence_ids=[candidate.target.sentence_id],
             )
-            for text in candidate.distractors
+            for option_id, text in preflight.review_options(candidate).items()
+            if text != candidate.antecedent.text
         ],
     )
 
 
-def approve(index, candidates, *verdicts):
+def approve(index, candidates, *verdicts, difficulty="C1"):
     return preflight.approve_references(
         preflight.ReferenceReviewResponse(passage_version=index.version, verdicts=list(verdicts)),
         index,
         candidates,
+        {candidate.slot: difficulty for candidate in candidates},
     )
+
+
+def rejection_codes(rejected):
+    return {key: {row.code for row in defects} for key, defects in rejected.items()}
 
 
 @pytest.mark.parametrize("kind", ["pronoun", "nominal"])
@@ -89,7 +120,7 @@ def test_clear_references_qualify(indexed_passage, proposal, kind):
     if kind == "nominal":
         proposal.update(
             reference_type="nominal",
-            target={"paragraph": "c", "sentence_id": "c1", "text": "This reserve unit"},
+            target=locate(indexed_passage, "c", "c1", "This reserve unit"),
             context_sentence_ids=["a1", "a2", "b1", "b2", "c1"],
         )
     candidate = preflight.ReferenceCandidate.model_validate(proposal)
@@ -107,15 +138,39 @@ def test_clear_references_qualify(indexed_passage, proposal, kind):
     "change,reason",
     [
         (
-            {"target": {"paragraph": "a", "sentence_id": "a2", "text": "She"}},
+            {
+                "target": {
+                    "paragraph": "a",
+                    "sentence_id": "a2",
+                    "text": "She",
+                    "start": 50,
+                    "end": 53,
+                }
+            },
             "invalid_target_location",
         ),
         (
-            {"target": {"paragraph": "a", "sentence_id": "a2", "text": "autom"}},
+            {
+                "target": {
+                    "paragraph": "a",
+                    "sentence_id": "a2",
+                    "text": "autom",
+                    "start": 72,
+                    "end": 77,
+                }
+            },
             "invalid_target_location",
         ),
         (
-            {"target": {"paragraph": "a", "sentence_id": "b1", "text": "It"}},
+            {
+                "target": {
+                    "paragraph": "a",
+                    "sentence_id": "b1",
+                    "text": "It",
+                    "start": 50,
+                    "end": 52,
+                }
+            },
             "invalid_target_location",
         ),
         (
@@ -126,17 +181,33 @@ def test_clear_references_qualify(indexed_passage, proposal, kind):
         ({"context_sentence_ids": ["a2"]}, "invalid_reference_context"),
         (
             {
-                "target": {"paragraph": "b", "sentence_id": "b3", "text": "It"},
+                "target": {
+                    "paragraph": "b",
+                    "sentence_id": "b3",
+                    "text": "It",
+                    "start": 67,
+                    "end": 69,
+                },
                 "context_sentence_ids": ["a1", "b3"],
             },
             "nonreferential_pronoun",
         ),
         (
-            {"distractors": ["backup generator", "The control panel", "The cooling fan"]},
-            "duplicate_or_invalid_option",
+            {
+                "distractors": [
+                    distractor(text)
+                    for text in ("backup generator", "The control panel", "The cooling fan")
+                ]
+            },
+            "duplicate_distractor",
         ),
         (
-            {"distractors": ["The blower", "The control panel", "The cooling fan"]},
+            {
+                "distractors": [
+                    distractor(text)
+                    for text in ("The blower", "The control panel", "The cooling fan")
+                ]
+            },
             "distractor_missing_from_passage",
         ),
     ],
@@ -150,20 +221,22 @@ def test_local_grounding_rejects_bad_candidates(indexed_passage, proposal, chang
 def test_textual_existence_cannot_override_semantic_rejection(indexed_passage, proposal, decision):
     if decision == "unsupported":
         proposal["antecedent"]["text"] = "The concrete wall"
-        proposal["distractors"][0] = "the backup generator"
+        proposal["distractors"][0] = distractor("the backup generator")
     candidate = preflight.ReferenceCandidate.model_validate(proposal)
     assert preflight.reference_issue(candidate, indexed_passage) is None
     approved, rejected = approve(
         indexed_passage, [candidate], verdict(candidate, decision=decision)
     )
     assert not approved
-    assert rejected == {candidate.id: decision}
+    assert rejection_codes(rejected) == {candidate.id: {
+        "multiple_defensible_antecedents" if decision == "ambiguous" else decision
+    }}
 
 
 def test_wrong_antecedent_with_unique_independent_resolution(indexed_passage, proposal):
     intended = preflight.ReferenceCandidate.model_validate(proposal)
     proposal["antecedent"]["text"] = "The concrete wall"
-    proposal["distractors"][0] = "the backup generator"
+    proposal["distractors"][0] = distractor("the backup generator")
     wrong = preflight.ReferenceCandidate.model_validate(proposal)
     assert preflight.reference_issue(wrong, indexed_passage) is None
     approved, rejected = approve(
@@ -172,7 +245,7 @@ def test_wrong_antecedent_with_unique_independent_resolution(indexed_passage, pr
         verdict(wrong, resolved=intended.antecedent),
     )
     assert not approved
-    assert rejected == {wrong.id: "independent_antecedent_disagreement"}
+    assert rejection_codes(rejected) == {wrong.id: {"independent_antecedent_disagreement"}}
 
 
 def test_competing_antecedents_for_one_occurrence(indexed_passage, proposal):
@@ -180,7 +253,7 @@ def test_competing_antecedents_for_one_occurrence(indexed_passage, proposal):
     other_proposal = deepcopy(proposal)
     other_proposal["id"] = "ref-2"
     other_proposal["antecedent"]["text"] = "The concrete wall"
-    other_proposal["distractors"][0] = "the backup generator"
+    other_proposal["distractors"][0] = distractor("the backup generator")
     second = preflight.ReferenceCandidate.model_validate(other_proposal)
     assert preflight.reference_issue(second, indexed_passage) is None
     approved, rejected = approve(
@@ -190,7 +263,9 @@ def test_competing_antecedents_for_one_occurrence(indexed_passage, proposal):
         verdict(second),
     )
     assert not approved
-    assert rejected == {"ref-1": "ambiguous", "ref-2": "ambiguous"}
+    assert rejection_codes(rejected) == {
+        "ref-1": {"multiple_defensible_antecedents"}, "ref-2": {"multiple_defensible_antecedents"},
+    }
     approved, rejected = approve(
         indexed_passage,
         [first, second],
@@ -198,7 +273,9 @@ def test_competing_antecedents_for_one_occurrence(indexed_passage, proposal):
         verdict(second, decision="ambiguous"),
     )
     assert not approved
-    assert rejected == {"ref-1": "ambiguous", "ref-2": "ambiguous"}
+    assert rejection_codes(rejected) == {
+        "ref-1": {"multiple_defensible_antecedents"}, "ref-2": {"multiple_defensible_antecedents"},
+    }
 
 
 @pytest.mark.parametrize("plausible,ruled_out", [(False, True), (True, False)])
@@ -212,7 +289,9 @@ def test_distractor_has_to_be_plausible_and_excluded(
         verdict(candidate, plausible=plausible, ruled_out=ruled_out),
     )
     assert not approved
-    assert rejected == {candidate.id: "invalid_distractors"}
+    assert rejection_codes(rejected) == {candidate.id: {
+        "unruled_out_distractor" if plausible else "implausible_distractor"
+    }}
 
 
 @pytest.mark.parametrize("competency", ["R01", "R09"])
@@ -303,6 +382,7 @@ def test_authoring_gates_questions_and_preserves_full_context(failure):
             if segment == preflight.PLANNING:
                 candidate = value["reference_candidates"][0]
                 candidate["target"]["text"] = "These fixtures"
+                candidate["target"]["end"] = candidate["target"]["start"] + len("These fixtures")
                 candidate["reference_type"] = "nominal"
             if segment == "questions":
                 item = next(
@@ -333,8 +413,12 @@ def test_authoring_gates_questions_and_preserves_full_context(failure):
     assert not {"antecedent", "distractors", "grammatical_explanation"}.intersection(reviewed)
     for name in (preflight.PLANNING, preflight.REVIEW, "questions"):
         assert seen[name]["passage_version"] == preparation.index.version
-        assert seen[name]["frozen_passages"] == seen["questions"]["frozen_passages"]
-        assert seen[name]["sentence_index"] == preparation.index.packet()["sentence_index"]
+        if name != preflight.REVIEW:
+            assert seen[name]["frozen_passages"] == seen["questions"]["frozen_passages"]
+            assert seen[name]["sentence_index"] == preparation.index.packet()["sentence_index"]
+    assert reviewed["passage"]["paragraphs"] == preflight.highlighted_passage(
+        preparation.index, preparation.references[0].candidate,
+    )
     assert seen["questions"]["approved_references"]
     allocation = details["slots"]
     assembled = assemble(draft, ctx, allocation, "offline-module", preparation=preparation)
@@ -407,6 +491,7 @@ def test_draft_cannot_add_a_second_answer(indexed_passage, proposal):
     draft = DraftReference(
         slot=candidate.slot,
         family="REFERENCE_IDENTIFICATION",
+        candidate_id=candidate.id,
         prompt="What does it refer to?",
         justification="A synthetic example.",
         expression={"paragraph": "a", "text": "It"},
@@ -420,7 +505,7 @@ def test_draft_cannot_add_a_second_answer(indexed_passage, proposal):
                 [
                     candidate.antecedent.text,
                     "backup generator",
-                    *candidate.distractors[:2],
+                    *(d.text for d in candidate.distractors[:2]),
                 ],
                 strict=True,
             )
@@ -523,7 +608,7 @@ def test_scoped_replacement_can_use_another_approved_occurrence(indexed_passage,
         | {
             "id": "ref-2",
             "reference_type": "nominal",
-            "target": {"paragraph": "c", "sentence_id": "c1", "text": "This reserve unit"},
+            "target": locate(indexed_passage, "c", "c1", "This reserve unit"),
             "context_sentence_ids": ["a1", "a2", "b1", "b2", "c1"],
         }
     )
@@ -539,9 +624,10 @@ def test_scoped_replacement_can_use_another_approved_occurrence(indexed_passage,
         return DraftReference(
             slot=candidate.slot,
             family="REFERENCE_IDENTIFICATION",
+            candidate_id=candidate.id,
             prompt="What does this expression refer to?",
             justification="The context identifies it.",
-            expression=candidate.target.model_dump(exclude={"sentence_id"}),
+            expression=candidate.target.model_dump(include={"paragraph", "text"}),
             referent=candidate.antecedent.model_dump(exclude={"sentence_id"}),
             answer="a",
             additional_anchors=[],
@@ -549,7 +635,7 @@ def test_scoped_replacement_can_use_another_approved_occurrence(indexed_passage,
                 {"ref": letter, "text": text}
                 for letter, text in zip(
                     "abcd",
-                    [candidate.antecedent.text, *candidate.distractors],
+                    [candidate.antecedent.text, *(d.text for d in candidate.distractors)],
                     strict=True,
                 )
             ],
@@ -641,7 +727,7 @@ def test_repeated_expression_can_be_located_by_sentence(frozen, proposal):
         proposal
         | {
             "id": "ref-2",
-            "target": {"paragraph": "a", "sentence_id": "a3", "text": "It"},
+            "target": locate(index, "a", "a3", "It"),
             "context_sentence_ids": ["a1", "a2", "a3", "b1", "b2"],
         }
     )
@@ -652,7 +738,7 @@ def test_repeated_expression_can_be_located_by_sentence(frozen, proposal):
     )
     assert not rejected
     guidance = preflight.Preparation(index, (), references).guidance([first.slot])
-    assert [row["id"] for row in guidance["approved_references"]] == [first.id]
+    assert [row["id"] for row in guidance["approved_references"]] == [first.id, alternative.id]
     assert (
         preflight.reference_prompt(index, first)
         == "In paragraph A, in sentence 2, what does “It” refer to?"

@@ -221,6 +221,7 @@ def timed_draft(data):
                 )
             elif family == "REFERENCE_IDENTIFICATION":
                 item.update(
+                    candidate_id="ref-register",
                     expression=dict(paragraph="b", text=expression),
                     referent=dict(paragraph="b", text=antecedent),
                     additional_anchors=[],
@@ -276,6 +277,8 @@ class ReadingFixture:
         from . import preflight
 
         if data.get("segment") == preflight.PLANNING:
+            if data.get("reference_repairs"):
+                return {"passage_version": data["passage_version"], "repairs": []}
             draft = timed_draft(data)
             sentences = data["sentence_index"]
             rows, candidates = [], []
@@ -283,15 +286,26 @@ class ReadingFixture:
             for slot, item in zip(data["slot_requirements"], items, strict=True):
                 if item["family"] == "REFERENCE_IDENTIFICATION":
                     ids = [s["id"] for s in sentences if s["paragraph"] == "b"][:3]
+                    sentence = next(s for s in sentences if s["id"] == ids[1])
+                    text = item["expression"]["text"]
+                    start = sentence["start"] + max(0, sentence["text"].find(text))
                     candidates.append({
-                        "id": "ref-register", "slot": item["slot"], "reference_type": "pronoun",
-                        "target": {**item["expression"], "sentence_id": ids[1]},
+                        "id": item["candidate_id"], "slot": item["slot"],
+                        "reference_type": "pronoun",
+                        "target": {
+                            **item["expression"], "sentence_id": ids[1],
+                            "start": start, "end": start + len(text),
+                        },
                         "antecedent": {**item["referent"], "sentence_id": ids[0]},
                         "context_sentence_ids": ids,
                         "grammatical_explanation": "The pronoun resumes the preceding subject.",
-                        "distractors": [
-                            o["text"] for o in item["options"] if o["ref"] != item["answer"]
-                        ],
+                        "distractors": [{
+                            "text": o["text"],
+                            "initial_plausibility": "A competing object in the same scene.",
+                            "shared_features": "Agreement and a role in the same scene.",
+                            "elimination": "The last sentence gives this object a different state.",
+                            "evidence_sentence_ids": ids[2:],
+                        } for o in item["options"] if o["ref"] != item["answer"]],
                     })
                 else:
                     evidence = item.get("judgment", item)["evidence"]
@@ -321,9 +335,12 @@ class ReadingFixture:
                     },
                     "explanation": "The pronoun resumes the preceding subject.",
                     "distractors": [{
-                        "text": text, "plausible": True, "ruled_out": True,
-                        "explanation": "The object is introduced after the pronoun's clause.",
-                    } for text in item["options"] if text != antecedent],
+                        "option_id": option["option_id"], "grammatically_compatible": True,
+                        "semantically_compatible": True, "contextually_plausible": True,
+                        "ruled_out": True, "difficulty_appropriate": True,
+                        "explanation": "The next sentence gives this object a different state.",
+                        "evidence_sentence_ids": [sentence_id, item["target"]["sentence_id"]],
+                    } for option in item["options"] if option["text"] != antecedent][:3],
                 } for item in data["reference_candidates"]],
             }
         self.draft = timed_draft(data)

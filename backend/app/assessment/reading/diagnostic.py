@@ -273,13 +273,14 @@ def outcome(row, *, partial=False):
         ),
         "bank_approval_completed": bank_approved,
         "provider_failure": category == "execution",
-        "resource_accounting": {key: provenance.get(key) for key in (
-            "content_operations", "request_budget_used", "call_counts", "trace_usage",
-        )},
+        "resource_accounting": {
+            "content_operations": provenance.get("content_operations"),
+            "request_budget_used": provenance.get("request_budget_used"),
+            "call_counts": provenance.get("trace_call_counts", provenance.get("call_counts")),
+            "trace_usage": provenance.get("trace_usage"),
+        },
         "stages": stages, "defects": defects,
-        "first_failing_stage": next((
-            event["stage"] for event in provenance.get("recovery_events", ()) if event.get("stage")
-        ), defects[0].get("stage") if defects else None),
+        "first_failing_stage": defects[0].get("stage") if defects else None,
         "recovery": provenance.get("recovery"),
     }
 

@@ -420,6 +420,9 @@ def _slot_schema(
                                 ]
                             }
                     if approved:
+                        question_props["candidate_id"] = {
+                            "type": "string", "enum": [row["id"] for row in approved],
+                        }
                         question_props["options"].update(minItems=4, maxItems=4)
                         question_props["additional_anchors"]["maxItems"] = 0
             groups = {}
@@ -903,7 +906,8 @@ def _english_slot_guidance(questions):
 
 
 REFERENCE_INSTRUCTIONS = (
-    "Use one approved_references entry for the exact question slot. Copy its target paragraph "
+    "Use one approved_references entry for the exact question slot. Copy its id into candidate_id "
+    "to preserve the exact occurrence. Copy its target paragraph "
     "and text into expression, and its antecedent paragraph and text into referent. Use the "
     "exact antecedent as the correct option and the three supplied distractors as the other "
     "options. Give each option a distinct ref. Leave additional_anchors empty because the "
@@ -1363,43 +1367,93 @@ def _repair_passage(ask, room, record_failure, details, settings, plan, passage)
     raise AssertionError("Passage repair exhausted without a verdict")
 
 
-def _prepare_passage(request, data, index, requirements, remaining):
+def _prepare_passage(request, data, index, requirements, remaining, room, record_failure):
     assessment_data = {**data, "slot_requirements": requirements}
+    if any(row["family"] == "REFERENCE_IDENTIFICATION" for row in requirements):
+        assessment_data["pronoun_coordinates"] = preflight.pronoun_coordinates(index)
     feasibility = request(
         preflight.FeasibilityResponse, preflight.PLANNING, assessment_data,
         remaining[preflight.PLANNING], 3,
     )
     preflight.validate_feasibility(feasibility, index, requirements)
     candidates, rejected = preflight.eligible_references(feasibility, index, requirements)
+    difficulties = {row["slot"]: row["difficulty"] for row in requirements}
     references = ()
-    repair_hints = {}
-    if candidates:
-        review = request(
+    reviewed_rows = []
+
+    def review(batch):
+        # The complete passage accompanies each candidate, with one highlighted occurrence.
+        # Keep the original sentence coordinates and avoid sending the author's key or rationale.
+        blind_data = {key: data[key] for key in ("slots", "skill_version") if key in data}
+        blind_data.update(index.packet())
+        return request(
             preflight.ReferenceReviewResponse, preflight.REVIEW,
-            {**assessment_data, "reference_candidates": [
-                {
-                    **candidate.model_dump(exclude={
-                        "antecedent", "distractors", "grammatical_explanation",
-                    }),
-                    "options": sorted(
-                        [candidate.antecedent.text, *candidate.distractors], key=str.casefold,
-                    ),
-                }
-                for candidate in candidates
-            ]},
+            {**blind_data, "reference_candidates": preflight.review_candidates(
+                index, batch, difficulties,
+            )},
             remaining[preflight.REVIEW], 2,
         )
-        references, review_rejections = preflight.approve_references(review, index, candidates)
+
+    if candidates:
+        result = review(candidates)
+        references, review_rejections = preflight.approve_references(
+            result, index, candidates, difficulties,
+        )
+        reviewed_rows = result.verdicts
         rejected.update(review_rejections)
-        for candidate in candidates:
-            if review_rejections.get(candidate.id) in {
-                "ambiguous", "unsupported", "insufficient_context",
-            }:
-                repair_hints.setdefault(candidate.slot, {
-                    "paragraph": candidate.target.paragraph,
-                    "objective": "Clarify the referring expression so its grammatical relationship "
-                    "establishes one antecedent in context.",
-                })
+
+    repair_plan = preflight.repair_plan(
+        feasibility.reference_candidates, rejected, references, difficulties,
+    )
+    if repair_plan and all(remaining.values()) and room(4):
+        attempt_log.record("questions", "reference-repair-plan", data={
+            "passage_version": index.version, "candidates": repair_plan,
+        }, section="Question generation")
+        try:
+            patch = request(
+                preflight.ReferenceRepairResponse, preflight.PLANNING,
+                {**assessment_data, "reference_repairs": list(repair_plan.values())}, 1, 3,
+            )
+            originals = {row.id: row for row in feasibility.reference_candidates}
+            repaired = preflight.apply_reference_repairs(patch, index, originals, repair_plan)
+            replacements, repair_rejections = preflight.eligible_references(
+                feasibility.model_copy(update={"reference_candidates": repaired}),
+                index, requirements,
+            )
+            if replacements:
+                fresh = review(replacements)
+                replaced = {item.id for item in replacements}
+                # Reuse independent judgments of untouched candidates when checking whether
+                # two reviews now disagree about the same exact occurrence.
+                combined = fresh.model_copy(update={"verdicts": [
+                    *(row for row in reviewed_rows if row.id not in replaced), *fresh.verdicts,
+                ]})
+                references, new_rejections = preflight.approve_references(
+                    combined, index,
+                    [*(item for item in candidates if item.id not in replaced), *replacements],
+                    difficulties,
+                )
+                for candidate_id in replaced:
+                    rejected.pop(candidate_id, None)
+                rejected.update(new_rejections)
+            rejected.update(repair_rejections)
+        except DraftFailure as exc:
+            record_failure(exc, terminal=False)
+        attempt_log.record("questions", "reference-repair-verdict", data={
+            "passage_version": index.version, "approved": references, "rejected": rejected,
+        }, section="Question generation")
+
+    repair_hints = {}
+    for candidate in feasibility.reference_candidates:
+        if candidate.target.paragraph in index.paragraphs and any(
+            row.code in {"multiple_defensible_antecedents", "unsupported", "insufficient_context"}
+            for row in rejected.get(candidate.id, ())
+        ):
+            repair_hints.setdefault(candidate.slot, {
+                "paragraph": candidate.target.paragraph,
+                "objective": "Clarify the natural reference in its discourse context and ensure "
+                "three credible competing antecedents can be eliminated from the passage.",
+            })
     attempt_log.record("questions", "preflight-verdict", data={
         "passage_version": index.version, "slots": feasibility.slots,
         "approved": references, "rejected": rejected,
@@ -1492,7 +1546,9 @@ def _author_module(ask, room, record_failure, details, settings, *, recover_allo
     )
     question_data, index = _index_passage(passage, details)
     try:
-        preparation = _prepare_passage(request, question_data, index, requirements, remaining)
+        preparation = _prepare_passage(
+            request, question_data, index, requirements, remaining, room, record_failure,
+        )
     except DraftFailure as failure:
         if str(failure) != "infeasible_question_slot":
             raise
@@ -1537,7 +1593,7 @@ def _author_module(ask, room, record_failure, details, settings, *, recover_allo
             "reallocated_slots": sorted(reallocations),
         })
         preparation = _prepare_passage(
-            request, question_data, revised_index, requirements, remaining,
+            request, question_data, revised_index, requirements, remaining, room, record_failure,
         )
     attempt_log.record(
         "passage", "passage-frozen", status="passed", data=question_data["frozen_passages"],
@@ -1698,7 +1754,10 @@ class ConfiguredContent:
                 "passage": scoped.PassageResponse,
                 "length_repair": scoped.ParagraphRepair,
                 "questions": scoped.QuestionResponse,
-                preflight.PLANNING: preflight.FeasibilityResponse,
+                preflight.PLANNING: (
+                    preflight.ReferenceRepairResponse if data.get("reference_repairs")
+                    else preflight.FeasibilityResponse
+                ),
                 preflight.REVIEW: preflight.ReferenceReviewResponse,
                 "review": reviewed.Review,
                 "refine": scoped.RefinementResponse,
@@ -1793,7 +1852,9 @@ class ConfiguredContent:
                     "For text evidence cite each location once using a stable sentence_id "
                     "or an exact paragraph/text anchor. "
                     "For reference identification, cite both the expression and the selected "
-                    "antecedent. For synthesis cite every necessary contribution across "
+                    "antecedent. Use the underlined occurrence in expression.highlighted_paragraph "
+                    "and the full passage to resolve the expression. For synthesis cite every "
+                    "necessary contribution across "
                     "distinct paragraphs. Cite distributed support for overall meaning (R01). "
                     f"Requested slots: {', '.join(q['slot'] for q in questions)}."
                 )
@@ -1874,7 +1935,7 @@ class ConfiguredContent:
                                 )
 
             def adapt(full):
-                if segment == preflight.PLANNING:
+                if schema is preflight.FeasibilityResponse:
                     full = _feasibility_schema(full, data["slot_requirements"])
                 if keyed:
                     full = _slot_schema(
@@ -2082,7 +2143,7 @@ class ConfiguredContent:
                             actual_model=self.metadata.get("actual_model"),
                         )
             normalizations = self.metadata.setdefault("normalizations", [])
-            if segment == preflight.PLANNING:
+            if schema is preflight.FeasibilityResponse:
                 raw = _unpack_feasibility(raw, data["slot_requirements"], normalizations)
             if flat_bank and isinstance(raw, dict) and "groups" in raw and "passages" not in raw:
                 slot = data["slots"][0]["slot"]
@@ -2449,6 +2510,14 @@ def _review_projection(assembly, skill_version):
             row["passage_version"] = assembly.preparation.index.version
     for item in projection["questions"]:
         item["contextual_scope"] = preflight.evidence_scope(item)
+        if item["family"] == "REFERENCE_IDENTIFICATION":
+            question = assembly.questions[item["slot"]]
+            span = question.public["response"]["expression"]
+            expression = item["expression"]
+            source = question.passage.paragraphs[expression["paragraph"]]["text"]
+            expression["highlighted_paragraph"] = preflight.highlight(
+                source, span["start"], span["end"],
+            )
 
     return projection
 
@@ -2689,6 +2758,22 @@ def _restore_assembly(candidate: Candidate, frozen: dict) -> Assembly:
             passage_version=preparation.index.version, slots=list(preparation.feasibility),
             reference_candidates=[], coherence_issue=None,
         ), preparation.index, requirements)
+        difficulties = {
+            row["slot"]: row["difficulty"] for row in requirements
+            if row["family"] == "REFERENCE_IDENTIFICATION" and row["competency"] == "R06"
+        }
+        ids = set()
+        for item in preparation.references:
+            proposal = item.candidate
+            issue = preflight.approved_reference_issue(
+                item, preparation.index, difficulties.get(proposal.slot),
+            )
+            if issue or proposal.id in ids:
+                raise DraftFailure(Defect(
+                    "reference_resolution", "unapproved_reference", proposal.slot,
+                    observed=issue or "invalid_candidate_id_or_slot",
+                ))
+            ids.add(proposal.id)
         preflight.require_reference_coverage(requirements, preparation.references, {})
         verify_restored_references(draft, assembly)
     return assembly
@@ -3657,7 +3742,8 @@ def _generate(
                 data = scoped.packet(
                     {**data, "skill_version": context.skill_version}, index=preparation.index,
                 )
-            examples = [] if segment in ("passage", "length_repair", "review") else extras
+            no_examples = ("passage", "length_repair", "review", preflight.REVIEW)
+            examples = [] if segment in no_examples else extras
             if examples:
                 data = {**data, "public_examples": examples}
             families = {f for row in allocations for f in row.families}
@@ -3670,7 +3756,9 @@ def _generate(
                     if f.sources[0].endswith("levels.yaml")
                 )
             elif segment in preflight.STAGES:
-                system = preflight.instruction(segment)
+                system = preflight.instruction(
+                    segment, repairing=bool(data.get("reference_repairs")),
+                )
             elif segment == "questions":
                 fragments = tuple(
                     f
@@ -3790,8 +3878,12 @@ def _generate(
                         if schema is reviewed.Review:
                             output = _validate_review_response(raw, data, records, audit=call)
                         else:
-                            if segment == preflight.PLANNING:
+                            if schema is preflight.FeasibilityResponse:
                                 raw = _unpack_feasibility(raw, data["slot_requirements"], records)
+                            if schema is preflight.ReferenceReviewResponse:
+                                raw = preflight.exclude_extra_resolved_option(
+                                    raw, data["reference_candidates"], records,
+                                )
                             output = _validate_response(schema, raw, records=records)
                     except DraftFailure as exc:
                         if str(exc) == "schema_validation":

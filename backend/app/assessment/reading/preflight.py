@@ -3,11 +3,13 @@
 import re
 from collections import Counter
 from dataclasses import dataclass
-from typing import Literal
+from html import escape
+from string import ascii_uppercase
+from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, StrictBool, StrictInt
 
-from app.assessment.contracts import Contract
+from app.assessment.contracts import Band, Contract
 
 from .contracts import EXTRACTIVE, Text
 from .defects import Defect, DraftFailure
@@ -18,6 +20,16 @@ from .text import word_count
 PLANNING = "question_feasibility"
 REVIEW = "reference_review"
 STAGES = (PLANNING, REVIEW)
+OPTION_IDS = Literal["A", "B", "C", "D"]
+ContextSentences = Annotated[list[Ref], Field(min_length=1, max_length=12)]
+DIFFICULTY_EXPECTATIONS = {
+    "A1": "Familiar alternatives with direct, explicit elimination.",
+    "A2": "Simple, understandable alternatives with clear contextual elimination.",
+    "B1": "Reasonable alternatives requiring attention to nearby context.",
+    "B2": "Semantically plausible alternatives requiring careful interpretation.",
+    "C1": "Strong competing interpretations requiring discourse-level reasoning.",
+    "C2": "Subtle alternatives requiring precise linguistic and contextual discrimination.",
+}
 PRONOUNS = frozenset(
     "he him his himself she her hers herself it its itself they them their theirs themselves "
     "themself this that these those which who whom whose".split()
@@ -35,14 +47,16 @@ OPPORTUNITIES = {
     "R03": "A word or phrase whose intended sense is recoverable from surrounding language.",
     "R04": "Complementary textual clues that jointly warrant a conclusion left unstated.",
     "R05": "A discernible function, contrast, qualification or progression in the discourse.",
-    "R06": "A referring expression with one defensible grammatical or discourse antecedent.",
+    "R06": "A referring expression with one defensible antecedent and three credible, "
+    "difficulty-appropriate alternatives that passage evidence eliminates.",
     "R07": "A discernible authorial attitude, stance, purpose or claim distinct from other views.",
     "R08": "An identifiable claim and the reason or evidence the writer uses to support it.",
     "R09": "Complementary information in separate paragraphs that must be combined.",
 }
 FAMILY_OPPORTUNITIES = {
     "REFERENCE_IDENTIFICATION": "Include a prior antecedent of at most four words and three "
-    "plausible alternative noun phrases that the text rules out.",
+    "genuine competing antecedents that the text rules out. Integrate the competing entities "
+    "or concepts naturally in the discourse.",
     "MATCHING_FEATURES": "Make the relevant people, viewpoints or categories distinguishable.",
     "MATCHING_INFORMATION": "Give paragraphs distinct functions or information to locate.",
     "MATCHING_HEADINGS": "Develop a distinguishable main idea in each relevant paragraph.",
@@ -58,15 +72,28 @@ class Mention(Excerpt):
     sentence_id: Ref
 
 
+class ReferenceTarget(Mention):
+    start: StrictInt
+    end: StrictInt
+
+
+class CandidateDistractor(Contract):
+    text: Text
+    initial_plausibility: Text
+    shared_features: Text
+    elimination: Text
+    evidence_sentence_ids: list[Ref] = Field(min_length=1, max_length=6)
+
+
 class ReferenceCandidate(Contract):
     id: Ref
     slot: Ref
     reference_type: Literal["pronoun", "nominal"]
-    target: Mention
+    target: ReferenceTarget
     antecedent: Mention
-    context_sentence_ids: list[Ref] = Field(min_length=1, max_length=12)
+    context_sentence_ids: ContextSentences
     grammatical_explanation: Text
-    distractors: list[Text] = Field(min_length=3, max_length=3)
+    distractors: list[CandidateDistractor] = Field(min_length=3, max_length=3)
 
 
 class OpportunityRepair(Contract):
@@ -90,10 +117,14 @@ class FeasibilityResponse(Contract):
 
 
 class DistractorVerdict(Contract):
-    text: Text
-    plausible: bool
-    ruled_out: bool
+    option_id: OPTION_IDS
+    grammatically_compatible: StrictBool
+    semantically_compatible: StrictBool
+    contextually_plausible: StrictBool
+    ruled_out: StrictBool
+    difficulty_appropriate: StrictBool
     explanation: Text
+    evidence_sentence_ids: list[Ref] = Field(min_length=1, max_length=6)
 
 
 class ReferenceVerdict(Contract):
@@ -101,7 +132,7 @@ class ReferenceVerdict(Contract):
     verdict: Literal["unique", "ambiguous", "unsupported", "insufficient_context"]
     resolved_antecedent: Mention | None
     explanation: Text
-    distractors: list[DistractorVerdict]
+    distractors: list[DistractorVerdict] = Field(min_length=3, max_length=3)
 
 
 class ReferenceReviewResponse(Contract):
@@ -110,8 +141,28 @@ class ReferenceReviewResponse(Contract):
 
 
 class ApprovedReference(Contract):
+    passage_version: str
+    difficulty: Band
     candidate: ReferenceCandidate
     review: ReferenceVerdict
+
+
+class DistractorReplacement(Contract):
+    option_id: Literal["B", "C", "D"]
+    distractor: CandidateDistractor
+
+
+class ReferencePatch(Contract):
+    id: Ref
+    target: ReferenceTarget | None
+    antecedent: Mention | None
+    context_sentence_ids: ContextSentences | None
+    distractors: list[DistractorReplacement] = Field(max_length=3)
+
+
+class ReferenceRepairResponse(Contract):
+    passage_version: str
+    repairs: list[ReferencePatch] = Field(max_length=8)
 
 
 @dataclass(frozen=True)
@@ -122,28 +173,15 @@ class Preparation:
 
     def guidance(self, slots):
         slots = set(slots)
-        choices = {}
-        for reference in self.references:
-            candidate = reference.candidate
-            if candidate.slot in slots:
-                # The existing draft contract names mentions by paragraph and text.
-                key = (
-                    candidate.slot,
-                    candidate.target.paragraph,
-                    candidate.target.text,
-                    candidate.antecedent.paragraph,
-                    candidate.antecedent.text,
-                    frozenset(candidate.distractors),
-                )
-                choices.setdefault(key, reference)
         return {
             "slot_feasibility": [row.model_dump() for row in self.feasibility if row.slot in slots],
             "approved_references": [
                 {
-                    **reference.candidate.model_dump(),
+                    **reference.candidate.model_dump(exclude={"distractors"}),
+                    "distractors": [d.text for d in reference.candidate.distractors],
                     "grammatical_explanation": reference.review.explanation,
                 }
-                for reference in choices.values()
+                for reference in self.references if reference.candidate.slot in slots
             ],
         }
 
@@ -174,6 +212,8 @@ def slot_requirements(plan, operations):
             **slot,
             "reading_operation": operations.get(competency, OPPORTUNITIES[competency]),
             "evidence_scope": evidence_scope(slot),
+            **({"distractor_expectation": DIFFICULTY_EXPECTATIONS[slot["difficulty"]]}
+               if family == "REFERENCE_IDENTIFICATION" else {}),
             "requirement": " ".join(filter(None, (
                 OPPORTUNITIES[competency], FAMILY_OPPORTUNITIES.get(family),
                 "Provide a unique, contiguous extract within the slot's word limit."
@@ -253,6 +293,20 @@ def _occurrences(text, phrase, *, flags=0):
     return list(re.finditer(rf"(?<!\w){re.escape(phrase)}(?!\w)", text, flags))
 
 
+def pronoun_coordinates(index):
+    """Offer exact coordinates for pronouns so the author can copy the chosen occurrence."""
+    coordinates = {}
+    for sentence in index.sentences.values():
+        occurrences = [
+            [sentence.start + match.start(), sentence.start + match.end(), match.group()]
+            for match in re.finditer(r"\b\w+\b", sentence.text)
+            if match.group().casefold() in PRONOUNS
+        ]
+        if occurrences:
+            coordinates[sentence.id] = occurrences
+    return coordinates
+
+
 def mention_location(index, mention):
     sentence = index.sentences.get(mention.sentence_id)
     if sentence is None or sentence.paragraph != mention.paragraph or not mention.text.strip():
@@ -266,53 +320,136 @@ def mention_location(index, mention):
     return matches[0] if len(matches) == 1 else None
 
 
+def target_location(index, target):
+    sentence = index.sentences.get(target.sentence_id)
+    if sentence is None or sentence.paragraph != target.paragraph:
+        return None
+    start, end = target.start, target.end
+    source = index.paragraphs[target.paragraph]
+    if (
+        sentence.start <= start < end <= sentence.end
+        and target.text.strip()
+        and source[start:end] == target.text
+        and re.compile(rf"(?<!\w){re.escape(target.text)}(?!\w)").match(source, start)
+    ):
+        return start, end
+    return None
+
+
 def option_value(text):
     return re.sub(r"^(?:a|an|the)\s+", "", " ".join(text.split()).casefold())
 
 
-def reference_issue(candidate, index):
-    target = mention_location(index, candidate.target)
+def _overlaps_option(label, other):
+    return bool(label and other and (
+        _occurrences(label, other) or _occurrences(other, label)
+    ))
+
+
+def _candidate_defect(candidate, code, *path, observed=None, stage=PLANNING):
+    return Defect(stage, code, candidate.slot, path=path, observed=observed)
+
+
+def reference_defects(candidate, index):
+    defects = []
+    target = target_location(index, candidate.target)
     antecedent = mention_location(index, candidate.antecedent)
+    target_sentence = index.sentences.get(candidate.target.sentence_id)
     if target is None:
-        return "invalid_target_location"
-    target_sentence = index.sentences[candidate.target.sentence_id]
-    if len(_occurrences(target_sentence.text, candidate.target.text, flags=re.I)) != 1:
-        return "ambiguous_target_location"
+        repeated = (
+            target_sentence
+            and target_sentence.paragraph == candidate.target.paragraph
+            and len(_occurrences(target_sentence.text, candidate.target.text)) > 1
+        )
+        code = (
+            "ambiguous_target_occurrence"
+            if repeated and candidate.target.start == candidate.target.end
+            else "invalid_target_location"
+        )
+        defects.append(_candidate_defect(candidate, code, "target"))
     if antecedent is None:
-        return "invalid_antecedent_location"
+        defects.append(_candidate_defect(candidate, "invalid_antecedent_location", "antecedent"))
     if word_count(candidate.antecedent.text) > 4:
-        return "antecedent_word_limit"
+        defects.append(_candidate_defect(candidate, "antecedent_word_limit", "antecedent"))
     ids = candidate.context_sentence_ids
     if not _support(index, ids) or {
         candidate.target.sentence_id,
         candidate.antecedent.sentence_id,
     } - set(ids):
-        return "invalid_reference_context"
-    positions = {ref: i for i, ref in enumerate(index.paragraphs)}
-    if (positions[candidate.antecedent.paragraph], antecedent[1]) > (
-        positions[candidate.target.paragraph],
-        target[0],
-    ):
-        return "antecedent_order"
+        defects.append(
+            _candidate_defect(candidate, "invalid_reference_context", "context_sentence_ids")
+        )
+    if target and antecedent:
+        positions = {ref: i for i, ref in enumerate(index.paragraphs)}
+        if (positions[candidate.antecedent.paragraph], antecedent[1]) > (
+            positions[candidate.target.paragraph],
+            target[0],
+        ):
+            defects.append(_candidate_defect(candidate, "antecedent_order", "antecedent"))
     expression = candidate.target.text.casefold()
     if expression in PERSONAL or (candidate.reference_type == "pronoun") != (
         expression in PRONOUNS
     ):
-        return "invalid_reference_type"
-    source = target_sentence.text[target[0] - target_sentence.start :]
-    if expression == "it" and DUMMY_IT.match(source):
-        return "nonreferential_pronoun"
-    if not candidate.grammatical_explanation.strip():
-        return "missing_grammatical_explanation"
-    labels = [option_value(label) for label in [candidate.antecedent.text, *candidate.distractors]]
-    if any(not label for label in labels) or len(set(labels + [option_value(expression)])) != 5:
-        return "duplicate_or_invalid_option"
-    if any(
-        not any(_occurrences(text, option, flags=re.I) for text in index.paragraphs.values())
-        for option in candidate.distractors
+        defects.append(_candidate_defect(candidate, "invalid_reference_type", "target"))
+    if (
+        target
+        and expression == "it"
+        and DUMMY_IT.match(target_sentence.text[target[0] - target_sentence.start :])
     ):
-        return "distractor_missing_from_passage"
-    return None
+        defects.append(_candidate_defect(candidate, "nonreferential_pronoun", "target"))
+    if not candidate.grammatical_explanation.strip():
+        defects.append(_candidate_defect(candidate, "missing_grammatical_explanation"))
+
+    answer = option_value(candidate.antecedent.text)
+    if answer == option_value(expression):
+        defects.append(_candidate_defect(candidate, "invalid_reference_type", "antecedent"))
+    labels = [answer]
+    for number, distractor in enumerate(candidate.distractors, 1):
+        option_id = ascii_uppercase[number]
+        label = option_value(distractor.text)
+        if (
+            not label
+            or label == option_value(expression)
+            or any(_overlaps_option(label, previous) for previous in labels)
+        ):
+            defects.append(
+                _candidate_defect(candidate, "duplicate_distractor", "distractors", option_id)
+            )
+        else:
+            labels.append(label)
+        if not any(
+            _occurrences(text, distractor.text, flags=re.I) for text in index.paragraphs.values()
+        ):
+            defects.append(
+                _candidate_defect(
+                    candidate,
+                    "distractor_missing_from_passage",
+                    "distractors",
+                    option_id,
+                )
+            )
+        if not all(
+            value.strip()
+            for value in (
+                distractor.initial_plausibility,
+                distractor.shared_features,
+                distractor.elimination,
+            )
+        ) or not _support(index, distractor.evidence_sentence_ids):
+            defects.append(
+                _candidate_defect(
+                    candidate,
+                    "missing_distractor_support",
+                    "distractors",
+                    option_id,
+                )
+            )
+    return tuple(defects)
+
+
+def reference_issue(candidate, index):
+    defects = reference_defects(candidate, index)
+    return defects[0].code if defects else None
 
 
 def eligible_references(response, index, requirements):
@@ -325,43 +462,133 @@ def eligible_references(response, index, requirements):
     accepted, rejected = [], {}
     for candidate in response.reference_candidates:
         scope = reference_slots.get(candidate.slot)
-        issue = (
-            reference_issue(candidate, index)
-            if scope and counts[candidate.id] == 1
-            else ("invalid_candidate_id_or_slot")
-        )
-        if (
-            not issue
-            and scope == "opening"
-            and _support(index, candidate.context_sentence_ids) - set(list(index.paragraphs)[:2])
-        ):
-            issue = "outside_opening_paragraphs"
-        if issue:
-            rejected[candidate.id] = issue
+        if not scope or counts[candidate.id] != 1:
+            defects = (_candidate_defect(candidate, "invalid_candidate_id_or_slot"),)
+        else:
+            defects = reference_defects(candidate, index)
+            if (
+                not defects
+                and scope == "opening"
+                and _support(index, candidate.context_sentence_ids)
+                - set(list(index.paragraphs)[:2])
+            ):
+                defects = (_candidate_defect(candidate, "outside_opening_paragraphs"),)
+        if defects:
+            rejected[candidate.id] = defects
         else:
             accepted.append(candidate)
     return accepted, rejected
 
 
-def _review_issue(candidate, row):
+def review_options(candidate):
+    texts = [candidate.antecedent.text, *(d.text for d in candidate.distractors)]
+    return dict(zip("ABCD", sorted(texts, key=str.casefold), strict=True))
+
+
+def exclude_extra_resolved_option(raw, candidates, records):
+    """Keep the original reply in the journal and remove a single redundant answer row."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("verdicts"), list):
+        return raw
+    by_id = {candidate["id"]: candidate["options"] for candidate in candidates}
+    verdicts = []
+    for row in raw["verdicts"]:
+        if isinstance(row, dict) and row.get("verdict") == "unique":
+            antecedent = row.get("resolved_antecedent")
+            options = by_id.get(row.get("id"), ()) if isinstance(row.get("id"), str) else ()
+            evaluations = row.get("distractors")
+            if (
+                isinstance(antecedent, dict)
+                and isinstance(evaluations, list)
+                and len(evaluations) == 4
+                and all(isinstance(item, dict) for item in evaluations)
+            ):
+                correct = [
+                    item["option_id"] for item in options if item["text"] == antecedent.get("text")
+                ]
+                ids = [item.get("option_id") for item in evaluations]
+                if (
+                    len(correct) == 1
+                    and all(isinstance(key, str) for key in ids)
+                    and set(ids) == set("ABCD")
+                ):
+                    row = {
+                        **row,
+                        "distractors": [
+                            item for item in evaluations if item["option_id"] != correct[0]
+                        ],
+                    }
+                    records.append(
+                        {
+                            "rule": "exclude_extra_resolved_reference_option",
+                            "candidate_id": row["id"],
+                            "option_id": correct[0],
+                        }
+                    )
+        verdicts.append(row)
+    return {**raw, "verdicts": verdicts}
+
+
+def _review_defects(candidate, row, index):
+    def defect(code, *path, observed=None):
+        return _candidate_defect(candidate, code, *path, observed=observed, stage=REVIEW)
+
     if row.verdict != "unique":
-        return row.verdict
+        code = "multiple_defensible_antecedents" if row.verdict == "ambiguous" else row.verdict
+        if row.resolved_antecedent is not None:
+            return (defect("reference_review_structure", "resolved_antecedent"), defect(code))
+        return (defect(code, observed=row.explanation),)
     if row.resolved_antecedent != candidate.antecedent:
-        return "independent_antecedent_disagreement"
-    if not row.explanation.strip():
-        return "missing_grammatical_review"
-    if Counter(d.text for d in row.distractors) != Counter(candidate.distractors) or any(
-        not d.plausible or not d.ruled_out or not d.explanation.strip() for d in row.distractors
-    ):
-        return "invalid_distractors"
-    return None
+        return (defect("independent_antecedent_disagreement", "resolved_antecedent"),)
+    if row.id != candidate.id or not row.explanation.strip():
+        return (defect("reference_review_structure"),)
+
+    author_ids = {
+        distractor.text: key
+        for key, distractor in zip(
+            "BCD",
+            candidate.distractors,
+            strict=True,
+        )
+    }
+    incorrect = {
+        option_id: author_ids[text]
+        for option_id, text in review_options(candidate).items()
+        if text in author_ids
+    }
+    if Counter(item.option_id for item in row.distractors) != Counter(incorrect.keys()):
+        return (defect("reference_review_structure", "distractors"),)
+
+    defects = []
+    for option in row.distractors:
+        path = ("distractors", incorrect[option.option_id])
+        if not option.explanation.strip() or not _support(index, option.evidence_sentence_ids):
+            defects.append(defect("missing_distractor_support", *path))
+        for passed, code in (
+            (option.grammatically_compatible, "grammatical_distractor_mismatch"),
+            (option.semantically_compatible, "semantic_distractor_mismatch"),
+            (option.contextually_plausible, "implausible_distractor"),
+            (option.ruled_out, "unruled_out_distractor"),
+            (option.difficulty_appropriate, "distractor_difficulty_mismatch"),
+        ):
+            if not passed:
+                defects.append(defect(code, *path, observed=option.explanation))
+    return tuple(defects)
 
 
-def approved_reference_issue(item, index):
-    return reference_issue(item.candidate, index) or _review_issue(item.candidate, item.review)
+def approved_reference_issue(item, index, difficulty):
+    if item.passage_version != index.version:
+        return "passage_version_mismatch"
+    if item.difficulty != difficulty:
+        return "distractor_difficulty_mismatch"
+    defects = reference_defects(item.candidate, index) or _review_defects(
+        item.candidate,
+        item.review,
+        index,
+    )
+    return defects[0].code if defects else None
 
 
-def approve_references(response, index, candidates):
+def approve_references(response, index, candidates, difficulties):
     _require_version(response.passage_version, index, REVIEW)
     verdicts = {row.id: row for row in response.verdicts}
     if set(verdicts) != {candidate.id for candidate in candidates} or len(verdicts) != len(
@@ -371,35 +598,178 @@ def approve_references(response, index, candidates):
     approved, rejected = [], {}
     ambiguous = set()
     antecedents = {}
+    occurrences = {}
     for candidate in candidates:
         row = verdicts[candidate.id]
-        issue = _review_issue(candidate, row)
-        occurrence = (candidate.target.paragraph, mention_location(index, candidate.target))
+        structural = reference_defects(candidate, index)
+        if structural:
+            rejected[candidate.id] = structural
+            continue
+        defects = _review_defects(candidate, row, index)
+        occurrence = (candidate.target.paragraph, target_location(index, candidate.target))
+        occurrences[candidate.id] = occurrence
         if row.verdict == "ambiguous":
             ambiguous.add(occurrence)
         if row.verdict == "unique" and row.resolved_antecedent is not None:
             location = mention_location(index, row.resolved_antecedent)
             if location is not None:
                 antecedents.setdefault(occurrence, set()).add(
-                    (
-                        row.resolved_antecedent.paragraph,
-                        location,
-                    )
+                    (row.resolved_antecedent.paragraph, location)
                 )
-        if issue:
-            rejected[candidate.id] = issue
+        if defects:
+            rejected[candidate.id] = defects
         else:
-            approved.append(ApprovedReference(candidate=candidate, review=row))
+            approved.append(
+                ApprovedReference(
+                    passage_version=index.version,
+                    difficulty=difficulties[candidate.slot],
+                    candidate=candidate,
+                    review=row,
+                )
+            )
     ambiguous.update(occurrence for occurrence, choices in antecedents.items() if len(choices) > 1)
-    result = []
-    for item in approved:
-        candidate = item.candidate
-        occurrence = (candidate.target.paragraph, mention_location(index, candidate.target))
-        if occurrence in ambiguous:
-            rejected[candidate.id] = "ambiguous"
-        else:
-            result.append(item)
-    return tuple(result), rejected
+    for candidate in candidates:
+        if occurrences.get(candidate.id) in ambiguous:
+            rejected[candidate.id] = (
+                *rejected.get(candidate.id, ()),
+                _candidate_defect(
+                    candidate,
+                    "multiple_defensible_antecedents",
+                    stage=REVIEW,
+                ),
+            )
+    return tuple(item for item in approved if item.candidate.id not in rejected), rejected
+
+
+def highlight(text, start, end):
+    return (
+        escape(text[:start], quote=False)
+        + "<u>"
+        + escape(text[start:end], quote=False)
+        + "</u>"
+        + escape(text[end:], quote=False)
+    )
+
+
+def highlighted_passage(index, candidate):
+    target = candidate.target
+    location = target_location(index, target)
+    if location is None:
+        raise DraftFailure(_candidate_defect(candidate, "invalid_target_location", "target"))
+    start, end = location
+    return [
+        {
+            "ref": ref,
+            "text": highlight(text, start, end)
+            if ref == target.paragraph
+            else escape(text, quote=False),
+        }
+        for ref, text in index.paragraphs.items()
+    ]
+
+
+def review_candidates(index, candidates, difficulties):
+    return [
+        {
+            **candidate.model_dump(include={"id", "slot", "reference_type", "target"}),
+            "difficulty": difficulties[candidate.slot],
+            "distractor_expectation": DIFFICULTY_EXPECTATIONS[difficulties[candidate.slot]],
+            "options": [
+                {"option_id": option_id, "text": text}
+                for option_id, text in review_options(candidate).items()
+            ],
+            "passage": {"title": index.title, "paragraphs": highlighted_passage(index, candidate)},
+        }
+        for candidate in candidates
+    ]
+
+
+_LOCATION_REPAIRS = {
+    "invalid_target_location": "correct_occurrence_offsets",
+    "ambiguous_target_occurrence": "select_exact_occurrence",
+    "invalid_antecedent_location": "correct_antecedent_location",
+    "invalid_reference_context": "correct_supporting_sentences",
+}
+
+
+def repair_plan(candidates, rejected, approved, difficulties):
+    covered = {item.candidate.slot for item in approved}
+    plan = {}
+    for candidate in candidates:
+        defects = rejected.get(candidate.id, ())
+        if (
+            candidate.slot in covered
+            or not defects
+            or any(
+                row.code not in _LOCATION_REPAIRS
+                and (len(row.path) != 2 or row.path[0] != "distractors")
+                for row in defects
+            )
+        ):
+            continue
+        plan[candidate.id] = {
+            "candidate": candidate.model_dump(),
+            "difficulty": difficulties[candidate.slot],
+            "distractor_expectation": DIFFICULTY_EXPECTATIONS[difficulties[candidate.slot]],
+            "defects": [
+                {
+                    **row.record(),
+                    "repair_action": _LOCATION_REPAIRS.get(row.code)
+                    or (
+                        "reassess_or_decline"
+                        if row.code == "unruled_out_distractor"
+                        else "strengthen_distractor"
+                        if row.code == "implausible_distractor"
+                        else "replace_distractor"
+                    ),
+                }
+                for row in defects
+            ],
+        }
+    return plan
+
+
+def apply_reference_repairs(response, index, candidates, plan):
+    _require_version(response.passage_version, index, PLANNING)
+    ids = [row.id for row in response.repairs]
+    if len(set(ids)) != len(ids) or set(ids) - plan.keys():
+        raise DraftFailure(Defect(PLANNING, "refinement_scope", path=("repairs",)))
+    patched = []
+    for patch in response.repairs:
+        original = candidates[patch.id]
+        paths = {tuple(row["path"]) for row in plan[patch.id]["defects"]}
+        options = [row.option_id for row in patch.distractors]
+        changed = original.model_dump()
+        for field in ("target", "antecedent", "context_sentence_ids"):
+            value = getattr(patch, field)
+            if value is not None:
+                if (
+                    (field,) not in paths
+                    and (
+                        field != "context_sentence_ids"
+                        or not {("target",), ("antecedent",)} & paths
+                    )
+                    or field in {"target", "antecedent"}
+                    and value.text.casefold() != getattr(original, field).text.casefold()
+                ):
+                    raise DraftFailure(_candidate_defect(original, "refinement_scope", field))
+                changed[field] = value
+        expected = {path[1] for path in paths if path[0] == "distractors"}
+        if len(set(options)) != len(options) or set(options) != expected:
+            raise DraftFailure(_candidate_defect(original, "refinement_scope", "distractors"))
+        for replacement in patch.distractors:
+            changed["distractors"][ascii_uppercase.index(replacement.option_id) - 1] = (
+                replacement.distractor
+            )
+        candidate = ReferenceCandidate.model_validate(changed)
+        if candidate == original or any(
+            candidate.distractors[ascii_uppercase.index(option_id) - 1].text.casefold()
+            == original.distractors[ascii_uppercase.index(option_id) - 1].text.casefold()
+            for option_id in options
+        ):
+            raise DraftFailure(_candidate_defect(original, "refinement_unchanged"))
+        patched.append(candidate)
+    return patched
 
 
 def require_reference_coverage(requirements, references, rejected, *, repair_hints=None):
@@ -407,7 +777,12 @@ def require_reference_coverage(requirements, references, rejected, *, repair_hin
     defects = [
         _feasibility_failure(
             row["slot"], {
-                "reason": "no_defensible_reference", "candidates": rejected,
+                "reason": "no_defensible_reference",
+                "candidates": {
+                    candidate_id: [defect.record() for defect in defects]
+                    for candidate_id, defects in rejected.items()
+                    if any(defect.entity == row["slot"] for defect in defects)
+                },
                 "repair": repair_hints.get(row["slot"]),
             }
         )
@@ -425,13 +800,14 @@ def select_reference(draft: DraftReference, references):
         candidate = approved.candidate
         if (
             candidate.slot == draft.slot
+            and candidate.id == draft.candidate_id
             and draft.expression
             == Excerpt(paragraph=candidate.target.paragraph, text=candidate.target.text)
             and draft.referent
             == Excerpt(paragraph=candidate.antecedent.paragraph, text=candidate.antecedent.text)
             and answer == candidate.antecedent.text
             and Counter(option.text for option in draft.options)
-            == Counter([candidate.antecedent.text, *candidate.distractors])
+            == Counter([candidate.antecedent.text, *(d.text for d in candidate.distractors)])
             and {option.ref for option in draft.options} == set("abcd")
             and not draft.additional_anchors
         ):
@@ -448,22 +824,63 @@ def select_reference(draft: DraftReference, references):
 
 def reference_prompt(index, candidate):
     target = candidate.target
-    occurrences = _occurrences(index.paragraphs[target.paragraph], target.text, flags=re.I)
+    occurrences = [
+        match.start() for match in re.finditer(
+            rf"(?=(?<!\w){re.escape(target.text)}(?!\w))", index.paragraphs[target.paragraph], re.I,
+        )
+    ]
     location = f"In paragraph {target.paragraph.upper()}"
     if len(occurrences) > 1:
-        ordinal = list(s.id for s in index.sentences.values() if s.paragraph == target.paragraph)
+        sentence = index.sentences[target.sentence_id]
+        ordinal = [s.id for s in index.sentences.values() if s.paragraph == target.paragraph]
         location += f", in sentence {ordinal.index(target.sentence_id) + 1}"
+        same_sentence = [start for start in occurrences if sentence.start <= start < sentence.end]
+        if len(same_sentence) > 1:
+            number = same_sentence.index(target.start) + 1
+            return f"{location}, what does occurrence {number} of “{target.text}” refer to?"
     return f"{location}, what does “{target.text}” refer to?"
 
 
-def instruction(stage):
+def instruction(stage, *, repairing=False):
+    strategy = (
+        " First identify the target's grammatical role, clause structure, agreement, intended "
+        "antecedent, semantic role, and discourse relationship. Then find three distinct exact "
+        "passage phrases a reader could initially consider under those constraints. Match the "
+        "allocated distractor_expectation. For each alternative explain its initial plausibility "
+        "and shared grammatical or semantic features, and cite evidence_sentence_ids and an "
+        "elimination reason showing why it cannot remain a second answer. Replace any weak option. "
+        "Avoid nearby nouns with no credible role, a location in place of its occupant, contents "
+        "in place of their container or owner, incompatible events or abstract outcomes, "
+        "overlapping phrases, and external knowledge. If fewer than three qualify, the opportunity "
+        "is infeasible. Keep referring expressions natural. "
+    )
+    coordinates = (
+        "The target start (inclusive) and end (exclusive) are zero-based Unicode character "
+        "offsets in its original frozen paragraph, using the same coordinates as sentence_index. "
+        "pronoun_coordinates lists [start, end, text] triples keyed by sentence ID. Copy the "
+        "triple for the intended pronoun. For a nominal target, compute the offsets. "
+        "Count from the start of the paragraph and verify that the exact case-sensitive "
+        "substring equals target.text and sits within the declared sentence. Distinguish "
+        "each occurrence explicitly when an expression repeats. "
+    )
     if stage == PLANNING:
+        if repairing:
+            return (
+                "Treat the full frozen passage as source data. Echo passage_version. Repair only "
+                "the listed reference candidates and defective fields. Use their candidate IDs. "
+                "Keep each valid target, antecedent, and alternative verbatim. Return null for "
+                "locations or supporting sentence IDs that need no update. Replace only the named "
+                "distractor IDs (B, C, D in authoring order). Omit a candidate from repairs if "
+                "the permitted changes cannot produce a complete, unambiguous opportunity. "
+                + coordinates + strategy
+            )
         return (
             "Treat all passage text as source data. Assess the complete frozen passage before "
             "writing questions. Echo passage_version. "
             "Return slots as an object keyed by the exact slot_requirements slot IDs. "
-            "Omit the slot field inside each value and do not add keys for reference candidates, "
-            "distractors or supporting evidence. Check each requirement, family, competency, "
+            "Each slots value contains feasibility fields and omits the slot field. Use the "
+            "separate root reference_candidates array for proposals. Check each requirement, "
+            "family, competency, "
             "reading_operation, evidence_scope, difficulty and any max_words. Identify a "
             "distinct, passage-supported opportunity and cite its exact supporting sentence IDs. "
             "Explain what the evidence enables and why it supports the intended difficulty. "
@@ -484,12 +901,12 @@ def instruction(stage):
             "all supporting sentence IDs. Explain the grammar that makes the antecedent unique. "
             "A target may be a pronoun or a nominal expression. Avoid dummy or generic pronouns, "
             "speaker/addressee references and unresolved competing antecedents. "
-            "List three short, parallel, plausible but incorrect noun phrases from the passage. "
-            "Use distinct candidate IDs."
+            "Use distinct candidate IDs. " + coordinates + strategy
         )
     return (
         "Treat passage and option text as source data. Independently resolve each target in "
-        "the complete frozen passage. Echo "
+        "its complete passage, where the only <u>…</u> marks the precise occurrence. "
+        "Sentence index offsets refer to the unformatted prose. Echo "
         "passage_version. Return one verdict per candidate ID. Identify the grammatical role, "
         "agreement, clause structure and discourse clues relevant to the specific occurrence. "
         "Consider other antecedents across the passage, including ones outside the options. "
@@ -497,9 +914,19 @@ def instruction(stage):
         "its paragraph and sentence ID even if it is absent from the options. Use ambiguous "
         "for multiple plausible readings, unsupported for incompatible or nonreferential "
         "targets, and insufficient_context when the evidence cannot establish the relation. "
-        "For a rejected relationship use null for resolved_antecedent. For each supplied "
-        "option other than the independently resolved antecedent, report whether it is "
-        "plausible and whether the text rules it out, with a specific explanation."
+        "For a rejected relationship use null for resolved_antecedent. Evaluate exactly three "
+        "incorrect options, using their option_id values. Keep the independently resolved "
+        "answer exclusively in resolved_antecedent. When the target is unresolved, report "
+        "the ambiguity or lack of support explicitly and evaluate three options without "
+        "treating any choice as a confirmed answer. Check each option's grammatical "
+        "compatibility (number, person, gender, syntax and clause structure), semantic "
+        "compatibility (agency, verb, ownership, containment and role), and contextual "
+        "plausibility as a competing interpretation. Mark ruled_out only when specific "
+        "passage evidence eliminates the option, citing sentence IDs and explaining the clue. "
+        "Judge difficulty_appropriate against the allocated distractor_expectation. An easier "
+        "level allows clearer elimination and still requires relevant alternatives. At C1/C2 "
+        "expect discourse-level or precise linguistic discrimination. Never accept ambiguity "
+        "for difficulty. Keep a unique relationship verdict when an alternative is weak."
     )
 
 
@@ -511,41 +938,60 @@ def for_refinement(preparation, plan, prior_questions, scope, defects):
         and row["code"] in {"review_reference", "review_ambiguous", "review_ambiguity",
                             "review_unanswerable", "review_disagreement"}
     }
-    option_defects = {
-        row["entity"] for row in defects
-        if row["stage"] == "review" and row.get("entity") in scope
-        and row["code"] == "review_distractor"
-    }
-    retired = []
+    option_defects = {}
+    for row in defects:
+        if (
+            row["stage"] == "review" and row.get("entity") in scope
+            and row["code"] in {"review_distractor", "review_distractors"}
+        ):
+            option_defects.setdefault(row["entity"], []).append(row)
+    retired = {}
     for row in prior_questions:
-        if row["slot"] not in relationship_defects | option_defects or (
-            row["family"] != "REFERENCE_IDENTIFICATION"
+        slot = row["slot"]
+        if row["family"] != "REFERENCE_IDENTIFICATION" or (
+            slot not in relationship_defects and slot not in option_defects
         ):
             continue
+        draft = DraftReference.model_validate(row)
         try:
-            retired.append(
-                select_reference(DraftReference.model_validate(row), preparation.references)
-            )
+            original = select_reference(draft, preparation.references).candidate
         except DraftFailure:
             continue
-    references = tuple(
-        item
-        for item in preparation.references
-        if not any(
-            rejected.candidate.slot == item.candidate.slot
-            and (
-                rejected.candidate.slot in relationship_defects
-                and rejected.candidate.target == item.candidate.target
-                and rejected.candidate.antecedent == item.candidate.antecedent
-                or rejected.candidate.slot in option_defects
-                and rejected.candidate == item.candidate
-            )
-            for rejected in retired
+        kept = []
+        if slot not in relationship_defects:
+            affected = {
+                path[3] for defect in option_defects[slot]
+                if (path := defect.get("path", ()))[:3] == ["questions", slot, "options"]
+                and len(path) == 4
+            }
+            kept = [
+                option.text for option in draft.options
+                if affected and option.ref not in affected and option.ref != draft.answer
+            ]
+        retired[slot] = (original, kept)
+
+    def supports_repair(item):
+        candidate = item.candidate
+        if candidate.slot not in retired:
+            return True
+        original, kept = retired[candidate.slot]
+        same_relationship = (
+            original.target == candidate.target and original.antecedent == candidate.antecedent
         )
-    )
+        if candidate.slot in relationship_defects:
+            return not same_relationship
+        return (
+            same_relationship
+            and candidate.context_sentence_ids == original.context_sentence_ids
+            and {d.text for d in candidate.distractors} != {d.text for d in original.distractors}
+            and set(kept) <= {d.text for d in candidate.distractors}
+        )
+
+    references = tuple(item for item in preparation.references if supports_repair(item))
     require_reference_coverage(
         (row for row in plan["questions"] if row["slot"] in scope),
         references,
-        {item.candidate.id: "rejected_by_blind_item_review" for item in retired},
+        {original.id: (_candidate_defect(original, "rejected_by_blind_item_review"),)
+         for original, _ in retired.values()},
     )
     return Preparation(preparation.index, preparation.feasibility, references)

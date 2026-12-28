@@ -57,18 +57,30 @@ def _edit_rule(record, question):
     code = record["code"]
     field = record["path"][2:]
     observed = record.get("observed")
-    if question["family"] == "REFERENCE_IDENTIFICATION":
+    reference = question["family"] == "REFERENCE_IDENTIFICATION"
+    if reference and code in {
+        "review_reference", "review_ambiguous", "review_ambiguity", "review_unanswerable",
+        "review_disagreement", "unapproved_reference",
+    }:
         return "reconstruct_reference", None
     if len(field) == 2 and code in (
         "review_distractor", "review_distractors", "review_ambiguous", "review_ambiguity"
     ):
-        if field[0] == "options" and any(o["ref"] == field[1] for o in question.get("options", [])):
-            return "replace_distractor", [field]
-    if code == "review_distractors" and question.get("options"):
-        return "revise_distractors", [
+        if (
+            field[0] == "options" and (not reference or field[1] != question.get("answer"))
+            and any(o["ref"] == field[1] for o in question.get("options", []))
+        ):
+            return "replace_distractor", [field, ["candidate_id"]] if reference else [field]
+    if question.get("options") and (
+        code == "review_distractors" or reference and code == "review_distractor"
+    ):
+        fields = [
             ["options", option["ref"]] for option in question["options"]
             if option["ref"] != question["answer"]
         ]
+        return "revise_distractors", [*fields, ["candidate_id"]] if reference else fields
+    if reference:
+        return "reconstruct_reference", None
     if code in _PROMPT_DEFECTS:
         return "rewrite_prompt", [["prompt"]]
     if code in _EVIDENCE_DEFECTS or code == "invalid_reference" and "evidence" in record["path"]:
