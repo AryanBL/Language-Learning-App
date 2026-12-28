@@ -148,7 +148,7 @@ class Preparation:
         }
 
 
-def _evidence_scope(slot):
+def evidence_scope(slot):
     if slot["competency"] == "R01":
         return "whole_passage"
     if slot["competency"] == "R09":
@@ -173,7 +173,7 @@ def slot_requirements(plan, operations):
         requirements.append({
             **slot,
             "reading_operation": operations.get(competency, OPPORTUNITIES[competency]),
-            "evidence_scope": _evidence_scope(slot),
+            "evidence_scope": evidence_scope(slot),
             "requirement": " ".join(filter(None, (
                 OPPORTUNITIES[competency], FAMILY_OPPORTUNITIES.get(family),
                 "Provide a unique, contiguous extract within the slot's word limit."

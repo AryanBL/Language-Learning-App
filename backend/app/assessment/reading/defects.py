@@ -41,6 +41,7 @@ CONTRACT_CODES = frozenset({
     "review_provenance_unit", "review_provenance_duplicate",
     "review_unverified_evidence", "review_missing_answer",
     "review_word_limit", "review_extract_evidence", "review_quality",
+    "review_option_coverage", "review_synthesis_context",
     "review_quality_consistency", "review_unit_consistency", "review_invalid_answer",
     "finding_leakage_targets",
     "finding_severity", "finding_target", "finding_reason", "finding_evidence",
@@ -142,6 +143,11 @@ GUIDANCE = {
     "review_reference": "Ask for an unambiguous antecedent supported by the frozen context.",
     "review_synthesis": "Require complementary contributions from different paragraphs.",
     "review_distractors": "Replace weak alternatives with plausible but unsupported readings.",
+    "review_distractor": (
+        "Replace this option with a plausible alternative the passage rules out as an answer."
+    ),
+    "review_inference": "Revise the item to test a conclusion licensed by the frozen text.",
+    "review_evidence": "Supply exact frozen passages that justify the existing answer.",
     "review_findings": "Ground each finding in the published question and passage.",
     "finding_leakage_targets": "Name both the clue question and the question it helps answer.",
     "refinement_unchanged": "Revise the prompt, options, answer, or evidence causing rejection.",

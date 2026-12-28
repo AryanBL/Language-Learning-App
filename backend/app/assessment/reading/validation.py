@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 
-from app.assessment.contracts import check_language
+from app.assessment.contracts import BANDS, check_language
 from app.assessment.reading.contracts import (
     MATCHING,
     Candidate,
@@ -173,6 +173,7 @@ def validate_evidence(
     passage: Passage,
     *,
     index=None,
+    require_synthesis_span=True,
 ):
     if isinstance(unit, TrueFalseNotGiven) and answer == "NOT_GIVEN":
         # The reviewer or generator must search the whole passage. Paragraph
@@ -211,7 +212,7 @@ def validate_evidence(
                 classification="exact_duplicate", rule="unique_resolved_evidence_per_question",
             ))
         seen[location] = i
-    if unit.competency == "R09":
+    if unit.competency == "R09" and require_synthesis_span:
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
     if index is not None and unit.competency == "R01":
         require(
@@ -691,6 +692,7 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
     keys = {k.unit_id: k for k in candidate.private_answers}
     passages = {p.id: p for p in candidate.public.passages}
     units = {u.id: u for u in candidate.public.scoring_units}
+    groups = {group.id: group for group in candidate.public.groups}
     require(
         len(review.units) == len(keys) and {r.unit_id for r in review.units} == keys.keys(),
         "review_coverage",
@@ -710,7 +712,25 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
         source[unit_id] = origin
     for result in review.units:
         with validation_entity(result.unit_id):
+            unit = units[result.unit_id]
+            passage = passages[unit.passage_id]
             require(bool(result.explanation.strip()), "review_unit_consistency")
+            options = {option.id for option in options_for(unit, groups)}
+            evaluated = [option.option for option in result.option_evaluations]
+            require(len(evaluated) == len(options) and set(evaluated) == options,
+                    "review_option_coverage")
+            require(all(row.explanation.strip() for row in result.option_evaluations),
+                    "review_option_coverage")
+            synthesis = result.synthesis
+            if synthesis is not None:
+                paragraphs = [row.paragraph for row in synthesis.contributions]
+                require(
+                    distinct(paragraphs)
+                    and set(paragraphs) <= {p.id for p in passage.paragraphs}
+                    and bool(synthesis.explanation.strip())
+                    and all(row.contribution.strip() for row in synthesis.contributions),
+                    "review_synthesis_context",
+                )
             flags = {flag for flag in UNSOLVED_FLAGS.values() if getattr(result, flag)}
             if result.unsolved_reason is not None:
                 require(
@@ -723,7 +743,13 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
             require(not flags, "review_unit_consistency")
             require(result.answer is not None, "review_missing_answer")
             require(result.evidence is not None, "review_missing_evidence")
-            unit = units[result.unit_id]
+            require(unit.competency != "R09" or synthesis is not None, "review_synthesis_context")
+            if synthesis is not None:
+                require(
+                    set(paragraphs) <= {span.paragraph_id for span in result.evidence.anchors}
+                    and (not synthesis.requires_combination or len(paragraphs) >= 2),
+                    "review_synthesis_context",
+                )
             rules = keys[result.unit_id].normalization
             if rules is not None:
                 require(
@@ -736,14 +762,11 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
                     "review_extract_evidence",
                 )
             else:
-                groups = {group.id: group for group in candidate.public.groups}
-                require(
-                    result.answer in {option.id for option in options_for(unit, groups)},
-                    "review_invalid_answer",
-                )
+                require(result.answer in options, "review_invalid_answer")
             validate_evidence(
-                result.evidence, result.answer, unit, passages[unit.passage_id],
+                result.evidence, result.answer, unit, passage,
                 index=(sentence_indexes or {}).get(unit.passage_id),
+                require_synthesis_span=synthesis is None or synthesis.requires_combination,
             )
             require(
                 source.get(result.unit_id) in {"reviewer_selected", "reviewer_resolved"},
@@ -771,6 +794,17 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
                 len(set(finding.affected_ids) & units.keys()) >= 2,
                 "finding_leakage_targets",
             )
+        if finding.dimension == "difficulty" and finding.severity != "advisory":
+            intended = {
+                (passages[ref].target_band if ref in passages else units[ref].difficulty)
+                for ref in finding.affected_ids if ref in passages or ref in units
+            }
+            require(
+                bool(intended) and intended == {finding.intended_difficulty}
+                and finding.estimated_difficulty in BANDS
+                and finding.estimated_difficulty != finding.intended_difficulty,
+                "difficulty_actionability",
+            )
         require(
             len(set(finding.evidence_ids)) == len(finding.evidence_ids)
             and set(finding.evidence_ids) <= evidence_ids,
@@ -788,12 +822,13 @@ def validate_review(
 
     validate_review_contract(candidate, review, sentence_indexes=sentence_indexes)
     keys = {key.unit_id: key for key in candidate.private_answers}
-    units = {unit.id: unit for unit in candidate.public.scoring_units}
     for result in review.units:
         with validation_entity(result.unit_id):
             if result.unsolved_reason is not None:
                 raise ReadingError("review_" + UNSOLVED_FLAGS[result.unsolved_reason])
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+    if issue := next(independent_review_issues(candidate, review), None):
+        raise issue
     if warnings is not None:
         warnings.extend(
             "review_quality_" + field
@@ -804,45 +839,85 @@ def validate_review(
             raise ReadingError("review_" + finding.dimension)
         if warnings is not None:
             warnings.append("review_" + finding.dimension)
+    if issue := next(review_prompt_issues(candidate, review), None):
+        raise issue
+
+
+def independent_review_issues(candidate, review):
+    """Translate independent claims into backend verdicts without consulting confidence."""
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
+    keys = {key.unit_id: key for key in candidate.private_answers}
+    for result in review.units:
+        if result.unsolved_reason is not None:
+            continue
+        for option in result.option_evaluations:
+            data = option.model_dump()
+            if option.option == result.answer:
+                if option.support != "supported" or not option.defensible:
+                    yield ReadingError("review_unanswerable", entity=result.unit_id, observed=data)
+                elif option.ambiguous:
+                    yield ReadingError("review_ambiguity", entity=result.unit_id, observed=data)
+            elif option.defensible or option.ambiguous:
+                yield ReadingError("review_distractor", entity=result.unit_id, observed=data)
+        if result.synthesis is not None and not result.synthesis.requires_combination:
+            yield ReadingError("review_synthesis", entity=result.unit_id, observed={
+                "explanation": result.synthesis.explanation,
+                "evidence_identifiers": [
+                    row.paragraph for row in result.synthesis.contributions
+                ],
+            })
+        if units[result.unit_id].family == "REFERENCE_IDENTIFICATION":
+            key = keys[result.unit_id]
+            if key.answer == result.answer and result.evidence is not None:
+                # The author span was bound to a Phase 2 approved candidate on assembly.
+                authored = next(span for span in key.evidence.anchors if span.id == key.answer)
+                resolved = next(
+                    span for span in result.evidence.anchors if span.id == result.answer
+                )
+                if span_location(authored) != span_location(resolved):
+                    yield ReadingError("review_reference", entity=result.unit_id, observed={
+                        "reason": "The independently cited antecedent is a different occurrence.",
+                        "evidence_identifiers": [resolved.paragraph_id],
+                    })
+
+
+def review_prompt_issues(candidate, review):
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
     for result in review.units:
         unit = units[result.unit_id]
-        if unit.family != "MULTIPLE_CHOICE":
+        if unit.family != "MULTIPLE_CHOICE" or result.answer is None:
             continue
         options = unit.response.options
         selected = next(option.text for option in options if option.id == result.answer)
         prompt = normal(unit.prompt)
-        with validation_entity(unit.id):
-            # A topic-only stem is underspecified when every option prescribes an action.
-            if TOPIC_QUESTION.fullmatch(prompt):
-                require(
-                    not all(PROPOSED_ACTION.match(normal(option.text)) for option in options),
-                    "review_ambiguity",
-                )
-            # A bare counting question requires an answer that supplies a quantity.
-            if COUNT_QUESTION.match(prompt) and prompt.endswith("?"):
-                require(
-                    re.search(r"\d", selected) or re.search(
-                        rf"\b(?:{COUNT_SMALL}|hundred|thousand|million|billion|dozen|"
-                        r"none|both|half|several|a few|a couple|no|all|once|twice|thrice|"
-                        r"double|triple)\b",
-                        normal(selected),
-                    ),
-                    "review_unanswerable",
-                )
-            # Require enough of a verbatim answer to distinguish it from shared topic words.
-            phrase = re.sub(r"[^\w]+", " ", normal(selected)).strip()
-            if word_count(phrase) < 6:
+        # A topic-only stem is underspecified when every option prescribes an action.
+        if TOPIC_QUESTION.fullmatch(prompt) and all(
+            PROPOSED_ACTION.match(normal(option.text)) for option in options
+        ):
+            yield ReadingError("review_ambiguity", entity=unit.id)
+        # A bare counting question requires an answer that supplies a quantity.
+        if COUNT_QUESTION.match(prompt) and prompt.endswith("?") and not (
+            re.search(r"\d", selected) or re.search(
+                rf"\b(?:{COUNT_SMALL}|hundred|thousand|million|billion|dozen|"
+                r"none|both|half|several|a few|a couple|no|all|once|twice|thrice|double|triple)\b",
+                normal(selected),
+            )
+        ):
+            yield ReadingError("review_unanswerable", entity=unit.id)
+        # Require enough of a verbatim answer to distinguish it from shared topic words.
+        phrase = re.sub(r"[^\w]+", " ", normal(selected)).strip()
+        if word_count(phrase) < 6:
+            continue
+        for other in units.values():
+            if other.id == unit.id:
                 continue
-            for other in units.values():
-                if other.id == unit.id:
-                    continue
-                # Only test statements in the prompt. Quoted labels and alternative
-                # choices require the reviewer's contextual judgment.
-                for statement in re.split(r"(?<=[.!])\s+", normal(other.prompt)):
-                    if statement.endswith((".", "!")) and _reveals_choice(statement, phrase):
-                        raise ReadingError(
-                            "review_leakage", entity=unit.id, observed={"clue_unit": other.id},
-                        )
+            # Quoted labels and alternative choices require contextual judgment.
+            for statement in re.split(r"(?<=[.!])\s+", normal(other.prompt)):
+                if statement.endswith((".", "!")) and _reveals_choice(statement, phrase):
+                    yield ReadingError("review_leakage", entity=unit.id, observed={
+                        "clue_unit": other.id, "reason": "Another stem states the answer.",
+                    })
+                    break
 
 
 def _reveals_choice(statement, phrase):

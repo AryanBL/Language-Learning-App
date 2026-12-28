@@ -5,7 +5,12 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from app.assessment.contracts import Contract
-from app.assessment.reading.contracts import Normalization, Text
+from app.assessment.reading.contracts import (
+    Normalization,
+    OptionEvaluation,
+    SynthesisEvaluation,
+    Text,
+)
 
 Ref = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,31}$")]
 ChoiceCode = Literal["TRUE", "FALSE"]
@@ -105,6 +110,8 @@ class DraftReference(DraftQuestion):
 class IndependentAnswer(Contract):
     explanation: Text
     confidence: Literal["high", "medium", "low"] | None = None
+    option_evaluations: list[OptionEvaluation] = Field(default_factory=list)
+    synthesis: SynthesisEvaluation | None = None
 
 
 class ReviewedChoice(IndependentAnswer):

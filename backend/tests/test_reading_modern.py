@@ -105,7 +105,9 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             reference["expression"]["text"] = "She"
         if segment == "review":
             public = packet["public"]
-            assert public["passages"][0]["paragraphs"] == frozen_paragraphs
+            paragraphs = public["passages"][0]["paragraphs"]
+            assert all(p["id"] for p in paragraphs)
+            assert [{k: p[k] for k in ("ref", "text")} for p in paragraphs] == frozen_paragraphs
             assert len(public["passages"][0]["sentences"]) == len(frozen_paragraphs)
             assert len(public["questions"]) == 10
             assert set(packet) <= {

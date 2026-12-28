@@ -342,10 +342,10 @@ def test_authoring_gates_questions_and_preserves_full_context(failure):
     validate_candidate(
         assembled.candidate, ctx, allocations, sentence_indexes=assembled.sentence_indexes()
     )
-    independent = bank.reviewed.Review.model_validate(blind_draft(draft))
+    projection = bank._review_projection(assembled, ctx.skill_version)
+    independent = bank.reviewed.Review.model_validate(blind_draft(draft, public=projection))
     review = assemble_review(independent, assembled)
     validate_review(assembled.candidate, review, sentence_indexes=assembled.sentence_indexes())
-    projection = bank._review_projection(assembled, ctx.skill_version)
     assert len(projection["passages"][0]["sentences"]) == len(preparation.index.paragraphs)
     assert projection["passages"][0]["passage_version"] == preparation.index.version
     assert {q["contextual_scope"] for q in projection["questions"]} >= {

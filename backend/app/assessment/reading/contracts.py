@@ -234,6 +234,8 @@ ReviewDimension = Literal[
     "answerability",
     "reference",
     "synthesis",
+    "inference",
+    "evidence",
 ]
 
 
@@ -263,6 +265,26 @@ class ReviewFinding(Contract):
     reading_operation: str | None = None
 
 
+class OptionEvaluation(Contract):
+    option: Text
+    support: Literal["supported", "contradicted", "not_mentioned"]
+    defensible: bool
+    partially_correct: bool
+    ambiguous: bool
+    explanation: Text
+
+
+class SynthesisContribution(Contract):
+    paragraph: Id
+    contribution: Text
+
+
+class SynthesisEvaluation(Contract):
+    requires_combination: bool
+    contributions: list[SynthesisContribution] = Field(min_length=1)
+    explanation: Text
+
+
 class ReviewedUnit(Contract):
     unit_id: Id
     answer: Text | None
@@ -275,6 +297,8 @@ class ReviewedUnit(Contract):
     ambiguous: bool
     unanswerable: bool
     external_knowledge: bool
+    option_evaluations: list[OptionEvaluation] = Field(default_factory=list)
+    synthesis: SynthesisEvaluation | None = None
 
 
 class ReviewQuality(Contract):

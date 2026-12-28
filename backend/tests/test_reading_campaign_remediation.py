@@ -13,6 +13,36 @@ REPLAY = json.loads(
 )
 
 
+def annotated_review(name, public):
+    """Keep archived responses intact and add explicit test-only Phase 3 annotations."""
+    response = deepcopy(REPLAY[name])
+    groups = {g["ref"]: g["options"] for passage in public["passages"] for g in passage["groups"]}
+    for question in public["questions"]:
+        unit = response["units"][question["slot"]]
+        options = question.get("options", groups.get(question.get("group"), []))
+        answer = unit.get("answer", unit.get("judgment", {}).get("answer"))
+        unit["option_evaluations"] = [
+            {
+                "option": row["ref"],
+                "support": "supported" if row["ref"] == answer else "not_mentioned",
+                "defensible": row["ref"] == answer,
+                "partially_correct": False,
+                "ambiguous": False,
+                "explanation": "Offline annotation for the archived comparison case.",
+            }
+            for row in options
+        ]
+    response["units"]["q-a-10"]["synthesis"] = {
+        "requires_combination": True,
+        "contributions": [
+            {"paragraph": "f", "contribution": "The trial must measure visits and delays."},
+            {"paragraph": "g", "contribution": "Transport affects access differently by branch."},
+        ],
+        "explanation": "Local effects matter both for evaluation and for transfer to another site.",
+    }
+    return response
+
+
 def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     fixture = Path(__file__).parent / "fixtures" / "reading_corrected_c1_passage_replay.json"
     replay = json.loads(fixture.read_text())
@@ -120,7 +150,7 @@ def test_recorded_reviews_keep_contract_and_semantic_results_separate(name, acce
             not {"answer", "justification", "evidence"} & question.keys()
             for question in packet["public"]["questions"]
         )
-        return deepcopy(REPLAY[name]), {}
+        return annotated_review(name, packet["public"]), {}
 
     result = reviewer_benchmark.run(replay, [case], historical_scope=True)[0]["runs"][0]
     assert result["schema_valid"] and result["contract_valid"]
@@ -150,7 +180,7 @@ def test_reported_ambiguity_blocks_even_when_answers_agree():
 
     def solve(schema, operation, packet, system):
         assert operation == "solve"
-        units = deepcopy(REPLAY["clean"]["units"])
+        units = annotated_review("clean", packet["public"])["units"]
         units["q-a-5"]["evidence"]["sentence_ids"].append("h4")
         return {"units": units}, {}
 
@@ -179,7 +209,7 @@ def test_synthesis_evidence_requires_both_relevant_contributions(
         passage = packet["public"]["passages"][0]
         assert {p["ref"] for p in passage["paragraphs"]} >= {"f", "g"}
         assert {"f3", "g3"} <= set(passage["sentence_ids"])
-        value = deepcopy(REPLAY["clean"])
+        value = annotated_review("clean", packet["public"])
         value["units"]["q-a-5"]["evidence"]["sentence_ids"].append("h4")
         value["units"]["q-a-10"]["evidence"] = {
             "kind": "text", "anchors": [], "sentence_ids": citations,
@@ -203,10 +233,20 @@ def test_synthesis_evidence_requires_both_relevant_contributions(
 
 def test_current_benchmark_applies_frozen_whole_passage_evidence_contract():
     result = reviewer_benchmark.run(
-        lambda *_: (deepcopy(REPLAY["clean"]), {}), [reviewer_benchmark.CASES[0]],
+        lambda _schema, _operation, data, _system: (annotated_review("clean", data["public"]), {}),
+        [reviewer_benchmark.CASES[0]],
     )[0]["runs"][0]
     assert result["schema_valid"] and not result["contract_valid"]
     assert result["review_error"] == "whole_passage_evidence"
+
+
+def test_archived_review_cannot_bypass_required_option_evaluations():
+    result = reviewer_benchmark.run(
+        lambda *_: (deepcopy(REPLAY["clean"]), {}),
+        [reviewer_benchmark.CASES[0]], historical_scope=True,
+    )[0]["runs"][0]
+    assert result["schema_valid"] and not result["contract_valid"]
+    assert result["review_error"] == "review_option_coverage"
 
 
 def test_aligned_citations_do_not_credit_incomplete_or_overbroad_quotes():

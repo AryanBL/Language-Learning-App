@@ -72,8 +72,10 @@ from app.assessment.reading.skill import (
 from app.assessment.reading.text import ReadingError, matches, require, word_count
 from app.assessment.reading.validation import (
     UNSOLVED_FLAGS,
+    independent_review_issues,
     normalize_count_variants,
     passage_length_ok,
+    review_prompt_issues,
     validate_candidate,
     validate_passage_text,
     validate_review,
@@ -316,12 +318,22 @@ def _slot_schema(
             options = q.get("options")
             if not options and q["family"] in MATCHING:
                 options = group_options.get((q.get("passage"), q.get("group")))
-            if options:
+            unsolved = branch("UNSOLVED", slot)
+            if options and "answer" in item["properties"]:
                 item["properties"]["answer"] = {
                     "type": "string",
                     "enum": [o["ref"] for o in options],
                 }
-            item = {"anyOf": [item, branch("UNSOLVED", slot)]}
+            for schema_branch in (item, unsolved):
+                if options:
+                    schema_branch["required"].append("option_evaluations")
+                    schema_branch["properties"]["option_evaluations"].update(
+                        minItems=len(options), maxItems=len(options),
+                    )
+            if q.get("competency") == "R09":
+                item["required"].append("synthesis")
+                item["properties"]["synthesis"] = {"$ref": "#/$defs/SynthesisEvaluation"}
+            item = {"anyOf": [item, unsolved]}
         fields[slot] = item
     schema["properties"][field] = {
         "type": "object",
@@ -1776,6 +1788,7 @@ class ConfiguredContent:
                     "evaluation identifies no findings. Keep quality and findings beside units. "
                     "Do not wrap the response. "
                     "For choice and matching answers use exact option or paragraph refs. "
+                    "Return option_evaluations for every listed option, even when UNSOLVED. "
                     "For verdicts use the judgment object with its answer and evidence. "
                     "For text evidence cite each location once using a stable sentence_id "
                     "or an exact paragraph/text anchor. "
@@ -2206,23 +2219,13 @@ def _validation_defect(exc, stage, assembly: Assembly):
 def _review_defects(review, assembly, error):
     code = str(error)
     blocking = [f for f in review.findings if f.severity in REJECTING_SEVERITIES]
+    independent = list(independent_review_issues(assembly.candidate, review))
+    mechanical = list(review_prompt_issues(assembly.candidate, review))
     verdicts = {
         "review_disagreement", *("review_" + reason for reason in UNSOLVED_FLAGS.values()),
         *("review_" + finding.dimension for finding in blocking),
+        *(str(issue) for issue in (*independent, *mechanical)),
     }
-    if code not in verdicts and code in {
-        "review_ambiguity", "review_unanswerable", "review_leakage",
-    }:
-        related = (error.observed or {}).get("clue_unit")
-        return DraftFailure(*(
-            Defect(
-                "review", code, ref, path=("questions", ref, "prompt"),
-                observed={"clue_slot": assembly.entity(related)} if related else None,
-                severity=Severity.BLOCKING,
-            )
-            for ref in (assembly.entity(identifier) for identifier in (error.entity, related))
-            if ref is not None
-        ))
     if code not in verdicts:
         return _validation_defect(error, "review_contract", assembly)
     keys = {key.unit_id: key for key in assembly.candidate.private_answers}
@@ -2253,10 +2256,33 @@ def _review_defects(review, assembly, error):
                 },
                 severity=Severity.BLOCKING,
             ))
+    for issue in (*independent, *mechanical):
+        ref = assembly.entity(issue.entity)
+        question = assembly.questions[ref]
+        observed = dict(issue.observed or {})
+        option = next(
+            (ref for ref, row in question.options.items() if row["id"] == observed.get("option")),
+            None,
+        )
+        field = "evidence" if str(issue) == "review_synthesis" else "prompt"
+        path = ("questions", ref, "options", option) if option else ("questions", ref, field)
+        evidence = next(unit.evidence for unit in review.units if unit.unit_id == issue.entity)
+        if evidence is not None:
+            observed["anchors"] = [question.passage.describe_span(span)
+                                   for span in evidence.anchors]
+        clue = assembly.entity(observed.get("clue_unit"))
+        if clue:
+            observed.update(clue_slot=clue, affected_slots=[ref, clue])
+        for target in (ref, clue) if clue else (ref,):
+            records.append(Defect(
+                "review", str(issue), target,
+                path=path if target == ref else ("questions", target, "prompt"),
+                observed=observed, severity=Severity.BLOCKING,
+            ))
     for finding in blocking:
         if finding.dimension in {"distractors", "reference"}:
             field = "options"
-        elif finding.dimension == "synthesis":
+        elif finding.dimension in {"synthesis", "evidence"}:
             field = "evidence"
         else:
             field = "prompt"
@@ -2268,12 +2294,19 @@ def _review_defects(review, assembly, error):
                 observed={
                     "reason": finding.reason,
                     "affected_ids": finding.affected_ids,
+                    "affected_slots": [
+                        slot for identifier in finding.affected_ids
+                        if (slot := assembly.entity(identifier)) is not None
+                    ],
                     "evidence_identifiers": finding.evidence_ids,
+                    **finding.model_dump(include={
+                        "scope", "intended_difficulty", "estimated_difficulty", "reading_operation",
+                    }, exclude_none=True),
                 },
                 category=FailureCategory.EDUCATIONAL,
                 severity=Severity(finding.severity),
             ))
-    return DraftFailure(*records)
+    return DraftFailure(*sorted(records, key=lambda row: row.code != code))
 
 
 @traced
@@ -2354,11 +2387,7 @@ def _review_projection(assembly, skill_version):
         if assembly.preparation:
             row["passage_version"] = assembly.preparation.index.version
     for item in projection["questions"]:
-        item["contextual_scope"] = (
-            "cross_paragraph" if item["competency"] == "R09"
-            else "whole_passage" if item["competency"] in {"R01", "R07"}
-            else "local_or_cross_paragraph"
-        )
+        item["contextual_scope"] = preflight.evidence_scope(item)
 
     return projection
 

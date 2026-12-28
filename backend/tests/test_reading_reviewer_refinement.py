@@ -65,6 +65,7 @@ def test_unsolved_blocks_independently_of_positive_summary_flags(reason, code):
     response["units"][4] = {
         "question": "q-a-5", "family": "UNSOLVED", "reason": reason,
         "explanation": "No uniquely defensible answer can be selected from the given text.",
+        "option_evaluations": response["units"][4]["option_evaluations"],
     }
     parsed = bank._validate_review_response(response, {"public": public}, [])
     review = bank._assemble_review(parsed, assessment, "2.6.0", {})

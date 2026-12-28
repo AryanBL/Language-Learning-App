@@ -40,9 +40,15 @@ C1_PROSE = (
 )
 
 
-def blind_draft(draft, *, disagreement=False):
+def blind_draft(draft, *, public=None, disagreement=False):
+    source = draft.model_dump()
+    passage = source["passages"][0]
+    groups = {group["ref"]: group["options"] for group in passage["groups"]}
+    synthesis = {
+        row["slot"] for row in public["questions"] if row["competency"] == "R09"
+    } if public is not None else {"q-a-10"}  # The manually authored B2 benchmark.
     reviews = []
-    for question in draft.model_dump()["questions"]:
+    for question in source["questions"]:
         family = question["family"]
         review = {"family": family, "question": question["slot"],
                   "explanation": "Synthetic fixture evidence supports this response."}
@@ -66,6 +72,35 @@ def blind_draft(draft, *, disagreement=False):
                 answer=answer[0] if isinstance(answer, list) else answer,
                 evidence=question["evidence"],
             )
+        answer = review["judgment"]["answer"] if "judgment" in review else review["answer"]
+        options = question.get("options", groups.get(question.get("group"), []))
+        refs = [row["ref"] for row in options]
+        if family in ("TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"):
+            refs = ["TRUE", "FALSE"] if family == "TRUE_FALSE_NOT_GIVEN" else ["YES", "NO"]
+            refs.append("NOT_GIVEN")
+        review["option_evaluations"] = [
+            {
+                "option": ref,
+                "support": "supported" if ref == answer else "contradicted",
+                "defensible": ref == answer,
+                "partially_correct": False,
+                "ambiguous": False,
+                "explanation": f"Synthetic fixture verdict for option {ref}.",
+            }
+            for ref in refs
+        ]
+        if question["slot"] in synthesis:
+            paragraphs = dict.fromkeys(
+                anchor["paragraph"] for anchor in review["evidence"]["anchors"]
+            )
+            review["synthesis"] = {
+                "requires_combination": True,
+                "contributions": [
+                    {"paragraph": ref, "contribution": f"Synthetic contribution from {ref}."}
+                    for ref in paragraphs
+                ],
+                "explanation": "Synthetic fixture combines the specified contributions.",
+            }
         reviews.append(review)
     if disagreement:
         choice = next(
@@ -76,6 +111,9 @@ def blind_draft(draft, *, disagreement=False):
             review["answer"] = next(
                 o["ref"] for o in choice["options"] if o["ref"] != review["answer"]
             )
+            for row in review["option_evaluations"]:
+                row["defensible"] = row["option"] == review["answer"]
+                row["support"] = "supported" if row["defensible"] else "contradicted"
         else:
             reviews[0] = {
                 "family": "UNSOLVED",
@@ -228,7 +266,7 @@ class ReadingFixture:
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
-            review = blind_draft(self.draft)
+            review = blind_draft(self.draft, public=data["public"])
             return review
         if operation == "refine":
             return {"questions": {

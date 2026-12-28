@@ -221,6 +221,7 @@ class Assembly:
             public = passage.public
             passages.append(
                 {
+                    "id": public["id"],
                     "slot": slot,
                     "band": public["target_band"],
                     "genre": public["genre"],
@@ -228,7 +229,8 @@ class Assembly:
                     "purpose": public["reading_purpose"],
                     "title": public["title"],
                     "paragraphs": [
-                        {"ref": ref, "text": p["text"]} for ref, p in passage.paragraphs.items()
+                        {"id": p["id"], "ref": ref, "text": p["text"]}
+                        for ref, p in passage.paragraphs.items()
                     ],
                     "heading_groups": [
                         {
@@ -249,6 +251,7 @@ class Assembly:
             passage = question.passage
             response = public["response"]
             unit = {
+                "id": public["id"],
                 "slot": slot,
                 "family": public["family"],
                 "prompt": public["prompt"],
@@ -269,10 +272,7 @@ class Assembly:
                 )
                 if "paragraph_id" in response:
                     unit["paragraph"] = self._paragraph_ref(passage, response["paragraph_id"])
-            elif "options" in response and public["family"] not in (
-                "TRUE_FALSE_NOT_GIVEN",
-                "YES_NO_NOT_GIVEN",
-            ):
+            elif "options" in response:
                 unit["options"] = [
                     {"ref": ref, "text": item["text"]} for ref, item in question.options.items()
                 ]
@@ -984,6 +984,35 @@ def assemble_review(
             "external_knowledge": False,
         }
         try:
+            evaluations = []
+            for evaluation in item.option_evaluations:
+                if evaluation.option not in question.options:
+                    raise DraftFailure(Defect(
+                        "review_contract", "review_option_coverage",
+                        path=("option_evaluations",),
+                        invalid_reference=evaluation.option,
+                        available_identifiers=tuple(question.options),
+                    ))
+                evaluations.append(evaluation.model_copy(
+                    update={"option": question.options[evaluation.option]["id"]},
+                ))
+            result["option_evaluations"] = evaluations
+            if item.synthesis is not None:
+                contributions = []
+                for entry in item.synthesis.contributions:
+                    if entry.paragraph not in question.passage.paragraphs:
+                        raise DraftFailure(Defect(
+                            "review_contract", "review_synthesis_context",
+                            path=("synthesis", "contributions"),
+                            invalid_reference=entry.paragraph,
+                            available_identifiers=tuple(question.passage.paragraphs),
+                        ))
+                    contributions.append(entry.model_copy(update={
+                        "paragraph": question.passage.paragraphs[entry.paragraph]["id"],
+                    }))
+                result["synthesis"] = item.synthesis.model_copy(
+                    update={"contributions": contributions},
+                )
             if isinstance(item, UnsolvedQuestion):
                 reason = "unanswerable" if item.reason == "insufficient_evidence" else item.reason
                 result[reason] = True
@@ -1039,6 +1068,9 @@ def assemble_review(
                     validate_evidence(
                         Evidence.model_validate(evidence), answer, unit, passages[unit.passage_id],
                         index=question.passage.sentences if assembly.preparation else None,
+                        require_synthesis_span=(
+                            item.synthesis is None or item.synthesis.requires_combination
+                        ),
                     )
                 except ReadingError as exc:
                     raise DraftFailure(Defect(
