@@ -110,9 +110,7 @@ TRANSIENT_ERRORS = frozenset(
 TRANSIENT_RETRIES = 2
 
 def _safe_word_aim(words: dict) -> int:
-    """Aim below the midpoint so modest model overshoot stays inside the range."""
-    low, high = words["min"], words["max"]
-    return low + round((high - low) * 0.25)
+    return words["target"]
 
 
 def _passage_metrics(passages):
@@ -959,8 +957,14 @@ def _segment_prompt(segment, data):
             f"\n{action} only the listed paragraph refs in the supplied {plan['genre']}. "
             f"The passage has {repair['original_words']} words. Aim for "
             f"{repair['target_words']} after assembly ({words['min']}–{words['max']} required). "
-            "Follow the advisory changes and development objectives in passage_repair. "
+            f"{action} by at least {repair['minimum_change']} words to enter the range, "
+            f"and aim for a net change of {abs(repair['target_change'])} words. "
+            "For each listed ref, write a complete paragraph of about target_words prose "
+            "words. Count each replacement before returning. All unlisted paragraphs stay "
+            "in place and their total is included in unchanged_words. Use the prior attempt's "
+            "measured result if supplied. Follow each paragraph's development objective. "
             "Preserve the topic, chronology, viewpoint, facts, attribution and transitions. "
+            f"Maintain the assigned difficulty and reading opportunities. {plan['complexity']} "
             "For compression, combine redundant explanations and preserve details needed "
             "for the allocated reading operations. For expansion, develop the existing ideas "
             "with concrete context, examples or consequences. Avoid filler and invented claims. "
@@ -973,8 +977,10 @@ def _segment_prompt(segment, data):
         f"\nWrite an English {plan['genre']} about {plan['topic']}. "
         f"The reading purpose is {plan['purpose']}. {plan['complexity']} "
         f"Write {words['min']}–{words['max']} prose words excluding the title. "
-        f"Aim for {advisory['target_words']} words. Follow the advisory "
-        "development plan, adapting its objectives to your specific situation. "
+        f"Aim for {advisory['target_words']} words. Use the per-paragraph advisory_words "
+        "budgets in passage_plan, adapting the objectives to your situation. Before returning, "
+        "estimate each paragraph's count and sum the prose words. Develop the text further "
+        "if the total is below the minimum, or tighten it if it exceeds the maximum. "
         f"The allowed paragraph count is {plan['paragraphs']['min']}–{plan['paragraphs']['max']}. "
         "Develop complete prose, including explanations, examples, qualifications or consequences "
         "that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics "
@@ -1051,28 +1057,41 @@ def _development_plan(plan, count):
 
 
 def _repair_plan(plan, passage, counts):
-    rows = _development_plan(plan, len(passage["paragraphs"]))
+    paragraphs = passage["paragraphs"]
+    rows = _development_plan(plan, len(paragraphs))
     target = rows["target_words"]
     current = counts["passage_words"]
     expand = current < target
     remaining = abs(target - current)
-    ranked = []
-    for row, actual in zip(rows["paragraphs"], counts["paragraph_words"], strict=True):
+    eligible = []
+    for row, paragraph, actual in zip(
+        rows["paragraphs"], paragraphs, counts["paragraph_words"], strict=True
+    ):
         difference = row["advisory_words"] - actual
         capacity = max(0, difference if expand else -difference)
-        ranked.append((capacity, row, actual))
+        if capacity:
+            eligible.append((capacity, row | {"ref": paragraph["ref"]}, actual))
+    capacity_left = sum(capacity for capacity, _, _ in eligible)
     selected = []
-    for capacity, row, actual in sorted(ranked, key=lambda entry: -entry[0]):
-        amount = min(remaining, capacity)
+    for capacity, row, actual in sorted(eligible, key=lambda entry: -entry[0]):
+        amount = round(remaining * capacity / capacity_left)
+        capacity_left -= capacity
         if not amount:
-            break
+            continue
+        change = amount if expand else -amount
         selected.append(
-            {**row, "original_words": actual, "change": amount if expand else -amount}
+            {
+                "ref": row["ref"], "objective": row["objective"],
+                "original_words": actual, "change": change, "target_words": actual + change,
+            }
         )
         remaining -= amount
     return {
         "original_words": current,
         "target_words": target,
+        "target_change": target - current,
+        "minimum_change": max(plan["words"]["min"] - current, current - plan["words"]["max"], 0),
+        "unchanged_words": current - sum(row["original_words"] for row in selected),
         "reading_opportunities": rows["reading_opportunities"],
         "paragraphs": sorted(selected, key=lambda row: row["ref"]),
     }
@@ -1263,6 +1282,91 @@ def _emit_passage_verdicts(verdicts):
         )
 
 
+def _repair_passage(ask, room, record_failure, details, settings, plan, passage):
+    words = plan["words"]
+
+    def deficit(count):
+        return max(words["min"] - count, count - words["max"], 0)
+
+    best_passage = passage
+    best_counts = None
+    last_attempt = None
+    stalls = 0
+    repair_error = None
+    for repair in range(settings.reading_length_repairs + 1):
+        try:
+            if repair_error is not None:
+                raise repair_error
+            _check_segment_slots(passage, {**details, "segment": "passage"})
+        except DraftFailure as exc:
+            error = exc
+        else:
+            frozen = passage.model_dump()["passages"]
+            counts = _passage_metrics(frozen)
+            current = counts["passage_words"]
+            gap = deficit(current)
+            valid = passage_length_ok(current, words["min"], words["max"])
+            llm_log.event(
+                "passage_draft_verdict", failed=not valid, passage_slot=plan["slot"],
+                outcome="accepted" if valid else "rejected", stage="passage_length_check",
+                reason=None if valid else "passage_length", passage_words=current,
+                word_range={"min": words["min"], "max": words["max"]},
+            )
+            attempt_log.record(
+                "passage", "passage-validation", status="passed" if valid else "failed",
+                data={**counts, "paragraph_count": len(frozen[0]["paragraphs"]),
+                      "requirements": {"words": words, "paragraphs": plan["paragraphs"]}},
+                section="Passage generation",
+            )
+            if valid:
+                return passage
+            progress = best_counts is None or gap < deficit(best_counts["passage_words"])
+            if progress:
+                best_passage, best_counts = passage, counts
+                stalls = 0
+            else:
+                stalls += 1
+            if repair:
+                last_attempt = {
+                    **counts, "distance_to_range": gap, "improved": progress,
+                }
+            error = DraftFailure(Defect(
+                "passage_length_check",
+                "passage_length" if progress else "passage_repair_no_progress",
+                plan["slot"], path=("passages", 0, "paragraphs"),
+                expected=f"{words['min']}–{words['max']} prose words; aim for {words['target']}",
+                observed=last_attempt or str(current),
+            ))
+        if (
+            best_counts is None or repair == settings.reading_length_repairs or stalls >= 2
+            or not room(GENERATION_OPERATIONS)
+        ):
+            raise error
+        record_failure(error, terminal=False)
+        frozen = best_passage.model_dump()["passages"]
+        audit = _repair_plan(plan, frozen[0], best_counts)
+        if last_attempt is not None:
+            audit["last_attempt"] = last_attempt
+        try:
+            passage = ask(
+                scoped.ParagraphRepair, "generate",
+                {**details, "segment": "length_repair",
+                 "_http_reserve": GENERATION_OPERATIONS - 1, "previous_passages": frozen,
+                 "passage_repair": audit,
+                 "defects": [defect.record() for defect in error.defects]},
+            )
+            repair_error = None
+        except DraftFailure as exc:
+            if (
+                str(exc) not in {"schema_validation"} | reliability.OPERATION_RETRIES
+                or repair + 1 == settings.reading_length_repairs
+            ):
+                raise
+            repair_error = exc
+            last_attempt = {"failure": str(exc)}
+    raise AssertionError("Passage repair exhausted without a verdict")
+
+
 def _author_module(ask, room, record_failure, details, settings):
     def request(schema, segment, data, attempts, reserve):
         data = {**data, "segment": segment, "_http_reserve": reserve}
@@ -1287,7 +1391,6 @@ def _author_module(ask, room, record_failure, details, settings):
                 raise
 
     plan = details["slots"][0]
-    words = plan["words"]
     bounds = plan["paragraphs"]
     count = (bounds["min"] + bounds["max"]) // 2
     passage_plan = {**plan, "operations": details.get("_reading_operations", {})}
@@ -1298,81 +1401,8 @@ def _author_module(ask, room, record_failure, details, settings):
         settings.reading_passage_attempts,
         GENERATION_OPERATIONS - 1,
     )
-    error = None
-    for repair in range(settings.reading_length_repairs + 1):
-        frozen = passage.model_dump()["passages"]
-        counts = _passage_metrics(frozen)
-        if error is None:
-            valid = passage_length_ok(
-                counts["passage_words"], words["min"], words["max"]
-            )
-            llm_log.event(
-                "passage_draft_verdict",
-                failed=not valid,
-                passage_slot=plan["slot"],
-                outcome="accepted" if valid else "rejected",
-                stage="passage_length_check",
-                reason=None if valid else "passage_length",
-                passage_words=counts["passage_words"],
-                word_range={"min": words["min"], "max": words["max"]},
-            )
-            paragraphs = len(frozen[0]["paragraphs"])
-            paragraphs_valid = bounds["min"] <= paragraphs <= bounds["max"]
-            attempt_log.record(
-                "passage", "passage-validation", status="passed" if valid and paragraphs_valid
-                else "failed", data={**counts, "paragraph_count": paragraphs, "requirements": {
-                    "words": words, "paragraphs": bounds,
-                }}, section="Passage generation",
-            )
-            if not paragraphs_valid:
-                raise DraftFailure(Defect(
-                    "passage_length_check", "paragraph_count", plan["slot"],
-                    path=("passages", 0, "paragraphs"),
-                    expected=f"{bounds['min']}–{bounds['max']} paragraphs",
-                    observed=str(paragraphs),
-                ))
-            if valid:
-                break
-            error = DraftFailure(Defect(
-                "passage_length_check", "passage_length", plan["slot"],
-                path=("passages", 0, "paragraphs"),
-                expected=f"{words['min']}–{words['max']} prose words; aim for {words['target']}",
-                observed=str(counts["passage_words"]),
-            ))
-        if repair == settings.reading_length_repairs or not room(GENERATION_OPERATIONS):
-            raise error
-        record_failure(error, terminal=False)
-        audit = _repair_plan(passage_plan, frozen[0], counts)
-        try:
-            passage = ask(
-                scoped.ParagraphRepair,
-                "generate",
-                {
-                    **details,
-                    "segment": "length_repair",
-                    "_http_reserve": GENERATION_OPERATIONS - 1,
-                    "previous_passages": frozen,
-                    "passage_repair": audit,
-                    "defects": [defect.record() for defect in error.defects],
-                },
-            )
-        except DraftFailure as exc:
-            if str(exc) not in {"schema_validation"} | reliability.OPERATION_RETRIES:
-                raise
-            error = exc
-        else:
-            repaired_count = _passage_metrics(passage.model_dump()["passages"])["passage_words"]
-            previous_count = counts["passage_words"]
-            def distance(value):
-                return max(words["min"] - value, value - words["max"], 0)
-
-            if distance(repaired_count) >= distance(previous_count):
-                raise DraftFailure(Defect(
-                    "passage_length_check", "passage_repair_no_progress", plan["slot"],
-                    expected=f"Move the prose count into {words['min']}–{words['max']} words.",
-                    observed=f"{previous_count} → {repaired_count} words",
-                ))
-            error = None
+    passage = _repair_passage(ask, room, record_failure, details, settings, passage_plan, passage)
+    frozen = passage.model_dump()["passages"]
     attempt_log.record(
         "passage", "passage-frozen", status="passed", data=frozen, section="Passage generation",
     )
