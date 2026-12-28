@@ -1,0 +1,4071 @@
+{
+  "campaign_id": "free-provider-live-20261228-corrected",
+  "started_at": "2026-12-28T09:13:15.539349+00:00",
+  "started_at_local": "2026-12-28T12:43:15.539359+03:30",
+  "timezone": [
+    "+0330",
+    "+0330"
+  ],
+  "max_posts": 60,
+  "tested_commit": "9c58fc8a40537bf0029890920a16debddbb23450",
+  "branch": "reading-skill-revise",
+  "requests": [
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "eca9429e-24c7-4794-a9f7-1f4718eb72be",
+      "request_number": 1,
+      "timestamp_utc": "2026-12-28T09:13:18.940573+00:00",
+      "timestamp_local": "2026-12-28T12:43:18.940580+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.8-flash",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.8-flash-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": null,
+      "latency_ms": 121235,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "error:timeout",
+      "error_code": "timeout",
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "69f92302-734f-4b56-8df4-97c57cf59df4",
+      "request_number": 2,
+      "timestamp_utc": "2026-12-28T09:16:04.146180+00:00",
+      "timestamp_local": "2026-12-28T12:46:04.146190+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "minimal",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 5673,
+      "finish_reason": "stop",
+      "actual_model": "gemini-3.5-flash-lite",
+      "input_tokens": 5047,
+      "output_tokens": 1752,
+      "reasoning_tokens": null,
+      "total_tokens": 6799,
+      "reported_cost": null,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "a81353ec-eb2a-400b-9cdb-9c8e19c4a73c",
+      "request_number": 3,
+      "timestamp_utc": "2026-12-28T09:16:27.116010+00:00",
+      "timestamp_local": "2026-12-28T12:46:27.116019+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.8-flash",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.8-flash-minimal-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "minimal",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 400,
+      "latency_ms": 1622,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_400",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "49bc446e-9292-4675-bf06-dc5ef94d3ecb",
+      "request_number": 4,
+      "timestamp_utc": "2026-12-28T09:16:56.808214+00:00",
+      "timestamp_local": "2026-12-28T12:46:56.808223+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 6003,
+      "finish_reason": "stop",
+      "actual_model": "gemini-3.5-flash-lite",
+      "input_tokens": 5047,
+      "output_tokens": 1735,
+      "reasoning_tokens": null,
+      "total_tokens": 6782,
+      "reported_cost": null,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "04d04f80-02f0-4ad3-98e2-a3c2206b7adb",
+      "request_number": 5,
+      "timestamp_utc": "2026-12-28T09:18:07.755765+00:00",
+      "timestamp_local": "2026-12-28T12:48:07.755774+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "z-ai/glm-5.3:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-glm53-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": true,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 1859,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "f6a353cc-aa72-439d-ae21-f84eeacc951c",
+      "request_number": 6,
+      "timestamp_utc": "2026-12-28T09:18:28.585909+00:00",
+      "timestamp_local": "2026-12-28T12:48:28.585918+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.6-flash",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 109239,
+      "finish_reason": "stop",
+      "actual_model": "gemini-3.6-flash",
+      "input_tokens": 5047,
+      "output_tokens": 1697,
+      "reasoning_tokens": null,
+      "total_tokens": 6744,
+      "reported_cost": null,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "f8e9e9da-33ce-464d-915d-9c035a165442",
+      "request_number": 7,
+      "timestamp_utc": "2026-12-28T09:20:36.300069+00:00",
+      "timestamp_local": "2026-12-28T12:50:36.300077+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-medium-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 5338,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "617b4e77-7817-4ed0-892d-93dcb696e6e7",
+      "request_number": 8,
+      "timestamp_utc": "2026-12-28T09:21:09.710759+00:00",
+      "timestamp_local": "2026-12-28T12:51:09.710765+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.6-flash",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.6-flash-low-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1660,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "a05e2509-d217-4e19-a650-e281d1b97b32",
+      "request_number": 9,
+      "timestamp_utc": "2026-12-28T09:21:16.905215+00:00",
+      "timestamp_local": "2026-12-28T12:51:16.905229+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.6-flash",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.6-flash-low-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1169,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "53c713af-c5ad-40df-9d45-07ad7a209ba8",
+      "request_number": 10,
+      "timestamp_utc": "2026-12-28T09:21:56.598085+00:00",
+      "timestamp_local": "2026-12-28T12:51:56.598094+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "prime-intellect/intellect-4:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-intellect4-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 4398,
+      "finish_reason": "length",
+      "actual_model": "prime-intellect/intellect-4:free",
+      "input_tokens": 5060,
+      "output_tokens": 5000,
+      "reasoning_tokens": 5000,
+      "total_tokens": 10060,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "PrimeIntellect"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "d6ae4ef5-b6de-43cf-863e-4fae279dc337",
+      "request_number": 11,
+      "timestamp_utc": "2026-12-28T09:22:46.337255+00:00",
+      "timestamp_local": "2026-12-28T12:52:46.337268+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.6-flash",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-2-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 14952,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "682eddb8-44a6-4add-880d-9e6a97362b3e",
+      "request_number": 12,
+      "timestamp_utc": "2026-12-28T09:23:31.973292+00:00",
+      "timestamp_local": "2026-12-28T12:53:31.973302+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "z-ai/glm-5.3:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-kilo-glm53-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": true,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 404,
+      "latency_ms": 1549,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_404",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "e61171f7-5b84-4438-a2b7-db2778c62414",
+      "request_number": 13,
+      "timestamp_utc": "2026-12-28T09:24:06.722333+00:00",
+      "timestamp_local": "2026-12-28T12:54:06.722342+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "particle-ai/particle-1:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-particle1-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 4427,
+      "finish_reason": "stop",
+      "actual_model": "particle-ai/particle-1:free",
+      "input_tokens": 5124,
+      "output_tokens": 4630,
+      "reasoning_tokens": 3333,
+      "total_tokens": 9754,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Particle AI"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "b272a9c3-f313-4547-937e-ec9a06a7a130",
+      "request_number": 14,
+      "timestamp_utc": "2026-12-28T09:26:07.876561+00:00",
+      "timestamp_local": "2026-12-28T12:56:07.876569+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "google/gemma-4-31b-it:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-gemma4-31b-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 404,
+      "latency_ms": 1540,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_404",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "5d183950-791e-40fd-8b7f-36932542b53b",
+      "request_number": 15,
+      "timestamp_utc": "2026-12-28T09:26:11.630385+00:00",
+      "timestamp_local": "2026-12-28T12:56:11.630419+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "google/gemma-4-31b-it:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-gemma4-31b-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "prompt_json",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 1107,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "56ad44ab-9ccc-48bb-8767-10b0e3b29e06",
+      "request_number": 16,
+      "timestamp_utc": "2026-12-28T09:26:35.701400+00:00",
+      "timestamp_local": "2026-12-28T12:56:35.701409+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.6-flash",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-3-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1939,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "7d4b00fd-f5b8-454e-85d4-2faa989d6933",
+      "request_number": 17,
+      "timestamp_utc": "2026-12-28T09:26:54.327714+00:00",
+      "timestamp_local": "2026-12-28T12:56:54.327722+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "z-ai/glm-5.3:free",
+      "role": "reviewer_benchmark",
+      "label": "probe-openrouter-glm53-2-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": true,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 1852,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "b7f0870a-496b-47cc-8da1-75f7e812f303",
+      "request_number": 18,
+      "timestamp_utc": "2026-12-28T09:28:54.436457+00:00",
+      "timestamp_local": "2026-12-28T12:58:54.436462+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1995,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "8eaf5f19-dc0b-41b0-b8e3-85347d233dd8",
+      "request_number": 19,
+      "timestamp_utc": "2026-12-28T09:29:01.966582+00:00",
+      "timestamp_local": "2026-12-28T12:59:01.966601+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 4598,
+      "finish_reason": "stop",
+      "actual_model": "gemini-3.5-flash-lite",
+      "input_tokens": 1003,
+      "output_tokens": 491,
+      "reasoning_tokens": null,
+      "total_tokens": 1494,
+      "reported_cost": null,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "5a0a7129-bd41-4475-bd08-128f46d868ca",
+      "request_number": 20,
+      "timestamp_utc": "2026-12-28T09:29:12.100172+00:00",
+      "timestamp_local": "2026-12-28T12:59:12.100265+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1655,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "8d8b9687-6123-41e9-ad40-1b465c29696c",
+      "request_number": 21,
+      "timestamp_utc": "2026-12-28T09:29:50.828794+00:00",
+      "timestamp_local": "2026-12-28T12:59:50.828798+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "particle-ai/particle-1:free",
+      "role": "lifecycle:B2",
+      "label": "b2-openrouter-particle1-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 1334,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": "rate_limit"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "1175c309-2b94-4fa0-a1e8-e701211b416a",
+      "request_number": 22,
+      "timestamp_utc": "2026-12-28T09:29:54.519180+00:00",
+      "timestamp_local": "2026-12-28T12:59:54.519185+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "particle-ai/particle-1:free",
+      "role": "lifecycle:B2",
+      "label": "b2-openrouter-particle1-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 834,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": "rate_limit"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "996b40a1-9564-480c-b457-dce7c5d58bce",
+      "request_number": 23,
+      "timestamp_utc": "2026-12-28T09:31:26.681569+00:00",
+      "timestamp_local": "2026-12-28T13:01:26.681574+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "particle-ai/particle-1:free",
+      "role": "lifecycle:B2",
+      "label": "b2-openrouter-particle1-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 1217,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": "rate_limit"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "8759e5f1-240e-45f2-b38e-1309557be89a",
+      "request_number": 24,
+      "timestamp_utc": "2026-12-28T09:31:30.192005+00:00",
+      "timestamp_local": "2026-12-28T13:01:30.192012+03:30",
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "requested_model": "particle-ai/particle-1:free",
+      "role": "lifecycle:B2",
+      "label": "b2-openrouter-particle1-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 429,
+      "latency_ms": 857,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_429",
+      "error_code": null,
+      "outcome": "rate_limit"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "26b7a936-7607-4567-8525-ed463f08d25f",
+      "request_number": 25,
+      "timestamp_utc": "2026-12-28T09:32:16.853844+00:00",
+      "timestamp_local": "2026-12-28T13:02:16.853850+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1972,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1042,
+      "output_tokens": 613,
+      "reasoning_tokens": 0,
+      "total_tokens": 1655,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "7f4bd8fd-5352-4744-b390-f6a7629a09ff",
+      "request_number": 26,
+      "timestamp_utc": "2026-12-28T09:32:31.113199+00:00",
+      "timestamp_local": "2026-12-28T13:02:31.113213+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1681,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1548,
+      "output_tokens": 945,
+      "reasoning_tokens": 0,
+      "total_tokens": 2493,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "38bf9f2c-9557-4703-a22e-dd14f6806bcf",
+      "request_number": 27,
+      "timestamp_utc": "2026-12-28T09:32:51.734545+00:00",
+      "timestamp_local": "2026-12-28T13:02:51.734559+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2335,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1917,
+      "output_tokens": 828,
+      "reasoning_tokens": 0,
+      "total_tokens": 2745,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "d0c4c658-beae-42c0-b392-9b00d3c1728f",
+      "request_number": 28,
+      "timestamp_utc": "2026-12-28T09:33:09.460523+00:00",
+      "timestamp_local": "2026-12-28T13:03:09.460537+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2504,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "error:timeout",
+      "error_code": "timeout",
+      "outcome": "timeout",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "bf98b132-88cb-417c-b7dd-8b8b95feac45",
+      "request_number": 29,
+      "timestamp_utc": "2026-12-28T09:34:25.559141+00:00",
+      "timestamp_local": "2026-12-28T13:04:25.559148+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": null,
+      "latency_ms": 5028,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "error:timeout",
+      "error_code": "timeout",
+      "outcome": "timeout",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "4b618032-8147-40a1-bef8-0a3924029fe2",
+      "request_number": 30,
+      "timestamp_utc": "2026-12-28T09:35:59.541388+00:00",
+      "timestamp_local": "2026-12-28T13:05:59.541397+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-low-2-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 4611,
+      "finish_reason": "stop",
+      "actual_model": "gemini-3.5-flash-lite",
+      "input_tokens": 5047,
+      "output_tokens": 1563,
+      "reasoning_tokens": null,
+      "total_tokens": 6610,
+      "reported_cost": null,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "5a57b45d-e34b-46d6-9348-7459c4a61fa5",
+      "request_number": 31,
+      "timestamp_utc": "2026-12-28T09:37:30.465725+00:00",
+      "timestamp_local": "2026-12-28T13:07:30.465733+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.5-flash-lite-low-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 3286,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "50c749fe-33de-479d-a88b-16028697c8c0",
+      "request_number": 32,
+      "timestamp_utc": "2026-12-28T09:37:39.284322+00:00",
+      "timestamp_local": "2026-12-28T13:07:39.284341+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:B2",
+      "label": "b2-gemini-3.5-flash-lite-low-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 2664,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "f5fb6916-a72a-488e-bc38-3c96fb0091fe",
+      "request_number": 33,
+      "timestamp_utc": "2026-12-28T09:38:03.548818+00:00",
+      "timestamp_local": "2026-12-28T13:08:03.548823+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2944,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1040,
+      "output_tokens": 741,
+      "reasoning_tokens": 0,
+      "total_tokens": 1781,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "c215479e-d4ae-438b-8cc1-1ac6d19ce2b2",
+      "request_number": 34,
+      "timestamp_utc": "2026-12-28T09:38:25.709144+00:00",
+      "timestamp_local": "2026-12-28T13:08:25.709163+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1478,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1676,
+      "output_tokens": 807,
+      "reasoning_tokens": 0,
+      "total_tokens": 2483,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "67c90f2b-5e35-4432-877d-5d52423f578b",
+      "request_number": 35,
+      "timestamp_utc": "2026-12-28T09:38:48.049712+00:00",
+      "timestamp_local": "2026-12-28T13:08:48.049731+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1598,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 3746,
+      "output_tokens": 1009,
+      "reasoning_tokens": 0,
+      "total_tokens": 4755,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "df4e755c-448b-498f-9213-6b6f629adc47",
+      "request_number": 36,
+      "timestamp_utc": "2026-12-28T09:39:11.361208+00:00",
+      "timestamp_local": "2026-12-28T13:09:11.361219+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1650,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 3866,
+      "output_tokens": 1089,
+      "reasoning_tokens": 0,
+      "total_tokens": 4955,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "8dc2e4c6-9579-46ae-b426-3f40f0f44bc3",
+      "request_number": 37,
+      "timestamp_utc": "2026-12-28T09:39:29.406469+00:00",
+      "timestamp_local": "2026-12-28T13:09:29.406487+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1487,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1211,
+      "output_tokens": 584,
+      "reasoning_tokens": 0,
+      "total_tokens": 1795,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "65726ead-9e91-4513-94f4-4427f57f68f0",
+      "request_number": 38,
+      "timestamp_utc": "2026-12-28T09:39:46.882304+00:00",
+      "timestamp_local": "2026-12-28T13:09:46.882320+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:B2",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1772,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1520,
+      "output_tokens": 618,
+      "reasoning_tokens": 0,
+      "total_tokens": 2138,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "422c7322-fd86-4f4a-ac55-be0fa34b736d",
+      "request_number": 39,
+      "timestamp_utc": "2026-12-28T09:40:08.113286+00:00",
+      "timestamp_local": "2026-12-28T13:10:08.113291+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2315,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1033,
+      "output_tokens": 742,
+      "reasoning_tokens": 0,
+      "total_tokens": 1775,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "e8abacf0-126f-4c2a-bc4b-3eb8b896ce12",
+      "request_number": 40,
+      "timestamp_utc": "2026-12-28T09:40:30.558365+00:00",
+      "timestamp_local": "2026-12-28T13:10:30.558384+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1354,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1672,
+      "output_tokens": 843,
+      "reasoning_tokens": 0,
+      "total_tokens": 2515,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "4665a737-331e-4740-9755-ee471a524122",
+      "request_number": 41,
+      "timestamp_utc": "2026-12-28T09:40:47.522684+00:00",
+      "timestamp_local": "2026-12-28T13:10:47.522701+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2159,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 3995,
+      "output_tokens": 1436,
+      "reasoning_tokens": 0,
+      "total_tokens": 5431,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "431ef180-e1b7-4c8a-a81c-c89aec84c4e2",
+      "request_number": 42,
+      "timestamp_utc": "2026-12-28T09:41:15.661327+00:00",
+      "timestamp_local": "2026-12-28T13:11:15.661342+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1326,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1173,
+      "output_tokens": 564,
+      "reasoning_tokens": 0,
+      "total_tokens": 1737,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "57b38779-1458-4f8b-bd9b-c8537f82099c",
+      "request_number": 43,
+      "timestamp_utc": "2026-12-28T09:41:30.208692+00:00",
+      "timestamp_local": "2026-12-28T13:11:30.208712+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": null,
+      "latency_ms": 5380,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "error:timeout",
+      "error_code": "timeout",
+      "outcome": "timeout",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "f2f2c1e3-82f6-4ddb-8519-246283f501c6",
+      "request_number": 44,
+      "timestamp_utc": "2026-12-28T09:41:56.575056+00:00",
+      "timestamp_local": "2026-12-28T13:11:56.575061+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-r2-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1933,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1043,
+      "output_tokens": 908,
+      "reasoning_tokens": 0,
+      "total_tokens": 1951,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "9ff843e6-36b9-4fc5-aac9-2b1a16e8d2cc",
+      "request_number": 45,
+      "timestamp_utc": "2026-12-28T09:42:31.591292+00:00",
+      "timestamp_local": "2026-12-28T13:12:31.591318+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-r2-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1752,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 3961,
+      "output_tokens": 1156,
+      "reasoning_tokens": 0,
+      "total_tokens": 5117,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "7f2a054b-fdda-4002-9908-a4e2b6249451",
+      "request_number": 46,
+      "timestamp_utc": "2026-12-28T09:43:04.629574+00:00",
+      "timestamp_local": "2026-12-28T13:13:04.629591+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-r2-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": null,
+      "latency_ms": 5270,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "error:timeout",
+      "error_code": "timeout",
+      "outcome": "timeout",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "b8361340-dc5b-4389-b42b-3fe46480f5e1",
+      "request_number": 47,
+      "timestamp_utc": "2026-12-28T09:43:36.675294+00:00",
+      "timestamp_local": "2026-12-28T13:13:36.675301+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:C1",
+      "label": "c1-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 4443,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "e8348105-d871-4b43-9ca9-d0dbf01fbd51",
+      "request_number": 48,
+      "timestamp_utc": "2026-12-28T09:43:46.652999+00:00",
+      "timestamp_local": "2026-12-28T13:13:46.653014+03:30",
+      "provider": "gemini",
+      "adapter": "custom",
+      "requested_model": "gemini-3.5-flash-lite",
+      "role": "lifecycle:C1",
+      "label": "c1-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "strict_json_schema",
+      "thinking": null,
+      "reasoning_effort": "low",
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 503,
+      "latency_ms": 1837,
+      "finish_reason": null,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "total_tokens": null,
+      "reported_cost": null,
+      "response_classification": "http_503",
+      "error_code": null,
+      "outcome": "provider_error"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "897e43a0-89d6-498a-a29d-b12eac888038",
+      "request_number": 49,
+      "timestamp_utc": "2026-12-28T09:44:02.445439+00:00",
+      "timestamp_local": "2026-12-28T13:14:02.445446+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 14749,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1246,
+      "output_tokens": 675,
+      "reasoning_tokens": 0,
+      "total_tokens": 1921,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "6a4fa25b-33fe-4939-b793-989196d26960",
+      "request_number": 50,
+      "timestamp_utc": "2026-12-28T09:44:19.428283+00:00",
+      "timestamp_local": "2026-12-28T13:14:19.428303+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 10105,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1390,
+      "output_tokens": 409,
+      "reasoning_tokens": 0,
+      "total_tokens": 1799,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "81d06227-3b3b-4471-b40e-cf593b374597",
+      "request_number": 51,
+      "timestamp_utc": "2026-12-28T09:44:31.770150+00:00",
+      "timestamp_local": "2026-12-28T13:14:31.770169+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 15466,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1484,
+      "output_tokens": 714,
+      "reasoning_tokens": 0,
+      "total_tokens": 2198,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "0074552d-3f0c-413a-983c-c1c32483dfaf",
+      "request_number": 52,
+      "timestamp_utc": "2026-12-28T09:44:49.471292+00:00",
+      "timestamp_local": "2026-12-28T13:14:49.471320+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "length_repair",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 12803,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1818,
+      "output_tokens": 821,
+      "reasoning_tokens": 0,
+      "total_tokens": 2639,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "06d597b4-cd34-4174-bcd9-627b995722b8",
+      "request_number": 53,
+      "timestamp_utc": "2026-12-28T09:45:04.514824+00:00",
+      "timestamp_local": "2026-12-28T13:15:04.514843+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "question_feasibility",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 6500,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 15732,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 4164,
+      "output_tokens": 999,
+      "reasoning_tokens": 0,
+      "total_tokens": 5163,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "49e04bec-dc54-4caf-a34e-4c188d1e8e0d",
+      "request_number": 54,
+      "timestamp_utc": "2026-12-28T09:45:22.485689+00:00",
+      "timestamp_local": "2026-12-28T13:15:22.485702+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "lifecycle:C1",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "operation": "generate",
+      "segment": "passage",
+      "wire_mode": "json_object",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 3000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 27399,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 1386,
+      "output_tokens": 788,
+      "reasoning_tokens": 0,
+      "total_tokens": 2174,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": "returned",
+      "upstream_provider": "Nvidia",
+      "reasoning_control": "disable_requested"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "a5180a22-8529-4fe5-89a8-f73b3450311f",
+      "request_number": 55,
+      "timestamp_utc": "2026-12-28T09:46:37.645972+00:00",
+      "timestamp_local": "2026-12-28T13:16:37.645981+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2453,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5148,
+      "output_tokens": 1363,
+      "reasoning_tokens": 0,
+      "total_tokens": 6511,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "9dd2d62a-4d4d-40b4-8a70-725a3dcf5394",
+      "request_number": 56,
+      "timestamp_utc": "2026-12-28T09:47:13.108967+00:00",
+      "timestamp_local": "2026-12-28T13:17:13.108980+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2112,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5148,
+      "output_tokens": 1531,
+      "reasoning_tokens": 0,
+      "total_tokens": 6679,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "56aae7f6-c49b-4823-9709-22ed98ac6f57",
+      "request_number": 57,
+      "timestamp_utc": "2026-12-28T09:47:56.016127+00:00",
+      "timestamp_local": "2026-12-28T13:17:56.016145+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2721,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5145,
+      "output_tokens": 1421,
+      "reasoning_tokens": 0,
+      "total_tokens": 6566,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "4f7b7ca1-6611-4e51-abf8-913f0b292182",
+      "request_number": 58,
+      "timestamp_utc": "2026-12-28T09:48:28.298027+00:00",
+      "timestamp_local": "2026-12-28T13:18:28.298046+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1904,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5148,
+      "output_tokens": 1278,
+      "reasoning_tokens": 0,
+      "total_tokens": 6426,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "9aa00a58-2aa5-4624-aae7-e026c273016f",
+      "request_number": 59,
+      "timestamp_utc": "2026-12-28T09:48:52.983612+00:00",
+      "timestamp_local": "2026-12-28T13:18:52.983627+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 1961,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5161,
+      "output_tokens": 1296,
+      "reasoning_tokens": 0,
+      "total_tokens": 6457,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    },
+    {
+      "campaign_id": "free-provider-live-20261228-corrected",
+      "request_id": "a4109ca0-cf07-43aa-a1f1-86460e31769b",
+      "request_number": 60,
+      "timestamp_utc": "2026-12-28T09:49:15.642658+00:00",
+      "timestamp_local": "2026-12-28T13:19:15.642677+03:30",
+      "provider": "kilo",
+      "adapter": "kilo",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "role": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "blueprint": "B2",
+      "operation": "review",
+      "segment": null,
+      "wire_mode": "strict_json_schema",
+      "thinking": false,
+      "reasoning_effort": null,
+      "max_completion_tokens": 5000,
+      "response_byte_limit": 2097152,
+      "http_status": 200,
+      "latency_ms": 2224,
+      "finish_reason": "stop",
+      "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+      "input_tokens": 5149,
+      "output_tokens": 1257,
+      "reasoning_tokens": 0,
+      "total_tokens": 6406,
+      "reported_cost": 0,
+      "response_classification": "http_200",
+      "error_code": null,
+      "outcome": null,
+      "upstream_provider": "Nvidia"
+    }
+  ],
+  "phases": [
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.8-flash-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:15:20.215215+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.8-flash-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:16:09.881188+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 1,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "contract": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.5-flash-lite-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.8-flash-minimal-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:16:28.787167+00:00",
+      "stop_reason": "provider_error:configuration",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.8-flash-minimal-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-low-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:17:02.868586+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 1,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "contract": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.5-flash-lite-low-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-openrouter-glm53-20261228",
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:18:09.663427+00:00",
+      "stop_reason": "provider_error:rate_limit",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-openrouter-glm53-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:20:17.882707+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 1,
+        "contract_valid": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "inconclusive": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 1,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 1.0,
+          "numerator": 1,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 1.0,
+          "numerator": 1,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {},
+        "answer_accuracy": {
+          "value": 1.0,
+          "numerator": 10,
+          "denominator": 10
+        },
+        "evidence": {
+          "true_positive": 2,
+          "false_positive": 10,
+          "false_negative": 11,
+          "precision": {
+            "value": 0.16666666666666666,
+            "numerator": 2,
+            "denominator": 12
+          },
+          "recall": {
+            "value": 0.15384615384615385,
+            "numerator": 2,
+            "denominator": 13
+          },
+          "f1": {
+            "value": 0.16,
+            "numerator": 4,
+            "denominator": 25
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.6-flash-low-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-medium-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:20:41.688879+00:00",
+      "stop_reason": "provider_error:provider_error",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.5-flash-lite-medium-20261228/results.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-gemini-3.6-flash-low-20261228",
+      "blueprint": "B2",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:21:18.615248+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-gemini-3.6-flash-low-20261228/summary.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-openrouter-intellect4-20261228",
+      "provider": "openrouter",
+      "model": "prime-intellect/intellect-4:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:22:26.240948+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-openrouter-intellect4-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-2-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:23:01.339889+00:00",
+      "stop_reason": "provider_error:provider_error",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.6-flash-low-2-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-kilo-glm53-20261228",
+      "provider": "kilo",
+      "model": "z-ai/glm-5.3:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:23:33.574625+00:00",
+      "stop_reason": "provider_error:configuration",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-kilo-glm53-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-openrouter-particle1-20261228",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:25:43.355654+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 1,
+        "contract_valid": 1,
+        "correct": 0,
+        "incorrect": 1,
+        "inconclusive": 0,
+        "true_positive": 0,
+        "false_positive": 1,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "decisive_coverage": {
+          "value": 1.0,
+          "numerator": 1,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": 1.0,
+          "numerator": 1,
+          "denominator": 1
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "model": 1
+        },
+        "answer_accuracy": {
+          "value": 1.0,
+          "numerator": 10,
+          "denominator": 10
+        },
+        "evidence": {
+          "true_positive": 6,
+          "false_positive": 15,
+          "false_negative": 7,
+          "precision": {
+            "value": 0.2857142857142857,
+            "numerator": 6,
+            "denominator": 21
+          },
+          "recall": {
+            "value": 0.46153846153846156,
+            "numerator": 6,
+            "denominator": 13
+          },
+          "f1": {
+            "value": 0.35294117647058826,
+            "numerator": 12,
+            "denominator": 34
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 2,
+          "false_negative": 0,
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-openrouter-particle1-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-openrouter-gemma4-31b-20261228",
+      "provider": "openrouter",
+      "model": "google/gemma-4-31b-it:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:26:12.787459+00:00",
+      "stop_reason": "provider_error:rate_limit",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-openrouter-gemma4-31b-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.6-flash-low-3-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:26:37.693955+00:00",
+      "stop_reason": "provider_error:provider_error",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.6-flash-low-3-20261228/results.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-openrouter-glm53-2-20261228",
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:26:56.230364+00:00",
+      "stop_reason": "provider_error:rate_limit",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-openrouter-glm53-2-20261228/results.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "B2",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 3,
+      "completed_at": "2026-12-28T09:29:14.312789+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-gemini-3.5-flash-lite-low-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-openrouter-particle1-20261228",
+      "blueprint": "B2",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:29:55.863318+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-openrouter-particle1-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-openrouter-particle1-r2-20261228",
+      "blueprint": "B2",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:31:31.587475+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-openrouter-particle1-r2-20261228/summary.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-kilo-ultra550-20261228",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 0,
+      "completed_at": "2026-12-28T09:31:51.639834+00:00",
+      "stop_reason": "provider_error:unsupported_parameters",
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 0,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "provider": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-kilo-ultra550-20261228/results.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-kilo-supervl-20261228",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 5,
+      "completed_at": "2026-12-28T09:34:36.189459+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-kilo-supervl-20261228/summary.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "probe-gemini-3.5-flash-lite-low-2-20261228",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "completed_at": "2026-12-28T09:36:04.214017+00:00",
+      "stop_reason": null,
+      "aggregate": {
+        "total": 1,
+        "total_cases": 1,
+        "review_requested": 1,
+        "structural_decisions": 0,
+        "schema_valid": 1,
+        "contract_valid": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "inconclusive": 1,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 0,
+        "false_negative": 0,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "f1": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "decisive_coverage": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "clean_case_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "defective_case_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_negative_rate": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "errors": {
+          "contract": 1
+        },
+        "answer_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "evidence": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/probe-gemini-3.5-flash-lite-low-2-20261228/results.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-gemini-3.5-flash-lite-low-r2-20261228",
+      "blueprint": "B2",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:37:42.466613+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-gemini-3.5-flash-lite-low-r2-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "b2-kilo-supervl-r2-20261228",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 6,
+      "completed_at": "2026-12-28T09:39:58.060453+00:00",
+      "outcome": "blocking_structural_defect",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/b2-kilo-supervl-r2-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "c1-kilo-supervl-20261228",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 5,
+      "completed_at": "2026-12-28T09:41:36.174939+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/c1-kilo-supervl-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "c1-kilo-supervl-r2-20261228",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 3,
+      "completed_at": "2026-12-28T09:43:10.443963+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/c1-kilo-supervl-r2-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "c1-gemini-3.5-flash-lite-low-20261228",
+      "blueprint": "C1",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "output_mode": "strict_json_schema",
+      "posts_used": 2,
+      "completed_at": "2026-12-28T09:43:49.013505+00:00",
+      "outcome": "provider_failure",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/c1-gemini-3.5-flash-lite-low-20261228/summary.json"
+    },
+    {
+      "kind": "lifecycle",
+      "label": "c1-kilo-supervl-json-20261228",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "json_object",
+      "posts_used": 6,
+      "completed_at": "2026-12-28T09:45:50.559838+00:00",
+      "outcome": "blocking_structural_defect",
+      "error": null,
+      "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/lifecycles/c1-kilo-supervl-json-20261228/summary.json"
+    },
+    {
+      "kind": "reviewer_benchmark",
+      "label": "review-bench-kilo-supervl-corrected-subset-20261228",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 6,
+      "completed_at": "2026-12-28T09:49:37.177377+00:00",
+      "stop_reason": "global_budget",
+      "aggregate": {
+        "total": 6,
+        "total_cases": 6,
+        "review_requested": 6,
+        "structural_decisions": 0,
+        "schema_valid": 6,
+        "contract_valid": 6,
+        "correct": 3,
+        "incorrect": 3,
+        "inconclusive": 0,
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 2,
+        "false_negative": 3,
+        "precision": {
+          "value": 1.0,
+          "numerator": 1,
+          "denominator": 1
+        },
+        "recall": {
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4
+        },
+        "f1": {
+          "value": 0.4,
+          "numerator": 2,
+          "denominator": 5
+        },
+        "decisive_coverage": {
+          "value": 1.0,
+          "numerator": 6,
+          "denominator": 6
+        },
+        "clean_case_acceptance": {
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2
+        },
+        "defective_case_rejection": {
+          "value": 0.25,
+          "numerator": 1,
+          "denominator": 4
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2
+        },
+        "false_negative_rate": {
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4
+        },
+        "errors": {
+          "model": 3
+        },
+        "answer_accuracy": {
+          "value": 0.9666666666666667,
+          "numerator": 58,
+          "denominator": 60
+        },
+        "evidence": {
+          "true_positive": 14,
+          "false_positive": 75,
+          "false_negative": 60,
+          "precision": {
+            "value": 0.15730337078651685,
+            "numerator": 14,
+            "denominator": 89
+          },
+          "recall": {
+            "value": 0.1891891891891892,
+            "numerator": 14,
+            "denominator": 74
+          },
+          "f1": {
+            "value": 0.17177914110429449,
+            "numerator": 28,
+            "denominator": 163
+          }
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 5,
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5
+          }
+        }
+      },
+      "results_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/benchmark/review-bench-kilo-supervl-corrected-subset-20261228/results.json"
+    }
+  ],
+  "used": 60,
+  "remaining": 0
+}

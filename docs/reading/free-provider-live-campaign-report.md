@@ -1,252 +1,288 @@
-# Reading v2.6.0 Free-Provider Live Campaign Report (2026-12-28)
+# Reading v2.6.0 Free-Provider Live Campaign Report (2026-12-28, corrected v2.6.0)
 
 ## 1. Executive Summary
 
-This campaign executed live, zero-cost inference against free routes only, using the unmodified Reading v2.6.0 production pipeline. It used **41 of the 60 allowed inference POSTs** (19 unused). Every POST was logged before dispatch in a persistent ledger; no POST was sent after choosing to stop. Reported provider cost was **USD 0** and reasoning tokens were **0**.
+This campaign executed live, zero-cost inference only, using the unmodified Reading v2.6.0 production pipeline at target commit `9c58fc8a40537bf0029890920a16debddbb23450` on branch `reading-skill-revise`. It used **60 of 60 allowed inference POSTs**; the global budget was exhausted during the reviewer benchmark subset. Every POST was persisted in the campaign ledger before dispatch. No paid route, paid fallback, credit purchase, GapGPT request, or legacy Reading path was used. Provider-reported cost was **USD 0** on all responses that returned cost metadata.
 
-Live results:
+The corrected-pipeline campaign completed one B2 lifecycle and one C1 lifecycle, but **neither generated an approved assessment**:
 
-- **OpenRouter** `nvidia/nemotron-3.5-super-vl:free`: one attempted reviewer POST returned **HTTP 429**, free-models-per-day limit with `X-RateLimit-Remaining: 0` and reset `2026-12-28T00:00:00Z`. No further OpenRouter POST was dispatched.
-- **Kilo** `nvidia/nemotron-3.5-super-vl:free`: 39/39 HTTP 200 (one response body was invalid JSON), zero reported cost. The full reviewer benchmark was schema-valid in **11/11** model responses but contract-valid in **0/11**; all lifecycle attempts terminated as `blocking_structural_defect`.
-- **Kilo** `recursive/flint-v1.1:free`: one probe POST returned **HTTP 400** because reasoning is mandatory and cannot be disabled; no retry or fallback was sent.
-- **B2 lifecycles:** strict-schema attempt 6 POSTs (`duplicate_span`, `q-a-8`); JSON-object attempt 9 POSTs (`duplicate_span` across `q-a-3`–`q-a-8`, plus earlier `invalid_json`/schema and length failures).
-- **C1 lifecycles:** strict-schema attempt 5 POSTs (`reference_target`, `q-a-6`); JSON-object attempt 8 POSTs (`passage_length`, final 508 words vs 600–750 required).
-- **Attempt logging:** 7 candidate/retry journals persisted under the private campaign attempt root with local `Asia/Tehran` (`+0330`) timestamps. Reviewer wire, decoded, and normalized responses were preserved in private benchmark artifacts.
-- No application code, prompts, validation rules, reviewer contracts, or architecture were changed. No credentials were exposed or committed. No paid inference or GapGPT route was used.
+- **B2 complete lifecycle** — Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`, 6 POSTs: `blocking_structural_defect`. Final passage was **458 words** against the hard **600–750** word range. The first candidate also failed `schema_validation` on `slots[10].slot` (`string_pattern_mismatch`) and `question_feasibility` on `q-a-4` (`infeasible_question_slot`, `no_defensible_reference`, candidate `ref-a4-they: antecedent_word_limit`).
+- **C1 complete lifecycle** — Kilo `nvidia/nemotron-3.5-super-vl:free`, `json_object`, 6 POSTs: `blocking_structural_defect`. Final passage was **553 words** against the hard **600–750** word range. Earlier candidate rejections included `extra_forbidden` on `passages[0].<field>`, passage lengths 247 and 532, and `schema_validation` on `slots` in `question_feasibility`.
+- **Reviewer benchmark subset** — Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`, 6 live cases: **6/6 schema-valid, 6/6 contract-valid**, 3 correct decisions (`clean`, `wrong_key`, `advisory`) and 3 incorrect acceptances (`ambiguous`, `unanswerable`, `leakage`). The zero-POST structural case `invalid_evidence` was evaluated separately and correctly rejected with `excerpt_not_found`.
+- **Free-route availability was unstable** — Gemini free-tier routes returned repeated HTTP 503 ("high demand") and one timeout; OpenRouter free routes returned repeated HTTP 429 upstream capacity/overload; Kilo Super VL returned mostly HTTP 200 but produced four timeout outcomes and three under-length passage lifecycles.
+- **Attempt logging** — 14 attempt journals were preserved under the private campaign attempt root and verified readable with `scripts/diagnostics.py`. Manifests, sanitized ledger, lifecycle results, reviewer results, and provider checks are committed under `docs/reading/free-provider-live-20261228-corrected/`.
+- No application code, prompts, validation rules, reviewer contracts, or architecture were changed. No credentials were exposed or committed. The previous Dec 28 report was preserved at `docs/reading/free-provider-live-20261228/campaign-report.md`.
 
 ## 2. Objective and Scope
 
 The campaign evaluated:
 
-1. Complete B2 and C1 module lifecycles through the production generation, validation, refinement, review, and approval gates.
-2. The production reviewer benchmark (`reviewer_benchmark`, 12 cases; 11 live cases plus the zero-POST `invalid_evidence` structural case).
-3. Provider compatibility, specifically free-tier eligibility and non-reasoning route behavior under the current production configuration.
-4. Persistent, sanitized evidence: inference ledger, attempt journals, reviewer outputs, rejection reasons, and final statuses.
+1. One complete B2 lifecycle and one complete C1 lifecycle through the production generation, validation, preflight, review, refinement, and approval gates.
+2. Reviewer benchmark behavior using the corrected v2.6.0 fixtures (`reviewer_benchmark.CASES`), including new severities/dimensions and fixture updates.
+3. Evidence validation, reference-mapping workflow, question feasibility, reviewer contract, rejection feedback, and refinement behavior.
+4. Free-provider eligibility, free-tier confirmation, base URLs, structured-output compatibility, and live availability.
+5. Persistent, sanitized evidence: ledger, attempt journals, reviewer outputs, rejection reasons, token/latency/cost accounting, and final statuses.
 
-Constraints observed: branch `reading-skill-revise`, baseline commit `3040f83b4386c3fa1ff83b0b217ef6cb9e9247e9`; maximum 60 inference POSTs; no GapGPT; no paid models, credits, or paid fallbacks; no invented model IDs/endpoints; no edits to `key.txt` or application source; local-only commit, no push.
+Constraints observed: maximum 60 global inference POSTs; stop at budget exhaustion; no GapGPT; no paid inference, credits, or automatic paid fallback; no edits to application code/prompts/validation/architecture; no legacy Reading; no invented model IDs/endpoints; `.env` and `key.txt` untouched; local commit only, no push.
 
 ## 3. Repository and Baseline Verification
 
 - Branch: `reading-skill-revise`
-- Baseline commit: `3040f83b4386c3fa1ff83b0b217ef6cb9e9247e9` (`docs(reading): record free-provider live evaluation status (offline baseline)`)
-- Active Reading skill/version: v2.6.0, production blueprints B2 and C1.
-- Working tree before the campaign was clean; `key.txt` was untracked/gitignored.
-- Live testing was enabled only inside the campaign subprocesses (`RUN_LIVE_AI_TESTS=1`); the repository `.env` remains at `RUN_LIVE_AI_TESTS=0`.
-- PostgreSQL was the local Compose service on `127.0.0.1:6432`; each lifecycle used an isolated disposable schema created and dropped by `diagnostic.disposable_bank`.
+- Tested commit: `9c58fc8a40537bf0029890920a16debddbb23450` (`feat(reading): reviewer refinement with severity contract and frozen review validation`)
+- Prior baseline commit: `3040f83b4386c3fa1ff83b0b217ef6cb9e9247e9`
+- Active Reading skill/version: v2.6.0; blueprints B2 and C1.
+- Working tree before the campaign had no tracked changes; `key.txt` and `.env` were untracked/gitignored and were not edited.
+- Live testing was enabled only in campaign subprocesses via `RUN_LIVE_AI_TESTS=1`; `.env` remained unchanged at `RUN_LIVE_AI_TESTS=0`.
+- Local PostgreSQL ran on `127.0.0.1:6432`; lifecycles used the production `diagnostic.disposable_bank` isolated disposable schema.
 
 ## 4. Free-Provider Inventory and Eligibility Verification
 
-The live provider catalogues and the public free-provider list (`https://github.com/mnfst/awesome-free-llm-apis`) were checked before inference:
+Non-inference GET checks were run before inference. Details are recorded in `provider-checks.json`.
 
-- **OpenRouter:** key info GET returned `is_free_tier: true`; catalogue GET returned 18 currently zero-priced `:free`/free routes; free-tier limits observed/documented as 20 RPM and 50 requests/day. Only `:free` routes were considered.
-- **Kilo Code gateway:** `/models` GET returned 486 entries and 20 zero-priced entries at inspection time. The confirmed free pool included `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `recursive/flint-v1.1:free`, `z-ai/glm-5.3:free`, and others.
-- **GapGPT:** excluded and never contacted.
-- **Other providers:** Gemini, NVIDIA direct, OpenCode, and Cloudflare Workers AI were not used in this campaign (prior inventory/account/data-term findings and lack of a confirmed zero-cost route under the current configuration). No paid model or fallback was contacted.
-
-All inference POSTs in this campaign went to preferences resolved from the existing application configuration and confirmed zero-priced catalogue entries. No model ID or endpoint was invented.
+- **Google Gemini via OpenAI-compatible custom provider** — Base URL `https://generativelanguage.googleapis.com/v1beta/openai`; adapter `custom`; `max_tokens_field="max_tokens"`. The public pricing page explicitly lists **free of charge** input/output (including thinking tokens) for Gemini 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 2.5 Flash-Lite, and Gemma 4. OpenAI-compatible `/models` and native `/v1beta/models` confirmed live models including `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-2.5-flash-lite`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`. Limits: Gemini 3.x 1,048,576 input / 65,536 output; Gemma 4 262,144 / 32,768. Structured output was exercised with `strict_json_schema`; `json_object` was also used for the C1 lifecycle.
+- **OpenRouter** — Key info returned `is_free_tier: true`; `free_model_daily_requests` was `limit: 50`, `remaining: 48` at the second check; catalogue had **18 zero-priced entries** including `z-ai/glm-5.3:free`, `particle-ai/particle-1:free`, `prime-intellect/intellect-4:free`, `google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `recursive/flint-v1.1:free`, `liquid/lfm-3-1.7b:free`, and others. Only zero-priced `:free` routes were used; returned particle response reported cost 0.
+- **Kilo Code gateway** — `/models` returned **486 entries** and **20 zero-priced entries** at inspection time, including `kilo-auto/free`, `upstage/solar-mini-4-5-free`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `z-ai/glm-5.3:free`, and others. Successful Kilo responses reported cost 0 where cost metadata was parsed.
+- **Cloudflare Workers AI** — `/user/tokens/verify` returned HTTP 200 active token, but `/accounts` returned an empty result (count 0), `/memberships` returned HTTP 403, `/zones` was empty, and using the token ID as account ID was rejected as an invalid account identifier/403. No confirmed account ID was available; excluded with **0 POSTs**.
+- **NVIDIA direct** — `/models` returned HTTP 200 with 33 models, but a confirmed zero-cost eligibility route under this account/configuration was not established; excluded with **0 POSTs**.
+- **OpenCode** — `/models` GET returned HTTP 403 error code 1010; direct API requires client/paid model configuration. Excluded with **0 POSTs**.
+- **GapGPT** — Excluded by requirement; never contacted.
+- **Other providers** — No paid provider or paid fallback was contacted.
 
 ## 5. Preflight Configuration and Route Resolution
 
-Local validation (`python -m app.assessment.reading validate` equivalent via the campaign runner) passed with no inference:
+The campaign wrapper lives outside application code at the ignored private path `artifacts/reading-live-v260/live-20261228-corrected/campaign.py`. It merged the Gemini custom provider and aliases into process environment in memory, parsed existing `.env` provider/credential JSON without exposing secrets, and injected `key.txt` credentials in memory only. No `.env`, `key.txt`, source file, or prompt was modified.
 
-- OpenRouter `nvidia/nemotron-3.5-super-vl:free` (`json_object`) resolved all stages with credential present, `thinking=false`, and expected token caps.
-- Kilo `nvidia/nemotron-3.5-super-vl:free` (`strict_json_schema`) resolved all stages with credential present, `thinking=false`, and expected token caps.
-- Kilo `recursive/flint-v1.1:free` was probed only after catalogue confirmation of zero price and response-format support; the provider rejected disabling mandatory reasoning with HTTP 400.
+Local no-POST validation (`inspect_operations`) confirmed resolved configurations for:
 
-Stage settings used: generation/passage/repair/questions, review, and refinement explicitly routed to the selected provider/model; existing `.env` sampling and budget limits were kept; credential aliases were selected appropriately per provider (OpenRouter direct key; Kilo aliases). No `.env` or credential file content was edited.
+- Gemini `gemini-3.8-flash` / `gemini-3.5-flash-lite`, `strict_json_schema`, credential present, blank explicit thinking field (Gemini 3 models cannot disable thinking), optional `reasoning_effort`.
+- OpenRouter `z-ai/glm-5.3:free` / `particle-ai/particle-1:free`, `strict_json_schema`, thinking unset, credential present.
+- Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`/`json_object`, `thinking=false`, credential alias present.
+- Kilo `nvidia/nemotron-3-ultra-550b-a55b:free` with `strict_json_schema` was rejected locally before dispatch as `unsupported_parameters` (0 POSTs), because its profile advertises only `prompt_json`.
+
+Reasoning behavior observed: Gemini 3.8 Flash rejected `minimal` thinking with HTTP 400 `Thinking level MINIMAL is not supported for this model`; `low` was accepted by the API but timed out on the probe. Gemini 3.5 Flash-Lite accepted `minimal`/`low` and returned HTTP 503 on `medium` and several `low` calls.
 
 ## 6. Global Budget and Attempt Ledger
 
-The campaign ledger is committed as sanitized JSON at `docs/reading/free-provider-live-20261228/ledger.json`; private raw evidence remains under the ignored `artifacts/reading-live-v260/live-20261228/` directory.
+Sanitized ledger: `docs/reading/free-provider-live-20261228-corrected/ledger.json`. Private raw wire responses and attempt journals remain under ignored `artifacts/reading-live-v260/live-20261228-corrected/`.
 
 | Measurement | Count |
 | --- | ---: |
 | Allowed inference POSTs | 60 |
-| Attempted inference POSTs | 41 |
-| Remaining POSTs | 19 |
-| OpenRouter / Kilo POSTs | 1 / 40 |
-| HTTP 200 | 39 |
+| Attempted inference POSTs | 60 |
+| Remaining POSTs | 0 |
+| Gemini / OpenRouter / Kilo POSTs | 18 / 10 / 32 |
+| HTTP 200 total | 35 |
+| Classified HTTP 200 success bodies | 34 |
+| HTTP 503 | 11 |
+| HTTP 429 | 7 |
+| HTTP 404 | 2 |
 | HTTP 400 | 1 |
-| HTTP 429 | 1 |
-| Kilo Super VL HTTP 200 | 39 |
-| Wire outcomes: returned | 27 |
-| Wire outcomes: schema-valid but contract-invalid (benchmark) | 11 |
-| Wire outcomes: invalid JSON (Kilo Super VL, B2 JSON passage) | 1 |
-| Wire outcomes: rate limit / configuration | 1 / 1 |
-| Segments: review / passage / length repair / questions / refine | 13 / 9 / 9 / 3 / 7 |
-| Provider-reported cost | USD 0 |
-| Input / output / total tokens | 130,056 / 39,458 / 169,514 |
-| Reported reasoning tokens | 0 |
+| Timeout classifications (including 4 no-status and 1 with status 200) | 5 |
+| Provider-reported cost | USD 0 (29 responses with cost metadata; none nonzero) |
+| Input / output / total tokens | 104,205 / 42,303 / 146,508 |
+| Sum of request latency | 470,460 ms |
+| Maximum single-request latency | 121,235 ms (Gemini 3.8 Flash timeout) |
+| Operations by ledger role | `generate` 38, `review` 22 |
 
-No retry was sent for payment, authentication, unsupported-model, or mandatory-reasoning errors. The only compatibility retry mechanism present in production is for explicit request-format/mode negotiation; no such retry was triggered in this campaign. The global budget check refuses dispatch at 60; the campaign stopped at 41 because further free routes were unavailable or incompatible under the non-reasoning configuration.
+No POST was dispatched after the ledger reached 60. The final benchmark phase stopped with `stop_reason: global_budget` before reaching the zero-POST `invalid_evidence` case; that local structural case was then evaluated separately with no inference.
 
-## 7. Attempt Logging and Persistence
+## 7. Models and Routes Tested
 
-The existing `AttemptLog` implementation was used unchanged through `READING_ATTEMPT_LOG_DIRECTORY` pointed at the private campaign root `artifacts/reading-live-v260/live-20261228/attempts/`. No duplicate logging system was created.
+| Route / model | POSTs | Live result |
+| --- | ---: | --- |
+| Gemini `gemini-3.8-flash` (`strict_json_schema`, low/minimal) | 2 | 1 timeout (121,235 ms); 1 HTTP 400 unsupported `minimal` thinking level; no usable response |
+| Gemini `gemini-3.6-flash` (`strict_json_schema`, low) | 5 | 1 HTTP 200 `clean` benchmark `correct_acceptance` (109,239 ms); 4 HTTP 503 high demand; B2 lifecycle provider failure |
+| Gemini `gemini-3.5-flash-lite` (`strict_json_schema`, minimal/low/medium) | 11 | 4 HTTP 200, 7 HTTP 503; schema-valid benchmark responses but contract failures (`reference_target`, `synthesis_span`); lifecycle stopped by HTTP 503 |
+| OpenRouter `z-ai/glm-5.3:free` | 2 | 2 HTTP 429 upstream `overloaded` (Decart shared pool) |
+| OpenRouter `particle-ai/particle-1:free` | 5 | 1 HTTP 200: schema-valid + contract-valid clean case but incorrect rejection (`review_cefr`, model error), cost 0; 4 HTTP 429 `fleet_capacity_exhausted`; B2 provider failures |
+| OpenRouter `prime-intellect/intellect-4:free` | 1 | HTTP 200 but `reasoning_only_truncated` (reasoning consumed output budget) |
+| OpenRouter `google/gemma-4-31b-it:free` | 2 | `strict_json_schema` HTTP 404 no endpoint handles parameters; `prompt_json` HTTP 429 upstream shared pool |
+| Kilo `z-ai/glm-5.3:free` | 1 | HTTP 404 model currently unavailable |
+| Kilo `nvidia/nemotron-3-ultra-550b-a55b:free` | 0 | Local rejection `unsupported_parameters` under requested output mode; no POST |
+| Kilo `nvidia/nemotron-3.5-super-vl:free` strict | 25 | 22 HTTP 200 attempts (one timeout outcome), 4 timeout outcomes overall; B2 complete lifecycle, B2/C1 provider-failure attempts, reviewer subset |
+| Kilo `nvidia/nemotron-3.5-super-vl:free` json_object | 6 | 6 HTTP 200; C1 complete lifecycle; cost 0 |
 
-- 7 attempt journals were persisted (candidate/retry journals for the four lifecycle runs).
-- Each journal contains `README.md`, `attempt.json`, `timeline.md`, and immutable `events/` entries covering creation, configuration, passage drafts/revisions, frozen passage, question generation, validation/rejections, refinement, HTTP results, raw wire body/response, normalized responses, and final status.
-- Local timestamps use the process timezone **Asia/Tehran (+0330)**; journals pin `timezone: Asia/Tehran`, with both `timestamp_local` and `timestamp_utc`.
-- Persistence was verified during and after execution; the sanitized manifest is committed at `docs/reading/free-provider-live-20261228/attempt-logs-manifest.json`.
-
-The full private attempt journals were retained and not committed because they contain generated educational material and answer keys.
+All Gemini, OpenRouter, and Kilo routes were confirmed zero-cost/free-tier before use. No paid fallback was triggered or configured.
 
 ## 8. Reviewer Benchmark Results
 
-The production benchmark was run with the production `ConfiguredContent` path and `reviewer_benchmark._evaluate`; the private case files retain raw decoded, wire, and normalized responses, while the sanitized result summary is committed at `docs/reading/free-provider-live-20261228/reviewer-benchmark-results.json`.
+The production `reviewer_benchmark._evaluate` path and production `ConfiguredContent` were used. Sanitized results: `docs/reading/free-provider-live-20261228-corrected/reviewer-benchmark-results.json`.
 
-### Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`
+### Corrected benchmark subset — Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`
+
+The final benchmark phase ran 6 live corrected cases before the global POST budget was exhausted (`clean`, `wrong_key`, `ambiguous`, `unanswerable`, `leakage`, `advisory`). The remaining 5 live cases (`unsupported_inference`, `implausible_distractor`, `multiple_answers`, `difficulty`, `competency`) were not dispatched because remaining POSTs reached 0.
+
+| Case | Expected | Decision | Schema valid | Contract valid | Error source / error |
+| --- | --- | --- | --- | --- | --- |
+| `clean` | accept | `correct_acceptance` | yes | yes | none |
+| `wrong_key` | reject | `correct_rejection` | yes | yes | `review_disagreement` |
+| `ambiguous` | reject | `incorrect_acceptance` | yes | yes | `model` (missed blocking `ambiguity` finding) |
+| `unanswerable` | reject | `incorrect_acceptance` | yes | yes | `model` (missed blocking `answerability` finding) |
+| `leakage` | reject | `incorrect_acceptance` | yes | yes | `model` (missed leakage findings) |
+| `advisory` | accept | `correct_acceptance` | yes | yes | none |
+
+Aggregate for the 6 live cases:
 
 | Measurement | Result |
 | --- | ---: |
-| Cases in benchmark | 12 |
-| Model POSTs | 11 |
-| Schema-valid responses | 11 / 11 |
-| Contract-valid responses | 0 / 11 |
-| Correct decisions | 1 (only zero-POST `invalid_evidence` correct rejection) |
-| Inconclusive decisions | 11 |
-| Incorrect decisions | 0 |
-| Clean acceptance | 0 / 2 |
-| Defective rejection | 1 / 10 (structural `invalid_evidence` only) |
-| Normalization applied | `unpack_review_slots` on all 11 decoded responses |
+| Model POSTs | 6 |
+| Schema-valid / contract-valid | 6 / 6 |
+| Correct / incorrect / inconclusive | 3 / 3 / 0 |
+| Clean-case acceptance | 2 / 2 |
+| Defective-case rejection | 1 / 4 |
+| Precision / recall / F1 (decisions) | 1.0 / 0.25 / 0.4 |
+| False-negative rate | 0.75 |
+| Answer accuracy | 58 / 60 (0.967) |
+| Evidence true-positive / false-positive / false-negative | 14 / 75 / 60 |
+| Evidence precision / recall / F1 | 0.157 / 0.189 / 0.172 |
+| Findings true-positive / false-positive / false-negative | 0 / 0 / 5 |
+| Findings recall | 0.0 |
 
-Failure distribution for the 11 live responses:
+**Zero-POST structural check:** `invalid_evidence` was evaluated locally with the reviewer callback forbidden; it produced `correct_rejection` (`structural_failure: excerpt_not_found`, `review_requested: false`) with 0 POSTs.
 
-- `duplicate_span`: 6 cases (`ambiguous`, `unanswerable`, `implausible_distractor`, `leakage`, `difficulty`, `competency`).
-- Contradictory review quality flags: 5 cases:
-  - `review_quality_free_of_cross_item_leakage` on `clean`, `wrong_key`, `unsupported_inference`;
-  - `review_quality_fair_and_accessible` on `multiple_answers`;
-  - `review_quality_writing_burden_appropriate` on `advisory`.
-- `invalid_evidence` was correctly rejected locally with `excerpt_not_found` and **0 POSTs**.
+**Interpretation:** Corrected v2.6.0 contract validation is materially improved on this model: all 6 live responses passed mechanical contract validation, whereas the prior Dec 28 campaign recorded 0/11 contract-valid responses on the same model. However, contract validity did not translate into correct educational judgment: the model missed all 5 expected findings and accepted three defective cases (`ambiguous`, `unanswerable`, `leakage`), while evidence anchoring precision/recall remained poor. It is not suitable for unattended approval.
 
-The model produced schema-valid keyed objects and was recovered successfully by the intended producer normalization, but failed the production contract/quality checks. No benchmark case was accepted or scored as a valid reviewer decision, so answer/evidence/finding metrics remain undefined rather than being treated as success.
+### Earlier compatibility probes (benchmark `clean` only)
 
-### OpenRouter benchmark attempt
+| Probe | POSTs | Result |
+| --- | ---: | --- |
+| Gemini 3.8 Flash low | 1 | timeout (`provider`) |
+| Gemini 3.8 Flash minimal | 1 | HTTP 400 unsupported thinking level |
+| Gemini 3.6 Flash low | 4 probes (5 POSTs total with lifecycle) | 1 correct acceptance (`clean`), remaining probes HTTP 503 |
+| Gemini 3.5 Flash-Lite minimal/low | 4 probes | schema-valid but contract-invalid (`reference_target`, `synthesis_span`) |
+| Gemini 3.5 Flash-Lite medium | 1 | HTTP 503 |
+| OpenRouter `particle-ai/particle-1:free` | 1 | schema-valid + contract-valid, incorrect rejection (`review_cefr`) |
+| OpenRouter `prime-intellect/intellect-4:free` | 1 | HTTP 200, `reasoning_only_truncated` |
+| OpenRouter `z-ai/glm-5.3:free` | 2 | HTTP 429 overloaded |
+| OpenRouter `google/gemma-4-31b-it:free` | 2 | HTTP 404 parameters unsupported; HTTP 429 upstream pool |
+| Kilo `z-ai/glm-5.3:free` | 1 | HTTP 404 model unavailable |
+| Kilo `nvidia/nemotron-3-ultra-550b-a55b:free` | 0 | Local `unsupported_parameters` (0 POST) |
 
-One `clean` case POST returned HTTP 429 (`free-models-per-day`, remaining 0, reset `2026-12-28T00:00:00Z`). The benchmark phase stopped immediately; no further OpenRouter cases were attempted.
+## 9. Complete Lifecycle Results
 
-### Free-route probe
+Sanitized lifecycle summaries: `docs/reading/free-provider-live-20261228-corrected/lifecycle-results.json`. All 14 attempt journals (including provider failures and child retries) are indexed in `attempt-logs-manifest.json`.
 
-One `clean` benchmark POST to Kilo `recursive/flint-v1.1:free` returned HTTP 400: `Reasoning is mandatory for this endpoint and cannot be disabled.` It was recorded as a provider configuration failure and not retried.
+### B2 complete lifecycle — `b2-kilo-supervl-r2-20261228`
 
-## 9. B2 Lifecycle Results
+- Provider/model/mode: Kilo `nvidia/nemotron-3.5-super-vl:free`, `strict_json_schema`, 6 POSTs, elapsed 115,380 ms (summary), outcome `blocking_structural_defect`.
+- Candidate 1 (`b05c4dab-ce7c-4bbb-a644-a07d867f131f`, 4 operations):
+  - Passage length 524 words rejected (`passage_length`, 600–750 required); scoped length repair requested.
+  - `draft_schema` rejection: `schema_validation`, `path: ["slots", 10, "slot"]`, observed `string_pattern_mismatch`, recoverability `retry_response`.
+  - `question_feasibility` rejection: `infeasible_question_slot` on `q-a-4`, observed `{"reason": "no_defensible_reference", "candidates": {"ref-a4-they": "antecedent_word_limit"}}`, recoverability `repair_component`; retrying did not continue and candidate was rejected.
+- Candidate 2 (`d0fa1f5b-0a40-4ddb-8e1a-6a3b36381d3d`, 2 operations):
+  - Passage length 403 words rejected, then length repair produced 458 words, still outside 600–750; final defect `passage_length` on `passage-a`, observed `458`.
+- Stage statuses: `configuration=passed`, `passage=passed`, `passage_length_check=rejected`, `length_repair=returned`, `question_feasibility=rejected`, `draft_schema=rejected`, `approval=rejected`.
+- Did not reach independent review, refinement, reference-mapping completion, evidence validation, or approval. `bank_approval_completed=false`.
 
-### Strict JSON Schema (`full-b2-kilo-supervl-20261228`)
+### C1 complete lifecycle — `c1-kilo-supervl-json-20261228`
 
-- Provider/model: Kilo `nvidia/nemotron-3.5-super-vl:free`
-- POSTs: 6
-- Outcome: `blocking_structural_defect`
-- Passage draft: 517 words, rejected locally for `passage_length` (600–750 required); one scoped length repair was accepted and passage validation passed.
-- Questions were generated and projected, then scoped refinement ran three times.
-- Terminal defect: `reference_resolution` / `duplicate_span` on `q-a-8`; prior refinement rejections included `excerpt_not_found` and repeated `duplicate_span`.
-- Stage statuses: `refine_draft=passed`, `reference_resolution=failed`; `slot_plan_valid=false`, `evidence_validated=false`, `bank_approval_completed=false`.
-- Attempt journal: `e64896ff-b6e0-4071-b06a-f170ecdfe029` (6 operations, 24,054 total tokens).
+- Provider/model/mode: Kilo `nvidia/nemotron-3.5-super-vl:free`, `json_object`, 6 POSTs, elapsed 109,023 ms (summary), outcome `blocking_structural_defect`.
+- Parent candidate (`58174c5b-c4fe-4ceb-9658-9f0bd18598f8`, 5 operations):
+  - `draft_schema` rejection: `schema_validation`, `path: ["passages", 0, "<field>"]`, observed `extra_forbidden`.
+  - Passage lengths 247 and 532 words rejected (`passage_length`, 600–750 required) across repair attempts.
+  - `question_feasibility` rejection: `schema_validation`, `path: ["slots"]`, observed `schema_validation`, recoverability `retry_response`; rejected and retried in child candidate.
+- Child candidate (`49f95bee-2ffe-45bb-9e10-66883dd26aac`, 1 operation):
+  - Passage length 553 words rejected; final defect `passage_length` on `passage-a`, observed `553`, recoverability `repair_component`.
+- Stage statuses: `configuration=passed`, `passage` final failed, `passage_length_check=rejected`, `approval=rejected`.
+- Did not reach review, refinement, reference-mapping completion, evidence validation, or approval. `bank_approval_completed=false`.
 
-### JSON Object (`full-b2-kilo-supervl-json-20261228`)
+### Provider-failure lifecycle attempts
 
-- Provider/model: Kilo `nvidia/nemotron-3.5-super-vl:free`
-- POSTs: 9
-- Outcome: `blocking_structural_defect`
-- First candidate: one HTTP 200 response contained invalid JSON (`invalid_json`), followed by passage-length and schema failures; rejected and retried in a child journal.
-- Child candidate: passage length rejections, passage expected-length retry, then `duplicate_span` on `q-a-3` through `q-a-8` (six final defects); refinement did not remove the duplicate evidence spans.
-- Attempt journals: `c18c3460-e3bf-4ed3-9fa0-4ea900e1aa63` (rejected, schema_validation), `db778a21-5315-47da-a020-ee3748227f60` (rejected, duplicate_span).
+Other lifecycle phases ended as `provider_failure` before completion and consumed POSTs without a usable candidate: Gemini 3.6 Flash B2 (2 POSTs, HTTP 503), Gemini 3.5 Flash-Lite B2/C1 (3/2 POSTs, HTTP 503), OpenRouter particle-1 B2 two attempts (2/2 POSTs, HTTP 429), Kilo Super VL B2 first attempt (5 POSTs: length repairs then two timeouts), C1 first attempt (5 POSTs: length repair then timeout), C1 second attempt (3 POSTs: feasibility then timeout). These are preserved in the ledger, lifecycle results, and attempt journals.
 
-Neither B2 lifecycle reached independent review or shared approval because candidate construction and educational/evidence validation correctly blocked invalid output.
+## 10. Validation, Evidence, Reference Mapping, Feasibility, Feedback, and Refinement
 
-## 10. C1 Lifecycle Results
+- **Evidence validation:** No complete lifecycle candidate reached evidence/reference resolution because both terminated at passage length/feasibility gates first. The zero-POST `invalid_evidence` reviewer structural check was correctly rejected (`excerpt_not_found`). Reviewer evidence metrics on the benchmark subset were poor (TP 14, FP 75, FN 60; precision 0.157, recall 0.189), showing cited-evidence quality remains a weakness even when schema/contract checks pass.
+- **Reference-mapping workflow:** B2 parent reached question feasibility and correctly blocked `q-a-4` with `no_defensible_reference` because the candidate antecedent exceeded the word limit (`antecedent_word_limit`). No candidate completed reference resolution, so duplicate-span/reference-target end-gate behavior from the prior campaign was not re-exercised live in a complete lifecycle.
+- **Question feasibility:** Both blueprints exercised preflight feasibility; B2 produced an `infeasible_question_slot` structural rejection, and C1 produced a `question_feasibility` schema-validation rejection (`slots`). The gate prevented unusable question plans from proceeding.
+- **Reviewer contract:** Corrected validation accepted 6/6 schema-valid responses as contract-valid on the benchmark subset (prior campaign: 0/11). Contract validity still allowed semantic false negatives: 3 defective cases accepted; finding recall 0/5.
+- **Rejection feedback:** Attempt journals captured explicit defect codes, paths, observed values, recovery instructions, and frozen passage context. Length-feedback repairs changed passage sizes (C1: 247 → 532 → 553; B2 child: 403 → 458) but did not converge to the 600–750 range, indicating the model under-generates even with corrective feedback.
+- **Refinement behavior:** No lifecycle reached independent review, so no `refine` operation occurred in this campaign (ledger operations were 38 `generate` and 22 `review`). Refinement severity contract and frozen-review feedback validation were therefore not exercised live in this campaign; that remains an evidence gap relative to the prior campaign.
 
-### Strict JSON Schema (`full-c1-kilo-supervl-20261228`)
+## 11. Failure Root-Cause Classification
 
-- Provider/model: Kilo `nvidia/nemotron-3.5-super-vl:free`
-- POSTs: 5
-- Outcome: `blocking_structural_defect`
-- Passage and questions were produced and validated; the candidate entered scoped refinement.
-- Terminal defect: `reference_resolution` / `reference_target` on `q-a-6` (cite the public expression and exact selected option text), with repeated `reference_target` and one `excerpt_not_found` across three refinements.
-- Attempt journal: `f3ca907a-b371-487d-9279-70c31d0dbe79` (5 operations, 22,190 total tokens).
+1. **Free-provider congestion/availability (dominant):** 11 HTTP 503 from Gemini, 7 HTTP 429 from OpenRouter/Kilo free upstream pools, 5 timeout classifications (Gemini 1, Kilo 4), plus 2 HTTP 404 and 1 HTTP 400 configuration/parameter errors. Root cause: shared free-tier capacity and mandatory/unsupported reasoning constraints, not local validation.
+2. **Misleading catalog availability:** model IDs listed as zero-priced or live in `/models` were sometimes unavailable (Kilo GLM 5.3 HTTP 404) or did not handle requested structured-output parameters (OpenRouter Gemma 4 strict 404). Local preflight did catch Kilo Ultra's unsupported output mode with 0 POSTs.
+3. **Passage length contract (complete lifecycles):** Kilo Super VL produced 403–553-word passages despite length repair feedback; validation correctly rejected final outputs (B2 458, C1 553 vs 600–750). Root cause: model instruction/length adherence, not validation weakening.
+4. **Schema and feasibility failures:** B2 parent failed slot pattern and infeasible-question-slot checks; C1 parent failed extra-forbidden field and feasibility schema checks. Root cause: model structured-output contract adherence.
+5. **Reviewer semantic misses:** 6/6 contract-valid benchmark responses still accepted 3 defective cases and missed all 5 expected findings. Root cause: educational judgment and evidence-quality limitations of the free model.
+6. **Budget exhaustion during benchmark subset:** 60 POSTs total were consumed by compatibility probes, provider failures, retries/repairs, complete B2/C1, and 6 benchmark cases. Root cause: high free-route error rate plus fixed 60-POST cap; benchmark was left partial (6 of 11 live cases).
 
-### JSON Object (`full-c1-kilo-supervl-json-20261228`)
+## 12. Reliability, Recovery and Validation Safeguards
 
-- Provider/model: Kilo `nvidia/nemotron-3.5-super-vl:free`
-- POSTs: 8
-- Outcome: `blocking_structural_defect`
-- Three candidate attempts; every attempt ended at `passage_length_check`, including initial and repair outputs. Final observed length was 508 words against the hard 600–750 range.
-- Attempt journals: `65c296f5-97d4-497f-8458-cb510afe0d42`, `86403cb3-25ec-42aa-a28c-fc30c2d50a57`, `f30465f9-2490-48b1-8d6f-312fb103fd6c`.
-
-Neither C1 lifecycle reached independent review or shared approval.
-
-## 11. Provider Compatibility Findings
-
-| Route | Live observation | Compatibility conclusion |
-| --- | --- | --- |
-| OpenRouter `nvidia/nemotron-3.5-super-vl:free` | 1 POST → HTTP 429; free daily limit remaining 0; reset `2026-12-28T00:00:00Z` | Free-tier route is real but quota-exhausted for this key/day; unusable for the campaign window. No paid credits added and no retry. |
-| Kilo `nvidia/nemotron-3.5-super-vl:free` | 39/39 HTTP 200; 38 usable responses plus 1 HTTP-200 invalid-JSON body; `thinking=false` honored (`disable_requested`); reported cost USD 0 | Transport-compatible and zero-cost, but unreliable for strict Reading contracts, references, and passage length; no approved module or valid benchmark decision. |
-| Kilo `recursive/flint-v1.1:free` | 1 POST → HTTP 400; reasoning mandatory and cannot be disabled | Incompatible with the current non-reasoning stage configuration; excluded without retry. |
-| Other free-pool entries (e.g. Lightning, Intellect, Ultra, Solar, etc.) | Not retried in this campaign; prior campaign evidence and live catalogue reviewed | Not selected for additional spend of the POST budget; prior evidence showed mandatory-reasoning, schema, length, or routing failures. |
-
-All 40 Kilo POSTs avoided fallback to paid providers; reported cost was 0 on every returned response.
-
-## 12. Failure Root-Cause Classification
-
-Every failed attempt was mapped to a root cause without weakening any validation:
-
-1. **Provider quota/availability (1 POST):** OpenRouter daily free-model quota exhausted (HTTP 429). Root cause: shared free-tier daily limit, not model or pipeline behavior.
-2. **Provider configuration/policy incompatibility (1 POST):** Kilo Flint route requires reasoning; production configured `thinking=false`. Root cause: mandatory reasoning unsupported by current non-reasoning route policy.
-3. **Malformed model output (2 POSTs):** one HTTP 200 invalid-JSON passage response in B2 JSON, plus several schema-validation/schema-rejection events in retry attempts. Root cause: model response did not conform to the required structured contract.
-4. **Passage length contract (9 passage/length-repair POSTs across lifecycle attempts):** underlength drafts and repairs, including B2 first draft 517 words and C1 JSON final 508 words against 600–750. Root cause: model cannot reliably hit hard length bounds; repair attempts sometimes helped B2 strict but not C1 JSON.
-5. **Reference/evidence contract (strict B2 and C1 refinements):** repeated `duplicate_span`, `excerpt_not_found`, and `reference_target` on specific slots (`q-a-8`, `q-a-6`). Root cause: model-refinement loop did not produce unique, exact anchors/selected-option references; the production validators correctly rejected them.
-6. **Reviewer quality/contract failures (11 benchmark cases):** schema-valid responses were rejected for repeated evidence spans or contradictory quality flags. Root cause: model educational-judgment contract adherence, not transport or schema decoding.
-7. **Refinement/retry budget exhaustion:** B2 JSON used 2 candidate journals (9 POSTs) and C1 JSON used 3 candidate journals (8 POSTs); B2/C1 strict exhausted refinement attempts with the same semantic defects. Root cause: bounded refinement budget plus non-converging model output, not a crash or hidden retry.
-
-## 13. Reliability, Recovery and Validation Safeguards
-
-- All local checks remained active: strict schema/keyed review validation, passage-length checks, evidence-anchor resolution, reference-target validation, duplicate/leakage/review-quality contracts, independent-review gating, and shared bank-approval gating.
+- All local validation stayed active: strict schema/keyed review validation, evidence-anchor resolution, duplicate-span detection, passage-length bounds, preflight feasibility/reference review, frozen review validation, independent review gate, and shared approval gate.
 - No rejected candidate was approved; no validation rule was weakened or bypassed.
-- Recovery behavior worked as designed: B2 JSON created a successor journal after initial rejection; length repairs ran only when called for; invalid review/evidence responses stayed rejected; `invalid_evidence` benchmark case was rejected locally with zero POSTs.
-- The production compatibility mechanism was not abused for paid fallback or repeated failures; provider errors triggered immediate phase stop.
-- No application source, skill prompt, reviewer contract, or migration was modified. Only a campaign wrapper outside application code, private evidence, sanitized docs artifacts, and this report were produced.
+- Existing persistence was used unchanged: `READING_ATTEMPT_LOG_DIRECTORY` pointed to the private campaign attempt root; every attempt had `attempt.json`, `README.md`, `timeline.md`, and immutable events/wire artifacts.
+- `scripts/diagnostics.py --attempt-root ... --attempts` successfully listed all 14 journals; no unreadable or missing journals were observed.
+- Provider errors stopped phases safely; budget enforcement prevented dispatch beyond 60 POSTs.
+- No source code, prompt, reviewer contract, or migration was modified.
 
-## 14. Token, Cost, Latency and Efficiency Accounting
+## 13. Attempt Logging and Persistence
 
-From the persistent ledger (41 POSTs):
+- 14 attempt journals persisted under `artifacts/reading-live-v260/live-20261228-corrected/attempts/`.
+- The sanitized manifest is committed at `docs/reading/free-provider-live-20261228-corrected/attempt-logs-manifest.json` with attempt ID, parent ID, blueprint, timestamps, final status, final rejection reason, stage statuses, rejection records, usage, artifact count, and private relative journal path.
+- Journals include provider-failure attempts and child retry candidates, preserving the complete sequence rather than only successful runs.
+- Local timestamps use `Asia/Tehran (+0330)` and include UTC counterparts; raw journals remain private because they contain generated passage/question content and answer keys.
+
+## 14. Token, Cost, Latency, and Efficiency Accounting
+
+From the 60-POST ledger:
 
 | Metric | Value |
 | --- | ---: |
-| Input tokens | 130,056 |
-| Output tokens | 39,458 |
-| Total tokens | 169,514 |
-| Reasoning tokens | 0 |
-| Reported cost | USD 0 |
-| Sum of request latency | 286,520 ms |
-| Average latency per POST | ~6,988 ms |
-| Kilo benchmark tokens (11 POSTs) | 70,164 |
-| B2 strict tokens (6 POSTs) | 24,054 |
-| C1 strict tokens (5 POSTs) | 22,190 |
-| B2 JSON tokens (9 POSTs) | 36,114 |
-| C1 JSON tokens (8 POSTs) | 16,992 |
+| Input tokens | 104,205 |
+| Output tokens | 42,303 |
+| Total tokens | 146,508 |
+| Reported reasoning tokens | 3,333 (OpenRouter particle-1 clean probe); none reported by Gemini/Kilo responses |
+| Reported cost | USD 0 where returned (29 responses; none nonzero) |
+| Sum of request latency | 470,460 ms |
+| Average latency per POST | ~7,841 ms |
+| Maximum latency | 121,235 ms (Gemini 3.8 Flash timeout) |
+| B2 complete lifecycle tokens (6 POSTs) | 17,907 |
+| C1 complete lifecycle tokens (6 POSTs) | 15,894 |
+| Benchmark subset tokens (6 POSTs) | 39,045 |
+| Gemini tokens (18 POSTs) | 28,429 |
+| OpenRouter tokens (10 POSTs) | 19,814 |
+| Kilo tokens (32 POSTs) | 98,265 |
 
-JSON-object lifecycle runs were slower and more retry-heavy (B2 JSON 156,002 ms total; C1 JSON 85,889 ms total) than strict-schema runs. All token usage came from Kilo free-pool responses except the one OpenRouter 429 and one Kilo Flint 400, which returned no usable content.
+Gemini and OpenRouter failures returned no tokens; timeouts and HTTP errors consumed POST budget but no usage. C1 `json_object` lifecycle calls were slower (~96,254 ms total across 6 POSTs) than the B2 strict lifecycle (~10,929 ms across 6 POSTs).
 
-## 15. Concise Model Comparison Table
+## 15. Comparison with December 28 Baseline Campaign
 
-| Model / route | Free-tier verification | Live availability this campaign | Reviewer benchmark | B2 lifecycle | C1 lifecycle | Overall recommendation |
-| --- | --- | --- | --- | --- | --- | --- |
-| Kilo `nvidia/nemotron-3.5-super-vl:free` | Live catalogue price `0/0`; 39 HTTP 200; cost USD 0 | Available; one HTTP-200 invalid-JSON body | 11/11 schema-valid, 0/11 contract-valid | Strict: 6 POSTs, `duplicate_span`; JSON: 9 POSTs, `duplicate_span` | Strict: 5 POSTs, `reference_target`; JSON: 8 POSTs, `passage_length` | Experimental only; not reliable enough for approval or unattended use; validation must remain strict |
-| OpenRouter `nvidia/nemotron-3.5-super-vl:free` | Key info `is_free_tier=true`; catalogue price `0/0`; free daily cap 50 | HTTP 429 daily quota exhausted (remaining 0) | Not completed (1 POST, rate limit) | Not executed | Not executed | Unavailable within campaign window; do not add credits or retry on free quota |
-| Kilo `recursive/flint-v1.1:free` | Live catalogue price `0/0` | HTTP 400 mandatory reasoning | Probe 1 POST failed configuration | Not executed | Not executed | Excluded under non-reasoning policy |
+| Dimension | Prior Dec 28 campaign (`3040f83`) | Corrected v2.6.0 campaign (`9c58fc8`) |
+| --- | --- | --- |
+| Target | v2.6.0 before evidence/preflight/reviewer-contract fixes | v2.6.0 corrected target commit |
+| POSTs used | 41 / 60 (19 unused) | 60 / 60 (0 remaining) |
+| Providers used | OpenRouter 1, Kilo 40 | Gemini 18, OpenRouter 10, Kilo 32 |
+| HTTP profile | 39 HTTP 200, 1 400, 1 429 | 35 HTTP 200, 11 503, 7 429, 2 404, 1 400, 5 timeouts |
+| Reported cost | USD 0 | USD 0 |
+| Input / output / total tokens | 130,056 / 39,458 / 169,514 | 104,205 / 42,303 / 146,508 |
+| Sum latency | 286,520 ms | 470,460 ms |
+| Reviewer benchmark | 11/11 schema-valid, 0/11 contract-valid; 0 live valid acceptance decisions; `invalid_evidence` zero-POST correct | Subset 6/6 schema-valid, 6/6 contract-valid; 3/6 live decisions correct; `invalid_evidence` zero-POST correct; full 11-case suite not completed due budget |
+| B2 complete lifecycle | Strict 6 POSTs `duplicate_span`; JSON 9 POSTs `duplicate_span` | Strict 6 POSTs `passage_length` 458; no JSON complete B2 sufficient budget |
+| C1 complete lifecycle | Strict 5 POSTs `reference_target`; JSON 8 POSTs `passage_length` 508 | JSON 6 POSTs `passage_length` 553; strict attempts failed by timeout |
+| Refinement live coverage | Exercised in strict B2/C1 and JSON B2 | Not reached (0 refine operations); candidates blocked earlier |
+| Approved modules | 0 | 0 |
 
-## 16. Cleanup, Credentials and Commit Hygiene
+Key improvement: the corrected reviewer contract turned 0/11 contract-valid into 6/6 contract-valid on the tested subset. Key regressions/limitations: free-route availability was worse (many 503/429/timeouts), the campaign exhausted the full 60-POST budget, benchmark coverage was partial, and complete lifecycles were still blocked at passage length before evidence/reference/reviewer/refinement gates.
 
-- `RUN_LIVE_AI_TESTS` remains `0` in `.env`; live mode was only process-scoped during the campaign.
-- No background workers, long-running inference processes, or disposable database schemas remain.
-- `key.txt` was not modified and remains untracked/gitignored. No credential values, authorization headers, or secret-bearing URLs appear in the report or committed sanitized artifacts (checked by scanning the artifacts against configured secret values without printing them).
-- Private raw responses and attempt journals remain under the ignored `artifacts/reading-live-v260/live-20261228/` tree; sanitized ledger/result/manifest artifacts are committed under `docs/reading/free-provider-live-20261228/`.
-- No paid inference, paid fallback, credits, GapGPT request, or network call to a paid model occurred. No source code changed, and no push was performed.
+## 16. Conclusions and Recommendations
 
-## 17. Conclusions and Recommendations
+1. **Keep validation strict; do not relax gates to obtain approval.** Both complete lifecycles were validly blocked by passage-length and schema/feasibility rules; all observed candidate defects were genuine contract violations.
+2. **Do not enable unattended approval on tested free models.** Even with 6/6 contract-valid responses, Kilo Super VL missed 100% of expected findings on the benchmark subset and accepted `ambiguous`, `unanswerable`, and `leakage` defects; evidence precision/recall was low.
+3. **Preflight free routes more aggressively before spending POST budget.** Verify model availability (`/models` and endpoint status), structured-output parameter support, reasoning constraints, and free-tier capacity before dispatch. Add temporary-backoff/health-aware pacing outside application validation; avoid spending POSTs on probes for models whose live catalogue entries are stale or unsupported.
+4. **Make passage-length adherence more robust.** Consider stronger length-target guidance or an explicit bounded repair strategy for underlength free-model output (without weakening the 600–750 hard gate), and evaluate whether the current repair feedback is sufficiently actionable; observed repairs stalled below 600 words (B2 403→458; C1 247→532→553).
+5. **Increase reviewer benchmark signal on findings/evidence.** The corrected mechanical contract is passing but semantic review is weak; benchmark reports should continue separating schema/contract validity from decision correctness, finding recall, and evidence precision/recall (as now shown in summary metrics).
+6. **Ensure full benchmark completion in a later campaign.** Reserve POST budget for a complete 11-live-case benchmark and zero-POST structural case, or schedule benchmark before lifecycle/probe exploration. Prefer confirmed stable zero-cost routes; do not add paid credits or automatic paid fallback.
+7. **Preserve the audit trail.** Retain the 14 private attempt journals, 60-request sanitized ledger, manifests, and result summaries for repudiation and comparison; no credentials or raw generated content should be committed.
 
-1. **Keep v2.6.0 validation strict.** Every observed defect was caught by existing local gates; relaxing contracts would convert schema-valid but incorrect model output into falsely accepted material.
-2. **Do not enable unattended shared approval on tested free reviewers.** Kilo Super VL produced schema-valid responses but zero contract-valid benchmark decisions, and neither B2 nor C1 reached independent review in live lifecycles.
-3. **OpenRouter free pool needs a fresh daily quota window.** This campaign confirmed the route and quota behavior but could not use it due the 50/day free limit. Do not purchase credits or fall back to paid models to bypass this.
-4. **Non-reasoning policy blocked reasoning-only free routes.** Routes requiring mandatory reasoning (for example Kilo Flint) were correctly rejected by the configured capability checks; keep excluding them unless policy explicitly changes.
-5. **Use the remaining 19 POSTs only in a later authorized campaign** with a fresh quota window or another confirmed zero-cost, non-reasoning structured-output model. Prefer strict JSON Schema for generation and review contracts, and preserve strict passage/reference validators.
-6. **Retain the existing attempt-log and ledger trail.** The 7 local-timezone journals and 41-request ledger provide complete repudiation evidence for future comparison and replay without re-dispatching inference.
+## 17. Cleanup, Credentials, and Commit Hygiene
+
+- Maximum budget respected: 60/60 POSTs; no dispatch after budget exhaustion; no live test workers remain.
+- `.env` was not modified; `RUN_LIVE_AI_TESTS` remains disabled outside campaign subprocesses.
+- `key.txt` remains untracked/gitignored and was not modified.
+- Sanitized docs artifacts were scanned against configured secret values (without printing them); no credential values or authorization headers are present.
+- Private raw artifacts and attempt journals remain under ignored `artifacts/reading-live-v260/live-20261228-corrected/`.
+- Sanitized artifacts committed under `docs/reading/free-provider-live-20261228-corrected/`: `ledger.json`, `lifecycle-results.json`, `reviewer-benchmark-results.json`, `attempt-logs-manifest.json`, `provider-checks.json`.
+- Prior report preserved at `docs/reading/free-provider-live-20261228/campaign-report.md`.
+- No source changes, no paid inference, no GapGPT request, no push.

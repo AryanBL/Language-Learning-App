@@ -1,0 +1,73 @@
+{
+  "checked_at_utc": "2026-12-28T09:03:00Z",
+  "credential_sources": [
+    ".env (read-only, in-memory merge)",
+    "key.txt (read-only, untracked)"
+  ],
+  "providers": [
+    {
+      "provider": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "adapter": "custom",
+      "max_tokens_field": "max_tokens",
+      "free_tier": "confirmed: public pricing lists input/output (including thinking tokens) free of charge for Gemini 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 2.5 Flash-Lite, Gemma 4",
+      "models_available": [
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-2.5-flash-lite",
+        "gemma-4-31b-it",
+        "gemma-4-26b-a4b-it"
+      ],
+      "limits": "Gemini 3.x: 1048576 input / 65536 output; Gemma 4: 262144 / 32768",
+      "structured_output": "strict_json_schema and json_object accepted; minimal reasoning rejected on 3.8 Flash"
+    },
+    {
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "free_tier": "key info is_free_tier=true; free_model_daily_requests limit 50 (remaining 48 at later check); 18 zero-priced entries at inspection",
+      "tested_models": [
+        "z-ai/glm-5.3:free",
+        "particle-ai/particle-1:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free"
+      ],
+      "notes": "Free requests reported cost 0 where returned; no paid credits used"
+    },
+    {
+      "provider": "kilo",
+      "base_url": "https://api.kilo.ai/api/gateway",
+      "free_tier": "models GET returned 486 entries and 20 zero-priced entries at inspection",
+      "tested_models": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "notes": "Successful responses reported cost 0; super VL strict and json_object routes used"
+    },
+    {
+      "provider": "cloudflare_workers_ai",
+      "status": "blocked_no_account_id",
+      "evidence": "/user/tokens/verify HTTP 200 active; /accounts returned empty result count 0; /memberships HTTP 403; /zones empty; token id is not an account id and account lookup was rejected",
+      "inference_posts": 0
+    },
+    {
+      "provider": "nvidia_direct",
+      "status": "excluded_unconfirmed_free_tier",
+      "evidence": "/models HTTP 200 with 33 models; confirmed zero-cost eligibility not established under current account/configuration",
+      "inference_posts": 0
+    },
+    {
+      "provider": "opencode",
+      "status": "blocked",
+      "evidence": "/models GET HTTP 403 error code 1010; direct API requires client/paid model configuration",
+      "inference_posts": 0
+    },
+    {
+      "provider": "gapgpt",
+      "status": "excluded",
+      "evidence": "paid route; never contacted"
+    }
+  ]
+}

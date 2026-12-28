@@ -1,0 +1,842 @@
+[
+  {
+    "label": "b2-gemini-3.6-flash-low-20261228",
+    "blueprint": "B2",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "output_mode": "strict_json_schema",
+    "posts_used": 2,
+    "elapsed_ms": 10155,
+    "outcome": "provider_failure",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "provider_error"
+    ],
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "attempt_log_ids": [
+      "0b97f343-11b9-438f-a03c-4d378803dea6"
+    ]
+  },
+  {
+    "label": "b2-gemini-3.5-flash-lite-low-20261228",
+    "blueprint": "B2",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "output_mode": "strict_json_schema",
+    "posts_used": 3,
+    "elapsed_ms": 20777,
+    "outcome": "provider_failure",
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "provider_error"
+    ],
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 3,
+      "request_budget_used": 3,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 1
+      },
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 1003,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 491,
+          "observations": 1
+        },
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "e7e802b2-5137-4549-9b9b-c3d683a47e4a"
+    ]
+  },
+  {
+    "label": "b2-openrouter-particle1-20261228",
+    "blueprint": "B2",
+    "provider": "openrouter",
+    "model": "particle-ai/particle-1:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 2,
+    "elapsed_ms": 5939,
+    "outcome": "provider_failure",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "rate_limit"
+    ],
+    "defects": [
+      {
+        "code": "rate_limit",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "rate_limit",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 0,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "attempt_log_ids": [
+      "083ce521-d8e8-4fee-9a7a-64477322a3d7"
+    ]
+  },
+  {
+    "label": "b2-openrouter-particle1-r2-20261228",
+    "blueprint": "B2",
+    "provider": "openrouter",
+    "model": "particle-ai/particle-1:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 2,
+    "elapsed_ms": 5816,
+    "outcome": "provider_failure",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "rate_limit"
+    ],
+    "defects": [
+      {
+        "code": "rate_limit",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "rate_limit",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 0,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "attempt_log_ids": [
+      "e88c714e-9483-4955-9a01-5df09bbeb01e"
+    ]
+  },
+  {
+    "label": "b2-kilo-supervl-20261228",
+    "blueprint": "B2",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 5,
+    "elapsed_ms": 140238,
+    "outcome": "provider_failure",
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed"
+    },
+    "reasons": [
+      "timeout"
+    ],
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2386,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "validation_failures": 2,
+        "reported_total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "b9aefa40-fa0d-48db-898b-05b1c564b778"
+    ]
+  },
+  {
+    "label": "b2-gemini-3.5-flash-lite-low-r2-20261228",
+    "blueprint": "B2",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "output_mode": "strict_json_schema",
+    "posts_used": 2,
+    "elapsed_ms": 12921,
+    "outcome": "provider_failure",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "provider_error"
+    ],
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "attempt_log_ids": [
+      "bb2a0ad5-b101-404e-8913-cf2fe8acc35a"
+    ]
+  },
+  {
+    "label": "b2-kilo-supervl-r2-20261228",
+    "blueprint": "B2",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 6,
+    "elapsed_ms": 115380,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "passage_draft": "passed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "failed"
+    },
+    "reasons": [
+      "infeasible_question_slot",
+      "passage_length"
+    ],
+    "defects": [
+      {
+        "code": "passage_length",
+        "path": [
+          "passages",
+          0,
+          "paragraphs"
+        ],
+        "stage": "passage_length_check",
+        "entity": "passage-a",
+        "category": "structural",
+        "expected": "600–750 prose words; aim for 675",
+        "observed": "458",
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "600–750 prose words; aim for 675",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 6,
+      "request_budget_used": 6,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 13059,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 17907,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 4848,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 17907,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 13059,
+          "observations": 6
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "b05c4dab-ce7c-4bbb-a644-a07d867f131f",
+      "d0fa1f5b-0a40-4ddb-8e1a-6a3b36381d3d"
+    ]
+  },
+  {
+    "label": "c1-kilo-supervl-20261228",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 5,
+    "elapsed_ms": 88931,
+    "outcome": "provider_failure",
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "schema_validation",
+      "timeout"
+    ],
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1
+      },
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 7873,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 11458,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 3585,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 11458,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 7873,
+          "observations": 4
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "9be5ef2b-face-42b0-b49d-d4c617e1c0b6",
+      "9e2fbfde-d349-4507-bdb5-a1a52b15828a"
+    ]
+  },
+  {
+    "label": "c1-kilo-supervl-r2-20261228",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "strict_json_schema",
+    "posts_used": 3,
+    "elapsed_ms": 74751,
+    "outcome": "provider_failure",
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "passage_length_check": "passed"
+    },
+    "reasons": [
+      "timeout"
+    ],
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "draft_schema",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 3,
+      "request_budget_used": 3,
+      "call_counts": {
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 5004,
+          "observations": 2
+        },
+        "total_tokens": {
+          "sum": 7068,
+          "observations": 2
+        },
+        "output_tokens": {
+          "sum": 2064,
+          "observations": 2
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "requests_attempted": 3,
+        "responses_received": 2,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 2
+        },
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 7068,
+          "observations": 2
+        },
+        "uncached_input_tokens": {
+          "sum": 5004,
+          "observations": 2
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "c7681bcf-4254-4f72-a8ec-3a8bb4619068"
+    ]
+  },
+  {
+    "label": "c1-gemini-3.5-flash-lite-low-20261228",
+    "blueprint": "C1",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "output_mode": "strict_json_schema",
+    "posts_used": 2,
+    "elapsed_ms": 13152,
+    "outcome": "provider_failure",
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reasons": [
+      "provider_error"
+    ],
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "attempt_log_ids": [
+      "9aceb935-d7e3-4229-a058-ec1d933051eb"
+    ]
+  },
+  {
+    "label": "c1-kilo-supervl-json-20261228",
+    "blueprint": "C1",
+    "provider": "kilo",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "output_mode": "json_object",
+    "posts_used": 6,
+    "elapsed_ms": 109023,
+    "outcome": "blocking_structural_defect",
+    "stages": {
+      "passage_draft": "passed",
+      "passage_length_check": "failed"
+    },
+    "reasons": [
+      "schema_validation",
+      "passage_length"
+    ],
+    "defects": [
+      {
+        "code": "passage_length",
+        "path": [
+          "passages",
+          0,
+          "paragraphs"
+        ],
+        "stage": "passage_length_check",
+        "entity": "passage-a",
+        "category": "structural",
+        "expected": "600–750 prose words; aim for 675",
+        "observed": "553",
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "600–750 prose words; aim for 675",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "draft_schema",
+    "recovery": null,
+    "resource_accounting": {
+      "content_operations": 6,
+      "request_budget_used": 6,
+      "call_counts": {
+        "passage": 1
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 4406,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        }
+      }
+    },
+    "attempt_log_ids": [
+      "49f95bee-2ffe-45bb-9e10-66883dd26aac",
+      "58174c5b-c4fe-4ceb-9658-9f0bd18598f8"
+    ]
+  }
+]

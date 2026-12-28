@@ -1,0 +1,849 @@
+[
+  {
+    "attempt_id": "083ce521-d8e8-4fee-9a7a-64477322a3d7",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T12:59:50.442559+03:30",
+    "completed_local": "2026-12-28T12:59:55.607878+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "rate_limit",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "rate_limit",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-125952+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "rate_limit"
+      },
+      {
+        "artifact": "events/000013-20261228-125955+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "rate_limit"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "artifact_count": 15,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-083ce521-d8e8-4fee-9a7a-64477322a3d7"
+  },
+  {
+    "attempt_id": "0b97f343-11b9-438f-a03c-4d378803dea6",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T12:51:09.294431+03:30",
+    "completed_local": "2026-12-28T12:51:18.330264+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "provider_error",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "provider_error",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-125111+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      },
+      {
+        "artifact": "events/000013-20261228-125118+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "artifact_count": 15,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-0b97f343-11b9-438f-a03c-4d378803dea6"
+  },
+  {
+    "attempt_id": "49f95bee-2ffe-45bb-9e10-66883dd26aac",
+    "parent_attempt_id": "58174c5b-c4fe-4ceb-9658-9f0bd18598f8",
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:15:20.636365+03:30",
+    "completed_local": "2026-12-28T13:15:50.256377+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "passage_length",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "failed",
+      "passage_length_check": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000011-20261228-131550+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      }
+    ],
+    "usage": {
+      "operations": 1,
+      "requests_attempted": 1,
+      "responses_received": 1,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 1386,
+        "observations": 1
+      },
+      "output_tokens": {
+        "sum": 788,
+        "observations": 1
+      },
+      "total_tokens": {
+        "sum": 2174,
+        "observations": 1
+      },
+      "reported_total_tokens": {
+        "sum": 2174,
+        "observations": 1
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 1
+      },
+      "uncached_input_tokens": {
+        "sum": 1386,
+        "observations": 1
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 1
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 1
+      }
+    },
+    "artifact_count": 13,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-49f95bee-2ffe-45bb-9e10-66883dd26aac"
+  },
+  {
+    "attempt_id": "58174c5b-c4fe-4ceb-9658-9f0bd18598f8",
+    "parent_attempt_id": null,
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:14:02.031460+03:30",
+    "completed_local": "2026-12-28T13:15:20.611577+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "schema_validation",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "passed",
+      "draft_schema": "rejected",
+      "passage_length_check": "rejected",
+      "length_repair": "returned",
+      "question_feasibility": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000010-20261228-131417+0330-draft_schema-validation-rejected.json",
+        "stage": "draft_schema",
+        "code": "schema_validation"
+      },
+      {
+        "artifact": "events/000019-20261228-131429+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000028-20261228-131447+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000045-20261228-131520+0330-question_feasibility-validation-rejected.json",
+        "stage": "question_feasibility",
+        "code": "schema_validation"
+      }
+    ],
+    "usage": {
+      "operations": 5,
+      "requests_attempted": 5,
+      "responses_received": 5,
+      "validation_failures": 1,
+      "input_tokens": {
+        "sum": 10102,
+        "observations": 5
+      },
+      "output_tokens": {
+        "sum": 3618,
+        "observations": 5
+      },
+      "total_tokens": {
+        "sum": 13720,
+        "observations": 5
+      },
+      "reported_total_tokens": {
+        "sum": 13720,
+        "observations": 5
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 5
+      },
+      "uncached_input_tokens": {
+        "sum": 10102,
+        "observations": 5
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 5
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 5
+      }
+    },
+    "artifact_count": 47,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-58174c5b-c4fe-4ceb-9658-9f0bd18598f8"
+  },
+  {
+    "attempt_id": "9aceb935-d7e3-4229-a058-ec1d933051eb",
+    "parent_attempt_id": null,
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:13:36.313810+03:30",
+    "completed_local": "2026-12-28T13:13:48.748315+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "provider_error",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "provider_error",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-131341+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      },
+      {
+        "artifact": "events/000013-20261228-131348+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "artifact_count": 15,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-9aceb935-d7e3-4229-a058-ec1d933051eb"
+  },
+  {
+    "attempt_id": "9be5ef2b-face-42b0-b49d-d4c617e1c0b6",
+    "parent_attempt_id": "9e2fbfde-d349-4507-bdb5-a1a52b15828a",
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:11:13.866746+03:30",
+    "completed_local": "2026-12-28T13:11:35.852549+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "timeout",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "failed",
+      "passage_length_check": "rejected",
+      "length_repair": "timeout",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000011-20261228-131128+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000015-20261228-131135+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "timeout"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 1,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 1173,
+        "observations": 1
+      },
+      "output_tokens": {
+        "sum": 564,
+        "observations": 1
+      },
+      "total_tokens": {
+        "sum": 1737,
+        "observations": 1
+      },
+      "reported_total_tokens": {
+        "sum": 1737,
+        "observations": 1
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 1
+      },
+      "uncached_input_tokens": {
+        "sum": 1173,
+        "observations": 1
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 1
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 1
+      }
+    },
+    "artifact_count": 17,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-9be5ef2b-face-42b0-b49d-d4c617e1c0b6"
+  },
+  {
+    "attempt_id": "9e2fbfde-d349-4507-bdb5-a1a52b15828a",
+    "parent_attempt_id": null,
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:10:07.717357+03:30",
+    "completed_local": "2026-12-28T13:11:13.836942+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "schema_validation",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "passed",
+      "passage_length_check": "rejected",
+      "length_repair": "returned",
+      "question_feasibility": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000012-20261228-131028+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000029-20261228-131113+0330-question_feasibility-validation-rejected.json",
+        "stage": "question_feasibility",
+        "code": "schema_validation"
+      }
+    ],
+    "usage": {
+      "operations": 3,
+      "requests_attempted": 3,
+      "responses_received": 3,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 6700,
+        "observations": 3
+      },
+      "output_tokens": {
+        "sum": 3021,
+        "observations": 3
+      },
+      "total_tokens": {
+        "sum": 9721,
+        "observations": 3
+      },
+      "reported_total_tokens": {
+        "sum": 9721,
+        "observations": 3
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "uncached_input_tokens": {
+        "sum": 6700,
+        "observations": 3
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 3
+      }
+    },
+    "artifact_count": 31,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-9e2fbfde-d349-4507-bdb5-a1a52b15828a"
+  },
+  {
+    "attempt_id": "b05c4dab-ce7c-4bbb-a644-a07d867f131f",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T13:08:03.146245+03:30",
+    "completed_local": "2026-12-28T13:09:27.620248+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "infeasible_question_slot",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "passed",
+      "passage_length_check": "rejected",
+      "length_repair": "returned",
+      "question_feasibility": "rejected",
+      "draft_schema": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000012-20261228-130823+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000028-20261228-130909+0330-draft_schema-validation-rejected.json",
+        "stage": "draft_schema",
+        "code": "schema_validation"
+      },
+      {
+        "artifact": "events/000037-20261228-130927+0330-question_feasibility-validation-rejected.json",
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot"
+      }
+    ],
+    "usage": {
+      "operations": 4,
+      "requests_attempted": 4,
+      "responses_received": 4,
+      "validation_failures": 1,
+      "input_tokens": {
+        "sum": 10328,
+        "observations": 4
+      },
+      "output_tokens": {
+        "sum": 3646,
+        "observations": 4
+      },
+      "total_tokens": {
+        "sum": 13974,
+        "observations": 4
+      },
+      "reported_total_tokens": {
+        "sum": 13974,
+        "observations": 4
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 4
+      },
+      "uncached_input_tokens": {
+        "sum": 10328,
+        "observations": 4
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 4
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 4
+      }
+    },
+    "artifact_count": 39,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-b05c4dab-ce7c-4bbb-a644-a07d867f131f"
+  },
+  {
+    "attempt_id": "b9aefa40-fa0d-48db-898b-05b1c564b778",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T13:02:16.442785+03:30",
+    "completed_local": "2026-12-28T13:04:35.834542+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "timeout",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "passed",
+      "passage_length_check": "rejected",
+      "length_repair": "returned",
+      "question_feasibility": "timeout",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000012-20261228-130229+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000021-20261228-130249+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000035-20261228-130422+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "timeout"
+      },
+      {
+        "artifact": "events/000039-20261228-130435+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "timeout"
+      }
+    ],
+    "usage": {
+      "operations": 5,
+      "requests_attempted": 5,
+      "responses_received": 4,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 4507,
+        "observations": 3
+      },
+      "output_tokens": {
+        "sum": 2386,
+        "observations": 3
+      },
+      "total_tokens": {
+        "sum": 6893,
+        "observations": 3
+      },
+      "reported_total_tokens": {
+        "sum": 6893,
+        "observations": 3
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "uncached_input_tokens": {
+        "sum": 4507,
+        "observations": 3
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 3
+      }
+    },
+    "artifact_count": 41,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-b9aefa40-fa0d-48db-898b-05b1c564b778"
+  },
+  {
+    "attempt_id": "bb2a0ad5-b101-404e-8913-cf2fe8acc35a",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T13:07:30.066507+03:30",
+    "completed_local": "2026-12-28T13:07:42.203627+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "provider_error",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "provider_error",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-130733+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      },
+      {
+        "artifact": "events/000013-20261228-130742+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "artifact_count": 15,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-bb2a0ad5-b101-404e-8913-cf2fe8acc35a"
+  },
+  {
+    "attempt_id": "c7681bcf-4254-4f72-a8ec-3a8bb4619068",
+    "parent_attempt_id": null,
+    "cefr_level": "C1",
+    "language": "en",
+    "created_local": "2026-12-28T13:11:56.181744+03:30",
+    "completed_local": "2026-12-28T13:13:10.157588+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "timeout",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "passed",
+      "question_feasibility": "timeout",
+      "draft_schema": "rejected",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000019-20261228-131302+0330-draft_schema-validation-rejected.json",
+        "stage": "draft_schema",
+        "code": "schema_validation"
+      },
+      {
+        "artifact": "events/000023-20261228-131310+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "timeout"
+      }
+    ],
+    "usage": {
+      "operations": 3,
+      "requests_attempted": 3,
+      "responses_received": 2,
+      "validation_failures": 1,
+      "input_tokens": {
+        "sum": 5004,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 2064,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 7068,
+        "observations": 2
+      },
+      "reported_total_tokens": {
+        "sum": 7068,
+        "observations": 2
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "uncached_input_tokens": {
+        "sum": 5004,
+        "observations": 2
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 2
+      }
+    },
+    "artifact_count": 25,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-c7681bcf-4254-4f72-a8ec-3a8bb4619068"
+  },
+  {
+    "attempt_id": "d0fa1f5b-0a40-4ddb-8e1a-6a3b36381d3d",
+    "parent_attempt_id": "b05c4dab-ce7c-4bbb-a644-a07d867f131f",
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T13:09:27.650733+03:30",
+    "completed_local": "2026-12-28T13:09:57.673329+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "passage_length",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "failed",
+      "passage_length_check": "rejected",
+      "length_repair": "returned",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000011-20261228-130944+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000020-20261228-130957+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 2731,
+        "observations": 2
+      },
+      "output_tokens": {
+        "sum": 1202,
+        "observations": 2
+      },
+      "total_tokens": {
+        "sum": 3933,
+        "observations": 2
+      },
+      "reported_total_tokens": {
+        "sum": 3933,
+        "observations": 2
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "uncached_input_tokens": {
+        "sum": 2731,
+        "observations": 2
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 2
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 2
+      }
+    },
+    "artifact_count": 22,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-d0fa1f5b-0a40-4ddb-8e1a-6a3b36381d3d"
+  },
+  {
+    "attempt_id": "e7e802b2-5137-4549-9b9b-c3d683a47e4a",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T12:58:54.038214+03:30",
+    "completed_local": "2026-12-28T12:59:14.036654+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "provider_error",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "failed",
+      "provider_transport": "rejected",
+      "passage_length_check": "rejected",
+      "length_repair": "provider_error",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-125856+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      },
+      {
+        "artifact": "events/000017-20261228-125906+0330-passage_length_check-validation-rejected.json",
+        "stage": "passage_length_check",
+        "code": "passage_length"
+      },
+      {
+        "artifact": "events/000022-20261228-125913+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "provider_error"
+      }
+    ],
+    "usage": {
+      "operations": 3,
+      "requests_attempted": 3,
+      "responses_received": 3,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 1003,
+        "observations": 1
+      },
+      "output_tokens": {
+        "sum": 491,
+        "observations": 1
+      },
+      "total_tokens": {
+        "sum": 1494,
+        "observations": 1
+      },
+      "reported_total_tokens": {
+        "sum": 1494,
+        "observations": 1
+      }
+    },
+    "artifact_count": 24,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-e7e802b2-5137-4549-9b9b-c3d683a47e4a"
+  },
+  {
+    "attempt_id": "e88c714e-9483-4955-9a01-5df09bbeb01e",
+    "parent_attempt_id": null,
+    "cefr_level": "B2",
+    "language": "en",
+    "created_local": "2026-12-28T13:01:26.285321+03:30",
+    "completed_local": "2026-12-28T13:01:31.322702+03:30",
+    "timezone": "Asia/Tehran",
+    "final_status": "rejected",
+    "final_rejection_reason": "rate_limit",
+    "stage_statuses": {
+      "attempt": "rejected",
+      "configuration": "passed",
+      "passage": "rate_limit",
+      "provider_transport": "rejected",
+      "approval": "rejected"
+    },
+    "rejections": [
+      {
+        "artifact": "events/000008-20261228-130128+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "rate_limit"
+      },
+      {
+        "artifact": "events/000013-20261228-130131+0330-provider_transport-validation-rejected.json",
+        "stage": "provider_transport",
+        "code": "rate_limit"
+      }
+    ],
+    "usage": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "artifact_count": 15,
+    "relative_journal_path": "artifacts/reading-live-v260/live-20261228-corrected/attempts/2026/12/28/attempt-e88c714e-9483-4955-9a01-5df09bbeb01e"
+  }
+]
