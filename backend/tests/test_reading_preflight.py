@@ -241,6 +241,7 @@ def test_global_slots_require_evidence_across_paragraphs(indexed_passage, compet
         passage_version=indexed_passage.version,
         slots=[support],
         reference_candidates=[],
+        coherence_issue=None,
     )
     with pytest.raises(bank.DraftFailure, match="infeasible_question_slot"):
         preflight.validate_feasibility(response, indexed_passage, requirements)
@@ -312,7 +313,10 @@ def test_authoring_gates_questions_and_preserves_full_context(failure):
 
     if failure in {"slot", "semantic"}:
         with pytest.raises(bank.DraftFailure, match="infeasible_question_slot"):
-            bank._author_module(ask, lambda _: True, lambda *_: None, details, get_settings())
+            bank._author_module(
+                ask, lambda _: True, lambda *_: None, details,
+                get_settings().model_copy(update={"reading_length_repairs": 0}),
+            )
         assert "questions" not in seen
         assert (preflight.REVIEW in seen) == (failure == "semantic")
         return
@@ -582,7 +586,7 @@ def test_preflight_transport_uses_configured_question_model(output_mode, monkeyp
         if output_mode == "strict_json_schema":
             schema = body["response_format"]["json_schema"]["schema"]
             assert set(schema["properties"]) == (
-                {"passage_version", "slots", "reference_candidates"}
+                {"passage_version", "slots", "reference_candidates", "coherence_issue"}
                 if stage == preflight.PLANNING
                 else {"passage_version", "verdicts"}
             )
@@ -596,7 +600,7 @@ def test_preflight_transport_uses_configured_question_model(output_mode, monkeyp
                 assert "slot" not in schema["$defs"]["SlotFeasibility"]["properties"]
             response.update(slots={"q-a-1": {
                 "feasible": True, "evidence_sentence_ids": ["a1"], "rationale": "Explicit fact.",
-            }}, reference_candidates=[])
+            }}, reference_candidates=[], coherence_issue=None)
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
         return 200, json.dumps(
             {

@@ -9,7 +9,7 @@ from pydantic import Field
 
 from app.assessment.contracts import Contract
 
-from .contracts import Text
+from .contracts import EXTRACTIVE, Text
 from .defects import Defect, DraftFailure
 from .draft_contracts import DraftReference, Excerpt, Ref
 from .sentences import FrozenPassageIndex
@@ -29,6 +29,30 @@ DUMMY_IT = re.compile(
     r"it\s+(?:(?:is|was)\s+(?:raining|snowing)\b|(?:rains|rained|snows|snowed)\b)", re.I
 )
 
+OPPORTUNITIES = {
+    "R01": "A coherent central message developed across the passage.",
+    "R02": "Distinct, explicitly stated information with a clear subject and context.",
+    "R03": "A word or phrase whose intended sense is recoverable from surrounding language.",
+    "R04": "Complementary textual clues that jointly warrant a conclusion left unstated.",
+    "R05": "A discernible function, contrast, qualification or progression in the discourse.",
+    "R06": "A referring expression with one defensible grammatical or discourse antecedent.",
+    "R07": "A discernible authorial attitude, stance, purpose or claim distinct from other views.",
+    "R08": "An identifiable claim and the reason or evidence the writer uses to support it.",
+    "R09": "Complementary information in separate paragraphs that must be combined.",
+}
+FAMILY_OPPORTUNITIES = {
+    "REFERENCE_IDENTIFICATION": "Include a prior antecedent of at most four words and three "
+    "plausible alternative noun phrases that the text rules out.",
+    "MATCHING_FEATURES": "Make the relevant people, viewpoints or categories distinguishable.",
+    "MATCHING_INFORMATION": "Give paragraphs distinct functions or information to locate.",
+    "MATCHING_HEADINGS": "Develop a distinguishable main idea in each relevant paragraph.",
+    "MATCHING_SENTENCE_ENDINGS": "Develop relationships with distinct, defensible completions.",
+    "TABLE_COMPLETION": "Include comparable attributes with clearly associated values.",
+    "FLOWCHART_COMPLETION": "Include concrete steps with a defensible order.",
+    "TRUE_FALSE_NOT_GIVEN": "Separate explicit facts, contradictions and unstated details.",
+    "YES_NO_NOT_GIVEN": "Distinguish the writer's position from competing or unstated views.",
+}
+
 
 class Mention(Excerpt):
     sentence_id: Ref
@@ -45,17 +69,24 @@ class ReferenceCandidate(Contract):
     distractors: list[Text] = Field(min_length=3, max_length=3)
 
 
+class OpportunityRepair(Contract):
+    paragraph: Ref
+    objective: Text
+
+
 class SlotFeasibility(Contract):
     slot: Ref
     feasible: bool
     evidence_sentence_ids: list[Ref]
     rationale: Text
+    repair: OpportunityRepair | None = None
 
 
 class FeasibilityResponse(Contract):
     passage_version: str
     slots: list[SlotFeasibility]
     reference_candidates: list[ReferenceCandidate] = Field(max_length=8)
+    coherence_issue: Text | None
 
 
 class DistractorVerdict(Contract):
@@ -117,28 +148,39 @@ class Preparation:
         }
 
 
+def _evidence_scope(slot):
+    if slot["competency"] == "R01":
+        return "whole_passage"
+    if slot["competency"] == "R09":
+        return "cross_paragraph"
+    if slot["difficulty"] == "A1":
+        return "opening"
+    if slot["family"] == "REFERENCE_IDENTIFICATION":
+        return "target_and_antecedent"
+    if slot["competency"] == "R07" or slot["family"] in {
+        "TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN",
+    }:
+        return "whole_passage_search"
+    if slot["competency"] in {"R03", "R04", "R05", "R06", "R08"}:
+        return "contextual"
+    return "explicit_detail"
+
+
 def slot_requirements(plan, operations):
-    return [
-        {
+    requirements = []
+    for slot in plan["questions"]:
+        competency, family = slot["competency"], slot["family"]
+        requirements.append({
             **slot,
-            "reading_operation": operations.get(slot["competency"], slot["competency"]),
-            "evidence_scope": (
-                "whole_passage"
-                if slot["competency"] == "R01"
-                else "cross_paragraph"
-                if slot["competency"] == "R09"
-                else "opening"
-                if slot["difficulty"] == "A1"
-                else "target_and_antecedent"
-                if slot["family"] == "REFERENCE_IDENTIFICATION"
-                else "whole_passage_search"
-                if slot["competency"] == "R07"
-                or slot["family"] in {"TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"}
-                else "family_specific"
-            ),
-        }
-        for slot in plan["questions"]
-    ]
+            "reading_operation": operations.get(competency, OPPORTUNITIES[competency]),
+            "evidence_scope": _evidence_scope(slot),
+            "requirement": " ".join(filter(None, (
+                OPPORTUNITIES[competency], FAMILY_OPPORTUNITIES.get(family),
+                "Provide a unique, contiguous extract within the slot's word limit."
+                if family in EXTRACTIVE else None,
+            ))),
+        })
+    return requirements
 
 
 def _feasibility_failure(slot, reason):
@@ -160,17 +202,28 @@ def validate_feasibility(response, index, requirements):
     _require_version(response.passage_version, index, PLANNING)
     by_slot = {item.slot: item for item in response.slots}
     check_slot_ids([item.slot for item in response.slots], requirements)
+    if response.coherence_issue is not None:
+        raise DraftFailure(Defect(
+            PLANNING, "passage_coherence", index.slot, observed=response.coherence_issue,
+        ))
     defects = []
     for slot in requirements:
         item = by_slot[slot["slot"]]
         paragraphs = _support(index, item.evidence_sentence_ids)
         scope = slot["evidence_scope"]
-        if not item.feasible:
-            reason = item.rationale
+        if not item.rationale.strip():
+            reason = "missing_feasibility_rationale"
+        elif not item.feasible:
+            repair = item.repair
+            reason = {"reason": item.rationale, "allocation_recovery": repair is None}
+            if repair and repair.paragraph in index.paragraphs and repair.objective.strip() and (
+                scope != "opening" or repair.paragraph in list(index.paragraphs)[:2]
+            ):
+                reason["repair"] = repair.model_dump()
         elif not paragraphs:
             reason = "invalid_supporting_sentences"
-        elif not item.rationale.strip():
-            reason = "missing_feasibility_rationale"
+        elif item.repair is not None:
+            reason = "contradictory_repair"
         elif scope in {"cross_paragraph", "whole_passage"} and len(paragraphs) < 2:
             reason = "insufficient_paragraph_coverage"
         elif scope == "opening" and paragraphs - set(list(index.paragraphs)[:2]):
@@ -349,10 +402,14 @@ def approve_references(response, index, candidates):
     return tuple(result), rejected
 
 
-def require_reference_coverage(requirements, references, rejected):
+def require_reference_coverage(requirements, references, rejected, *, repair_hints=None):
+    repair_hints = repair_hints or {}
     defects = [
         _feasibility_failure(
-            row["slot"], {"reason": "no_defensible_reference", "candidates": rejected}
+            row["slot"], {
+                "reason": "no_defensible_reference", "candidates": rejected,
+                "repair": repair_hints.get(row["slot"]),
+            }
         )
         for row in requirements
         if row["family"] == "REFERENCE_IDENTIFICATION"
@@ -406,15 +463,24 @@ def instruction(stage):
             "writing questions. Echo passage_version. "
             "Return slots as an object keyed by the exact slot_requirements slot IDs. "
             "Omit the slot field inside each value and do not add keys for reference candidates, "
-            "distractors or supporting evidence. Check family, competency, reading_operation, "
-            "evidence_scope, difficulty and any max_words. Identify a distinct opportunity and "
-            "cite its exact supporting sentence IDs. Mark infeasible if evidence or "
-            "the intended reading demand is missing. For synthesis cite separated contributions "
-            "that together yield an interpretation neither paragraph gives alone. Use the full "
+            "distractors or supporting evidence. Check each requirement, family, competency, "
+            "reading_operation, evidence_scope, difficulty and any max_words. Identify a "
+            "distinct, passage-supported opportunity and cite its exact supporting sentence IDs. "
+            "Explain what the evidence enables and why it supports the intended difficulty. "
+            "Mark infeasible if the information or reading demand is missing or the slot would "
+            "require outside knowledge. For a missing opportunity that can be added coherently, "
+            "give repair as a single existing paragraph and a concrete revision objective. "
+            "Otherwise use null for repair, including for all feasible slots. Check the full "
+            "passage for level, genre and coherence, including revised paragraph transitions. "
+            "Report coherence_issue as null if those checks pass or describe the specific issue. "
+            "For synthesis cite each necessary paragraph and explain how their contributions "
+            "together yield an interpretation none gives alone. Use the full "
             "text and distributed support for gist. For verdicts consider all paragraphs and "
             "possible contradictions. Do not write questions. "
             "Propose candidates only for REFERENCE_IDENTIFICATION slots. Quote the exact target "
-            "and prior antecedent (up to four words). Cite their paragraph and sentence IDs and "
+            "and prior antecedent (up to four words). Keep the exact allocated slot ID in each "
+            "reference candidate, using its separate id field for candidate identity. "
+            "Cite their paragraph and sentence IDs and "
             "all supporting sentence IDs. Explain the grammar that makes the antecedent unique. "
             "A target may be a pronoun or a nominal expression. Avoid dummy or generic pronouns, "
             "speaker/addressee references and unresolved competing antecedents. "

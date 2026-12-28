@@ -75,6 +75,7 @@ from app.assessment.reading.validation import (
     normalize_count_variants,
     passage_length_ok,
     validate_candidate,
+    validate_passage_text,
     validate_review,
     validate_review_contract,
 )
@@ -93,7 +94,7 @@ from app.footprints import footprint, traced
 from . import attempt_log
 from . import authoring as timed
 from . import scope as scoped
-from .allocation import validate_revision
+from .allocation import recover_families, validate_revision
 
 # Passage, feasibility, reference review, questions and final blind review.
 GENERATION_OPERATIONS = 3 + len(preflight.STAGES)
@@ -504,7 +505,9 @@ def _feasibility_schema(schema, requirements):
         row["slot"] for row in requirements if row["family"] == "REFERENCE_IDENTIFICATION"
     ]
     if reference_slots:
-        definitions["ReferenceCandidate"]["properties"]["slot"] = {"enum": reference_slots}
+        definitions["ReferenceCandidate"]["properties"]["slot"] = {
+            "type": "string", "enum": reference_slots,
+        }
     return schema
 
 
@@ -887,64 +890,6 @@ def _english_slot_guidance(questions):
     return "".join("\n" + line for line in lines)
 
 
-def _passage_fact_plan(questions):
-    """Describe assessment opportunities, never draft the questions themselves.
-
-    This is deterministic guidance derived from the allocation and is appended to
-    the one passage-planning/writing call. It deliberately avoids prescribing a
-    fact for each slot: repeated model-selected facts made the prose formulaic.
-    """
-    families = {q["family"] for q in questions}
-    competencies = {q.get("competency") for q in questions}
-    facts = [
-        "Make the content worth reading on its own: a specific situation, "
-        "a clear line of thought and naturally connected paragraphs.",
-        "Provide accessible explicit statements as well as material that requires "
-        "inference or synthesis, so the passage can support the allocated range "
-        "of reading operations without becoming a list of facts.",
-    ]
-    if "REFERENCE_IDENTIFICATION" in families:
-        facts.append(
-            "Include a short, contextually clear reference to a previously named entity or idea. "
-            "A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause "
-            "structure or the flow of ideas resolve the referent uniquely, and include other "
-            "passage entities that could serve as plausible incorrect options."
-        )
-    if "YES_NO_NOT_GIVEN" in families:
-        facts.append("Develop two contrasting views and make clear which view the writer endorses.")
-    extracts = sum(q["family"] in EXTRACTIVE for q in questions)
-    if extracts:
-        facts.append(
-            f"Include {extracts} separate extractable details in different sentences, such as a "
-            "distinctive number, date or named object stated exactly once."
-        )
-    if "R09" in competencies:
-        facts.append(
-            "Put a claim and a specific example or qualification that changes its interpretation "
-            "in two different paragraphs."
-        )
-    if "R04" in competencies:
-        facts.append("Place two concrete clues in separate sentences for an implied conclusion.")
-    if families.intersection({"TABLE_COMPLETION", "FLOWCHART_COMPLETION"}):
-        facts.append("Include comparable attributes or a sequence of clearly ordered steps.")
-    if "VOCABULARY_IN_CONTEXT" in families:
-        facts.append("Use precise words whose meaning is recoverable from the surrounding text.")
-    if "R05" in competencies:
-        facts.append("Signal shifts, contrasts or qualifications in the argument.")
-    if "R08" in competencies:
-        facts.append("Develop the writer's viewpoint and distinguish it from quoted views.")
-    if families.intersection({"MATCHING_HEADING", "MATCHING_INFORMATION"}) or "R01" in competencies:
-        facts.append(
-            "Give each paragraph a distinct main idea, developed with identifiable details."
-        )
-    if "SHORT_ANSWER" in families:
-        facts.append(
-            "Where a simple count fits the topic, state it alongside the countable noun. "
-            "Use another distinctive literal detail where a quantity would feel forced."
-        )
-    return facts
-
-
 REFERENCE_INSTRUCTIONS = (
     "Use one approved_references entry for the exact question slot. Copy its target paragraph "
     "and text into expression, and its antecedent paragraph and text into referent. Use the "
@@ -986,6 +931,15 @@ def _segment_prompt(segment, data):
     words = plan["words"]
     if segment == "length_repair":
         repair = data["passage_repair"]
+        if repair.get("mode") == "opportunity":
+            return (
+                "\nRevise only the listed paragraphs to add the missing reading opportunities. "
+                "Use the complete source passage and opportunity blueprint. Preserve facts, "
+                "voice, genre, level and transitions to untouched paragraphs. Keep the existing "
+                f"opportunities and the assembled passage within {words['min']}–{words['max']} "
+                "words. Use the existing paragraph lengths as targets. Return only complete "
+                "paragraph replacements with their original refs. Do not write questions."
+            )
         action = "Expand" if repair["target_words"] > repair["original_words"] else "Compress"
         return (
             f"\n{action} only the listed paragraph refs in the supplied {plan['genre']}. "
@@ -998,7 +952,7 @@ def _segment_prompt(segment, data):
             "in place and their total is included in unchanged_words. Use the prior attempt's "
             "measured result if supplied. Follow each paragraph's development objective. "
             "Preserve the topic, chronology, viewpoint, facts, attribution and transitions. "
-            f"Maintain the assigned difficulty and reading opportunities. {plan['complexity']} "
+            f"Maintain the assigned level and all required_opportunities. {plan['complexity']} "
             "For compression, combine redundant explanations and preserve details needed "
             "for the allocated reading operations. For expansion, develop the existing ideas "
             "with concrete context, examples or consequences. Avoid filler and invented claims. "
@@ -1019,8 +973,13 @@ def _segment_prompt(segment, data):
         "Develop complete prose, including explanations, examples, qualifications or consequences "
         "that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics "
         "and citations. Use a fresh title. Return only passages with slot, title and paragraphs. "
-        "Each paragraph has consecutive ref and text."
-    ) + "".join(f"\n- {fact}" for fact in _passage_fact_plan(plan["questions"]))
+        "Each paragraph has consecutive ref and text. Develop a distinct opportunity for every "
+        "entry in required_opportunities, following its reading operation, evidence scope and "
+        "difficulty. Integrate the opportunities into the prose. Keep opening evidence in a or b "
+        "and develop complementary evidence for synthesis in different paragraphs. Use short "
+        "facts for extractive slots and distinguish the writer's view from attributed views. "
+        "Address any missing opportunities reported in defects. Do not write questions or keys."
+    )
 
 
 def _development_plan(plan, count):
@@ -1071,14 +1030,6 @@ def _development_plan(plan, count):
     base, remainder = divmod(target, count)
     return {
         "target_words": target,
-        "reading_opportunities": list(
-            dict.fromkeys(
-                plan.get("operations", {}).get(
-                    q.get("competency"), q.get("competency", q["family"])
-                )
-                for q in plan["questions"]
-            )
-        ),
         "paragraphs": [
             {
                 "ref": ref,
@@ -1126,7 +1077,6 @@ def _repair_plan(plan, passage, counts):
         "target_change": target - current,
         "minimum_change": max(plan["words"]["min"] - current, current - plan["words"]["max"], 0),
         "unchanged_words": current - sum(row["original_words"] for row in selected),
-        "reading_opportunities": rows["reading_opportunities"],
         "paragraphs": sorted(selected, key=lambda row: row["ref"]),
     }
 
@@ -1401,59 +1351,16 @@ def _repair_passage(ask, room, record_failure, details, settings, plan, passage)
     raise AssertionError("Passage repair exhausted without a verdict")
 
 
-def _author_module(ask, room, record_failure, details, settings):
-    def request(schema, segment, data, attempts, reserve):
-        data = {**data, "segment": segment, "_http_reserve": reserve}
-        for index in range(attempts):
-            try:
-                return ask(schema, "generate", data)
-            except DraftFailure as exc:
-                code = str(exc)
-                if code == "schema_validation":
-                    data = {
-                        **data,
-                        "defects": [defect.record() for defect in exc.defects],
-                    }
-                retryable = (
-                    {"schema_validation", "invalid_json"}
-                    | IMMEDIATE_RETRIES
-                    | reliability.OPERATION_RETRIES
-                )
-                if index + 1 < attempts and code in retryable and room(1 + reserve):
-                    record_failure(exc, terminal=False)
-                    continue
-                raise
-
-    plan = details["slots"][0]
-    bounds = plan["paragraphs"]
-    count = (bounds["min"] + bounds["max"]) // 2
-    passage_plan = {**plan, "operations": details.get("_reading_operations", {})}
-    passage = request(
-        scoped.PassageResponse,
-        "passage",
-        {**details, "passage_plan": _development_plan(passage_plan, count)},
-        settings.reading_passage_attempts,
-        GENERATION_OPERATIONS - 1,
-    )
-    passage = _repair_passage(ask, room, record_failure, details, settings, passage_plan, passage)
-    frozen = passage.model_dump()["passages"]
-    attempt_log.record(
-        "passage", "passage-frozen", status="passed", data=frozen, section="Passage generation",
-    )
-    question_data = {
-        key: value for key, value in details.items() if key != "_reading_operations"
-    } | {"frozen_passages": frozen}
-    index = FrozenPassageIndex.freeze(frozen[0])
-    question_data.update(index.packet())
-    requirements = preflight.slot_requirements(plan, details.get("_reading_operations", {}))
-    assessment_data = {**question_data, "slot_requirements": requirements}
+def _prepare_passage(request, data, index, requirements, remaining):
+    assessment_data = {**data, "slot_requirements": requirements}
     feasibility = request(
         preflight.FeasibilityResponse, preflight.PLANNING, assessment_data,
-        settings.reading_question_attempts, 3,
+        remaining[preflight.PLANNING], 3,
     )
     preflight.validate_feasibility(feasibility, index, requirements)
     candidates, rejected = preflight.eligible_references(feasibility, index, requirements)
     references = ()
+    repair_hints = {}
     if candidates:
         review = request(
             preflight.ReferenceReviewResponse, preflight.REVIEW,
@@ -1468,16 +1375,162 @@ def _author_module(ask, room, record_failure, details, settings):
                 }
                 for candidate in candidates
             ]},
-            settings.reading_question_attempts, 2,
+            remaining[preflight.REVIEW], 2,
         )
         references, review_rejections = preflight.approve_references(review, index, candidates)
         rejected.update(review_rejections)
+        for candidate in candidates:
+            if review_rejections.get(candidate.id) in {
+                "ambiguous", "unsupported", "insufficient_context",
+            }:
+                repair_hints.setdefault(candidate.slot, {
+                    "paragraph": candidate.target.paragraph,
+                    "objective": "Clarify the referring expression so its grammatical relationship "
+                    "establishes one antecedent in context.",
+                })
     attempt_log.record("questions", "preflight-verdict", data={
         "passage_version": index.version, "slots": feasibility.slots,
         "approved": references, "rejected": rejected,
     }, section="Question generation")
-    preflight.require_reference_coverage(requirements, references, rejected)
-    preparation = preflight.Preparation(index, tuple(feasibility.slots), references)
+    preflight.require_reference_coverage(
+        requirements, references, rejected, repair_hints=repair_hints,
+    )
+    return preflight.Preparation(index, tuple(feasibility.slots), references)
+
+
+def _index_passage(passage, data, *, previous=None):
+    _check_segment_slots(passage, {**data, "segment": "passage"})
+    frozen = passage.model_dump()["passages"]
+    source = frozen[0]
+    plan = data["slots"][0]
+    prose = [paragraph["text"] for paragraph in source["paragraphs"]]
+    words = plan["words"]
+    count = sum(map(word_count, prose))
+    if not passage_length_ok(count, words["min"], words["max"]):
+        raise DraftFailure(Defect("passage_length_check", "passage_length", plan["slot"],
+                                 observed=count))
+    try:
+        validate_passage_text(source["title"], prose, "en", check_repetition=True)
+    except ReadingError as exc:
+        raise DraftFailure(Defect("passage_validation", str(exc), plan["slot"])) from None
+    index = previous.revise(source) if previous else FrozenPassageIndex.freeze(source)
+    return {**data, "frozen_passages": frozen, **index.packet()}, index
+
+
+def _opportunity_patch(index, repairs):
+    paragraphs = {}
+    for slot, hint in repairs.items():
+        ref = hint["paragraph"]
+        row = paragraphs.setdefault(ref, {
+            "ref": ref, "target_words": word_count(index.paragraphs[ref]), "objectives": [],
+        })
+        row["objectives"].append({"slot": slot, "objective": hint["objective"]})
+    return {"mode": "opportunity", "paragraphs": list(paragraphs.values())}
+
+
+def _author_module(ask, room, record_failure, details, settings, *, recover_allocation=None):
+    remaining = dict.fromkeys(preflight.STAGES, settings.reading_question_attempts)
+    repairs_left = settings.reading_length_repairs
+
+    def request(schema, segment, data, attempts, reserve):
+        data = {**data, "segment": segment, "_http_reserve": reserve}
+        for attempt in range(attempts):
+            if segment in remaining:
+                remaining[segment] -= 1
+            try:
+                return ask(schema, "generate", data)
+            except DraftFailure as exc:
+                code = str(exc)
+                if code == "schema_validation":
+                    data = {**data, "defects": [defect.record() for defect in exc.defects]}
+                retryable = (
+                    {"schema_validation", "invalid_json"}
+                    | IMMEDIATE_RETRIES
+                    | reliability.OPERATION_RETRIES
+                )
+                if attempt + 1 < attempts and code in retryable and room(1 + reserve):
+                    record_failure(exc, terminal=False)
+                    continue
+                raise
+        raise DraftFailure(Defect("budget", "call_budget"))
+
+    def length_repair_ask(schema, operation, data):
+        nonlocal repairs_left
+        repairs_left -= 1
+        return ask(schema, operation, data)
+
+    operations = details.get("_reading_operations", {})
+    details = {key: value for key, value in details.items() if key != "_reading_operations"}
+    plan = details["slots"][0]
+    bounds = plan["paragraphs"]
+    count = (bounds["min"] + bounds["max"]) // 2
+    requirements = preflight.slot_requirements(plan, operations)
+    blueprint = {
+        "level": plan["band"], **_development_plan(plan, count),
+        "required_opportunities": requirements,
+    }
+    attempt_log.record("passage", "opportunity-blueprint", data={"slot": plan["slot"], **blueprint})
+    passage = request(
+        scoped.PassageResponse, "passage", {**details, "passage_plan": blueprint},
+        settings.reading_passage_attempts, GENERATION_OPERATIONS - 1,
+    )
+    passage = _repair_passage(
+        length_repair_ask, room, record_failure,
+        {**details, "required_opportunities": requirements}, settings, plan, passage,
+    )
+    question_data, index = _index_passage(passage, details)
+    try:
+        preparation = _prepare_passage(request, question_data, index, requirements, remaining)
+    except DraftFailure as failure:
+        if str(failure) != "infeasible_question_slot":
+            raise
+        repairs, reallocations = {}, set()
+        for defect in failure.defects:
+            if not isinstance(defect.observed, dict):
+                raise
+            if hint := defect.observed.get("repair"):
+                repairs[defect.entity] = hint
+            elif defect.observed.get("allocation_recovery"):
+                reallocations.add(defect.entity)
+            else:
+                raise
+        reserve = GENERATION_OPERATIONS - 1
+        if (
+            not all(remaining.values()) or not room(reserve + bool(repairs))
+            or (repairs and not repairs_left)
+        ):
+            raise
+        if reallocations:
+            revised = recover_allocation(reallocations) if recover_allocation else None
+            if revised is None:
+                raise
+            details = {**details, "slots": revised}
+            requirements = preflight.slot_requirements(revised[0], operations)
+        record_failure(failure, terminal=False)
+        if repairs:
+            patch = _opportunity_patch(index, repairs)
+            passage = request(
+                scoped.ParagraphRepair, "length_repair", {
+                    **details, "previous_passages": question_data["frozen_passages"],
+                    "passage_repair": patch, "required_opportunities": requirements,
+                    "source_passage_version": index.version,
+                }, 1, reserve,
+            )
+        question_data, revised_index = _index_passage(passage, details, previous=index)
+        if repairs and revised_index.version == index.version:
+            raise failure
+        attempt_log.record("passage", "opportunity-recovery", data={
+            "source_passage_version": index.version, "passage_version": revised_index.version,
+            "revised_paragraphs": sorted({hint["paragraph"] for hint in repairs.values()}),
+            "reallocated_slots": sorted(reallocations),
+        })
+        preparation = _prepare_passage(
+            request, question_data, revised_index, requirements, remaining,
+        )
+    attempt_log.record(
+        "passage", "passage-frozen", status="passed", data=question_data["frozen_passages"],
+        section="Passage generation",
+    )
     question_data.update(preparation.guidance(row["slot"] for row in requirements))
     questions = request(
         scoped.QuestionResponse,
@@ -1867,7 +1920,7 @@ class ConfiguredContent:
                         minItems=len(refs), maxItems=len(refs),
                     )
                 return _strict_schema(
-                    full, keep_constraints=keyed or segment in ("length_repair", preflight.PLANNING),
+                    full, keep_constraints=keyed or segment == "length_repair",
                     require_all=(
                         not review or transport_config.output_mode == "strict_json_schema"
                         or transport_config.output_mode == "function"
@@ -2538,7 +2591,7 @@ def _restore_assembly(candidate: Candidate, frozen: dict) -> Assembly:
         requirements = preflight.slot_requirements(frozen["slots"][0], {})
         preflight.validate_feasibility(preflight.FeasibilityResponse(
             passage_version=preparation.index.version, slots=list(preparation.feasibility),
-            reference_candidates=[],
+            reference_candidates=[], coherence_issue=None,
         ), preparation.index, requirements)
         preflight.require_reference_coverage(requirements, preparation.references, {})
         verify_restored_references(draft, assembly)
@@ -3463,6 +3516,26 @@ def _generate(
             ),
         )
 
+        def recover_allocation(failed_slots):
+            nonlocal allocations, slots
+            original = slots[0]["questions"]
+            affected = {i for i, row in enumerate(original) if row["slot"] in failed_slots}
+            revised = recover_families(ctx.blueprint, allocations, affected)
+            if revised is None:
+                return None
+            replacement = slot_table(ctx, revised)
+            changes = [
+                {"original": before, "replacement": after}
+                for before, after in zip(original, replacement[0]["questions"], strict=True)
+                if before != after
+            ]
+            attempt_log.record("configuration", "allocation-recovered", status="passed", data={
+                "failed_slots": sorted(failed_slots), "changes": changes,
+            }, section="Generation configuration")
+            provenance["allocation_recovery"] = changes
+            allocations, slots = revised, replacement
+            return slots
+
         def ask(schema, operation, data):
             nonlocal calls, requests, carry_delay
             footprint(f"reading.bank.provider_operation:{operation}")
@@ -3905,6 +3978,7 @@ def _generate(
                 draft, preparation = _author_module(
                     ask, room, record_failure,
                     {**details, "_reading_operations": reading_operations}, settings,
+                    recover_allocation=recover_allocation,
                 )
                 provenance["stages"]["generate_draft"] = "passed"
             else:

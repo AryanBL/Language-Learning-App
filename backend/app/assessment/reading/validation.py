@@ -281,6 +281,23 @@ def passage_length_ok(count: int, minimum: int, maximum: int, *, relaxed: bool =
     return minimum <= count <= maximum
 
 
+def validate_passage_text(title, paragraphs, language, *, check_repetition):
+    prose = "\n\n".join(paragraphs)
+    require(bool(paragraphs) and all(text.strip() for text in paragraphs), "empty_paragraph")
+    require(not any(LEAKAGE.search(text) for text in (title or "", prose)), "answer_leakage")
+    require(not MODEL_DIRECTIVE.search(prose), "passage_directive")
+    try:
+        check_language(prose, language)
+    except ValueError:
+        raise ReadingError("language_mismatch") from None
+    if check_repetition:
+        require(distinct(normal(text) for text in paragraphs), "repeated_paragraph")
+        sentences = [
+            normal(s) for s in re.split(r"[.?!]\s+", prose) if word_count(s) > 7
+        ]
+        require(distinct(sentences), "repeated_sentence")
+
+
 def validate_public(
     public: PublicModule, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
 ):
@@ -335,15 +352,10 @@ def validate_public(
                 and spec.genre_purposes.get(passage.genre) == passage.reading_purpose,
                 "genre_topic",
             )
-            require(
-                bool(passage.paragraphs) and all(p.text.strip() for p in passage.paragraphs),
-                "empty_paragraph",
+            validate_passage_text(
+                passage.title, [p.text for p in passage.paragraphs], public.language,
+                check_repetition=bool(spec.paragraphs),
             )
-            require(not MODEL_DIRECTIVE.search(passage.text), "passage_directive")
-            try:
-                check_language(passage.text, public.language)
-            except ValueError:
-                raise ReadingError("language_mismatch") from None
             units = [u for u in public.scoring_units if u.passage_id == passage.id]
             require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
             if is_weighted(ctx.skill_version):
@@ -354,11 +366,6 @@ def validate_public(
                 )
             if spec.paragraphs:
                 require(spec.paragraphs.includes(len(passage.paragraphs)), "paragraph_count")
-                require(distinct(normal(p.text) for p in passage.paragraphs), "repeated_paragraph")
-                sentences = [
-                    normal(s) for s in re.split(r"[.?!]\s+", passage.text) if word_count(s) > 7
-                ]
-                require(distinct(sentences), "repeated_sentence")
             seen_prompts = set()
             for unit in units:
                 signature = normal(unit.prompt).strip(" .?!")

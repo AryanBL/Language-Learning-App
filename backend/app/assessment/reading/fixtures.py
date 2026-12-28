@@ -244,11 +244,11 @@ class ReadingFixture:
             items = draft.model_dump()["questions"]
             for slot, item in zip(data["slot_requirements"], items, strict=True):
                 if item["family"] == "REFERENCE_IDENTIFICATION":
-                    ids = ["b1", "b2", "b3"]
+                    ids = [s["id"] for s in sentences if s["paragraph"] == "b"][:3]
                     candidates.append({
                         "id": "ref-register", "slot": item["slot"], "reference_type": "pronoun",
-                        "target": {**item["expression"], "sentence_id": "b2"},
-                        "antecedent": {**item["referent"], "sentence_id": "b1"},
+                        "target": {**item["expression"], "sentence_id": ids[1]},
+                        "antecedent": {**item["referent"], "sentence_id": ids[0]},
                         "context_sentence_ids": ids,
                         "grammatical_explanation": "The pronoun resumes the preceding subject.",
                         "distractors": [
@@ -269,16 +269,17 @@ class ReadingFixture:
                 })
             return {
                 "passage_version": data["passage_version"], "slots": rows,
-                "reference_candidates": candidates,
+                "reference_candidates": candidates, "coherence_issue": None,
             }
         if data.get("segment") == preflight.REVIEW:
             antecedent = "The anchors" if data["slots"][0]["band"] == "C1" else "The register"
+            sentence_id = next(s["id"] for s in data["sentence_index"] if s["paragraph"] == "b")
             return {
                 "passage_version": data["passage_version"],
                 "verdicts": [{
                     "id": item["id"], "verdict": "unique",
                     "resolved_antecedent": {
-                        "paragraph": "b", "sentence_id": "b1", "text": antecedent,
+                        "paragraph": "b", "sentence_id": sentence_id, "text": antecedent,
                     },
                     "explanation": "The pronoun resumes the preceding subject.",
                     "distractors": [{

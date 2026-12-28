@@ -8,7 +8,7 @@ passage, so a later tokenizer change cannot change an existing citation.
 import json
 import re
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from types import MappingProxyType
 
@@ -61,6 +61,28 @@ class FrozenPassageIndex:
                 (p["ref"], p["text"]) for p in passage["paragraphs"]
             ]
         )
+
+    def revise(self, passage: dict):
+        """Retain untouched coordinates and retire sentence IDs in rewritten paragraphs."""
+        if self.matches(passage):
+            return self
+        paragraphs = {p["ref"]: p["text"] for p in passage["paragraphs"]}
+        if (
+            passage["slot"] != self.slot or passage["title"] != self.title
+            or list(paragraphs) != list(self.paragraphs)
+        ):
+            raise ValueError("passage_version_mismatch")
+        sentences = {}
+        for ref, text in paragraphs.items():
+            if text == self.paragraphs[ref]:
+                sentences.update((key, row) for key, row in self.sentences.items()
+                                 if row.paragraph == ref)
+                continue
+            revision = sha256(f"{self.version}:{text}".encode()).hexdigest()[:12]
+            for sentence in sentence_index({ref: text}).values():
+                key = f"{sentence.id}-{revision}"
+                sentences[key] = replace(sentence, id=key)
+        return self._from_sentences(passage, sentences)
 
     def packet(self) -> dict:
         return {

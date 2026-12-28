@@ -47,7 +47,7 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
 
     # Replay the same per-slot content under the corrected wire shape. An independent
     # reference review would still be required before this passage could reach questions.
-    keyed = {**raw, "slots": {
+    keyed = {**raw, "coherence_issue": None, "slots": {
         row["slot"]: {k: v for k, v in row.items() if k != "slot"}
         for row in raw["slots"] if row["slot"] != "q-a-6-ref"
     }}
@@ -58,6 +58,10 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     assert preflight.eligible_references(response, index, requirements)[1] == {
         "ref-a": "invalid_candidate_id_or_slot",
     }
+    candidate = response.reference_candidates[0].model_copy(update={"slot": "q-a-6"})
+    assert preflight.reference_issue(candidate, index) == "invalid_target_location"
+    candidate.target.text = "Their shared certainty"
+    assert preflight.reference_issue(candidate, index) == "invalid_reference_type"
     keyed["slots"]["q-a-6-ref"] = keyed["slots"]["q-a-6"]
     with pytest.raises(bank.DraftFailure, match="schema_validation"):
         bank._unpack_feasibility(keyed, requirements, [])
@@ -81,7 +85,8 @@ def test_recorded_b2_repair_keeps_all_returned_words_and_still_misses_hard_floor
     patch = scope.ParagraphRepair.model_validate(replay["repair"])
     recorded_scope = {"paragraphs": [{"ref": p.ref} for p in patch.replacements]}
     repaired = bank._apply_passage_repair(
-        original, patch, {"slots": slots, "passage_repair": recorded_scope, "segment": "length_repair"},
+        original, patch,
+        {"slots": slots, "passage_repair": recorded_scope, "segment": "length_repair"},
     )
     assert repaired.passages[0].paragraphs == patch.replacements
     assert bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"] == 458

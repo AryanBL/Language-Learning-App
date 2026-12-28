@@ -37,6 +37,19 @@ def blocks(values):
         yield [NAMES[n] for n in names.split("/")], ["R" + s for s in skills.split(",")]
 
 
+def _ordered_blocks(units, pending):
+    if not units:
+        if not pending:
+            yield []
+        return
+    family = units[0][0]
+    for i, (families, skills) in enumerate(pending):
+        size = len(skills)
+        if family in families and units[:size] == [(family, skill) for skill in skills]:
+            for tail in _ordered_blocks(units[size:], pending[:i] + pending[i + 1 :]):
+                yield [(families, size), *tail]
+
+
 def validate_revision(bp, allocations):
     """A supplied plan must be a permutation of the same legal task blocks."""
     require(bp.version == BLUEPRINT_VERSION and len(allocations) == len(bp.specs), "allocation")
@@ -50,20 +63,8 @@ def validate_revision(bp, allocations):
         )
         units = list(zip(plan.families, plan.competencies, strict=True))
 
-        def matches_blocks(remaining, pending):
-            if not remaining:
-                return not pending
-            for i, (families, skills) in enumerate(pending):
-                if remaining[0][0] not in families:
-                    continue
-                block = [(remaining[0][0], skill) for skill in skills]
-                if remaining[: len(block)] == block and matches_blocks(
-                    remaining[len(block) :], pending[:i] + pending[i + 1 :]
-                ):
-                    return True
-            return False
-
-        require(matches_blocks(units, list(blocks(spec.blocks))), "allocation")
+        require(next(_ordered_blocks(units, list(blocks(spec.blocks))), None) is not None,
+                "allocation")
     require(
         len({p.genre for p in allocations}) == len(allocations)
         and len({p.topic for p in allocations}) == len(allocations),
@@ -85,6 +86,35 @@ def _valid_mix(bp, allocations):
             for a, s in zip(allocations, bp.specs, strict=True)
         )
     )
+
+
+def recover_families(bp, allocations, affected_positions):
+    """Change only affected task blocks with alternatives in the existing blueprint."""
+    validate_revision(bp, allocations)
+    # Reading v2.6.0 allocates one passage per bank module.
+    spec, = bp.specs
+    original, = allocations
+    units = list(zip(original.families, original.competencies, strict=True))
+    if not affected_positions or not affected_positions.issubset(range(len(units))):
+        return None
+    for ordering in _ordered_blocks(units, list(blocks(spec.blocks))):
+        offset = 0
+        choices = []
+        for families, size in ordering:
+            assigned = original.families[offset]
+            positions = range(offset, offset + size)
+            choices.append([
+                [family] * size for family in families
+                if (family != assigned) == bool(affected_positions.intersection(positions))
+                and all(original.competencies[i] in COMPATIBLE[family] for i in positions)
+            ])
+            offset += size
+        for combination in product(*choices):
+            revised = [original.model_copy(update={"families": sum(combination, [])})]
+            if _valid_mix(bp, revised):
+                validate_revision(bp, revised)
+                return revised
+    return None
 
 
 def allocate(bp, randomize, *, exclude=(), metadata=None):
