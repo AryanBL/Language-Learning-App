@@ -1,6 +1,7 @@
 """Private deterministic dependencies and a separate, read-only public supplement."""
 
 import re
+from copy import deepcopy
 from typing import Protocol
 
 from pydantic import Field
@@ -182,6 +183,17 @@ def packet(details, *, index=None):
         )
         if index is not None:
             packet.update(index.packet())
+    interactions = any(
+        defect["code"] in {"review_leakage", "cross_question_leakage", "duplicate_prompt"}
+        for defect in details.get("defects", ())
+    )
+    if interactions:
+        packet["fixed_questions"] = [
+            {key: value for key, value in question.items()
+             if key in {"slot", "family", "prompt", "options", "group"}}
+            for question in prev["questions"] if question["slot"] not in scope
+        ]
+        packet["fixed_group_banks"] = [g for g in passage["groups"] if g["ref"] not in groups]
     if any(q["family"] in EXTRACTIVE for q in plan["questions"]):
         fixed_questions = [q for q in prev["questions"] if q["slot"] not in scope]
         fixed_groups = [g for g in passage["groups"] if g["ref"] not in groups]
@@ -196,4 +208,4 @@ def packet(details, *, index=None):
                 ]
             )
         )
-    return packet
+    return deepcopy(packet)

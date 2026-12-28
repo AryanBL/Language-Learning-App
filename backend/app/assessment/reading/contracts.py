@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import BeforeValidator, Field
 
 from app.assessment.contracts import Band, Contract, Language
 
@@ -230,6 +230,24 @@ ReviewDimension = Literal[
     "clarity",
     "independence",
     "not_given",
+    "ambiguity",
+    "answerability",
+    "reference",
+    "synthesis",
+]
+
+
+def _review_severity(value):
+    # Saved v2.6.0 reviews used these two names for the same decisions.
+    if value == "critical":
+        return "blocking"
+    if value == "minor":
+        return "advisory"
+    return value
+
+
+ReviewSeverity = Annotated[
+    Literal["blocking", "major", "advisory"], BeforeValidator(_review_severity)
 ]
 
 
@@ -237,7 +255,7 @@ class ReviewFinding(Contract):
     dimension: ReviewDimension | Literal["difficulty"]
     affected_ids: list[Id]
     reason: Text
-    severity: Literal["critical", "major", "minor"] | None = None
+    severity: ReviewSeverity
     evidence_ids: list[Id] = Field(default_factory=list)
     scope: Literal["passage", "local", "question"] | None = None
     intended_difficulty: str | None = None

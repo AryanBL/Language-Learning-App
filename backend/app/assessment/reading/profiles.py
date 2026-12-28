@@ -24,7 +24,7 @@ class ValidationProfile:
     difficulty_requires_finding: bool
     max_review_attempts: int
     max_refinements: int
-    repeat_before_regenerate: int
+    max_stalled_refinements: int
 
 
 MODERN = ValidationProfile(
@@ -37,7 +37,7 @@ MODERN = ValidationProfile(
     difficulty_requires_finding=True,
     max_review_attempts=3,
     max_refinements=3,
-    repeat_before_regenerate=2,
+    max_stalled_refinements=2,
 )
 
 def for_skill(skill_version: str | None) -> ValidationProfile:

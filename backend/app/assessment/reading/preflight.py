@@ -425,9 +425,11 @@ def instruction(stage):
 
 
 def for_refinement(preparation, plan, prior_questions, scope, defects):
-    """Retire the relationship after a blind educational rejection of that item."""
+    """Retire a rejected reference while retaining valid relationships in dependent items."""
     affected = {
-        row["entity"] for row in defects if row["stage"] == "review" and row.get("entity") in scope
+        row["entity"] for row in defects
+        if row["stage"] == "review" and row.get("entity") in scope
+        and row["code"] != "review_leakage"
     }
     retired = []
     for row in prior_questions:

@@ -17,7 +17,6 @@ from app.assessment.reading.contracts import (
 )
 from app.assessment.reading.decisions import (
     FindingRef,
-    ProgressTracker,
     acceptance,
     difficulty_verdict_issue,
     review_contract_issues,
@@ -48,10 +47,11 @@ def test_profiles_and_categories_are_explicit():
     assert defect.record()["category"] == "execution"
 
 
-def test_minor_warns_but_blocks_only_major_and_critical():
-    minor = FindingRef("review_style", "q1", "minor")
-    assert acceptance([minor])["accepted"] is True
-    for severity in ("major", "critical"):
+def test_advisory_warns_and_major_and_blocking_reject():
+    advisory = FindingRef("review_style", "q1", "advisory")
+    assert acceptance([advisory])["accepted"] is True
+    assert acceptance([advisory])["warnings"] == ["review_style"]
+    for severity in ("major", "blocking"):
         decision = acceptance([FindingRef("review_clarity", "q1", severity)])
         assert decision["accepted"] is False
 
@@ -125,8 +125,9 @@ def test_wrong_answer_never_passes_even_with_warnings(monkeypatch):
     result = assemble(draft, ctx, slots, "wrong")
     candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
     review = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
-    unit = next(u for u in review.units if isinstance(u.answer, str) and u.answer)
-    wrong = "definitely-wrong-answer"
+    public = next(u for u in candidate.public.scoring_units if u.family == "MULTIPLE_CHOICE")
+    unit = next(u for u in review.units if u.unit_id == public.id)
+    wrong = next(option.id for option in public.response.options if option.id != unit.answer)
     review = review.model_copy(update={
         "contract_version": "2.6.0",
         "evidence_provenance": [
@@ -140,13 +141,6 @@ def test_wrong_answer_never_passes_even_with_warnings(monkeypatch):
     with pytest.raises(Exception, match="review_disagreement"):
         validate_review(candidate, review, warnings=[])
 
-
-def test_progress_detection_stops_repeating_same_repair():
-    tracker = ProgressTracker(repeat_before_regenerate=2)
-    signature = ("educational", "review_clarity", "q1")
-    assert not tracker.observe(signature)
-    assert not tracker.observe(signature)
-    assert tracker.observe(signature)
 
 
 def test_diagnostics_distinguish_first_pass_and_recovery():
@@ -181,7 +175,7 @@ def test_260_modern_profile_all_flags():
     assert profile.difficulty_requires_finding
     assert profile.max_review_attempts == 3
     assert profile.max_refinements == 3
-    assert profile.repeat_before_regenerate == 2
+    assert profile.max_stalled_refinements == 2
     with pytest.raises(ReadingError, match="unsupported_reading_skill_version"):
         for_skill("2.5.0")
 

@@ -5,16 +5,15 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .authoring import IndependentSolve
-from .contracts import Contract, ReviewDimension, ReviewQuality, Text
+from .contracts import Contract, ReviewDimension, ReviewQuality, ReviewSeverity, Text
 from .draft_contracts import Ref
 
-Severity = Literal["critical", "major", "minor"]
 DifficultyScope = Literal["passage", "local", "question"]
 
 
 class Finding(Contract):
     dimension: ReviewDimension | Literal["difficulty"]
-    severity: Severity
+    severity: ReviewSeverity
     affected: list[Ref]
     reason: Text
     evidence: list[Ref] = Field(default_factory=list)
@@ -28,9 +27,9 @@ class Finding(Contract):
         if not self.affected:
             raise ValueError("finding must name an affected passage, question, or group")
         # Only a blocking difficulty verdict needs the full structured
-        # justification. Minor difficulty notes are advisory warnings and must
+        # justification. Advisory difficulty notes are advisory warnings and must
         # not turn into contract failures just because they are brief.
-        if self.dimension == "difficulty" and self.severity != "minor":
+        if self.dimension == "difficulty" and self.severity != "advisory":
             missing = [
                 name
                 for name in (

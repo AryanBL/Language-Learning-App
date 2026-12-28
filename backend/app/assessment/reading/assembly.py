@@ -322,10 +322,11 @@ def retained_id(current: dict, previous: dict | None) -> dict:
 
 def _options(drafts, namespace, slot, previous, *, shuffle=False):
     options = {
-        ref: retained_id(
-            {"id": identifier(namespace, "option", slot, ref), "text": option.text},
-            previous.get(ref),
-        )
+        ref: {
+            "id": previous[ref]["id"] if ref in previous
+            else identifier(namespace, "option", slot, ref),
+            "text": option.text,
+        }
         for ref, option in indexed(drafts, "ref").items()
     }
     # IDs hash the candidate UUID, slot and ref, independently of the answer.
@@ -717,20 +718,17 @@ def _build_question(
             evidence = _positive(_canonical_anchors(citations, passage, ref, stage))
         else:
             evidence = _evidence(draft.evidence, passage, namespace, ref)
-    public = retained_id(
-        {
-            "id": identifier(namespace, "unit", ref),
-            "passage_id": passage.public["id"],
-            "target_band": passage.public["target_band"],
-            "family": draft.family,
-            **({"task_id": lookup(passage.groups, slot["group"])["id"]} if "group" in slot else {}),
-            "competency": slot["competency"],
-            "difficulty": slot["difficulty"],
-            "prompt": prompt,
-            "response": response,
-        },
-        old.public if old else None,
-    )
+    public = {
+        "id": old.public["id"] if old else identifier(namespace, "unit", ref),
+        "passage_id": passage.public["id"],
+        "target_band": passage.public["target_band"],
+        "family": draft.family,
+        **({"task_id": lookup(passage.groups, slot["group"])["id"]} if "group" in slot else {}),
+        "competency": slot["competency"],
+        "difficulty": slot["difficulty"],
+        "prompt": prompt,
+        "response": response,
+    }
     return QuestionRefs(passage, public, options), {
         "unit_id": public["id"],
         "answer": answer,
@@ -781,8 +779,10 @@ def assemble(
     previous: Assembly | None = None,
     previous_draft: author.Generation | None = None,
     replaces: str | None = None,
+    identifier_namespace: str | None = None,
     preparation: preflight.Preparation | None = None,
 ) -> Assembly:
+    namespace = identifier_namespace or candidate_id
     raw_passages, raw_questions = check_draft_allocation(draft, slots)
     passages: dict[str, PassageRefs] = {}
     questions: dict[str, QuestionRefs] = {}
@@ -797,7 +797,7 @@ def assemble(
                 raw_passages[ref],
                 slot,
                 ordinal,
-                candidate_id,
+                namespace,
                 previous.passages.get(ref) if previous else None,
                 shuffle=True,
                 index=preparation.index if preparation else None,
@@ -815,7 +815,7 @@ def assemble(
                     definition,
                     passage,
                     spec,
-                    candidate_id,
+                    namespace,
                     previous.questions.get(qref) if previous else None,
                     preparation,
                 )
@@ -900,7 +900,8 @@ def _review_reference(evidence, question, answer):
     def rejected(reason, count):
         return ReadingError("reference_target", observed={
             "classification": "invalid_semantic_reference", "reason": reason,
-            "selected_option_id": answer["id"], "target_match_count": count,
+            "selected_option_id": answer["id"], "selected_option_text": answer["text"],
+            "target_match_count": count,
             "expression": passage.describe_span(expression_span),
         })
 
@@ -929,22 +930,31 @@ def _review_reference(evidence, question, answer):
                           if not any(contains(anchor, span) for span in spans)]
 
 
-def _finding_record(finding, entities, evidence_entities):
-    data = finding.model_dump()
-    record = {
-        "dimension": finding.dimension,
-        "reason": finding.reason,
-        "affected_ids": [lookup(entities, ref) for ref in finding.affected],
+def _finding_record(finding, entities, evidence_entities, question_slots, index):
+    def resolve(field, refs, available, code):
+        seen = set()
+        for position, ref in enumerate(refs):
+            if ref not in available or ref in seen:
+                raise DraftFailure(Defect(
+                    "review_contract", code, path=("findings", index, field, position),
+                    invalid_reference=ref, available_identifiers=tuple(available),
+                    observed={"reference": ref, "duplicate": ref in seen},
+                ))
+            seen.add(ref)
+        return [available[ref] for ref in refs]
+
+    if finding.dimension == "leakage" and len(set(finding.affected) & question_slots) < 2:
+        raise DraftFailure(Defect(
+            "review_contract", "finding_leakage_targets", path=("findings", index, "affected"),
+            observed={"affected": finding.affected}, available_identifiers=tuple(question_slots),
+        ))
+    return {
+        **finding.model_dump(exclude={"affected", "evidence"}),
+        "affected_ids": resolve("affected", finding.affected, entities, "finding_target"),
+        "evidence_ids": resolve(
+            "evidence", finding.evidence, evidence_entities, "finding_evidence",
+        ),
     }
-    for name in (
-        "severity", "scope", "intended_difficulty", "estimated_difficulty",
-        "reading_operation",
-    ):
-        if data.get(name) is not None:
-            record[name] = data[name]
-    if data.get("evidence"):
-        record["evidence_ids"] = [lookup(evidence_entities, ref) for ref in data["evidence"]]
-    return record
 
 
 @traced
@@ -1049,6 +1059,10 @@ def assemble_review(
         reviewed.append(result)
     entities = {ref: row.public["id"] for ref, row in assembly.passages.items()}
     entities.update({ref: row.public["id"] for ref, row in assembly.questions.items()})
+    entities.update({
+        ref: group["id"] for passage in assembly.passages.values()
+        for ref, group in passage.groups.items()
+    })
     evidence_entities = entities | {
         ref: paragraph["id"] for passage in assembly.passages.values()
         for ref, paragraph in passage.paragraphs.items()
@@ -1060,7 +1074,8 @@ def assemble_review(
             "units": reviewed,
             "quality": draft.quality.model_dump(),
             "findings": [
-                _finding_record(finding, entities, evidence_entities) for finding in draft.findings
+                _finding_record(finding, entities, evidence_entities, assembly.questions.keys(), i)
+                for i, finding in enumerate(draft.findings)
             ],
             "evidence_provenance": [
                 {"unit_id": unit_id, "source": source} for unit_id, source in provenance.items()
@@ -1125,6 +1140,8 @@ def enforce_preservation(
         (previous.questions, successor.questions),
     ):
         old_refs, new_refs = [indexed(part, "slot") for part in (old, new)]
-        for slot in (old_refs.keys() | new_refs.keys()) - scope:
+        if list(old_refs) != list(new_refs):
+            raise DraftFailure(Defect("refinement", "refinement_scope", path=("slots",)))
+        for slot in old_refs.keys() - scope:
             if old_refs.get(slot) != new_refs.get(slot):
                 raise DraftFailure(Defect("refinement", "refinement_scope", slot))

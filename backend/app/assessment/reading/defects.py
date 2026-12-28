@@ -21,9 +21,9 @@ class FailureCategory(StrEnum):
 
 
 class Severity(StrEnum):
-    CRITICAL = "critical"
+    BLOCKING = "blocking"
     MAJOR = "major"
-    MINOR = "minor"
+    ADVISORY = "advisory"
 
 
 EXECUTION_CODES = frozenset({
@@ -41,7 +41,8 @@ CONTRACT_CODES = frozenset({
     "review_provenance_unit", "review_provenance_duplicate",
     "review_unverified_evidence", "review_missing_answer",
     "review_word_limit", "review_extract_evidence", "review_quality",
-    "review_quality_consistency",
+    "review_quality_consistency", "review_unit_consistency", "review_invalid_answer",
+    "finding_leakage_targets",
     "finding_severity", "finding_target", "finding_reason", "finding_evidence",
     "difficulty_actionability", "unsubstantiated_difficulty",
 })
@@ -57,7 +58,7 @@ def categorize(stage: str, code: str) -> FailureCategory:
     """Classify by the operation that failed, never by free-form model text."""
     if code in EXECUTION_CODES or stage == "provider_transport":
         return FailureCategory.EXECUTION
-    if code in CONTRACT_CODES or stage in {
+    if code in CONTRACT_CODES or code.startswith("review_quality_") or stage in {
         "draft_schema",
         "json_decoding",
         "canonical_schema",
@@ -136,6 +137,14 @@ GUIDANCE = {
     "review_unanswerable": "Make the question answerable from its assigned passage.",
     "review_missing_evidence": "Supply enough passage evidence to answer the question.",
     "review_external_knowledge": "Make the question answerable using only its assigned passage.",
+    "review_ambiguity": "Revise the question so only one answer is defensible.",
+    "review_answerability": "Make the question answerable from its assigned passage.",
+    "review_reference": "Ask for an unambiguous antecedent supported by the frozen context.",
+    "review_synthesis": "Require complementary contributions from different paragraphs.",
+    "review_distractors": "Replace weak alternatives with plausible but unsupported readings.",
+    "review_findings": "Ground each finding in the published question and passage.",
+    "finding_leakage_targets": "Name both the clue question and the question it helps answer.",
+    "refinement_unchanged": "Revise the prompt, options, answer, or evidence causing rejection.",
     "refinement_scope": "Keep content, answers and evidence outside scope identical.",
 }
 
@@ -168,18 +177,129 @@ class Defect:
                       "actual_count", "invalid_reference", "available_identifiers"):
             if item[field] is None or item[field] == ():
                 del item[field]
-        item["category"] = (self.category or categorize(self.stage, self.code)).value
+        category = self.category or categorize(self.stage, self.code)
+        item["category"] = category.value
         if self.severity is not None:
             item["severity"] = self.severity.value
+        item["entity"] = self.entity or "module"
+        item["path"] = list(self.path or default_path(self.code, item["entity"]))
+        item["observed"] = self.observed if self.observed is not None else self.code
         item["expected"] = self.expected or GUIDANCE.get(
             self.code, "Conform to the supplied contract and blueprint."
         )
         item["required_correction"] = item["expected"]
         item["immutable_fields"] = (
-            ["passage", "question_id", "question", "options"]
-            if self.stage.startswith("review") else ["allocation", "unaffected_slots"]
+            ["passage", "paragraph_ids", "sentence_ids", "questions", "options"]
+            if self.stage.startswith("review") and category == FailureCategory.CONTRACT
+            else ["passage", "paragraph_ids", "sentence_ids", "group_banks",
+                  "question_ids", "allocation", "unaffected_slots"]
+            if (self.entity and self.entity.startswith("q-")) or self.stage == "refinement"
+            else ["allocation"]
         )
+        item["available_identifiers"] = list(self.available_identifiers)
+        item["passage_context"] = {"paragraphs": [], "sentence_ids": []}
+        item["recoverability"] = {
+            FailureCategory.EXECUTION: "retry_operation",
+            FailureCategory.CONTRACT: (
+                "retry_review" if self.stage.startswith("review") else "retry_response"
+            ),
+            FailureCategory.STRUCTURAL: "repair_component",
+            FailureCategory.EDUCATIONAL: (
+                "refine_question" if item["entity"].startswith("q-") else "outside_question_scope"
+            ),
+            FailureCategory.WARNING: "record_warning",
+            FailureCategory.BUDGET: "terminal",
+        }[category]
         return item
+
+
+def default_path(code, entity):
+    field = {
+        "reference_context": "expression",
+        "reference_target": "referent",
+        "reference_span": "evidence",
+        "unapproved_reference": "referent",
+        "duplicate_span": "evidence",
+        "synthesis_span": "evidence",
+        "review_synthesis": "evidence",
+        "review_disagreement": "answer",
+        "review_ambiguous": "prompt",
+        "review_unanswerable": "prompt",
+        "review_external_knowledge": "prompt",
+        "duplicate_prompt": "prompt",
+        "duplicate_option": "options",
+    }.get(code)
+    if entity.startswith("q-"):
+        return ("questions", entity, field) if field else ("questions", entity)
+    return ("passages", entity) if entity.startswith("passage-") else ("module",)
+
+
+def feedback_records(defects, passages, questions):
+    """Attach frozen source context. Pass only the blind projection for review retries."""
+    from .sentences import sentence_index
+
+    by_slot = {q["slot"]: q for q in questions}
+    index = {p["slot"]: p for p in passages}
+    records = []
+    for defect in defects:
+        record = defect.record()
+        records.append(record)
+        question = by_slot.get(defect.entity, {})
+        passage = index.get(question.get("passage", defect.entity))
+        if passage is None and len(passages) == 1:
+            passage = passages[0]
+        if passage is None:
+            continue
+        paragraphs = {p["ref"]: p["text"] for p in passage["paragraphs"]}
+        sentences = sentence_index(paragraphs)
+        record["available_identifiers"] = list(dict.fromkeys([
+            *record["available_identifiers"], *paragraphs, *sentences,
+        ]))
+        observed = defect.observed if isinstance(defect.observed, dict) else {}
+        evidence = question.get("evidence") or question.get("judgment", {}).get("evidence") or {}
+        refs = {row["paragraph"] for row in evidence.get("anchors", [])}
+        cited = set(evidence.get("sentence_ids", []))
+        cited.update(observed.get("evidence_identifiers", ()))
+        refs.update(sentences[ref].paragraph for ref in cited if ref in sentences)
+        refs.update(ref for ref in cited if ref in paragraphs)
+        refs.update(observed.get("matching_paragraph_refs", ()))
+        refs.update(
+            anchor["paragraph_ref"] for anchor in observed.get("anchors", ())
+            if "paragraph_ref" in anchor
+        )
+        if defect.invalid_reference in paragraphs:
+            refs.add(defect.invalid_reference)
+        if defect.invalid_reference in sentences:
+            refs.add(sentences[defect.invalid_reference].paragraph)
+        for side in observed.get("conflicts", ()):
+            if ref := side.get("span", {}).get("paragraph_ref"):
+                refs.add(ref)
+        context = {"passage": passage["slot"], "question_prompt": question.get("prompt")}
+        if question.get("family") == "REFERENCE_IDENTIFICATION":
+            context["expression"] = observed.get("expression") or question.get("expression")
+            context["proposed_antecedent"] = (
+                observed.get("referent") or observed.get("selected_option_text")
+                or question.get("referent")
+            )
+            for field in ("expression", "proposed_antecedent"):
+                value = context[field]
+                if isinstance(value, dict):
+                    refs.add(value.get("paragraph_ref") or value.get("paragraph"))
+                elif isinstance(value, str) and value:
+                    refs.update(
+                        ref for ref, text in paragraphs.items()
+                        if value.casefold() in text.casefold()
+                    )
+        if defect.code in {"synthesis_span", "whole_passage_evidence", "review_synthesis"}:
+            refs = set(paragraphs)
+        context["paragraphs"] = [
+            {"ref": ref, "text": text} for ref, text in paragraphs.items() if ref in refs
+        ]
+        context["sentence_ids"] = [s.id for s in sentences.values() if s.paragraph in refs]
+        context["full_passage_in_packet"] = True
+        record["passage_context"] = context
+    return records
+
 
 
 class DraftFailure(ReadingError):

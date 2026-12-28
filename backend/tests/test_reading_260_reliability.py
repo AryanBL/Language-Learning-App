@@ -395,6 +395,7 @@ def test_benchmark_counts_correct_and_false_findings():
 
     def reviewer(schema, operation, packet, system):
         value = deepcopy(solve)
+        value["quality"]["distractors_plausible"] = False
         value["findings"] = [{
             "dimension": "distractors", "severity": "major", "affected": ["q-a-5"],
             "reason": "A choice refers to a railway under the moon.",
@@ -551,8 +552,14 @@ def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode):
         quality = schema["$defs"]["ReviewQuality"]
         assert set(quality["required"]) == set(raw["quality"])
         assert len(quality["required"]) == 8
-        targets = schema["$defs"]["Finding"]["properties"]["affected"]["items"]["enum"]
-        assert set(targets) == {q["slot"] for q in packet["public"]["questions"]} | {"passage-a"}
+        finding = schema["$defs"]["Finding"]["properties"]
+        targets = {q["slot"] for q in packet["public"]["questions"]} | {"passage-a", "g-e"}
+        assert set(finding["affected"]["items"]["enum"]) == targets
+        passage = packet["public"]["passages"][0]
+        assert set(finding["evidence"]["items"]["enum"]) == (
+            targets | {p["ref"] for p in passage["paragraphs"]} | set(passage["sentence_ids"])
+        )
+        assert finding["severity"]["enum"] == ["blocking", "major", "advisory"]
         if mode in {"json_schema", "json_object", "prompt_json"}:
             assert "scope" not in schema["$defs"]["Finding"]["required"]
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)

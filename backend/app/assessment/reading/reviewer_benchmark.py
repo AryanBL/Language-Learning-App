@@ -2,14 +2,15 @@
 
 from collections import Counter
 from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from time import monotonic
 from typing import Any
 
 from . import bank, review_contract, scope
 from .authoring import IndependentSolve
-from .defects import DraftFailure, FailureCategory
+from .decisions import REJECTING_SEVERITIES
+from .defects import DraftFailure, FailureCategory, categorize
 from .evidence import span_location
 from .skill import select_allocations
 from .text import ReadingError, matches
@@ -38,13 +39,13 @@ CASES = (
     Case(
         "ambiguous",
         {"prompt": "What is the author discussing?"},
-        findings=(Finding("clarity", "q-a-5", "major"),),
+        findings=(Finding("ambiguity", "q-a-5", "blocking"),),
         unsolved=True,
     ),
     Case(
         "unanswerable",
         {"prompt": "How many visits did the completed trial record?"},
-        findings=(Finding("clarity", "q-a-5", "major"),),
+        findings=(Finding("answerability", "q-a-5", "blocking"),),
         unsolved=True,
     ),
     Case(
@@ -61,34 +62,32 @@ CASES = (
     Case(
         "multiple_answers",
         {"distractor": "Test a staffed evening at one branch first."},
-        findings=(Finding("clarity", "q-a-5", "major"),),
+        findings=(Finding("ambiguity", "q-a-5", "blocking"),),
         unsolved=True,
     ),
     Case(
         "leakage",
-        {"prompt": "The author wants a limited trial. Who or what decides its value?"},
+        {"prompt": "The author proposes testing a limited extension before deciding whether "
+                   "to expand. How does the author regard a busy first evening as evidence?"},
         slot=9,
-        findings=(Finding("leakage", "q-a-9", "major"),),
-        unsolved=True,
+        findings=(Finding("leakage", "q-a-5", "major"), Finding("leakage", "q-a-9", "major")),
     ),
     Case(
         "difficulty",
         {"prompt": "Which option begins with the word Test?"},
         slot=10,
         findings=(Finding("difficulty", "q-a-10", "major"),),
-        unsolved=True,
     ),
     Case(
         "competency",
         {"prompt": "Which option includes both the words visits and delays?"},
         slot=10,
         findings=(Finding("competency", "q-a-10", "major"),),
-        unsolved=True,
     ),
     Case(
         "advisory",
         {"prompt": "What central proposal is propounded in the article?"},
-        findings=(Finding("clarity", "q-a-5", "minor"),),
+        findings=(Finding("clarity", "q-a-5", "advisory"),),
     ),
     Case(
         "invalid_evidence",
@@ -105,6 +104,22 @@ CASES = (
 )
 
 
+# Archive replay keeps the published campaign inputs and labels available.
+CAMPAIGN_CASES = tuple(
+    replace(
+        case,
+        changes={"prompt": "The author wants a limited trial. Who or what decides its value?"},
+        findings=(Finding("leakage", "q-a-9", "major"),),
+        unsolved=True,
+    ) if case.name == "leakage"
+    else replace(case, findings=(Finding("clarity", "q-a-5", "major"),))
+    if case.name in {"ambiguous", "unanswerable", "multiple_answers"}
+    else replace(case, unsolved=True) if case.name in {"difficulty", "competency"}
+    else case
+    for case in CASES
+)
+
+
 def _article():
     path = Path(__file__).with_name("benchmark") / "library.md"
     title, *paragraphs = path.read_text(encoding="utf-8").strip().split("\n\n")
@@ -114,7 +129,7 @@ def _article():
     ]
 
 
-def _source():
+def _source(*, campaign=False):
     ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
     allocations = select_allocations(ctx.blueprint)
     slots = bank.slot_table(ctx, allocations)
@@ -240,6 +255,34 @@ def _source():
         ),
     ]
     questions[3].pop("evidence")
+    ending_a = "people can get there and back after work."
+    if not campaign:
+        questions[4]["options"] = options(
+            "Test a limited extension before deciding whether to expand.",
+            "Test a wider extension on every weekday before setting shorter hours.",
+            "Test longer weekend hours before considering evenings.",
+            "Test the same evening extension across seasons before deciding whether to expand.",
+        )
+        questions[4]["evidence"]["anchors"].append(anchor(
+            "h", "A short, staffed experiment with a clear account of its costs"
+        ))
+        questions[5]["prompt"] = "Moving the staff overlap later is practical partly because"
+        questions[5]["evidence"]["anchors"] = [anchor(
+            "c", "leave routine processing for the following morning"
+        )]
+        ending_a = "some back-office work can wait until the following morning."
+        questions[8].update(
+            prompt="How does the author regard a busy first evening as evidence?",
+            options=options(
+                "It confirms that the extension is needed on that evening.",
+                "It matters primarily if book loans account for most visits.",
+                "It gives too little evidence to judge the extension.",
+                "It is enough to justify extending the hours at other branches.",
+            ),
+            evidence={"kind": "text", "anchors": [anchor(
+                "e", "attracting a crowd on its first evening would prove equally little"
+            )]},
+        )
     return (
         ctx,
         allocations,
@@ -257,7 +300,7 @@ def _source():
                             "headers": [],
                             "reuse": False,
                             "options": options(
-                                "people can get there and back after work.",
+                                ending_a,
                                 "some visitors need the help of a staff member.",
                                 "earlier visitors might face longer waits.",
                                 "afternoon deliveries might become more frequent.",
@@ -307,7 +350,7 @@ def _evaluate(case, reviewer, source, clean, critic):
     expected_acceptance = (
         case.structural_failure is None
         and "answer" not in case.changes
-        and not any(f.severity in {"major", "critical"} for f in case.findings)
+        and not any(f.severity in REJECTING_SEVERITIES for f in case.findings)
     )
     result: dict[str, Any] = {"case": case.name, "expected_acceptance": expected_acceptance}
     try:
@@ -344,8 +387,12 @@ def _evaluate(case, reviewer, source, clean, critic):
             value = solved | criticized
             usage = {"solve": solve_usage, "critique": critic_usage}
     except bank.ProviderError as exc:
-        return result | {"review_requested": True, "error_source": "provider",
-                         "review_error": exc.code}
+        source = categorize("review", exc.code)
+        return result | {
+            "review_requested": True,
+            "error_source": "contract" if source == FailureCategory.CONTRACT else "provider",
+            "review_error": exc.code,
+        }
     result.update(
         review_requested=True, latency_ms=round((monotonic() - started) * 1000), usage=usage
     )
@@ -364,10 +411,12 @@ def _evaluate(case, reviewer, source, clean, critic):
         bank._check_review_contract(draft, bank.for_skill(ctx.skill_version))
         review = bank._assemble_review(draft, assembly, ctx.skill_version, {})
     except (DraftFailure, ReadingError) as exc:
+        defects = [item.record() for item in exc.defects] if isinstance(exc, DraftFailure) else []
         return result | {
             "contract_valid": False,
             "review_error": str(exc),
             "error_source": "contract",
+            "defects": defects,
         }
     result["contract_valid"] = True
     clean_keys = {key.unit_id: key for key in clean.candidate.private_answers}
@@ -421,7 +470,7 @@ def _evaluate(case, reviewer, source, clean, critic):
     severity = sum((actual & expected).values())
     actionable = sum(
         bool(f.reason.strip() and f.affected_ids)
-        and (f.dimension != "difficulty" or f.severity == "minor" or bool(f.reading_operation))
+        and (f.dimension != "difficulty" or f.severity == "advisory" or bool(f.reading_operation))
         for f in review.findings
     )
     try:
@@ -473,11 +522,13 @@ def _evaluate(case, reviewer, source, clean, critic):
     }
 
 
-def run(reviewer, cases=CASES, *, repeats=1, critic=None):
+def run(reviewer, cases=None, *, repeats=1, critic=None, campaign=False):
     """Measure caller-supplied responses without a default provider or generation call."""
     if repeats < 1:
         raise ValueError("At least one repetition is required")
-    source = _source()
+    if cases is None:
+        cases = CAMPAIGN_CASES if campaign else CASES
+    source = _source(campaign=campaign)
     ctx, allocations, slots, raw = source
     clean = _assemble(raw, ctx, allocations, slots)
     results = []
@@ -505,6 +556,12 @@ def summarize(results):
     defects = len(rows) - clean
     aggregate = {
         "total": len(rows),
+        "total_cases": len(results),
+        "review_requested": sum(row.get("review_requested") is True for row in rows),
+        "structural_decisions": sum(
+            row.get("review_requested") is False and row.get("decision") is not None
+            for row in rows
+        ),
         "schema_valid": sum(row.get("schema_valid") is True for row in rows),
         "contract_valid": sum(row.get("contract_valid") is True for row in rows),
         "correct": tp + tn, "incorrect": fp + fn,
@@ -512,6 +569,7 @@ def summarize(results):
         "true_positive": tp, "false_positive": fp, "true_negative": tn, "false_negative": fn,
         "precision": _rate(tp, tp + fp), "recall": _rate(tp, tp + fn),
         "f1": _rate(2 * tp, 2 * tp + fp + fn),
+        "decisive_coverage": _rate(tp + tn + fp + fn, len(rows)),
         "clean_case_acceptance": _rate(tn, clean),
         "defective_case_rejection": _rate(tp, defects),
         "false_positive_rate": _rate(fp, fp + tn),

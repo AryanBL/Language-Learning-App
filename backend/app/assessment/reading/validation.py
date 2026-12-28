@@ -659,14 +659,19 @@ def validate_candidate(
                         used.add(key.answer)
 
 
-@traced
-def validate_review(
-    candidate: Candidate, review: Review, *, warnings: list[str] | None = None,
-    sentence_indexes=None,
-):
-    """Acceptance for the severity contract. Minor findings are advisory."""
-    from .decisions import difficulty_verdict_issue, review_contract_issues, review_quality_issues
+UNSOLVED_FLAGS = {
+    "ambiguous": "ambiguous",
+    "unanswerable": "unanswerable",
+    "insufficient_evidence": "unanswerable",
+    "external_knowledge": "external_knowledge",
+}
 
+
+def validate_review_contract(candidate: Candidate, review: Review, *, sentence_indexes=None):
+    """Validate all reviewer claims mechanically before interpreting the verdict."""
+    from .decisions import review_contract_issues, review_quality_issues
+
+    require(review.contract_id == "reading-module-review", "review_contract")
     require(review.contract_version == candidate.skill_version == "2.6.0", "contract_version")
     keys = {k.unit_id: k for k in candidate.private_answers}
     passages = {p.id: p for p in candidate.public.passages}
@@ -690,19 +695,20 @@ def validate_review(
         source[unit_id] = origin
     for result in review.units:
         with validation_entity(result.unit_id):
-            require(not result.ambiguous, "review_ambiguous")
-            require(not result.unanswerable, "review_unanswerable")
-            require(not result.external_knowledge, "review_external_knowledge")
+            require(bool(result.explanation.strip()), "review_unit_consistency")
+            flags = {flag for flag in UNSOLVED_FLAGS.values() if getattr(result, flag)}
+            if result.unsolved_reason is not None:
+                require(
+                    flags == {UNSOLVED_FLAGS[result.unsolved_reason]}
+                    and result.answer is None and result.evidence is None
+                    and source.get(result.unit_id) == "unavailable",
+                    "review_unit_consistency",
+                )
+                continue
+            require(not flags, "review_unit_consistency")
+            require(result.answer is not None, "review_missing_answer")
+            require(result.evidence is not None, "review_missing_evidence")
             unit = units[result.unit_id]
-            if result.answer is None:
-                raise ReadingError("review_missing_answer")
-            if result.evidence is None:
-                raise ReadingError("review_missing_evidence")
-            require(matches(keys[result.unit_id], result.answer), "review_disagreement")
-            validate_evidence(
-                result.evidence, result.answer, unit, passages[unit.passage_id],
-                index=(sentence_indexes or {}).get(unit.passage_id),
-            )
             rules = keys[result.unit_id].normalization
             if rules is not None:
                 require(
@@ -714,6 +720,16 @@ def validate_review(
                     ),
                     "review_extract_evidence",
                 )
+            else:
+                groups = {group.id: group for group in candidate.public.groups}
+                require(
+                    result.answer in {option.id for option in options_for(unit, groups)},
+                    "review_invalid_answer",
+                )
+            validate_evidence(
+                result.evidence, result.answer, unit, passages[unit.passage_id],
+                index=(sentence_indexes or {}).get(unit.passage_id),
+            )
             require(
                 source.get(result.unit_id) in {"reviewer_selected", "reviewer_resolved"},
                 "review_unverified_evidence",
@@ -722,38 +738,53 @@ def validate_review(
     records = [finding.model_dump() for finding in review.findings]
     issues = review_contract_issues(records) + review_quality_issues(quality, records)
     require(not issues, issues[0] if issues else "review_contract")
-    if warnings is not None:
-        warnings.extend(
-            "review_quality_" + field for field, passed in quality.items() if not passed
-        )
-    entities = {
-        *(p.id for p in candidate.public.passages),
-        *(u.id for u in candidate.public.scoring_units),
-        *(g.id for g in candidate.public.groups),
-        *(p.id for passage in candidate.public.passages for p in passage.paragraphs),
+    targets = set(passages) | set(units) | {g.id for g in candidate.public.groups}
+    evidence_ids = targets | {p.id for passage in passages.values() for p in passage.paragraphs}
+    indexes = sentence_indexes or {
+        passage.id: sentence_index({chr(97 + i): p.text for i, p in enumerate(passage.paragraphs)})
+        for passage in passages.values()
     }
+    evidence_ids.update(ref for index in indexes.values() for ref in index)
     for finding in review.findings:
-        require(finding.severity is not None, "review_contract")
         require(
-            bool(finding.affected_ids)
-            and all(unit_id in entities for unit_id in finding.affected_ids),
+            len(set(finding.affected_ids)) == len(finding.affected_ids)
+            and set(finding.affected_ids) <= targets,
             "finding_target",
         )
+        if finding.dimension == "leakage":
+            require(
+                len(set(finding.affected_ids) & units.keys()) >= 2,
+                "finding_leakage_targets",
+            )
         require(
-            len(set(finding.evidence_ids)) == len(finding.evidence_ids),
+            len(set(finding.evidence_ids)) == len(finding.evidence_ids)
+            and set(finding.evidence_ids) <= evidence_ids,
             "finding_evidence",
         )
-        if finding.dimension == "difficulty" and finding.severity != "minor":
-            # A blocking difficulty verdict must carry the structured metadata
-            # already checked above. Treating it as a contract issue keeps the
-            # reviewer recoverable instead of misclassifying a contradiction as
-            # an educational rejection.
-            require(
-                difficulty_verdict_issue(False, [finding.model_dump()]) is None,
-                "difficulty_actionability",
-            )
-        if finding.severity == "minor":
-            if warnings is not None:
-                warnings.append("review_" + finding.dimension)
-            continue
-        raise ReadingError("review_" + finding.dimension)
+
+
+@traced
+def validate_review(
+    candidate: Candidate, review: Review, *, warnings: list[str] | None = None,
+    sentence_indexes=None,
+):
+    """Require independent agreement and reject every blocking or major finding."""
+    from .decisions import REJECTING_SEVERITIES
+
+    validate_review_contract(candidate, review, sentence_indexes=sentence_indexes)
+    keys = {key.unit_id: key for key in candidate.private_answers}
+    for result in review.units:
+        with validation_entity(result.unit_id):
+            if result.unsolved_reason is not None:
+                raise ReadingError("review_" + UNSOLVED_FLAGS[result.unsolved_reason])
+            require(matches(keys[result.unit_id], result.answer), "review_disagreement")
+    if warnings is not None:
+        warnings.extend(
+            "review_quality_" + field
+            for field, passed in review.quality.model_dump().items() if not passed
+        )
+    for finding in review.findings:
+        if finding.severity in REJECTING_SEVERITIES:
+            raise ReadingError("review_" + finding.dimension)
+        if warnings is not None:
+            warnings.append("review_" + finding.dimension)

@@ -6,7 +6,7 @@
 
 The production implementation uses one blind call with separate solving and criticism sections. Splitting a deterministic fixture response into two calls can exercise the same backend decisions without measuring changes in educational judgment. The archived live results do not establish that a second call improves accuracy enough to justify an additional dispatch.
 
-The comparison reused the same clean response on 12 cases so both architectures received identical fixture output. One case was rejected for invalid author evidence before review. The combined and split designs made 11 and 22 mock calls, respectively, and produced identical measures.
+The offline comparison reused the same clean response on the 12 corrected fixtures so both architectures received identical fixture output. One case was rejected for invalid author evidence before review. The combined and split designs made 11 and 22 mock calls, respectively, and produced identical measures.
 
 | Measure | Both designs |
 | --- | ---: |
@@ -16,10 +16,12 @@ The comparison reused the same clean response on 12 cases so both architectures 
 | Decision precision, recall and F1 | 100%, 20%, 33.3% |
 | Clean acceptance and defective rejection | 2/2 and 2/10 |
 | False-positive and false-negative rates | 0% and 80% |
-| Answer accuracy | 103/110 |
-| Evidence precision and recall | 123/123 each |
-| Finding precision and recall | Undefined, 0/9 |
+| Answer accuracy | 106/110 |
+| Evidence precision and recall | 135/135 each |
+| Finding precision and recall | Undefined, 0/10 |
 
 The clean fixture returns no findings. Its missed defects exercise false-negative accounting. Separate tests supply targeted fixture findings and assert the resulting rejection or advisory decision.
+
+The December 28 inputs and original expected labels are available with `run(..., campaign=True)`. The Task 3 report documents the cueing found in the original baseline and the saved-response replay. [Task 3 report](task-3-reviewer-refinement-report.md)
 
 [Archived Kilo benchmark](archive/reviewer-benchmark-kilo-supervl-20261227.md)

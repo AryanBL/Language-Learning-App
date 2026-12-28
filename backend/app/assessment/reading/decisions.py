@@ -1,7 +1,7 @@
 """Deterministic review acceptance and refinement decisions."""
 
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -12,7 +12,7 @@ class FindingRef:
 
     @property
     def blocking(self) -> bool:
-        return self.severity in {"critical", "major"}
+        return self.severity in REJECTING_SEVERITIES
 
 
 def blocking_findings(findings: Iterable[FindingRef]) -> list[FindingRef]:
@@ -20,42 +20,30 @@ def blocking_findings(findings: Iterable[FindingRef]) -> list[FindingRef]:
 
 
 def warnings(findings: Iterable[FindingRef]) -> list[str]:
-    return [finding.code for finding in findings if finding.severity == "minor"]
+    return [finding.code for finding in findings if finding.severity == "advisory"]
+
+
+QUALITY_DIMENSIONS = {
+    "cefr_plausible": "cefr",
+    "competency_fit": "competency",
+    "distractors_plausible": "distractors",
+    "free_of_cross_item_leakage": "leakage",
+    "fair_and_accessible": "fairness",
+    "topic_and_genre_fit": "topic",
+    "writing_burden_appropriate": "writing_burden",
+    "passages_independent": "independence",
+}
+REJECTING_SEVERITIES = {"blocking", "major"}
 
 
 def review_quality_issues(quality: dict, findings: Iterable[dict]) -> list[str]:
-    """Require every negative quality summary to be explained by a finding.
-
-    Structured findings are authoritative. A false quality boolean with no
-    matching dimension finding is an unexplained reviewer contradiction, so it
-    is a recoverable review-contract failure rather than an educational
-    rejection or an advisory warning. A negative flag explained by a minor
-    finding remains non-blocking.
-    """
-    dimensions = {
-        "cefr_plausible": "cefr",
-        "competency_fit": "competency",
-        "distractors_plausible": "distractors",
-        "free_of_cross_item_leakage": "leakage",
-        "fair_and_accessible": "fairness",
-        "topic_and_genre_fit": "topic",
-        "writing_burden_appropriate": "writing_burden",
-        "passages_independent": "independence",
-    }
-    recorded = list(findings)
-    issues = []
-    for name, dimension in dimensions.items():
-        if quality.get(name) is not False:
-            continue
-        explained = any(
-            finding.get("dimension") == dimension
-            and str(finding.get("reason", "")).strip()
-            and (finding.get("affected") or finding.get("affected_ids"))
-            for finding in recorded
-        )
-        if not explained:
-            issues.append(f"review_quality_{name}")
-    return issues
+    """A summary flag is false exactly when its dimension has a finding."""
+    dimensions = {finding.get("dimension") for finding in findings}
+    return [
+        f"review_quality_{name}"
+        for name, dimension in QUALITY_DIMENSIONS.items()
+        if quality.get(name) is not (dimension not in dimensions)
+    ]
 
 
 def review_contract_issues(findings: Iterable[dict]) -> list[str]:
@@ -67,11 +55,13 @@ def review_contract_issues(findings: Iterable[dict]) -> list[str]:
     issues = []
     for finding in findings:
         severity = finding.get("severity")
-        if severity not in {"critical", "major", "minor"}:
+        if severity not in {"blocking", "major", "advisory"}:
+            issues.append("finding_severity")
+        if finding.get("dimension") in {"ambiguity", "answerability"} and severity != "blocking":
             issues.append("finding_severity")
         if not finding.get("affected_ids") and not finding.get("affected"):
             issues.append("finding_target")
-        if finding.get("dimension") == "difficulty" and severity != "minor":
+        if finding.get("dimension") == "difficulty" and severity != "advisory":
             required = (
                 "scope",
                 "intended_difficulty",
@@ -80,7 +70,7 @@ def review_contract_issues(findings: Iterable[dict]) -> list[str]:
             )
             if any(not finding.get(name) for name in required):
                 issues.append("difficulty_actionability")
-        if severity in {"critical", "major", "minor"} and not str(
+        if severity in {"blocking", "major", "advisory"} and not str(
             finding.get("reason", "")
         ).strip():
             issues.append("finding_reason")
@@ -100,9 +90,9 @@ def difficulty_verdict_issue(difficulty_fit: bool | None, findings: Iterable[dic
         if finding.get("dimension") != "difficulty":
             continue
         severity = finding.get("severity")
-        if severity == "minor":
+        if severity == "advisory":
             continue
-        if severity is not None and severity not in {"critical", "major"}:
+        if severity is not None and severity not in REJECTING_SEVERITIES:
             continue
         if not str(finding.get("reason", "")).strip():
             continue
@@ -145,24 +135,3 @@ def acceptance(
         result["accepted"] = False
         codes.append("unverified_evidence")
     return result
-
-
-@dataclass
-class ProgressTracker:
-    """Stop repeating the same wording-only repair."""
-
-    repeat_before_regenerate: int = 2
-    seen: dict[tuple, int] = field(default_factory=dict)
-
-    def observe(self, signature: tuple) -> bool:
-        """Return True when refinement should regenerate instead of edit again."""
-        self.seen[signature] = self.seen.get(signature, 0) + 1
-        return self.seen[signature] > self.repeat_before_regenerate
-
-    def reset(self, targets: Iterable[str] = ()) -> None:
-        keep = set(targets)
-        self.seen = {
-            key: count
-            for key, count in self.seen.items()
-            if keep.intersection(str(part) for part in key)
-        }

@@ -122,7 +122,7 @@ def test_same_sentence_can_support_different_questions_through_final_validation(
 
 
 def test_final_validation_preserves_duplicate_and_passage_diagnostics():
-    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    ctx, allocations, slots, raw = reviewer_benchmark._source(campaign=True)
     candidate = reviewer_benchmark._assemble(raw, ctx, allocations, slots).candidate
     passage = candidate.public.passages[0]
     unit = candidate.public.scoring_units[8]
