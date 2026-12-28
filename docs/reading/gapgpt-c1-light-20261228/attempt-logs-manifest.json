@@ -1,0 +1,232 @@
+{
+  "campaign_id": "gapgpt-c1-light-20261228",
+  "generated_at_utc": "2026-12-28T17:05:18.618242+00:00",
+  "attempt_log_root": "artifacts/reading-live-v260/live-20261228-gapgpt-c1/attempts",
+  "diagnostics_command": "backend/.venv/bin/python scripts/diagnostics.py --attempt-root artifacts/reading-live-v260/live-20261228-gapgpt-c1/attempts --attempts",
+  "diagnostics_result": "both journals listed as rejected with operation counts 3 and 4",
+  "journal_count": 2,
+  "attempt_logs": [
+    {
+      "attempt_id": "0406ec7d-3147-45fb-b82e-bed76b081557",
+      "private_path": "attempts/2026/12/28/attempt-0406ec7d-3147-45fb-b82e-bed76b081557",
+      "final_status": "rejected",
+      "final_rejection_reason": "infeasible_question_slot",
+      "parent_attempt_id": "14670b8d-0146-4820-96f4-9df622d31029",
+      "retry_number": 1,
+      "operation_count": 3,
+      "last_completed_stage": "reference_review",
+      "timezone": "Asia/Tehran",
+      "created": {
+        "timestamp_local": "2026-12-28T20:33:13.232657+03:30",
+        "timestamp_utc": "2026-12-28T17:03:13.232657Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-28T20:33:52.491857+03:30",
+        "timestamp_utc": "2026-12-28T17:03:52.491857Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "event_count": 29,
+      "has_readme": true,
+      "has_timeline": true,
+      "provider_and_model": {
+        "passage": {
+          "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "length_repair": {
+          "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "questions": {
+          "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "review": {
+          "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "refine": {
+          "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 12183,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2987,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 15170,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 15170,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 12183,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2987,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00361965,
+          "observations": 3
+        }
+      },
+      "rejections": [
+        {
+          "artifact": "events/000027-20261228-203352+0330-question_feasibility-validation-rejected.json",
+          "stage": "question_feasibility",
+          "code": "infeasible_question_slot"
+        }
+      ]
+    },
+    {
+      "attempt_id": "14670b8d-0146-4820-96f4-9df622d31029",
+      "private_path": "attempts/2026/12/28/attempt-14670b8d-0146-4820-96f4-9df622d31029",
+      "final_status": "rejected",
+      "final_rejection_reason": "infeasible_question_slot",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "operation_count": 4,
+      "last_completed_stage": "reference_review",
+      "timezone": "Asia/Tehran",
+      "created": {
+        "timestamp_local": "2026-12-28T20:32:05.596534+03:30",
+        "timestamp_utc": "2026-12-28T17:02:05.596534Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-28T20:33:13.204839+03:30",
+        "timestamp_utc": "2026-12-28T17:03:13.204839Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "event_count": 39,
+      "has_readme": true,
+      "has_timeline": true,
+      "provider_and_model": {
+        "passage": {
+          "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "length_repair": {
+          "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "questions": {
+          "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "review": {
+          "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        },
+        "refine": {
+          "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+          "provider": "gapgpt",
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      "usage": {
+        "operations": 4,
+        "requests_attempted": 4,
+        "responses_received": 4,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 14848,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 3777,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 18625,
+          "observations": 4
+        },
+        "reported_total_tokens": {
+          "sum": 18625,
+          "observations": 4
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 14848,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3777,
+          "observations": 4
+        },
+        "estimated_cost": {
+          "sum": 0.0044934,
+          "observations": 4
+        }
+      },
+      "rejections": [
+        {
+          "artifact": "events/000013-20261228-203235+0330-passage_length_check-validation-rejected.json",
+          "stage": "passage_length_check",
+          "code": "passage_length"
+        },
+        {
+          "artifact": "events/000037-20261228-203313+0330-question_feasibility-validation-rejected.json",
+          "stage": "question_feasibility",
+          "code": "infeasible_question_slot"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Raw journals contain generated educational content and answer keys and remain in private gitignored artifacts; only this sanitized manifest is public.",
+    "Both journals are rejected attempts from the single C1 lifecycle; the second is a retry of the first with parent linkage.",
+    "All event timestamps include local timezone metadata (Asia/Tehran, +0330)."
+  ]
+}

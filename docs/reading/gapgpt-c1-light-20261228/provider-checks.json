@@ -1,0 +1,163 @@
+{
+  "campaign_id": "gapgpt-c1-light-20261228",
+  "checked_at_utc": "2026-12-28T17:01:16.019918+00:00",
+  "checked_at_local": "2026-12-28T20:31:16.019955+03:30",
+  "provider": "gapgpt",
+  "base_url": "https://api.gapgpt.ir/v1",
+  "configured_model": "deepseek-v4.1-flash",
+  "inference_posts_dispatched": 0,
+  "checks": {
+    "models": {
+      "url": "https://api.gapgpt.ir/v1/models",
+      "method": "GET",
+      "http_status": 200,
+      "model_count": 125,
+      "configured_model_present": true,
+      "model_entry": {
+        "id": "deepseek-v4.1-flash",
+        "object": "model",
+        "created": 1626777600,
+        "owned_by": "openai",
+        "supported_endpoint_types": [
+          "openai"
+        ]
+      },
+      "error": null
+    },
+    "pricing_api": {
+      "url": "https://gapgpt.ir/api/v1/pricing",
+      "method": "GET",
+      "http_status": 200,
+      "configured_model_present": true,
+      "pricing_row": {
+        "model_name": "deepseek-v4.1-flash",
+        "model_type": "text",
+        "pricing_type": "token",
+        "input_token_price": 0.15,
+        "output_token_price": 0.6,
+        "cached_input_price": 0.015,
+        "provider": "Deepseek"
+      },
+      "error": null
+    },
+    "pricing_public_page": {
+      "url": "https://gapgpt.ir/platform-v2/pricing",
+      "method": "GET",
+      "observed_public_usd_per_million": {
+        "input": 0.14,
+        "cached_input": 0.014,
+        "output": 0.55
+      },
+      "note": "Public page lists gapgpt/deepseek-v4.1-flash; conservative campaign rates use the exact API model row."
+    },
+    "balance": {
+      "subscription": {
+        "url": "https://api.gapgpt.ir/v1/dashboard/billing/subscription",
+        "method": "GET",
+        "http_status": 200,
+        "payload": {
+          "object": "billing_subscription",
+          "has_payment_method": true,
+          "soft_limit_usd": 0.2,
+          "hard_limit_usd": 0.2,
+          "system_hard_limit_usd": 0.2,
+          "access_until": 0
+        },
+        "error": null
+      },
+      "usage": {
+        "url": "https://api.gapgpt.ir/v1/dashboard/billing/usage",
+        "method": "GET",
+        "http_status": 200,
+        "payload": {
+          "total_usage": 0
+        },
+        "error": null
+      },
+      "credits": {
+        "url": "https://api.gapgpt.ir/v1/credits",
+        "method": "GET",
+        "http_status": 200,
+        "payload": {
+          "total_credits": 0.2,
+          "total_usage": 0
+        },
+        "error": null
+      },
+      "auth_key": {
+        "url": "https://api.gapgpt.ir/v1/auth/key",
+        "method": "GET",
+        "http_status": 200,
+        "payload": {
+          "limit": 0.2,
+          "limit_remaining": 0.2,
+          "usage": 0,
+          "is_free_tier": false
+        },
+        "error": null,
+        "_note": "Key identity fields intentionally omitted."
+      }
+    }
+  },
+  "balance_summary": {
+    "verified_starting_balance_usd": 0.2,
+    "prior_expected_balance_usd": 0.45,
+    "balance_matches_prior_expectation": false,
+    "max_spend_usd": 0.3,
+    "balance_floor_usd": 0.15,
+    "effective_budget_usd": 0.05,
+    "observed_limit_usd": 0.2,
+    "observed_limit_remaining_usd": 0.2,
+    "observed_usage_usd": 0,
+    "is_free_tier": false,
+    "explanation": "Balance endpoints report a $0.20 key limit/credit with $0 usage, not the previously expected $0.45. With the $0.15 floor preserved, spending is capped at $0.05 for this campaign in addition to the stated $0.30 ceiling."
+  },
+  "pricing_verified": true,
+  "balance_verified": true,
+  "ready_for_inference": true,
+  "post_run_balance_check": {
+    "checked_at_utc": "2026-12-28T17:05:18.572370+00:00",
+    "method": "non-inference GET",
+    "account_usage_usd": 0.008112,
+    "starting_limit_remaining_usd": 0.2,
+    "ending_limit_remaining_usd": 0.191888,
+    "floor_usd": 0.15,
+    "floor_preserved": true,
+    "actual_spend_matches_ledger_estimate": true,
+    "ledger_estimated_cost_usd": 0.00811305,
+    "account_endpoints": {
+      "billing_subscription": {
+        "http_status": 200,
+        "payload": {
+          "soft_limit_usd": 0.2,
+          "hard_limit_usd": 0.2,
+          "system_hard_limit_usd": 0.2,
+          "has_payment_method": true
+        }
+      },
+      "billing_usage": {
+        "http_status": 200,
+        "payload": {
+          "total_usage": 0.8111999999999999
+        }
+      },
+      "credits": {
+        "http_status": 200,
+        "payload": {
+          "total_credits": 0.2,
+          "total_usage": 0.008112
+        }
+      },
+      "auth_key": {
+        "http_status": 200,
+        "payload": {
+          "limit": 0.2,
+          "limit_remaining": 0.191888,
+          "usage": 0.008112,
+          "is_free_tier": false
+        }
+      }
+    },
+    "note": "billing/usage total_usage is reported by the endpoint in a different unit scale; credits and auth/key agree on USD 0.008112 consumed."
+  }
+}
