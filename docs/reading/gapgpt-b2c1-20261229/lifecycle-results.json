@@ -1,0 +1,1116 @@
+{
+  "final_campaign": "gapgpt-b2c1-20261229",
+  "preliminary_campaign": "gapgpt-e2e-20261229",
+  "final_campaign_lifecycles": [
+    {
+      "label": "b2-gapgpt-b2c1-20261229",
+      "blueprint": "B2",
+      "outcome": "provider_failure",
+      "posts_used": 2,
+      "candidate_attempts_this_lifecycle": 1,
+      "prior_candidate_attempts": 0,
+      "max_refinements_applied": 2,
+      "segments": [
+        "passage",
+        "passage"
+      ],
+      "attempt_log_ids": [
+        "b911e3b9-b3fc-4259-886b-55ff61143fba"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defect_codes": [
+        "timeout"
+      ],
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "timeout"
+      ],
+      "resource_accounting": {
+        "content_operations": 2,
+        "request_budget_used": 2,
+        "call_counts": {
+          "passage": 2
+        },
+        "trace_usage": {
+          "operations": 2,
+          "requests_attempted": 2,
+          "responses_received": 0,
+          "validation_failures": 0
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229/trace.json"
+    },
+    {
+      "label": "b2-gapgpt-b2c1-20261229-r1",
+      "blueprint": "B2",
+      "outcome": "provider_failure",
+      "posts_used": 5,
+      "candidate_attempts_this_lifecycle": 1,
+      "prior_candidate_attempts": 2,
+      "max_refinements_applied": 0,
+      "segments": [
+        "passage",
+        "length_repair",
+        "length_repair",
+        "question_feasibility",
+        "question_feasibility"
+      ],
+      "attempt_log_ids": [
+        "d19d1dc7-8439-4556-ba3e-a25e970f9c22"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": true,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "passed"
+      },
+      "defect_codes": [
+        "timeout"
+      ],
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "timeout"
+      ],
+      "resource_accounting": {
+        "content_operations": 5,
+        "request_budget_used": 5,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2,
+          "question_feasibility": 2
+        },
+        "trace_usage": {
+          "operations": 5,
+          "input_tokens": {
+            "sum": 6964,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 9492,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 2528,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.0025613999999999997,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 5,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 2048,
+            "observations": 3
+          },
+          "validation_failures": 2,
+          "reported_total_tokens": {
+            "sum": 9492,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 4916,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 2528,
+            "observations": 3
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229-r1/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229-r1/trace.json"
+    },
+    {
+      "label": "b2-gapgpt-b2c1-20261229-r2",
+      "blueprint": "B2",
+      "outcome": "blocking_structural_defect",
+      "posts_used": 3,
+      "candidate_attempts_this_lifecycle": 1,
+      "prior_candidate_attempts": 2,
+      "max_refinements_applied": 0,
+      "segments": [
+        "passage",
+        "length_repair",
+        "length_repair"
+      ],
+      "attempt_log_ids": [
+        "990298cb-f0fe-4cf1-9b07-9860be50ef84"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": true,
+        "schema_valid": true,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": false
+      },
+      "first_failing_stage": "passage_length_check",
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "defect_codes": [
+        "passage_length"
+      ],
+      "defects": [
+        {
+          "code": "passage_length",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "600–750 prose words; aim for 675",
+          "observed": {
+            "improved": true,
+            "passage_words": 872,
+            "paragraph_words": [
+              88,
+              93,
+              100,
+              115,
+              117,
+              123,
+              113,
+              123
+            ],
+            "distance_to_range": 122
+          },
+          "severity": null,
+          "recoverability": "repair_component",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "600–750 prose words; aim for 675",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "passage_length"
+      ],
+      "resource_accounting": {
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 7938,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 11488,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 3550,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.0033207,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 11488,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 7938,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 3550,
+            "observations": 3
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229-r2/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/b2-gapgpt-b2c1-20261229-r2/trace.json"
+    },
+    {
+      "label": "c1-gapgpt-b2c1-20261229",
+      "blueprint": "C1",
+      "outcome": "blocking_structural_defect",
+      "posts_used": 6,
+      "candidate_attempts_this_lifecycle": 2,
+      "prior_candidate_attempts": 0,
+      "max_refinements_applied": 2,
+      "segments": [
+        "passage",
+        "length_repair",
+        "length_repair",
+        "passage",
+        "length_repair",
+        "length_repair"
+      ],
+      "attempt_log_ids": [
+        "e1d822f8-1cc9-486a-8dc7-0029fc6e0df5",
+        "e79a3742-35ef-44f3-8fdc-ba726517002d"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": true,
+        "schema_valid": true,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": false
+      },
+      "first_failing_stage": "passage_length_check",
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "defect_codes": [
+        "passage_length"
+      ],
+      "defects": [
+        {
+          "code": "passage_length",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "600–750 prose words; aim for 675",
+          "observed": {
+            "improved": true,
+            "passage_words": 799,
+            "paragraph_words": [
+              149,
+              86,
+              117,
+              97,
+              99,
+              81,
+              77,
+              93
+            ],
+            "distance_to_range": 49
+          },
+          "severity": null,
+          "recoverability": "repair_component",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "600–750 prose words; aim for 675",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "passage_repair_no_progress",
+        "passage_length"
+      ],
+      "resource_accounting": {
+        "content_operations": 6,
+        "request_budget_used": 6,
+        "call_counts": {
+          "passage": 2,
+          "length_repair": 4
+        },
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 14313,
+            "observations": 6
+          },
+          "total_tokens": {
+            "sum": 20303,
+            "observations": 6
+          },
+          "output_tokens": {
+            "sum": 5990,
+            "observations": 6
+          },
+          "estimated_cost": {
+            "sum": 0.00574095,
+            "observations": 6
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "requests_attempted": 6,
+          "responses_received": 6,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "validation_failures": 6,
+          "reported_total_tokens": {
+            "sum": 20303,
+            "observations": 6
+          },
+          "uncached_input_tokens": {
+            "sum": 14313,
+            "observations": 6
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5990,
+            "observations": 6
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/c1-gapgpt-b2c1-20261229/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/c1-gapgpt-b2c1-20261229/trace.json"
+    },
+    {
+      "label": "c1-gapgpt-b2c1-20261229-r1",
+      "blueprint": "C1",
+      "outcome": "blocking_contract_defect",
+      "posts_used": 3,
+      "candidate_attempts_this_lifecycle": 1,
+      "prior_candidate_attempts": 2,
+      "max_refinements_applied": 0,
+      "segments": [
+        "passage",
+        "length_repair",
+        "length_repair"
+      ],
+      "attempt_log_ids": [
+        "55aa5b76-bfd6-45ef-9025-166d924eefc7"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": true,
+        "schema_valid": true,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": false
+      },
+      "first_failing_stage": "draft_schema",
+      "stages": {
+        "draft_schema": "failed",
+        "passage_draft": "passed",
+        "length_repair_draft": "passed"
+      },
+      "defect_codes": [
+        "schema_validation"
+      ],
+      "defects": [
+        {
+          "code": "schema_validation",
+          "path": [
+            "replacements"
+          ],
+          "stage": "draft_schema",
+          "entity": "module",
+          "category": "contract",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "repair_scope",
+          "severity": null,
+          "recoverability": "retry_response",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "schema_validation"
+      ],
+      "resource_accounting": {
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 6576,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 8545,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 1969,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.0021678,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 2176,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 8545,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 4400,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 1969,
+            "observations": 3
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/c1-gapgpt-b2c1-20261229-r1/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/lifecycles/c1-gapgpt-b2c1-20261229-r1/trace.json"
+    }
+  ],
+  "preliminary_campaign_lifecycles": [
+    {
+      "label": "b2-gapgpt-e2e-20261229",
+      "blueprint": "B2",
+      "outcome": "provider_failure",
+      "posts_used": 2,
+      "candidate_attempts_this_lifecycle": null,
+      "prior_candidate_attempts": null,
+      "max_refinements_applied": null,
+      "segments": [
+        "passage",
+        "length_repair"
+      ],
+      "attempt_log_ids": [
+        "c1208687-9be1-40dd-ad8a-5564892bd72c"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "defect_codes": [
+        "timeout"
+      ],
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "timeout"
+      ],
+      "resource_accounting": {
+        "content_operations": 2,
+        "request_budget_used": 2,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "trace_usage": {
+          "operations": 2,
+          "input_tokens": {
+            "sum": 2154,
+            "observations": 1
+          },
+          "total_tokens": {
+            "sum": 2829,
+            "observations": 1
+          },
+          "output_tokens": {
+            "sum": 675,
+            "observations": 1
+          },
+          "estimated_cost": {
+            "sum": 0.0007280999999999999,
+            "observations": 1
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "requests_attempted": 2,
+          "responses_received": 1,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 2829,
+            "observations": 1
+          },
+          "uncached_input_tokens": {
+            "sum": 2154,
+            "observations": 1
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 675,
+            "observations": 1
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229/trace.json"
+    },
+    {
+      "label": "b2-gapgpt-e2e-20261229-retry1",
+      "blueprint": "B2",
+      "outcome": "provider_failure",
+      "posts_used": 1,
+      "candidate_attempts_this_lifecycle": null,
+      "prior_candidate_attempts": null,
+      "max_refinements_applied": null,
+      "segments": [
+        "passage"
+      ],
+      "attempt_log_ids": [
+        "66cf10bc-c5f2-41ad-aa83-60bc9117c489"
+      ],
+      "error": null,
+      "halted_reason": "campaign_retry_limit",
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "defect_codes": [
+        "campaign_retry_limit"
+      ],
+      "defects": [
+        {
+          "code": "campaign_retry_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "campaign_retry_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "campaign_retry_limit"
+      ],
+      "resource_accounting": {
+        "content_operations": 2,
+        "request_budget_used": 1,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "trace_usage": {
+          "operations": 2,
+          "input_tokens": {
+            "sum": 2151,
+            "observations": 1
+          },
+          "total_tokens": {
+            "sum": 2939,
+            "observations": 1
+          },
+          "output_tokens": {
+            "sum": 788,
+            "observations": 1
+          },
+          "estimated_cost": {
+            "sum": 0.00079545,
+            "observations": 1
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "requests_attempted": 1,
+          "responses_received": 1,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 2939,
+            "observations": 1
+          },
+          "uncached_input_tokens": {
+            "sum": 2151,
+            "observations": 1
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 788,
+            "observations": 1
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229-retry1/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229-retry1/trace.json"
+    },
+    {
+      "label": "b2-gapgpt-e2e-20261229-retry2",
+      "blueprint": "B2",
+      "outcome": "provider_failure",
+      "posts_used": 2,
+      "candidate_attempts_this_lifecycle": 1,
+      "prior_candidate_attempts": 2,
+      "max_refinements_applied": 0,
+      "segments": [
+        "passage",
+        "length_repair"
+      ],
+      "attempt_log_ids": [
+        "b0fa460c-9d75-460a-b9db-162e3f74647d"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "defect_codes": [
+        "timeout"
+      ],
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "timeout"
+      ],
+      "resource_accounting": {
+        "content_operations": 2,
+        "request_budget_used": 2,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "trace_usage": {
+          "operations": 2,
+          "input_tokens": {
+            "sum": 2151,
+            "observations": 1
+          },
+          "total_tokens": {
+            "sum": 2920,
+            "observations": 1
+          },
+          "output_tokens": {
+            "sum": 769,
+            "observations": 1
+          },
+          "estimated_cost": {
+            "sum": 0.00078405,
+            "observations": 1
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "requests_attempted": 2,
+          "responses_received": 1,
+          "cached_input_tokens": {
+            "sum": 2048,
+            "observations": 1
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 2920,
+            "observations": 1
+          },
+          "uncached_input_tokens": {
+            "sum": 103,
+            "observations": 1
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 769,
+            "observations": 1
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229-retry2/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/b2-gapgpt-e2e-20261229-retry2/trace.json"
+    },
+    {
+      "label": "c1-gapgpt-e2e-20261229",
+      "blueprint": "C1",
+      "outcome": "provider_failure",
+      "posts_used": 5,
+      "candidate_attempts_this_lifecycle": 2,
+      "prior_candidate_attempts": 0,
+      "max_refinements_applied": 2,
+      "segments": [
+        "passage",
+        "length_repair",
+        "length_repair",
+        "passage",
+        "passage"
+      ],
+      "attempt_log_ids": [
+        "4471d703-5b4b-4c12-9dc2-11cd20de65a2",
+        "481f4eb1-4415-4698-94e5-9f8bd2614dba"
+      ],
+      "error": null,
+      "halted_reason": null,
+      "flags": {
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": false,
+        "passage_valid": false,
+        "questions_projected": false,
+        "evidence_validated": false,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true
+      },
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defect_codes": [
+        "timeout"
+      ],
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "reasons": [
+        "passage_length",
+        "timeout"
+      ],
+      "resource_accounting": {
+        "content_operations": 5,
+        "request_budget_used": 5,
+        "call_counts": {
+          "passage": 3,
+          "length_repair": 2
+        },
+        "trace_usage": {
+          "operations": 5,
+          "input_tokens": {
+            "sum": 7341,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 10184,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 2843,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00280695,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 5,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 10184,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 7341,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 2843,
+            "observations": 3
+          }
+        }
+      },
+      "summary_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/c1-gapgpt-e2e-20261229/summary.json",
+      "trace_path": "artifacts/reading-live-v260/live-20261229-gapgpt-e2e/lifecycles/c1-gapgpt-e2e-20261229/trace.json"
+    }
+  ]
+}

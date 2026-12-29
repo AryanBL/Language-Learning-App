@@ -1,0 +1,870 @@
+{
+  "campaign": "live-20261229-gapgpt-b2c1",
+  "candidates": [
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "b2-gapgpt-b2c1-20261229",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "6f227ca0-b8b2-47bc-8616-a56399532333",
+      "attempt_log_id": "b911e3b9-b3fc-4259-886b-55ff61143fba",
+      "requests": [
+        1,
+        2
+      ],
+      "initial": null,
+      "final": null,
+      "repairs": [],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "timeout"
+      ],
+      "stage_outcomes": {
+        "provider_transport": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "initial_errors": [
+        "timeout",
+        "timeout"
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 1
+    },
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "b2-gapgpt-b2c1-20261229-r1",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "c90b364a-c9a0-4755-868c-836b2653a031",
+      "attempt_log_id": "d19d1dc7-8439-4556-ba3e-a25e970f9c22",
+      "requests": [
+        3,
+        4,
+        5
+      ],
+      "initial": {
+        "title": "The Quiet Work of Public Services",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The bus comes at seven. The library opens at nine. These two facts shape many mornings in my town. I want to argue that public services matter most in ordinary, repeatable moments, not in dramatic rescues."
+          },
+          {
+            "ref": "b",
+            "text": "Public services are the everyday systems a community funds together: buses, libraries, clinics, waste collection, parks, and street lighting. They exist because markets alone rarely serve everyone equally. A private operator can deliver a route profitably at peak hours, but the same operator may abandon a village stop when passenger numbers fall. Taxpayers then carry a choice: subsidise the gap, reduce the service, or accept that some residents lose access. That tension between cost and coverage sits under nearly every debate about public provision."
+          },
+          {
+            "ref": "c",
+            "text": "One strong reason to protect these services is that they lower the entry price of ordinary life. A frequent bus lets a low-paid worker reach a job without owning a car. A free library card lets a child read beyond the family bookshelf. Neither benefit appears on a balance sheet as a direct saving to the treasury, yet both reduce costs elsewhere. Health spending falls when people can reach appointments. Crime falls when teenagers have supervised places to go. The logic is not sentimental; it is practical."
+          },
+          {
+            "ref": "d",
+            "text": "Consider a small example close to home. When our council merged two rural bus routes into one, the fare stayed the same but the journey grew by twenty minutes. Ridership dropped among shift workers, though it held steady among pensioners. The service survived, narrowly. The figures illustrate a general point: a cheaper network can still fail its users if reliability and timing deteriorate. Cost savings and service quality are not separate questions."
+          },
+          {
+            "ref": "e",
+            "text": "Fairness demands that I take the opposing case seriously. Defenders of market provision argue that competition sharpens incentives: operators who waste money lose contracts, while public monopolies can become slow and self-serving. There is evidence for this. Some municipal services have been captured by staff interests, and some public projects run over budget with little public scrutiny. A blanket preference for state delivery ignores real failures of accountability."
+          },
+          {
+            "ref": "f",
+            "text": "Yet this critique, though reasonable, has limits. Competition works best when several suppliers can serve the same area at similar quality; in thin rural markets, that condition often fails. A contract can also specify punctuality and coverage, but monitoring costs money, and weak enforcement quietly erodes the promised standard. Where competition cannot bite, public ownership is not a sentimental default but a second-best tool that still needs transparent targets and genuine user feedback."
+          },
+          {
+            "ref": "g",
+            "text": "The two views therefore differ less about ends than about means. Both want reliable service at tolerable cost. One trusts rivalry to discipline providers; the other trusts public oversight. In practice, most successful systems mix the two, and the mix varies by context: dense cities can sustain contestable markets, while sparse regions need guaranteed funding. What matters is whether citizens can see the trade-offs and hold someone responsible for the result."
+          },
+          {
+            "ref": "h",
+            "text": "So my conclusion is qualified. Public services deserve firm support, but not unconditional praise. Their value lies in steady access, and that value can be undermined by poor management as easily as by budget cuts. The test should be whether a service reaches the people who need it, at a standard they can rely on, without hidden costs passed to other budgets or future taxpayers. The seven o'clock bus, unglamorous and easily ignored, is where that test is taken every day."
+          }
+        ],
+        "word_count": 572
+      },
+      "final": {
+        "title": "The Quiet Work of Public Services",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The bus comes at seven. The library opens at nine. These two facts shape many mornings in my town. I want to argue that public services matter most in ordinary, repeatable moments, not in dramatic rescues. A dependable bus at the same minute each day and a warm reading room with free entry may look unremarkable, yet they quietly decide whether a shift starts on time and whether a child has somewhere to go after school. That is the question this article explores."
+          },
+          {
+            "ref": "b",
+            "text": "Public services are the everyday systems a community funds together: buses, libraries, clinics, waste collection, parks, and street lighting. They exist because markets alone rarely serve everyone equally. A private operator can deliver a route profitably at peak hours, but the same operator may abandon a village stop when passenger numbers fall. Taxpayers then carry a choice: subsidise the gap, reduce the service, or accept that some residents lose access. That tension between cost and coverage sits under nearly every debate about public provision."
+          },
+          {
+            "ref": "c",
+            "text": "One strong reason to protect these services is that they lower the entry price of ordinary life. A frequent bus lets a low-paid worker reach a job without owning a car. A free library card lets a child read beyond the family bookshelf. Neither benefit appears on a balance sheet as a direct saving to the treasury, yet both reduce costs elsewhere. Health spending falls when people can reach appointments. Crime falls when teenagers have supervised places to go. The logic is not sentimental; it is practical."
+          },
+          {
+            "ref": "d",
+            "text": "Consider a small example close to home. When our council merged two rural bus routes into one, the fare stayed the same but the journey grew by twenty minutes. Ridership dropped among shift workers, though it held steady among pensioners. The service survived, narrowly. The figures illustrate a general point: a cheaper network can still fail its users if reliability and timing deteriorate. Cost savings and service quality are not separate questions. A route that looks efficient in a spreadsheet may still leave a nurse waiting at a cold stop after a late shift."
+          },
+          {
+            "ref": "e",
+            "text": "Fairness demands that I take the opposing case seriously. Defenders of market provision argue that competition sharpens incentives: operators who waste money lose contracts, while public monopolies can become slow and self-serving. There is evidence for this. Some municipal services have been captured by staff interests, and some public projects run over budget with little public scrutiny. A blanket preference for state delivery ignores real failures of accountability, and critics are right to demand clearer evidence before promising that public bodies will always spend wisely."
+          },
+          {
+            "ref": "f",
+            "text": "Yet this critique, though reasonable, has limits. Competition works best when several suppliers can serve the same area at similar quality; in thin rural markets, that condition often fails. A contract can also specify punctuality and coverage, but monitoring costs money, and weak enforcement quietly erodes the promised standard. Where competition cannot bite, public ownership is not a sentimental default but a second-best tool that still needs transparent targets and genuine user feedback, since a guarantee on paper is worthless if nobody checks whether the bus actually arrives."
+          },
+          {
+            "ref": "g",
+            "text": "The two views therefore differ less about ends than about means. Both want reliable service at tolerable cost. One trusts rivalry to discipline providers; the other trusts public oversight. In practice, most successful systems mix the two, and the mix varies by context: dense cities can sustain contestable markets, while sparse regions need guaranteed funding. What matters is whether citizens can see the trade-offs and hold someone responsible for the result, rather than letting each side blame the other when the timetable quietly changes."
+          },
+          {
+            "ref": "h",
+            "text": "So my conclusion is qualified. Public services deserve firm support, but not unconditional praise. Their value lies in steady access, and that value can be undermined by poor management as easily as by budget cuts. The test should be whether a service reaches the people who need it, at a standard they can rely on, without hidden costs passed to other budgets or future taxpayers. The seven o'clock bus, unglamorous and easily ignored, is where that test is taken every day, and where promises about efficiency and fairness are finally judged."
+          }
+        ],
+        "word_count": 696
+      },
+      "repairs": [
+        {
+          "request_number": 4,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2363,
+          "output_tokens": 1003,
+          "latency_ms": 13435,
+          "reported_cost": 0.000956,
+          "estimated_cost_usd": 0.00095625,
+          "replacement_refs": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 842
+        },
+        {
+          "request_number": 5,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2443,
+          "output_tokens": 766,
+          "latency_ms": 10431,
+          "reported_cost": 0.00055,
+          "estimated_cost_usd": 0.00082605,
+          "replacement_refs": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 696
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "timeout"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "passed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_repair_no_progress",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 2
+    },
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "c1-gapgpt-b2c1-20261229",
+      "blueprint": "C1",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "d54a4ad8-1b61-40cd-a2fb-6787862b5782",
+      "attempt_log_id": "e79a3742-35ef-44f3-8fdc-ba726517002d",
+      "requests": [
+        8,
+        9,
+        10
+      ],
+      "initial": {
+        "title": "The Weight of What We Choose to Keep",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Every town has a square where people gather. In one market square, a stone plaque lists eight names. The names belong to workers who died in a factory fire in 1911. The fire lasted forty minutes. Nobody in the square today was alive then. Yet every April, a small ceremony takes place there."
+          },
+          {
+            "ref": "b",
+            "text": "A collective memory is not the sum of individual recollections. It is a shared story that groups repeat, revise and pass on. Schools teach it. Museums display it. Families retell it at meals. Because the story is repeated, it feels as solid as the plaque itself. Nothing, however, guarantees that a repeated story is an accurate story. Repetition produces familiarity, and familiarity can quietly replace verification."
+          },
+          {
+            "ref": "c",
+            "text": "How does a shared story survive? First, a group selects certain events and ignores others. Second, it finds a shape for those events: a victim, a villain, a lesson. Third, it attaches the shape to a place or a date. Return visits and anniversaries then renew the memory organically. Each retelling smooths rough details, and friction disappears with them: ambiguity loses to narrative neatness."
+          },
+          {
+            "ref": "d",
+            "text": "Take the plaque. Records show that the factory owner was fined, but not imprisoned. Some workers had warned of blocked exits for months. Investigators disagreed about the final death toll, because several bodies were never identified. None of this complexity fits comfortably on eight lines of stone. So the plaque records grief and names, and leaves the argument to historians. Visitors often assume the case was simple, precisely because the monument is."
+          },
+          {
+            "ref": "e",
+            "text": "Consider a contrasting case. A city demolished an old prison and built a memorial museum on the site. Curators preserved cells, letters and guards' uniforms. Critics said the museum risked turning pain into spectacle. Supporters answered that hidden history is more dangerous than displayed history. Both sides agreed on one thing: what a society commemorates reveals what it values. They disagreed about whether revelation heals or repeats harm."
+          },
+          {
+            "ref": "f",
+            "text": "Collective memory also faces a structural limit. Groups remember what their current concerns make useful. A generation fighting for safer workplaces will emphasise the blocked exits. A generation celebrating civic pride may emphasise the rebuilding that followed. Neither generation is lying. They are selecting. Selection is not distortion, but it can drift toward it when a group treats its selection as the whole record."
+          },
+          {
+            "ref": "g",
+            "text": "This explains why commemoration is contested rather than settled. If memory were merely a record, disputes would end when documents surfaced. They rarely do. The documents enter a pre-existing argument about identity. A new fact either fits the existing shape or threatens it, and threatening facts are often quarantined as technicalities. The plaque and the archive therefore coexist awkwardly: one convenes the community, the other unsettles it."
+          },
+          {
+            "ref": "h",
+            "text": "The responsible posture, then, is not to reject shared memory but to hold two things together. One is loyalty to the group's story and to the grief it carries. The other is openness to the archive, which may revise the story without emptying it of meaning. A memory that can survive correction is stronger than one preserved by silence. What a society keeps, and what it agrees to reconsider, together define its honesty. The plaque can remain; the argument should not be buried beside the dead."
+          }
+        ],
+        "word_count": 540
+      },
+      "final": {
+        "title": "The Weight of What We Choose to Keep",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Every town has a square where people gather. In one market square, a stone plaque lists eight names. The names belong to workers who died in a factory fire in 1911. The fire lasted forty minutes. Nobody in the square today was alive then. Yet every April, a small ceremony takes place there. The ceremony is simple: a few speeches, a bell, a reading of the eight names. Schoolchildren sometimes lay flowers beside the plaque. The plaque itself is modest, no taller than a child, and the lettering is worn at the edges. Because the square is also used for markets and buses, the memorial sits inside ordinary life rather than apart from it. That setting matters: the past is not kept in a museum here but brushed past daily by people buying bread or waiting for a bus. The names, the date and the place are fixed, and the ceremony repeats them without argument."
+          },
+          {
+            "ref": "b",
+            "text": "A collective memory is not the sum of individual recollections. It is a shared story that groups repeat, revise and pass on. Schools teach it. Museums display it. Families retell it at meals. Because the story is repeated, it feels as solid as the plaque itself. Nothing, however, guarantees that a repeated story is an accurate story. Repetition produces familiarity, and familiarity can quietly replace verification. A fact repeated at ten annual ceremonies may feel proven even if no one has checked the record since the first one. Familiarity, in other words, is not evidence, although it often performs the same work in public life. The problem is not repetition itself but the confidence it manufactures, which can make later correction feel like disloyalty rather than honesty."
+          },
+          {
+            "ref": "c",
+            "text": "How does a shared story survive? First, a group selects certain events and ignores others. Second, it finds a shape for those events: a victim, a villain, a lesson. Third, it attaches the shape to a place or a date. Return visits and anniversaries then renew the memory organically. Each retelling smooths rough details, and friction disappears with them: ambiguity loses to narrative neatness. A story told often becomes easier to tell, and ease is mistaken for truth. This process is efficient and even necessary, because no group can carry every detail forward. Yet the smoothing is selective: details that support the shape are kept, while details that complicate it are quietly dropped. The result is a story that feels complete precisely because the uneven parts have been removed. Survival, then, depends on simplification, and simplification always carries a risk."
+          },
+          {
+            "ref": "d",
+            "text": "Take the plaque. Records show that the factory owner was fined, but not imprisoned. Some workers had warned of blocked exits for months. Investigators disagreed about the final death toll, because several bodies were never identified. None of this complexity fits comfortably on eight lines of stone. So the plaque records grief and names, and leaves the argument to historians. Visitors often assume the case was simple, precisely because the monument is. The stone cannot show that the exits were known to be blocked, that the fine was small, or that the number of dead was disputed. A visitor reading eight names may infer a clear story of innocent victims and a single guilty owner, when the record is more tangled. That inference is not stupid, but it is produced by the form of the memorial rather than by the evidence behind it. The plaque does not lie; it selects, and selection shapes what a visitor can easily conclude."
+          },
+          {
+            "ref": "e",
+            "text": "Consider a contrasting case. A city demolished an old prison and built a memorial museum on the site. Curators preserved cells, letters and guards' uniforms. Critics said the museum risked turning pain into spectacle. Supporters answered that hidden history is more dangerous than displayed history. Both sides agreed on one thing: what a society commemorates reveals what it values. They disagreed about whether revelation heals or repeats harm. The critics worried that visitors would consume suffering as an experience and leave unchanged. The supporters replied that silence protects institutions rather than victims, and that a society which hides its violence is more likely to repeat it. Neither side disputed the facts of the prison; they disputed what displaying those facts would do to the people who saw them. The disagreement, therefore, was about effects, not evidence, and that is often where memory disputes become hardest to settle."
+          },
+          {
+            "ref": "f",
+            "text": "Collective memory also faces a structural limit. Groups remember what their current concerns make useful. A generation fighting for safer workplaces will emphasise the blocked exits. A generation celebrating civic pride may emphasise the rebuilding that followed. Neither generation is lying. They are selecting. Selection is not distortion, but it can drift toward it when a group treats its selection as the whole record. The drift is usually gradual and rarely deliberate. A detail is omitted because it does not fit the current lesson; later, the omission is forgotten, and the remaining story is defended as complete. At that point, a challenge to the story feels like a challenge to the group's identity rather than a correction of its record. The limit is not memory's weakness but its dependence on present needs, which change without warning. What is useful to remember today may become inconvenient tomorrow, and the story may be adjusted accordingly."
+          },
+          {
+            "ref": "g",
+            "text": "This explains why commemoration is contested rather than settled. If memory were merely a record, disputes would end when documents surfaced. They rarely do. The documents enter a pre-existing argument about identity. A new fact either fits the existing shape or threatens it, and threatening facts are often quarantined as technicalities. The plaque and the archive therefore coexist awkwardly: one convenes the community, the other unsettles it. The plaque offers a shared moment and a shared name; the archive offers dates, disputes and a death toll that may never be fixed. A community can hold both, but holding both requires tolerating the discomfort of a story that is not finished. When that discomfort is refused, the archive is dismissed as pedantry and the plaque is treated as the whole truth. The dispute, then, is not about whether the fire happened, but about what the community is willing to keep reconsidering."
+          },
+          {
+            "ref": "h",
+            "text": "The responsible posture, then, is not to reject shared memory but to hold two things together. One is loyalty to the group's story and to the grief it carries. The other is openness to the archive, which may revise the story without emptying it of meaning. A memory that can survive correction is stronger than one preserved by silence. What a society keeps, and what it agrees to reconsider, together define its honesty. The plaque can remain; the argument should not be buried beside the dead."
+          }
+        ],
+        "word_count": 1117
+      },
+      "repairs": [
+        {
+          "request_number": 9,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2360,
+          "output_tokens": 1483,
+          "latency_ms": 19543,
+          "reported_cost": 0.001244,
+          "estimated_cost_usd": 0.0012438,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "schema_validation": "repair_scope: replacement paragraph refs included h outside scope a-g"
+        },
+        {
+          "request_number": 10,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2389,
+          "output_tokens": 1328,
+          "latency_ms": 13648,
+          "reported_cost": 0.001156,
+          "estimated_cost_usd": 0.00115515,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "word_count_after": 1117
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "passage_repair_no_progress"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "schema_validation",
+          "stage": "draft_schema",
+          "entity": null
+        },
+        {
+          "code": "passage_repair_no_progress",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 1
+    },
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "c1-gapgpt-b2c1-20261229",
+      "blueprint": "C1",
+      "candidate_attempt": 2,
+      "trace_candidate_id": "03869ef8-cca2-439f-9649-c1738f3dd467",
+      "attempt_log_id": "e1d822f8-1cc9-486a-8dc7-0029fc6e0df5",
+      "requests": [
+        11,
+        12,
+        13
+      ],
+      "initial": {
+        "title": "What We Choose to Keep",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "A town opens a new square. The stones come from an old market that burned down. On the opening day a woman finds her grandmother's name cut into one stone. She stands there a long time."
+          },
+          {
+            "ref": "b",
+            "text": "This small scene points to a larger question. Groups often claim to remember together. They build monuments, hold ceremonies and repeat stories. But memory is not a single object that a whole people can hold in common. It is more like a set of conversations that change as they pass between people and generations."
+          },
+          {
+            "ref": "c",
+            "text": "The process works through selection. No group can carry everything that happened. So it keeps some events, drops others and arranges what remains into a shape that feels meaningful. A defeat may become a lesson. A victory may become a duty. Over time the chosen version hardens into something that feels simply true, even though choices were made along the way, often by people with reasons of their own."
+          },
+          {
+            "ref": "d",
+            "text": "Consider a national day of remembrance. The date is fixed and the speeches are repeated. Yet the meaning shifts. For some it is grief. For others it is pride or anger. A child hears the words as a story; an old soldier hears them as a wound. The same ceremony holds different memories at once, and the group's shared memory is really the overlap between them."
+          },
+          {
+            "ref": "e",
+            "text": "Some scholars argue that collective memory is imposed from above. Rulers, they say, choose what the public will recall and let the rest fade. Others reply that ordinary people resist and reshape what they are given. They keep private photographs, tell jokes at the edge of official events and quietly correct the record. Both views capture part of what happens. Official versions matter, but they rarely control memory completely."
+          },
+          {
+            "ref": "f",
+            "text": "There is a further complication. Memory can be sincere and still be mistaken. A community may honour a founding figure who never did what the story claims, not because anyone lies but because the tale grew useful and pleasant, and usefulness slowly edged out accuracy. When this happens, correcting the record can feel like an attack on identity rather than a service to truth, which is why accurate accounts are often resisted even by people who value honesty in private life."
+          },
+          {
+            "ref": "g",
+            "text": "This does not mean that all versions are equally valid. A memory that erases the suffering of others is not just a different perspective; it does harm, and it can be challenged with evidence. The difficult task is to hold two ideas together: that shared memory is always constructed, and that some constructions are more faithful to what occurred than others."
+          },
+          {
+            "ref": "h",
+            "text": "So the woman in the square is not merely remembering. She is taking part in a process that will continue after her. What her town keeps, and what it quietly lets go, will shape what its children treat as obvious. Collective memory, then, is neither a storage room nor a lie. It is an ongoing argument about who we were, carried on by people who cannot fully agree and cannot stop deciding."
+          }
+        ],
+        "word_count": 508
+      },
+      "final": {
+        "title": "What We Choose to Keep",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "A town opens a new square. The stones come from an old market that burned down. On opening day a woman finds her grandmother's name cut into one stone. She stands there a long time, one hand flat against the carved letters. Around her, children run across the paving and a politician praises the square as a bridge between past and future. She is not listening. The name is small and easy to miss, but to her it is the only thing in the square that matters. The stone was laid by a committee to honour a market, not a woman; it carries her name because someone, years ago, paid for a paving slab, perhaps to mark a family stall. What the town intended as decoration she receives as a message and a summons. She begins asking who else is written here and who decided which names would stay."
+          },
+          {
+            "ref": "b",
+            "text": "This small scene points to a larger question. Groups often claim to remember together. They build monuments, hold ceremonies and repeat stories. But memory is not a single object that a whole people can hold in common. It is more like a set of conversations that change as they pass between people and generations. When townspeople gather at a monument, each carries a slightly different version of what it means, and the version they share aloud is a compromise shaped by the occasion and the audience."
+          },
+          {
+            "ref": "c",
+            "text": "The process works through selection. No group can carry everything that happened. So it keeps some events, drops others and arranges what remains into a shape that feels meaningful. A defeat may become a lesson; a victory, a duty. Over time the chosen version hardens into something that feels simply true, even though choices were made along the way, often by people with reasons of their own. A school textbook must fit many lives into few pages, and its editors choose which battles, inventions and names will survive long enough to be examined by children. Their choices are rarely neutral: they reflect what the society currently finds useful to admire, and later generations may quietly revise them."
+          },
+          {
+            "ref": "d",
+            "text": "Consider a national day of remembrance. The date is fixed and the speeches repeat, yet the meaning shifts. For some it is grief; for others, pride or anger. A child hears a story; an old soldier hears a wound. The same ceremony holds different memories at once, and the group's shared memory is really the overlap between them. A mayor may praise sacrifice while a widow hears only her husband's name, and a teenager records the whole thing on a phone without sensing its weight; all three are present, and none of their versions cancels the others."
+          },
+          {
+            "ref": "e",
+            "text": "Some scholars argue that collective memory is imposed from above. Rulers, they say, choose what the public will recall and let the rest fade. Others reply that ordinary people resist and reshape what they are given. They keep private photographs, tell jokes at the edge of official events and quietly correct the record. Both views capture part of what happens. Official versions matter, but they rarely control memory completely: a government can rename a street, yet the old name survives in neighbourhood speech, and within a generation the new sign may mean something quite different from what officials intended."
+          },
+          {
+            "ref": "f",
+            "text": "There is a further complication. Memory can be sincere and still be mistaken. A community may honour a founding figure who never did what the story claims, not because anyone lies but because the tale grew useful and pleasant, and usefulness slowly edged out accuracy. When this happens, correcting the record can feel like an attack on identity rather than a service to truth, which is why accurate accounts are often resisted even by people who value honesty in private life."
+          },
+          {
+            "ref": "g",
+            "text": "This does not mean that all versions are equally valid. A memory that erases the suffering of others is not just a different perspective; it does harm, and it can be challenged with evidence. The difficult task is to hold two ideas together: that shared memory is always constructed, and that some constructions are more faithful to what occurred than others. A town can be proud of its founders and still acknowledge the people its founders displaced."
+          },
+          {
+            "ref": "h",
+            "text": "So the woman in the square is not merely remembering. She is taking part in a process that will continue after her. What her town keeps, and what it quietly lets go, will shape what its children treat as obvious. Collective memory, then, is neither a storage room nor a lie. It is an ongoing argument about who we were, carried on by people who cannot fully agree and cannot stop deciding. Her small discovery may enter that argument or fade from it, depending on whether anyone else chooses to pick it up."
+          }
+        ],
+        "word_count": 799
+      },
+      "repairs": [
+        {
+          "request_number": 12,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2310,
+          "output_tokens": 997,
+          "latency_ms": 10296,
+          "reported_cost": 0.000944,
+          "estimated_cost_usd": 0.0009447,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 826
+        },
+        {
+          "request_number": 13,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2692,
+          "output_tokens": 780,
+          "latency_ms": 7828,
+          "reported_cost": 0.000872,
+          "estimated_cost_usd": 0.0008718,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "h"
+          ],
+          "word_count_after": 799
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "passage_repair_no_progress",
+        "passage_length"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "schema_validation",
+          "stage": "draft_schema",
+          "entity": null
+        },
+        {
+          "code": "passage_repair_no_progress",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 2
+    },
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "b2-gapgpt-b2c1-20261229-r2",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "daa0a715-0513-4f51-8c73-675d37e68a85",
+      "attempt_log_id": "990298cb-f0fe-4cf1-9b07-9860be50ef84",
+      "requests": [
+        14,
+        15,
+        16
+      ],
+      "initial": {
+        "title": "The Slow Work of Deciding Together",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The village hall was full on a Tuesday evening. Seventy-three residents came to discuss the future of the old railway yard. The council had offered the land to the community for a symbolic rent. In return, residents had to agree on a plan by the end of the year. The meeting began at seven o'clock. By half past seven, two clear groups had formed: one wanted a car park, the other a small park with trees. The chair, a retired teacher named Margaret, asked everyone to sit in mixed pairs. Each pair had ten minutes to list three things they both valued about the yard. The mood shifted. People listened more than they spoke."
+          },
+          {
+            "ref": "b",
+            "text": "This approach is called deliberative decision-making. It does not aim for unanimous agreement. Instead, it asks participants to justify their preferences in terms that others can accept. The method has roots in older practices of town meetings and jury deliberation. Unlike a simple vote, which counts heads, deliberation weighs reasons. A proposal may be popular but poorly justified. Another may be unpopular but rest on strong evidence about safety or cost. In the railway yard case, the car park group pointed to a shortage of parking near the station. The park group cited the lack of green space for children. Both claims were true. Neither side had to abandon its concern. They had to rank them together."
+          },
+          {
+            "ref": "c",
+            "text": "The process works through a sequence of structured conversations. First, a neutral facilitator presents the facts: land size, soil condition, budget limits. Next, small groups discuss and produce a short written statement of their priorities. Then a larger assembly compares statements and looks for overlaps. Finally, a vote may be held, but only after the assembly has agreed on the criteria for judging proposals. Those criteria might include cost per user, maintenance burden, or access for disabled residents. The criteria matter because they shape which facts count as relevant. If cost per user is the main criterion, the car park may win. If access for children is the main criterion, the park may win. The community must decide which question matters most before it chooses an answer."
+          },
+          {
+            "ref": "d",
+            "text": "Consider how this played out in the railway yard. After the paired discussions, the facilitator asked each pair to write one sentence on a card. One card read: \"We want a safe place for young children to play, but we also need parking for the health centre.\" Another read: \"Parking brings traffic and noise; a park brings quiet and birds.\" The facilitator grouped the cards on a wall. Three themes emerged: safety, traffic, and green space. The assembly then voted on the order of these themes. Safety came first, traffic second, green space third. That order did not decide the outcome. It decided what evidence would be presented next. A traffic engineer was invited to speak. A landscape designer came the following week. The final proposal combined a small car park with a fenced play area. No one got everything. Most got something they had named as important."
+          },
+          {
+            "ref": "e",
+            "text": "Not every community uses this method. In a nearby town, residents tried a similar process for a school closure. The deliberation broke down. One group refused to accept the facilitator's facts, claiming the budget figures were distorted. Another group walked out when the criteria were set. The meeting ended without a decision. The difference was not the method itself but the trust in the people running it. In the railway yard, Margaret had lived in the village for forty years. She had no personal stake in either option. In the school case, the facilitator was a council employee with a known preference for closure. Participants sensed this and treated every fact as a tactic. Deliberation requires not only good rules but also credible neutral parties. Without them, the same procedure can produce gridlock or resentment."
+          },
+          {
+            "ref": "f",
+            "text": "Even with trusted facilitators, deliberation has limits. It takes time. The railway yard group met five times over three months. Each meeting lasted two hours. Not everyone could attend all sessions. Parents with young children, shift workers, and elderly residents with health problems were underrepresented. The final vote was taken by thirty-one people, not seventy-three. The chair acknowledged this gap. She noted that the outcome was legitimate only if the absent residents accepted it later. To address this, the group published a short newsletter summarizing the arguments and the final plan. They also held a drop-in session on a Saturday morning. Twelve more people came. Some disagreed with the plan. But the process had made the reasoning visible. Visibility does not guarantee agreement, but it makes disagreement more specific and less personal."
+          },
+          {
+            "ref": "g",
+            "text": "The railway yard case suggests a broader point about community decisions. A decision is not just a choice between options. It is also a choice about how to choose. When a community argues only about outcomes, it often splits into winners and losers. When it argues about criteria, it can sometimes find a shared standard. That standard may be imperfect. It may exclude some voices. It may favour those who can attend meetings or speak confidently. But it gives people a way to challenge a decision without rejecting the whole process. They can say: \"You used the wrong criterion\" or \"You ignored this fact.\" That kind of challenge keeps the conversation open. A simple vote closes it."
+          },
+          {
+            "ref": "h",
+            "text": "Margaret retired from chairing the group after the final meeting. She said she was proud not of the plan but of the way people had argued. They had disagreed about parking and trees. They had disagreed about evidence and priorities. But they had not called each other enemies. That, she suggested, was the real achievement. The railway yard now has a small car park and a fenced play area. The birds have not returned yet. The traffic has not disappeared. The community will likely revisit the decision in a few years. When it does, it will have a record of how it reasoned last time. That record is not a perfect guide. But it is more useful than a simple list of who won and who lost."
+          }
+        ],
+        "word_count": 1017
+      },
+      "final": {
+        "title": "The Slow Work of Deciding Together",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The village hall was full on a Tuesday evening. Seventy-three residents came to discuss the old railway yard. The council offered the land for a symbolic rent. In return, residents had to agree on a plan by year's end. By half past seven, two groups had formed: one wanted a car park, the other a small park with trees. Margaret, a retired teacher chairing the meeting, asked everyone to sit in mixed pairs and list three things they valued about the yard. People listened more than they spoke."
+          },
+          {
+            "ref": "b",
+            "text": "This is called deliberative decision-making. It does not aim for unanimous agreement. Instead, it asks participants to justify preferences in terms others can accept. A vote counts heads; deliberation weighs reasons. A proposal may be popular but poorly justified; another may be unpopular but rest on strong evidence about safety or cost. The car park group pointed to a shortage of parking near the station. The park group cited the lack of green space for children. Both claims were true. Neither side had to abandon its concern; they had to rank them together."
+          },
+          {
+            "ref": "c",
+            "text": "The process works through structured conversations. First, a neutral facilitator presents the facts: land size, soil condition, budget limits. Next, small groups produce a short written statement of priorities. Then a larger assembly compares statements and looks for overlaps. Finally, a vote may be held, but only after the assembly agrees on criteria for judging proposals, such as cost per user, maintenance burden, or access for disabled residents. Criteria shape which facts count as relevant. If cost per user is the main criterion, the car park may win. The community must decide which question matters most before choosing an answer."
+          },
+          {
+            "ref": "d",
+            "text": "Consider how this played out in the railway yard. After the paired discussions, the facilitator asked each pair to write one sentence on a card. One read: \"We want a safe place for young children to play, but we also need parking for the health centre.\" Another read: \"Parking brings traffic and noise; a park brings quiet and birds.\" The facilitator grouped the cards on a wall. Three themes emerged: safety, traffic, and green space. The assembly voted on the order of these themes. That order did not decide the outcome; it decided what evidence would come next. The final proposal combined a small car park with a fenced play area. No one got everything."
+          },
+          {
+            "ref": "e",
+            "text": "Not every community uses this method. In a nearby town, residents tried a similar process for a school closure. The deliberation broke down. One group refused the facilitator's facts, claiming budget figures were distorted. Another walked out when criteria were set. The meeting ended without a decision. The difference was not the method but trust in the people running it. In the railway yard, Margaret had lived in the village for forty years and had no personal stake in either option. In the school case, the facilitator was a council employee with a known preference for closure. Participants sensed this and treated every fact as a tactic. Deliberation requires not only good rules but credible neutral parties."
+          },
+          {
+            "ref": "f",
+            "text": "Even with trusted facilitators, deliberation has limits. It takes time. The railway yard group met five times over three months, each meeting lasting two hours. Not everyone could attend. Parents with young children, shift workers, and elderly residents with health problems were underrepresented. The final vote was taken by thirty-one people, not seventy-three. The chair acknowledged this gap and noted the outcome was legitimate only if absent residents later accepted it. To address this, the group published a short newsletter summarizing arguments and the final plan. They also held a Saturday drop-in session. Twelve more people came. Some disagreed with the plan. But the process had made reasoning visible. Visibility does not guarantee agreement, yet it makes disagreement more specific and less personal."
+          },
+          {
+            "ref": "g",
+            "text": "The railway yard case suggests a broader point. A decision is not just a choice between options. It is also a choice about how to choose. When a community argues only about outcomes, it often splits into winners and losers. When it argues about criteria, it can sometimes find a shared standard. That standard may be imperfect. It may exclude some voices and favour those who can attend meetings or speak confidently. But it gives people a way to challenge a decision without rejecting the whole process. They can say: \"You used the wrong criterion\" or \"You ignored this fact.\" That kind of challenge keeps the conversation open. A simple vote closes it."
+          },
+          {
+            "ref": "h",
+            "text": "Margaret retired from chairing the group after the final meeting. She said she was proud not of the plan but of the way people had argued. They had disagreed about parking and trees, evidence and priorities. But they had not called each other enemies. That, she suggested, was the real achievement. The railway yard now has a small car park and a fenced play area. The birds have not returned yet. The traffic has not disappeared. The community will likely revisit the decision in a few years. When it does, it will have a record of how it reasoned last time. That record is not a perfect guide, but it is more useful than a simple list of who won and who lost."
+          }
+        ],
+        "word_count": 872
+      },
+      "repairs": [
+        {
+          "request_number": 15,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2914,
+          "output_tokens": 1137,
+          "latency_ms": 11254,
+          "reported_cost": 0.00112,
+          "estimated_cost_usd": 0.0011193,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 922
+        },
+        {
+          "request_number": 16,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2873,
+          "output_tokens": 1086,
+          "latency_ms": 11291,
+          "reported_cost": 0.001082,
+          "estimated_cost_usd": 0.00108255,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 872
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "passage_length"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 3
+    },
+    {
+      "campaign": "live-20261229-gapgpt-b2c1",
+      "lifecycle_label": "c1-gapgpt-b2c1-20261229-r1",
+      "blueprint": "C1",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "89db8b93-d65b-4d18-a706-46c7198c837a",
+      "attempt_log_id": "55aa5b76-bfd6-45ef-9025-166d924eefc7",
+      "requests": [
+        17,
+        18,
+        19
+      ],
+      "initial": {
+        "title": "The Message and the Megaphone",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The town council met on Tuesday. It voted to remove the old notice board from the square. The board had stood there for forty years. It held a simple wooden frame and a sheet of glass."
+          },
+          {
+            "ref": "b",
+            "text": "Before the internet, such boards carried school timetables and market days. People stopped to read them on the way to work. The information was public because the place was public. You did not need an account to see it."
+          },
+          {
+            "ref": "c",
+            "text": "Today, official messages often travel through platforms owned by private companies. The council posts a road closure on a social media page. Residents who follow the page learn about it. Residents who do not may drive into the works."
+          },
+          {
+            "ref": "d",
+            "text": "Consider the case of the missing bus route. Last spring, the transport office announced a change online. It used a clear graphic and a short caption. Regular passengers saw the post and adjusted. An elderly man without a smartphone arrived at the old stop and waited an hour."
+          },
+          {
+            "ref": "e",
+            "text": "Some officials argue that this is simply a matter of personal choice. They say anyone can create an account, and the service is free. Critics reply that free access is not the same as equal reach. A platform can deliver a message efficiently to the already connected while missing the disconnected entirely."
+          },
+          {
+            "ref": "f",
+            "text": "The complication is that no single channel reaches everyone. A printed leaflet costs money and labor. A radio spot covers drivers but not the deaf. A website serves the literate and the online. Each option excludes someone, and the choice of channel is therefore a choice of whom to exclude."
+          },
+          {
+            "ref": "g",
+            "text": "This does not mean that digital tools are harmful. It means that a public message is only as public as its weakest channel. The council's notice board was slow, local, and limited. It was also unavoidable for anyone who walked through the square."
+          },
+          {
+            "ref": "h",
+            "text": "The real question is not whether to modernize but how to combine old and new reach. A notice in a shop window and a post on a screen can carry the same words. They do not carry the same people. Public communication succeeds when it treats access as a duty, not a feature."
+          }
+        ],
+        "word_count": 360
+      },
+      "final": {
+        "title": "The Message and the Megaphone",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The town council met on Tuesday. It voted to remove the old notice board from the square. The board had stood there for forty years. It held a simple wooden frame and a sheet of glass. The meeting itself was short, and the decision attracted little attention. A few residents noticed the empty frame the following morning, but most walked past without looking up. The board had never been beautiful, and no one had campaigned to save it. Yet its removal marked the end of an arrangement that had quietly shaped how local news reached people. For four decades, anyone standing in the square could see what the council wanted them to know. There was no login, no algorithm, and no subscription. The message was simply there, in the open air, available to whoever happened to pass."
+          },
+          {
+            "ref": "b",
+            "text": "Before the internet, such boards carried school timetables and market days. People stopped to read them on the way to work. The information was public because the place was public. You did not need an account to see it. A farmer checking the date of the livestock auction and a teenager scanning for cancelled classes drew on the same sheet of paper. The medium was slow, but it was shared. Because the board stood in a common thoroughfare, reading it required nothing more than attention. That simple condition, that seeing and knowing were the same act, is what later arrangements would complicate. The old board did not compete for attention; it waited to be consulted. This is an important difference, since a message that waits can be found by anyone who walks by, while a message that arrives must first be invited."
+          },
+          {
+            "ref": "c",
+            "text": "Today, official messages often travel through platforms owned by private companies. The council posts a road closure on a social media page. Residents who follow the page learn about it. Residents who do not may drive into the works. The mechanics are straightforward and, to many administrators, convenient: a single post reaches thousands at once, costs nothing, and can be edited within seconds. But the conditions attached to that convenience are rarely stated. To receive the message, a resident must have an account, a device, a connection, and the habit of checking the page regularly. Each condition is ordinary on its own. Together they form a filter that the council did not design and cannot inspect. The platform decides who is likely to see the post, and the council learns only how many people clicked."
+          },
+          {
+            "ref": "d",
+            "text": "Consider the case of the missing bus route. Last spring, the transport office announced a change online. It used a clear graphic and a short caption. Regular passengers saw the post and adjusted. An elderly man without a smartphone arrived at the old stop and waited an hour. He was not careless or uninformed in any general sense; he simply stood outside the channel through which the information travelled. A neighbour eventually explained the change, but by then the hour was gone. The office had done everything a modern communicator is taught to do. It had chosen an attractive format and timed the release well. What it had not done was ask who could not receive the message, and the answer to that question was visible at the old stop."
+          },
+          {
+            "ref": "e",
+            "text": "Some officials argue that this is simply a matter of personal choice. They say anyone can create an account, and the service is free. Critics reply that free access is not the same as equal reach. A platform can deliver a message efficiently to the already connected while missing the disconnected entirely. The official position treats adoption as a decision made by an individual, and for many people it is. For others, the decision has already been made by cost, disability, language, or age, long before the council posts anything. The disagreement, then, is not about whether the service is free. It is about whether a channel that requires voluntary adoption can carry a message that is meant to be unavoidable. Framed that way, the two sides are answering different questions, which is why the argument rarely resolves."
+          },
+          {
+            "ref": "f",
+            "text": "The complication is that no single channel reaches everyone. A printed leaflet costs money and labor. A radio spot covers drivers but not the deaf. A website serves the literate and the online. Each option excludes someone, and the choice of channel is therefore a choice of whom to exclude. This is not a temporary failure that better technology will repair. It is a structural feature of communication itself, since every medium has conditions attached to it. The practical question shifts accordingly, from finding a perfect channel to combining imperfect ones so that the excluded groups do not overlap too neatly. A council that posts online and also prints a notice and also tells the shopkeepers is not being nostalgic. It is spreading the risk of exclusion across several channels rather than accepting it in one."
+          },
+          {
+            "ref": "g",
+            "text": "This does not mean that digital tools are harmful. It means that a public message is only as public as its weakest channel. The council's notice board was slow, local, and limited. It was also unavoidable for anyone who walked through the square. Its weakness and its strength came from the same source: it occupied a physical place that people already used. The modern post is faster, wider, and searchable, but it occupies no shared place at all. It lives inside accounts, and accounts are private rooms. The lesson is not that one era was better. It is that reach and accessibility are different measures, and a system can score well on the first while failing the second without anyone noticing."
+          },
+          {
+            "ref": "h",
+            "text": "The real question is not whether to modernize but how to combine old and new reach. A notice in a shop window and a post on a screen can carry the same words. They do not carry the same people. Public communication succeeds when it treats access as a duty, not a feature. This means asking, before every announcement, who will not receive it, and then adding a channel for them even when the extra step seems redundant. The phrase seems redundant is the warning sign, because redundancy is precisely what protects the unreachable. The digital post is not wrong, and the printed notice is not obsolete. What matters is whether the two are treated as alternatives or as layers, and that decision tells us what the council believes its public actually is."
+          }
+        ],
+        "word_count": 1072
+      },
+      "repairs": [
+        {
+          "request_number": 18,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2146,
+          "output_tokens": 1284,
+          "latency_ms": 18614,
+          "reported_cost": 0.001092,
+          "estimated_cost_usd": 0.0010923,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 1072
+        },
+        {
+          "request_number": 19,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2228,
+          "output_tokens": 193,
+          "latency_ms": 5461,
+          "reported_cost": 0.00045,
+          "estimated_cost_usd": 0.00045,
+          "replacement_refs": [
+            "a"
+          ],
+          "schema_validation": "repair_scope: response supplied only paragraph a while scope required a-h"
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "schema_validation"
+      ],
+      "stage_outcomes": {
+        "draft_schema": "failed",
+        "passage_draft": "passed",
+        "length_repair_draft": "passed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_repair_no_progress",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "schema_validation",
+          "stage": "draft_schema",
+          "entity": null
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 3
+    }
+  ]
+}

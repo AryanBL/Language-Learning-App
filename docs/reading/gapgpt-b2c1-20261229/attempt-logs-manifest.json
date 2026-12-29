@@ -1,0 +1,377 @@
+{
+  "campaign": "live-20261229-gapgpt-b2c1",
+  "attempt_count": 6,
+  "attempts": [
+    {
+      "attempt_id": "55aa5b76-bfd6-45ef-9025-166d924eefc7",
+      "cefr_level": "C1",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created_local": "2026-12-29T13:28:08.674904+03:30",
+      "completed_local": "2026-12-29T13:28:52.984845+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "schema_validation",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "rejections": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "schema_validation",
+        "draft_schema": "rejected",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 6576,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 1969,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 8545,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 8545,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 2176,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4400,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1969,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0021678,
+          "observations": 3
+        }
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-55aa5b76-bfd6-45ef-9025-166d924eefc7"
+    },
+    {
+      "attempt_id": "990298cb-f0fe-4cf1-9b07-9860be50ef84",
+      "cefr_level": "B2",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created_local": "2026-12-29T13:27:00.783639+03:30",
+      "completed_local": "2026-12-29T13:27:51.971136+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "passage_length",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "rejections": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 7938,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 3550,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 11488,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 11488,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 7938,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3550,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0033207,
+          "observations": 3
+        }
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-990298cb-f0fe-4cf1-9b07-9860be50ef84"
+    },
+    {
+      "attempt_id": "b911e3b9-b3fc-4259-886b-55ff61143fba",
+      "cefr_level": "B2",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created_local": "2026-12-29T13:13:52.564448+03:30",
+      "completed_local": "2026-12-29T13:14:09.232846+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "timeout",
+      "operation_count": 2,
+      "recovery_count": 0,
+      "rejections": 2,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "timeout",
+        "provider_transport": "rejected",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 0,
+        "validation_failures": 0
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-b911e3b9-b3fc-4259-886b-55ff61143fba"
+    },
+    {
+      "attempt_id": "d19d1dc7-8439-4556-ba3e-a25e970f9c22",
+      "cefr_level": "B2",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created_local": "2026-12-29T13:16:52.355684+03:30",
+      "completed_local": "2026-12-29T13:20:04.228953+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "timeout",
+      "operation_count": 5,
+      "recovery_count": 0,
+      "rejections": 4,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "timeout",
+        "provider_transport": "rejected",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 5,
+        "requests_attempted": 5,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 6964,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 2048,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4916,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0025613999999999997,
+          "observations": 3
+        }
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-d19d1dc7-8439-4556-ba3e-a25e970f9c22"
+    },
+    {
+      "attempt_id": "e1d822f8-1cc9-486a-8dc7-0029fc6e0df5",
+      "cefr_level": "C1",
+      "parent_attempt_id": "e79a3742-35ef-44f3-8fdc-ba726517002d",
+      "retry_number": 1,
+      "created_local": "2026-12-29T13:21:52.588896+03:30",
+      "completed_local": "2026-12-29T13:22:36.867614+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "passage_length",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "rejections": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 7363,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2438,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 9801,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 9801,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 7363,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2438,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00256725,
+          "observations": 3
+        }
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-e1d822f8-1cc9-486a-8dc7-0029fc6e0df5"
+    },
+    {
+      "attempt_id": "e79a3742-35ef-44f3-8fdc-ba726517002d",
+      "cefr_level": "C1",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created_local": "2026-12-29T13:20:54.419771+03:30",
+      "completed_local": "2026-12-29T13:21:52.563027+03:30",
+      "final_status": "rejected",
+      "final_rejection_reason": "passage_repair_no_progress",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "rejections": 3,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "draft_schema": "rejected",
+        "approval": "rejected"
+      },
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 6950,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 3552,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 10502,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 10502,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 6950,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3552,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0031737,
+          "observations": 3
+        }
+      },
+      "artifact_dir": "attempts/2026/12/29/attempt-e79a3742-35ef-44f3-8fdc-ba726517002d"
+    }
+  ]
+}
