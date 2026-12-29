@@ -2540,7 +2540,8 @@ def _validation_defect(exc, stage, assembly: Assembly):
         # immutable option bank the extractive question has to change instead.
         repair = [target] if exc.observed["shared_bank_clue"] else clues
         return DraftFailure(*(
-            Defect(stage, str(exc), ref, path=("questions", ref, "prompt"), observed={
+            Defect(stage, str(exc), ref,
+                   path=("questions", ref, "prompt") if ref is not None else (), observed={
                 "clue_slot": ref if ref in clues else None,
                 "affected_slots": [target, *clues],
                 "reason": "A learner-visible question or bank gives away this extract.",

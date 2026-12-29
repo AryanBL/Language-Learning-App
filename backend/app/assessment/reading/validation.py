@@ -196,7 +196,7 @@ def validate_evidence(
     # Validate ownership and text before comparing any locations.
     for span in evidence.anchors:
         validate_span(span, passage)
-    seen = {}
+    seen: dict[tuple[str, str, int, int], int] = {}
     for i, span in enumerate(evidence.anchors):
         location = span_location(span)
         if location in seen:
@@ -548,7 +548,7 @@ def validate_candidate(
         and keys.keys() == {u.id for u in public.scoring_units},
         "answer_coverage",
     )
-    spans = {
+    spans: dict[str, tuple[str, Span, tuple[str | int, ...]]] = {
         unit.response.expression.id: (
             unit.id, unit.response.expression, ("response", "expression"),
         )
@@ -735,12 +735,16 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
                 )
                 continue
             require(not flags, "review_unit_consistency")
-            require(result.answer is not None, "review_missing_answer")
-            require(result.evidence is not None, "review_missing_evidence")
+            answer = result.answer
+            evidence = result.evidence
+            if answer is None:
+                raise ReadingError("review_missing_answer")
+            if evidence is None:
+                raise ReadingError("review_missing_evidence")
             require(unit.competency != "R09" or synthesis is not None, "review_synthesis_context")
             if synthesis is not None:
                 require(
-                    set(paragraphs) <= {span.paragraph_id for span in result.evidence.anchors}
+                    set(paragraphs) <= {span.paragraph_id for span in evidence.anchors}
                     and (
                         not synthesis.requires_combination
                         or len(paragraphs) >= 2 and distinct(
@@ -754,16 +758,16 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
                 require(
                     any(
                         contains_extract(
-                            normalization(span.text, rules), normalization(result.answer, rules)
+                            normalization(span.text, rules), normalization(answer, rules)
                         )
-                        for span in result.evidence.anchors
+                        for span in evidence.anchors
                     ),
                     "review_extract_evidence",
                 )
             else:
-                require(result.answer in options, "review_invalid_answer")
+                require(answer in options, "review_invalid_answer")
             validate_evidence(
-                result.evidence, result.answer, unit, passage,
+                evidence, answer, unit, passage,
                 index=(sentence_indexes or {}).get(unit.passage_id),
                 require_synthesis_span=synthesis is None or synthesis.requires_combination,
             )
@@ -841,6 +845,8 @@ def validate_review(
         with validation_entity(result.unit_id):
             if result.unsolved_reason is not None:
                 raise ReadingError("review_" + UNSOLVED_FLAGS[result.unsolved_reason])
+            if result.answer is None:
+                raise ReadingError("review_missing_answer")
             require(matches(keys[result.unit_id], result.answer), "review_disagreement")
     if issue := next(independent_review_issues(candidate, review), None):
         raise issue

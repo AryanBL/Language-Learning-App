@@ -72,7 +72,7 @@ class FrozenPassageIndex:
             or list(paragraphs) != list(self.paragraphs)
         ):
             raise ValueError("passage_version_mismatch")
-        sentences = {}
+        sentences: dict[str, Sentence] = {}
         for ref, text in paragraphs.items():
             if text == self.paragraphs[ref]:
                 sentences.update((key, row) for key, row in self.sentences.items()
