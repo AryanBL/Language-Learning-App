@@ -399,8 +399,9 @@ def test_discovery_wire_distinguishes_truncated_and_malformed_json(finish, outpu
 @pytest.mark.parametrize(
     ("mode", "limit", "reason"),
     [
-        ("short", 10, "passage_length"),
-        ("duplicate", 10, "repeated_paragraph"),
+        # Allow the repair but leave too few calls to regenerate a whole passage.
+        ("short", 9, "passage_length"),
+        ("duplicate", 9, "repeated_paragraph"),
         ("stale", 10, "passage_version_mismatch"),
         ("stale_ids", 10, "no_feasible_allocation"),
         ("budget", 5, "no_feasible_allocation"),

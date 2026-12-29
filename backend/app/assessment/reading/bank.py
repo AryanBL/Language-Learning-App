@@ -1672,9 +1672,11 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
             "source_passage_version": index.version, "passage_version": revised_index.version,
             "revised_paragraphs": sorted({hint["paragraph"] for hint in repairs}),
         })
+        # Revising prose retires sentence IDs, so the new version needs its own preflight.
+        remaining.update(dict.fromkeys(preflight.STAGES, settings.reading_question_attempts))
         preparation, allocation = _prepare_passage(
             request, question_data, revised_index, ctx.blueprint, metadata, remaining,
-            record_failure,
+            room, check,
         )
     check()
     slots = install(allocation, preparation)
@@ -3733,7 +3735,10 @@ def generate(
     if snapshot is None:
         snapshot = Jsonb(config.model_dump(mode="json"))
     else:
-        config = configuration.resolve(snapshot.obj, language, RUBRIC, expected=config).config
+        payload = snapshot.obj
+        if isinstance(payload, dict) and isinstance(version := payload.get("skill_version"), str):
+            configuration.require_active_skill(version)
+        config = configuration.resolve(payload, language, RUBRIC, expected=config).config
     contexts = by_band[blueprint_id]
     for context in contexts.values():
         configuration.check_context(config, blueprint_id, context)

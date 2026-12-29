@@ -101,7 +101,7 @@ def opportunity(index, candidate, difficulty="C1"):
     return preflight.Opportunity(
         id=candidate.id, family="REFERENCE_IDENTIFICATION", competency="R06",
         difficulty=difficulty, concept=f"Resolve reference {candidate.id}",
-        reasoning=candidate.grammatical_explanation,
+        reasoning="Use grammatical agreement and context to identify the antecedent.",
         paragraph_refs=list(dict.fromkeys(index.sentences[ref].paragraph for ref in ids)),
         evidence_sentence_ids=ids, explanation="The text can establish the reference.",
         task_id=None, feasibility="promising",
