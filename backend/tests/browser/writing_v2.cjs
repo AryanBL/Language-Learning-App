@@ -80,12 +80,12 @@ const en = 'I can help at the library on Friday.\n\nCould we meet by the entranc
   async function standalone(fa = false) {
     await page.waitForSelector('#learning-content');
     await page.evaluate(() => location.hash = 'diagnostic');
-    await page.waitForSelector('.previous-diagnostics summary', {visible: true});
-    if (await page.$eval('.previous-diagnostics', element => element.open)) {
-      await page.click('.previous-diagnostics summary');
-      await page.waitForSelector('.previous-diagnostics:not([open])');
+    const summary = await page.waitForSelector('.previous-diagnostics summary', {visible: true});
+    if (!await page.$eval('.previous-diagnostics', element => element.open)) {
+      await summary.focus();
+      await page.keyboard.press('Enter');
     }
-    await page.click('.previous-diagnostics summary');
+    await page.waitForSelector('.previous-diagnostics[open]');
     await click(fa ? 'نوشتن' : 'Writing', '.previous-diagnostics');
   }
   async function type(text) {

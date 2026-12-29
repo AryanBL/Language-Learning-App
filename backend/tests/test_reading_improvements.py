@@ -1261,6 +1261,10 @@ def test_recovery_configuration_failure_defers_pending_candidate(recovery_databa
 def test_resume_interrupted_refinement_preserves_repair_scope(
     recovery_database, monkeypatch, interrupt,
 ):
+    # Passage preflight adds a call before review. Leave room to charge the
+    # interrupted refinement, replay it, and review the repaired candidate.
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+    get_settings.cache_clear()
     with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
         pending, provider = _pending(db)
 
