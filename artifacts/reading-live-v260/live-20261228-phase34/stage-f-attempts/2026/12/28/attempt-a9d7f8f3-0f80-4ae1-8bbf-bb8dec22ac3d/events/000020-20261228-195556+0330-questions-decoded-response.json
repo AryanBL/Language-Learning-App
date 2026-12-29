@@ -1,0 +1,340 @@
+{
+  "sequence": 20,
+  "timestamp_utc": "2026-12-28T16:25:56.808371Z",
+  "timestamp_local": "2026-12-28T19:55:56.808371+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:56 +0330",
+  "filename": "20261228-195556+0330",
+  "stage": "questions",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "groups": [
+          {
+            "ref": "g-d",
+            "instructions": "Complete the task.",
+            "headers": "[redacted]",
+            "reuse": false,
+            "options": [
+              {
+                "ref": "a",
+                "text": "Option a"
+              },
+              {
+                "ref": "b",
+                "text": "Option b"
+              },
+              {
+                "ref": "c",
+                "text": "Option c"
+              },
+              {
+                "ref": "d",
+                "text": "Option d"
+              }
+            ]
+          },
+          {
+            "ref": "g-e",
+            "instructions": "Complete the task.",
+            "headers": "[redacted]",
+            "reuse": true,
+            "options": [
+              {
+                "ref": "a",
+                "text": "Option a"
+              },
+              {
+                "ref": "b",
+                "text": "Option b"
+              },
+              {
+                "ref": "c",
+                "text": "Option c"
+              },
+              {
+                "ref": "d",
+                "text": "Option d"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "slot": "q-a-1",
+        "prompt": "What site-90190535 detail appears at number 1?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-90190535-00"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-90190535-00"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-2",
+        "prompt": "What site-90190535 detail appears at number 2?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-90190535-01"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-90190535-01"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-3",
+        "prompt": "What site-90190535 detail appears at number 3?",
+        "justification": "Fixture",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "The anchors"
+          },
+          {
+            "ref": "b",
+            "text": "The ropes"
+          },
+          {
+            "ref": "c",
+            "text": "the sails"
+          },
+          {
+            "ref": "d",
+            "text": "the oars"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "b",
+          "text": "They"
+        },
+        "referent": {
+          "paragraph": "b",
+          "text": "The anchors"
+        },
+        "additional_anchors": []
+      },
+      {
+        "slot": "q-a-4",
+        "prompt": "What site-90190535 detail appears at number 4?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "site-90190535-03"
+            },
+            {
+              "paragraph": "f",
+              "text": "The anchors hold markers site-90190535-05"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-5",
+        "prompt": "What site-90190535 detail appears at number 5?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-d",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-90190535-04"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-6",
+        "prompt": "What site-90190535 detail appears at number 6?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-d",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "site-90190535-05"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-7",
+        "prompt": "What site-90190535 detail appears at number 7?",
+        "justification": "Fixture",
+        "family": "MATCHING_FEATURES",
+        "group": "g-e",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "site-90190535-06"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-8",
+        "prompt": "What site-90190535 detail appears at number 8?",
+        "justification": "Fixture",
+        "family": "MATCHING_FEATURES",
+        "group": "g-e",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "site-90190535-07"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-9",
+        "prompt": "What site-90190535 detail appears at number 9?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "i",
+              "text": "site-90190535-08"
+            },
+            {
+              "paragraph": "b",
+              "text": "The anchors hold markers site-90190535-02"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-10",
+        "prompt": "What site-90190535 detail appears at number 10?",
+        "justification": "Fixture",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-90190535-09"
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    ],
+    "rationale": "Offline fixture"
+  },
+  "artifact": "events/000020-20261228-195556+0330-questions-decoded-response.json"
+}

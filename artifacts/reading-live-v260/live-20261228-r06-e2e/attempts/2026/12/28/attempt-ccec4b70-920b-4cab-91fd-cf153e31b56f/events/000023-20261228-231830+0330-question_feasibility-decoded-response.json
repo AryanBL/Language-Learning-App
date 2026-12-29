@@ -1,0 +1,199 @@
+{
+  "sequence": 23,
+  "timestamp_utc": "2026-12-28T19:48:30.465834Z",
+  "timestamp_local": "2026-12-28T23:18:30.465834+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:30 +0330",
+  "filename": "20261228-231830+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2",
+    "slots": [
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c3",
+          "c2",
+          "c4"
+        ],
+        "rationale": "Paragraph c contains several words whose intended sense requires contextual inference. In c3, 'unreadable' is used metaphorically: 'they become unreadable to the systems that hire' is glossed by c3's contrast between 'an online application form' asking for 'keywords, not judgment', and c2's statement that skills 'become unreadable to the systems that hire'. The surrounding language in c2-c4 even provides corrective paraphrases ('recognisable credentials and credible introductions'), so a C2 vocabulary question can target 'unreadable' (or 'recognisable') and require the reader to infer the meaning 'not recognised/not legible to hiring systems' from the paragraph's explanatory language rather than from the word's physical sense.",
+        "repair": null,
+        "slot": "q-a-1"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c4"
+        ],
+        "rationale": "Paragraph c supplies an explicit claim-and-reason structure that a B2 matching sentence-endings task can develop. c1 states the central claim that the problem is 'a shortage of transition'; c2 supplies the supporting reason/evidence that collapsed firms leave skills 'unreadable to the systems that hire'; c4 states the consequence that Meridan lacked 'a mechanism for converting capability into recognisable credentials and credible introductions'. The paragraph thus contains a defensible claim (c1/c4), evidence (c2), and a causal link (the absence of translation mechanisms), which can support distinct completions. A second defensible relationship is available in d3-d4 or f3-f4, where claims about training outcomes are paired with explanatory evidence, so the group can avoid a single ambiguous answer.",
+        "repair": null,
+        "slot": "q-a-2"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d3",
+          "d4",
+          "d5",
+          "e1",
+          "e5"
+        ],
+        "rationale": "The passage develops a clear contrast between the failed training centre in paragraph d and the credit union in paragraph e. e1 explicitly signals the contrast with 'Contrast this', and the surrounding sentences present the two institutions as differing in function and outcome: d2-d5 describe a curriculum designed by outsiders leading to wasted completion and money, while e2-e5 describe local knowledge and loans that changed who succeeded. B2 matching sentence-endings can target the function/relationship of these discourse parts (for example, the contrast between external curriculum and local assessment) by linking sentences from both paragraphs.",
+        "repair": null,
+        "slot": "q-a-3"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a4",
+          "a5"
+        ],
+        "rationale": "The opening paragraph states explicit, concrete facts suitable for a four-word short answer. a4 names the town 'Meridan' and states it 'once made upholstery fabric for half the furniture chains in the country'. a5 states that the mill 'counted three thousand workers in 1990 and now counts none'. Either fact provides a unique, contiguous extract within the word limit: 'Meridan' or 'upholstery fabric' or 'three thousand workers' or '1990'. Input from 'opening' scope is satisfied by paragraphs a-b, and the wording is non-ambiguous enough for A1.",
+        "repair": null,
+        "slot": "q-a-4"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "rationale": "A distinct explicit fact is available in the opening for a second A1 short-answer item. a2 states the exact time and day: 'at four o'clock on a Friday'; a3 states that by six Rosa had signed for a severance envelope and joined the benefits queue; a1 states she turned off the sewing machine and heard the plant hooter die. Within four words, a question can ask for the day ('Friday'), the time ('four o'clock'), or the workplace action ('sewing machine'). Because q-a-4 already uses the mill/town facts, q-a-5 should target the time/day or activity to remain distinct and non-overlapping.",
+        "repair": null,
+        "slot": "q-a-5"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b5",
+          "c1",
+          "c4",
+          "f3",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        "rationale": "A coherent central message runs through the passage: plant closures are not simply job shortages but failures in the mechanisms that make workers' existing skills visible and credible. b5 establishes the public-problem frame; c1 reframes the issue as 'a shortage of transition'; c4 specifies the missing 'mechanism for converting capability into recognisable credentials'; f3 generalizes that programmes must 'preserve a person's history'; h3-h6 conclude that the skills remain but the institutions that made them legible are gone. This is a whole-passage message with distributed support, suitable for B1 multiple choice among plausible summaries.",
+        "repair": null,
+        "slot": "q-a-6"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "d5",
+          "f1",
+          "f3",
+          "h2",
+          "h4"
+        ],
+        "rationale": "The author's stance is discernible and distinct from the views presented in the passage. c1 rejects the 'shortage of jobs' frame; f1 qualifies that this is not an argument for cutting job-search obligations or sentimentalising small business; f3 states the narrower claim that transition programmes should preserve history; h2 calls for a 'more honest account' treating the gap as 'a failure of translation'; d5 criticizes the consultant-designed curriculum; h4 warns that rebuilding is slower and less photogenic than policy announcements admit. This supplies a defensible author attitude/purpose suitable for C1 matching features, with categories such as 'the author', 'policy announcements', and 'local employers' distinguishable.",
+        "repair": null,
+        "slot": "q-a-7"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e3",
+          "e4",
+          "e5",
+          "d5",
+          "f4"
+        ],
+        "rationale": "Complementary textual clues in paragraph e warrant an unstated implication: the credit union's local assessment of 'character and repair skills' (e3) is linked to borrowers starting repair garages and upholstery workshops (e4), and e5 explicitly states that it 'changed who got to try, and that changed who succeeded'. From these clues a reader can infer that local, person-specific judgment can succeed where centralized or externally designed training failed, a conclusion mirrored by d5 and f4. This supports a C1 inference question, though the implication is close to being stated in e5, so the question should target the inferred distinction between local judgment and remote/standardized assessment rather than repeat e5's explicit wording.",
+        "repair": null,
+        "slot": "q-a-8"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "d5",
+          "e5",
+          "f3",
+          "f4",
+          "h3",
+          "h6"
+        ],
+        "rationale": "A C2 cross-paragraph integration question can ask the reader to combine paragraphs c, d/e, f, and h. Paragraph c states that collapsed-firm workers' skills become 'unreadable to the systems that hire' (c2) and lack a 'mechanism for converting capability into recognisable credentials' (c4). Paragraph d supplies evidence that externally designed training failed because the curriculum was made by consultants who had never visited the town (d5). Paragraph e shows an alternative where local knowledge changed who got to try (e3, e5). Paragraph f generalizes that programmes should 'preserve a person's history' (f3) and warns against curricula aimed at strangers (f4). Paragraph h concludes that skills remain while the forums and references that made them legible are gone (h3) and that without such work the next Rosa will be 'unreadable' (h6). Together these paragraphs support an interpretation not fully stated in any one of them, making a defensible C2 multiple-choice item possible.",
+        "repair": null,
+        "slot": "q-a-9"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b4",
+          "b3"
+        ],
+        "rationale": "A2-appropriate pronoun reference is available in b4. The pronoun 'Her' in b5 also has a clear antecedent, but b4's 'she' has a more immediate, easy-to-eliminate antecedent set. In b4, 'Rosa herself retrained twice: she learned inventory software, then medical records, before a clinic closed and she returned to short shifts at a grocery warehouse', the pronoun 'she' at [244,247] refers to Rosa, the immediately preceding named agent and the subject of 'Rosa herself retrained'. The passage supplies credible local alternatives for a simple distractor set: 'a clinic' and 'medical records' are nearby noun phrases, and 'inventory software' is a program rather than a person; these can be eliminated because the grammar and semantics require a human agent who retrains, learns and returns to shifts. This supports one defensible antecedent and three straightforward alternatives.",
+        "repair": null,
+        "slot": "q-a-10"
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "q-a-10-rc1",
+        "slot": "q-a-10",
+        "reference_type": "pronoun",
+        "target": {
+          "paragraph": "b",
+          "text": "she",
+          "sentence_id": "b4",
+          "start": 244,
+          "end": 247
+        },
+        "antecedent": {
+          "paragraph": "b",
+          "text": "Rosa",
+          "sentence_id": "b4"
+        },
+        "context_sentence_ids": [
+          "b4"
+        ],
+        "grammatical_explanation": "In b4, 'Rosa herself retrained twice: she learned inventory software... before... she returned...' the target 'she' is the subject of the clause 'she learned inventory software' and is anaphorically linked to the same person as the immediately preceding proper name 'Rosa'. Agreement, clause structure and the semantics of retraining/learning/returning to shifts all require a human agent; no other noun phrase in b4 is a plausible subject for learning or returning to shifts. The prior antecedent 'Rosa' is a single word, within the four-word limit.",
+        "distractors": [
+          {
+            "text": "a clinic",
+            "initial_plausibility": "Introduced in the same sentence before the second 'she' clause, so a reader scanning nearby nouns might briefly consider it as the subject of 'returned to short shifts'.",
+            "shared_features": "It is a singular noun phrase in b4 and appears immediately before the target clause; it is also associated with an employment disruption event (closing).",
+            "elimination": "'A clinic' is an institution, not a person, and cannot learn inventory software or medical records, nor return to short shifts as a worker. The grammar and meaning require a human agent, so the clinic cannot be the antecedent.",
+            "evidence_sentence_ids": [
+              "b4"
+            ]
+          },
+          {
+            "text": "medical records",
+            "initial_plausibility": "It is the object of 'learned' in the first 'she' clause and is a plural noun phrase near the target, so a reader might momentarily connect it with the following clause.",
+            "shared_features": "It is a noun phrase in b4 and part of Rosa's retraining sequence; it occupies a grammatically salient object position.",
+            "elimination": "'Medical records' is a plural inanimate noun phrase and cannot be the subject of 'returned to short shifts'. Number agreement and semantic role rule it out.",
+            "evidence_sentence_ids": [
+              "b4"
+            ]
+          },
+          {
+            "text": "inventory software",
+            "initial_plausibility": "It is the first object of 'learned' in the same sentence and could be seen as a nearby entity associated with the retraining process.",
+            "shared_features": "It is a noun phrase in b4 and part of the same list of things Rosa learned; it shares the sentence with the target pronoun.",
+            "elimination": "'Inventory software' is an inanimate object and cannot perform the human action 'returned to short shifts'. Its grammatical role as object rather than subject also makes it unavailable as the antecedent of the subject pronoun.",
+            "evidence_sentence_ids": [
+              "b4"
+            ]
+          }
+        ]
+      }
+    ],
+    "coherence_issue": null
+  },
+  "artifact": "events/000023-20261228-231830+0330-question_feasibility-decoded-response.json"
+}

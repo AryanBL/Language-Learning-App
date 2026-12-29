@@ -1,0 +1,582 @@
+{
+  "campaign": "live-20261229-gapgpt-e2e",
+  "candidates": [
+    {
+      "campaign": "live-20261229-gapgpt-e2e",
+      "lifecycle_label": "b2-gapgpt-e2e-20261229",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "d4a0d4a1-2f23-471b-8166-985ea2c34bae",
+      "attempt_log_id": "c1208687-9be1-40dd-ad8a-5564892bd72c",
+      "requests": [
+        1,
+        2
+      ],
+      "initial": {
+        "title": "The Bench by the Bus Stop",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The bus stop on Mill Street has a bench. The bench is green. It sits between the pharmacy and the bakery. People wait there every morning. They wait for the number 14 bus. The bench is important to them. It is a small part of the town."
+          },
+          {
+            "ref": "b",
+            "text": "Last spring, the town council said it would remove the bench. They wanted to widen the pavement. More people were walking to the new health centre. The council said the narrow pavement was unsafe. A notice appeared on the pharmacy window. It said the bench would go in June."
+          },
+          {
+            "ref": "c",
+            "text": "Mira saw the notice on a Tuesday. She is seventy-eight. She uses the bench every day. Without it, she would stand for ten minutes. Her knees hurt. She told her neighbour, Tom. Tom is a retired teacher. He said the council was probably right about the pavement. He also said the council had not asked the people who used the bench."
+          },
+          {
+            "ref": "d",
+            "text": "Mira did not write a letter. Instead, she started standing near the bench each morning. She asked people to sign a simple page. The page said: keep the bench, make the pavement safe. At first, only a few people signed. Then the bakery owner put the page on her counter. The pharmacist did the same. By Friday, the page had ninety names."
+          },
+          {
+            "ref": "e",
+            "text": "The council looked at the page. One officer said ninety names was not many. He said the town had thousands of people. Mira replied that the bench had fewer than ten regular users. For them, the loss was daily and personal. The officer was not being cruel; he was measuring the town as a whole. Still, his measure missed the point. A small number of people can have a real need."
+          },
+          {
+            "ref": "f",
+            "text": "Then a new problem appeared. The health centre asked for a second bus shelter nearby. A shelter would need space. The council now had two requests: a safer pavement and a new shelter. The budget was small. The council said it could not do everything. Someone suggested moving the bench to the bus stop across the road. But that stop had no roof, and the bench there would face the wind."
+          },
+          {
+            "ref": "g",
+            "text": "Mira remembered something Tom had said in April. He had mentioned that the council often solves two problems with one plan. She asked the council to widen the pavement on one side only. That would keep the bench on the other side. The council engineer checked the idea. He said it was possible but slower. The council agreed to try it. The work would take three months instead of one."
+          },
+          {
+            "ref": "h",
+            "text": "In September, the pavement was wider. The bench stayed green. A new shelter rose across the road, paid for by the health centre. Mira sat on the bench and watched the number 14 arrive. She had not won a big argument. She had changed a small decision. Tom said the council had learned to ask earlier next time. Mira said she had learned that a page of names is not a petition. It is a conversation."
+          }
+        ],
+        "word_count": 507
+      },
+      "final": {
+        "title": "The Bench by the Bus Stop",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The bus stop on Mill Street has a bench. The bench is green. It sits between the pharmacy and the bakery. People wait there every morning. They wait for the number 14 bus. The bench is important to them. It is a small part of the town."
+          },
+          {
+            "ref": "b",
+            "text": "Last spring, the town council said it would remove the bench. They wanted to widen the pavement. More people were walking to the new health centre. The council said the narrow pavement was unsafe. A notice appeared on the pharmacy window. It said the bench would go in June."
+          },
+          {
+            "ref": "c",
+            "text": "Mira saw the notice on a Tuesday. She is seventy-eight. She uses the bench every day. Without it, she would stand for ten minutes. Her knees hurt. She told her neighbour, Tom. Tom is a retired teacher. He said the council was probably right about the pavement. He also said the council had not asked the people who used the bench."
+          },
+          {
+            "ref": "d",
+            "text": "Mira did not write a letter. Instead, she started standing near the bench each morning. She asked people to sign a simple page. The page said: keep the bench, make the pavement safe. At first, only a few people signed. Then the bakery owner put the page on her counter. The pharmacist did the same. By Friday, the page had ninety names."
+          },
+          {
+            "ref": "e",
+            "text": "The council looked at the page. One officer said ninety names was not many. He said the town had thousands of people. Mira replied that the bench had fewer than ten regular users. For them, the loss was daily and personal. The officer was not being cruel; he was measuring the town as a whole. Still, his measure missed the point. A small number of people can have a real need."
+          },
+          {
+            "ref": "f",
+            "text": "Then a new problem appeared. The health centre asked for a second bus shelter nearby. A shelter would need space. The council now had two requests: a safer pavement and a new shelter. The budget was small. The council said it could not do everything. Someone suggested moving the bench to the bus stop across the road. But that stop had no roof, and the bench there would face the wind."
+          },
+          {
+            "ref": "g",
+            "text": "Mira remembered something Tom had said in April. He had mentioned that the council often solves two problems with one plan. She asked the council to widen the pavement on one side only. That would keep the bench on the other side. The council engineer checked the idea. He said it was possible but slower. The council agreed to try it. The work would take three months instead of one."
+          },
+          {
+            "ref": "h",
+            "text": "In September, the pavement was wider. The bench stayed green. A new shelter rose across the road, paid for by the health centre. Mira sat on the bench and watched the number 14 arrive. She had not won a big argument. She had changed a small decision. Tom said the council had learned to ask earlier next time. Mira said she had learned that a page of names is not a petition. It is a conversation."
+          }
+        ],
+        "word_count": 507
+      },
+      "repairs": [
+        {
+          "request_number": 2,
+          "http_status": null,
+          "outcome": "timeout",
+          "error_code": "timeout",
+          "input_tokens": null,
+          "output_tokens": null,
+          "latency_ms": 5263,
+          "reported_cost": null,
+          "estimated_cost_usd": null,
+          "timeout": true
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "timeout"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 1
+    },
+    {
+      "campaign": "live-20261229-gapgpt-e2e",
+      "lifecycle_label": "b2-gapgpt-e2e-20261229-retry1",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "77b1fdce-5ad2-47ae-98c8-10659ae979a3",
+      "attempt_log_id": "66cf10bc-c5f2-41ad-aa83-60bc9117c489",
+      "requests": [
+        3
+      ],
+      "initial": {
+        "title": "The Slow Route to a Bus Pass",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "My mother applied for a free bus pass on 3 March. She received it on 19 June. In between, the council sent two letters, one asking for proof of address and one confirming that her photograph was acceptable. The process looked simple. It was not."
+          },
+          {
+            "ref": "b",
+            "text": "The scheme itself is straightforward. Residents over a certain age, or with a qualifying disability, may travel free on local buses after 9:30 in the morning. The council administers the scheme on behalf of the regional transport authority, which sets eligibility rules and reimburses operators for lost fare revenue. Applications are processed in a central office, but supporting documents are verified by a local team, and the two units do not share a single database. That separation explains much of the delay."
+          },
+          {
+            "ref": "c",
+            "text": "When an application arrives, a clerk enters the applicant's details into one system and scans the documents into another. A local officer then checks the scan against the original, usually within ten working days. If the scan is unclear, the officer requests a fresh copy. Only after this check does the central office issue the pass. In principle, the sequence takes about three weeks. In practice, each handover adds time, because a file must wait until a batch is ready before it moves."
+          },
+          {
+            "ref": "d",
+            "text": "My mother's case illustrates the pattern. Her first letter, dated 14 March, asked for a utility bill. She sent one the same week. It reached the local team, was scanned, and then sat in a tray for eleven days awaiting a batch. Her second letter, dated 2 May, confirmed her photograph. She waited another six weeks for the pass itself. No single stage was slow. The total was."
+          },
+          {
+            "ref": "e",
+            "text": "A friend of mine applied in a neighbouring district and received her pass in twelve days. Her council uses a single shared database and a digital upload tool. Applicants photograph their documents at home, and a clerk validates them on screen. The difference is not staff effort. It is system design. Where records are shared, handovers disappear. Where they are not, every transfer creates a gap that no individual can close."
+          },
+          {
+            "ref": "f",
+            "text": "None of this means the staff are careless. The local officer I spoke to described a genuine dilemma. Checking originals protects against fraud, and the council is rightly cautious with public money. But the checking rule, applied uniformly, also slows down applicants who pose no risk. A more proportionate approach might sample high-risk cases and fast-track the rest. That would require a policy decision, not just a technical fix, and it would expose the council to criticism if a fraudulent pass slipped through."
+          },
+          {
+            "ref": "g",
+            "text": "There is a further complication. The regional authority reimburses operators only for journeys made after 9:30, so a pass issued in June still costs the authority the same as one issued in March. The delay saves nothing. It merely postpones the benefit. Meanwhile, applicants who cannot easily travel must arrange alternative transport, often at their own expense. The council's caution is defensible in principle, but its cost falls on the people least able to bear it."
+          },
+          {
+            "ref": "h",
+            "text": "Seen from a distance, the bus pass is a small public service. Yet it exposes a larger question about how councils treat administrative friction. A rule designed to protect public money can quietly transfer a burden to residents, and no one is held responsible because each step is defensible. The fix is not dramatic. It is a shared record, a risk-based check, and a willingness to measure the whole journey rather than each stage. Until then, the slow route will remain the only route."
+          }
+        ],
+        "word_count": 592
+      },
+      "final": {
+        "title": "The Slow Route to a Bus Pass",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "My mother applied for a free bus pass on 3 March. She received it on 19 June. In between, the council sent two letters, one asking for proof of address and one confirming that her photograph was acceptable. The process looked simple. It was not."
+          },
+          {
+            "ref": "b",
+            "text": "The scheme itself is straightforward. Residents over a certain age, or with a qualifying disability, may travel free on local buses after 9:30 in the morning. The council administers the scheme on behalf of the regional transport authority, which sets eligibility rules and reimburses operators for lost fare revenue. Applications are processed in a central office, but supporting documents are verified by a local team, and the two units do not share a single database. That separation explains much of the delay."
+          },
+          {
+            "ref": "c",
+            "text": "When an application arrives, a clerk enters the applicant's details into one system and scans the documents into another. A local officer then checks the scan against the original, usually within ten working days. If the scan is unclear, the officer requests a fresh copy. Only after this check does the central office issue the pass. In principle, the sequence takes about three weeks. In practice, each handover adds time, because a file must wait until a batch is ready before it moves."
+          },
+          {
+            "ref": "d",
+            "text": "My mother's case illustrates the pattern. Her first letter, dated 14 March, asked for a utility bill. She sent one the same week. It reached the local team, was scanned, and then sat in a tray for eleven days awaiting a batch. Her second letter, dated 2 May, confirmed her photograph. She waited another six weeks for the pass itself. No single stage was slow. The total was."
+          },
+          {
+            "ref": "e",
+            "text": "A friend of mine applied in a neighbouring district and received her pass in twelve days. Her council uses a single shared database and a digital upload tool. Applicants photograph their documents at home, and a clerk validates them on screen. The difference is not staff effort. It is system design. Where records are shared, handovers disappear. Where they are not, every transfer creates a gap that no individual can close."
+          },
+          {
+            "ref": "f",
+            "text": "None of this means the staff are careless. The local officer I spoke to described a genuine dilemma. Checking originals protects against fraud, and the council is rightly cautious with public money. But the checking rule, applied uniformly, also slows down applicants who pose no risk. A more proportionate approach might sample high-risk cases and fast-track the rest. That would require a policy decision, not just a technical fix, and it would expose the council to criticism if a fraudulent pass slipped through."
+          },
+          {
+            "ref": "g",
+            "text": "There is a further complication. The regional authority reimburses operators only for journeys made after 9:30, so a pass issued in June still costs the authority the same as one issued in March. The delay saves nothing. It merely postpones the benefit. Meanwhile, applicants who cannot easily travel must arrange alternative transport, often at their own expense. The council's caution is defensible in principle, but its cost falls on the people least able to bear it."
+          },
+          {
+            "ref": "h",
+            "text": "Seen from a distance, the bus pass is a small public service. Yet it exposes a larger question about how councils treat administrative friction. A rule designed to protect public money can quietly transfer a burden to residents, and no one is held responsible because each step is defensible. The fix is not dramatic. It is a shared record, a risk-based check, and a willingness to measure the whole journey rather than each stage. Until then, the slow route will remain the only route."
+          }
+        ],
+        "word_count": 592
+      },
+      "repairs": [],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "campaign_retry_limit"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "campaign_retry_limit",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 2
+    },
+    {
+      "campaign": "live-20261229-gapgpt-e2e",
+      "lifecycle_label": "b2-gapgpt-e2e-20261229-retry2",
+      "blueprint": "B2",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "0a395ad6-69a3-4433-b257-9149915a7726",
+      "attempt_log_id": "b0fa460c-9d75-460a-b9db-162e3f74647d",
+      "requests": [
+        4,
+        5
+      ],
+      "initial": {
+        "title": "When the Council Writes Back",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Last Monday I got a letter from the council. It said my housing benefit would stop in April. The letter gave a phone number and a date: 14 April. I read it twice."
+          },
+          {
+            "ref": "b",
+            "text": "The letter was short but not simple. It referred to a 'change in circumstances' without naming the change. I had reported my new part-time job in January. The form included a reference number. I assumed the two were connected, though nothing in the letter said so directly."
+          },
+          {
+            "ref": "c",
+            "text": "The council's process, as far as I could reconstruct it, works like this: a form is scanned, a clerk checks it against records, and a decision is posted. If the clerk finds a mismatch, a standard letter is generated. That letter lists the consequence—the benefit stopping—before it lists the cause. This ordering may reflect how the software templates were designed rather than any intent to confuse, but the effect on the reader is the same."
+          },
+          {
+            "ref": "d",
+            "text": "A neighbour had a similar letter last year. Hers mentioned a missed appointment she never received. She phoned the number three times. On the third call, a officer said the appointment had been cancelled by the office and not by her. The letter had not been updated. Her benefit resumed after six weeks. She showed me the letters. The first one looked almost identical to mine."
+          },
+          {
+            "ref": "e",
+            "text": "Some argue that such letters protect the council: a clear deadline and a clear consequence discourage delay. Others, including the local advice centre, counter that the wording places the burden of interpretation on the claimant. Both positions contain a grain of truth. The deadline is real. The explanation is not. A letter can be formally correct and still fail its reader."
+          },
+          {
+            "ref": "f",
+            "text": "The complication is that not all unclear letters are mistakes. Data protection rules limit what a clerk may put in writing before identity is verified. A letter that withholds the reason may be following procedure, not hiding it. This does not excuse every vague phrase, but it means the problem cannot be fixed by better templates alone. The constraint is legal as well as technical."
+          },
+          {
+            "ref": "g",
+            "text": "If the reason is absent from the letter, the reader must supply it—or phone. That phone call carries its own cost: waiting time, repeated explanations, and the risk of being told something different each time. Seen this way, the letter is not the end of the process but a step that shifts effort from the office to the household. The shift is invisible in any budget, yet it is paid in hours."
+          },
+          {
+            "ref": "h",
+            "text": "I now keep every letter, note the date I receive it, and write down the name of anyone I speak to. This is not distrust exactly, more a recognition that a formal document can be accurate in its parts and misleading as a whole. The council writes to thousands of households each month. If even a minority of those letters leave the reason implicit, the cumulative effect is a quiet, widespread transfer of interpretive work. The question is not whether the council communicates, but whether its communication leaves room for the person reading it."
+          }
+        ],
+        "word_count": 513
+      },
+      "final": {
+        "title": "When the Council Writes Back",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Last Monday I got a letter from the council. It said my housing benefit would stop in April. The letter gave a phone number and a date: 14 April. I read it twice."
+          },
+          {
+            "ref": "b",
+            "text": "The letter was short but not simple. It referred to a 'change in circumstances' without naming the change. I had reported my new part-time job in January. The form included a reference number. I assumed the two were connected, though nothing in the letter said so directly."
+          },
+          {
+            "ref": "c",
+            "text": "The council's process, as far as I could reconstruct it, works like this: a form is scanned, a clerk checks it against records, and a decision is posted. If the clerk finds a mismatch, a standard letter is generated. That letter lists the consequence—the benefit stopping—before it lists the cause. This ordering may reflect how the software templates were designed rather than any intent to confuse, but the effect on the reader is the same."
+          },
+          {
+            "ref": "d",
+            "text": "A neighbour had a similar letter last year. Hers mentioned a missed appointment she never received. She phoned the number three times. On the third call, a officer said the appointment had been cancelled by the office and not by her. The letter had not been updated. Her benefit resumed after six weeks. She showed me the letters. The first one looked almost identical to mine."
+          },
+          {
+            "ref": "e",
+            "text": "Some argue that such letters protect the council: a clear deadline and a clear consequence discourage delay. Others, including the local advice centre, counter that the wording places the burden of interpretation on the claimant. Both positions contain a grain of truth. The deadline is real. The explanation is not. A letter can be formally correct and still fail its reader."
+          },
+          {
+            "ref": "f",
+            "text": "The complication is that not all unclear letters are mistakes. Data protection rules limit what a clerk may put in writing before identity is verified. A letter that withholds the reason may be following procedure, not hiding it. This does not excuse every vague phrase, but it means the problem cannot be fixed by better templates alone. The constraint is legal as well as technical."
+          },
+          {
+            "ref": "g",
+            "text": "If the reason is absent from the letter, the reader must supply it—or phone. That phone call carries its own cost: waiting time, repeated explanations, and the risk of being told something different each time. Seen this way, the letter is not the end of the process but a step that shifts effort from the office to the household. The shift is invisible in any budget, yet it is paid in hours."
+          },
+          {
+            "ref": "h",
+            "text": "I now keep every letter, note the date I receive it, and write down the name of anyone I speak to. This is not distrust exactly, more a recognition that a formal document can be accurate in its parts and misleading as a whole. The council writes to thousands of households each month. If even a minority of those letters leave the reason implicit, the cumulative effect is a quiet, widespread transfer of interpretive work. The question is not whether the council communicates, but whether its communication leaves room for the person reading it."
+          }
+        ],
+        "word_count": 513
+      },
+      "repairs": [
+        {
+          "request_number": 5,
+          "http_status": null,
+          "outcome": "timeout",
+          "error_code": "timeout",
+          "input_tokens": null,
+          "output_tokens": null,
+          "latency_ms": 5255,
+          "reported_cost": null,
+          "estimated_cost_usd": null,
+          "timeout": true
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "timeout"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 3
+    },
+    {
+      "campaign": "live-20261229-gapgpt-e2e",
+      "lifecycle_label": "c1-gapgpt-e2e-20261229",
+      "blueprint": "C1",
+      "candidate_attempt": 1,
+      "trace_candidate_id": "a0c665df-1666-4fac-9870-d9c62e3f8b01",
+      "attempt_log_id": "4471d703-5b4b-4c12-9dc2-11cd20de65a2",
+      "requests": [
+        6,
+        7,
+        8
+      ],
+      "initial": {
+        "title": "The Quiet Craft of Public Speech",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "At six in the evening, the town hall opens its doors. The room is small. Rows of folding chairs face a lectern. Tonight's topic is the new bus route. A retired teacher named Marta will speak first. She has five minutes."
+          },
+          {
+            "ref": "b",
+            "text": "Public communication, at this scale and at any other, is the effort to make a shared understanding possible among people who do not already agree. It is not the same as announcing a decision. It requires a speaker to guess at what listeners know, what they fear, and what they will accept as fair. Marta's advance work began days earlier: she read the schedule, talked to neighbors, and wrote her points on index cards."
+          },
+          {
+            "ref": "c",
+            "text": "Her method is unglamorous. She states one point at a time. She repeats the clock time of the first morning bus, then the last. She gives one reason for a change: the hospital shift ends at seven. She pauses. That pause is not hesitation. It is space for the audience to fit her words against their own mornings."
+          },
+          {
+            "ref": "d",
+            "text": "Consider how the pause works. A father who catches the six-forty bus hears 'hospital shift' and thinks of his sister, a nurse. He does not need Marta to explain the connection. He makes it himself. This is the quiet labor of public speech: the speaker leaves room, and the listener completes the thought. When it works, agreement feels discovered rather than imposed."
+          },
+          {
+            "ref": "e",
+            "text": "A different speaker might reject this approach. The transport official who speaks after Marta prefers numbers. He shows a graph of ridership and a budget line. He is not wrong. His case is strong on cost. But his voice carries a tone of settled conclusion, as if the decision were already closed. Listeners lean back. Marta's careful pauses, by contrast, invited them forward. The official's facts may outweigh hers, yet the room feels divided."
+          },
+          {
+            "ref": "f",
+            "text": "This does not mean that warmth should always defeat evidence. Marta's method has limits. If her facts were wrong, her pauses would merely give error more room to spread. Deliberation needs accuracy as much as it needs openness. The official's graph, had it been presented as a question rather than a verdict, might have earned the same forward lean. The problem was not the data. It was the posture toward the audience."
+          },
+          {
+            "ref": "g",
+            "text": "We can now see why the small town hall rewards close attention. The bus route is local, but the exchange is not. Every public message, whether a notice on a door or a speech in a chamber, asks listeners to fit new words into old experience. When the speaker supplies only conclusions, the fit is refused. When the speaker supplies enough structure for listeners to build the conclusion themselves, the fit is often accepted."
+          },
+          {
+            "ref": "h",
+            "text": "Marta sits down. The chair scrapes. No one claps at first, then a few do. What has changed is not the budget. What has changed is the room. A shared understanding, fragile and partial, now exists where there was only a schedule and a disagreement. That small shift is the whole point of public communication, and it is why the quiet craft deserves more respect than it usually receives."
+          }
+        ],
+        "word_count": 524
+      },
+      "final": {
+        "title": "The Quiet Craft of Public Speech",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "At six in the evening, the town hall opens its doors. The room is small. Rows of folding chairs face a lectern. A bus route notice is taped beside the door. Tonight's topic is the new route. A retired teacher named Marta will speak first. She lives two streets away. She has five minutes. About thirty people come in from the rain. The meeting is free. Marta knows most of the faces; she taught some of them years ago. The subject is local, but the room feels as if it could decide something larger."
+          },
+          {
+            "ref": "b",
+            "text": "Public communication, at this scale and beyond, makes a shared understanding possible among people who do not already agree. It is not the same as announcing a decision. It requires a speaker to guess what listeners know, fear, and accept as fair. Two details matter. The first morning bus is at six forty. The hospital shift ends at seven. Marta prepared days earlier: she read the schedule, talked to neighbors, and wrote points on index cards. Her cards are not a script, but a way of listening before she speaks."
+          },
+          {
+            "ref": "c",
+            "text": "Her method is unglamorous. She states one point at a time. She repeats the clock time of the first morning bus, then the last. She gives one reason for a change: the hospital shift ends at seven. She pauses. That pause is not hesitation. It is space for the audience to fit her words against their own mornings. She does not ask for a vote yet, only a minute of attention. The pause is short, but it has a shape: it tells listeners that their own picture of the route matters to what she is saying."
+          },
+          {
+            "ref": "d",
+            "text": "Consider how the pause works. A father who catches the six-forty bus hears 'hospital shift' and thinks of his sister, a nurse. He does not need Marta to explain the connection; he makes it himself. A shopkeeper hears the last bus time and remembers a late delivery. Both listeners are inside the argument before she finishes it. This is the quiet labor of public speech: the speaker leaves room, and the listener completes the thought. When it works, agreement feels discovered rather than imposed, and more durable, because the listener helped build it."
+          },
+          {
+            "ref": "e",
+            "text": "A different speaker might reject this approach. The transport official who speaks after Marta prefers numbers. He shows a graph of ridership and a budget line. There is a chart of rising costs on a screen. He is not wrong; his case is strong on cost. But his voice carries a tone of settled conclusion, as if the decision were already closed. Listeners lean back, not because the numbers are false, but because the way they are offered leaves nothing for the room to do. Marta's pauses invited them forward. His facts may outweigh hers, yet the room feels divided."
+          },
+          {
+            "ref": "f",
+            "text": "This does not mean warmth should always defeat evidence. Marta's method has limits. If her facts were wrong, her pauses would merely give error more room to spread. Deliberation needs accuracy as much as openness. The official's graph, had it been presented as a question rather than a verdict, might have earned the same forward lean. The problem was not the data but the posture toward the audience. A graph can open a conversation or close it, depending on who holds the pen and how the room is invited to read it."
+          },
+          {
+            "ref": "g",
+            "text": "We can now see why the small town hall rewards close attention. The bus route is local, but the exchange is not. Every public message, whether a notice on a door or a speech in a chamber, asks listeners to fit new words into old experience. When the speaker supplies only conclusions, the fit is refused. When the speaker supplies enough structure for listeners to build the conclusion themselves, the fit is often accepted. The notice by the door does the same work: it must be read before the bus is caught. The room is where that reading becomes a shared decision."
+          },
+          {
+            "ref": "h",
+            "text": "Marta sits down. The chair scrapes. No one claps at first, then a few do. What has changed is not the budget but the room. A shared understanding, fragile and partial, now exists where there was only a schedule and a disagreement. That small shift is the point of public communication, and it is why the quiet craft deserves more respect than it usually receives. The bus will still run on its timetable. But for a moment, the people in the room hold a version of the route that they made together."
+          }
+        ],
+        "word_count": 759
+      },
+      "repairs": [
+        {
+          "request_number": 7,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2365,
+          "output_tokens": 1088,
+          "latency_ms": 10260,
+          "reported_cost": 0.001008,
+          "estimated_cost_usd": 0.00100755,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 810
+        },
+        {
+          "request_number": 8,
+          "http_status": 200,
+          "outcome": "returned",
+          "error_code": null,
+          "input_tokens": 2774,
+          "output_tokens": 953,
+          "latency_ms": 11046,
+          "reported_cost": 0.000988,
+          "estimated_cost_usd": 0.0009879,
+          "replacement_refs": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "word_count_after": 759
+        }
+      ],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "passage_length"
+      ],
+      "stage_outcomes": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        }
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 1
+    },
+    {
+      "campaign": "live-20261229-gapgpt-e2e",
+      "lifecycle_label": "c1-gapgpt-e2e-20261229",
+      "blueprint": "C1",
+      "candidate_attempt": 2,
+      "trace_candidate_id": "97f75c70-22c9-47a8-8588-05ab50c94ad5",
+      "attempt_log_id": "481f4eb1-4415-4698-94e5-9f8bd2614dba",
+      "requests": [
+        9,
+        10
+      ],
+      "initial": null,
+      "final": null,
+      "repairs": [],
+      "outcome": "rejected",
+      "rejection_reasons": [
+        "passage_length",
+        "timeout"
+      ],
+      "stage_outcomes": {
+        "provider_transport": "failed"
+      },
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "passage_length",
+          "stage": "passage_length_check",
+          "entity": "passage-a"
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        },
+        {
+          "code": "timeout",
+          "stage": "provider_transport",
+          "entity": null
+        }
+      ],
+      "initial_errors": [
+        "timeout",
+        "timeout"
+      ],
+      "provenance_outcome": "rejected",
+      "campaign_candidate_attempt": 2
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "case_id": "full-b2-or-supervl",
+  "kind": "replay_full_lifecycle",
+  "summary": {
+    "outcome": "completed_isolated_approval",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": true,
+    "slot_plan_valid": false,
+    "allocation_valid": true,
+    "passage_valid": false,
+    "questions_projected": true,
+    "evidence_validated": true,
+    "independent_review_passed": true,
+    "approval_prerequisites_satisfied": true,
+    "bank_approval_completed": true,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 7,
+      "request_budget_used": 7,
+      "call_counts": {
+        "refine": 1,
+        "review": 1
+      },
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "validation_failures": 4,
+        "reported_total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 7
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        }
+      }
+    },
+    "stages": {
+      "review": "passed",
+      "assembly": "passed",
+      "refinement": "validated",
+      "refine_draft": "passed",
+      "review_draft": "passed",
+      "bank_acceptance": "passed",
+      "duplicate_check": "passed",
+      "review_assembly": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed"
+    },
+    "defects": [],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 3,
+      "logical_operations_started": 7,
+      "logical_operations_completed": 7,
+      "open_or_unverified_legacy_operations": 0,
+      "legacy_attempts_without_rows": 0,
+      "approved_candidates": 1,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 7,
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "validation_failures": 4,
+        "input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "reported_total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 7
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 1,
+        "questions": 1,
+        "refine": 2,
+        "review": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "openrouter",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 7
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 7
+      },
+      "observed_content_responses": 7,
+      "decoded_json_responses": 7,
+      "structurally_valid_responses": 3,
+      "locally_valid_candidates": 1
+    },
+    "reasons": [
+      "cross_question_leakage",
+      "cross_question_leakage"
+    ]
+  },
+  "matches_original": true
+}

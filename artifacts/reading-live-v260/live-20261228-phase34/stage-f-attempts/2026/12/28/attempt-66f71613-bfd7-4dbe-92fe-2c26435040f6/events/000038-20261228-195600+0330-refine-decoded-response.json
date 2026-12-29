@@ -1,0 +1,53 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T16:26:00.421509Z",
+  "timestamp_local": "2026-12-28T19:56:00.421509+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:00 +0330",
+  "filename": "20261228-195600+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-4": {
+        "slot": "q-a-4",
+        "prompt": "What site-65818177 detail appears at number 4?",
+        "justification": "Fixture",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "An inspector"
+          },
+          {
+            "ref": "b",
+            "text": "The cabinet"
+          },
+          {
+            "ref": "c",
+            "text": "the ledger"
+          },
+          {
+            "ref": "d",
+            "text": "the noticeboard"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "b",
+          "text": "She"
+        },
+        "referent": {
+          "paragraph": "b",
+          "text": "An inspector"
+        },
+        "additional_anchors": []
+      }
+    }
+  },
+  "artifact": "events/000038-20261228-195600+0330-refine-decoded-response.json"
+}

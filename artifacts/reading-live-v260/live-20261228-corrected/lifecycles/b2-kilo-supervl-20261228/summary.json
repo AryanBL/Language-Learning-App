@@ -1,0 +1,187 @@
+{
+  "label": "b2-kilo-supervl-20261228",
+  "blueprint": "B2",
+  "provider": "kilo",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "strict_json_schema",
+  "posts_used": 5,
+  "elapsed_ms": 140238,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2386,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "validation_failures": 2,
+        "reported_total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 5,
+      "logical_operations_completed": 5,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 5,
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "validation_failures": 2,
+        "input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2386,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 6893,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4507,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 3
+        },
+        {
+          "provider": "kilo",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 3,
+        "timeout": 2
+      },
+      "observed_content_responses": 3,
+      "decoded_json_responses": 3,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "timeout"
+    ]
+  },
+  "error": null,
+  "synced_attempts": 5,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/attempts",
+  "attempt_log_ids": [
+    "b9aefa40-fa0d-48db-898b-05b1c564b778"
+  ]
+}

@@ -1,0 +1,528 @@
+[
+  {
+    "id": "6fdf778f-55c5-42b9-9551-975b015442b8",
+    "language": "en",
+    "blueprint_id": "B2",
+    "blueprint_version": "2.0.0",
+    "target_band": "B2",
+    "skill_version": "2.6.0",
+    "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "frozen_keys": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "module_hash": null,
+    "passage_hashes": null,
+    "semantic_clusters": null,
+    "provenance": {
+      "calls": [
+        {
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 1231,
+            "total_tokens": 2741,
+            "cost_currency": "USD",
+            "output_tokens": 1510,
+            "prompt_tokens": 1231,
+            "reasoning_tokens": 0,
+            "completion_tokens": 1510,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2741,
+            "uncached_input_tokens": 1231,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1510
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "defects": [
+            {
+              "code": "invalid_json",
+              "path": [],
+              "stage": "json_decoding",
+              "entity": null,
+              "category": "contract",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "invalid_json",
+          "segment": "passage",
+          "sources": [],
+          "category": "contract",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 4043,
+          "latency_ms": 25500,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "prompt_json",
+          "retry_count": 0,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-lightning:free",
+          "failure_code": "invalid_json",
+          "packet_chars": 4043,
+          "failure_stage": "json_decoding",
+          "finish_reason": "stop",
+          "http_attempts": 2,
+          "passage_words": null,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [],
+          "requested_model": "nvidia/nemotron-3.5-lightning:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {},
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "routing_parameters_unsupported",
+              "segment": "passage",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 404,
+              "output_mode": "json_object",
+              "temperature": null,
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-lightning:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "request_latency_ms": 1114,
+              "compatibility_issue": "routing_parameters",
+              "compatibility_retry": false,
+              "time_to_complete_ms": 1333,
+              "configuration_version": 1,
+              "max_completion_tokens": 3000
+            },
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 1231,
+                "total_tokens": 2741,
+                "cost_currency": "USD",
+                "output_tokens": 1510,
+                "prompt_tokens": 1231,
+                "reasoning_tokens": 0,
+                "completion_tokens": 1510,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 2741,
+                "uncached_input_tokens": 1231,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 1510
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 2,
+              "outcome": "invalid_json",
+              "segment": "passage",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "prompt_json",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-lightning:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-lightning:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 3526,
+              "compatibility_retry": true,
+              "time_to_complete_ms": 24158,
+              "configuration_version": 1,
+              "max_completion_tokens": 3000,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 3526,
+          "schema_error_paths": [],
+          "validation_failure": "invalid_json",
+          "time_to_complete_ms": 24158,
+          "configuration_version": 1,
+          "max_completion_tokens": 3000,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        },
+        {
+          "top_k": null,
+          "top_p": null,
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 2,
+          "defects": [
+            {
+              "code": "budget",
+              "path": [],
+              "stage": "provider_transport",
+              "entity": null,
+              "category": "execution",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "budget",
+          "segment": "passage",
+          "sources": [],
+          "category": "execution",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 4043,
+          "latency_ms": 66,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "output_mode": "json_object",
+          "retry_count": 1,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "failure_code": "budget",
+          "packet_chars": 4043,
+          "failure_stage": "provider_transport",
+          "http_attempts": 0,
+          "passage_words": null,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [],
+          "requested_model": "nvidia/nemotron-3.5-lightning:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": false,
+          "competency_version": "1.0.0",
+          "inference_attempts": [],
+          "schema_error_paths": [],
+          "time_to_complete_ms": 64,
+          "configuration_version": 1,
+          "max_completion_tokens": 3000,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1
+        }
+      ],
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "budget",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "20261227T122929+0330-3e445ca690894e9c90297972af13f45e",
+      "call_counts": {
+        "passage": 2
+      },
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 1231,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 2741,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 1510,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 2741,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1231,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1510,
+          "observations": 1
+        }
+      },
+      "last_rejection": "budget",
+      "routing_policy": "reading-routing-6",
+      "scoring_policy": "reading-objective-6",
+      "recovery_events": [
+        {
+          "code": "invalid_json",
+          "model": null,
+          "stage": "json_decoding",
+          "entity": null,
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1231,
+            "total_tokens": 2741,
+            "cost_currency": "USD",
+            "output_tokens": 1510,
+            "prompt_tokens": 1231,
+            "reasoning_tokens": 0,
+            "completion_tokens": 1510,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2741,
+            "uncached_input_tokens": 1231,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1510
+          },
+          "attempt": 1,
+          "category": "contract",
+          "recovery": "normalize_or_retry_contract",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 25500
+        },
+        {
+          "code": "budget",
+          "model": null,
+          "stage": "provider_transport",
+          "entity": null,
+          "tokens": null,
+          "attempt": 2,
+          "category": "execution",
+          "recovery": "retry_operation",
+          "severity": null,
+          "terminal": true,
+          "operation": "generate",
+          "latency_ms": 66
+        }
+      ],
+      "passage_verdicts": [
+        {
+          "band": "B2",
+          "genre": "formal_correspondence",
+          "title": null,
+          "topic": "public services",
+          "stages": {
+            "provider_transport": "failed"
+          },
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "code": "budget",
+              "path": [],
+              "scope": "passage",
+              "stage": "provider_transport",
+              "entity": null,
+              "category": "execution",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "warnings": [],
+          "passage_id": null,
+          "word_count": null,
+          "word_range": {
+            "max": 750,
+            "min": 600,
+            "target": 675
+          },
+          "passage_slot": "passage-a",
+          "module_outcome": "rejected",
+          "question_count": 10,
+          "question_slots": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "paragraph_count": 0
+        }
+      ],
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "budget"
+      ],
+      "semantic_required": false,
+      "trace_call_counts": {
+        "passage": 2
+      },
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "stage_configuration": {
+        "refine": {
+          "digest": "9a0799ca638f38ad8f79ab5aaa54d89e1053b7b57efc4756bb879f8e7bc5e682"
+        },
+        "review": {
+          "digest": "a204734bb25e6bbaa8a696e932a00403ce2e5de6d18daea3231b67608175a99a"
+        },
+        "passage": {
+          "digest": "1d5cf119fd995cc329dbd866a5d877140dbe2d887c30e65124e562852ad71e73"
+        },
+        "questions": {
+          "digest": "fa43abdf6d14bbf2eee6a238ebb66b2945f41d2bc209e08b337f7ea25a6932cf"
+        },
+        "length_repair": {
+          "digest": "1d5cf119fd995cc329dbd866a5d877140dbe2d887c30e65124e562852ad71e73"
+        },
+        "scoped_review": {
+          "digest": "d5ddaccf881b62808e0f3866a5071c78e622195bb7164d1f67afe2a8c8d332ee"
+        }
+      },
+      "trace_time_to_complete_ms": 25836
+    },
+    "generated_at": "2026-12-27 08:59:29.538598+00:00",
+    "accepted_at": null,
+    "invalidated_at": null
+  }
+]

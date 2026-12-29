@@ -1,0 +1,319 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "e64896ff-b6e0-4071-b06a-f170ecdfe029",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "B2",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-28T00:15:30.616404+03:30",
+    "timestamp_utc": "2026-12-27T20:45:30.616404Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-28T00:16:55.502523+03:30",
+    "timestamp_utc": "2026-12-27T20:46:55.502523Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000067-20261228-001655+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "passed",
+    "passage_length_check": "rejected",
+    "length_repair": "returned",
+    "questions": "returned",
+    "reference_resolution": "rejected",
+    "approval": "rejected",
+    "refine": "returned"
+  },
+  "operation_count": 6,
+  "usage": {
+    "operations": 6,
+    "requests_attempted": 6,
+    "responses_received": 6,
+    "validation_failures": 0,
+    "input_tokens": {
+      "sum": 19949,
+      "observations": 6
+    },
+    "output_tokens": {
+      "sum": 4105,
+      "observations": 6
+    },
+    "total_tokens": {
+      "sum": 24054,
+      "observations": 6
+    },
+    "reported_total_tokens": {
+      "sum": 24054,
+      "observations": 6
+    },
+    "cached_input_tokens": {
+      "sum": 0,
+      "observations": 6
+    },
+    "uncached_input_tokens": {
+      "sum": 19949,
+      "observations": 6
+    },
+    "cache_write_tokens": {
+      "sum": 0,
+      "observations": 6
+    },
+    "reasoning_tokens": {
+      "sum": 0,
+      "observations": 6
+    }
+  },
+  "provider_and_model": {
+    "passage": {
+      "digest": "64e7b880c17f4527a406fcf90f73ea56e5065f54711e06111c2ce9a41b561cc9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "length_repair": {
+      "digest": "64e7b880c17f4527a406fcf90f73ea56e5065f54711e06111c2ce9a41b561cc9",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "questions": {
+      "digest": "b2be2cb5f1db7e31aac74d084b1d8e88b5d64167ccb814eb2b93783c93b870ae",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "review": {
+      "digest": "930b8fedb879dd145f3d6c43870099462b1fbc2dcd456feef40cb6e03888c802",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "refine": {
+      "digest": "474288882021539300e334787146a4101054427b5174e2fe0c81e79f560f526f",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    }
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000003-20261228-001530+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000009-20261228-001545+0330-passage-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "failed",
+      "artifact": "events/000011-20261228-001545+0330-passage-passage-validation.json"
+    },
+    {
+      "stage": "passage_length_check",
+      "status": "rejected",
+      "artifact": "events/000012-20261228-001545+0330-passage_length_check-validation-rejected.json"
+    },
+    {
+      "stage": "length_repair",
+      "status": "passed",
+      "artifact": "events/000018-20261228-001559+0330-length_repair-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000020-20261228-001559+0330-passage-passage-validation.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000021-20261228-001559+0330-passage-passage-frozen.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000027-20261228-001637+0330-questions-validated-response.json"
+    },
+    {
+      "stage": "reference_resolution",
+      "status": "rejected",
+      "artifact": "events/000029-20261228-001637+0330-reference_resolution-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000030-20261228-001637+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000032-20261228-001637+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000039-20261228-001643+0330-refine-validated-response.json"
+    },
+    {
+      "stage": "reference_resolution",
+      "status": "rejected",
+      "artifact": "events/000041-20261228-001643+0330-reference_resolution-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000042-20261228-001643+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000044-20261228-001643+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000051-20261228-001649+0330-refine-validated-response.json"
+    },
+    {
+      "stage": "reference_resolution",
+      "status": "rejected",
+      "artifact": "events/000053-20261228-001649+0330-reference_resolution-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000054-20261228-001649+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000056-20261228-001649+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000063-20261228-001655+0330-refine-validated-response.json"
+    },
+    {
+      "stage": "reference_resolution",
+      "status": "rejected",
+      "artifact": "events/000065-20261228-001655+0330-reference_resolution-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000066-20261228-001655+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000067-20261228-001655+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000012-20261228-001545+0330-passage_length_check-validation-rejected.json",
+      "stage": "passage_length_check",
+      "code": "passage_length"
+    },
+    {
+      "artifact": "events/000029-20261228-001637+0330-reference_resolution-validation-rejected.json",
+      "stage": "reference_resolution",
+      "code": "duplicate_span"
+    },
+    {
+      "artifact": "events/000041-20261228-001643+0330-reference_resolution-validation-rejected.json",
+      "stage": "reference_resolution",
+      "code": "excerpt_not_found"
+    },
+    {
+      "artifact": "events/000053-20261228-001649+0330-reference_resolution-validation-rejected.json",
+      "stage": "reference_resolution",
+      "code": "duplicate_span"
+    },
+    {
+      "artifact": "events/000065-20261228-001655+0330-reference_resolution-validation-rejected.json",
+      "stage": "reference_resolution",
+      "code": "duplicate_span"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261228-001530+0330-attempt-created.json",
+    "events/000002-20261228-001530+0330-configuration-stage-routes.json",
+    "events/000003-20261228-001530+0330-configuration-allocation-resolved.json",
+    "events/000004-20261228-001530+0330-passage-operation-started.json",
+    "events/000005-20261228-001544+0330-passage-wire-body.json",
+    "events/000006-20261228-001544+0330-passage-wire-response.json",
+    "events/000007-20261228-001544+0330-passage-http-result.json",
+    "events/000008-20261228-001545+0330-passage-decoded-response.json",
+    "events/000009-20261228-001545+0330-passage-validated-response.json",
+    "events/000010-20261228-001545+0330-passage-operation-finished.json",
+    "events/000011-20261228-001545+0330-passage-passage-validation.json",
+    "events/000012-20261228-001545+0330-passage_length_check-validation-rejected.json",
+    "events/000013-20261228-001545+0330-length_repair-operation-started.json",
+    "events/000014-20261228-001558+0330-length_repair-wire-body.json",
+    "events/000015-20261228-001559+0330-length_repair-wire-response.json",
+    "events/000016-20261228-001559+0330-length_repair-http-result.json",
+    "events/000017-20261228-001559+0330-length_repair-decoded-response.json",
+    "events/000018-20261228-001559+0330-length_repair-validated-response.json",
+    "events/000019-20261228-001559+0330-length_repair-operation-finished.json",
+    "events/000020-20261228-001559+0330-passage-passage-validation.json",
+    "events/000021-20261228-001559+0330-passage-passage-frozen.json",
+    "events/000022-20261228-001559+0330-questions-operation-started.json",
+    "events/000023-20261228-001637+0330-questions-wire-body.json",
+    "events/000024-20261228-001637+0330-questions-wire-response.json",
+    "events/000025-20261228-001637+0330-questions-http-result.json",
+    "events/000026-20261228-001637+0330-questions-decoded-response.json",
+    "events/000027-20261228-001637+0330-questions-validated-response.json",
+    "events/000028-20261228-001637+0330-questions-operation-finished.json",
+    "events/000029-20261228-001637+0330-reference_resolution-validation-rejected.json",
+    "events/000030-20261228-001637+0330-approval-candidate-rejected.json",
+    "events/000031-20261228-001637+0330-attempt-refinement-started.json",
+    "events/000032-20261228-001637+0330-configuration-allocation-resolved.json",
+    "events/000033-20261228-001638+0330-refine-before-refinement.json",
+    "events/000034-20261228-001638+0330-refine-operation-started.json",
+    "events/000035-20261228-001643+0330-refine-wire-body.json",
+    "events/000036-20261228-001643+0330-refine-wire-response.json",
+    "events/000037-20261228-001643+0330-refine-http-result.json",
+    "events/000038-20261228-001643+0330-refine-decoded-response.json",
+    "events/000039-20261228-001643+0330-refine-validated-response.json",
+    "events/000040-20261228-001643+0330-refine-operation-finished.json",
+    "events/000041-20261228-001643+0330-reference_resolution-validation-rejected.json",
+    "events/000042-20261228-001643+0330-approval-candidate-rejected.json",
+    "events/000043-20261228-001643+0330-attempt-refinement-started.json",
+    "events/000044-20261228-001643+0330-configuration-allocation-resolved.json",
+    "events/000045-20261228-001643+0330-refine-before-refinement.json",
+    "events/000046-20261228-001643+0330-refine-operation-started.json",
+    "events/000047-20261228-001649+0330-refine-wire-body.json",
+    "events/000048-20261228-001649+0330-refine-wire-response.json",
+    "events/000049-20261228-001649+0330-refine-http-result.json",
+    "events/000050-20261228-001649+0330-refine-decoded-response.json",
+    "events/000051-20261228-001649+0330-refine-validated-response.json",
+    "events/000052-20261228-001649+0330-refine-operation-finished.json",
+    "events/000053-20261228-001649+0330-reference_resolution-validation-rejected.json",
+    "events/000054-20261228-001649+0330-approval-candidate-rejected.json",
+    "events/000055-20261228-001649+0330-attempt-refinement-started.json",
+    "events/000056-20261228-001649+0330-configuration-allocation-resolved.json",
+    "events/000057-20261228-001649+0330-refine-before-refinement.json",
+    "events/000058-20261228-001649+0330-refine-operation-started.json",
+    "events/000059-20261228-001655+0330-refine-wire-body.json",
+    "events/000060-20261228-001655+0330-refine-wire-response.json",
+    "events/000061-20261228-001655+0330-refine-http-result.json",
+    "events/000062-20261228-001655+0330-refine-decoded-response.json",
+    "events/000063-20261228-001655+0330-refine-validated-response.json",
+    "events/000064-20261228-001655+0330-refine-operation-finished.json",
+    "events/000065-20261228-001655+0330-reference_resolution-validation-rejected.json",
+    "events/000066-20261228-001655+0330-approval-candidate-rejected.json",
+    "events/000067-20261228-001655+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "duplicate_span",
+  "last_completed_stage": "refine"
+}

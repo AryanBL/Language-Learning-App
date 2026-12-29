@@ -1,0 +1,44 @@
+{
+  "case_id": "review-bench-kilo-lightning",
+  "provider": "kilo",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "output_mode": "json_object",
+  "cases": {
+    "clean": {
+      "case": "clean",
+      "result": {
+        "case": "clean",
+        "runs": [
+          {
+            "case": "clean",
+            "review_requested": true,
+            "latency_ms": 6071,
+            "usage": {
+              "prompt_tokens": 7864,
+              "input_tokens": 7864,
+              "completion_tokens": 207,
+              "output_tokens": 207,
+              "total_tokens": 8071,
+              "cached_input_tokens": 0,
+              "uncached_input_tokens": 7864,
+              "reasoning_tokens": 0,
+              "cost": 0,
+              "reported_total_tokens": 8071
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 6614,
+      "live_posts": 1
+    }
+  }
+}

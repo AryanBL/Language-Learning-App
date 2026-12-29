@@ -1,0 +1,50 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-28T16:26:09.152591Z",
+  "timestamp_local": "2026-12-28T19:56:09.152591+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:09 +0330",
+  "filename": "20261228-195609+0330",
+  "stage": "reference_review",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "3959e05a08d8df457d7af26e5d7f8d8d767a0be4092a82f09cfd1ad5dd720365",
+    "verdicts": [
+      {
+        "id": "ref-register",
+        "verdict": "unique",
+        "resolved_antecedent": {
+          "paragraph": "b",
+          "sentence_id": "b1",
+          "text": "The anchors"
+        },
+        "explanation": "The pronoun resumes the preceding subject.",
+        "distractors": [
+          {
+            "text": "the oars",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          },
+          {
+            "text": "The ropes",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          },
+          {
+            "text": "the sails",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000014-20261228-195609+0330-reference_review-decoded-response.json"
+}

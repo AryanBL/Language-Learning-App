@@ -1,0 +1,105 @@
+{
+  "sequence": 51,
+  "timestamp_utc": "2026-12-28T16:26:06.654893Z",
+  "timestamp_local": "2026-12-28T19:56:06.654893+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:06 +0330",
+  "filename": "20261228-195606+0330",
+  "stage": "refine",
+  "event": "fresh-review-decision",
+  "status": "rejected",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "original_defects_resolved": true,
+    "remaining_original_defects": [],
+    "new_blocking_defects": [
+      {
+        "stage": "review",
+        "code": "review_leakage",
+        "entity": "q-a-1",
+        "path": [
+          "questions",
+          "q-a-1",
+          "prompt"
+        ],
+        "observed": {
+          "reason": "One prompt now supplies the answer to the other.",
+          "affected_ids": [
+            "unit-bfd347d2d11120ff2b05e63fc7f6c07d",
+            "unit-ce213a17a3cea5564babc45c36cdd0db"
+          ],
+          "affected_slots": [
+            "q-a-1",
+            "q-a-5"
+          ],
+          "evidence_identifiers": [],
+          "relationship": "answer_leakage"
+        },
+        "category": "educational",
+        "severity": "major",
+        "expected": "Use independent facts without revealing answers in other prompts.",
+        "required_correction": "Use independent facts without revealing answers in other prompts.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "refine_question"
+      },
+      {
+        "stage": "review",
+        "code": "review_leakage",
+        "entity": "q-a-5",
+        "path": [
+          "questions",
+          "q-a-5",
+          "prompt"
+        ],
+        "observed": {
+          "reason": "One prompt now supplies the answer to the other.",
+          "affected_ids": [
+            "unit-bfd347d2d11120ff2b05e63fc7f6c07d",
+            "unit-ce213a17a3cea5564babc45c36cdd0db"
+          ],
+          "affected_slots": [
+            "q-a-1",
+            "q-a-5"
+          ],
+          "evidence_identifiers": [],
+          "relationship": "answer_leakage"
+        },
+        "category": "educational",
+        "severity": "major",
+        "expected": "Use independent facts without revealing answers in other prompts.",
+        "required_correction": "Use independent facts without revealing answers in other prompts.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "refine_question"
+      }
+    ]
+  },
+  "artifact": "events/000051-20261228-195606+0330-refine-fresh-review-decision.json"
+}

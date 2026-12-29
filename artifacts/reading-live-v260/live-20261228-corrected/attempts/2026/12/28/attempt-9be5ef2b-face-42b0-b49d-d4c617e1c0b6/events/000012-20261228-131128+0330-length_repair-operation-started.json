@@ -1,0 +1,285 @@
+{
+  "sequence": 12,
+  "timestamp_utc": "2026-12-28T09:41:28.328453Z",
+  "timestamp_local": "2026-12-28T13:11:28.328453+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:11:28 +0330",
+  "filename": "20261228-131128+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "2073ad9e-d6ed-4a49-a496-c9c06da4620f",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "2073ad9e-d6ed-4a49-a496-c9c06da4620f",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-5",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-g"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-g"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-f",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-7",
+                "q-a-8"
+              ]
+            },
+            {
+              "ref": "g-g",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-9",
+                "q-a-10"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "370",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Archive of Small Absences",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Mira returned to her childhood town for the annual apple harvest. The festival took place on the third Saturday of September. A red door on the old library marked the entrance to the community records room. She found a notebook that her grandmother had kept during the postwar years."
+            },
+            {
+              "ref": "b",
+              "text": "Collective memory operates as a shared store of stories, dates and images that a group preserves across generations. It differs from individual recollection because it survives through retelling rather than personal experience. In Mira’s town, the harvest festival had been established in 1948 to commemorate the return of displaced families."
+            },
+            {
+              "ref": "c",
+              "text": "The process works through repetition and selective omission. Each retelling reshapes details to fit present concerns, while some events fade entirely. A story that once explained a boundary dispute may later serve only as an explanation for why two streets never connect. This means the archive is never fixed."
+            },
+            {
+              "ref": "d",
+              "text": "Mira’s grandmother wrote that the 1948 festival included exactly seven long tables on the square. She described how elders taught children which apple trees belonged to which families. That simple count anchored the celebration in a specific moment, though the trees have since been replaced."
+            },
+            {
+              "ref": "e",
+              "text": "Other townspeople disagreed with this version. The baker claimed the tables numbered nine, and insisted the festival began as a market, not a memorial. Such disagreement shows that collective memory contains competing narratives rather than one authoritative account."
+            },
+            {
+              "ref": "f",
+              "text": "Physical traces complicate the picture further. The library’s red door has been painted blue twice since 1980, yet older residents still give directions by referring to the red door. Their language preserves an image that no longer exists, revealing how memory can outlast the object it names."
+            },
+            {
+              "ref": "g",
+              "text": "Because the notebook mentions both seven tables and displaced families, a reader might infer that the festival’s original purpose was to rebuild trust among strangers. Yet Mira suspects her grandmother emphasized harmony to soften memories of hardship. The written record and lived feeling therefore point in different directions."
+            },
+            {
+              "ref": "h",
+              "text": "Mira left the notebook on the reading table and walked toward the square. She understood that collective memory is less a single story than a layered conversation between evidence, omission and hope. The town would keep retelling its harvest, adjusting the details each year."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 370,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Identify the main message or summarize the text as a whole.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Derive a warranted implication from textual clues."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "advisory_words": 85,
+            "original_words": 49,
+            "change": 36
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "advisory_words": 85,
+            "original_words": 50,
+            "change": 35
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "advisory_words": 85,
+            "original_words": 49,
+            "change": 36
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "advisory_words": 84,
+            "original_words": 45,
+            "change": 39
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "advisory_words": 84,
+            "original_words": 38,
+            "change": 46
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "advisory_words": 84,
+            "original_words": 47,
+            "change": 37
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "advisory_words": 84,
+            "original_words": 48,
+            "change": 36
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "advisory_words": 84,
+            "original_words": 44,
+            "change": 40
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000012-20261228-131128+0330-length_repair-operation-started.json"
+}

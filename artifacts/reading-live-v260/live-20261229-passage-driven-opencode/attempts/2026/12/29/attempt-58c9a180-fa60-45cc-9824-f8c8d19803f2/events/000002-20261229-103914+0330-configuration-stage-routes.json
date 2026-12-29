@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T07:09:14.031027Z",
+  "timestamp_local": "2026-12-29T10:39:14.031027+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:39:14 +0330",
+  "filename": "20261229-103914+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "bb1bb18ac87d4943262fbb5232379893c1024d8534d071c5aa02af061783843d",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "length_repair": {
+      "digest": "bb1bb18ac87d4943262fbb5232379893c1024d8534d071c5aa02af061783843d",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "questions": {
+      "digest": "048417dc4102e6934940f7c9e253fee01ed6b7f685e334ddbf31144960915238",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "question_feasibility": {
+      "digest": "07e54f82a4e1d6b0f7775930e21bd150acf11a28317ecdb0734c124a4069aa33",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "opportunity_review": {
+      "digest": "0478c472efc4886881564a83a35c091414a95e3bcbe91f856060ce63de6111bd",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "review": {
+      "digest": "561021dd0aedea47349c92982e6a841bc85fcbe61be40d506d286b66f17de545",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "refine": {
+      "digest": "3680757b11d7e9a87b9f20f67a4c7e4f8dbb0ab867a0f3cae7ae443cebf826c9",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free"
+    }
+  },
+  "artifact": "events/000002-20261229-103914+0330-configuration-stage-routes.json"
+}

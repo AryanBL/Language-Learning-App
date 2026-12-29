@@ -1,0 +1,278 @@
+{
+  "case_id": "full-b2-kilo-supervl",
+  "kind": "replay_full_lifecycle",
+  "summary": {
+    "outcome": "blocking_contract_defect",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 9,
+      "request_budget_used": 9,
+      "call_counts": {
+        "refine": 1
+      },
+      "trace_usage": {
+        "operations": 9,
+        "input_tokens": {
+          "sum": 42103,
+          "observations": 9
+        },
+        "total_tokens": {
+          "sum": 50440,
+          "observations": 9
+        },
+        "output_tokens": {
+          "sum": 8337,
+          "observations": 9
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "requests_attempted": 9,
+        "responses_received": 9,
+        "cached_input_tokens": {
+          "sum": 4336,
+          "observations": 9
+        },
+        "validation_failures": 7,
+        "reported_total_tokens": {
+          "sum": 50440,
+          "observations": 9
+        },
+        "uncached_input_tokens": {
+          "sum": 37767,
+          "observations": 9
+        }
+      }
+    },
+    "stages": {
+      "draft_schema": "failed"
+    },
+    "defects": [
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          4
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "model_type",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          5
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "model_type",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          6
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "model_type",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          7,
+          "ref"
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "missing",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          7
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "extra_forbidden",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          8
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "model_type",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          9,
+          "ref"
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "missing",
+        "severity": null
+      },
+      {
+        "code": "schema_validation",
+        "path": [
+          "questions",
+          9,
+          "REFERENCE_IDENTIFICATION",
+          "options",
+          9
+        ],
+        "stage": "draft_schema",
+        "entity": null,
+        "category": "contract",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "extra_forbidden",
+        "severity": null
+      }
+    ],
+    "first_failing_stage": "draft_schema",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 4,
+      "logical_operations_started": 9,
+      "logical_operations_completed": 9,
+      "open_or_unverified_legacy_operations": 0,
+      "legacy_attempts_without_rows": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 9,
+        "requests_attempted": 9,
+        "responses_received": 9,
+        "validation_failures": 7,
+        "input_tokens": {
+          "sum": 42103,
+          "observations": 9
+        },
+        "output_tokens": {
+          "sum": 8337,
+          "observations": 9
+        },
+        "total_tokens": {
+          "sum": 50440,
+          "observations": 9
+        },
+        "reported_total_tokens": {
+          "sum": 50440,
+          "observations": 9
+        },
+        "cached_input_tokens": {
+          "sum": 4336,
+          "observations": 9
+        },
+        "uncached_input_tokens": {
+          "sum": 37767,
+          "observations": 9
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 9
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 9
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 1,
+        "passage": 2,
+        "questions": 2,
+        "refine": 3,
+        "review": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 9
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 9
+      },
+      "observed_content_responses": 9,
+      "decoded_json_responses": 9,
+      "structurally_valid_responses": 2,
+      "locally_valid_candidates": 1
+    },
+    "reasons": [
+      "excerpt_ambiguous",
+      "excerpt_ambiguous",
+      "review_disagreement",
+      "schema_validation"
+    ]
+  },
+  "matches_original": true
+}

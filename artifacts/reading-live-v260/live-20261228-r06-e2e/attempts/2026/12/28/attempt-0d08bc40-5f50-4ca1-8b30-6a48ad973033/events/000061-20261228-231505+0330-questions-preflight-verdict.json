@@ -1,0 +1,240 @@
+{
+  "sequence": 61,
+  "timestamp_utc": "2026-12-28T19:45:05.105635Z",
+  "timestamp_local": "2026-12-28T23:15:05.105635+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:15:05 +0330",
+  "filename": "20261228-231505+0330",
+  "stage": "questions",
+  "event": "preflight-verdict",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a6",
+          "a7",
+          "a8"
+        ],
+        "rationale": "The phrase \"happy\" is literal, but the C2 reading demands resolving \"progress that inevitably lifts everyone\" in a5 against a6 \"I do not.\" and the concrete \"role, a routine, and a reason to be somewhere at eight\" gloss in a7, plus the \"something less visible\" clue in a8. The intended sense of a phrase such as \"lifts\" (a5) or \"less visible\" (a8) is recoverable only by integrating the concession in a5 with the correction in a6/a7/a8. High lexical inference required, distinct from C1 vocabulary work.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "rationale": "a1 \"Factories close.\" and a2 \"Offices empty.\" are two distinct, explicitly stated, opening facts, each expressible in two words (\"Factories close\"; \"Offices empty\"), cleanly distinguished by subject and verb. Both are within the four-word limit and can be answered by direct location.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a3",
+          "a4"
+        ],
+        "rationale": "a3 states that the manager posts the news at noon and within an hour the parking lot is half empty; a4 states that Ana reads the message and calls her mother. These are distinct, explicit facts with clear subjects (the manager; Ana) and concrete outcomes, each reducible to a contiguous extract of four words or fewer, e.g., \"posts the news at noon\" and \"calls her mother.\"",
+        "repair": null
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "b6",
+          "b7",
+          "e1",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "g1",
+          "g2",
+          "g3",
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "rationale": "The essay constructs at least three distinguishable stances: the complacent view in a5 (change as inevitable universal progress), the author's own qualified position in a6/b7/e7/g3/h2-h4 (both income and identity count, costs must be named), and the economists' view in e1-e5 (change creates new roles, cheaper goods, retraining, blocking change protects the wrong things). Each is developed with textual evidence and mutually distinguishable, so a matching-features question can separate authorial intent from rival views.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a7",
+          "a8",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "g7"
+        ],
+        "rationale": "Two sets of complementary clues jointly warrant the unstated conclusion that retraining cannot restore what the old job provided: c5-c7 note invisible goods and unrecovered losses when the job goes; d7-d10 show skills surviving without a setting, then contrast the call center; g3-g7 state that identity loss is real but uncounted. Together these imply a conclusion the passage never states in one sentence, and the people/categories (workers, economists, the author; income loss vs identity loss) are distinguishable.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "rationale": "The passage contains multiple identifiable claim-plus-reason/evidence structures: c1-c2 claim work builds skill, pride and belonging, with c3-c4 supplying evidence (usefulness confirmed by dependents; shared schedule and names); e2 claims new roles are created, with e3-e4 evidence (cheaper goods; retraining); f3-f4 claim some job losses are a release rather than a wound, with f5-f6 reframing the operative question. Each supports distinct, defensible sentence-ending completions.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "f1",
+          "f2",
+          "f3",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g7",
+          "h1",
+          "h2",
+          "h3",
+          "h8"
+        ],
+        "rationale": "The discourse moves through identifiable functions and relationships: b6-b7 hold both stories together; f1-f7 qualify the author's own claim and reframe the question; g1-g3 sharpen the contrast between income-only and identity views; h1-h8 conclude and qualify the thesis. Each relation (contrast, qualification, progression, conclusion) yields a distinct defensible completion, and the sequence is unambiguous from paragraph order.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "b6",
+          "b7",
+          "c5",
+          "c6",
+          "c7",
+          "g3",
+          "g4",
+          "g7",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "h8"
+        ],
+        "rationale": "A coherent central message runs across the whole text: economic change produces real gains, but its costs include non-monetary and social losses, so a fair argument and policy must protect both income and dignity and name the costs. The opening a5-a8, the both-stories-true line b6-b7, the invisible-goods claim c5-c7, the identity reading g3-g4/g7, and the conclusion h1-h6/h8 all converge on this message, so a B1 main-message item is supported.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d2",
+          "d3",
+          "d4",
+          "d7",
+          "d8",
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "rationale": "Several referring expressions have one defensible antecedent and credible alternatives. The nominal reference \"The skills\" in d7 is uniquely bound to the worker skills implied through d2-d4 and foregrounded in c2-c4; the pronoun \"It\" in c4 (offset 210) refers to \"A job\" in c3; and \"those goods\" in c5 refers to skill, pride and belonging in c2/c3. Each has at least three textually eliminable competitors (the plant/factory, the town, the call center, the schedule, wages). A2-level pronoun resolution is available with clear contextual elimination.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "b6",
+          "b7",
+          "d2",
+          "d3",
+          "d4",
+          "d7",
+          "d8",
+          "d9",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "g7",
+          "h3",
+          "h4",
+          "h6",
+          "h8"
+        ],
+        "rationale": "Integration is required across separated parts: a5-a6 (progress claim vs rejection), d2-d10 (the plant closes, skills survive without a setting, the call center differs), e2-e7 (economists' gains-and-retraining case and its admitted gap on places losing twice), g2-g7 (income-only versus identity readings), and h3-h8 (cost-blind change versus protecting income and dignity; naming costs before damage). Combining these lets a reader conclude that the retraining case and the identity case are not rivals but jointly true, and that the correct remedy is dual accounting, an interpretation no single paragraph states alone.",
+        "repair": null
+      }
+    ],
+    "approved": [],
+    "rejected": {
+      "rc-q-a-9-2": [
+        "Defect(stage='question_feasibility', code='distractor_missing_from_passage', entity='q-a-9', path=('distractors', 'B'), observed=None, category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='question_feasibility', code='distractor_missing_from_passage', entity='q-a-9', path=('distractors', 'C'), observed=None, category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)"
+      ],
+      "rc-q-a-9-1": [
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'C'), observed=\"'A routine' appears in a1 as one thing work gives a person, but here it would place 'that person among others in a shared schedule' — a routine does not place people socially, and 'that person' would lack a matching antecedent. The action verb 'places' requires the agentive job, not an abstract by-product.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'C'), observed=\"'A routine' appears in a1 as one thing work gives a person, but here it would place 'that person among others in a shared schedule' — a routine does not place people socially, and 'that person' would lack a matching antecedent. The action verb 'places' requires the agentive job, not an abstract by-product.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='grammatical_distractor_mismatch', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='grammatical_distractor_mismatch', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)"
+      ]
+    }
+  },
+  "artifact": "events/000061-20261228-231505+0330-questions-preflight-verdict.json"
+}

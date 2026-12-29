@@ -1,0 +1,220 @@
+{
+  "label": "b2-passage-driven-20261229",
+  "blueprint": "B2",
+  "provider": "kilo",
+  "model": "particle-ai/particle-1:free",
+  "output_mode": "strict_json_schema",
+  "posts_used": 3,
+  "mandatory_requests": 2,
+  "retry_requests": 1,
+  "segments": [
+    "passage",
+    "question_feasibility",
+    "question_feasibility"
+  ],
+  "retry_indices": [
+    0,
+    0,
+    1
+  ],
+  "elapsed_ms": 147870,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 3,
+      "call_counts": {
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 1995,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 4987,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 2992,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 1975,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 0,
+        "reported_total_tokens": {
+          "sum": 4987,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1995,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1017,
+          "observations": 1
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "rate_limit",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "rate_limit",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 3,
+      "logical_operations_completed": 3,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 1995,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 2992,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 4987,
+          "observations": 1
+        },
+        "reported_total_tokens": {
+          "sum": 4987,
+          "observations": 1
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1995,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 1975,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1017,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        }
+      },
+      "http_attempts_by_stage": {
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "particle-ai/particle-1:free",
+          "actual_model": "particle-ai/particle-1:free",
+          "upstream_provider": "Particle AI",
+          "http_attempts": 1
+        },
+        {
+          "provider": "kilo",
+          "requested_model": "particle-ai/particle-1:free",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "rate_limit": 1,
+        "returned": 1,
+        "timeout": 1
+      },
+      "observed_content_responses": 1,
+      "decoded_json_responses": 1,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "rate_limit"
+    ]
+  },
+  "error": null,
+  "halted_reason": null,
+  "synced_attempts": 3,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/attempts",
+  "attempt_log_ids": [
+    "58ca4c87-9224-4d82-a761-899bcd70adb2"
+  ],
+  "selected_passage_plan": [
+    {
+      "genre": "formal_correspondence",
+      "topic": "community decisions"
+    }
+  ]
+}

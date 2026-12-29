@@ -1,0 +1,58 @@
+{
+  "campaign_id": "free-provider-live-20261229-passage-driven",
+  "checked_at_utc": "2026-12-29T06:27:30.409813+00:00",
+  "checked_at_local": "2026-12-29T09:57:30.409823+03:30",
+  "provider": "kilo",
+  "base_url": "https://api.kilo.ai/api/gateway",
+  "configured_model": "particle-ai/particle-1:free",
+  "inference_posts_dispatched": 0,
+  "checks": {
+    "models": {
+      "method": "GET",
+      "url": "https://api.kilo.ai/api/gateway/models",
+      "http_status": 200,
+      "model_count": 482,
+      "configured_model_present": true,
+      "error": null
+    },
+    "free_eligibility": {
+      "model_id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "prompt_price_is_zero": true,
+      "completion_price_is_zero": true,
+      "internal_reasoning_price_is_zero": true,
+      "free_confirmed": true,
+      "context_length": 1048576,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "parallel_tool_calls",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "supports_structured_outputs": true,
+      "supports_response_format": true,
+      "note": "Read-only catalogue check; no inference probe was sent."
+    }
+  }
+}

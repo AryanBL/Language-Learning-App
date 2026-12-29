@@ -1,0 +1,36 @@
+{
+  "sequence": 9,
+  "timestamp_utc": "2026-12-27T20:49:53.508643Z",
+  "timestamp_local": "2026-12-28T00:19:53.508643+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:19:53 +0330",
+  "filename": "20261228-001953+0330",
+  "stage": "json_decoding",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "invalid_json",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "json_decoding",
+        "code": "invalid_json",
+        "entity": null,
+        "path": [],
+        "observed": null,
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ]
+      }
+    ],
+    "retrying_stage": true,
+    "recovery": "normalize_or_retry_contract"
+  },
+  "artifact": "events/000009-20261228-001953+0330-json_decoding-validation-rejected.json"
+}

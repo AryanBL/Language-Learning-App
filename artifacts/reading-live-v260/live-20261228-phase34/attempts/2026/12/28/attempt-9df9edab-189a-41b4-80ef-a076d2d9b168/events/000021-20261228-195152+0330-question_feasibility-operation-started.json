@@ -1,0 +1,606 @@
+{
+  "sequence": 21,
+  "timestamp_utc": "2026-12-28T16:21:52.099581Z",
+  "timestamp_local": "2026-12-28T19:51:52.099581+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:51:52 +0330",
+  "filename": "20261228-195152+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "fabe698c-d239-4ce3-8315-0bff32e880fa",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "fabe698c-d239-4ce3-8315-0bff32e880fa",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3",
+                "q-a-4"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "question_feasibility",
+          "code": "infeasible_question_slot",
+          "entity": "q-a-1",
+          "path": [
+            "questions",
+            "q-a-1"
+          ],
+          "observed": {
+            "reason": "no_defensible_reference",
+            "candidates": {
+              "ref-1": "invalid_reference_type"
+            },
+            "repair": null
+          },
+          "category": "structural",
+          "severity": null,
+          "expected": "Develop passage support for the allocated reading operation.",
+          "required_correction": "Develop passage support for the allocated reading operation.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "group_banks",
+            "question_ids",
+            "allocation",
+            "unaffected_slots"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Double-Edged Device",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Mobile phones now sit in almost every pocket. People check them more than eighty times each day. These devices carry messages, maps and memories. I use mine for work and for rest. Yet I believe they demand more attention than they deserve. The convenience is real, but the cost is rarely counted. My own habits illustrate the dilemma. Mornings begin with a glance at incoming messages, and evenings end with the same screen. The habit has become automatic rather than chosen."
+            },
+            {
+              "ref": "b",
+              "text": "Manufacturers promise faster processors and longer battery life to keep buyers engaged. App designers compete for every spare second through colour, sound and reward. Users want connection, entertainment and control over their daily schedules. Schools encourage digital tools for lessons, while doctors warn about screen time and sleep. The public enjoys the benefits but fears the dependence. Advertising plays on both impulses at once, offering freedom while suggesting that disconnection means missing out."
+            },
+            {
+              "ref": "c",
+              "text": "Constant notifications break concentration and extend the working day into evenings that used to belong to rest. A message arrives during dinner, and a reply seems necessary even when the matter can wait. The boundary between office and home grows thin as email follows people to the kitchen table. My own sleep suffers when I scroll late at night, because the light and the content keep my mind active. Evidence suggests that interrupted focus lowers productivity more than many admit, since each return to a task requires fresh mental effort."
+            },
+            {
+              "ref": "d",
+              "text": "Last month I missed a train because I watched a video instead of checking the departure board. The screen held my gaze while the real world moved on, and the departure time passed without my notice. That small failure revealed a larger pattern in how attention shifts from physical surroundings to digital content. Digital convenience can distract from urgent physical tasks, turning a simple journey into a missed appointment and a wasted hour."
+            },
+            {
+              "ref": "e",
+              "text": "Others argue that phones increase safety and efficiency in ways that deserve serious consideration. Parents can locate children instantly through shared maps, which reduces anxiety when schedules change. Workers coordinate shifts through group chats, allowing cover to be arranged without long phone calls. Emergency services receive alerts within seconds, sometimes making the difference between rapid help and delayed response. These advantages matter, especially for people living alone or far from family, who rely on quick contact for practical support and reassurance."
+            },
+            {
+              "ref": "f",
+              "text": "Still, efficiency does not equal well-being, because speed of contact is not the same as quality of connection. Fast replies often replace thoughtful conversation, as people type short phrases instead of speaking at length. A message can solve a problem without building a relationship, since information exchange is not identical to mutual understanding. The tool remains useful only when the user controls it, rather than responding to every prompt automatically. Unlimited access does not require unlimited use, and the distinction matters for anyone who values presence over constant availability."
+            },
+            {
+              "ref": "g",
+              "text": "The two views pull in opposite directions, yet both contain a partial truth that deserves recognition. One side celebrates connection, highlighting how devices keep distant friends and family within reach. The other warns of isolation, pointing out that screen time can replace face-to-face company. Both speak from experience, yet neither tells the whole story, because each emphasizes different situations and different users. The difference lies in how much authority we grant the device, and whether we treat it as a servant or as a master of our attention."
+            },
+            {
+              "ref": "h",
+              "text": "I conclude that technology should serve daily life, not dominate it, because tools are meant to support human purposes rather than replace them. Limits on evening use protect rest and attention, creating space for conversation, sleep and quiet thought. The best devices remain silent when human presence matters more, such as during meals or family gatherings. Wise use brings benefit without surrender, allowing convenience without allowing the device to dictate the rhythm of the day."
+            }
+          ]
+        }
+      ],
+      "passage_version": "cc408116db5b505c7b30155cafb5a7356a085ad8cbb2013aec2ead3f6baa9707",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 45,
+          "text": "Mobile phones now sit in almost every pocket."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 46,
+          "end": 96,
+          "text": "People check them more than eighty times each day."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 97,
+          "end": 145,
+          "text": "These devices carry messages, maps and memories."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 146,
+          "end": 179,
+          "text": "I use mine for work and for rest."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 180,
+          "end": 239,
+          "text": "Yet I believe they demand more attention than they deserve."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 240,
+          "end": 296,
+          "text": "The convenience is real, but the cost is rarely counted."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 297,
+          "end": 334,
+          "text": "My own habits illustrate the dilemma."
+        },
+        {
+          "id": "a8",
+          "paragraph": "a",
+          "start": 335,
+          "end": 424,
+          "text": "Mornings begin with a glance at incoming messages, and evenings end with the same screen."
+        },
+        {
+          "id": "a9",
+          "paragraph": "a",
+          "start": 425,
+          "end": 475,
+          "text": "The habit has become automatic rather than chosen."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 87,
+          "text": "Manufacturers promise faster processors and longer battery life to keep buyers engaged."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 88,
+          "end": 166,
+          "text": "App designers compete for every spare second through colour, sound and reward."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 167,
+          "end": 243,
+          "text": "Users want connection, entertainment and control over their daily schedules."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 244,
+          "end": 336,
+          "text": "Schools encourage digital tools for lessons, while doctors warn about screen time and sleep."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 337,
+          "end": 393,
+          "text": "The public enjoys the benefits but fears the dependence."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 394,
+          "end": 509,
+          "text": "Advertising plays on both impulses at once, offering freedom while suggesting that disconnection means missing out."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 112,
+          "text": "Constant notifications break concentration and extend the working day into evenings that used to belong to rest."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 113,
+          "end": 204,
+          "text": "A message arrives during dinner, and a reply seems necessary even when the matter can wait."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 205,
+          "end": 298,
+          "text": "The boundary between office and home grows thin as email follows people to the kitchen table."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 299,
+          "end": 403,
+          "text": "My own sleep suffers when I scroll late at night, because the light and the content keep my mind active."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 404,
+          "end": 544,
+          "text": "Evidence suggests that interrupted focus lowers productivity more than many admit, since each return to a task requires fresh mental effort."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 94,
+          "text": "Last month I missed a train because I watched a video instead of checking the departure board."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 95,
+          "end": 198,
+          "text": "The screen held my gaze while the real world moved on, and the departure time passed without my notice."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 199,
+          "end": 314,
+          "text": "That small failure revealed a larger pattern in how attention shifts from physical surroundings to digital content."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 315,
+          "end": 445,
+          "text": "Digital convenience can distract from urgent physical tasks, turning a simple journey into a missed appointment and a wasted hour."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 99,
+          "text": "Others argue that phones increase safety and efficiency in ways that deserve serious consideration."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 100,
+          "end": 203,
+          "text": "Parents can locate children instantly through shared maps, which reduces anxiety when schedules change."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 204,
+          "end": 306,
+          "text": "Workers coordinate shifts through group chats, allowing cover to be arranged without long phone calls."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 307,
+          "end": 429,
+          "text": "Emergency services receive alerts within seconds, sometimes making the difference between rapid help and delayed response."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 430,
+          "end": 574,
+          "text": "These advantages matter, especially for people living alone or far from family, who rely on quick contact for practical support and reassurance."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 111,
+          "text": "Still, efficiency does not equal well-being, because speed of contact is not the same as quality of connection."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 112,
+          "end": 223,
+          "text": "Fast replies often replace thoughtful conversation, as people type short phrases instead of speaking at length."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 224,
+          "end": 355,
+          "text": "A message can solve a problem without building a relationship, since information exchange is not identical to mutual understanding."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 356,
+          "end": 465,
+          "text": "The tool remains useful only when the user controls it, rather than responding to every prompt automatically."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 466,
+          "end": 601,
+          "text": "Unlimited access does not require unlimited use, and the distinction matters for anyone who values presence over constant availability."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 102,
+          "text": "The two views pull in opposite directions, yet both contain a partial truth that deserves recognition."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 103,
+          "end": 205,
+          "text": "One side celebrates connection, highlighting how devices keep distant friends and family within reach."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 206,
+          "end": 299,
+          "text": "The other warns of isolation, pointing out that screen time can replace face-to-face company."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 300,
+          "end": 428,
+          "text": "Both speak from experience, yet neither tells the whole story, because each emphasizes different situations and different users."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 429,
+          "end": 561,
+          "text": "The difference lies in how much authority we grant the device, and whether we treat it as a servant or as a master of our attention."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 144,
+          "text": "I conclude that technology should serve daily life, not dominate it, because tools are meant to support human purposes rather than replace them."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 145,
+          "end": 252,
+          "text": "Limits on evening use protect rest and attention, creating space for conversation, sleep and quiet thought."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 253,
+          "end": 360,
+          "text": "The best devices remain silent when human presence matters more, such as during meals or family gatherings."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 361,
+          "end": 486,
+          "text": "Wise use brings benefit without surrender, allowing convenience without allowing the device to dictate the rhythm of the day."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-b",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000021-20261228-195152+0330-question_feasibility-operation-started.json"
+}

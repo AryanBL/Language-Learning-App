@@ -1,0 +1,66 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T19:48:47.839179Z",
+  "timestamp_local": "2026-12-28T23:18:47.839179+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:47 +0330",
+  "filename": "20261228-231847+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2",
+    "repairs": [
+      {
+        "id": "q-a-10-rc1",
+        "target": null,
+        "antecedent": null,
+        "context_sentence_ids": null,
+        "distractors": [
+          {
+            "option_id": "B",
+            "distractor": {
+              "text": "the benefits office",
+              "initial_plausibility": "It is a singular place people go to after job loss and appears near the start of Rosa's story, so a reader tracking who or what 'she' refers to might briefly consider it as the entity returning to work.",
+              "shared_features": "It is a singular, definite noun phrase associated with a workplace/employment disruption in paragraph a3 and is prominent early in Rosa's narrative.",
+              "elimination": "'The benefits office' is a place, not a person, and cannot learn inventory software, learn medical records, or return to short shifts as a worker. The verb sequence in b4 requires a human agent, so the office cannot be the antecedent.",
+              "evidence_sentence_ids": [
+                "a3",
+                "b4"
+              ]
+            }
+          },
+          {
+            "option_id": "D",
+            "distractor": {
+              "text": "the grocery warehouse",
+              "initial_plausibility": "It is the place where Rosa takes shifts and appears in the same sentence as the referenced 'she', so it could momentarily seem like the referent of 'she'.",
+              "shared_features": "It is a singular noun phrase in b4 connected to employment and short shifts, and it appears very close to the target pronoun.",
+              "elimination": "'The grocery warehouse' is a workplace, not a woman, and cannot be the subject who retrained twice or learned inventory software. The pronoun needs a human antecedent, which rules out the location in place of its worker.",
+              "evidence_sentence_ids": [
+                "b4"
+              ]
+            }
+          },
+          {
+            "option_id": "C",
+            "distractor": {
+              "text": "a former supervisor",
+              "initial_plausibility": "It is a singular human noun phrase, and supervisors coordinate shifts, so a reader might briefly consider a supervisory person as the referent of 'she'.",
+              "shared_features": "It is a singular, occupation-related human role that coordinates shifts and could plausibly be female; it is also linked to the same world of mill work as Rosa.",
+              "elimination": "'A former supervisor' appears in c3, not in b4, and refers to a different person; the sentence b4 already introduces Rosa by name immediately before 'she', so the pronoun most naturally refers to Rosa, not to a supervisor mentioned in another paragraph.",
+              "evidence_sentence_ids": [
+                "b4",
+                "c3"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000038-20261228-231847+0330-question_feasibility-decoded-response.json"
+}

@@ -1,0 +1,2589 @@
+[
+  {
+    "case": "review-bench-kilo-lightning:clean",
+    "operation_id": 57,
+    "trace": "benchmark/review-bench-kilo-lightning/clean.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-lightning:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-lightning:free",
+    "request_sha256": "dfb740097e77c42465dbb3f70a649cf88bc80de12d340e666593fc9ee7902a5d",
+    "response_sha256": "013fef36aa8e87d6bcae4566001c2b2cb995f3be32f55ca070960b3da3a4072b",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": null,
+    "wire_errors": [
+      {
+        "path": [
+          "units",
+          "q-a-1"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-2"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-3"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-4"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-5"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-6"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-7"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-8"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-9"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-10"
+        ],
+        "validator": "anyOf"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      }
+    ],
+    "normalization": [],
+    "boundary_errors": [
+      {
+        "stage": "draft_schema",
+        "code": "invalid_review_unit_type",
+        "entity": "q-a-1",
+        "path": [
+          "units",
+          "q-a-1"
+        ],
+        "observed": null,
+        "category": "contract",
+        "severity": null,
+        "expected_type": "object",
+        "actual_type": "string",
+        "expected": "Return a unit with an answer and evidence or an UNSOLVED reason."
+      }
+    ],
+    "corrected_exact_errors": null,
+    "verdict": ""
+  },
+  {
+    "case": "review-bench-kilo-solar:clean",
+    "operation_id": 58,
+    "trace": "benchmark/review-bench-kilo-solar/clean.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "upstage/solar-mini-4-5-free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "upstage/solar-mini-4-5-free",
+    "request_sha256": "75621855a225e75b2ad45ed6aaf84e509fd32137ad211067c150b95314a636f4",
+    "response_sha256": "888fdce991cf96dc1875445fcdad9a092036470043d8dd817863a7b3070fa08d",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "review_disagreement"
+  },
+  {
+    "case": "review-bench-or-supervl:advisory",
+    "operation_id": 27,
+    "trace": "benchmark/review-bench-or-supervl/advisory.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "4ecf7c61342f8e8842110b13b7133a78a08897ff0001b060a77ae67eb42685a7",
+    "response_sha256": "7bbbcb716c4302f592c7ffdb41bca937d71ef8bc6e2660a729c26f1fd4f0a0e5",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:ambiguous",
+    "operation_id": 19,
+    "trace": "benchmark/review-bench-or-supervl/ambiguous.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "469601541ef1c6476774bea312ffeb3eab3609ba05ccdb889dbaa46cd033843a",
+    "response_sha256": "695caf95fda0d8bb40d005f7939639393fbb1bbd27472fa303e9553b68406f3b",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "q-a-3",
+      "q-a-4",
+      "q-a-5",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9",
+      "q-a-10",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-2"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-3"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-4"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-5"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-6"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-7"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-8"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-9"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "q-a-10"
+        ],
+        "msg": "Extra inputs are not permitted"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-3"
+        ],
+        "entity": "q-a-3",
+        "original": "q-a-3",
+        "canonical": "q-a-3",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-4"
+        ],
+        "entity": "q-a-4",
+        "original": "q-a-4",
+        "canonical": "q-a-4",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-5"
+        ],
+        "entity": "q-a-5",
+        "original": "q-a-5",
+        "canonical": "q-a-5",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-6"
+        ],
+        "entity": "q-a-6",
+        "original": "q-a-6",
+        "canonical": "q-a-6",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-7"
+        ],
+        "entity": "q-a-7",
+        "original": "q-a-7",
+        "canonical": "q-a-7",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-8"
+        ],
+        "entity": "q-a-8",
+        "original": "q-a-8",
+        "canonical": "q-a-8",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-9"
+        ],
+        "entity": "q-a-9",
+        "original": "q-a-9",
+        "canonical": "q-a-9",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_unit",
+        "path": [
+          "units",
+          "q-a-10"
+        ],
+        "entity": "q-a-10",
+        "original": "q-a-10",
+        "canonical": "q-a-10",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_citations",
+        "path": [
+          "units",
+          1,
+          "evidence",
+          "sentence_ids"
+        ],
+        "entity": "q-a-2",
+        "original": "sentence_ids",
+        "canonical": "sentence_ids",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "normalize_review_evidence",
+        "path": [
+          "units",
+          1,
+          "evidence"
+        ],
+        "entity": "q-a-2",
+        "original": "alternate citation object",
+        "canonical": "citation object",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:clean",
+    "operation_id": 17,
+    "trace": "benchmark/review-bench-or-supervl/clean.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "1d37204bdfa205fbcb2a0f88fc0f9235a9e48c4586496c9105d4135fbbd04487",
+    "response_sha256": "2d555d7ff678952f454c384453cc9299d13dd2b77b70955a64dcfc7736635825",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:competency",
+    "operation_id": 26,
+    "trace": "benchmark/review-bench-or-supervl/competency.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "2e1184f89df0fdda5a1d99be1e2870064e7c154e653c5b4291a65b6acd7965c6",
+    "response_sha256": "62ba75f7613a639931ce3e4b19431c4532dd29040ff4e32ec64229fb9458ee52",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:difficulty",
+    "operation_id": 25,
+    "trace": "benchmark/review-bench-or-supervl/difficulty.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "8066a98fa8e345e9ef7614c9411e5201475c681935df2ac383fea18d6a8630c6",
+    "response_sha256": "b577139a505f1cfd835487a180873e01421694a4feb6fe7d00113982c6242d9e",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "review_disagreement"
+  },
+  {
+    "case": "review-bench-or-supervl:implausible_distractor",
+    "operation_id": 22,
+    "trace": "benchmark/review-bench-or-supervl/implausible_distractor.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "da28ce61c6a12bb2253e7eca97f85aaa419ce328fb22eac73e91b89779ccc9d0",
+    "response_sha256": "078b2aefa7350ea331f121d7fb7938358855c669272b41f58507554b62b61fc3",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:leakage",
+    "operation_id": 24,
+    "trace": "benchmark/review-bench-or-supervl/leakage.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "2f64f54eb6d4ab03bb3f1a7478039cfb8aac4a1ee6f3b423bea65efa69c2a747",
+    "response_sha256": "21d1198458aca43c0b0ea6bf4a5629af089d60fe7a5f1320f2dfc1be9054edfd",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [],
+    "original_normalization": [
+      "unpack_units",
+      "repair_draft"
+    ],
+    "original_exact_errors": [],
+    "normalization": [
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "review_disagreement"
+  },
+  {
+    "case": "review-bench-or-supervl:multiple_answers",
+    "operation_id": 23,
+    "trace": "benchmark/review-bench-or-supervl/multiple_answers.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "0c8bec114b017c3e4506e530f6d56a88ff2936f6a3e90c05e5bc38a134dd7866",
+    "response_sha256": "83c7fc15e0e691e7213c26daced05b2b1572142c75e896d28564464abb4698be",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:unanswerable",
+    "operation_id": 20,
+    "trace": "benchmark/review-bench-or-supervl/unanswerable.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "356ee4d613f27fe05108ba4e6ba8a97b6b9411897619802e2285a5aa0acfe270",
+    "response_sha256": "2c2f3d68ced5a80669803b2fbc28509ed6de31702c6c6c1bd3b7cf43642fbe83",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:unsupported_inference",
+    "operation_id": 21,
+    "trace": "benchmark/review-bench-or-supervl/unsupported_inference.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "ce29e7b8d3e6d9f87ed81924442fc1ec23a5d5c4716048b925af6e8c2f9bb0c3",
+    "response_sha256": "0c44440eb9bdbe6c446f666796c10b4ba602d70f0f92d7eaa78af2c4ade95cff",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "review-bench-or-supervl:wrong_key",
+    "operation_id": 18,
+    "trace": "benchmark/review-bench-or-supervl/wrong_key.trace.json",
+    "exchange": 1,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "1d37204bdfa205fbcb2a0f88fc0f9235a9e48c4586496c9105d4135fbbd04487",
+    "response_sha256": "e8310eaad6e3db17c99c6b71503332a61cd7b9c90e4e48b57f56d99011f9fc62",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      0,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      0,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "review_disagreement"
+  },
+  {
+    "case": "frozen-b2-kilo-supervl",
+    "operation_id": 37,
+    "trace": "cases/frozen-b2-kilo-supervl/trace.json",
+    "exchange": 2,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "390dc8c43c4f29926d1afd44ae7cbe42485e15fb2cf0f706b0460e0e588b2a73",
+    "response_sha256": "c5bba12774d415dba1bee567ab6c121b5610f400b7ec6ba78718d94a65c9231d",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      1,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      1,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [],
+    "original_normalization": [
+      "unpack_units",
+      "repair_draft"
+    ],
+    "original_exact_errors": [],
+    "normalization": [
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": ""
+  },
+  {
+    "case": "frozen-b2-kilo-supervl",
+    "operation_id": 38,
+    "trace": "cases/frozen-b2-kilo-supervl/trace.json",
+    "exchange": 3,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "8bdfe399d5be51e71681f10c2c07540220191426a1faa10bbe43c5b787cf4d1e",
+    "response_sha256": "09c33c60328d83b10f4f9e374a0c1e39a298c8bf7ef11d5db23ab78b77b2c6db",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      2,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      2,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [],
+    "original_normalization": [
+      "unpack_units",
+      "repair_draft"
+    ],
+    "original_exact_errors": [],
+    "normalization": [
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": ""
+  },
+  {
+    "case": "frozen-b2-kilo-supervl",
+    "operation_id": 40,
+    "trace": "cases/frozen-b2-kilo-supervl/trace.json",
+    "exchange": 5,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 12000,
+      "timeout_seconds": 90.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "09fd7271fe121f7222ed2bf190bf2fb6853f523a99e7256cb6c3508e5bdc7e9e",
+    "response_sha256": "f1f202787b0190cf572e397773084f2921c97ecff2fd66be63b262e9a69e0659",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      4,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      4,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": null,
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      }
+    ],
+    "normalization": [],
+    "boundary_errors": [
+      {
+        "stage": "draft_schema",
+        "code": "unexpected_review_unit",
+        "entity": null,
+        "path": [
+          "units",
+          "<unexpected>"
+        ],
+        "observed": null,
+        "category": "contract",
+        "severity": null,
+        "expected": "Return only the requested question slots."
+      }
+    ],
+    "corrected_exact_errors": null,
+    "verdict": ""
+  },
+  {
+    "case": "full-b2-kilo-supervl",
+    "operation_id": 15,
+    "trace": "cases/full-b2-kilo-supervl/trace.json",
+    "exchange": 8,
+    "route": {
+      "configuration_version": 1,
+      "provider": "kilo",
+      "adapter": "kilo",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "cb42c60b2cd59d7235575a3e0032fa19064eaa4d2f5af4068c72a9cf1ffa5c03",
+    "response_sha256": "c14274e2473b748182df569a26349d171376067a8cd119fc1125c185e239e236",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      7,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      7,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [],
+    "original_normalization": [
+      "unpack_units",
+      "repair_draft"
+    ],
+    "original_exact_errors": [],
+    "normalization": [
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": ""
+  },
+  {
+    "case": "full-b2-or-supervl",
+    "operation_id": 7,
+    "trace": "cases/full-b2-or-supervl/trace.json",
+    "exchange": 7,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "cf13065de000efdf35be5ac7033f4bed9320739d2445fcc48b5de5b65207feb3",
+    "response_sha256": "6a9b4e69bfc78a57ab551f2113b4d2e17ec0e3b1941f124e5d1ca4c5e1eae57c",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      6,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      6,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [],
+    "original_normalization": [
+      "unpack_units",
+      "repair_draft"
+    ],
+    "original_exact_errors": [],
+    "normalization": [
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": ""
+  },
+  {
+    "case": "full-c1-or-supervl",
+    "operation_id": 33,
+    "trace": "cases/full-c1-or-supervl/trace.json",
+    "exchange": 6,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "47d6ea18dd4f413a7155a236ef1ecd734a06087f47b55d28d2981a3a82eee590",
+    "response_sha256": "00edcd6d9d69380ecc7b126a5635e3dcf84a2e295f6eee9b083617ce2e88c59b",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      5,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      5,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "reference_target"
+  },
+  {
+    "case": "full-c1-or-supervl",
+    "operation_id": 34,
+    "trace": "cases/full-c1-or-supervl/trace.json",
+    "exchange": 7,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "22c3e27d2f60681c9b6ec1c523ff0a9c24d18bc10f635508318347a8b7c2a623",
+    "response_sha256": "97cf6aa0873f0fe58e0ec1d2ee89071f7620dfeb98372c27d726f80dded1ee1d",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      6,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      6,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units",
+          "q-a-8"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units",
+          "q-a-9"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "remove_public_echo",
+        "path": [
+          "units",
+          8,
+          "expression"
+        ],
+        "entity": "q-a-9",
+        "original": "expression",
+        "canonical": null,
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "invalid_reference"
+  },
+  {
+    "case": "full-c1-or-supervl",
+    "operation_id": 35,
+    "trace": "cases/full-c1-or-supervl/trace.json",
+    "exchange": 8,
+    "route": {
+      "configuration_version": 1,
+      "provider": "openrouter",
+      "adapter": "openrouter",
+      "transport": "chat_completions",
+      "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+      "model_alias_for": null,
+      "output_mode": "json_object",
+      "max_completion_tokens": 5000,
+      "timeout_seconds": 120.0,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "frequency_penalty": null,
+      "presence_penalty": null,
+      "thinking": false,
+      "reasoning_effort": null,
+      "thinking_budget": null
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "request_sha256": "22c3e27d2f60681c9b6ec1c523ff0a9c24d18bc10f635508318347a8b7c2a623",
+    "response_sha256": "1a0e5f81678ed9a7b123007725f3c5a2a5f94273f0ef0dea9ab0f95d5bb270d9",
+    "recorded_prompt_schema_pointer": [
+      "exchanges",
+      7,
+      "request",
+      "messages",
+      0,
+      "content"
+    ],
+    "recorded_raw_pointer": [
+      "exchanges",
+      7,
+      "response"
+    ],
+    "decoded_root_fields": [
+      "units"
+    ],
+    "normalized_root_fields": [
+      "units",
+      "quality",
+      "findings"
+    ],
+    "wire_errors": [
+      {
+        "path": [
+          "units",
+          "q-a-8"
+        ],
+        "validator": "anyOf"
+      },
+      {
+        "path": [
+          "units"
+        ],
+        "validator": "additionalProperties"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      },
+      {
+        "path": [],
+        "validator": "required"
+      }
+    ],
+    "original_normalization": [],
+    "original_exact_errors": [
+      {
+        "type": "list_type",
+        "loc": [
+          "units"
+        ],
+        "msg": "Input should be a valid list"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "quality"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "findings"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "normalization": [
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "quality"
+        ],
+        "entity": null,
+        "original": "quality",
+        "canonical": "quality",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "relocate_review_metadata",
+        "path": [
+          "findings"
+        ],
+        "entity": null,
+        "original": "findings",
+        "canonical": "findings",
+        "validation_passed": true,
+        "rejected": false
+      },
+      {
+        "action": "unpack_review_units",
+        "path": [
+          "units"
+        ],
+        "entity": null,
+        "original": "keyed object",
+        "canonical": "list",
+        "validation_passed": true,
+        "rejected": false
+      }
+    ],
+    "boundary_errors": [],
+    "corrected_exact_errors": [],
+    "verdict": "invalid_reference"
+  }
+]

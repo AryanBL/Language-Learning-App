@@ -1,0 +1,15 @@
+# Timeline
+
+- 2026-12-29 12:43:53 +0330 (2026-12-29T09:13:53.912645Z) · attempt · created · running · [Event](events/000001-20261229-124353+0330-attempt-created.json)
+- 2026-12-29 12:43:53 +0330 (2026-12-29T09:13:53.988972Z) · configuration · assessment-contract · passed · [Event](events/000002-20261229-124353+0330-configuration-assessment-contract.json)
+- 2026-12-29 12:43:54 +0330 (2026-12-29T09:13:54.010949Z) · passage · passage-blueprint · recorded · [Event](events/000003-20261229-124354+0330-passage-passage-blueprint.json)
+- 2026-12-29 12:43:54 +0330 (2026-12-29T09:13:54.034645Z) · passage · operation-started · running · [Event](events/000004-20261229-124354+0330-passage-operation-started.json)
+- 2026-12-29 12:44:07 +0330 (2026-12-29T09:14:07.999574Z) · passage · wire-body · recorded · [Event](events/000005-20261229-124407+0330-passage-wire-body.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.042150Z) · passage · wire-response · recorded · [Event](events/000006-20261229-124408+0330-passage-wire-response.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.069539Z) · passage · http-result · recorded · [Event](events/000007-20261229-124408+0330-passage-http-result.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.096926Z) · passage · decoded-response · recorded · [Event](events/000008-20261229-124408+0330-passage-decoded-response.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.123746Z) · passage · validated-response · passed · [Event](events/000009-20261229-124408+0330-passage-validated-response.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.149842Z) · passage · operation-finished · returned · [Event](events/000010-20261229-124408+0330-passage-operation-finished.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.175975Z) · passage · passage-validation · passed · [Event](events/000011-20261229-124408+0330-passage-passage-validation.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.629804Z) · passage · passage-frozen · passed · [Event](events/000012-20261229-124408+0330-passage-passage-frozen.json)
+- 2026-12-29 12:44:08 +0330 (2026-12-29T09:14:08.662077Z) · attempt · status-changed · passed · [Event](events/000013-20261229-124408+0330-attempt-status-changed.json)

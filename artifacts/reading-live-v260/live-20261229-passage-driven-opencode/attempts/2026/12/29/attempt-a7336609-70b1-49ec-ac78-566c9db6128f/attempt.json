@@ -1,0 +1,122 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "a7336609-70b1-49ec-ac78-566c9db6128f",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "C1",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-29T10:56:20.818233+03:30",
+    "timestamp_utc": "2026-12-29T07:26:20.818233Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-29T10:56:27.592130+03:30",
+    "timestamp_utc": "2026-12-29T07:26:27.592130Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000011-20261229-105627+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "rate_limit",
+    "provider_transport": "rejected",
+    "approval": "rejected"
+  },
+  "operation_count": 1,
+  "usage": {
+    "operations": 1,
+    "requests_attempted": 1,
+    "responses_received": 1,
+    "validation_failures": 0
+  },
+  "provider_and_model": {
+    "passage": {
+      "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "length_repair": {
+      "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "questions": {
+      "digest": "3c877888ab3a5b8b2f6ad3892495a94a07aae8d4e41f0a761404a62c3594fb61",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "question_feasibility": {
+      "digest": "bff9ee36891cc05213fb97c1f93fb54b5d887e25feeed13ac39309b85ec5e5e0",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "opportunity_review": {
+      "digest": "3fac645b48d689f4b3a344a761e4e433d371bfe0c870ea93622a4eb786220ac5",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "review": {
+      "digest": "9b8cdafcd7f5927cba86e96d8324a3e993ff34d6b0e9c566abcf88ce41839ad5",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "refine": {
+      "digest": "b7fcdb4e047def34879dd492280d1d2ef0b19abde33a50b24ea547d377709ac2",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    }
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000003-20261229-105621+0330-configuration-assessment-contract.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000009-20261229-105627+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000010-20261229-105627+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000011-20261229-105627+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000009-20261229-105627+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "rate_limit"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261229-105620+0330-attempt-created.json",
+    "events/000002-20261229-105621+0330-configuration-stage-routes.json",
+    "events/000003-20261229-105621+0330-configuration-assessment-contract.json",
+    "events/000004-20261229-105621+0330-passage-passage-blueprint.json",
+    "events/000005-20261229-105621+0330-passage-operation-started.json",
+    "events/000006-20261229-105627+0330-passage-wire-body.json",
+    "events/000007-20261229-105627+0330-passage-http-result.json",
+    "events/000008-20261229-105627+0330-passage-operation-finished.json",
+    "events/000009-20261229-105627+0330-provider_transport-validation-rejected.json",
+    "events/000010-20261229-105627+0330-approval-candidate-rejected.json",
+    "events/000011-20261229-105627+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "rate_limit",
+  "last_completed_stage": "configuration"
+}

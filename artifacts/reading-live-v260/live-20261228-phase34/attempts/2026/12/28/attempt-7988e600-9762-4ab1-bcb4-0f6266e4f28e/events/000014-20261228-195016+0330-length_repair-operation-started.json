@@ -1,0 +1,355 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-28T16:20:16.120271Z",
+  "timestamp_local": "2026-12-28T19:50:16.120271+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:50:16 +0330",
+  "filename": "20261228-195016+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "cb074da4-8665-48b8-af34-2b6e3f71dbcc",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "cb074da4-8665-48b8-af34-2b6e3f71dbcc",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3",
+                "q-a-4"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "required_opportunities": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-b",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        }
+      ],
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Quiet Costs of Constant Connection",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Mobile phones now sit on breakfast tables. People check messages before leaving home. Most users spend more than three hours online each day. Workers answer emails during dinner. These habits suggest technology has become unavoidable in ordinary routines. I believe digital tools help daily life, but they also create hidden pressures that deserve attention."
+            },
+            {
+              "ref": "b",
+              "text": "On one side, instant communication lets families stay close across distance. Apps organize shopping, banking and transport without queuing or paperwork. Employers rely on shared documents to coordinate teams quickly. On the other side, constant alerts interrupt concentration. Social media invites comparison with idealized images. The same device that saves time can also demand it endlessly."
+            },
+            {
+              "ref": "c",
+              "text": "A clear benefit appears in health management. Patients book appointments through portals and receive test results within hours. Reminders prompt medication at the right time. These services reduce missed visits and speed up treatment. People with long-term conditions can monitor symptoms and share data with clinicians without traveling."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a parent managing a child's asthma. An inhaler sensor sends usage data to a phone. The app warns when pollen levels rise. The parent adjusts plans before an attack develops. This specific chain shows how connected devices turn raw information into practical protection. Yet the system only works if the user trusts the technology and keeps it charged."
+            },
+            {
+              "ref": "e",
+              "text": "Not everyone sees these gains as progress. Critics argue that digital health tools exclude older adults who lack smartphones or confidence online. They warn that automated reminders cannot replace human judgment in emergencies. Some clinicians fear patients may ignore serious symptoms because an app reported normal readings. These objections highlight gaps between technical promise and everyday reality."
+            },
+            {
+              "ref": "f",
+              "text": "The convenience argument has a visible limitation. Online services assume reliable electricity and broadband. Rural households and low-income users often face outages or data limits. When networks fail, people cannot reach transport schedules or bank balances. Therefore, efficiency gains depend on infrastructure that is not equally distributed."
+            },
+            {
+              "ref": "g",
+              "text": "Comparing both positions reveals a trade-off. Optimists emphasize speed, access and personal control. Sceptics emphasize exclusion, dependence and loss of direct contact. The first group assumes users can adapt to new tools. The second group asks whether society should adapt so thoroughly to devices designed by a few companies."
+            },
+            {
+              "ref": "h",
+              "text": "The evidence supports a qualified acceptance of everyday technology. Digital services clearly save time and improve some health outcomes. However, those benefits require fair access, working networks and critical judgment from users. Policy should not simply promote more connection. It should ensure that connection remains a choice rather than an obligation."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 421,
+        "target_words": 675,
+        "target_change": 254,
+        "minimum_change": 179,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "original_words": 54,
+            "change": 31,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "original_words": 56,
+            "change": 29,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "original_words": 48,
+            "change": 37,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "original_words": 59,
+            "change": 25,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "original_words": 57,
+            "change": 27,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "original_words": 47,
+            "change": 37,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "original_words": 49,
+            "change": 35,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "original_words": 51,
+            "change": 33,
+            "target_words": 84
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "421",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261228-195016+0330-length_repair-operation-started.json"
+}

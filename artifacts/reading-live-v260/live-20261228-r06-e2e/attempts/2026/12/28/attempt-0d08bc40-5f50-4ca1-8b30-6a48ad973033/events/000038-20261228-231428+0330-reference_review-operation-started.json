@@ -1,0 +1,718 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T19:44:28.187751Z",
+  "timestamp_local": "2026-12-28T23:14:28.187751+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:14:28 +0330",
+  "filename": "20261228-231428+0330",
+  "stage": "reference_review",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "25ebc233-00c5-4783-bdda-073ad9ceb32d",
+    "operation": "generate",
+    "request": {
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "work and social change",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-4",
+                "q-a-5"
+              ]
+            },
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 16,
+          "text": "Factories close."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 17,
+          "end": 31,
+          "text": "Offices empty."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 32,
+          "end": 115,
+          "text": "A manager posts the news at noon, and within an hour the parking lot is half empty."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 116,
+          "end": 159,
+          "text": "Ana reads the message and calls her mother."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 160,
+          "end": 263,
+          "text": "This is the everyday face of economic change, often treated as progress that inevitably lifts everyone."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 264,
+          "end": 273,
+          "text": "I do not."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 274,
+          "end": 390,
+          "text": "Work is more than income: it gives a person a role, a routine, and a reason to be somewhere at eight in the morning."
+        },
+        {
+          "id": "a8",
+          "paragraph": "a",
+          "start": 391,
+          "end": 452,
+          "text": "Take away the job, and something less visible disappears too."
+        },
+        {
+          "id": "a9",
+          "paragraph": "a",
+          "start": 453,
+          "end": 488,
+          "text": "That view drives the argument here."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 56,
+          "text": "For a century, steady jobs gave millions a firm footing."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 57,
+          "end": 156,
+          "text": "A single factory could support a whole town: the school, the church, the diner, the hardware store."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 157,
+          "end": 202,
+          "text": "Then automation and trade shifted the ground."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 203,
+          "end": 289,
+          "text": "Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 290,
+          "end": 373,
+          "text": "Some costs fell on workers and towns, which lost wages, population, and confidence."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 374,
+          "end": 427,
+          "text": "Both stories are true, and neither cancels the other."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 428,
+          "end": 508,
+          "text": "A fair argument must hold them together rather than choose the comfortable half."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 48,
+          "text": "My first reason is simple but easily overlooked."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 49,
+          "end": 89,
+          "text": "Work builds skill, pride, and belonging."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 90,
+          "end": 209,
+          "text": "A job teaches a person how to be useful, and usefulness is confirmed by other people who depend on the work being done."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 210,
+          "end": 298,
+          "text": "It also places that person among others, in a shared schedule and a shared set of names."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 299,
+          "end": 343,
+          "text": "When the job goes, those goods often go too."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 344,
+          "end": 407,
+          "text": "They do not appear in paychecks, and no statistic records them."
+        },
+        {
+          "id": "c7",
+          "paragraph": "c",
+          "start": 408,
+          "end": 495,
+          "text": "Yet they shape a life, and this loss is real even when the bank balance looks the same."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 25,
+          "text": "Consider a concrete case."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 26,
+          "end": 67,
+          "text": "A plant closes in a town built around it."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 68,
+          "end": 94,
+          "text": "The factory job paid well."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 95,
+          "end": 204,
+          "text": "It also organized the week, from the Monday shift to the Friday whistle, and gave neighbors a shared purpose."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 205,
+          "end": 235,
+          "text": "Some workers retrain and move."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 236,
+          "end": 309,
+          "text": "Others stay and search, driving an hour for interviews that lead nowhere."
+        },
+        {
+          "id": "d7",
+          "paragraph": "d",
+          "start": 310,
+          "end": 328,
+          "text": "The skills remain."
+        },
+        {
+          "id": "d8",
+          "paragraph": "d",
+          "start": 329,
+          "end": 377,
+          "text": "They simply have no setting in which to be used."
+        },
+        {
+          "id": "d9",
+          "paragraph": "d",
+          "start": 378,
+          "end": 447,
+          "text": "A call center opens with lower pay and watched, timed, scripted work."
+        },
+        {
+          "id": "d10",
+          "paragraph": "d",
+          "start": 448,
+          "end": 469,
+          "text": "That is not the same."
+        },
+        {
+          "id": "d11",
+          "paragraph": "d",
+          "start": 470,
+          "end": 541,
+          "text": "Ana learns this when her mother says, “Your father was somebody there.”"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 44,
+          "text": "An alternative view deserves a fair hearing."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 45,
+          "end": 116,
+          "text": "Economists say change creates new roles, and historically it often has."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 117,
+          "end": 191,
+          "text": "They point to cheaper goods for everyone, which help the poor most of all."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 192,
+          "end": 286,
+          "text": "They also note that workers can retrain, and many do, finding better-paid work in new sectors."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 287,
+          "end": 387,
+          "text": "This view has force: it explains why many gain and why blocking change can protect the wrong things."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 388,
+          "end": 506,
+          "text": "It does not explain why some places lose twice—first the work, then the young, who leave for cities and do not return."
+        },
+        {
+          "id": "e7",
+          "paragraph": "e",
+          "start": 507,
+          "end": 557,
+          "text": "The claim is true in part but misses local weight."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 32,
+          "text": "Yet I must qualify my own claim."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 33,
+          "end": 107,
+          "text": "Not every loss deserves a rescue, and nostalgia is a poor guide to policy."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 108,
+          "end": 220,
+          "text": "Sometimes a job is bad—dangerous, dull, or demeaning—and its disappearance may be a release rather than a wound."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 221,
+          "end": 252,
+          "text": "In that case, closing may help."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 253,
+          "end": 390,
+          "text": "The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 391,
+          "end": 437,
+          "text": "The argument must ask that question carefully."
+        },
+        {
+          "id": "f7",
+          "paragraph": "f",
+          "start": 438,
+          "end": 531,
+          "text": "Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 36,
+          "text": "The two views differ in implication."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 37,
+          "end": 162,
+          "text": "If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 163,
+          "end": 226,
+          "text": "If work is also identity, then a town can lose more than wages."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 227,
+          "end": 347,
+          "text": "It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 348,
+          "end": 401,
+          "text": "The economist counts the first and calls it complete."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 402,
+          "end": 463,
+          "text": "The worker lives the second and is told it cannot be counted."
+        },
+        {
+          "id": "g7",
+          "paragraph": "g",
+          "start": 464,
+          "end": 495,
+          "text": "A good reading must count both."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 37,
+          "text": "My conclusion is therefore qualified."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 38,
+          "end": 111,
+          "text": "I do not oppose change, nor pretend that old jobs can be frozen in place."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 112,
+          "end": 185,
+          "text": "I oppose cost-blind change that records the gains and forgets the losses."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 186,
+          "end": 273,
+          "text": "Policy should protect income and dignity together, not one at the expense of the other."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 274,
+          "end": 351,
+          "text": "It should help people move, but also help places last through the transition."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 352,
+          "end": 426,
+          "text": "It should treat work as a material fact and a social one at the same time."
+        },
+        {
+          "id": "h7",
+          "paragraph": "h",
+          "start": 427,
+          "end": 445,
+          "text": "Change is welcome."
+        },
+        {
+          "id": "h8",
+          "paragraph": "h",
+          "start": 446,
+          "end": 507,
+          "text": "Its costs must be named, and named before the damage is done."
+        }
+      ],
+      "reference_candidates": [
+        {
+          "id": "rc-q-a-9-1",
+          "slot": "q-a-9",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "c",
+            "text": "It",
+            "sentence_id": "c4",
+            "start": 210,
+            "end": 212
+          },
+          "difficulty": "A2",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "options": [
+            {
+              "option_id": "A",
+              "text": "A job"
+            },
+            {
+              "option_id": "B",
+              "text": "skill"
+            },
+            {
+              "option_id": "C",
+              "text": "the work"
+            },
+            {
+              "option_id": "D",
+              "text": "usefulness"
+            }
+          ],
+          "passage": {
+            "title": "Work, Worth, and the Claims of Change",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Factories close. Offices empty. A manager posts the news at noon, and within an hour the parking lot is half empty. Ana reads the message and calls her mother. This is the everyday face of economic change, often treated as progress that inevitably lifts everyone. I do not. Work is more than income: it gives a person a role, a routine, and a reason to be somewhere at eight in the morning. Take away the job, and something less visible disappears too. That view drives the argument here."
+              },
+              {
+                "ref": "b",
+                "text": "For a century, steady jobs gave millions a firm footing. A single factory could support a whole town: the school, the church, the diner, the hardware store. Then automation and trade shifted the ground. Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns. Some costs fell on workers and towns, which lost wages, population, and confidence. Both stories are true, and neither cancels the other. A fair argument must hold them together rather than choose the comfortable half."
+              },
+              {
+                "ref": "c",
+                "text": "My first reason is simple but easily overlooked. Work builds skill, pride, and belonging. A job teaches a person how to be useful, and usefulness is confirmed by other people who depend on the work being done. <u>It</u> also places that person among others, in a shared schedule and a shared set of names. When the job goes, those goods often go too. They do not appear in paychecks, and no statistic records them. Yet they shape a life, and this loss is real even when the bank balance looks the same."
+              },
+              {
+                "ref": "d",
+                "text": "Consider a concrete case. A plant closes in a town built around it. The factory job paid well. It also organized the week, from the Monday shift to the Friday whistle, and gave neighbors a shared purpose. Some workers retrain and move. Others stay and search, driving an hour for interviews that lead nowhere. The skills remain. They simply have no setting in which to be used. A call center opens with lower pay and watched, timed, scripted work. That is not the same. Ana learns this when her mother says, “Your father was somebody there.”"
+              },
+              {
+                "ref": "e",
+                "text": "An alternative view deserves a fair hearing. Economists say change creates new roles, and historically it often has. They point to cheaper goods for everyone, which help the poor most of all. They also note that workers can retrain, and many do, finding better-paid work in new sectors. This view has force: it explains why many gain and why blocking change can protect the wrong things. It does not explain why some places lose twice—first the work, then the young, who leave for cities and do not return. The claim is true in part but misses local weight."
+              },
+              {
+                "ref": "f",
+                "text": "Yet I must qualify my own claim. Not every loss deserves a rescue, and nostalgia is a poor guide to policy. Sometimes a job is bad—dangerous, dull, or demeaning—and its disappearance may be a release rather than a wound. In that case, closing may help. The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting. The argument must ask that question carefully. Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+              },
+              {
+                "ref": "g",
+                "text": "The two views differ in implication. If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional. If work is also identity, then a town can lose more than wages. It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial. The economist counts the first and calls it complete. The worker lives the second and is told it cannot be counted. A good reading must count both."
+              },
+              {
+                "ref": "h",
+                "text": "My conclusion is therefore qualified. I do not oppose change, nor pretend that old jobs can be frozen in place. I oppose cost-blind change that records the gains and forgets the losses. Policy should protect income and dignity together, not one at the expense of the other. It should help people move, but also help places last through the transition. It should treat work as a material fact and a social one at the same time. Change is welcome. Its costs must be named, and named before the damage is done."
+              }
+            ]
+          }
+        },
+        {
+          "id": "rc-q-a-9-2",
+          "slot": "q-a-9",
+          "reference_type": "nominal",
+          "target": {
+            "paragraph": "d",
+            "text": "The skills",
+            "sentence_id": "d7",
+            "start": 310,
+            "end": 320
+          },
+          "difficulty": "A2",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "options": [
+            {
+              "option_id": "A",
+              "text": "a call center"
+            },
+            {
+              "option_id": "B",
+              "text": "some workers"
+            },
+            {
+              "option_id": "C",
+              "text": "the factory job"
+            },
+            {
+              "option_id": "D",
+              "text": "Work builds skill"
+            }
+          ],
+          "passage": {
+            "title": "Work, Worth, and the Claims of Change",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Factories close. Offices empty. A manager posts the news at noon, and within an hour the parking lot is half empty. Ana reads the message and calls her mother. This is the everyday face of economic change, often treated as progress that inevitably lifts everyone. I do not. Work is more than income: it gives a person a role, a routine, and a reason to be somewhere at eight in the morning. Take away the job, and something less visible disappears too. That view drives the argument here."
+              },
+              {
+                "ref": "b",
+                "text": "For a century, steady jobs gave millions a firm footing. A single factory could support a whole town: the school, the church, the diner, the hardware store. Then automation and trade shifted the ground. Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns. Some costs fell on workers and towns, which lost wages, population, and confidence. Both stories are true, and neither cancels the other. A fair argument must hold them together rather than choose the comfortable half."
+              },
+              {
+                "ref": "c",
+                "text": "My first reason is simple but easily overlooked. Work builds skill, pride, and belonging. A job teaches a person how to be useful, and usefulness is confirmed by other people who depend on the work being done. It also places that person among others, in a shared schedule and a shared set of names. When the job goes, those goods often go too. They do not appear in paychecks, and no statistic records them. Yet they shape a life, and this loss is real even when the bank balance looks the same."
+              },
+              {
+                "ref": "d",
+                "text": "Consider a concrete case. A plant closes in a town built around it. The factory job paid well. It also organized the week, from the Monday shift to the Friday whistle, and gave neighbors a shared purpose. Some workers retrain and move. Others stay and search, driving an hour for interviews that lead nowhere. <u>The skills</u> remain. They simply have no setting in which to be used. A call center opens with lower pay and watched, timed, scripted work. That is not the same. Ana learns this when her mother says, “Your father was somebody there.”"
+              },
+              {
+                "ref": "e",
+                "text": "An alternative view deserves a fair hearing. Economists say change creates new roles, and historically it often has. They point to cheaper goods for everyone, which help the poor most of all. They also note that workers can retrain, and many do, finding better-paid work in new sectors. This view has force: it explains why many gain and why blocking change can protect the wrong things. It does not explain why some places lose twice—first the work, then the young, who leave for cities and do not return. The claim is true in part but misses local weight."
+              },
+              {
+                "ref": "f",
+                "text": "Yet I must qualify my own claim. Not every loss deserves a rescue, and nostalgia is a poor guide to policy. Sometimes a job is bad—dangerous, dull, or demeaning—and its disappearance may be a release rather than a wound. In that case, closing may help. The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting. The argument must ask that question carefully. Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+              },
+              {
+                "ref": "g",
+                "text": "The two views differ in implication. If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional. If work is also identity, then a town can lose more than wages. It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial. The economist counts the first and calls it complete. The worker lives the second and is told it cannot be counted. A good reading must count both."
+              },
+              {
+                "ref": "h",
+                "text": "My conclusion is therefore qualified. I do not oppose change, nor pretend that old jobs can be frozen in place. I oppose cost-blind change that records the gains and forgets the losses. Policy should protect income and dignity together, not one at the expense of the other. It should help people move, but also help places last through the transition. It should treat work as a material fact and a social one at the same time. Change is welcome. Its costs must be named, and named before the damage is done."
+              }
+            ]
+          }
+        }
+      ],
+      "segment": "reference_review",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000038-20261228-231428+0330-reference_review-operation-started.json"
+}

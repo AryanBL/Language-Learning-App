@@ -1,0 +1,16 @@
+{
+  "sequence": 51,
+  "timestamp_utc": "2026-12-27T20:48:23.685816Z",
+  "timestamp_local": "2026-12-28T00:18:23.685816+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:18:23 +0330",
+  "filename": "20261228-001823+0330",
+  "stage": "refine",
+  "event": "wire-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": "{\"questions\": {\"q-a-6\": {\"slot\": \"q-a-6\", \"prompt\": \"Which word refers back to “a project update” in paragraph d?\", \"justification\": \"Paragraph d introduces “a project update” as a concrete object and uses “it” once in that paragraph to refer to that update.\", \"family\": \"REFERENCE_IDENTIFICATION\", \"options\": [{\"ref\": \"a\", \"text\": \"they\"}, {\"ref\": \"b\", \"text\": \"it\"}, {\"ref\": \"c\", \"text\": \"we\"}, {\"ref\": \"d\", \"text\": \"you\"}], \"answer\": \"b\", \"expression\": {\"paragraph\": \"d\", \"text\": \"it\"}, \"referent\": {\"paragraph\": \"d\", \"text\": \"a project update\"}, \"additional_anchors\": [{\"paragraph\": \"d\", \"text\": \"The sender intended to accelerate progress; the recipients experienced it as an invasion of personal time and responded with perfunctory remarks.\"}]}}}",
+  "artifact": "events/000051-20261228-001823+0330-refine-wire-response.json"
+}

@@ -1,0 +1,16 @@
+{
+  "sequence": 36,
+  "timestamp_utc": "2026-12-27T20:46:43.139619Z",
+  "timestamp_local": "2026-12-28T00:16:43.139619+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:16:43 +0330",
+  "filename": "20261228-001643+0330",
+  "stage": "refine",
+  "event": "wire-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": "{\"questions\": {\"q-a-8\": {\"slot\": \"q-a-8\", \"prompt\": \"Who announced the early closure?\", \"justification\": \"Paragraph a states that Mayor Elena Ruiz announced the early closure two weeks earlier.\", \"family\": \"SHORT_ANSWER\", \"answer\": [\"Mayor Elena Ruiz\"], \"normalization\": {\"ignore_case\": true, \"surrounding_punctuation\": \"\"}, \"evidence\": {\"kind\": \"text\", \"anchors\": [{\"paragraph\": \"a\", \"text\": \"Mayor Elena Ruiz announced the early closure two weeks earlier.\"}], \"sentence_ids\": [\"a3\"]}}}}",
+  "artifact": "events/000036-20261228-001643+0330-refine-wire-response.json"
+}

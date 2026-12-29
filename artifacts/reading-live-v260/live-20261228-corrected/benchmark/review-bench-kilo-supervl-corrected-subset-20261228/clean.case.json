@@ -1,0 +1,431 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 33458,
+    "usage": {
+      "prompt_tokens": 5148,
+      "input_tokens": 5148,
+      "completion_tokens": 1363,
+      "output_tokens": 1363,
+      "total_tokens": 6511,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 5148,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 6511
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": true,
+    "decision": "correct_acceptance",
+    "error_source": null,
+    "evidence": {
+      "true_positive": 2,
+      "false_positive": 10,
+      "false_negative": 11
+    },
+    "evidence_precision": {
+      "value": 0.16666666666666666,
+      "numerator": 2,
+      "denominator": 12
+    },
+    "evidence_recall": {
+      "value": 0.15384615384615385,
+      "numerator": 2,
+      "denominator": 13
+    },
+    "answer_accuracy": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "answer_agreement": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "exact_evidence_accuracy": {
+      "value": 0.1,
+      "numerator": 1,
+      "denominator": 10
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "severity_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "finding_target_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "mechanical_actionability": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "accepted": true,
+    "false_rejection": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "false_acceptance": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [],
+    "units": {
+      "q-a-1": {
+        "explanation": "Paragraph a states that the public library is on King Street, directly answering the question with the exact four-word span.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a describes the box as blue, so the exact colour word is the complete missing expression.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c, \"slack\" describes unused staffing capacity on Thursdays, matching \"some available capacity\".",
+        "confidence": "high",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "Paragraph b's second sentence says \"It makes a second trip forty minutes later\", so \"It\" refers to \"The evening bus\" from the first sentence.",
+        "confidence": "high",
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            },
+            {
+              "paragraph": "b",
+              "text": "It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "Paragraph a proposes testing \"a narrower extension at this branch first\" rather than asking every branch to stay open, which matches testing a limited extension before deciding whether to expand.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph c explains that routine processing could be left until the following morning while the overlap moves later, so the practical reason is that some back-office work can wait.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "A trial could move that overlap to a later hour and leave routine processing for the following morning."
+            }
+          ],
+          "sentence_ids": [
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "Paragraph d uses the online housing form to show that some visitors need staff assistance rather than only lockers, matching the ending that some visitors need the help of a staff member.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f introduces the risk that staff moving from afternoon cover to evening cover could make earlier visitors wait longer, so the trial proposal is qualified by considering earlier visitors might face longer waits.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            }
+          ],
+          "sentence_ids": [
+            "f2"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph e says a busy first evening \"would prove equally little\", so the author regards it as too little evidence to judge the extension.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "A quiet reading room on one Thursday proves very little, and attracting a crowd on its first evening would prove equally little."
+            }
+          ],
+          "sentence_ids": [
+            "e2"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph f says the trial should test visits and delays locally, while paragraph g adds that transport must be examined before another branch copies the schedule; together they support testing locally first and considering transport before transferring.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The trial is a way to test this trade off in a branch where we can observe both sides."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f5",
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "usage": {
+    "prompt_tokens": 5148,
+    "input_tokens": 5148,
+    "completion_tokens": 1363,
+    "output_tokens": 1363,
+    "total_tokens": 6511,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 5148,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost": 0,
+    "reported_total_tokens": 6511
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "kilo",
+    "adapter": "kilo",
+    "transport": "chat_completions",
+    "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning": {
+        "effort": "none"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 2453,
+    "http_status": 200,
+    "upstream_provider": "Nvidia",
+    "usage": {
+      "prompt_tokens": 5148,
+      "input_tokens": 5148,
+      "completion_tokens": 1363,
+      "output_tokens": 1363,
+      "total_tokens": 6511,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 5148,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 6511
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 33294,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "reasoning_control": "disable_requested",
+        "request_latency_ms": 2453,
+        "http_status": 200,
+        "upstream_provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 5148,
+          "input_tokens": 5148,
+          "completion_tokens": 1363,
+          "output_tokens": 1363,
+          "total_tokens": 6511,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 5148,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost": 0,
+          "reported_total_tokens": 6511
+        },
+        "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 33294,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

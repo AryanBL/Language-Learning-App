@@ -1,0 +1,40 @@
+{
+  "sequence": 52,
+  "timestamp_utc": "2026-12-28T16:26:03.866438Z",
+  "timestamp_local": "2026-12-28T19:56:03.866438+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:03 +0330",
+  "filename": "20261228-195603+0330",
+  "stage": "approval",
+  "event": "gates-passed",
+  "status": "passed",
+  "code": null,
+  "section": null,
+  "data": {
+    "module_id": "0a906245-ecb2-407f-a705-12f045cd0675",
+    "stages": {
+      "refine_draft": "passed",
+      "reference_resolution": "passed",
+      "assembly": "passed",
+      "canonical_schema": "passed",
+      "educational_validation": "passed",
+      "refinement": "validated",
+      "review_draft": "passed",
+      "review_assembly": "passed",
+      "review": "passed",
+      "duplicate_check": "passed",
+      "bank_acceptance": "passed"
+    },
+    "duplicates": {
+      "module_hash": "5427db81eece75b7f2c3408f15c61e9228fca246ddd03f186246c34d8e80d56f",
+      "passage_hashes": [
+        "d526485b07e2c57409c2be9c3ce5ce17220b48fae3d788e5073745b1c9bbcd1c"
+      ],
+      "clusters": [],
+      "semantic_status": "unavailable",
+      "compared_modules": 0
+    }
+  },
+  "artifact": "events/000052-20261228-195603+0330-approval-gates-passed.json"
+}

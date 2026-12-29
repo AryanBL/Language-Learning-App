@@ -1,0 +1,524 @@
+{
+  "sequence": 20,
+  "timestamp_utc": "2026-12-28T09:43:02.693582Z",
+  "timestamp_local": "2026-12-28T13:13:02.693582+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:13:02 +0330",
+  "filename": "20261228-131302+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "e267a919-d587-4378-9f36-31836880d728",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "e267a919-d587-4378-9f36-31836880d728",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "work and social change",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-g"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-g"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-5",
+                "q-a-6"
+              ]
+            },
+            {
+              "ref": "g-g",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-9",
+                "q-a-10"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Hidden Costs of Remote Work",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Office life changed forever in March 2020. My own kitchen table became a workplace almost overnight, and I have watched colleagues struggle to separate their professional duties from domestic routines ever since. Working from home offers evident convenience: no commute, flexible hours, and greater control over one's immediate surroundings. Yet I contend that the widespread adoption of remote employment carries hidden social costs that policymakers and business leaders continue to underestimate. The transformation deserves closer scrutiny not because home-based work is inherently harmful, but because its rapid expansion has outpaced our understanding of its collective consequences."
+            },
+            {
+              "ref": "b",
+              "text": "Employers praise remote arrangements for lowering overhead expenses and widening recruitment beyond geographic limits. Employees often celebrate the elimination of long journeys and the possibility of managing family responsibilities alongside professional tasks. These benefits are real, but they obscure a tension between individual convenience and organisational cohesion. When staff members rarely share physical space, spontaneous conversation diminishes, mentorship becomes scheduled rather than organic, and the informal knowledge that moves through corridors and cafeterias risks disappearing. Management may gain efficiency while culture quietly erodes."
+            },
+            {
+              "ref": "c",
+              "text": "The first reason for concern concerns professional development among newer workers. Junior staff typically learn workplace norms by observing more experienced colleagues: how to phrase a disagreement, when to escalate a problem, and how to interpret unspoken signals in a meeting. Remote settings strip away many of these observational opportunities, replacing them with formal video calls that emphasise task completion over socialisation. Consequently, early-career employees may acquire technical competence without absorbing the subtle conventions that enable collaboration."
+            },
+            {
+              "ref": "d",
+              "text": "A software firm in Bristol recently reduced its office footprint by half and reported higher short-term productivity among its engineers. Within eighteen months, however, the same firm discovered that promotion rates for entry-level staff had fallen noticeably compared with pre-remote years. Managers explained that they felt less confident assessing the interpersonal readiness of workers they had never observed in unguarded office moments. The example shows that efficiency gains in one period can mask developmental deficits that surface later."
+            },
+            {
+              "ref": "e",
+              "text": "Proponents of remote work offer a compelling counterview. They argue that digital tools now permit meaningful connection across distances, and that employees who avoid commutes gain time for study, caregiving, or community involvement. Some studies suggest that knowledge workers report higher job satisfaction when granted location flexibility. From this standpoint, the office appears less as an irreplaceable social hub and more as an outdated institution whose rigid schedules impose unnecessary hardship on diverse workforces."
+            },
+            {
+              "ref": "f",
+              "text": "Still, the alternative view rests on a measurable limitation: most existing research surveys current employees rather than tracking those who leave or stagnate because of invisible exclusion. Workers who feel disconnected may simply resign before their difficulties appear in satisfaction data, creating a survivorship bias that flattens the apparent risks. Moreover, not every role can be performed remotely; warehouse operatives, healthcare assistants, and retail staff continue to report to physical sites, meaning remote work may deepen divisions between mobile professionals and place-bound workers."
+            },
+            {
+              "ref": "g",
+              "text": "The two perspectives therefore imply different remedies. If remote work primarily threatens junior development, organisations might invest in structured mentorship, periodic in-person gatherings, and deliberate training in virtual etiquette. If it primarily expands autonomy and well-being, the priority should instead be protecting flexible arrangements from managerial backlash. Choosing between these responses requires distinguishing temporary novelty from durable structural change, a distinction that public debate has so far blurred."
+            },
+            {
+              "ref": "h",
+              "text": "My conclusion is that remote employment should neither be romanticised nor rejected outright. Its social effects are unevenly distributed across age groups, occupations, and household circumstances, and its full impact will become visible only over longer timescales than most quarterly reviews allow. Employers and policymakers ought to monitor promotion patterns, retention rates, and cross-generational interaction with the same attention they currently give to output metrics. Only then can the convenience of working from home be balanced against the less visible work of sustaining a shared professional life."
+            }
+          ]
+        }
+      ],
+      "passage_version": "98ec30b6601acabc3dce28b00ad327b83ecb969bed4b0e1d34db55121fb235e1",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 42,
+          "text": "Office life changed forever in March 2020."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 43,
+          "end": 212,
+          "text": "My own kitchen table became a workplace almost overnight, and I have watched colleagues struggle to separate their professional duties from domestic routines ever since."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 213,
+          "end": 341,
+          "text": "Working from home offers evident convenience: no commute, flexible hours, and greater control over one's immediate surroundings."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 342,
+          "end": 499,
+          "text": "Yet I contend that the widespread adoption of remote employment carries hidden social costs that policymakers and business leaders continue to underestimate."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 500,
+          "end": 689,
+          "text": "The transformation deserves closer scrutiny not because home-based work is inherently harmful, but because its rapid expansion has outpaced our understanding of its collective consequences."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 118,
+          "text": "Employers praise remote arrangements for lowering overhead expenses and widening recruitment beyond geographic limits."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 119,
+          "end": 263,
+          "text": "Employees often celebrate the elimination of long journeys and the possibility of managing family responsibilities alongside professional tasks."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 264,
+          "end": 375,
+          "text": "These benefits are real, but they obscure a tension between individual convenience and organisational cohesion."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 376,
+          "end": 601,
+          "text": "When staff members rarely share physical space, spontaneous conversation diminishes, mentorship becomes scheduled rather than organic, and the informal knowledge that moves through corridors and cafeterias risks disappearing."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 602,
+          "end": 662,
+          "text": "Management may gain efficiency while culture quietly erodes."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 83,
+          "text": "The first reason for concern concerns professional development among newer workers."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 84,
+          "end": 280,
+          "text": "Junior staff typically learn workplace norms by observing more experienced colleagues: how to phrase a disagreement, when to escalate a problem, and how to interpret unspoken signals in a meeting."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 281,
+          "end": 440,
+          "text": "Remote settings strip away many of these observational opportunities, replacing them with formal video calls that emphasise task completion over socialisation."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 441,
+          "end": 578,
+          "text": "Consequently, early-career employees may acquire technical competence without absorbing the subtle conventions that enable collaboration."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 137,
+          "text": "A software firm in Bristol recently reduced its office footprint by half and reported higher short-term productivity among its engineers."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 138,
+          "end": 292,
+          "text": "Within eighteen months, however, the same firm discovered that promotion rates for entry-level staff had fallen noticeably compared with pre-remote years."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 293,
+          "end": 443,
+          "text": "Managers explained that they felt less confident assessing the interpersonal readiness of workers they had never observed in unguarded office moments."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 444,
+          "end": 549,
+          "text": "The example shows that efficiency gains in one period can mask developmental deficits that surface later."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 57,
+          "text": "Proponents of remote work offer a compelling counterview."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 58,
+          "end": 235,
+          "text": "They argue that digital tools now permit meaningful connection across distances, and that employees who avoid commutes gain time for study, caregiving, or community involvement."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 236,
+          "end": 345,
+          "text": "Some studies suggest that knowledge workers report higher job satisfaction when granted location flexibility."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 346,
+          "end": 531,
+          "text": "From this standpoint, the office appears less as an irreplaceable social hub and more as an outdated institution whose rigid schedules impose unnecessary hardship on diverse workforces."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 191,
+          "text": "Still, the alternative view rests on a measurable limitation: most existing research surveys current employees rather than tracking those who leave or stagnate because of invisible exclusion."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 192,
+          "end": 357,
+          "text": "Workers who feel disconnected may simply resign before their difficulties appear in satisfaction data, creating a survivorship bias that flattens the apparent risks."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 358,
+          "end": 604,
+          "text": "Moreover, not every role can be performed remotely; warehouse operatives, healthcare assistants, and retail staff continue to report to physical sites, meaning remote work may deepen divisions between mobile professionals and place-bound workers."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 56,
+          "text": "The two perspectives therefore imply different remedies."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 57,
+          "end": 241,
+          "text": "If remote work primarily threatens junior development, organisations might invest in structured mentorship, periodic in-person gatherings, and deliberate training in virtual etiquette."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 242,
+          "end": 380,
+          "text": "If it primarily expands autonomy and well-being, the priority should instead be protecting flexible arrangements from managerial backlash."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 381,
+          "end": 540,
+          "text": "Choosing between these responses requires distinguishing temporary novelty from durable structural change, a distinction that public debate has so far blurred."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 93,
+          "text": "My conclusion is that remote employment should neither be romanticised nor rejected outright."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 94,
+          "end": 301,
+          "text": "Its social effects are unevenly distributed across age groups, occupations, and household circumstances, and its full impact will become visible only over longer timescales than most quarterly reviews allow."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 302,
+          "end": 480,
+          "text": "Employers and policymakers ought to monitor promotion patterns, retention rates, and cross-generational interaction with the same attention they currently give to output metrics."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 481,
+          "end": 615,
+          "text": "Only then can the convenience of working from home be balanced against the less visible work of sustaining a shared professional life."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-d",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search"
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-d",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-g",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-g",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "family_specific"
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3,
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "slots",
+            10,
+            "slot"
+          ],
+          "observed": "string_pattern_mismatch",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000020-20261228-131302+0330-question_feasibility-operation-started.json"
+}

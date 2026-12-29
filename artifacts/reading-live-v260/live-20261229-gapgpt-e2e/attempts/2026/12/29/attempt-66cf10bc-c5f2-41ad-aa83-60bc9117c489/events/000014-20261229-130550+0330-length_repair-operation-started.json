@@ -1,0 +1,295 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-29T09:35:50.710668Z",
+  "timestamp_local": "2026-12-29T13:05:50.710668+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:05:50 +0330",
+  "filename": "20261229-130550+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "77b1fdce-5ad2-47ae-98c8-10659ae979a3",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "77b1fdce-5ad2-47ae-98c8-10659ae979a3",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "formal_correspondence",
+          "topic": "public services",
+          "purpose": "correspondence",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 2,
+          "B1": 2,
+          "B2": 1,
+          "C1": 1,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "VOCABULARY_IN_CONTEXT": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Slow Route to a Bus Pass",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "My mother applied for a free bus pass on 3 March. She received it on 19 June. In between, the council sent two letters, one asking for proof of address and one confirming that her photograph was acceptable. The process looked simple. It was not."
+            },
+            {
+              "ref": "b",
+              "text": "The scheme itself is straightforward. Residents over a certain age, or with a qualifying disability, may travel free on local buses after 9:30 in the morning. The council administers the scheme on behalf of the regional transport authority, which sets eligibility rules and reimburses operators for lost fare revenue. Applications are processed in a central office, but supporting documents are verified by a local team, and the two units do not share a single database. That separation explains much of the delay."
+            },
+            {
+              "ref": "c",
+              "text": "When an application arrives, a clerk enters the applicant's details into one system and scans the documents into another. A local officer then checks the scan against the original, usually within ten working days. If the scan is unclear, the officer requests a fresh copy. Only after this check does the central office issue the pass. In principle, the sequence takes about three weeks. In practice, each handover adds time, because a file must wait until a batch is ready before it moves."
+            },
+            {
+              "ref": "d",
+              "text": "My mother's case illustrates the pattern. Her first letter, dated 14 March, asked for a utility bill. She sent one the same week. It reached the local team, was scanned, and then sat in a tray for eleven days awaiting a batch. Her second letter, dated 2 May, confirmed her photograph. She waited another six weeks for the pass itself. No single stage was slow. The total was."
+            },
+            {
+              "ref": "e",
+              "text": "A friend of mine applied in a neighbouring district and received her pass in twelve days. Her council uses a single shared database and a digital upload tool. Applicants photograph their documents at home, and a clerk validates them on screen. The difference is not staff effort. It is system design. Where records are shared, handovers disappear. Where they are not, every transfer creates a gap that no individual can close."
+            },
+            {
+              "ref": "f",
+              "text": "None of this means the staff are careless. The local officer I spoke to described a genuine dilemma. Checking originals protects against fraud, and the council is rightly cautious with public money. But the checking rule, applied uniformly, also slows down applicants who pose no risk. A more proportionate approach might sample high-risk cases and fast-track the rest. That would require a policy decision, not just a technical fix, and it would expose the council to criticism if a fraudulent pass slipped through."
+            },
+            {
+              "ref": "g",
+              "text": "There is a further complication. The regional authority reimburses operators only for journeys made after 9:30, so a pass issued in June still costs the authority the same as one issued in March. The delay saves nothing. It merely postpones the benefit. Meanwhile, applicants who cannot easily travel must arrange alternative transport, often at their own expense. The council's caution is defensible in principle, but its cost falls on the people least able to bear it."
+            },
+            {
+              "ref": "h",
+              "text": "Seen from a distance, the bus pass is a small public service. Yet it exposes a larger question about how councils treat administrative friction. A rule designed to protect public money can quietly transfer a burden to residents, and no one is held responsible because each step is defensible. The fix is not dramatic. It is a shared record, a risk-based check, and a willingness to measure the whole journey rather than each stage. Until then, the slow route will remain the only route."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 592,
+        "target_words": 675,
+        "target_change": 83,
+        "minimum_change": 8,
+        "unchanged_words": 84,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "original_words": 45,
+            "change": 40,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "original_words": 82,
+            "change": 3,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "original_words": 83,
+            "change": 2,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "original_words": 68,
+            "change": 16,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "original_words": 71,
+            "change": 13,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "original_words": 83,
+            "change": 1,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "original_words": 76,
+            "change": 8,
+            "target_words": 84
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "592",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261229-130550+0330-length_repair-operation-started.json"
+}

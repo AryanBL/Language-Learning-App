@@ -1,0 +1,1342 @@
+{
+  "format": 2,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-29T07:25:06.149223+00:00",
+  "blueprint": "B2",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+      "C1": "3f8f37752e81c76a2abd64bb76fd4c9d1192ee0272a2614402cbb2441a4e3527"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "d1af732ad7360dc95618c767e39ac886f7573ea3aeff5a463ca2548283337e7f",
+      "versions/2.6.0/refine.md": "ea8a0d72a153c0d214127541d5c40c48867562443c0af49d31787c0e5d598ca4",
+      "blueprints/C1.yaml": "3f8f37752e81c76a2abd64bb76fd4c9d1192ee0272a2614402cbb2441a4e3527"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 2,
+                "B1": 2,
+                "B2": 1,
+                "C1": 1,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "e536179a9ee6eaf43f064cdcc3ce8177ad85762a4786f833cf3d00eef8414e2b",
+          "review": "a397f9198b22d1f7fc6b9e9cbbdac692b6ecf23df5734a21919ffd82d033126a",
+          "refine": "e8572572ba4379deb3d357e99bdfa975afe655331c028263bba8fbf1c41e0b35"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 1,
+                "B1": 1,
+                "B2": 2,
+                "C1": 2,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "a29c56ebf39bed4d50539e816fe6c7584bbd8c42931d53205752fde311ed3a9b",
+          "review": "e4100b72c7e1227164e88a7b01f2022f073122f167aedc45532478549af6c999",
+          "refine": "2a738a4149ccee132f5cdd7b49240f307abedaa6578d7661c1a0e5cfffe78481"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_opportunity_discovery_max_completion_tokens": 10500,
+    "reading_opportunity_review_max_completion_tokens": 10500,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "passage_plans": [
+    {
+      "genre": "feature_article",
+      "topic": "community decisions"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "particle-ai/particle-1:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about community decisions. The reading purpose is information_and_argument. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Use the per-paragraph advisory_words budgets in passage_plan, adapting the objectives to your situation. Before returning, estimate each paragraph's count and sum the prose words. Develop the text further if the total is below the minimum, or tighten it if it exceeds the maximum. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text. Build natural material for the required competency groups and item difficulty ranges in assessment_contract. Use short distinct facts in A or B and develop several genuinely different concepts across the passage. Where synthesis is required, distribute complementary evidence across paragraphs. Make author and attributed viewpoints distinguishable. Do not write questions or keys.\nReturn passages as an object keyed by passage slot."
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"passage_plan\":{\"level\":\"B2\",\"target_words\":675,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}}},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "PassageResponse",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "passages": {
+                  "type": "object",
+                  "properties": {
+                    "passage-a": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "passage-a"
+                          ]
+                        },
+                        "title": {
+                          "maxLength": 6000,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "paragraphs": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ref": {
+                                "type": "string",
+                                "enum": [
+                                  "a",
+                                  "b",
+                                  "c",
+                                  "d",
+                                  "e",
+                                  "f",
+                                  "g",
+                                  "h",
+                                  "i"
+                                ]
+                              },
+                              "text": {
+                                "maxLength": 6000,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ref",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array",
+                          "minItems": 7,
+                          "maxItems": 9
+                        }
+                      },
+                      "required": [
+                        "slot",
+                        "title",
+                        "paragraphs"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "passage-a"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "passages"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "particle-ai/particle-1:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "data: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"{\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  \\\"pass\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ages\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\": {\\n    \\\"passage\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"-a\\\": {\\n      \\\"slot\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\": \\\"passage-a\\\",\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"      \\\"title\\\": \\\"The\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Park\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Bench\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Vote\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\",\\n      \\\"paragraphs\\\":\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" [\\n        {\\n          \\\"ref\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\": \\\"a\\\",\\n          \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"text\\\": \\\"Last\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" spring, the town\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" of Oakfield held\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a vote\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". Residents\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" chose\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" between\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" new park bench\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and a small\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" garden\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". The bench\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" cost $\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"400. The garden cost\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" $800. Both ideas\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" came from a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" neighborhood meeting.\\\"\\n        },\\n       \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" {\\n          \\\"ref\\\": \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"b\\\",\\n          \\\"text\\\":\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"The town\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" council\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" had a small\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" budget for\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" improvements\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". They\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" asked\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" residents\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" to suggest\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" ideas\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". Then\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" they posted\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" ideas\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" online\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". People\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" could comment\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" two\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" weeks. After\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" that\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", the council made\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a short list\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" The bench\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and the\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" garden were on\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" it\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\\n        },\\n        {\\n         \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"ref\\\": \\\"c\\\",\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"          \\\"text\\\": \\\"To\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" decide\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", the council used\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a simple process\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". First, they\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" estimated\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" costs.\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" Then\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" they\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" asked how many people would\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" use each idea. Finally\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", they held\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a public vote. The idea\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with more\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" votes would\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" be\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" built\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". This\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" process seemed\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" fair\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" to\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" many\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" people\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" It\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" gave\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" everyone a chance to speak\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\\n        },\\n        {\\n         \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"ref\\\": \\\"d\\\",\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"          \\\"text\\\": \\\"The\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" bench won\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" easily. Many\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" older\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" residents said they\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" needed a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" place to rest. The garden\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" was pretty\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\", but it\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" needed\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" care\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". The council did\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" not have money\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" gardener. So\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the bench was cheaper\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and easier\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" After\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the vote, volunteers\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" built the bench in\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" one\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" day.\\\"\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"        },\\n        {\\n          \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ref\\\": \\\"e\\\",\\n         \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"text\\\": \\\"Not\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" everyone was\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" happy. A local\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" teacher\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" said the\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" garden would\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" teach\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" children\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" about\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" plants\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". She argued that\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" vote only\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" looked\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" at cost\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" use. It\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" did not consider\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" learning\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". Others\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" disagreed.\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" They said the town\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" already had\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a school\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" garden. They wanted something\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" everyone,\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" not just children\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\\n        },\\n        {\\n         \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"ref\\\": \\\"f\\\",\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"          \\\"text\\\": \\\"The\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" council learned\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" lesson. Simple\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" votes\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" miss important\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" values\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". Next\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" time, they plan\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" to ask for a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" short reason\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" with\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" each vote. They\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" hope\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" this\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" will\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" show what\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" people\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" care about. It\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" may also help\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" council explain\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" its\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" choices better.\\\"\\n        },\\n       \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" {\\n          \\\"ref\\\": \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"g\\\",\\n          \\\"text\\\":\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"This small\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" decision\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" shows\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" bigger problem. Community choices\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" are never\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" just\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" about money\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". They are about what a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" place\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" stands\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" for. A\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" bench says\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\",\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \u201cRest\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" here.\u201d\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" A garden says, \u201cG\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"row here.\u201d Both\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" are good\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" But a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" town can only pick\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" one at a time.\\\"\\n       \",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" },\\n        {\\n          \\\"ref\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\\": \\\"h\\\",\\n          \\\"\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"text\\\": \\\"Oakfield\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\u2019s experience\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" suggests\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" that fair processes\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" need\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" more\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" than votes\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". They need clear\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" reasons\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" and open\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" talk\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". When\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" people understand\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" why\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" choice\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" was made, they\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" may accept it\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\u2014\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"even if they wanted\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" something\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" else. In\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" the end, the bench\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" is not just\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" a seat\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\". It is a reminder\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" of\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" how the town decided\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"        }\\n      ]\\n    }\\n\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"  }\\n}\",\"role\":\"assistant\"},\"finish_reason\":null,\"native_finish_reason\":null}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}\n\ndata: {\"id\":\"01a2c0b0-6eff-737a-a04d-0b951bfb5e56\",\"object\":\"chat.completion.chunk\",\"created\":1798529118,\"model\":\"particle-ai/particle-1:free\",\"provider\":\"Particle AI\",\"service_tier\":\"free\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1970,\"completion_tokens\":615,\"total_tokens\":2585,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}\n\ndata: [DONE]\n\n",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 9830
+      }
+    },
+    {
+      "request": {
+        "model": "particle-ai/particle-1:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied feature_article. The passage has 367 words. Aim for 675 after assembly (600\u2013750 required). Expand by at least 233 words to enter the range, and aim for a net change of 308 words. For each listed ref, write a complete paragraph of about target_words prose words. Count each replacement before returning. All unlisted paragraphs stay in place and their total is included in unchanged_words. Use the prior attempt's measured result if supplied. Follow each paragraph's development objective. Preserve the topic, chronology, viewpoint, facts, attribution and transitions. Maintain the assigned level and required competency coverage. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. For compression, combine redundant explanations and preserve details needed for the reading operations in assessment_contract. Develop existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text."
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Park Bench Vote\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"Last spring, the town of Oakfield held a vote. Residents chose between a new park bench and a small garden. The bench cost $400. The garden cost $800. Both ideas came from a neighborhood meeting.\"},{\"ref\":\"b\",\"text\":\"The town council had a small budget for improvements. They asked residents to suggest ideas. Then they posted the ideas online. People could comment for two weeks. After that, the council made a short list. The bench and the garden were on it.\"},{\"ref\":\"c\",\"text\":\"To decide, the council used a simple process. First, they estimated costs. Then they asked how many people would use each idea. Finally, they held a public vote. The idea with more votes would be built. This process seemed fair to many people. It gave everyone a chance to speak.\"},{\"ref\":\"d\",\"text\":\"The bench won easily. Many older residents said they needed a place to rest. The garden was pretty, but it needed care. The council did not have money for a gardener. So the bench was cheaper and easier. After the vote, volunteers built the bench in one day.\"},{\"ref\":\"e\",\"text\":\"Not everyone was happy. A local teacher said the garden would teach children about plants. She argued that the vote only looked at cost and use. It did not consider learning. Others disagreed. They said the town already had a school garden. They wanted something for everyone, not just children.\"},{\"ref\":\"f\",\"text\":\"The council learned a lesson. Simple votes can miss important values. Next time, they plan to ask for a short reason with each vote. They hope this will show what people care about. It may also help the council explain its choices better.\"},{\"ref\":\"g\",\"text\":\"This small decision shows a bigger problem. Community choices are never just about money. They are about what a place stands for. A bench says, \u201cRest here.\u201d A garden says, \u201cGrow here.\u201d Both are good. But a town can only pick one at a time.\"},{\"ref\":\"h\",\"text\":\"Oakfield\u2019s experience suggests that fair processes need more than votes. They need clear reasons and open talk. When people understand why a choice was made, they may accept it\u2014even if they wanted something else. In the end, the bench is not just a seat. It is a reminder of how the town decided.\"}]}],\"passage_repair\":{\"original_words\":367,\"target_words\":675,\"target_change\":308,\"minimum_change\":233,\"unchanged_words\":0,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"original_words\":35,\"change\":50,\"target_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"original_words\":43,\"change\":42,\"target_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"original_words\":50,\"change\":35,\"target_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"original_words\":48,\"change\":36,\"target_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"original_words\":50,\"change\":34,\"target_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"original_words\":43,\"change\":41,\"target_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"original_words\":45,\"change\":39,\"target_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"original_words\":53,\"change\":31,\"target_words\":84}]},\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_length\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":\"367\",\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013750 prose words; aim for 675\",\"required_correction\":\"600\u2013750 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}]}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "ParagraphRepair",
+            "schema": {
+              "$defs": {
+                "DraftParagraph": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "ref": {
+                      "enum": [
+                        "a",
+                        "b",
+                        "c",
+                        "d",
+                        "e",
+                        "f",
+                        "g",
+                        "h"
+                      ]
+                    },
+                    "text": {
+                      "maxLength": 6000,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "text"
+                  ],
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "properties": {
+                "replacements": {
+                  "items": {
+                    "$ref": "#/$defs/DraftParagraph"
+                  },
+                  "maxItems": 8,
+                  "minItems": 8,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "replacements"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "particle-ai/particle-1:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": "campaign_retry_limit",
+      "status": null,
+      "response": null,
+      "parameter": null,
+      "metadata": {
+        "request_attempted": false,
+        "http_attempts": 0
+      }
+    }
+  ],
+  "candidate_ids": [
+    "d8385376-a550-45dd-8afe-c81614a6df20"
+  ],
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 1,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1
+      },
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 1970,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 2585,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 615,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 2585,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1970,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 615,
+          "observations": 1
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "campaign_retry_limit",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "campaign_retry_limit",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 2,
+      "logical_operations_completed": 2,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 2,
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 1970,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 615,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 2585,
+          "observations": 1
+        },
+        "reported_total_tokens": {
+          "sum": 2585,
+          "observations": 1
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1970,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 615,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        }
+      },
+      "http_attempts_by_stage": {
+        "passage": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "particle-ai/particle-1:free",
+          "actual_model": "particle-ai/particle-1:free",
+          "upstream_provider": "Particle AI",
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 1
+      },
+      "observed_content_responses": 1,
+      "decoded_json_responses": 1,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "campaign_retry_limit"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "d8385376-a550-45dd-8afe-c81614a6df20",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "particle-ai/particle-1:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1970,
+              "total_tokens": 2585,
+              "cost_currency": "USD",
+              "output_tokens": 615,
+              "prompt_tokens": 1970,
+              "reasoning_tokens": 0,
+              "completion_tokens": 615,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2585,
+              "uncached_input_tokens": 1970,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 615
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013750 prose words; aim for 675",
+                "observed": "367",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013750 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 5719,
+            "latency_ms": 15166,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "strict_json_schema",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "e536179a9ee6eaf43f064cdcc3ce8177ad85762a4786f833cf3d00eef8414e2b",
+            "temperature": null,
+            "actual_model": "particle-ai/particle-1:free",
+            "failure_code": "passage_length",
+            "packet_chars": 5719,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 367,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              35,
+              43,
+              50,
+              48,
+              50,
+              43,
+              45,
+              53
+            ],
+            "requested_model": "particle-ai/particle-1:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Particle AI",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1970,
+                  "total_tokens": 2585,
+                  "cost_currency": "USD",
+                  "output_tokens": 615,
+                  "prompt_tokens": 1970,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 615,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2585,
+                  "uncached_input_tokens": 1970,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 615
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "strict_json_schema",
+                "temperature": null,
+                "actual_model": "particle-ai/particle-1:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "particle-ai/particle-1:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Particle AI",
+                "request_latency_ms": 9830,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 15044,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 9830,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 15044,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "campaign_retry_limit",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "campaign_retry_limit",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "campaign_retry_limit",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "execution",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 6816,
+            "latency_ms": 96,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "strict_json_schema",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "e536179a9ee6eaf43f064cdcc3ce8177ad85762a4786f833cf3d00eef8414e2b",
+            "temperature": null,
+            "failure_code": "campaign_retry_limit",
+            "packet_chars": 6816,
+            "failure_stage": "provider_transport",
+            "http_attempts": 0,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "campaign_retry_limit",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 50,
+                  "objective": "Introduce the subject through a specific situation",
+                  "target_words": 85,
+                  "original_words": 35
+                },
+                {
+                  "ref": "b",
+                  "change": 42,
+                  "objective": "Explain the relevant background",
+                  "target_words": 85,
+                  "original_words": 43
+                },
+                {
+                  "ref": "c",
+                  "change": 35,
+                  "objective": "Explain how the central process works",
+                  "target_words": 85,
+                  "original_words": 50
+                },
+                {
+                  "ref": "d",
+                  "change": 36,
+                  "objective": "Make that explanation concrete with an example",
+                  "target_words": 84,
+                  "original_words": 48
+                },
+                {
+                  "ref": "e",
+                  "change": 34,
+                  "objective": "Compare another case or perspective",
+                  "target_words": 84,
+                  "original_words": 50
+                },
+                {
+                  "ref": "f",
+                  "change": 41,
+                  "objective": "Explain a constraint, exception or complication",
+                  "target_words": 84,
+                  "original_words": 43
+                },
+                {
+                  "ref": "g",
+                  "change": 39,
+                  "objective": "Connect earlier details to an implication",
+                  "target_words": 84,
+                  "original_words": 45
+                },
+                {
+                  "ref": "h",
+                  "change": 31,
+                  "objective": "Explain the wider significance using the details already developed",
+                  "target_words": 84,
+                  "original_words": 53
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 0,
+              "target_change": 308,
+              "minimum_change": 233,
+              "original_words": 367,
+              "unchanged_words": 0,
+              "logical_operations": 1
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "particle-ai/particle-1:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": false,
+            "competency_version": "1.0.0",
+            "inference_attempts": [],
+            "schema_error_paths": [],
+            "time_to_complete_ms": 70,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "provider_transport": "failed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-29T07:40:07.497298+00:00",
+          "recovery_attempts": 3
+        },
+        "defects": [
+          {
+            "code": "campaign_retry_limit",
+            "path": [
+              "module"
+            ],
+            "stage": "provider_transport",
+            "entity": "module",
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "campaign_retry_limit",
+            "severity": null,
+            "recoverability": "retry_operation",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261229T105507+0330-4ed76b1d936a4548a1406c17fc22e641",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 2,
+          "input_tokens": {
+            "sum": 1970,
+            "observations": 1
+          },
+          "total_tokens": {
+            "sum": 2585,
+            "observations": 1
+          },
+          "output_tokens": {
+            "sum": 615,
+            "observations": 1
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "requests_attempted": 1,
+          "responses_received": 1,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 2585,
+            "observations": 1
+          },
+          "uncached_input_tokens": {
+            "sum": 1970,
+            "observations": 1
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 1
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 615,
+            "observations": 1
+          }
+        },
+        "attempt_log_id": "778cf66c-7264-4fea-8e8d-406c4886c4d5",
+        "last_rejection": "campaign_retry_limit",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "particle-ai/particle-1:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1970,
+              "total_tokens": 2585,
+              "cost_currency": "USD",
+              "output_tokens": 615,
+              "prompt_tokens": 1970,
+              "reasoning_tokens": 0,
+              "completion_tokens": 615,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2585,
+              "uncached_input_tokens": 1970,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 615
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 15166
+          },
+          {
+            "code": "campaign_retry_limit",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 96
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "feature_article",
+            "title": null,
+            "topic": "community decisions",
+            "stages": {
+              "passage_draft": "passed",
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "campaign_retry_limit",
+                "path": [
+                  "module"
+                ],
+                "scope": "module",
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "campaign_retry_limit",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 0,
+            "question_slots": [],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "campaign_retry_limit"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "content_operations": 2,
+        "refinement_history": [],
+        "request_budget_used": 1,
+        "stage_configuration": {
+          "refine": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "b7fcdb4e047def34879dd492280d1d2ef0b19abde33a50b24ea547d377709ac2",
+            "provider": "kilo"
+          },
+          "review": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "9b8cdafcd7f5927cba86e96d8324a3e993ff34d6b0e9c566abcf88ce41839ad5",
+            "provider": "kilo"
+          },
+          "passage": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+            "provider": "kilo"
+          },
+          "questions": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3c877888ab3a5b8b2f6ad3892495a94a07aae8d4e41f0a761404a62c3594fb61",
+            "provider": "kilo"
+          },
+          "length_repair": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+            "provider": "kilo"
+          },
+          "opportunity_review": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3fac645b48d689f4b3a344a761e4e433d371bfe0c870ea93622a4eb786220ac5",
+            "provider": "kilo"
+          },
+          "question_feasibility": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "bff9ee36891cc05213fb97c1f93fb54b5d887e25feeed13ac39309b85ec5e5e0",
+            "provider": "kilo"
+          }
+        },
+        "trace_time_to_complete_ms": 15893
+      }
+    }
+  ]
+}

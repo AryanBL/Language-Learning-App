@@ -1,0 +1,155 @@
+{
+  "sequence": 17,
+  "timestamp_utc": "2026-12-28T09:43:02.542360Z",
+  "timestamp_local": "2026-12-28T13:13:02.542360+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:13:02 +0330",
+  "filename": "20261228-131302+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "98ec30b6601acabc3dce28b00ad327b83ecb969bed4b0e1d34db55121fb235e1",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "The slot requests information expressly stated in the opening. Sentence a1 states the year office life changed forever, providing a direct and locatable answer."
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a2"
+        ],
+        "rationale": "The slot requests information expressly stated in the opening. Sentence a2 states that the narrator's kitchen table became a workplace, providing a direct and locatable answer."
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "f1",
+          "f2",
+          "f3",
+          "g2"
+        ],
+        "rationale": "Synthesis is supported across separated paragraphs: paragraph f presents a measurable limitation of existing remote-work research, while paragraph g2 proposes a concrete remedy for junior development if remote work poses a threat; combining these yields an interpretation neither gives alone."
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e4"
+        ],
+        "rationale": "Vocabulary in context depends on surrounding language within a specific family. Sentence e4 contains advanced vocabulary (e.g., irreplaceable, outdated, rigid, hardship) whose intended sense can be determined from local context."
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "rationale": "Author position and communicative intent can be identified through whole-passage evidence, especially paragraph h where the author concludes remote work should neither be romanticised nor rejected and calls for monitoring specific patterns."
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d1",
+          "d2",
+          "d3",
+          "d4"
+        ],
+        "rationale": "A warranted implication can be derived from family-specific clues in paragraph d: short-term productivity gains coexist with falling promotion rates and managerial uncertainty about interpersonal readiness, implying efficiency may mask developmental deficits."
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a4",
+          "b1",
+          "b2",
+          "b3",
+          "e1",
+          "e2",
+          "e3",
+          "h1"
+        ],
+        "rationale": "The main message can be summarized from whole-passage evidence: the author acknowledges real benefits of remote work but contends its hidden social costs are underestimated and its effects are unevenly distributed, calling for balanced monitoring."
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "rationale": "A distinct reference opportunity exists in sentence a2 with the pronoun 'I', whose antecedent is the narrator established in the same sentence. The grammar makes the antecedent unique because 'I' is the subject of both coordinated clauses, referring to the passage author."
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c2",
+          "c4"
+        ],
+        "rationale": "A claim-reason-evidence relationship is available in paragraph c: sentence c2 states junior staff learn norms by observing colleagues, and sentence c4 states the consequence that early-career employees may gain technical skill without collaborative conventions."
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d2",
+          "d4"
+        ],
+        "rationale": "Discourse function and order are available in paragraph d: sentence d2 presents evidence of falling promotion rates, and sentence d4 states the interpretive function of that example, showing efficiency gains can mask later developmental deficits."
+      },
+      {
+        "slot": "q-a-8_candidates",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "rationale": "The target 'I' in sentence a2 is a personal pronoun with a clear co-referential antecedent in sentence a1 where the narrator describes the change in office life; the first-person subject is grammatically bound to the speaker of the passage."
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "ref-1",
+        "slot": "q-a-8",
+        "reference_type": "pronoun",
+        "target": {
+          "paragraph": "a",
+          "text": "I",
+          "sentence_id": "a2"
+        },
+        "antecedent": {
+          "paragraph": "a",
+          "text": "I",
+          "sentence_id": "a1"
+        },
+        "context_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "grammatical_explanation": "The target 'I' is a first-person singular subject pronoun in sentence a2. Its antecedent is the same first-person subject 'I' in sentence a1; co-reference is established by shared person, number, and grammatical role as the narrator of the passage.",
+        "distractors": [
+          "Office life",
+          "kitchen table",
+          "colleagues"
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000017-20261228-131302+0330-question_feasibility-decoded-response.json"
+}

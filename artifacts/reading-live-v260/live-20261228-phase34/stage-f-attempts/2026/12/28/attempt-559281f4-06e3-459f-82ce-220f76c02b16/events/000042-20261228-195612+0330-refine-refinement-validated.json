@@ -1,0 +1,84 @@
+{
+  "sequence": 42,
+  "timestamp_utc": "2026-12-28T16:26:12.818901Z",
+  "timestamp_local": "2026-12-28T19:56:12.818901+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:12 +0330",
+  "filename": "20261228-195612+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-1"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-1",
+        "before": {
+          "slot": "q-a-1",
+          "prompt": "What site-9005324 detail appears at number 1?",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-9005324-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-9005324-00"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-1",
+          "prompt": "What site-9005324 detail appears at number 1? Apply reading criterion 1.",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-9005324-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-9005324-00"
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-5",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "2d739a4b64cc989dedc4ebcece146fd3375f3ba1ff51c4e9b46357bc3f9ec229",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000042-20261228-195612+0330-refine-refinement-validated.json"
+}

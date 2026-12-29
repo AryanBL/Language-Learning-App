@@ -1,0 +1,154 @@
+{
+  "sequence": 25,
+  "timestamp_utc": "2026-12-28T16:24:14.416851Z",
+  "timestamp_local": "2026-12-28T19:54:14.416851+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:54:14 +0330",
+  "filename": "20261228-195414+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "cfe362957a843f5bfd23e44ccb1700a9e3226e7cf7aed9f664546388d675b6f9",
+    "slots": [
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d1"
+        ],
+        "rationale": "The phrase \"such vivid detail\" has its intended sense recoverable from the surrounding language: Mabel's account allows her grandson to form a concrete mental image of the floodwaters reaching the church steps. The adjacent clauses about visualizability support the inferential leap required at C2, while the low-level concreteness keeps the answer accessible once context is processed.",
+        "repair": null,
+        "slot": "q-a-1"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "d2",
+          "d4"
+        ],
+        "rationale": "Separated paragraphs c and d supply complementary information: paragraph c explains that recollections shift with every telling and invented phrases can harden into accepted fact; paragraph d shows the grandson embellishing the 1947 flood anecdote, neighbours correcting it, yet the embellished version spreading further. Combining these yields an interpretation of collective memory as socially reshaped rather than preserved, an interpretation neither paragraph provides alone.",
+        "repair": null,
+        "slot": "q-a-2"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "rationale": "Paragraph c identifies a claim (collective memory is a network of small stories), a reason (each recollection shifts slightly with every telling, shaped by listener questions and teller concerns), and evidence (adjustments accumulate over decades). These support a B2 matching completion that links the claim to its reason and evidence with a distinct, defensible phrasing.",
+        "repair": null,
+        "slot": "q-a-3"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c4",
+          "c5"
+        ],
+        "rationale": "Paragraph c shows a clear discourse progression: sentence c4 presents contrasting household-level outcomes (details disappearing versus invented phrases hardening), while sentence c5 qualifies the process as neither deliberate nor malicious but rhythmic. This contrast plus qualification offers a defensible sentence-ending relationship at B2.",
+        "repair": null,
+        "slot": "q-a-4"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c3",
+          "g1",
+          "g3",
+          "h5"
+        ],
+        "rationale": "The central message develops across the whole passage: collective memory is a shared but constantly rewritten network of fragments (c1, c3), the past received by each generation is inevitably selective (g1, g3), and policy built on memory may honour the past while misjudging the present (h5). This coherent theme satisfies B1 main-idea comprehension.",
+        "repair": null,
+        "slot": "q-a-5"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c5",
+          "g2"
+        ],
+        "rationale": "The author's stance is discernible as analytical and neutral: paragraph c frames memory drift as following ordinary conversation rhythms rather than malice (c5), and paragraph g describes stories surviving when they serve current needs rather than through conscious manipulation (g2). This authorial attitude is distinguishable from the emotional or political views attributed to characters elsewhere.",
+        "repair": null,
+        "slot": "q-a-6"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g2",
+          "g4"
+        ],
+        "rationale": "Complementary clues jointly warrant an unstated implication: stories survive when they serve a current need (g2), and the same demolished-street photograph can comfort one person while reminding another of losses they would rather forget (g4). Together they imply that selective memory is emotionally functional and depends on the inheritor's present circumstances, a conclusion left unstated but warranted by the text.",
+        "repair": null,
+        "slot": "q-a-7"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "rationale": "The referring expression \"This\" in h1 resolves to the preceding discourse topic of collective memory's selective, fragmentary nature developed across paragraphs c through g. A unique prior antecedent of at most four words is available from g3: \"holds less than\". Grammar makes it unique because \"this\" is singular and demonstrative, referring back to the entire proposition about inherited fragments and selectivity rather than to any concrete noun. Plausible but incorrect alternatives drawn from the passage are \"the tin in the drawer\", \"a photograph of a demolished street\", and \"collective memory\".",
+        "repair": null,
+        "slot": "q-a-8"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Sentence a1 explicitly states where Mabel kept the tin: \"in the top drawer of her kitchen dresser\". A unique contiguous extract within four words satisfying A1 is \"top drawer\" or \"kitchen dresser\".",
+        "repair": null,
+        "slot": "q-a-9"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a2"
+        ],
+        "rationale": "Sentence a2 explicitly states what the photographs show: \"a house that no longer stands\". A unique contiguous extract within four words satisfying A1 is \"no longer stands\".",
+        "repair": null,
+        "slot": "q-a-10"
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "q-a-8-cand-1",
+        "slot": "q-a-8",
+        "reference_type": "pronoun",
+        "target": {
+          "paragraph": "h",
+          "text": "This matters because collective memory guides how communities understand their obligations and their grievances.",
+          "sentence_id": "h1"
+        },
+        "antecedent": {
+          "paragraph": "g",
+          "text": "The tin in the drawer, then, holds less than it appears to hold.",
+          "sentence_id": "g3"
+        },
+        "context_sentence_ids": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "h1"
+        ],
+        "grammatical_explanation": "\"This\" is a singular demonstrative pronoun that anaphorically refers to the immediately preceding proposition about inherited fragments and selective reception of the past. The antecedent is unique because no competing singular noun phrase in the vicinity matches the abstract, discourse-level reference; concrete nouns such as \"tin\", \"photograph\", \"migrant\", or \"neighbour\" are ruled out by number, animacy, and the fact that \"this\" summarizes the whole preceding argument rather than pointing to a physical object.",
+        "distractors": [
+          "the tin in the drawer",
+          "a photograph of a demolished street",
+          "collective memory"
+        ]
+      }
+    ],
+    "coherence_issue": null
+  },
+  "artifact": "events/000025-20261228-195414+0330-question_feasibility-decoded-response.json"
+}

@@ -1,0 +1,58 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-12-27T20:48:17.662398Z",
+  "timestamp_local": "2026-12-28T00:18:17.662398+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:18:17 +0330",
+  "filename": "20261228-001817+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-6": {
+        "slot": "q-a-6",
+        "prompt": "Which word refers back to “the wider significance” in paragraph h?",
+        "justification": "Paragraph h introduces “the wider significance” as a concrete subject and uses “it” once in that paragraph to refer to that significance.",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "they"
+          },
+          {
+            "ref": "b",
+            "text": "it"
+          },
+          {
+            "ref": "c",
+            "text": "we"
+          },
+          {
+            "ref": "d",
+            "text": "you"
+          }
+        ],
+        "answer": "b",
+        "expression": {
+          "paragraph": "h",
+          "text": "it"
+        },
+        "referent": {
+          "paragraph": "h",
+          "text": "the wider significance"
+        },
+        "additional_anchors": [
+          {
+            "paragraph": "h",
+            "text": "If institutions continue to equate rapid transmission with successful exchange, they will produce more messages and less understanding."
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000041-20261228-001817+0330-refine-decoded-response.json"
+}

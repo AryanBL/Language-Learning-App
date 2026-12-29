@@ -1,0 +1,15 @@
+# Timeline
+
+- 2026-12-28 00:24:51 +0330 (2026-12-27T20:54:51.073630Z) · attempt · created · running · [Event](events/000001-20261228-002451+0330-attempt-created.json)
+- 2026-12-28 00:24:51 +0330 (2026-12-27T20:54:51.131645Z) · configuration · allocation-resolved · passed · [Event](events/000002-20261228-002451+0330-configuration-allocation-resolved.json)
+- 2026-12-28 00:24:51 +0330 (2026-12-27T20:54:51.175435Z) · passage · operation-started · running · [Event](events/000003-20261228-002451+0330-passage-operation-started.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.124356Z) · passage · wire-body · recorded · [Event](events/000004-20261228-002510+0330-passage-wire-body.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.169533Z) · passage · wire-response · recorded · [Event](events/000005-20261228-002510+0330-passage-wire-response.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.208439Z) · passage · http-result · recorded · [Event](events/000006-20261228-002510+0330-passage-http-result.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.236369Z) · passage · decoded-response · recorded · [Event](events/000007-20261228-002510+0330-passage-decoded-response.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.260920Z) · passage · validated-response · passed · [Event](events/000008-20261228-002510+0330-passage-validated-response.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.314809Z) · passage · operation-finished · returned · [Event](events/000009-20261228-002510+0330-passage-operation-finished.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.363203Z) · passage · passage-validation · failed · [Event](events/000010-20261228-002510+0330-passage-passage-validation.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.386795Z) · passage_length_check · validation-rejected · rejected · passage_length · [Event](events/000011-20261228-002510+0330-passage_length_check-validation-rejected.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.472832Z) · approval · candidate-rejected · rejected · passage_length · [Event](events/000012-20261228-002510+0330-approval-candidate-rejected.json)
+- 2026-12-28 00:25:10 +0330 (2026-12-27T20:55:10.497728Z) · attempt · status-changed · rejected · [Event](events/000013-20261228-002510+0330-attempt-status-changed.json)

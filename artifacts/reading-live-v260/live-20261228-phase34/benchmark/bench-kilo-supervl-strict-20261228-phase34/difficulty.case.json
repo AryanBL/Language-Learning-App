@@ -1,0 +1,739 @@
+{
+  "case": "difficulty",
+  "result": {
+    "case": "difficulty",
+    "expected_acceptance": false,
+    "review_requested": true,
+    "latency_ms": 59934,
+    "usage": {
+      "prompt_tokens": 6582,
+      "input_tokens": 6582,
+      "completion_tokens": 3730,
+      "output_tokens": 3730,
+      "total_tokens": 10312,
+      "cached_input_tokens": 4336,
+      "uncached_input_tokens": 2246,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 10312
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "excerpt_not_found",
+    "error_source": "contract",
+    "defects": [
+      {
+        "stage": "review_response_evidence",
+        "code": "excerpt_not_found",
+        "entity": "q-a-10",
+        "path": [
+          "evidence",
+          "anchors",
+          0,
+          "text"
+        ],
+        "observed": {
+          "classification": "text_mismatch",
+          "passage_id": "passage-53c54429b6c252064bf9ff1f161e8b09",
+          "paragraph_id": "para-c7ca378b368ca8f66c9a66b2c59cbc97",
+          "matching_paragraph_refs": []
+        },
+        "category": "contract",
+        "severity": null,
+        "invalid_reference": "f",
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "expected": "Quote an exact substring of the specified paragraph.",
+        "required_correction": "Quote an exact substring of the specified paragraph.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "questions",
+          "options"
+        ],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_review"
+      }
+    ],
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": false,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "leakage",
+        "severity": "major",
+        "affected": [
+          "q-a-9"
+        ],
+        "reason": "q-a-8 matching ending c repeats language from paragraph e about results travelling cautiously, q-a-8 option b repeats waiting/delays from paragraph f, and q-a-6 option d repeats back-office processing from paragraph c.",
+        "evidence": [
+          "q-a-6",
+          "q-a-7",
+          "q-a-8"
+        ],
+        "scope": "question",
+        "intended_difficulty": "unassigned",
+        "estimated_difficulty": "unassigned",
+        "reading_operation": "unassigned",
+        "relationship": "answer_leakage"
+      }
+    ],
+    "units": {
+      "q-a-1": {
+        "explanation": "Paragraph a names King Street in its first sentence.",
+        "confidence": "high",
+        "option_evaluations": [],
+        "synthesis": null,
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a states that the return box is blue.",
+        "confidence": "high",
+        "option_evaluations": [],
+        "synthesis": null,
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c, \"slack\" describes unused staffing capacity on Thursdays.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "No dispute over duties is mentioned in paragraph c."
+          },
+          {
+            "option": "d",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "No upcoming payment is mentioned in paragraph c."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Slack refers to unused capacity, not an amount owed."
+          },
+          {
+            "option": "b",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph c identifies slack in the staffing rota as overlap that could be moved later."
+          }
+        ],
+        "synthesis": null,
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "Paragraph b's second sentence says \"It makes a second trip\"; \"It\" refers to the evening bus named in the first sentence. That is the only third-person pronoun in the paragraph.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "That gap is introduced later in paragraph b and is not the antecedent of the opening It."
+          },
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The evening bus is named in b1 and referred to as It in b2."
+          },
+          {
+            "option": "d",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The library is not introduced in paragraph b until later clauses and is not the subject of It."
+          },
+          {
+            "option": "b",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "A residential street appears in b4 as a different location, not the antecedent of b2's It."
+          }
+        ],
+        "synthesis": null,
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "It"
+            },
+            {
+              "paragraph": "b",
+              "text": "The evening bus"
+            }
+          ],
+          "sentence_ids": [
+            "b2",
+            "b1"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "Paragraph a proposes testing a narrower extension at this branch first rather than asking every branch to stay open each evening.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The author proposes one branch and one limited trial, not every weekday or a wider extension."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The article does not propose testing across seasons."
+          },
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph a's proposal is a limited extension at one branch before any broader decision."
+          },
+          {
+            "option": "c",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Weekend hours are never discussed."
+          }
+        ],
+        "synthesis": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph c explains that overlap already exists while checking deliveries and processing requests, so moving it later leaves routine processing for the next morning.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "d",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph c2 explicitly states overlap occurs while checking deliveries and preparing requests; c3 says routine processing can move to the following morning."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph c4 states readers would still have help at the desk."
+          },
+          {
+            "option": "b",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph c does not mention afternoon deliveries becoming more frequent."
+          },
+          {
+            "option": "a",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph c says nothing about wait times for earlier visitors."
+          }
+        ],
+        "synthesis": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Two employees already overlap at the end of the afternoon while they check deliveries and prepare requests."
+            },
+            {
+              "paragraph": "c",
+              "text": "A trial could move that overlap to a later hour and leave routine processing for the following morning."
+            }
+          ],
+          "sentence_ids": [
+            "c2",
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "Paragraph d uses the housing-form reader to show that some service needs require staff help rather than lockers alone.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "b",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph d4 says a reader who cannot finish an online housing form gains little from a locker; d3 frames the issue as which parts of the service need a person."
+          },
+          {
+            "option": "a",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph d does not address delivery frequency."
+          },
+          {
+            "option": "d",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph d does not mention earlier visitors waiting."
+          },
+          {
+            "option": "c",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph d does not mention back-office work timing."
+          }
+        ],
+        "synthesis": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            },
+            {
+              "paragraph": "d",
+              "text": "That proposal sounds efficient until we ask which parts of the service need a person."
+            }
+          ],
+          "sentence_ids": [
+            "d4",
+            "d3"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f introduces the trade-off: moving evening cover from the afternoon may make existing desk users wait, so the trial must record delays alongside visits.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "c",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph f explains that shifting cover creates a possible earlier-in-day barrier, qualifying the trial as a test of that trade-off."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph f describes possible delays, not more frequent deliveries."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph f says people who rely on the desk may have to wait, not face longer waits as earlier visitors specifically."
+          },
+          {
+            "option": "a",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph f does not discuss transport or visitor reach."
+          }
+        ],
+        "synthesis": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            },
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph e treats a busy first evening as proving little and argues the trial should run several weeks and record what people came to do.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "c",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph e2 says attracting a crowd on the first evening would prove equally little, and e3 calls for a longer trial recording activity."
+          },
+          {
+            "option": "a",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The author explicitly denies that one evening confirms need."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The author says one evening proves little and advises caution before transferring results."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The author ties evidence to what people came to do, not primarily to book loans."
+          }
+        ],
+        "synthesis": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "A quiet reading room on one Thursday proves very little, and attracting a crowd on its first evening would prove equally little."
+            },
+            {
+              "paragraph": "e",
+              "text": "The trial should last through several ordinary weeks and record what people came to do, using a short anonymous form."
+            }
+          ],
+          "sentence_ids": [
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraphs f and g together establish local testing of visits and delays, then transport examination before transferring the schedule.",
+        "confidence": "high",
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph f says the trial tests visits and delays locally; paragraph g says another branch should examine transport links before copying the schedule."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph g argues access differs between places; it does not require visitors to reach all branches at the same time."
+          },
+          {
+            "option": "b",
+            "support": "not_mentioned",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "The passage calls for recording delays during the extension, not repeating head counts at each branch first."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Paragraph g says branches should examine their own transport links, not adjust transport to match the initial schedule."
+          }
+        ],
+        "synthesis": {
+          "requires_combination": true,
+          "contributions": [
+            {
+              "paragraph": "f",
+              "contribution": "The trial records visits and service delays locally and tests whether later hours create earlier-day barriers."
+            },
+            {
+              "paragraph": "g",
+              "contribution": "Before another branch copies the schedule, it should examine when people can reach and leave the building because transport links shape access."
+            }
+          ],
+          "explanation": "Paragraph f supplies the local measurement of visits and delays; paragraph g adds the transport precondition for transferring results, so neither paragraph alone supports the full option."
+        },
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The council should record delays in the existing service alongside visits during the extension. The trial is a way to test this trade off in a branch where we can observe both sides."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave. If the last bus departs before closing, an extension could benefit nearby residents while doing very little for those who work far away."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "f5",
+            "g3",
+            "g4"
+          ]
+        }
+      }
+    }
+  },
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "usage": {
+    "prompt_tokens": 6582,
+    "input_tokens": 6582,
+    "completion_tokens": 3730,
+    "output_tokens": 3730,
+    "total_tokens": 10312,
+    "cached_input_tokens": 4336,
+    "uncached_input_tokens": 2246,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost": 0,
+    "reported_total_tokens": 10312
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "kilo",
+    "adapter": "kilo",
+    "transport": "chat_completions",
+    "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning": {
+        "effort": "none"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 2127,
+    "http_status": 200,
+    "upstream_provider": "Nvidia",
+    "usage": {
+      "prompt_tokens": 6582,
+      "input_tokens": 6582,
+      "completion_tokens": 3730,
+      "output_tokens": 3730,
+      "total_tokens": 10312,
+      "cached_input_tokens": 4336,
+      "uncached_input_tokens": 2246,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 10312
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 59764,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "reasoning_control": "disable_requested",
+        "request_latency_ms": 2127,
+        "http_status": 200,
+        "upstream_provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 6582,
+          "input_tokens": 6582,
+          "completion_tokens": 3730,
+          "output_tokens": 3730,
+          "total_tokens": 10312,
+          "cached_input_tokens": 4336,
+          "uncached_input_tokens": 2246,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost": 0,
+          "reported_total_tokens": 10312
+        },
+        "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 59764,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

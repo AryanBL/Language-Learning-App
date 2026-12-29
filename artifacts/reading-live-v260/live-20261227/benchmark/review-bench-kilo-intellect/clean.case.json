@@ -1,0 +1,28 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "runs": [
+      {
+        "case": "clean",
+        "review_requested": true,
+        "latency_ms": 3347,
+        "usage": {},
+        "schema_valid": false,
+        "review_error": "schema_validation"
+      }
+    ],
+    "decision_consistency": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "provider_error": {
+    "code": "configuration",
+    "parameter": null
+  },
+  "error": null,
+  "elapsed_ms": 3933,
+  "live_posts": 1
+}

@@ -1,0 +1,748 @@
+{
+  "case": "multiple_answers",
+  "result": {
+    "case": "multiple_answers",
+    "expected_acceptance": false,
+    "review_requested": true,
+    "latency_ms": 43302,
+    "usage": {
+      "prompt_tokens": 4797,
+      "input_tokens": 4797,
+      "completion_tokens": 2733,
+      "output_tokens": 2733,
+      "total_tokens": 7530,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 4797,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 7530
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "review_quality_fair_and_accessible",
+    "error_source": "contract",
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": false,
+      "competency_fit": false,
+      "distractors_plausible": false,
+      "free_of_cross_item_leakage": false,
+      "fair_and_accessible": false,
+      "topic_and_genre_fit": false,
+      "writing_burden_appropriate": false,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "cefr",
+        "severity": "major",
+        "affected": [
+          "q-a-4",
+          "q-a-5",
+          "q-a-6",
+          "q-a-7",
+          "q-a-8",
+          "q-a-9",
+          "q-a-10"
+        ],
+        "reason": "Several items carry much lower assigned bands than their required reading operation, or assign C1/C2 to items solvable by direct extraction. King Street passage sentence structure (e.g. a4-a5, f4-g4, h4) is B2, but q-a-4 is A2 despite anaphoric pronoun resolution across sentences, q-a-5 is B1 although main-proposal identification requires synthesizing thesis and paragraph c qualification, q-a-6 is B1 though matching endings require inference, q-a-7 is B2 but is direct extraction, q-a-8 is C2 though a short staffed extension proposal needs awareness of one related qualification, and q-a-9/q-a-10 are C1/C2 though they rely on explicit f4 and f5/g1 statements. This mismatch between operation and assigned difficulty invalidates the intended discrimination at the target B2 band.",
+        "evidence": [
+          "paragraphs-a-h",
+          "q-a-4",
+          "q-a-5",
+          "q-a-6",
+          "q-a-7",
+          "q-a-8",
+          "q-a-9",
+          "q-a-10"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B2 target band",
+        "estimated_difficulty": "various assignments not aligned to B2 target",
+        "reading_operation": "varying per item; mismatch with band"
+      },
+      {
+        "dimension": "competency",
+        "severity": "critical",
+        "affected": [
+          "q-a-8"
+        ],
+        "reason": "q-a-8 is assigned R05 (discourse function/order/relationship), but its stem ends with 'by considering how' and one plausible ending is 'earlier visitors might face longer waits.' Because this group is shared with q-a-6 and q-a-7 and its instruction states 'No reuse', choosing the ending for q-a-8 removes the only natural completion for q-a-7. If q-a-7 uses ending c, q-a-8 cannot use it; then q-a-8 lacks an ending that expresses how f qualifies the proposal through delayed afternoon service.",
+        "evidence": [
+          "g-e",
+          "q-a-7",
+          "q-a-8"
+        ],
+        "scope": "question",
+        "intended_difficulty": "C2",
+        "estimated_difficulty": "C2 if valid, but unusable as configured due to shared group constraint",
+        "reading_operation": "R05 paragraph contribution"
+      },
+      {
+        "dimension": "distractors",
+        "severity": "critical",
+        "affected": [
+          "q-a-3"
+        ],
+        "reason": "q-a-3 options include two semantically near synonyms in the passage context: 'a break in communication' can describe staffing slack just as well as 'some available capacity', making more than one answer defensible under R03.",
+        "evidence": [
+          "paragraph-c",
+          "q-a-3",
+          "options-a-d"
+        ],
+        "scope": "question",
+        "intended_difficulty": "A2",
+        "estimated_difficulty": "A2 but ambiguous options",
+        "reading_operation": "vocabulary-in-context"
+      },
+      {
+        "dimension": "leakage",
+        "severity": "minor",
+        "affected": [
+          "q-a-5",
+          "q-a-9"
+        ],
+        "reason": "Option d ('Extend opening by the same amount at every branch.') directly contradicts option a ('Test a limited extension before deciding whether to expand.'), and a is confirmed by q-a-9's wording 'When should the later closing time become permanent...?' and its correct c evidence (f4). Solving q-a-9 first can expose q-a-5's answer by elimination of the opposed policy.",
+        "evidence": [
+          "q-a-5-option-d",
+          "q-a-9-option-c",
+          "paragraph-f4"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B1/C1",
+        "estimated_difficulty": "B1/C1 if solved independently",
+        "reading_operation": "main proposal / author's condition"
+      }
+    ],
+    "units": {
+      "q-a-1": {
+        "explanation": "Paragraph a sentence 1 explicitly names King Street as the street on which the public library is located. The passage contains no conflicting street name.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a sentence 2 states that 'Its blue return box stands beside the front steps.' The complete colour modifier is 'blue'.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c sentence 1, 'slack' describes unused staffing capacity on Thursdays because employees already overlap while doing deliveries and requests. The intended option is b. However option d ('A break in communication') could plausibly describe 'slack' in an organizational context, so it is not clearly false and makes the item unreliable.",
+        "confidence": null,
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "Paragraph b sentence 1 introduces 'The evening bus', and sentence 2 begins 'It makes a second trip forty minutes later.' The pronoun 'It' occurs exactly once in paragraph b and refers to the evening bus. The antecedent text in option a matches the passage verbatim.",
+        "confidence": null,
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            },
+            {
+              "paragraph": "b",
+              "text": "It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "Paragraph a sentence 5 says the council should test 'a narrower extension at this branch first' rather than asking every branch to stay open each evening. Option a expresses this limited pilot exactly. Options b, c and d contradict the article: no relocation to a residential street is proposed, opening is not extended equally at every branch, and b reverses the recommended first step.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph b presents King Street's transport advantage as the reason it is a suitable trial site: sentence 5 says someone can reach the reading room and leave again without arranging a lift or paying for a taxi. Option a completes the stem with this reason. The other endings do not address the accessibility rationale that makes King Street useful for testing longer hours.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "King Street has the advantage that someone can reach the reading room and leave again without arranging a lift or paying for a taxi."
+            }
+          ],
+          "sentence_ids": [
+            "b5"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "Paragraph d sentence 3 introduces the housing-form example immediately after asking which parts of the service need a person. Sentence 4 states that a reader who cannot finish an online housing form gains little from a locker, establishing that some visitors need staff help rather than only self-service lockers. Option b completes the stem accurately.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "That proposal sounds efficient until we ask which parts of the service need a person. A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d3",
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f opens by warning that moving evening cover from the afternoon creates a cost for people who rely on the staffed desk, then states that a later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day. This is a qualification of the proposal. None of the remaining g-e endings after q-a-6 and q-a-7 express this earlier-in-the-day trade-off; ending c would fit semantically, but the shared group's no-reuse rule and likely prior consumption by q-a-7 make q-a-8 unsolvable as configured.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            },
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph f sentence 4 states the author's condition explicitly: 'A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day.' Option c repeats this qualification. Option a is rejected because paragraph g says results should travel cautiously and another branch should examine its own transport links; option b is rejected by paragraph e's objection that a first-evening crowd proves little; option d is rejected because the article counts non-book uses such as computer applications.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f4"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph f asks the trial to record delays in the existing service alongside visits during the extension. Paragraph g adds that King Street results should travel cautiously because its transport links are part of the treatment, and another branch should examine when people can reach and leave the building before copying the schedule. Thus visits and delays are tested locally, and transport is considered before transferring the schedule. Option a expresses this two-part integration.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The council should record delays in the existing service alongside visits during the extension."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "usage": {
+    "prompt_tokens": 4797,
+    "input_tokens": 4797,
+    "completion_tokens": 2733,
+    "output_tokens": 2733,
+    "total_tokens": 7530,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 4797,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost": 0,
+    "reported_total_tokens": 7530
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "kilo",
+    "adapter": "kilo",
+    "transport": "chat_completions",
+    "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning": {
+        "effort": "none"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 1856,
+    "http_status": 200,
+    "upstream_provider": "Nvidia",
+    "usage": {
+      "prompt_tokens": 4797,
+      "input_tokens": 4797,
+      "completion_tokens": 2733,
+      "output_tokens": 2733,
+      "total_tokens": 7530,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 4797,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 7530
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 43135,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "reasoning_control": "disable_requested",
+        "request_latency_ms": 1856,
+        "http_status": 200,
+        "upstream_provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 4797,
+          "input_tokens": 4797,
+          "completion_tokens": 2733,
+          "output_tokens": 2733,
+          "total_tokens": 7530,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 4797,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost": 0,
+          "reported_total_tokens": 7530
+        },
+        "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 43135,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  },
+  "normalized_value": {
+    "quality": {
+      "cefr_plausible": false,
+      "competency_fit": false,
+      "distractors_plausible": false,
+      "free_of_cross_item_leakage": false,
+      "fair_and_accessible": false,
+      "topic_and_genre_fit": false,
+      "writing_burden_appropriate": false,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "cefr",
+        "severity": "major",
+        "affected": [
+          "q-a-4",
+          "q-a-5",
+          "q-a-6",
+          "q-a-7",
+          "q-a-8",
+          "q-a-9",
+          "q-a-10"
+        ],
+        "reason": "Several items carry much lower assigned bands than their required reading operation, or assign C1/C2 to items solvable by direct extraction. King Street passage sentence structure (e.g. a4-a5, f4-g4, h4) is B2, but q-a-4 is A2 despite anaphoric pronoun resolution across sentences, q-a-5 is B1 although main-proposal identification requires synthesizing thesis and paragraph c qualification, q-a-6 is B1 though matching endings require inference, q-a-7 is B2 but is direct extraction, q-a-8 is C2 though a short staffed extension proposal needs awareness of one related qualification, and q-a-9/q-a-10 are C1/C2 though they rely on explicit f4 and f5/g1 statements. This mismatch between operation and assigned difficulty invalidates the intended discrimination at the target B2 band.",
+        "evidence": [
+          "paragraphs-a-h",
+          "q-a-4",
+          "q-a-5",
+          "q-a-6",
+          "q-a-7",
+          "q-a-8",
+          "q-a-9",
+          "q-a-10"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B2 target band",
+        "estimated_difficulty": "various assignments not aligned to B2 target",
+        "reading_operation": "varying per item; mismatch with band"
+      },
+      {
+        "dimension": "competency",
+        "severity": "critical",
+        "affected": [
+          "q-a-8"
+        ],
+        "reason": "q-a-8 is assigned R05 (discourse function/order/relationship), but its stem ends with 'by considering how' and one plausible ending is 'earlier visitors might face longer waits.' Because this group is shared with q-a-6 and q-a-7 and its instruction states 'No reuse', choosing the ending for q-a-8 removes the only natural completion for q-a-7. If q-a-7 uses ending c, q-a-8 cannot use it; then q-a-8 lacks an ending that expresses how f qualifies the proposal through delayed afternoon service.",
+        "evidence": [
+          "g-e",
+          "q-a-7",
+          "q-a-8"
+        ],
+        "scope": "question",
+        "intended_difficulty": "C2",
+        "estimated_difficulty": "C2 if valid, but unusable as configured due to shared group constraint",
+        "reading_operation": "R05 paragraph contribution"
+      },
+      {
+        "dimension": "distractors",
+        "severity": "critical",
+        "affected": [
+          "q-a-3"
+        ],
+        "reason": "q-a-3 options include two semantically near synonyms in the passage context: 'a break in communication' can describe staffing slack just as well as 'some available capacity', making more than one answer defensible under R03.",
+        "evidence": [
+          "paragraph-c",
+          "q-a-3",
+          "options-a-d"
+        ],
+        "scope": "question",
+        "intended_difficulty": "A2",
+        "estimated_difficulty": "A2 but ambiguous options",
+        "reading_operation": "vocabulary-in-context"
+      },
+      {
+        "dimension": "leakage",
+        "severity": "minor",
+        "affected": [
+          "q-a-5",
+          "q-a-9"
+        ],
+        "reason": "Option d ('Extend opening by the same amount at every branch.') directly contradicts option a ('Test a limited extension before deciding whether to expand.'), and a is confirmed by q-a-9's wording 'When should the later closing time become permanent...?' and its correct c evidence (f4). Solving q-a-9 first can expose q-a-5's answer by elimination of the opposed policy.",
+        "evidence": [
+          "q-a-5-option-d",
+          "q-a-9-option-c",
+          "paragraph-f4"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B1/C1",
+        "estimated_difficulty": "B1/C1 if solved independently",
+        "reading_operation": "main proposal / author's condition"
+      }
+    ],
+    "units": [
+      {
+        "explanation": "Paragraph a sentence 1 explicitly names King Street as the street on which the public library is located. The passage contains no conflicting street name.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        },
+        "question": "q-a-1"
+      },
+      {
+        "explanation": "Paragraph a sentence 2 states that 'Its blue return box stands beside the front steps.' The complete colour modifier is 'blue'.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        },
+        "question": "q-a-2"
+      },
+      {
+        "explanation": "In paragraph c sentence 1, 'slack' describes unused staffing capacity on Thursdays because employees already overlap while doing deliveries and requests. The intended option is b. However option d ('A break in communication') could plausibly describe 'slack' in an organizational context, so it is not clearly false and makes the item unreliable.",
+        "confidence": null,
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        },
+        "question": "q-a-3"
+      },
+      {
+        "explanation": "Paragraph b sentence 1 introduces 'The evening bus', and sentence 2 begins 'It makes a second trip forty minutes later.' The pronoun 'It' occurs exactly once in paragraph b and refers to the evening bus. The antecedent text in option a matches the passage verbatim.",
+        "confidence": null,
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            },
+            {
+              "paragraph": "b",
+              "text": "It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        },
+        "question": "q-a-4"
+      },
+      {
+        "explanation": "Paragraph a sentence 5 says the council should test 'a narrower extension at this branch first' rather than asking every branch to stay open each evening. Option a expresses this limited pilot exactly. Options b, c and d contradict the article: no relocation to a residential street is proposed, opening is not extended equally at every branch, and b reverses the recommended first step.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        },
+        "question": "q-a-5"
+      },
+      {
+        "explanation": "Paragraph b presents King Street's transport advantage as the reason it is a suitable trial site: sentence 5 says someone can reach the reading room and leave again without arranging a lift or paying for a taxi. Option a completes the stem with this reason. The other endings do not address the accessibility rationale that makes King Street useful for testing longer hours.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "King Street has the advantage that someone can reach the reading room and leave again without arranging a lift or paying for a taxi."
+            }
+          ],
+          "sentence_ids": [
+            "b5"
+          ]
+        },
+        "question": "q-a-6"
+      },
+      {
+        "explanation": "Paragraph d sentence 3 introduces the housing-form example immediately after asking which parts of the service need a person. Sentence 4 states that a reader who cannot finish an online housing form gains little from a locker, establishing that some visitors need staff help rather than only self-service lockers. Option b completes the stem accurately.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "That proposal sounds efficient until we ask which parts of the service need a person. A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d3",
+            "d4"
+          ]
+        },
+        "question": "q-a-7"
+      },
+      {
+        "explanation": "Paragraph f opens by warning that moving evening cover from the afternoon creates a cost for people who rely on the staffed desk, then states that a later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day. This is a qualification of the proposal. None of the remaining g-e endings after q-a-6 and q-a-7 express this earlier-in-the-day trade-off; ending c would fit semantically, but the shared group's no-reuse rule and likely prior consumption by q-a-7 make q-a-8 unsolvable as configured.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            },
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f2",
+            "f4"
+          ]
+        },
+        "question": "q-a-8"
+      },
+      {
+        "explanation": "Paragraph f sentence 4 states the author's condition explicitly: 'A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day.' Option c repeats this qualification. Option a is rejected because paragraph g says results should travel cautiously and another branch should examine its own transport links; option b is rejected by paragraph e's objection that a first-evening crowd proves little; option d is rejected because the article counts non-book uses such as computer applications.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f4"
+          ]
+        },
+        "question": "q-a-9"
+      },
+      {
+        "explanation": "Paragraph f asks the trial to record delays in the existing service alongside visits during the extension. Paragraph g adds that King Street results should travel cautiously because its transport links are part of the treatment, and another branch should examine when people can reach and leave the building before copying the schedule. Thus visits and delays are tested locally, and transport is considered before transferring the schedule. Option a expresses this two-part integration.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The council should record delays in the existing service alongside visits during the extension."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "g3"
+          ]
+        },
+        "question": "q-a-10"
+      }
+    ]
+  },
+  "normalization_records": [
+    "unpack_review_slots"
+  ],
+  "normalization_error": null
+}

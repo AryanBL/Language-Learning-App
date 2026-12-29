@@ -1,0 +1,230 @@
+{
+  "label": "probe-openrouter-particle1-20261228",
+  "provider": "openrouter",
+  "model": "particle-ai/particle-1:free",
+  "output_mode": "strict_json_schema",
+  "stop_reason": null,
+  "aggregate": {
+    "total": 1,
+    "total_cases": 1,
+    "review_requested": 1,
+    "structural_decisions": 0,
+    "schema_valid": 1,
+    "contract_valid": 1,
+    "correct": 0,
+    "incorrect": 1,
+    "inconclusive": 0,
+    "true_positive": 0,
+    "false_positive": 1,
+    "true_negative": 0,
+    "false_negative": 0,
+    "precision": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "decisive_coverage": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "clean_case_acceptance": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "defective_case_rejection": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_positive_rate": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "errors": {
+      "model": 1
+    },
+    "answer_accuracy": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "evidence": {
+      "true_positive": 6,
+      "false_positive": 15,
+      "false_negative": 7,
+      "precision": {
+        "value": 0.2857142857142857,
+        "numerator": 6,
+        "denominator": 21
+      },
+      "recall": {
+        "value": 0.46153846153846156,
+        "numerator": 6,
+        "denominator": 13
+      },
+      "f1": {
+        "value": 0.35294117647058826,
+        "numerator": 12,
+        "denominator": 34
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 2,
+      "false_negative": 0,
+      "precision": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 2
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "runs": [
+        {
+          "case": "clean",
+          "expected_acceptance": true,
+          "review_requested": true,
+          "latency_ms": 96774,
+          "usage": {
+            "prompt_tokens": 5124,
+            "input_tokens": 5124,
+            "completion_tokens": 4630,
+            "output_tokens": 4630,
+            "total_tokens": 9754,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 5124,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 3333,
+            "non_reasoning_output_tokens": 1297,
+            "cost": 0,
+            "provider_reported_cost": 0,
+            "cost_currency": "USD",
+            "reported_total_tokens": 9754
+          },
+          "schema_valid": true,
+          "normalizations": [
+            "unpack_review_slots"
+          ],
+          "contract_valid": true,
+          "review_error": "review_cefr",
+          "decision": "incorrect_rejection",
+          "error_source": "model",
+          "evidence": {
+            "true_positive": 6,
+            "false_positive": 15,
+            "false_negative": 7
+          },
+          "evidence_precision": {
+            "value": 0.2857142857142857,
+            "numerator": 6,
+            "denominator": 21
+          },
+          "evidence_recall": {
+            "value": 0.46153846153846156,
+            "numerator": 6,
+            "denominator": 13
+          },
+          "answer_accuracy": {
+            "value": 1.0,
+            "numerator": 10,
+            "denominator": 10
+          },
+          "answer_agreement": {
+            "value": 1.0,
+            "numerator": 10,
+            "denominator": 10
+          },
+          "exact_evidence_accuracy": {
+            "value": 0.1,
+            "numerator": 1,
+            "denominator": 10
+          },
+          "findings": {
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0
+          },
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2
+          },
+          "severity_accuracy": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "finding_target_accuracy": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2
+          },
+          "mechanical_actionability": {
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2
+          },
+          "accepted": false,
+          "false_rejection": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1
+          },
+          "false_acceptance": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "posts_used": 1
+        }
+      ],
+      "decision_consistency": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  ],
+  "completed_at": "2026-12-28T09:25:43.343230+00:00"
+}

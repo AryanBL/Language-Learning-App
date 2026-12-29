@@ -1,0 +1,42 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-28T09:21:09.573594Z",
+  "timestamp_local": "2026-12-28T12:51:09.573594+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 12:51:09 +0330",
+  "filename": "20261228-125109+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "70b9d12e4d57f53c49f12dfaade2ab0a09b0e3551703fbf5eeb8e13f53b92742",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash"
+    },
+    "length_repair": {
+      "digest": "70b9d12e4d57f53c49f12dfaade2ab0a09b0e3551703fbf5eeb8e13f53b92742",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash"
+    },
+    "questions": {
+      "digest": "62251af71f888ff70cdc33ee085c04eb3c23c394cb60f24d1a8cbf5a89536a86",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash"
+    },
+    "review": {
+      "digest": "03c42e4ea4ea7b117abf74c049d0f899b9a46095ba895ae0bc4a7dd2498137a3",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash"
+    },
+    "refine": {
+      "digest": "71433aba1a6128ed158b89887008fb00bddd19b92c5d5cb7cc3fecc508684f77",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash"
+    }
+  },
+  "artifact": "events/000002-20261228-125109+0330-configuration-stage-routes.json"
+}

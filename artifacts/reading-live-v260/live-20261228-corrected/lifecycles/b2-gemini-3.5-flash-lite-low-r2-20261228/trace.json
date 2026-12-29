@@ -1,0 +1,1157 @@
+{
+  "format": 1,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-28T09:37:29.318838+00:00",
+  "blueprint": "B2",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+      "C1": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "76e844653ac3173864059bdf7e009ec0e4eaf1798fd0b69a37ca4384888395c5",
+      "versions/2.6.0/refine.md": "2a722bbce68914bdf074b7fc3080a41b03686e70cad37bf7212ba19effdd83dd",
+      "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R03": "A2",
+                "R06": "A2",
+                "R01": "B1",
+                "R04": "B1",
+                "R08": "B2",
+                "R07": "C1",
+                "R09": "C2",
+                "R05": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "vocab:03",
+                "ref:06",
+                "choice:01",
+                "endings:04,08,05",
+                "choice:07,09"
+              ],
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "87ba8c72f5829c70b6d7beb4ef29e25bbc382a2451bdbb50e179b1fd057b95ad",
+          "review": "4de1832e767639b90a1797184a945321ec7c4989194aa1b82000f4ac9b69ecdb",
+          "refine": "329355f00a4a743f3f0032b73f409c302c31c01115be1627c6a584951fdec0ce"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R06": "A2",
+                "R01": "B1",
+                "R08": "B2",
+                "R05": "B2",
+                "R07": "C1",
+                "R04": "C1",
+                "R09": "C2",
+                "R03": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "ref:06",
+                "choice:01",
+                "endings:08,05",
+                "features:07,04",
+                "choice:09",
+                "vocab:03"
+              ],
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+          "review": "49c67db5b13feefbe17708385d042c9f7ea6375d7be065636435e4224a934500",
+          "refine": "421efe629a0e974f6d84be12b1f9b7e766c2f1ff3cde6781f5490eb1b6b5d34e"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "allocations": [
+    [
+      {
+        "genre": "feature_article",
+        "topic": "public services",
+        "families": [
+          "MULTIPLE_CHOICE",
+          "MULTIPLE_CHOICE",
+          "MULTIPLE_CHOICE",
+          "REFERENCE_IDENTIFICATION",
+          "SHORT_ANSWER",
+          "SHORT_ANSWER",
+          "MATCHING_SENTENCE_ENDINGS",
+          "MATCHING_SENTENCE_ENDINGS",
+          "MATCHING_SENTENCE_ENDINGS",
+          "VOCABULARY_IN_CONTEXT"
+        ],
+        "competencies": [
+          "R07",
+          "R09",
+          "R01",
+          "R06",
+          "R02",
+          "R02",
+          "R04",
+          "R08",
+          "R05",
+          "R03"
+        ]
+      }
+    ]
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about public services. The reading purpose is information_and_argument. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Include a short, contextually clear reference to a previously named entity or idea. A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause structure or the flow of ideas resolve the referent uniquely, and include other passage entities that could serve as plausible incorrect options.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nReturn passages as an object keyed by passage slot."
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Identify the author's position or communicative intent from textual evidence.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Locate or paraphrase information expressly stated in the passage.\",\"Derive a warranted implication from textual clues.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "PassageResponse",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "passages": {
+                  "type": "object",
+                  "properties": {
+                    "passage-a": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "passage-a"
+                          ]
+                        },
+                        "title": {
+                          "maxLength": 6000,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "paragraphs": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ref": {
+                                "type": "string",
+                                "enum": [
+                                  "a",
+                                  "b",
+                                  "c",
+                                  "d",
+                                  "e",
+                                  "f",
+                                  "g",
+                                  "h",
+                                  "i"
+                                ]
+                              },
+                              "text": {
+                                "maxLength": 6000,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ref",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array",
+                          "minItems": 7,
+                          "maxItems": 9
+                        }
+                      },
+                      "required": [
+                        "slot",
+                        "title",
+                        "paragraphs"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "passage-a"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "passages"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gemini",
+        "adapter": "custom",
+        "transport": "chat_completions",
+        "requested_model": "gemini-3.5-flash-lite",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": "low",
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 503,
+      "response": "[{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 3286
+      }
+    },
+    {
+      "request": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English feature_article about public services. The reading purpose is information_and_argument. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Include a short, contextually clear reference to a previously named entity or idea. A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause structure or the flow of ideas resolve the referent uniquely, and include other passage entities that could serve as plausible incorrect options.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nReturn passages as an object keyed by passage slot."
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Identify the author's position or communicative intent from textual evidence.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Locate or paraphrase information expressly stated in the passage.\",\"Derive a warranted implication from textual clues.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "PassageResponse",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "passages": {
+                  "type": "object",
+                  "properties": {
+                    "passage-a": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "passage-a"
+                          ]
+                        },
+                        "title": {
+                          "maxLength": 6000,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "paragraphs": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ref": {
+                                "type": "string",
+                                "enum": [
+                                  "a",
+                                  "b",
+                                  "c",
+                                  "d",
+                                  "e",
+                                  "f",
+                                  "g",
+                                  "h",
+                                  "i"
+                                ]
+                              },
+                              "text": {
+                                "maxLength": 6000,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ref",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array",
+                          "minItems": 7,
+                          "maxItems": 9
+                        }
+                      },
+                      "required": [
+                        "slot",
+                        "title",
+                        "paragraphs"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "passage-a"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "passages"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gemini",
+        "adapter": "custom",
+        "transport": "chat_completions",
+        "requested_model": "gemini-3.5-flash-lite",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": "low",
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 503,
+      "response": "[{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 2664
+      }
+    }
+  ],
+  "candidate_ids": [
+    "1cba6be3-d146-410b-877c-400de082ac4e"
+  ],
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 2,
+      "logical_operations_completed": 2,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      },
+      "http_attempts_by_stage": {
+        "passage": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gemini",
+          "requested_model": "gemini-3.5-flash-lite",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "provider_error": 2
+      },
+      "observed_content_responses": 0,
+      "decoded_json_responses": 0,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "provider_error"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "1cba6be3-d146-410b-877c-400de082ac4e",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "custom",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "provider_error",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "provider_error",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "provider_error",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "gemini",
+            "thinking": null,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4047,
+            "latency_ms": 3409,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 503,
+            "output_mode": "strict_json_schema",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "87ba8c72f5829c70b6d7beb4ef29e25bbc382a2451bdbb50e179b1fd057b95ad",
+            "temperature": null,
+            "failure_code": "provider_error",
+            "packet_chars": 4047,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning_effort": "low"
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "gemini-3.5-flash-lite",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": "low",
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "method": "POST",
+                "adapter": "custom",
+                "attempt": 1,
+                "outcome": "provider_error",
+                "segment": "passage",
+                "provider": "gemini",
+                "thinking": null,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 503,
+                "output_mode": "strict_json_schema",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning_effort": "low"
+                },
+                "model_alias_for": null,
+                "requested_model": "gemini-3.5-flash-lite",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": "low",
+                "frequency_penalty": null,
+                "request_latency_ms": 3286,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 3376,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              }
+            ],
+            "request_latency_ms": 3286,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 3376,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "custom",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "provider_error",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "provider_error",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "provider_error",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "gemini",
+            "thinking": null,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4047,
+            "latency_ms": 6014,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 503,
+            "output_mode": "strict_json_schema",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "87ba8c72f5829c70b6d7beb4ef29e25bbc382a2451bdbb50e179b1fd057b95ad",
+            "temperature": null,
+            "failure_code": "provider_error",
+            "packet_chars": 4047,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning_effort": "low"
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "gemini-3.5-flash-lite",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": "low",
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "method": "POST",
+                "adapter": "custom",
+                "attempt": 1,
+                "outcome": "provider_error",
+                "segment": "passage",
+                "provider": "gemini",
+                "thinking": null,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 503,
+                "output_mode": "strict_json_schema",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning_effort": "low"
+                },
+                "model_alias_for": null,
+                "requested_model": "gemini-3.5-flash-lite",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": "low",
+                "frequency_penalty": null,
+                "request_latency_ms": 2664,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 5982,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              }
+            ],
+            "request_latency_ms": 2664,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 5982,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "provider_transport": "failed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-28T09:52:30.351906+00:00",
+          "recovery_attempts": 3
+        },
+        "defects": [
+          {
+            "code": "provider_error",
+            "path": [
+              "module"
+            ],
+            "stage": "provider_transport",
+            "entity": "module",
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "provider_error",
+            "severity": null,
+            "recoverability": "retry_operation",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261228T130730+0330-0060fc014452479c869260bfdeabc18b",
+        "call_counts": {
+          "passage": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 2,
+          "requests_attempted": 2,
+          "responses_received": 2,
+          "validation_failures": 0
+        },
+        "attempt_log_id": "bb2a0ad5-b101-404e-8913-cf2fe8acc35a",
+        "last_rejection": "provider_error",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "provider_error",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 3409
+          },
+          {
+            "code": "provider_error",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 2,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 6014
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "feature_article",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "provider_error",
+                "path": [
+                  "module"
+                ],
+                "scope": "module",
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "provider_error",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "provider_error"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2
+        },
+        "content_operations": 2,
+        "refinement_history": [],
+        "request_budget_used": 2,
+        "stage_configuration": {
+          "refine": {
+            "model": "gemini-3.5-flash-lite",
+            "digest": "ad5d71f0eac09b7daba7f2029128e7843a8cfbb84cfa0c8f2f0fdd2e82772d8d",
+            "provider": "gemini"
+          },
+          "review": {
+            "model": "gemini-3.5-flash-lite",
+            "digest": "7098e10c92e51df9980bc400e447715bc52b0006d2e8280e27f7bbad2c8bdf6c",
+            "provider": "gemini"
+          },
+          "passage": {
+            "model": "gemini-3.5-flash-lite",
+            "digest": "02eb0d8e2f65093849c76b8633e03b29923f30375b8f5779cdd4a05cdf2d4950",
+            "provider": "gemini"
+          },
+          "questions": {
+            "model": "gemini-3.5-flash-lite",
+            "digest": "1049a79616f8928f13f565391dbdc58ac81409d2f8b78eadd3fd5b7387400e8b",
+            "provider": "gemini"
+          },
+          "length_repair": {
+            "model": "gemini-3.5-flash-lite",
+            "digest": "02eb0d8e2f65093849c76b8633e03b29923f30375b8f5779cdd4a05cdf2d4950",
+            "provider": "gemini"
+          }
+        },
+        "trace_time_to_complete_ms": 11814
+      }
+    }
+  ]
+}

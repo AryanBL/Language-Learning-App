@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T06:27:45.819323Z",
+  "timestamp_local": "2026-12-29T09:57:45.819323+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 09:57:45 +0330",
+  "filename": "20261229-095745+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "cf375395760ce50f5784bfa697df5de6bfe295de936e77f8cda55e9f591a819c",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "length_repair": {
+      "digest": "cf375395760ce50f5784bfa697df5de6bfe295de936e77f8cda55e9f591a819c",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "questions": {
+      "digest": "c938801e071a980aba3de8c7c0381108fbcb8d62c72cc65a3f69a5bc906bb287",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "question_feasibility": {
+      "digest": "88e27d1a71686c87fd78b6c415cc2d3ed18aae701034cf6d99542d5cc90f4815",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "opportunity_review": {
+      "digest": "2c48e4fdc200bda59a0109b0e62a27fa0e5a2ab3c1971ce326b78847234b2d26",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "review": {
+      "digest": "bc6a4dd7bd550c73bf71b5e67ed33e0a47a7b32d0299616d73ed024a53f1e393",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    },
+    "refine": {
+      "digest": "a14bc1576c0a728844b1f4c7ecaf503426969f1de8d1223c7a17e33a0be43850",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free"
+    }
+  },
+  "artifact": "events/000002-20261229-095745+0330-configuration-stage-routes.json"
+}

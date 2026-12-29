@@ -1,0 +1,474 @@
+{
+  "sequence": 26,
+  "timestamp_utc": "2026-12-28T19:48:30.603371Z",
+  "timestamp_local": "2026-12-28T23:18:30.603371+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:30 +0330",
+  "filename": "20261228-231830+0330",
+  "stage": "reference_review",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "42f0d202-0472-41a7-92dc-1af4d6d13739",
+    "operation": "generate",
+    "request": {
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "criticism",
+          "topic": "work and social change",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-5",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3"
+              ]
+            },
+            {
+              "ref": "g-e",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-7",
+                "q-a-8"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "passage_version": "75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 66,
+          "text": "Rosa turned off the sewing machine and heard the plant hooter die."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 67,
+          "end": 104,
+          "text": "That was at four o'clock on a Friday."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 105,
+          "end": 197,
+          "text": "By six, she had signed for a severance envelope and joined the queue at the benefits office."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 198,
+          "end": 296,
+          "text": "Her town, named Meridan, once made upholstery fabric for half the furniture chains in the country."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 297,
+          "end": 365,
+          "text": "The mill counted three thousand workers in 1990 and now counts none."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 20,
+          "text": "Carmakers automated."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 21,
+          "end": 56,
+          "text": "Cheap imports arrived by container."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 57,
+          "end": 213,
+          "text": "Furniture firms moved their orders to towns where labour was cheaper and unions weaker, and Meridan's advantage in skilled hands dissolved almost overnight."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 214,
+          "end": 377,
+          "text": "Rosa herself retrained twice: she learned inventory software, then medical records, before a clinic closed and she returned to short shifts at a grocery warehouse."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 378,
+          "end": 490,
+          "text": "Her story is not unusual, and that is precisely what makes it a public problem rather than a private misfortune."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 98,
+          "text": "The question that policy tends to frame as a shortage of jobs is in fact a shortage of transition."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 99,
+          "end": 239,
+          "text": "When a single employer collapses, the skills of hundreds of people do not become worthless; they become unreadable to the systems that hire."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 240,
+          "end": 393,
+          "text": "A former supervisor's twenty years of coordinating shifts rarely appears on an online application form, because the form asks for keywords, not judgment."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 394,
+          "end": 532,
+          "text": "What Meridan lacked was not capability but a mechanism for converting capability into recognisable credentials and credible introductions."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 69,
+          "text": "Consider the training centre that opened beside the old mill in 2004."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 70,
+          "end": 146,
+          "text": "It promised to 'future-proof' the town with courses in coding and logistics."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 147,
+          "end": 200,
+          "text": "Enrolment was high for two years; completion was low."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 201,
+          "end": 374,
+          "text": "Trainees who had spent decades on production lines found sitting at screens all day alien, and local employers rarely hired graduates over applicants with recent experience."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 375,
+          "end": 560,
+          "text": "The centre's director later admitted that the curriculum had been designed by consultants who had never visited the town, a mistake that turned a reasonable idea into a wasted building."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 53,
+          "text": "Contrast this with the credit union two streets away."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 54,
+          "end": 121,
+          "text": "It began offering small loans to laid-off workers in the same year."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 122,
+          "end": 227,
+          "text": "The staff knew every borrower; they assessed character and repair skills rather than credit scores alone."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 228,
+          "end": 353,
+          "text": "Several of those borrowers started small repair garages and upholstery workshops that survived when the large plants did not."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 354,
+          "end": 476,
+          "text": "The credit union did not create more jobs in the aggregate, but it changed who got to try, and that changed who succeeded."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 100,
+          "text": "This is not an argument for cutting job-search obligations, nor for sentimentalising small business."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 101,
+          "end": 206,
+          "text": "Some workers cannot retrain, some towns cannot diversify, and the credit union's loans carried real risk."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 207,
+          "end": 354,
+          "text": "What it suggests is narrower but sharper: transition programmes succeed when they preserve a person's history instead of asking them to discard it."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 355,
+          "end": 562,
+          "text": "A curriculum aimed at strangers may raise enrolment figures while quietly wasting both public money and the remaining working years of people who were never given a fair assessment of what they already knew."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 118,
+          "text": "Rosa eventually became a shift leader at the warehouse, the same role she had held at the mill under a different name."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 119,
+          "end": 180,
+          "text": "The work did not pay enough, and it did not restore the town."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 181,
+          "end": 310,
+          "text": "Yet it preserved her habits of planning and teaching others, and those habits kept a crew together through two difficult winters."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 311,
+          "end": 489,
+          "text": "Her dignity survived not because a programme rescued her but because one employer, briefly and imperfectly, recognised what her previous employers had trained and then abandoned."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 128,
+          "text": "Places like Meridan are often discussed as problems of economic geography: capital moves, workers stay, and the two drift apart."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 129,
+          "end": 194,
+          "text": "A more honest account treats the gap as a failure of translation."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 195,
+          "end": 295,
+          "text": "The skills are there; the forums, references and institutions that once made them legible have gone."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 296,
+          "end": 413,
+          "text": "Rebuilding them is slower, less photogenic and more dependent on local judgment than most policy announcements admit."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 414,
+          "end": 485,
+          "text": "Yet without that work, the next plant closure will not merely end jobs."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 486,
+          "end": 569,
+          "text": "It will render the next Rosa unreadable to every employer who might have hired her."
+        }
+      ],
+      "reference_candidates": [
+        {
+          "id": "q-a-10-rc1",
+          "slot": "q-a-10",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "b",
+            "text": "she",
+            "sentence_id": "b4",
+            "start": 244,
+            "end": 247
+          },
+          "difficulty": "A2",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "options": [
+            {
+              "option_id": "A",
+              "text": "a clinic"
+            },
+            {
+              "option_id": "B",
+              "text": "inventory software"
+            },
+            {
+              "option_id": "C",
+              "text": "medical records"
+            },
+            {
+              "option_id": "D",
+              "text": "Rosa"
+            }
+          ],
+          "passage": {
+            "title": "Rebuilding Work After the Factory Gates Close",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Rosa turned off the sewing machine and heard the plant hooter die. That was at four o'clock on a Friday. By six, she had signed for a severance envelope and joined the queue at the benefits office. Her town, named Meridan, once made upholstery fabric for half the furniture chains in the country. The mill counted three thousand workers in 1990 and now counts none."
+              },
+              {
+                "ref": "b",
+                "text": "Carmakers automated. Cheap imports arrived by container. Furniture firms moved their orders to towns where labour was cheaper and unions weaker, and Meridan's advantage in skilled hands dissolved almost overnight. Rosa herself retrained twice: <u>she</u> learned inventory software, then medical records, before a clinic closed and she returned to short shifts at a grocery warehouse. Her story is not unusual, and that is precisely what makes it a public problem rather than a private misfortune."
+              },
+              {
+                "ref": "c",
+                "text": "The question that policy tends to frame as a shortage of jobs is in fact a shortage of transition. When a single employer collapses, the skills of hundreds of people do not become worthless; they become unreadable to the systems that hire. A former supervisor's twenty years of coordinating shifts rarely appears on an online application form, because the form asks for keywords, not judgment. What Meridan lacked was not capability but a mechanism for converting capability into recognisable credentials and credible introductions."
+              },
+              {
+                "ref": "d",
+                "text": "Consider the training centre that opened beside the old mill in 2004. It promised to 'future-proof' the town with courses in coding and logistics. Enrolment was high for two years; completion was low. Trainees who had spent decades on production lines found sitting at screens all day alien, and local employers rarely hired graduates over applicants with recent experience. The centre's director later admitted that the curriculum had been designed by consultants who had never visited the town, a mistake that turned a reasonable idea into a wasted building."
+              },
+              {
+                "ref": "e",
+                "text": "Contrast this with the credit union two streets away. It began offering small loans to laid-off workers in the same year. The staff knew every borrower; they assessed character and repair skills rather than credit scores alone. Several of those borrowers started small repair garages and upholstery workshops that survived when the large plants did not. The credit union did not create more jobs in the aggregate, but it changed who got to try, and that changed who succeeded."
+              },
+              {
+                "ref": "f",
+                "text": "This is not an argument for cutting job-search obligations, nor for sentimentalising small business. Some workers cannot retrain, some towns cannot diversify, and the credit union's loans carried real risk. What it suggests is narrower but sharper: transition programmes succeed when they preserve a person's history instead of asking them to discard it. A curriculum aimed at strangers may raise enrolment figures while quietly wasting both public money and the remaining working years of people who were never given a fair assessment of what they already knew."
+              },
+              {
+                "ref": "g",
+                "text": "Rosa eventually became a shift leader at the warehouse, the same role she had held at the mill under a different name. The work did not pay enough, and it did not restore the town. Yet it preserved her habits of planning and teaching others, and those habits kept a crew together through two difficult winters. Her dignity survived not because a programme rescued her but because one employer, briefly and imperfectly, recognised what her previous employers had trained and then abandoned."
+              },
+              {
+                "ref": "h",
+                "text": "Places like Meridan are often discussed as problems of economic geography: capital moves, workers stay, and the two drift apart. A more honest account treats the gap as a failure of translation. The skills are there; the forums, references and institutions that once made them legible have gone. Rebuilding them is slower, less photogenic and more dependent on local judgment than most policy announcements admit. Yet without that work, the next plant closure will not merely end jobs. It will render the next Rosa unreadable to every employer who might have hired her."
+              }
+            ]
+          }
+        }
+      ],
+      "segment": "reference_review",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000026-20261228-231830+0330-reference_review-operation-started.json"
+}

@@ -1,0 +1,689 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-28T16:25:56.618444Z",
+  "timestamp_local": "2026-12-28T19:55:56.618444+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:56 +0330",
+  "filename": "20261228-195556+0330",
+  "stage": "reference_review",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "81a78b97-4c22-4994-bcab-9150154e580e",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "81a78b97-4c22-4994-bcab-9150154e580e",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "public communication",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6"
+              ]
+            },
+            {
+              "ref": "g-e",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-7",
+                "q-a-8"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "site-90190535",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09. 2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+            },
+            {
+              "ref": "b",
+              "text": "The anchors hold markers site-90190535-02. They are sunk. The ropes and the sails are dry, and the oars are ready. 4571412: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 6092647: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9864099: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 4557582 2637660 5614499 5673816 5991786 2302344 3233252 6715793 3158254 7695931 6117207 5331229 5987186 6625815 4650335 9099052"
+            },
+            {
+              "ref": "c",
+              "text": "The anchors hold markers site-90190535-02. 790064: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 9575641: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 3406366: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 1338724: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9848147 4167564 194971 3907926 6013164 477097 4580303 4713534 1526117 1153038 9645768 4593714"
+            },
+            {
+              "ref": "d",
+              "text": "The anchors hold markers site-90190535-03. 1863482: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 1992927: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 9356335: The sandbank shifts south after storms, closing a channel that once reached the estuary. 5328588: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 5510842 8524119 5972401 7218026 4437569 4119624 7462247 1707146"
+            },
+            {
+              "ref": "e",
+              "text": "The anchors hold markers site-90190535-04. 277010: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2419173: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 2261960: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 6234963: The sandbank shifts south after storms, closing a channel that once reached the estuary. 9333799 616664 7695741 2337490 5628252 616016 5609367 3396475"
+            },
+            {
+              "ref": "f",
+              "text": "The anchors hold markers site-90190535-05. 4421077: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 4890133: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 5704717: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 949574: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8288256 6416691 9220912 17334 1538691 9753836 2631024 602307 7944879 7869331"
+            },
+            {
+              "ref": "g",
+              "text": "The anchors hold markers site-90190535-06. 1987107: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 581395: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 5803561: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 1477252: The sandbank shifts south after storms, closing a channel that once reached the estuary. 7042828 3669808 610418 118391 4418260 7196037 3322587 2504340 4864119 5989635"
+            },
+            {
+              "ref": "h",
+              "text": "The anchors hold markers site-90190535-07. 2760478: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2397115: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 4241826: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 6614150: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 1120997 2267741 2423710 8520104 2650080 7345694 4700469"
+            },
+            {
+              "ref": "i",
+              "text": "The anchors hold markers site-90190535-08. 4712589: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 5126924: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 674037: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 9478913: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 9758985 8892176 2484495 9530835 9728881 1114077 6363509 626107 1649840 7453138 2512611 7358145 8274883"
+            }
+          ]
+        }
+      ],
+      "passage_version": "8658975c71aca3e285c1d282bc7832ccefb798da2f0453198987dc2de2d5dca0",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 78,
+          "text": "The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 79,
+          "end": 171,
+          "text": "2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 172,
+          "end": 266,
+          "text": "4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 267,
+          "end": 367,
+          "text": "8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 368,
+          "end": 462,
+          "text": "7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 463,
+          "end": 542,
+          "text": "9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-02."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 43,
+          "end": 57,
+          "text": "They are sunk."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 58,
+          "end": 114,
+          "text": "The ropes and the sails are dry, and the oars are ready."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 115,
+          "end": 215,
+          "text": "4571412: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 216,
+          "end": 316,
+          "text": "6092647: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 317,
+          "end": 417,
+          "text": "9864099: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 418,
+          "end": 545,
+          "text": "4557582 2637660 5614499 5673816 5991786 2302344 3233252 6715793 3158254 7695931 6117207 5331229 5987186 6625815 4650335 9099052"
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-02."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 43,
+          "end": 142,
+          "text": "790064: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 143,
+          "end": 235,
+          "text": "9575641: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 236,
+          "end": 336,
+          "text": "3406366: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 337,
+          "end": 437,
+          "text": "1338724: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 438,
+          "end": 531,
+          "text": "9848147 4167564 194971 3907926 6013164 477097 4580303 4713534 1526117 1153038 9645768 4593714"
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-03."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 43,
+          "end": 143,
+          "text": "1863482: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 144,
+          "end": 244,
+          "text": "1992927: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 245,
+          "end": 342,
+          "text": "9356335: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 343,
+          "end": 436,
+          "text": "5328588: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 437,
+          "end": 500,
+          "text": "5510842 8524119 5972401 7218026 4437569 4119624 7462247 1707146"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-04."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 43,
+          "end": 139,
+          "text": "277010: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 140,
+          "end": 238,
+          "text": "2419173: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 239,
+          "end": 339,
+          "text": "2261960: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 340,
+          "end": 437,
+          "text": "6234963: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 438,
+          "end": 499,
+          "text": "9333799 616664 7695741 2337490 5628252 616016 5609367 3396475"
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-05."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 43,
+          "end": 141,
+          "text": "4421077: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 142,
+          "end": 235,
+          "text": "4890133: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 236,
+          "end": 336,
+          "text": "5704717: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 337,
+          "end": 430,
+          "text": "949574: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 431,
+          "end": 507,
+          "text": "8288256 6416691 9220912 17334 1538691 9753836 2631024 602307 7944879 7869331"
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-06."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 43,
+          "end": 137,
+          "text": "1987107: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 138,
+          "end": 237,
+          "text": "581395: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 238,
+          "end": 330,
+          "text": "5803561: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 331,
+          "end": 428,
+          "text": "1477252: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 429,
+          "end": 506,
+          "text": "7042828 3669808 610418 118391 4418260 7196037 3322587 2504340 4864119 5989635"
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-07."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 43,
+          "end": 140,
+          "text": "2760478: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 141,
+          "end": 241,
+          "text": "2397115: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 242,
+          "end": 342,
+          "text": "4241826: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 343,
+          "end": 443,
+          "text": "6614150: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 444,
+          "end": 499,
+          "text": "1120997 2267741 2423710 8520104 2650080 7345694 4700469"
+        },
+        {
+          "id": "i1",
+          "paragraph": "i",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-08."
+        },
+        {
+          "id": "i2",
+          "paragraph": "i",
+          "start": 43,
+          "end": 135,
+          "text": "4712589: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "i3",
+          "paragraph": "i",
+          "start": 136,
+          "end": 229,
+          "text": "5126924: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "i4",
+          "paragraph": "i",
+          "start": 230,
+          "end": 329,
+          "text": "674037: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "i5",
+          "paragraph": "i",
+          "start": 330,
+          "end": 422,
+          "text": "9478913: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "i6",
+          "paragraph": "i",
+          "start": 423,
+          "end": 525,
+          "text": "9758985 8892176 2484495 9530835 9728881 1114077 6363509 626107 1649840 7453138 2512611 7358145 8274883"
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-e",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-e",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        }
+      ],
+      "reference_candidates": [
+        {
+          "id": "ref-register",
+          "slot": "q-a-3",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "b",
+            "text": "They",
+            "sentence_id": "b2"
+          },
+          "context_sentence_ids": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "options": [
+            "The anchors",
+            "the oars",
+            "The ropes",
+            "the sails"
+          ]
+        }
+      ],
+      "segment": "reference_review",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000013-20261228-195556+0330-reference_review-operation-started.json"
+}

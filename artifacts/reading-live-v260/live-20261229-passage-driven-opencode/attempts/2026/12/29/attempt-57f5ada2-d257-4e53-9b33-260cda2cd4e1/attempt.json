@@ -1,0 +1,122 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "57f5ada2-d257-4e53-9b33-260cda2cd4e1",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "C1",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-29T10:57:44.723168+03:30",
+    "timestamp_utc": "2026-12-29T07:27:44.723168Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-29T10:57:52.412598+03:30",
+    "timestamp_utc": "2026-12-29T07:27:52.412598Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000011-20261229-105752+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "rate_limit",
+    "provider_transport": "rejected",
+    "approval": "rejected"
+  },
+  "operation_count": 1,
+  "usage": {
+    "operations": 1,
+    "requests_attempted": 1,
+    "responses_received": 1,
+    "validation_failures": 0
+  },
+  "provider_and_model": {
+    "passage": {
+      "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "length_repair": {
+      "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "questions": {
+      "digest": "543e5e07c597be56528ed7d8046f470b56a8c840a66aec7272381705ca193827",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "question_feasibility": {
+      "digest": "f264feb2f1f687c876f327fa886fcc02a5ddc547b3f7e19d956a1be0ad1025a5",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "opportunity_review": {
+      "digest": "df17d864dfe8a88dd254cbd4dc02302aa6f2fb11a703972afd1b5aa56d3d62a7",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "review": {
+      "digest": "7f9d8404ee3b34eb36ae88f8779c5e64e6fa5b9124e976af33e3561b35505273",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "refine": {
+      "digest": "77e07db0b2e7aae75c9ba8e42be5541aea8a507ada9628981333f590d4e229b1",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    }
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000003-20261229-105745+0330-configuration-assessment-contract.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000009-20261229-105752+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000010-20261229-105752+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000011-20261229-105752+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000009-20261229-105752+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "rate_limit"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261229-105744+0330-attempt-created.json",
+    "events/000002-20261229-105745+0330-configuration-stage-routes.json",
+    "events/000003-20261229-105745+0330-configuration-assessment-contract.json",
+    "events/000004-20261229-105745+0330-passage-passage-blueprint.json",
+    "events/000005-20261229-105745+0330-passage-operation-started.json",
+    "events/000006-20261229-105752+0330-passage-wire-body.json",
+    "events/000007-20261229-105752+0330-passage-http-result.json",
+    "events/000008-20261229-105752+0330-passage-operation-finished.json",
+    "events/000009-20261229-105752+0330-provider_transport-validation-rejected.json",
+    "events/000010-20261229-105752+0330-approval-candidate-rejected.json",
+    "events/000011-20261229-105752+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "rate_limit",
+  "last_completed_stage": "configuration"
+}

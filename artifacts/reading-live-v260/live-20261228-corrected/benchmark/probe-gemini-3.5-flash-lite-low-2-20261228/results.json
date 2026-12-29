@@ -1,0 +1,182 @@
+{
+  "label": "probe-gemini-3.5-flash-lite-low-2-20261228",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "output_mode": "strict_json_schema",
+  "stop_reason": null,
+  "aggregate": {
+    "total": 1,
+    "total_cases": 1,
+    "review_requested": 1,
+    "structural_decisions": 0,
+    "schema_valid": 1,
+    "contract_valid": 0,
+    "correct": 0,
+    "incorrect": 0,
+    "inconclusive": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "true_negative": 0,
+    "false_negative": 0,
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "decisive_coverage": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "clean_case_acceptance": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "defective_case_rejection": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "errors": {
+      "contract": 1
+    },
+    "answer_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "evidence": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "runs": [
+        {
+          "case": "clean",
+          "expected_acceptance": true,
+          "review_requested": true,
+          "latency_ms": 4828,
+          "usage": {
+            "prompt_tokens": 5047,
+            "input_tokens": 5047,
+            "completion_tokens": 1563,
+            "output_tokens": 1563,
+            "total_tokens": 6610,
+            "reported_total_tokens": 6610
+          },
+          "schema_valid": true,
+          "normalizations": [
+            "unpack_review_slots"
+          ],
+          "contract_valid": false,
+          "review_error": "synthesis_span",
+          "error_source": "contract",
+          "defects": [
+            {
+              "stage": "review_response_evidence",
+              "code": "synthesis_span",
+              "entity": "q-a-10",
+              "path": [
+                "evidence"
+              ],
+              "observed": "synthesis_span",
+              "category": "contract",
+              "severity": null,
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "expected": "Cite exact evidence in two different paragraphs for synthesis.",
+              "required_correction": "Cite exact evidence in two different paragraphs for synthesis.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "questions",
+                "options"
+              ],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "retry_review"
+            }
+          ],
+          "posts_used": 1
+        }
+      ],
+      "decision_consistency": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  ],
+  "completed_at": "2026-12-28T09:36:04.202041+00:00"
+}

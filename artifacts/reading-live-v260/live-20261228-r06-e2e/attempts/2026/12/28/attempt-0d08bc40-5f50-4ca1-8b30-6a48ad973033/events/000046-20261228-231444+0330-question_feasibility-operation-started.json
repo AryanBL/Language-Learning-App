@@ -1,0 +1,1729 @@
+{
+  "sequence": 46,
+  "timestamp_utc": "2026-12-28T19:44:44.021969Z",
+  "timestamp_local": "2026-12-28T23:14:44.021969+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:14:44 +0330",
+  "filename": "20261228-231444+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "25ebc233-00c5-4783-bdda-073ad9ceb32d",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "25ebc233-00c5-4783-bdda-073ad9ceb32d",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "work and social change",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-4",
+                "q-a-5"
+              ]
+            },
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "Work, Worth, and the Claims of Change",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Factories close. Offices empty. A manager posts the news at noon, and within an hour the parking lot is half empty. Ana reads the message and calls her mother. This is the everyday face of economic change, often treated as progress that inevitably lifts everyone. I do not. Work is more than income: it gives a person a role, a routine, and a reason to be somewhere at eight in the morning. Take away the job, and something less visible disappears too. That view drives the argument here."
+            },
+            {
+              "ref": "b",
+              "text": "For a century, steady jobs gave millions a firm footing. A single factory could support a whole town: the school, the church, the diner, the hardware store. Then automation and trade shifted the ground. Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns. Some costs fell on workers and towns, which lost wages, population, and confidence. Both stories are true, and neither cancels the other. A fair argument must hold them together rather than choose the comfortable half."
+            },
+            {
+              "ref": "c",
+              "text": "My first reason is simple but easily overlooked. Work builds skill, pride, and belonging. A job teaches a person how to be useful, and usefulness is confirmed by other people who depend on the work being done. It also places that person among others, in a shared schedule and a shared set of names. When the job goes, those goods often go too. They do not appear in paychecks, and no statistic records them. Yet they shape a life, and this loss is real even when the bank balance looks the same."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a concrete case. A plant closes in a town built around it. The factory job paid well. It also organized the week, from the Monday shift to the Friday whistle, and gave neighbors a shared purpose. Some workers retrain and move. Others stay and search, driving an hour for interviews that lead nowhere. The skills remain. They simply have no setting in which to be used. A call center opens with lower pay and watched, timed, scripted work. That is not the same. Ana learns this when her mother says, “Your father was somebody there.”"
+            },
+            {
+              "ref": "e",
+              "text": "An alternative view deserves a fair hearing. Economists say change creates new roles, and historically it often has. They point to cheaper goods for everyone, which help the poor most of all. They also note that workers can retrain, and many do, finding better-paid work in new sectors. This view has force: it explains why many gain and why blocking change can protect the wrong things. It does not explain why some places lose twice—first the work, then the young, who leave for cities and do not return. The claim is true in part but misses local weight."
+            },
+            {
+              "ref": "f",
+              "text": "Yet I must qualify my own claim. Not every loss deserves a rescue, and nostalgia is a poor guide to policy. Sometimes a job is bad—dangerous, dull, or demeaning—and its disappearance may be a release rather than a wound. In that case, closing may help. The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting. The argument must ask that question carefully. Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+            },
+            {
+              "ref": "g",
+              "text": "The two views differ in implication. If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional. If work is also identity, then a town can lose more than wages. It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial. The economist counts the first and calls it complete. The worker lives the second and is told it cannot be counted. A good reading must count both."
+            },
+            {
+              "ref": "h",
+              "text": "My conclusion is therefore qualified. I do not oppose change, nor pretend that old jobs can be frozen in place. I oppose cost-blind change that records the gains and forgets the losses. Policy should protect income and dignity together, not one at the expense of the other. It should help people move, but also help places last through the transition. It should treat work as a material fact and a social one at the same time. Change is welcome. Its costs must be named, and named before the damage is done."
+            }
+          ]
+        }
+      ],
+      "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 16,
+          "text": "Factories close."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 17,
+          "end": 31,
+          "text": "Offices empty."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 32,
+          "end": 115,
+          "text": "A manager posts the news at noon, and within an hour the parking lot is half empty."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 116,
+          "end": 159,
+          "text": "Ana reads the message and calls her mother."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 160,
+          "end": 263,
+          "text": "This is the everyday face of economic change, often treated as progress that inevitably lifts everyone."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 264,
+          "end": 273,
+          "text": "I do not."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 274,
+          "end": 390,
+          "text": "Work is more than income: it gives a person a role, a routine, and a reason to be somewhere at eight in the morning."
+        },
+        {
+          "id": "a8",
+          "paragraph": "a",
+          "start": 391,
+          "end": 452,
+          "text": "Take away the job, and something less visible disappears too."
+        },
+        {
+          "id": "a9",
+          "paragraph": "a",
+          "start": 453,
+          "end": 488,
+          "text": "That view drives the argument here."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 56,
+          "text": "For a century, steady jobs gave millions a firm footing."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 57,
+          "end": 156,
+          "text": "A single factory could support a whole town: the school, the church, the diner, the hardware store."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 157,
+          "end": 202,
+          "text": "Then automation and trade shifted the ground."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 203,
+          "end": 289,
+          "text": "Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 290,
+          "end": 373,
+          "text": "Some costs fell on workers and towns, which lost wages, population, and confidence."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 374,
+          "end": 427,
+          "text": "Both stories are true, and neither cancels the other."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 428,
+          "end": 508,
+          "text": "A fair argument must hold them together rather than choose the comfortable half."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 48,
+          "text": "My first reason is simple but easily overlooked."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 49,
+          "end": 89,
+          "text": "Work builds skill, pride, and belonging."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 90,
+          "end": 209,
+          "text": "A job teaches a person how to be useful, and usefulness is confirmed by other people who depend on the work being done."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 210,
+          "end": 298,
+          "text": "It also places that person among others, in a shared schedule and a shared set of names."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 299,
+          "end": 343,
+          "text": "When the job goes, those goods often go too."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 344,
+          "end": 407,
+          "text": "They do not appear in paychecks, and no statistic records them."
+        },
+        {
+          "id": "c7",
+          "paragraph": "c",
+          "start": 408,
+          "end": 495,
+          "text": "Yet they shape a life, and this loss is real even when the bank balance looks the same."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 25,
+          "text": "Consider a concrete case."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 26,
+          "end": 67,
+          "text": "A plant closes in a town built around it."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 68,
+          "end": 94,
+          "text": "The factory job paid well."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 95,
+          "end": 204,
+          "text": "It also organized the week, from the Monday shift to the Friday whistle, and gave neighbors a shared purpose."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 205,
+          "end": 235,
+          "text": "Some workers retrain and move."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 236,
+          "end": 309,
+          "text": "Others stay and search, driving an hour for interviews that lead nowhere."
+        },
+        {
+          "id": "d7",
+          "paragraph": "d",
+          "start": 310,
+          "end": 328,
+          "text": "The skills remain."
+        },
+        {
+          "id": "d8",
+          "paragraph": "d",
+          "start": 329,
+          "end": 377,
+          "text": "They simply have no setting in which to be used."
+        },
+        {
+          "id": "d9",
+          "paragraph": "d",
+          "start": 378,
+          "end": 447,
+          "text": "A call center opens with lower pay and watched, timed, scripted work."
+        },
+        {
+          "id": "d10",
+          "paragraph": "d",
+          "start": 448,
+          "end": 469,
+          "text": "That is not the same."
+        },
+        {
+          "id": "d11",
+          "paragraph": "d",
+          "start": 470,
+          "end": 541,
+          "text": "Ana learns this when her mother says, “Your father was somebody there.”"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 44,
+          "text": "An alternative view deserves a fair hearing."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 45,
+          "end": 116,
+          "text": "Economists say change creates new roles, and historically it often has."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 117,
+          "end": 191,
+          "text": "They point to cheaper goods for everyone, which help the poor most of all."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 192,
+          "end": 286,
+          "text": "They also note that workers can retrain, and many do, finding better-paid work in new sectors."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 287,
+          "end": 387,
+          "text": "This view has force: it explains why many gain and why blocking change can protect the wrong things."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 388,
+          "end": 506,
+          "text": "It does not explain why some places lose twice—first the work, then the young, who leave for cities and do not return."
+        },
+        {
+          "id": "e7",
+          "paragraph": "e",
+          "start": 507,
+          "end": 557,
+          "text": "The claim is true in part but misses local weight."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 32,
+          "text": "Yet I must qualify my own claim."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 33,
+          "end": 107,
+          "text": "Not every loss deserves a rescue, and nostalgia is a poor guide to policy."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 108,
+          "end": 220,
+          "text": "Sometimes a job is bad—dangerous, dull, or demeaning—and its disappearance may be a release rather than a wound."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 221,
+          "end": 252,
+          "text": "In that case, closing may help."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 253,
+          "end": 390,
+          "text": "The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 391,
+          "end": 437,
+          "text": "The argument must ask that question carefully."
+        },
+        {
+          "id": "f7",
+          "paragraph": "f",
+          "start": 438,
+          "end": 531,
+          "text": "Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 36,
+          "text": "The two views differ in implication."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 37,
+          "end": 162,
+          "text": "If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 163,
+          "end": 226,
+          "text": "If work is also identity, then a town can lose more than wages."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 227,
+          "end": 347,
+          "text": "It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 348,
+          "end": 401,
+          "text": "The economist counts the first and calls it complete."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 402,
+          "end": 463,
+          "text": "The worker lives the second and is told it cannot be counted."
+        },
+        {
+          "id": "g7",
+          "paragraph": "g",
+          "start": 464,
+          "end": 495,
+          "text": "A good reading must count both."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 37,
+          "text": "My conclusion is therefore qualified."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 38,
+          "end": 111,
+          "text": "I do not oppose change, nor pretend that old jobs can be frozen in place."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 112,
+          "end": 185,
+          "text": "I oppose cost-blind change that records the gains and forgets the losses."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 186,
+          "end": 273,
+          "text": "Policy should protect income and dignity together, not one at the expense of the other."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 274,
+          "end": 351,
+          "text": "It should help people move, but also help places last through the transition."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 352,
+          "end": 426,
+          "text": "It should treat work as a material fact and a social one at the same time."
+        },
+        {
+          "id": "h7",
+          "paragraph": "h",
+          "start": 427,
+          "end": 445,
+          "text": "Change is welcome."
+        },
+        {
+          "id": "h8",
+          "paragraph": "h",
+          "start": 446,
+          "end": 507,
+          "text": "Its costs must be named, and named before the damage is done."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "requirement": "A referring expression with one defensible antecedent and three credible, difficulty-appropriate alternatives that passage evidence eliminates. Include a prior antecedent of at most four words and three genuine competing antecedents that the text rules out. Integrate the competing entities or concepts naturally in the discourse."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        }
+      ],
+      "pronoun_coordinates": {
+        "a4": [
+          [
+            148,
+            151,
+            "her"
+          ]
+        ],
+        "a5": [
+          [
+            160,
+            164,
+            "This"
+          ],
+          [
+            232,
+            236,
+            "that"
+          ]
+        ],
+        "a7": [
+          [
+            300,
+            302,
+            "it"
+          ]
+        ],
+        "a9": [
+          [
+            453,
+            457,
+            "That"
+          ]
+        ],
+        "b4": [
+          [
+            244,
+            247,
+            "who"
+          ]
+        ],
+        "b5": [
+          [
+            328,
+            333,
+            "which"
+          ]
+        ],
+        "b7": [
+          [
+            454,
+            458,
+            "them"
+          ]
+        ],
+        "c3": [
+          [
+            175,
+            178,
+            "who"
+          ]
+        ],
+        "c4": [
+          [
+            210,
+            212,
+            "It"
+          ],
+          [
+            225,
+            229,
+            "that"
+          ]
+        ],
+        "c5": [
+          [
+            318,
+            323,
+            "those"
+          ]
+        ],
+        "c6": [
+          [
+            344,
+            348,
+            "They"
+          ],
+          [
+            402,
+            406,
+            "them"
+          ]
+        ],
+        "c7": [
+          [
+            412,
+            416,
+            "they"
+          ],
+          [
+            435,
+            439,
+            "this"
+          ]
+        ],
+        "d2": [
+          [
+            64,
+            66,
+            "it"
+          ]
+        ],
+        "d4": [
+          [
+            95,
+            97,
+            "It"
+          ]
+        ],
+        "d6": [
+          [
+            291,
+            295,
+            "that"
+          ]
+        ],
+        "d8": [
+          [
+            329,
+            333,
+            "They"
+          ],
+          [
+            360,
+            365,
+            "which"
+          ]
+        ],
+        "d10": [
+          [
+            448,
+            452,
+            "That"
+          ]
+        ],
+        "d11": [
+          [
+            481,
+            485,
+            "this"
+          ],
+          [
+            491,
+            494,
+            "her"
+          ]
+        ],
+        "e2": [
+          [
+            103,
+            105,
+            "it"
+          ]
+        ],
+        "e3": [
+          [
+            117,
+            121,
+            "They"
+          ],
+          [
+            159,
+            164,
+            "which"
+          ]
+        ],
+        "e4": [
+          [
+            192,
+            196,
+            "They"
+          ],
+          [
+            207,
+            211,
+            "that"
+          ]
+        ],
+        "e5": [
+          [
+            287,
+            291,
+            "This"
+          ],
+          [
+            308,
+            310,
+            "it"
+          ]
+        ],
+        "e6": [
+          [
+            388,
+            390,
+            "It"
+          ],
+          [
+            467,
+            470,
+            "who"
+          ]
+        ],
+        "f3": [
+          [
+            165,
+            168,
+            "its"
+          ]
+        ],
+        "f4": [
+          [
+            224,
+            228,
+            "that"
+          ]
+        ],
+        "f5": [
+          [
+            311,
+            313,
+            "It"
+          ],
+          [
+            317,
+            320,
+            "who"
+          ],
+          [
+            340,
+            343,
+            "who"
+          ]
+        ],
+        "f6": [
+          [
+            413,
+            417,
+            "that"
+          ]
+        ],
+        "f7": [
+          [
+            448,
+            450,
+            "it"
+          ],
+          [
+            501,
+            504,
+            "who"
+          ]
+        ],
+        "g4": [
+          [
+            227,
+            229,
+            "It"
+          ],
+          [
+            239,
+            242,
+            "its"
+          ],
+          [
+            274,
+            284,
+            "themselves"
+          ],
+          [
+            298,
+            302,
+            "they"
+          ]
+        ],
+        "g5": [
+          [
+            389,
+            391,
+            "it"
+          ]
+        ],
+        "g6": [
+          [
+            442,
+            444,
+            "it"
+          ]
+        ],
+        "h2": [
+          [
+            74,
+            78,
+            "that"
+          ]
+        ],
+        "h3": [
+          [
+            139,
+            143,
+            "that"
+          ]
+        ],
+        "h5": [
+          [
+            274,
+            276,
+            "It"
+          ]
+        ],
+        "h6": [
+          [
+            352,
+            354,
+            "It"
+          ]
+        ],
+        "h8": [
+          [
+            446,
+            449,
+            "Its"
+          ]
+        ]
+      },
+      "reference_repairs": [
+        {
+          "candidate": {
+            "id": "rc-q-a-9-1",
+            "slot": "q-a-9",
+            "reference_type": "pronoun",
+            "target": {
+              "paragraph": "c",
+              "text": "It",
+              "sentence_id": "c4",
+              "start": 210,
+              "end": 212
+            },
+            "antecedent": {
+              "paragraph": "c",
+              "text": "A job",
+              "sentence_id": "c3"
+            },
+            "context_sentence_ids": [
+              "c2",
+              "c3",
+              "c4"
+            ],
+            "grammatical_explanation": "In c4, \"It also places that person among others...\" the subject pronoun is singular and non-human, and its predicate must describe what a job does in addition to \"teaches\" (c3). \"A job\" (c3) is the singular inanimate subject of the immediately preceding clause and supplies the parallel action (also places... alongside teaches...). No intervening plural or competing singular noun (skill, pride, belonging, usefulness, other people) fits a predicate about placing someone among others.",
+            "distractors": [
+              {
+                "text": "skill",
+                "initial_plausibility": "c2 lists \"skill, pride, and belonging\" as things work builds, so a reader may carry the nearest of those nouns forward as the referent of \"It.\"",
+                "shared_features": "Both are singular and are associated with the same sentence about work; both can be seen as something a job “places” among people.",
+                "elimination": "\"Skill\" is not a place, agent, or setting and cannot literally \"place that person among others\"; the coordinated list is plural material, and \"skill\" alone is never the subject of a placing action.",
+                "evidence_sentence_ids": [
+                  "c2",
+                  "c3",
+                  "c4"
+                ]
+              },
+              {
+                "text": "usefulness",
+                "initial_plausibility": "\"Usefulness\" is the immediately preceding noun in c3 and is confirmed by other people, so it is temporally closest and semantically tied to the workplace.",
+                "shared_features": "Both are singular abstract/entity nouns in c3-c4 with a workplace role, and both can notionally involve other people.",
+                "elimination": "\"Usefulness\" is confirmed by others and cannot \"place that person among others\"; the pronoun's predicate is about social placement, which is the specific action ascribed to the job, not to usefulness.",
+                "evidence_sentence_ids": [
+                  "c3",
+                  "c4"
+                ]
+              },
+              {
+                "text": "the work",
+                "initial_plausibility": "c3 ends with \"the work being done,\" a singular noun phrase that could be read as the antecedent of the following \"It.\"",
+                "shared_features": "Both are singular noun phrases in adjacent clauses and both are job-related, so either could appear in a place-and-people sentence.",
+                "elimination": "\"The work\" is the object inside a dependent clause describing what others depend on, not an entity that places the person into a schedule; only the job, as the subject of c3, performs the placing action.",
+                "evidence_sentence_ids": [
+                  "c3",
+                  "c4"
+                ]
+              }
+            ]
+          },
+          "difficulty": "A2",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "defects": [
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            }
+          ]
+        },
+        {
+          "candidate": {
+            "id": "rc-q-a-9-2",
+            "slot": "q-a-9",
+            "reference_type": "nominal",
+            "target": {
+              "paragraph": "d",
+              "text": "The skills",
+              "sentence_id": "d7",
+              "start": 310,
+              "end": 320
+            },
+            "antecedent": {
+              "paragraph": "c",
+              "text": "Work builds skill",
+              "sentence_id": "c2"
+            },
+            "context_sentence_ids": [
+              "c2",
+              "c3",
+              "d2",
+              "d3",
+              "d4",
+              "d7",
+              "d8"
+            ],
+            "grammatical_explanation": "\"The skills\" in d7 is a definite nominal with a missing plural antecedent: c2 says \"Work builds skill,\" and c3-c4 specify that a job teaches usefulness and places the worker in shared routines. Unlike \"the factory job,\" which is an active agent that pays and organizes, or \"the town,\" which is a place, skills are the worker-held capacities that can survive a plant closing and have \"no setting in which to be used\" (d8). The definite article signals an entity already introduced by the conceptual antecedent in c2.",
+            "distractors": [
+              {
+                "text": "the factory job",
+                "initial_plausibility": "d3-d4 describe the factory job as paying well and organizing the week, so a reader may treat the closing plant's job as the subject of d7.",
+                "shared_features": "Both are definite noun phrases in the case narrative, and both are things that can be described as remaining after the plant closes.",
+                "elimination": "d7 says the skills remain and d8 says they have no setting; a job cannot remain yet lack a setting in which to be used — only concrete capacities can be unused. The job has already ended and cannot be a retained capacity.",
+                "evidence_sentence_ids": [
+                  "d2",
+                  "d3",
+                  "d4",
+                  "d7",
+                  "d8"
+                ]
+              },
+              {
+                "text": "some workers",
+                "initial_plausibility": "d5 begins \"Some workers retrain and move,\" and multitudes stand in as the people associated with the surviving capacity.",
+                "shared_features": "Both are plural noun phrases connected to the plant closing, and both are plausibly the subject of a sentence about what remains.",
+                "elimination": "d6 contrasts \"Others\" who stay, and d7 shifts to what remains of the skill set, not which people remain: workers can drive an hour for interviews, but they are not \"used\" in a setting. The plural people referent does not fit the inanimate passive \"to be used.\"",
+                "evidence_sentence_ids": [
+                  "d5",
+                  "d6",
+                  "d7",
+                  "d8"
+                ]
+              },
+              {
+                "text": "a call center",
+                "initial_plausibility": "d9 introduces \"A call center\" with \"watched, timed, scripted work,\" which is itself a setting the following sentences discuss.",
+                "shared_features": "Both are work-related nouns and d7/d8 speak of a setting for work, so the call center looks like a candidate target.",
+                "elimination": "A call center is a place, not something that remains without a setting; d8's relative clause \"no setting in which to be used\" describes what the skills lack, not what the call center is. The call center opens later and supplies a different, lesser setting, not an unused capacity.",
+                "evidence_sentence_ids": [
+                  "d7",
+                  "d8",
+                  "d9",
+                  "d10"
+                ]
+              }
+            ]
+          },
+          "difficulty": "A2",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "defects": [
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "D"
+              ],
+              "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "C"
+              ],
+              "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "grammatical_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with a grammatically compatible phrase.",
+              "required_correction": "Replace the option with a grammatically compatible phrase.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "semantic_distractor_mismatch",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Replace the option with one that can plausibly fill the role.",
+              "required_correction": "Replace the option with one that can plausibly fill the role.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "replace_distractor"
+            },
+            {
+              "stage": "reference_review",
+              "code": "implausible_distractor",
+              "entity": "q-a-9",
+              "path": [
+                "distractors",
+                "B"
+              ],
+              "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+              "category": "educational",
+              "severity": null,
+              "expected": "Choose a competing interpretation that the context can eliminate.",
+              "required_correction": "Choose a competing interpretation that the context can eliminate.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "available_identifiers": [],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "refine_question",
+              "repair_action": "strengthen_distractor"
+            }
+          ]
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000046-20261228-231444+0330-question_feasibility-operation-started.json"
+}

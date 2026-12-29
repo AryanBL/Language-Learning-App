@@ -1,0 +1,116 @@
+{
+  "sequence": 42,
+  "timestamp_utc": "2026-12-28T16:25:54.538964Z",
+  "timestamp_local": "2026-12-28T19:55:54.538964+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:54 +0330",
+  "filename": "20261228-195554+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-5"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-5",
+        "before": {
+          "slot": "q-a-5",
+          "prompt": "What site-63789530 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-5",
+          "prompt": "What site-63789530 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "A new plausible alternative."
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-1",
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "7641b1bcdef1b1419230f74a5bb4af248c556dcbbfe039ab9c45538a93873dfd",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000042-20261228-195554+0330-refine-refinement-validated.json"
+}

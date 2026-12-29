@@ -1,0 +1,160 @@
+{
+  "sequence": 4,
+  "timestamp_utc": "2026-12-28T16:22:21.739540Z",
+  "timestamp_local": "2026-12-28T19:52:21.739540+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:52:21 +0330",
+  "filename": "20261228-195221+0330",
+  "stage": "passage",
+  "event": "opportunity-blueprint",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "slot": "passage-a",
+    "level": "C1",
+    "target_words": 675,
+    "paragraphs": [
+      {
+        "ref": "a",
+        "objective": "Introduce the subject through a specific situation",
+        "advisory_words": 85
+      },
+      {
+        "ref": "b",
+        "objective": "Explain the relevant background",
+        "advisory_words": 85
+      },
+      {
+        "ref": "c",
+        "objective": "Explain how the central process works",
+        "advisory_words": 85
+      },
+      {
+        "ref": "d",
+        "objective": "Make that explanation concrete with an example",
+        "advisory_words": 84
+      },
+      {
+        "ref": "e",
+        "objective": "Compare another case or perspective",
+        "advisory_words": 84
+      },
+      {
+        "ref": "f",
+        "objective": "Explain a constraint, exception or complication",
+        "advisory_words": 84
+      },
+      {
+        "ref": "g",
+        "objective": "Connect earlier details to an implication",
+        "advisory_words": 84
+      },
+      {
+        "ref": "h",
+        "objective": "Explain the wider significance using the details already developed",
+        "advisory_words": 84
+      }
+    ],
+    "required_opportunities": [
+      {
+        "slot": "q-a-1",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "competency": "R03",
+        "difficulty": "C2",
+        "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "evidence_scope": "contextual",
+        "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+      },
+      {
+        "slot": "q-a-2",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R09",
+        "difficulty": "C2",
+        "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+        "evidence_scope": "cross_paragraph",
+        "requirement": "Complementary information in separate paragraphs that must be combined."
+      },
+      {
+        "slot": "q-a-3",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R08",
+        "difficulty": "B2",
+        "group": "g-c",
+        "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "evidence_scope": "contextual",
+        "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+      },
+      {
+        "slot": "q-a-4",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R05",
+        "difficulty": "B2",
+        "group": "g-c",
+        "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+        "evidence_scope": "contextual",
+        "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+      },
+      {
+        "slot": "q-a-5",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "reading_operation": "Identify the main message or summarize the text as a whole.",
+        "evidence_scope": "whole_passage",
+        "requirement": "A coherent central message developed across the passage."
+      },
+      {
+        "slot": "q-a-6",
+        "family": "MATCHING_FEATURES",
+        "competency": "R07",
+        "difficulty": "C1",
+        "group": "g-e",
+        "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+        "evidence_scope": "whole_passage_search",
+        "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+      },
+      {
+        "slot": "q-a-7",
+        "family": "MATCHING_FEATURES",
+        "competency": "R04",
+        "difficulty": "C1",
+        "group": "g-e",
+        "reading_operation": "Derive a warranted implication from textual clues.",
+        "evidence_scope": "contextual",
+        "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+      },
+      {
+        "slot": "q-a-8",
+        "family": "REFERENCE_IDENTIFICATION",
+        "competency": "R06",
+        "difficulty": "A2",
+        "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+        "evidence_scope": "target_and_antecedent",
+        "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+      },
+      {
+        "slot": "q-a-9",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A1",
+        "max_words": 4,
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+        "evidence_scope": "opening",
+        "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+      },
+      {
+        "slot": "q-a-10",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A1",
+        "max_words": 4,
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+        "evidence_scope": "opening",
+        "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+      }
+    ]
+  },
+  "artifact": "events/000004-20261228-195221+0330-passage-opportunity-blueprint.json"
+}

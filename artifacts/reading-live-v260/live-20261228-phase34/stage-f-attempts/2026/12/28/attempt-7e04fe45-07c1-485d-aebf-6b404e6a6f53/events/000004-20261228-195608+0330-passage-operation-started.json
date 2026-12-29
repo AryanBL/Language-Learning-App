@@ -1,0 +1,279 @@
+{
+  "sequence": 4,
+  "timestamp_utc": "2026-12-28T16:26:08.876678Z",
+  "timestamp_local": "2026-12-28T19:56:08.876678+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:08 +0330",
+  "filename": "20261228-195608+0330",
+  "stage": "passage",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "module_id": "08379ed7-0fea-48c9-b971-a26dd4bd868c",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "08379ed7-0fea-48c9-b971-a26dd4bd868c",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "public communication",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6"
+              ]
+            },
+            {
+              "ref": "g-e",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-7",
+                "q-a-8"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "passage_plan": {
+        "level": "C1",
+        "target_words": 675,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84
+          }
+        ],
+        "required_opportunities": [
+          {
+            "slot": "q-a-1",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A1",
+            "max_words": 4,
+            "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+            "evidence_scope": "opening",
+            "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+          },
+          {
+            "slot": "q-a-2",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A1",
+            "max_words": 4,
+            "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+            "evidence_scope": "opening",
+            "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+          },
+          {
+            "slot": "q-a-3",
+            "family": "REFERENCE_IDENTIFICATION",
+            "competency": "R06",
+            "difficulty": "A2",
+            "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+            "evidence_scope": "target_and_antecedent",
+            "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+          },
+          {
+            "slot": "q-a-4",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R01",
+            "difficulty": "B1",
+            "reading_operation": "Identify the main message or summarize the text as a whole.",
+            "evidence_scope": "whole_passage",
+            "requirement": "A coherent central message developed across the passage."
+          },
+          {
+            "slot": "q-a-5",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R08",
+            "difficulty": "B2",
+            "group": "g-d",
+            "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "evidence_scope": "contextual",
+            "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+          },
+          {
+            "slot": "q-a-6",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R05",
+            "difficulty": "B2",
+            "group": "g-d",
+            "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "evidence_scope": "contextual",
+            "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+          },
+          {
+            "slot": "q-a-7",
+            "family": "MATCHING_FEATURES",
+            "competency": "R07",
+            "difficulty": "C1",
+            "group": "g-e",
+            "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+            "evidence_scope": "whole_passage_search",
+            "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+          },
+          {
+            "slot": "q-a-8",
+            "family": "MATCHING_FEATURES",
+            "competency": "R04",
+            "difficulty": "C1",
+            "group": "g-e",
+            "reading_operation": "Derive a warranted implication from textual clues.",
+            "evidence_scope": "contextual",
+            "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+          },
+          {
+            "slot": "q-a-9",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R09",
+            "difficulty": "C2",
+            "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "evidence_scope": "cross_paragraph",
+            "requirement": "Complementary information in separate paragraphs that must be combined."
+          },
+          {
+            "slot": "q-a-10",
+            "family": "VOCABULARY_IN_CONTEXT",
+            "competency": "R03",
+            "difficulty": "C2",
+            "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "evidence_scope": "contextual",
+            "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+          }
+        ]
+      },
+      "segment": "passage",
+      "_http_reserve": 4
+    }
+  },
+  "artifact": "events/000004-20261228-195608+0330-passage-operation-started.json"
+}

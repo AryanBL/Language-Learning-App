@@ -1,0 +1,348 @@
+{
+  "sequence": 36,
+  "timestamp_utc": "2026-12-28T19:44:28.066956Z",
+  "timestamp_local": "2026-12-28T23:14:28.066956+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:14:28 +0330",
+  "filename": "20261228-231428+0330",
+  "stage": "question_feasibility",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a6",
+          "a7",
+          "a8"
+        ],
+        "rationale": "The phrase \"happy\" is literal, but the C2 reading demands resolving \"progress that inevitably lifts everyone\" in a5 against a6 \"I do not.\" and the concrete \"role, a routine, and a reason to be somewhere at eight\" gloss in a7, plus the \"something less visible\" clue in a8. The intended sense of a phrase such as \"lifts\" (a5) or \"less visible\" (a8) is recoverable only by integrating the concession in a5 with the correction in a6/a7/a8. High lexical inference required, distinct from C1 vocabulary work.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "rationale": "a1 \"Factories close.\" and a2 \"Offices empty.\" are two distinct, explicitly stated, opening facts, each expressible in two words (\"Factories close\"; \"Offices empty\"), cleanly distinguished by subject and verb. Both are within the four-word limit and can be answered by direct location.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a3",
+          "a4"
+        ],
+        "rationale": "a3 states that the manager posts the news at noon and within an hour the parking lot is half empty; a4 states that Ana reads the message and calls her mother. These are distinct, explicit facts with clear subjects (the manager; Ana) and concrete outcomes, each reducible to a contiguous extract of four words or fewer, e.g., \"posts the news at noon\" and \"calls her mother.\"",
+        "repair": null
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "b6",
+          "b7",
+          "e1",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "g1",
+          "g2",
+          "g3",
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "rationale": "The essay constructs at least three distinguishable stances: the complacent view in a5 (change as inevitable universal progress), the author's own qualified position in a6/b7/e7/g3/h2-h4 (both income and identity count, costs must be named), and the economists' view in e1-e5 (change creates new roles, cheaper goods, retraining, blocking change protects the wrong things). Each is developed with textual evidence and mutually distinguishable, so a matching-features question can separate authorial intent from rival views.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a7",
+          "a8",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "g7"
+        ],
+        "rationale": "Two sets of complementary clues jointly warrant the unstated conclusion that retraining cannot restore what the old job provided: c5-c7 note invisible goods and unrecovered losses when the job goes; d7-d10 show skills surviving without a setting, then contrast the call center; g3-g7 state that identity loss is real but uncounted. Together these imply a conclusion the passage never states in one sentence, and the people/categories (workers, economists, the author; income loss vs identity loss) are distinguishable.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "rationale": "The passage contains multiple identifiable claim-plus-reason/evidence structures: c1-c2 claim work builds skill, pride and belonging, with c3-c4 supplying evidence (usefulness confirmed by dependents; shared schedule and names); e2 claims new roles are created, with e3-e4 evidence (cheaper goods; retraining); f3-f4 claim some job losses are a release rather than a wound, with f5-f6 reframing the operative question. Each supports distinct, defensible sentence-ending completions.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "f1",
+          "f2",
+          "f3",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g7",
+          "h1",
+          "h2",
+          "h3",
+          "h8"
+        ],
+        "rationale": "The discourse moves through identifiable functions and relationships: b6-b7 hold both stories together; f1-f7 qualify the author's own claim and reframe the question; g1-g3 sharpen the contrast between income-only and identity views; h1-h8 conclude and qualify the thesis. Each relation (contrast, qualification, progression, conclusion) yields a distinct defensible completion, and the sequence is unambiguous from paragraph order.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "b6",
+          "b7",
+          "c5",
+          "c6",
+          "c7",
+          "g3",
+          "g4",
+          "g7",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "h8"
+        ],
+        "rationale": "A coherent central message runs across the whole text: economic change produces real gains, but its costs include non-monetary and social losses, so a fair argument and policy must protect both income and dignity and name the costs. The opening a5-a8, the both-stories-true line b6-b7, the invisible-goods claim c5-c7, the identity reading g3-g4/g7, and the conclusion h1-h6/h8 all converge on this message, so a B1 main-message item is supported.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d2",
+          "d3",
+          "d4",
+          "d7",
+          "d8",
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "rationale": "Several referring expressions have one defensible antecedent and credible alternatives. The nominal reference \"The skills\" in d7 is uniquely bound to the worker skills implied through d2-d4 and foregrounded in c2-c4; the pronoun \"It\" in c4 (offset 210) refers to \"A job\" in c3; and \"those goods\" in c5 refers to skill, pride and belonging in c2/c3. Each has at least three textually eliminable competitors (the plant/factory, the town, the call center, the schedule, wages). A2-level pronoun resolution is available with clear contextual elimination.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "b6",
+          "b7",
+          "d2",
+          "d3",
+          "d4",
+          "d7",
+          "d8",
+          "d9",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "g7",
+          "h3",
+          "h4",
+          "h6",
+          "h8"
+        ],
+        "rationale": "Integration is required across separated parts: a5-a6 (progress claim vs rejection), d2-d10 (the plant closes, skills survive without a setting, the call center differs), e2-e7 (economists' gains-and-retraining case and its admitted gap on places losing twice), g2-g7 (income-only versus identity readings), and h3-h8 (cost-blind change versus protecting income and dignity; naming costs before damage). Combining these lets a reader conclude that the retraining case and the identity case are not rivals but jointly true, and that the correct remedy is dual accounting, an interpretation no single paragraph states alone.",
+        "repair": null
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "rc-q-a-9-1",
+        "slot": "q-a-9",
+        "reference_type": "pronoun",
+        "target": {
+          "paragraph": "c",
+          "text": "It",
+          "sentence_id": "c4",
+          "start": 210,
+          "end": 212
+        },
+        "antecedent": {
+          "paragraph": "c",
+          "text": "A job",
+          "sentence_id": "c3"
+        },
+        "context_sentence_ids": [
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "grammatical_explanation": "In c4, \"It also places that person among others...\" the subject pronoun is singular and non-human, and its predicate must describe what a job does in addition to \"teaches\" (c3). \"A job\" (c3) is the singular inanimate subject of the immediately preceding clause and supplies the parallel action (also places... alongside teaches...). No intervening plural or competing singular noun (skill, pride, belonging, usefulness, other people) fits a predicate about placing someone among others.",
+        "distractors": [
+          {
+            "text": "skill",
+            "initial_plausibility": "c2 lists \"skill, pride, and belonging\" as things work builds, so a reader may carry the nearest of those nouns forward as the referent of \"It.\"",
+            "shared_features": "Both are singular and are associated with the same sentence about work; both can be seen as something a job “places” among people.",
+            "elimination": "\"Skill\" is not a place, agent, or setting and cannot literally \"place that person among others\"; the coordinated list is plural material, and \"skill\" alone is never the subject of a placing action.",
+            "evidence_sentence_ids": [
+              "c2",
+              "c3",
+              "c4"
+            ]
+          },
+          {
+            "text": "usefulness",
+            "initial_plausibility": "\"Usefulness\" is the immediately preceding noun in c3 and is confirmed by other people, so it is temporally closest and semantically tied to the workplace.",
+            "shared_features": "Both are singular abstract/entity nouns in c3-c4 with a workplace role, and both can notionally involve other people.",
+            "elimination": "\"Usefulness\" is confirmed by others and cannot \"place that person among others\"; the pronoun's predicate is about social placement, which is the specific action ascribed to the job, not to usefulness.",
+            "evidence_sentence_ids": [
+              "c3",
+              "c4"
+            ]
+          },
+          {
+            "text": "the work",
+            "initial_plausibility": "c3 ends with \"the work being done,\" a singular noun phrase that could be read as the antecedent of the following \"It.\"",
+            "shared_features": "Both are singular noun phrases in adjacent clauses and both are job-related, so either could appear in a place-and-people sentence.",
+            "elimination": "\"The work\" is the object inside a dependent clause describing what others depend on, not an entity that places the person into a schedule; only the job, as the subject of c3, performs the placing action.",
+            "evidence_sentence_ids": [
+              "c3",
+              "c4"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rc-q-a-9-2",
+        "slot": "q-a-9",
+        "reference_type": "nominal",
+        "target": {
+          "paragraph": "d",
+          "text": "The skills",
+          "sentence_id": "d7",
+          "start": 310,
+          "end": 320
+        },
+        "antecedent": {
+          "paragraph": "c",
+          "text": "Work builds skill",
+          "sentence_id": "c2"
+        },
+        "context_sentence_ids": [
+          "c2",
+          "c3",
+          "d2",
+          "d3",
+          "d4",
+          "d7",
+          "d8"
+        ],
+        "grammatical_explanation": "\"The skills\" in d7 is a definite nominal with a missing plural antecedent: c2 says \"Work builds skill,\" and c3-c4 specify that a job teaches usefulness and places the worker in shared routines. Unlike \"the factory job,\" which is an active agent that pays and organizes, or \"the town,\" which is a place, skills are the worker-held capacities that can survive a plant closing and have \"no setting in which to be used\" (d8). The definite article signals an entity already introduced by the conceptual antecedent in c2.",
+        "distractors": [
+          {
+            "text": "the factory job",
+            "initial_plausibility": "d3-d4 describe the factory job as paying well and organizing the week, so a reader may treat the closing plant's job as the subject of d7.",
+            "shared_features": "Both are definite noun phrases in the case narrative, and both are things that can be described as remaining after the plant closes.",
+            "elimination": "d7 says the skills remain and d8 says they have no setting; a job cannot remain yet lack a setting in which to be used — only concrete capacities can be unused. The job has already ended and cannot be a retained capacity.",
+            "evidence_sentence_ids": [
+              "d2",
+              "d3",
+              "d4",
+              "d7",
+              "d8"
+            ]
+          },
+          {
+            "text": "some workers",
+            "initial_plausibility": "d5 begins \"Some workers retrain and move,\" and multitudes stand in as the people associated with the surviving capacity.",
+            "shared_features": "Both are plural noun phrases connected to the plant closing, and both are plausibly the subject of a sentence about what remains.",
+            "elimination": "d6 contrasts \"Others\" who stay, and d7 shifts to what remains of the skill set, not which people remain: workers can drive an hour for interviews, but they are not \"used\" in a setting. The plural people referent does not fit the inanimate passive \"to be used.\"",
+            "evidence_sentence_ids": [
+              "d5",
+              "d6",
+              "d7",
+              "d8"
+            ]
+          },
+          {
+            "text": "a call center",
+            "initial_plausibility": "d9 introduces \"A call center\" with \"watched, timed, scripted work,\" which is itself a setting the following sentences discuss.",
+            "shared_features": "Both are work-related nouns and d7/d8 speak of a setting for work, so the call center looks like a candidate target.",
+            "elimination": "A call center is a place, not something that remains without a setting; d8's relative clause \"no setting in which to be used\" describes what the skills lack, not what the call center is. The call center opens later and supplies a different, lesser setting, not an unused capacity.",
+            "evidence_sentence_ids": [
+              "d7",
+              "d8",
+              "d9",
+              "d10"
+            ]
+          }
+        ]
+      }
+    ],
+    "coherence_issue": null
+  },
+  "artifact": "events/000036-20261228-231428+0330-question_feasibility-validated-response.json"
+}

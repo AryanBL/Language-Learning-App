@@ -1,0 +1,288 @@
+{
+  "label": "lifecycle-b2-kilo-supervl-strict",
+  "blueprint": "B2",
+  "provider": "kilo",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "strict_json_schema",
+  "posts_used": 7,
+  "elapsed_ms": 127092,
+  "report": {
+    "outcome": "blocking_structural_defect",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": true,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 7,
+      "request_budget_used": 7,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1,
+        "question_feasibility": 1
+      },
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 6065,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed",
+      "question_feasibility": "failed",
+      "question_feasibility_draft": "passed"
+    },
+    "defects": [
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-1"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-1",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage contains no referential slot with a single defensible grammatical or discourse antecedent that supports a distinct question at A2 level without relying on a generic pronoun like \"they\" or \"it\", which violates the slot requirement.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-2"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-2",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage lacks explicit complementary textual clues that jointly warrant a conclusion left unstated at B1 level; implications are distributed rather than linked by clear complementary cues.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-3"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-3",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage does not present an identifiable claim with distinct reason or evidence support that can be developed into defensible sentence-endings at B2 level within a matching framework.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      },
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-4"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-4",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "The passage shows no discernible function, contrast, qualification or progression in discourse structure that supports distinct C2-level sentence-endings with unique completions.",
+          "allocation_recovery": true
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 2,
+      "logical_operations_started": 7,
+      "logical_operations_completed": 7,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 7,
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "validation_failures": 5,
+        "input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 6065,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "reported_total_tokens": {
+          "sum": 27017,
+          "observations": 7
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 20952,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 3,
+        "passage": 2,
+        "question_feasibility": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 7
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 7
+      },
+      "observed_content_responses": 7,
+      "decoded_json_responses": 7,
+      "structurally_valid_responses": 2,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "infeasible_question_slot",
+      "infeasible_question_slot"
+    ]
+  },
+  "error": null,
+  "synced_attempts": 7,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-phase34/attempts",
+  "attempt_log_ids": [
+    "7988e600-9762-4ab1-bcb4-0f6266e4f28e",
+    "9df9edab-189a-41b4-80ef-a076d2d9b168"
+  ]
+}

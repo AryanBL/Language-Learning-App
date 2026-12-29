@@ -1,0 +1,569 @@
+{
+  "case_id": "full-b2-or-gemma31b",
+  "kind": "full_lifecycle",
+  "blueprint": "B2",
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "output_mode": "json_object",
+  "case_settings": {
+    "READING_GENERATION_PROVIDER": "openrouter",
+    "READING_GENERATION_MODEL": "google/gemma-4-31b-it:free",
+    "READING_GENERATION_CREDENTIAL_ALIAS": "reading_generation",
+    "READING_GENERATION_OUTPUT_MODE": "json_object",
+    "READING_GENERATION_THINKING": "false",
+    "READING_REVIEW_PROVIDER": "openrouter",
+    "READING_REVIEW_MODEL": "google/gemma-4-31b-it:free",
+    "READING_REVIEW_CREDENTIAL_ALIAS": "reading_review",
+    "READING_REVIEW_OUTPUT_MODE": "json_object",
+    "READING_REVIEW_THINKING": "false",
+    "READING_REFINEMENT_PROVIDER": "openrouter",
+    "READING_REFINEMENT_MODEL": "google/gemma-4-31b-it:free",
+    "READING_REFINEMENT_CREDENTIAL_ALIAS": "reading_generation",
+    "READING_REFINEMENT_OUTPUT_MODE": "json_object",
+    "READING_REFINEMENT_THINKING": "false",
+    "READING_PASSAGE_MODEL": "",
+    "READING_PASSAGE_REPAIR_MODEL": "",
+    "READING_QUESTIONS_MODEL": ""
+  },
+  "max_posts": 7,
+  "start_seq": 43,
+  "posts": 2,
+  "completed_at": "2026-12-27T09:01:00.318969+00:00",
+  "result": {
+    "trace_id": "20261227T123055+0330-44ef4eacda5547e4860ba8344dfcd885",
+    "module_id": null,
+    "reasons": [
+      "rate_limit"
+    ]
+  },
+  "reasons": [
+    "rate_limit"
+  ],
+  "error": null,
+  "rows": [
+    {
+      "id": "7b9635e1-792e-4e23-aef9-2652faeb0caa",
+      "language": "en",
+      "blueprint_id": "B2",
+      "blueprint_version": "2.0.0",
+      "target_band": "B2",
+      "skill_version": "2.6.0",
+      "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "status": "rejected",
+      "candidate": null,
+      "public_module": null,
+      "frozen_keys": null,
+      "blind_review": null,
+      "duplicate_checks": null,
+      "module_hash": null,
+      "passage_hashes": null,
+      "semantic_clusters": null,
+      "provenance": {
+        "calls": [
+          {
+            "top_k": null,
+            "top_p": null,
+            "usage": {},
+            "scoped": false,
+            "adapter": "openrouter",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "rate_limit",
+                "path": [],
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "rate_limit",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "openrouter",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4043,
+            "latency_ms": 1345,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 429,
+            "output_mode": "json_object",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "failure_code": "rate_limit",
+            "packet_chars": 4043,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "google/gemma-4-31b-it:free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_throttle": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {},
+                "method": "POST",
+                "adapter": "openrouter",
+                "attempt": 1,
+                "outcome": "rate_limit",
+                "segment": "passage",
+                "provider": "openrouter",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 429,
+                "output_mode": "json_object",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "google/gemma-4-31b-it:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_throttle": true,
+                "request_latency_ms": 1126,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 1339,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              }
+            ],
+            "request_latency_ms": 1126,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 1339,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "usage": {},
+            "scoped": false,
+            "adapter": "openrouter",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "rate_limit",
+                "path": [],
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "rate_limit",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "openrouter",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4043,
+            "latency_ms": 901,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 429,
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "failure_code": "rate_limit",
+            "packet_chars": 4043,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "google/gemma-4-31b-it:free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_throttle": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {},
+                "method": "POST",
+                "adapter": "openrouter",
+                "attempt": 1,
+                "outcome": "rate_limit",
+                "segment": "passage",
+                "provider": "openrouter",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 429,
+                "output_mode": "json_object",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "google/gemma-4-31b-it:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_throttle": true,
+                "request_latency_ms": 697,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 893,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              }
+            ],
+            "request_latency_ms": 697,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 893,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "provider_transport": "failed"
+        },
+        "defects": [
+          {
+            "code": "rate_limit",
+            "path": [],
+            "stage": "provider_transport",
+            "entity": null,
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261227T123055+0330-44ef4eacda5547e4860ba8344dfcd885",
+        "call_counts": {
+          "passage": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 2,
+          "requests_attempted": 2,
+          "responses_received": 2,
+          "validation_failures": 0
+        },
+        "last_rejection": "rate_limit",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "rate_limit",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": {},
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 1345
+          },
+          {
+            "code": "rate_limit",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": {},
+            "attempt": 2,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 901
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "formal_correspondence",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "rate_limit",
+                "path": [],
+                "scope": "passage",
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "rate_limit"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2
+        },
+        "content_operations": 0,
+        "request_budget_used": 2,
+        "stage_configuration": {
+          "refine": {
+            "digest": "00c816d47512f9044856454b3ce1a02f8a4cebdd1a9c8e7b2c2cae434962f53f"
+          },
+          "review": {
+            "digest": "2eae27039ec30b24f35dcdbb68e08420a9c593844072035aece084d2454bc65a"
+          },
+          "passage": {
+            "digest": "e95de4115ab81be015b5ae59926490936b76dbcc30ca095f1d80278996a37916"
+          },
+          "questions": {
+            "digest": "4ef4dcefd03bd316854bcceb10a0570a0aed185805c1d708f96e2057bd809480"
+          },
+          "length_repair": {
+            "digest": "e95de4115ab81be015b5ae59926490936b76dbcc30ca095f1d80278996a37916"
+          },
+          "scoped_review": {
+            "digest": "d7da7e3d8d06adadd56c95f5f6d1138253a467a1e38e8abaa369e9a7054f5f13"
+          }
+        },
+        "trace_time_to_complete_ms": 4736
+      },
+      "generated_at": "2026-12-27 09:00:55.340398+00:00",
+      "accepted_at": null,
+      "invalidated_at": null
+    }
+  ],
+  "outcomes": [
+    {
+      "outcome": "provider_failure",
+      "partial": false,
+      "response_decoded": false,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": false,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "resource_accounting": {
+        "content_operations": 0,
+        "request_budget_used": 2,
+        "call_counts": {
+          "passage": 2
+        },
+        "trace_usage": {
+          "operations": 2,
+          "requests_attempted": 2,
+          "responses_received": 2,
+          "validation_failures": 0
+        }
+      },
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "first_failing_stage": "provider_transport",
+      "recovery": null
+    }
+  ],
+  "ledger": {
+    "candidate_attempts": 1,
+    "logical_operations_started": 2,
+    "logical_operations_completed": 2,
+    "open_or_unverified_legacy_operations": 0,
+    "legacy_attempts_without_rows": 0,
+    "approved_candidates": 0,
+    "preflight_requests": null,
+    "resources": {
+      "operations": 2,
+      "requests_attempted": 2,
+      "responses_received": 2,
+      "validation_failures": 0
+    },
+    "http_attempts_by_stage": {
+      "passage": 2
+    },
+    "http_attempts_by_route": [
+      {
+        "provider": "openrouter",
+        "requested_model": "google/gemma-4-31b-it:free",
+        "actual_model": null,
+        "upstream_provider": null,
+        "http_attempts": 2
+      }
+    ],
+    "http_attempt_outcomes": {
+      "rate_limit": 2
+    },
+    "observed_content_responses": 0,
+    "decoded_json_responses": 0,
+    "structurally_valid_responses": 0,
+    "locally_valid_candidates": 0
+  },
+  "sync": {
+    "matched": true,
+    "posts": 2
+  }
+}

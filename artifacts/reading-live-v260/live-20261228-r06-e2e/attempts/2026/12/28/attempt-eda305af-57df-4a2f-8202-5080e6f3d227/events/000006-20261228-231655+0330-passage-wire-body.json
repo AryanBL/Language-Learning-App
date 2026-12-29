@@ -1,0 +1,20 @@
+{
+  "sequence": 6,
+  "timestamp_utc": "2026-12-28T19:46:55.787903Z",
+  "timestamp_local": "2026-12-28T23:16:55.787903+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:16:55 +0330",
+  "filename": "20261228-231655+0330",
+  "stage": "passage",
+  "event": "wire-body",
+  "status": null,
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "status": 200,
+    "complete": true,
+    "body": "{\"id\":\"chatcmpl-20261229034649-c20376e7-e9e0-4483-a2c7-22ef824dbc02\",\"object\":\"chat.completion\",\"created\":1798487215,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"passages\\\": {\\n    \\\"passage-a\\\": {\\n    \\\"slot\\\": \\\"passage-a\\\",\\n    \\\"title\\\": \\\"The Quiet Muscle of Work\\\",\\n    \\\"paragraphs\\\": [\\n    {\\n    \\\"ref\\\": \\\"a\\\",\\n    \\\"text\\\": \\\"Maya worked at a shoe factory. She stood at a machine for eight hours each day. Her job was to glue soles. The factory moved to a new town. Maya lost her job.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"b\\\",\\n    \\\"text\\\": \\\"When a factory closes, the shock is personal. Maya had helped build that plant for twelve years. She knew every crack in the floor. The company said the move would cut costs. For Maya, the move cut her life in two.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"c\\\",\\n    \\\"text\\\": \\\"Retraining programs often promise a bridge to better work. They offer short courses in coding, welding, or elder care. The bridge works best for people who can afford to walk across it. Maya had two children and no car. The nearest training center was a bus ride and a long walk away.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"d\\\",\\n    \\\"text\\\": \\\"Her neighbor, a former steelworker named Tom, did retrain. He became a home health aide. The pay was lower than his old union wage, but he liked the work. He said he now helped people instead of machines. Still, he admitted he could not have done it without his wife's steady job.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"e\\\",\\n    \\\"text\\\": \\\"Some economists argue that such transitions are natural. They call it creative destruction. Old jobs disappear; new ones appear. But the new jobs often pay less. They may be part-time or temporary. The destruction is fast, while creation is slow and uneven.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"f\\\",\\n    \\\"text\\\": \\\"Critics of retraining say it shifts blame onto workers. A person cannot retrain her way out of a collapsing local economy. Better policies would protect wages, fund childcare, and support unions. Yet even sympathetic critics disagree. Some want universal basic income; others prefer public jobs. No single fix fits every town.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"g\\\",\\n    \\\"text\\\": \\\"Maya eventually found part-time work at a grocery store. She earned less and lost her health insurance. She said she felt invisible. Her story shows that retraining is not a cure. It is a tool, and tools work only in the right hands and the right conditions.\\\"\\n    },\\n    {\\n    \\\"ref\\\": \\\"h\\\",\\n    \\\"text\\\": \\\"The real question is not whether workers can change. They can. The question is whether society will change with them. A just transition would treat retraining as one piece of a larger puzzle. It would also address housing, transport, and bargaining power. Without those pieces, the bridge remains a promise that many cannot cross.\\\"\\n    }\\n    ]\\n    }\\n  }\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1811,\"completion_tokens\":620,\"total_tokens\":2431,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.000644},\"service_tier\":\"default\"}"
+  },
+  "artifact": "events/000006-20261228-231655+0330-passage-wire-body.json"
+}

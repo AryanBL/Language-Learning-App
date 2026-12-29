@@ -1,0 +1,15 @@
+# Timeline
+
+- 2026-12-29 13:11:28 +0330 (2026-12-29T09:41:28.236734Z) · attempt · created · running · [Event](events/000001-20261229-131128+0330-attempt-created.json)
+- 2026-12-29 13:11:28 +0330 (2026-12-29T09:41:28.295908Z) · configuration · assessment-contract · passed · [Event](events/000002-20261229-131128+0330-configuration-assessment-contract.json)
+- 2026-12-29 13:11:28 +0330 (2026-12-29T09:41:28.323586Z) · passage · passage-blueprint · recorded · [Event](events/000003-20261229-131128+0330-passage-passage-blueprint.json)
+- 2026-12-29 13:11:28 +0330 (2026-12-29T09:41:28.365210Z) · passage · operation-started · running · [Event](events/000004-20261229-131128+0330-passage-operation-started.json)
+- 2026-12-29 13:11:38 +0330 (2026-12-29T09:41:38.096190Z) · passage · http-result · recorded · [Event](events/000005-20261229-131138+0330-passage-http-result.json)
+- 2026-12-29 13:11:38 +0330 (2026-12-29T09:41:38.154253Z) · passage · operation-finished · timeout · [Event](events/000006-20261229-131138+0330-passage-operation-finished.json)
+- 2026-12-29 13:11:38 +0330 (2026-12-29T09:41:38.184707Z) · provider_transport · validation-rejected · rejected · timeout · [Event](events/000007-20261229-131138+0330-provider_transport-validation-rejected.json)
+- 2026-12-29 13:11:41 +0330 (2026-12-29T09:41:41.087149Z) · passage · operation-started · running · [Event](events/000008-20261229-131141+0330-passage-operation-started.json)
+- 2026-12-29 13:11:48 +0330 (2026-12-29T09:41:48.727687Z) · passage · http-result · recorded · [Event](events/000009-20261229-131148+0330-passage-http-result.json)
+- 2026-12-29 13:11:48 +0330 (2026-12-29T09:41:48.785399Z) · passage · operation-finished · timeout · [Event](events/000010-20261229-131148+0330-passage-operation-finished.json)
+- 2026-12-29 13:11:48 +0330 (2026-12-29T09:41:48.816749Z) · provider_transport · validation-rejected · rejected · timeout · [Event](events/000011-20261229-131148+0330-provider_transport-validation-rejected.json)
+- 2026-12-29 13:11:48 +0330 (2026-12-29T09:41:48.910945Z) · approval · candidate-rejected · rejected · timeout · [Event](events/000012-20261229-131148+0330-approval-candidate-rejected.json)
+- 2026-12-29 13:11:48 +0330 (2026-12-29T09:41:48.935615Z) · attempt · status-changed · rejected · [Event](events/000013-20261229-131148+0330-attempt-status-changed.json)

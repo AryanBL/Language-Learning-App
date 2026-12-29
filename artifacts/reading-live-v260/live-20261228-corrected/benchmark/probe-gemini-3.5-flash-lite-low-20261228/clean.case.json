@@ -1,0 +1,359 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 6207,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1735,
+      "output_tokens": 1735,
+      "total_tokens": 6782,
+      "reported_total_tokens": 6782
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "synthesis_span",
+    "error_source": "contract",
+    "defects": [
+      {
+        "stage": "review_response_evidence",
+        "code": "synthesis_span",
+        "entity": "q-a-10",
+        "path": [
+          "evidence"
+        ],
+        "observed": "synthesis_span",
+        "category": "contract",
+        "severity": null,
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "expected": "Cite exact evidence in two different paragraphs for synthesis.",
+        "required_correction": "Cite exact evidence in two different paragraphs for synthesis.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "questions",
+          "options"
+        ],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_review"
+      }
+    ],
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [],
+    "units": {
+      "q-a-1": {
+        "explanation": "The text explicitly states in paragraph a that the library is on King Street.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a states that its return box is blue.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c, 'slack in the staffing rota' refers to available capacity or extra time in the schedule.",
+        "confidence": "high",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "The second sentence of paragraph b is 'It makes a second trip forty minutes later.' Referring back to the evening bus mentioned in the first sentence.",
+        "confidence": "high",
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library. It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "The author proposes testing a narrower, limited extension at King Street first before expanding.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph c notes that two employees already overlap at the end of the afternoon for routine processing, which can wait until the following morning.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Two employees already overlap at the end of the afternoon while they check deliveries and prepare requests. A trial could move that overlap to a later hour and leave routine processing for the following morning."
+            }
+          ],
+          "sentence_ids": [
+            "c2",
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "The discussion of the housing form illustrates that people using the library need assistance from a staff member rather than just self-service facilities.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "That proposal sounds efficient until we ask which parts of the service need a person. A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d3",
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f introduces a potential cost to the existing service, noting that moving staff cover could mean earlier visitors face longer waits.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            }
+          ],
+          "sentence_ids": [
+            "f2"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph e explicitly states that attracting a crowd on its first evening proves very little, indicating it gives too little evidence by itself.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "A quiet reading room on one Thursday proves very little, and attracting a crowd on its first evening would prove equally little."
+            }
+          ],
+          "sentence_ids": [
+            "e2"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph g explains that transport links affect access, requiring caution before transferring King Street results elsewhere, combining transport and local testing.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "That qualification also explains why the King Street results should travel cautiously. Its transport links are part of the treatment, even though the library controls only its own timetable. Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "g1",
+            "g2",
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "usage": {
+    "prompt_tokens": 5047,
+    "input_tokens": 5047,
+    "completion_tokens": 1735,
+    "output_tokens": 1735,
+    "total_tokens": 6782,
+    "reported_total_tokens": 6782
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "gemini",
+    "adapter": "custom",
+    "transport": "chat_completions",
+    "requested_model": "gemini-3.5-flash-lite",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": null,
+    "reasoning_effort": "low",
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning_effort": "low"
+    },
+    "request_latency_ms": 6003,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1735,
+      "output_tokens": 1735,
+      "total_tokens": 6782,
+      "reported_total_tokens": 6782
+    },
+    "actual_model": "gemini-3.5-flash-lite",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 6037,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "gemini",
+        "adapter": "custom",
+        "transport": "chat_completions",
+        "requested_model": "gemini-3.5-flash-lite",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": "low",
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning_effort": "low"
+        },
+        "request_latency_ms": 6003,
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 5047,
+          "input_tokens": 5047,
+          "completion_tokens": 1735,
+          "output_tokens": 1735,
+          "total_tokens": 6782,
+          "reported_total_tokens": 6782
+        },
+        "actual_model": "gemini-3.5-flash-lite",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 6037,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

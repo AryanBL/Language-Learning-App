@@ -1,0 +1,66 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-12-28T16:21:16.057757Z",
+  "timestamp_local": "2026-12-28T19:51:16.057757+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:51:16 +0330",
+  "filename": "20261228-195116+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "rejected",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": "infeasible_question_slot",
+    "chain_operations": 4,
+    "elapsed_ms": 76515,
+    "usage": {
+      "operations": 4,
+      "requests_attempted": 4,
+      "responses_received": 4,
+      "validation_failures": 0,
+      "input_tokens": {
+        "sum": 12187,
+        "observations": 4
+      },
+      "output_tokens": {
+        "sum": 3906,
+        "observations": 4
+      },
+      "total_tokens": {
+        "sum": 16093,
+        "observations": 4
+      },
+      "reported_total_tokens": {
+        "sum": 16093,
+        "observations": 4
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 4
+      },
+      "uncached_input_tokens": {
+        "sum": 12187,
+        "observations": 4
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 4
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 4
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed",
+      "question_feasibility_draft": "passed",
+      "question_feasibility": "failed"
+    },
+    "reported_cost": "Not available"
+  },
+  "artifact": "events/000041-20261228-195116+0330-attempt-status-changed.json"
+}

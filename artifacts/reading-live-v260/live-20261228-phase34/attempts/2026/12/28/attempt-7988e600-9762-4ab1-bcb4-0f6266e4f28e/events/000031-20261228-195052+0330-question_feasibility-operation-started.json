@@ -1,0 +1,709 @@
+{
+  "sequence": 31,
+  "timestamp_utc": "2026-12-28T16:20:52.715246Z",
+  "timestamp_local": "2026-12-28T19:50:52.715246+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:50:52 +0330",
+  "filename": "20261228-195052+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "cb074da4-8665-48b8-af34-2b6e3f71dbcc",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "cb074da4-8665-48b8-af34-2b6e3f71dbcc",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3",
+                "q-a-4"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Quiet Costs of Constant Connection",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Mobile phones now sit on breakfast tables. People check messages before leaving home. Most users spend more than three hours online each day. These habits show that technology has become unavoidable in ordinary routines. I believe digital tools help daily life, but they also create hidden pressures that deserve attention. Constant notifications fragment attention and blur the boundary between work and rest. This routine makes connection feel compulsory rather than optional. The writer's concern is not rejection of technology but recognition of its quiet costs."
+            },
+            {
+              "ref": "b",
+              "text": "Instant communication lets families stay close across distance. Apps organize shopping, banking and transport without queuing or paperwork. Employers rely on shared documents to coordinate teams quickly. On the other side, constant alerts interrupt concentration. Social media invites comparison with idealized images. The same device that saves time can also demand it endlessly. Messaging platforms reduce the cost of long-distance contact, yet they also create expectations of immediate replies. Families enjoy real-time photo sharing, while individuals sometimes feel obliged to perform an idealized version of life. These competing interests shape how people experience everyday convenience."
+            },
+            {
+              "ref": "c",
+              "text": "A clear benefit appears in health management. Patients book appointments through portals and receive test results within hours. Reminders prompt medication at the right time. These services reduce missed visits and speed up treatment. People with long-term conditions can monitor symptoms and share data with clinicians without traveling. Digital records also give clinicians faster access to histories, which can support earlier diagnosis. Still, these advantages depend on patients having devices, data and the skills to navigate health portals confidently."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a parent managing a child's asthma. An inhaler sensor sends usage data to a phone. The app warns when pollen levels rise. The parent adjusts plans before an attack develops. This chain shows how connected devices turn raw information into practical protection. Yet the system only works if the user trusts the technology and keeps it charged. A dead battery or a missed alert can leave the child exposed. Technology provides early warning, but human judgment remains essential."
+            },
+            {
+              "ref": "e",
+              "text": "Critics argue that digital health tools exclude older adults who lack smartphones or confidence online. Automated reminders cannot replace human judgment in emergencies. Some clinicians fear patients may ignore serious symptoms because an app reported normal readings. Older users may struggle with small screens, complex menus or password requirements. People without reliable internet cannot receive alerts or book virtual appointments. An app cannot assess subtle changes in breathing or offer reassurance during a crisis. Critics do not reject technology outright; they ask who benefits and who is left behind."
+            },
+            {
+              "ref": "f",
+              "text": "The convenience argument has a visible limitation. Online services assume reliable electricity and broadband. Rural households and low-income users often face outages or data limits. When networks fail, people cannot reach transport schedules or bank balances. Therefore, efficiency gains depend on infrastructure that is not equally distributed. A family in a remote area may lose access to telehealth during a storm. Public services that move online risk becoming unavailable to those who need them most."
+            },
+            {
+              "ref": "g",
+              "text": "Comparing both positions reveals a trade-off. Optimists emphasize speed, access and personal control. Sceptics emphasize exclusion, dependence and loss of direct contact. The first group assumes users can adapt to new tools. The second group asks whether society should adapt so thoroughly to devices designed by a few companies. Optimists point to convenience and health gains as evidence of progress. Sceptics respond that efficiency should not override fairness or human oversight. One view treats technology as a neutral tool; the other treats it as a force that reshapes social relationships."
+            },
+            {
+              "ref": "h",
+              "text": "The evidence supports a qualified acceptance of everyday technology. Digital services clearly save time and improve some health outcomes. However, those benefits require fair access, working networks and critical judgment from users. Policy should not simply promote more connection. It should ensure that connection remains a choice rather than an obligation. Regulators can subsidize broadband, require accessible design and fund digital-skills training. Employers can set boundaries around after-hours emails. Clinicians can combine app data with in-person assessment. A balanced approach recognizes technology's value without making it unavoidable."
+            }
+          ]
+        }
+      ],
+      "passage_version": "8393dec7e11abdb64a243c6d78b93d98a955a016522ab4ffcaf250c12c6476f3",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 42,
+          "text": "Mobile phones now sit on breakfast tables."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 43,
+          "end": 85,
+          "text": "People check messages before leaving home."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 86,
+          "end": 141,
+          "text": "Most users spend more than three hours online each day."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 142,
+          "end": 220,
+          "text": "These habits show that technology has become unavoidable in ordinary routines."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 221,
+          "end": 323,
+          "text": "I believe digital tools help daily life, but they also create hidden pressures that deserve attention."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 324,
+          "end": 410,
+          "text": "Constant notifications fragment attention and blur the boundary between work and rest."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 411,
+          "end": 478,
+          "text": "This routine makes connection feel compulsory rather than optional."
+        },
+        {
+          "id": "a8",
+          "paragraph": "a",
+          "start": 479,
+          "end": 566,
+          "text": "The writer's concern is not rejection of technology but recognition of its quiet costs."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 63,
+          "text": "Instant communication lets families stay close across distance."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 64,
+          "end": 139,
+          "text": "Apps organize shopping, banking and transport without queuing or paperwork."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 140,
+          "end": 203,
+          "text": "Employers rely on shared documents to coordinate teams quickly."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 204,
+          "end": 263,
+          "text": "On the other side, constant alerts interrupt concentration."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 264,
+          "end": 318,
+          "text": "Social media invites comparison with idealized images."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 319,
+          "end": 380,
+          "text": "The same device that saves time can also demand it endlessly."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 381,
+          "end": 498,
+          "text": "Messaging platforms reduce the cost of long-distance contact, yet they also create expectations of immediate replies."
+        },
+        {
+          "id": "b8",
+          "paragraph": "b",
+          "start": 499,
+          "end": 620,
+          "text": "Families enjoy real-time photo sharing, while individuals sometimes feel obliged to perform an idealized version of life."
+        },
+        {
+          "id": "b9",
+          "paragraph": "b",
+          "start": 621,
+          "end": 696,
+          "text": "These competing interests shape how people experience everyday convenience."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 45,
+          "text": "A clear benefit appears in health management."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 46,
+          "end": 127,
+          "text": "Patients book appointments through portals and receive test results within hours."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 128,
+          "end": 174,
+          "text": "Reminders prompt medication at the right time."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 175,
+          "end": 234,
+          "text": "These services reduce missed visits and speed up treatment."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 235,
+          "end": 338,
+          "text": "People with long-term conditions can monitor symptoms and share data with clinicians without traveling."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 339,
+          "end": 440,
+          "text": "Digital records also give clinicians faster access to histories, which can support earlier diagnosis."
+        },
+        {
+          "id": "c7",
+          "paragraph": "c",
+          "start": 441,
+          "end": 559,
+          "text": "Still, these advantages depend on patients having devices, data and the skills to navigate health portals confidently."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 44,
+          "text": "Consider a parent managing a child's asthma."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 45,
+          "end": 91,
+          "text": "An inhaler sensor sends usage data to a phone."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 92,
+          "end": 130,
+          "text": "The app warns when pollen levels rise."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 131,
+          "end": 182,
+          "text": "The parent adjusts plans before an attack develops."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 183,
+          "end": 269,
+          "text": "This chain shows how connected devices turn raw information into practical protection."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 270,
+          "end": 351,
+          "text": "Yet the system only works if the user trusts the technology and keeps it charged."
+        },
+        {
+          "id": "d7",
+          "paragraph": "d",
+          "start": 352,
+          "end": 413,
+          "text": "A dead battery or a missed alert can leave the child exposed."
+        },
+        {
+          "id": "d8",
+          "paragraph": "d",
+          "start": 414,
+          "end": 486,
+          "text": "Technology provides early warning, but human judgment remains essential."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 103,
+          "text": "Critics argue that digital health tools exclude older adults who lack smartphones or confidence online."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 104,
+          "end": 169,
+          "text": "Automated reminders cannot replace human judgment in emergencies."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 170,
+          "end": 268,
+          "text": "Some clinicians fear patients may ignore serious symptoms because an app reported normal readings."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 269,
+          "end": 353,
+          "text": "Older users may struggle with small screens, complex menus or password requirements."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 354,
+          "end": 438,
+          "text": "People without reliable internet cannot receive alerts or book virtual appointments."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 439,
+          "end": 525,
+          "text": "An app cannot assess subtle changes in breathing or offer reassurance during a crisis."
+        },
+        {
+          "id": "e7",
+          "paragraph": "e",
+          "start": 526,
+          "end": 614,
+          "text": "Critics do not reject technology outright; they ask who benefits and who is left behind."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 50,
+          "text": "The convenience argument has a visible limitation."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 51,
+          "end": 109,
+          "text": "Online services assume reliable electricity and broadband."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 110,
+          "end": 182,
+          "text": "Rural households and low-income users often face outages or data limits."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 183,
+          "end": 260,
+          "text": "When networks fail, people cannot reach transport schedules or bank balances."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 261,
+          "end": 346,
+          "text": "Therefore, efficiency gains depend on infrastructure that is not equally distributed."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 347,
+          "end": 418,
+          "text": "A family in a remote area may lose access to telehealth during a storm."
+        },
+        {
+          "id": "f7",
+          "paragraph": "f",
+          "start": 419,
+          "end": 506,
+          "text": "Public services that move online risk becoming unavailable to those who need them most."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 45,
+          "text": "Comparing both positions reveals a trade-off."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 46,
+          "end": 101,
+          "text": "Optimists emphasize speed, access and personal control."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 102,
+          "end": 170,
+          "text": "Sceptics emphasize exclusion, dependence and loss of direct contact."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 171,
+          "end": 224,
+          "text": "The first group assumes users can adapt to new tools."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 225,
+          "end": 329,
+          "text": "The second group asks whether society should adapt so thoroughly to devices designed by a few companies."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 330,
+          "end": 402,
+          "text": "Optimists point to convenience and health gains as evidence of progress."
+        },
+        {
+          "id": "g7",
+          "paragraph": "g",
+          "start": 403,
+          "end": 484,
+          "text": "Sceptics respond that efficiency should not override fairness or human oversight."
+        },
+        {
+          "id": "g8",
+          "paragraph": "g",
+          "start": 485,
+          "end": 597,
+          "text": "One view treats technology as a neutral tool; the other treats it as a force that reshapes social relationships."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 68,
+          "text": "The evidence supports a qualified acceptance of everyday technology."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 69,
+          "end": 137,
+          "text": "Digital services clearly save time and improve some health outcomes."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 138,
+          "end": 233,
+          "text": "However, those benefits require fair access, working networks and critical judgment from users."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 234,
+          "end": 283,
+          "text": "Policy should not simply promote more connection."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 284,
+          "end": 360,
+          "text": "It should ensure that connection remains a choice rather than an obligation."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 361,
+          "end": 456,
+          "text": "Regulators can subsidize broadband, require accessible design and fund digital-skills training."
+        },
+        {
+          "id": "h7",
+          "paragraph": "h",
+          "start": 457,
+          "end": 512,
+          "text": "Employers can set boundaries around after-hours emails."
+        },
+        {
+          "id": "h8",
+          "paragraph": "h",
+          "start": 513,
+          "end": 571,
+          "text": "Clinicians can combine app data with in-person assessment."
+        },
+        {
+          "id": "h9",
+          "paragraph": "h",
+          "start": 572,
+          "end": 652,
+          "text": "A balanced approach recognizes technology's value without making it unavoidable."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-b",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000031-20261228-195052+0330-question_feasibility-operation-started.json"
+}

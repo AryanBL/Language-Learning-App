@@ -1,0 +1,56 @@
+{
+  "sequence": 37,
+  "timestamp_utc": "2026-12-28T17:03:13.079306Z",
+  "timestamp_local": "2026-12-28T20:33:13.079306+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:33:13 +0330",
+  "filename": "20261228-203313+0330",
+  "stage": "question_feasibility",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "infeasible_question_slot",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot",
+        "entity": "q-a-10",
+        "path": [
+          "questions",
+          "q-a-10"
+        ],
+        "observed": {
+          "reason": "no_defensible_reference",
+          "candidates": {
+            "ref-1": "invalid_distractors"
+          },
+          "repair": null
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Develop passage support for the allocated reading operation.",
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000037-20261228-203313+0330-question_feasibility-validation-rejected.json"
+}

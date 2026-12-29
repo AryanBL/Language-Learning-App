@@ -1,0 +1,475 @@
+{
+  "sequence": 22,
+  "timestamp_utc": "2026-12-28T09:38:46.168798Z",
+  "timestamp_local": "2026-12-28T13:08:46.168798+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:08:46 +0330",
+  "filename": "20261228-130846+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "a61b4419-3e6d-448c-92eb-23bbf1f18f98",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "a61b4419-3e6d-448c-92eb-23bbf1f18f98",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "What Should Public Services Cost?",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The city library closes every evening at eight o'clock. The central swimming pool is shut on Monday mornings. These are not small inconveniences. They are symptoms of a budget system that treats public services as expendable rather than essential. When opening hours are reduced, residents lose reliable access to study space, exercise, and community resources. I argue that local councils should stop balancing their accounts by cutting opening hours and instead fund services through a modest, dedicated levy on property owners."
+            },
+            {
+              "ref": "b",
+              "text": "Municipal budgets sit between two pressures that rarely point in the same direction. Residents expect libraries, pools and refuse collection to remain available without any noticeable rise in taxation, while central government reduces annual grants and expects efficiency savings at the same time. Councillors therefore face a difficult choice: reduce the quality and availability of services or find another source of income. Both paths carry political risk, because voters notice closed facilities more readily than they notice careful accounting."
+            },
+            {
+              "ref": "c",
+              "text": "A dedicated property levy would solve the immediate problem because it ties revenue directly to the services it funds, unlike general taxation, which disappears into a central pot where its destination is hard to trace. If every household in the borough paid twenty pounds per year, the council could keep all libraries open until ten at night and reopen the pool on Monday mornings. Critics of new charges say that any extra payment is a tax by another name, yet the money raised by a levy would remain visible and accountable to local residents."
+            },
+            {
+              "ref": "d",
+              "text": "The example of the northern borough that introduced a five-pound monthly refuse levy shows what transparency can achieve. Within one year, illegal dumping fell by forty percent, and resident satisfaction with street cleaning rose sharply. People tolerated the charge because they could see exactly where the money went, and they were more likely to report littering when they knew the funds supported collection crews. A similar logic should apply to libraries and leisure centres."
+            },
+            {
+              "ref": "e",
+              "text": "Opponents point out that property owners already pay council tax, and that a further levy would fall hardest on pensioners living in larger homes they cannot easily downsize. A retired couple in a four-bedroom house might pay more while using fewer services than a young family in a flat, which creates a genuine fairness problem. This objection is serious, but it does not invalidate the principle; it only means the scheme needs exemptions or a graduated scale based on ability to pay."
+            },
+            {
+              "ref": "f",
+              "text": "Even a graduated levy cannot solve every financial problem, because property values do not move in step with service costs. Heating a pool in winter costs more when energy prices spike, and no fixed annual charge adjusts automatically for that inflation. Councils would still need contingency reserves, and they would still have to reject some spending proposals. The levy is therefore a partial remedy, not a complete answer."
+            },
+            {
+              "ref": "g",
+              "text": "The two views imply different ideas about what public services are for. If services are merely discretionary amenities, then cutting hours during budget shortages is reasonable. If they are part of the social infrastructure that makes neighbourhoods liveable, then stable funding matters more than short-term savings. The writer's position is that the second view describes reality more accurately, even though the first view dominates current council debates and shapes most spending decisions."
+            },
+            {
+              "ref": "h",
+              "text": "Public services will continue to deteriorate unless councils separate service funding from general budget bargaining. A dedicated levy, carefully exempted for low-income households and reviewed against rising costs, offers the most transparent path forward. The choice is not between paying nothing and paying too much, but between invisible cuts that erode community life and visible contributions that sustain it."
+            }
+          ]
+        }
+      ],
+      "passage_version": "4099b3fdb6275989a3601b5c0a58d3cf51fd2b9f077746ac19021439fabc3dec",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 55,
+          "text": "The city library closes every evening at eight o'clock."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 56,
+          "end": 109,
+          "text": "The central swimming pool is shut on Monday mornings."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 110,
+          "end": 145,
+          "text": "These are not small inconveniences."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 146,
+          "end": 247,
+          "text": "They are symptoms of a budget system that treats public services as expendable rather than essential."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 248,
+          "end": 361,
+          "text": "When opening hours are reduced, residents lose reliable access to study space, exercise, and community resources."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 362,
+          "end": 530,
+          "text": "I argue that local councils should stop balancing their accounts by cutting opening hours and instead fund services through a modest, dedicated levy on property owners."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 84,
+          "text": "Municipal budgets sit between two pressures that rarely point in the same direction."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 85,
+          "end": 297,
+          "text": "Residents expect libraries, pools and refuse collection to remain available without any noticeable rise in taxation, while central government reduces annual grants and expects efficiency savings at the same time."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 298,
+          "end": 426,
+          "text": "Councillors therefore face a difficult choice: reduce the quality and availability of services or find another source of income."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 427,
+          "end": 549,
+          "text": "Both paths carry political risk, because voters notice closed facilities more readily than they notice careful accounting."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 219,
+          "text": "A dedicated property levy would solve the immediate problem because it ties revenue directly to the services it funds, unlike general taxation, which disappears into a central pot where its destination is hard to trace."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 220,
+          "end": 383,
+          "text": "If every household in the borough paid twenty pounds per year, the council could keep all libraries open until ten at night and reopen the pool on Monday mornings."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 384,
+          "end": 547,
+          "text": "Critics of new charges say that any extra payment is a tax by another name, yet the money raised by a levy would remain visible and accountable to local residents."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 121,
+          "text": "The example of the northern borough that introduced a five-pound monthly refuse levy shows what transparency can achieve."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 122,
+          "end": 238,
+          "text": "Within one year, illegal dumping fell by forty percent, and resident satisfaction with street cleaning rose sharply."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 239,
+          "end": 418,
+          "text": "People tolerated the charge because they could see exactly where the money went, and they were more likely to report littering when they knew the funds supported collection crews."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 419,
+          "end": 481,
+          "text": "A similar logic should apply to libraries and leisure centres."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 174,
+          "text": "Opponents point out that property owners already pay council tax, and that a further levy would fall hardest on pensioners living in larger homes they cannot easily downsize."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 175,
+          "end": 330,
+          "text": "A retired couple in a four-bedroom house might pay more while using fewer services than a young family in a flat, which creates a genuine fairness problem."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 331,
+          "end": 487,
+          "text": "This objection is serious, but it does not invalidate the principle; it only means the scheme needs exemptions or a graduated scale based on ability to pay."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 123,
+          "text": "Even a graduated levy cannot solve every financial problem, because property values do not move in step with service costs."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 124,
+          "end": 254,
+          "text": "Heating a pool in winter costs more when energy prices spike, and no fixed annual charge adjusts automatically for that inflation."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 255,
+          "end": 363,
+          "text": "Councils would still need contingency reserves, and they would still have to reject some spending proposals."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 364,
+          "end": 426,
+          "text": "The levy is therefore a partial remedy, not a complete answer."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 71,
+          "text": "The two views imply different ideas about what public services are for."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 72,
+          "end": 177,
+          "text": "If services are merely discretionary amenities, then cutting hours during budget shortages is reasonable."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 178,
+          "end": 317,
+          "text": "If they are part of the social infrastructure that makes neighbourhoods liveable, then stable funding matters more than short-term savings."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 318,
+          "end": 495,
+          "text": "The writer's position is that the second view describes reality more accurately, even though the first view dominates current council debates and shapes most spending decisions."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 117,
+          "text": "Public services will continue to deteriorate unless councils separate service funding from general budget bargaining."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 118,
+          "end": 257,
+          "text": "A dedicated levy, carefully exempted for low-income households and reviewed against rising costs, offers the most transparent path forward."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 258,
+          "end": 415,
+          "text": "The choice is not between paying nothing and paying too much, but between invisible cuts that erode community life and visible contributions that sustain it."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent"
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-d",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-d",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage"
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000022-20261228-130846+0330-question_feasibility-operation-started.json"
+}

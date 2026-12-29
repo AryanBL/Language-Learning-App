@@ -1,0 +1,750 @@
+{
+  "sequence": 37,
+  "timestamp_utc": "2026-12-28T16:25:57.416949Z",
+  "timestamp_local": "2026-12-28T19:55:57.416949+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:57 +0330",
+  "filename": "20261228-195557+0330",
+  "stage": "refine",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "module_id": "93c57555-f93b-458b-a4be-ed6d7d3602a4",
+    "operation": "refine",
+    "request": {
+      "_candidate_id": "93c57555-f93b-458b-a4be-ed6d7d3602a4",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "public communication",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "review",
+          "code": "review_evidence",
+          "entity": "q-a-1",
+          "path": [
+            "questions",
+            "q-a-1",
+            "evidence"
+          ],
+          "observed": {
+            "reason": "The key needs a more precise citation.",
+            "affected_ids": [
+              "unit-3996f3bde7c359b58396609ac3557f1d"
+            ],
+            "affected_slots": [
+              "q-a-1"
+            ],
+            "evidence_identifiers": [],
+            "relationship": null
+          },
+          "category": "educational",
+          "severity": "major",
+          "expected": "Supply exact frozen passages that justify the existing answer.",
+          "required_correction": "Supply exact frozen passages that justify the existing answer.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "group_banks",
+            "question_ids",
+            "allocation",
+            "unaffected_slots",
+            "passage_version",
+            "competency",
+            "difficulty",
+            "unaffected_keys",
+            "unaffected_evidence"
+          ],
+          "available_identifiers": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5",
+            "i6"
+          ],
+          "passage_context": {
+            "passage": "passage-a",
+            "question_prompt": "What site-90190535 detail appears at number 1?",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09. 2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+              }
+            ],
+            "sentence_ids": [
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6"
+            ],
+            "full_passage_in_packet": true
+          },
+          "recoverability": "refine_question",
+          "question_id": "unit-3996f3bde7c359b58396609ac3557f1d",
+          "slot_id": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "defective_field": [
+            "evidence"
+          ],
+          "reviewer_explanation": "The key needs a more precise citation.",
+          "supporting_evidence": {
+            "author": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "a",
+                  "text": "site-90190535-00"
+                }
+              ],
+              "sentence_ids": []
+            },
+            "independent": []
+          },
+          "repair_action": "correct_evidence",
+          "editable_fields": [
+            [
+              "evidence"
+            ]
+          ],
+          "repair_scope": [
+            "q-a-1"
+          ]
+        }
+      ],
+      "previous_draft": {
+        "passages": [
+          {
+            "slot": "passage-a",
+            "title": "site-90190535",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09. 2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+              },
+              {
+                "ref": "b",
+                "text": "The anchors hold markers site-90190535-02. They are sunk. The ropes and the sails are dry, and the oars are ready. 4571412: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 6092647: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9864099: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 4557582 2637660 5614499 5673816 5991786 2302344 3233252 6715793 3158254 7695931 6117207 5331229 5987186 6625815 4650335 9099052"
+              },
+              {
+                "ref": "c",
+                "text": "The anchors hold markers site-90190535-02. 790064: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 9575641: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 3406366: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 1338724: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9848147 4167564 194971 3907926 6013164 477097 4580303 4713534 1526117 1153038 9645768 4593714"
+              },
+              {
+                "ref": "d",
+                "text": "The anchors hold markers site-90190535-03. 1863482: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 1992927: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 9356335: The sandbank shifts south after storms, closing a channel that once reached the estuary. 5328588: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 5510842 8524119 5972401 7218026 4437569 4119624 7462247 1707146"
+              },
+              {
+                "ref": "e",
+                "text": "The anchors hold markers site-90190535-04. 277010: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2419173: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 2261960: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 6234963: The sandbank shifts south after storms, closing a channel that once reached the estuary. 9333799 616664 7695741 2337490 5628252 616016 5609367 3396475"
+              },
+              {
+                "ref": "f",
+                "text": "The anchors hold markers site-90190535-05. 4421077: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 4890133: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 5704717: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 949574: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8288256 6416691 9220912 17334 1538691 9753836 2631024 602307 7944879 7869331"
+              },
+              {
+                "ref": "g",
+                "text": "The anchors hold markers site-90190535-06. 1987107: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 581395: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 5803561: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 1477252: The sandbank shifts south after storms, closing a channel that once reached the estuary. 7042828 3669808 610418 118391 4418260 7196037 3322587 2504340 4864119 5989635"
+              },
+              {
+                "ref": "h",
+                "text": "The anchors hold markers site-90190535-07. 2760478: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2397115: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 4241826: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 6614150: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 1120997 2267741 2423710 8520104 2650080 7345694 4700469"
+              },
+              {
+                "ref": "i",
+                "text": "The anchors hold markers site-90190535-08. 4712589: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 5126924: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 674037: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 9478913: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 9758985 8892176 2484495 9530835 9728881 1114077 6363509 626107 1649840 7453138 2512611 7358145 8274883"
+              }
+            ],
+            "groups": []
+          }
+        ],
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "prompt": "What site-90190535 detail appears at number 1?",
+            "justification": "Fixture",
+            "family": "SHORT_ANSWER",
+            "answer": [
+              "site-90190535-00"
+            ],
+            "normalization": {
+              "ignore_case": true,
+              "surrounding_punctuation": ""
+            },
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "a",
+                  "text": "site-90190535-00"
+                }
+              ],
+              "sentence_ids": []
+            }
+          }
+        ]
+      },
+      "repair_scope": [
+        "q-a-1"
+      ],
+      "question_dependencies": [],
+      "slot_feasibility": [
+        {
+          "slot": "q-a-1",
+          "feasible": true,
+          "evidence_sentence_ids": [
+            "a1"
+          ],
+          "rationale": "Synthetic fixture has evidence for the assigned operation.",
+          "repair": null
+        }
+      ],
+      "approved_references": [],
+      "sentences": [
+        {
+          "ref": "a",
+          "text": "[a1] The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09. [a2] 2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. [a3] 4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. [a4] 8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [a5] 7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. [a6] 9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+        },
+        {
+          "ref": "b",
+          "text": "[b1] The anchors hold markers site-90190535-02. [b2] They are sunk. [b3] The ropes and the sails are dry, and the oars are ready. [b4] 4571412: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [b5] 6092647: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [b6] 9864099: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [b7] 4557582 2637660 5614499 5673816 5991786 2302344 3233252 6715793 3158254 7695931 6117207 5331229 5987186 6625815 4650335 9099052"
+        },
+        {
+          "ref": "c",
+          "text": "[c1] The anchors hold markers site-90190535-02. [c2] 790064: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [c3] 9575641: Buoys remain useful after sunset because reflective panels catch a flashlight beam. [c4] 3406366: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [c5] 1338724: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [c6] 9848147 4167564 194971 3907926 6013164 477097 4580303 4713534 1526117 1153038 9645768 4593714"
+        },
+        {
+          "ref": "d",
+          "text": "[d1] The anchors hold markers site-90190535-03. [d2] 1863482: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [d3] 1992927: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [d4] 9356335: The sandbank shifts south after storms, closing a channel that once reached the estuary. [d5] 5328588: A sheltered marina often disguises the force of a swell moving beneath its pontoons. [d6] 5510842 8524119 5972401 7218026 4437569 4119624 7462247 1707146"
+        },
+        {
+          "ref": "e",
+          "text": "[e1] The anchors hold markers site-90190535-04. [e2] 277010: The sandbank shifts south after storms, closing a channel that once reached the estuary. [e3] 2419173: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. [e4] 2261960: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [e5] 6234963: The sandbank shifts south after storms, closing a channel that once reached the estuary. [e6] 9333799 616664 7695741 2337490 5628252 616016 5609367 3396475"
+        },
+        {
+          "ref": "f",
+          "text": "[f1] The anchors hold markers site-90190535-05. [f2] 4421077: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. [f3] 4890133: A sheltered marina often disguises the force of a swell moving beneath its pontoons. [f4] 5704717: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. [f5] 949574: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. [f6] 8288256 6416691 9220912 17334 1538691 9753836 2631024 602307 7944879 7869331"
+        },
+        {
+          "ref": "g",
+          "text": "[g1] The anchors hold markers site-90190535-06. [g2] 1987107: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. [g3] 581395: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [g4] 5803561: Buoys remain useful after sunset because reflective panels catch a flashlight beam. [g5] 1477252: The sandbank shifts south after storms, closing a channel that once reached the estuary. [g6] 7042828 3669808 610418 118391 4418260 7196037 3322587 2504340 4864119 5989635"
+        },
+        {
+          "ref": "h",
+          "text": "[h1] The anchors hold markers site-90190535-07. [h2] 2760478: The sandbank shifts south after storms, closing a channel that once reached the estuary. [h3] 2397115: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. [h4] 4241826: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. [h5] 6614150: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. [h6] 1120997 2267741 2423710 8520104 2650080 7345694 4700469"
+        },
+        {
+          "ref": "i",
+          "text": "[i1] The anchors hold markers site-90190535-08. [i2] 4712589: Buoys remain useful after sunset because reflective panels catch a flashlight beam. [i3] 5126924: A sheltered marina often disguises the force of a swell moving beneath its pontoons. [i4] 674037: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. [i5] 9478913: Buoys remain useful after sunset because reflective panels catch a flashlight beam. [i6] 9758985 8892176 2484495 9530835 9728881 1114077 6363509 626107 1649840 7453138 2512611 7358145 8274883"
+        }
+      ],
+      "passage_version": "8658975c71aca3e285c1d282bc7832ccefb798da2f0453198987dc2de2d5dca0",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 78,
+          "text": "The anchors hold markers site-90190535-00, site-90190535-01, site-90190535-09."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 79,
+          "end": 171,
+          "text": "2702369: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 172,
+          "end": 266,
+          "text": "4893013: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 267,
+          "end": 367,
+          "text": "8737011: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 368,
+          "end": 462,
+          "text": "7975002: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 463,
+          "end": 542,
+          "text": "9936967 1172733 9533172 9053129 8571749 4420287 6253744 8907214 7387879 3761291"
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-02."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 43,
+          "end": 57,
+          "text": "They are sunk."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 58,
+          "end": 114,
+          "text": "The ropes and the sails are dry, and the oars are ready."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 115,
+          "end": 215,
+          "text": "4571412: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 216,
+          "end": 316,
+          "text": "6092647: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 317,
+          "end": 417,
+          "text": "9864099: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 418,
+          "end": 545,
+          "text": "4557582 2637660 5614499 5673816 5991786 2302344 3233252 6715793 3158254 7695931 6117207 5331229 5987186 6625815 4650335 9099052"
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-02."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 43,
+          "end": 142,
+          "text": "790064: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 143,
+          "end": 235,
+          "text": "9575641: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 236,
+          "end": 336,
+          "text": "3406366: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 337,
+          "end": 437,
+          "text": "1338724: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 438,
+          "end": 531,
+          "text": "9848147 4167564 194971 3907926 6013164 477097 4580303 4713534 1526117 1153038 9645768 4593714"
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-03."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 43,
+          "end": 143,
+          "text": "1863482: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 144,
+          "end": 244,
+          "text": "1992927: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 245,
+          "end": 342,
+          "text": "9356335: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 343,
+          "end": 436,
+          "text": "5328588: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 437,
+          "end": 500,
+          "text": "5510842 8524119 5972401 7218026 4437569 4119624 7462247 1707146"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-04."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 43,
+          "end": 139,
+          "text": "277010: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 140,
+          "end": 238,
+          "text": "2419173: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 239,
+          "end": 339,
+          "text": "2261960: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 340,
+          "end": 437,
+          "text": "6234963: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 438,
+          "end": 499,
+          "text": "9333799 616664 7695741 2337490 5628252 616016 5609367 3396475"
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-05."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 43,
+          "end": 141,
+          "text": "4421077: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 142,
+          "end": 235,
+          "text": "4890133: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 236,
+          "end": 336,
+          "text": "5704717: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 337,
+          "end": 430,
+          "text": "949574: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 431,
+          "end": 507,
+          "text": "8288256 6416691 9220912 17334 1538691 9753836 2631024 602307 7944879 7869331"
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-06."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 43,
+          "end": 137,
+          "text": "1987107: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 138,
+          "end": 237,
+          "text": "581395: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 238,
+          "end": 330,
+          "text": "5803561: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 331,
+          "end": 428,
+          "text": "1477252: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 429,
+          "end": 506,
+          "text": "7042828 3669808 610418 118391 4418260 7196037 3322587 2504340 4864119 5989635"
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-07."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 43,
+          "end": 140,
+          "text": "2760478: The sandbank shifts south after storms, closing a channel that once reached the estuary."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 141,
+          "end": 241,
+          "text": "2397115: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 242,
+          "end": 342,
+          "text": "4241826: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 343,
+          "end": 443,
+          "text": "6614150: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 444,
+          "end": 499,
+          "text": "1120997 2267741 2423710 8520104 2650080 7345694 4700469"
+        },
+        {
+          "id": "i1",
+          "paragraph": "i",
+          "start": 0,
+          "end": 42,
+          "text": "The anchors hold markers site-90190535-08."
+        },
+        {
+          "id": "i2",
+          "paragraph": "i",
+          "start": 43,
+          "end": 135,
+          "text": "4712589: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "i3",
+          "paragraph": "i",
+          "start": 136,
+          "end": 229,
+          "text": "5126924: A sheltered marina often disguises the force of a swell moving beneath its pontoons."
+        },
+        {
+          "id": "i4",
+          "paragraph": "i",
+          "start": 230,
+          "end": 329,
+          "text": "674037: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water."
+        },
+        {
+          "id": "i5",
+          "paragraph": "i",
+          "start": 330,
+          "end": 422,
+          "text": "9478913: Buoys remain useful after sunset because reflective panels catch a flashlight beam."
+        },
+        {
+          "id": "i6",
+          "paragraph": "i",
+          "start": 423,
+          "end": 525,
+          "text": "9758985 8892176 2484495 9530835 9728881 1114077 6363509 626107 1649840 7453138 2512611 7358145 8274883"
+        }
+      ],
+      "fixed_visible_text": [
+        "What site-90190535 detail appears at number 2?",
+        "What site-90190535 detail appears at number 3?",
+        "What site-90190535 detail appears at number 4?",
+        "What site-90190535 detail appears at number 5?",
+        "What site-90190535 detail appears at number 6?",
+        "What site-90190535 detail appears at number 7?",
+        "What site-90190535 detail appears at number 8?",
+        "What site-90190535 detail appears at number 9?",
+        "What site-90190535 detail appears at number 10?",
+        "The anchors",
+        "The ropes",
+        "the sails",
+        "the oars",
+        "Option a",
+        "Option b",
+        "Option c",
+        "Option d",
+        "Complete the task."
+      ]
+    }
+  },
+  "artifact": "events/000037-20261228-195557+0330-refine-operation-started.json"
+}

@@ -1,0 +1,49 @@
+{
+  "campaign_id": "free-provider-live-20261229-passage-driven-opencode",
+  "checked_at_utc": "2026-12-29T07:15:59.680483+00:00",
+  "checked_at_local": "2026-12-29T10:45:59.680499+03:30",
+  "provider": "kilo",
+  "credential_label": "kilo1",
+  "base_url": "https://api.kilo.ai/api/gateway",
+  "configured_model": "prime-intellect/intellect-4:free",
+  "inference_posts_dispatched": 0,
+  "checks": {
+    "models": {
+      "method": "GET",
+      "url": "https://api.kilo.ai/api/gateway/models",
+      "http_status": 200,
+      "model_count": 482,
+      "configured_model_present": true,
+      "error": null
+    },
+    "free_eligibility": {
+      "model_id": "prime-intellect/intellect-4:free",
+      "name": "Prime Intellect: INTELLECT-4 (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "prompt_price_is_zero": true,
+      "completion_price_is_zero": true,
+      "internal_reasoning_price_is_zero": true,
+      "free_confirmed": true,
+      "context_length": 1048576,
+      "supported_parameters": [
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "parallel_tool_calls",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_logprobs",
+        "top_p"
+      ],
+      "note": "Read-only catalogue check; no inference probe was sent."
+    }
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "sequence": 19,
+  "timestamp_utc": "2026-12-28T17:03:45.193720Z",
+  "timestamp_local": "2026-12-28T20:33:45.193720+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:33:45 +0330",
+  "filename": "20261228-203345+0330",
+  "stage": "reference_review",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "704be6af-fbde-4f0a-89c6-30092e650def",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "704be6af-fbde-4f0a-89c6-30092e650def",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "collective memory",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-7",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3"
+              ]
+            },
+            {
+              "ref": "g-c",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-4",
+                "q-a-5"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "question_feasibility",
+          "code": "infeasible_question_slot",
+          "entity": "q-a-10",
+          "path": [
+            "questions",
+            "q-a-10"
+          ],
+          "observed": {
+            "reason": "no_defensible_reference",
+            "candidates": {
+              "ref-1": "invalid_distractors"
+            },
+            "repair": null
+          },
+          "category": "structural",
+          "severity": null,
+          "expected": "Develop passage support for the allocated reading operation.",
+          "required_correction": "Develop passage support for the allocated reading operation.",
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "group_banks",
+            "question_ids",
+            "allocation",
+            "unaffected_slots"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "What the Streets Remember",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Last year the statues came down. In one city, workers pulled a bronze general from his pedestal. It took a crane and most of an afternoon. Two concrete facts framed the weeks that followed. Some people cheered as the rope tightened. Others stood quietly and filmed the empty base. Behind that scene lies a plain question: who owns memory? I hold that no public memory is neutral, yet I resist the easier view that it belongs only to whoever holds power now."
+            },
+            {
+              "ref": "b",
+              "text": "Every town keeps a version of such scenes. A fountain is built to honour soldiers; a plaque is added years later to name the families displaced when the square was cleared. The builders meant one thing, the later critics another. Because the plaque sits beside the original dedication, two claims share a single surface: the square celebrates sacrifice and also conceals loss. Memory here is less a record than a contest over what the record should be. Quietly the stone says more than the ceremony ever did."
+            },
+            {
+              "ref": "c",
+              "text": "One common view holds that commemoration is simply curated by the victors. On this reading, power plants the flags and quietly buries the bodies. The idea has force. Defeated groups lose archives, languages, graves, and often the very vocabulary of their grievance. What survives is what the strong found safe or useful to preserve. So collective memory can look like a transcript edited by the party that won. Even so, the theory overreaches, because the preserved and the buried can later change places."
+            },
+            {
+              "ref": "d",
+              "text": "Consider the little museum in a valley town. Its glass case holds a wool cap, a school slate, and a letter the censor never approved. Schoolchildren copy the words, none of them soldiers. Local guides say plainly that the town renamed its main street twice in twenty years. The official version once ignored these ordinary things. Today the curators display them and call them evidence. In this small room, memory survives not because power preserved it but because families kept it in drawers."
+            },
+            {
+              "ref": "e",
+              "text": "Of course, the families do not always win. Suppose they are poor, dispersed, or divided among themselves. Then the drawers empty, and what they saved never reaches a case. It is fair to admit that endurance can require money, leisure, and literacy, none of which is evenly shared. A critic could say the museum only succeeds because it fits a fashionable story the region now tells about itself. That objection is reasonable, and it should keep us from romanticising the drawers."
+            },
+            {
+              "ref": "f",
+              "text": "Still, the fact that preservation depends on fragile hands does not make official memory supreme. It only shows that both versions are held by someone. Power can build and perhaps even elect a dominant account, but it cannot fully prevent the record from changing. If we treat dominance as total, we misread this very street, where official accounts and hidden ones still revise each other, slowly and unevenly, for reasons that are sometimes political and sometimes simply human."
+            },
+            {
+              "ref": "g",
+              "text": "The two views, in fact, describe different moments of the same process. The victors set the first text, and the survivors keep rewriting its margins. Writer Anatole France imagined history as the lies of the winners. A more useful image might be an older building: its facade tells you who paid for it, and its worn threshold tells you who crossed it. The threshold, unlike the facade, was not designed to be read. Reading it is the work memory does."
+            },
+            {
+              "ref": "h",
+              "text": "So the struggle is not only about which statue rises or falls. It is also about keeping the ledger open after the event has ended. When that ledger closes, the powerful write the last word, and the families are once more forgotten. When it stays open, the uncomfortable past and the official present remain in contact. Both sides then argue, and both must account for the other, which is exactly the condition under which a public memory can remain alive. In the end, contested ground is the ground that still remembers."
+            }
+          ]
+        }
+      ],
+      "passage_version": "2770dff9613dfd78d0e6d07d216efa882bda0e644065c6c29090161f6bc73f21",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 32,
+          "text": "Last year the statues came down."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 33,
+          "end": 96,
+          "text": "In one city, workers pulled a bronze general from his pedestal."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 97,
+          "end": 138,
+          "text": "It took a crane and most of an afternoon."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 139,
+          "end": 189,
+          "text": "Two concrete facts framed the weeks that followed."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 190,
+          "end": 232,
+          "text": "Some people cheered as the rope tightened."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 233,
+          "end": 280,
+          "text": "Others stood quietly and filmed the empty base."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 281,
+          "end": 338,
+          "text": "Behind that scene lies a plain question: who owns memory?"
+        },
+        {
+          "id": "a8",
+          "paragraph": "a",
+          "start": 339,
+          "end": 457,
+          "text": "I hold that no public memory is neutral, yet I resist the easier view that it belongs only to whoever holds power now."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 42,
+          "text": "Every town keeps a version of such scenes."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 43,
+          "end": 172,
+          "text": "A fountain is built to honour soldiers; a plaque is added years later to name the families displaced when the square was cleared."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 173,
+          "end": 229,
+          "text": "The builders meant one thing, the later critics another."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 230,
+          "end": 376,
+          "text": "Because the plaque sits beside the original dedication, two claims share a single surface: the square celebrates sacrifice and also conceals loss."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 377,
+          "end": 452,
+          "text": "Memory here is less a record than a contest over what the record should be."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 453,
+          "end": 508,
+          "text": "Quietly the stone says more than the ceremony ever did."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 74,
+          "text": "One common view holds that commemoration is simply curated by the victors."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 75,
+          "end": 145,
+          "text": "On this reading, power plants the flags and quietly buries the bodies."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 146,
+          "end": 165,
+          "text": "The idea has force."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 166,
+          "end": 265,
+          "text": "Defeated groups lose archives, languages, graves, and often the very vocabulary of their grievance."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 266,
+          "end": 332,
+          "text": "What survives is what the strong found safe or useful to preserve."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 333,
+          "end": 410,
+          "text": "So collective memory can look like a transcript edited by the party that won."
+        },
+        {
+          "id": "c7",
+          "paragraph": "c",
+          "start": 411,
+          "end": 505,
+          "text": "Even so, the theory overreaches, because the preserved and the buried can later change places."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 44,
+          "text": "Consider the little museum in a valley town."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 45,
+          "end": 133,
+          "text": "Its glass case holds a wool cap, a school slate, and a letter the censor never approved."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 134,
+          "end": 187,
+          "text": "Schoolchildren copy the words, none of them soldiers."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 188,
+          "end": 273,
+          "text": "Local guides say plainly that the town renamed its main street twice in twenty years."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 274,
+          "end": 330,
+          "text": "The official version once ignored these ordinary things."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 331,
+          "end": 386,
+          "text": "Today the curators display them and call them evidence."
+        },
+        {
+          "id": "d7",
+          "paragraph": "d",
+          "start": 387,
+          "end": 494,
+          "text": "In this small room, memory survives not because power preserved it but because families kept it in drawers."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 42,
+          "text": "Of course, the families do not always win."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 43,
+          "end": 105,
+          "text": "Suppose they are poor, dispersed, or divided among themselves."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 106,
+          "end": 171,
+          "text": "Then the drawers empty, and what they saved never reaches a case."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 172,
+          "end": 280,
+          "text": "It is fair to admit that endurance can require money, leisure, and literacy, none of which is evenly shared."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 281,
+          "end": 395,
+          "text": "A critic could say the museum only succeeds because it fits a fashionable story the region now tells about itself."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 396,
+          "end": 479,
+          "text": "That objection is reasonable, and it should keep us from romanticising the drawers."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 97,
+          "text": "Still, the fact that preservation depends on fragile hands does not make official memory supreme."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 98,
+          "end": 151,
+          "text": "It only shows that both versions are held by someone."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 152,
+          "end": 264,
+          "text": "Power can build and perhaps even elect a dominant account, but it cannot fully prevent the record from changing."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 265,
+          "end": 480,
+          "text": "If we treat dominance as total, we misread this very street, where official accounts and hidden ones still revise each other, slowly and unevenly, for reasons that are sometimes political and sometimes simply human."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 71,
+          "text": "The two views, in fact, describe different moments of the same process."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 72,
+          "end": 149,
+          "text": "The victors set the first text, and the survivors keep rewriting its margins."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 150,
+          "end": 216,
+          "text": "Writer Anatole France imagined history as the lies of the winners."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 217,
+          "end": 351,
+          "text": "A more useful image might be an older building: its facade tells you who paid for it, and its worn threshold tells you who crossed it."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 352,
+          "end": 414,
+          "text": "The threshold, unlike the facade, was not designed to be read."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 415,
+          "end": 450,
+          "text": "Reading it is the work memory does."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 62,
+          "text": "So the struggle is not only about which statue rises or falls."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 63,
+          "end": 130,
+          "text": "It is also about keeping the ledger open after the event has ended."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 131,
+          "end": 231,
+          "text": "When that ledger closes, the powerful write the last word, and the families are once more forgotten."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 232,
+          "end": 318,
+          "text": "When it stays open, the uncomfortable past and the official present remain in contact."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 319,
+          "end": 455,
+          "text": "Both sides then argue, and both must account for the other, which is exactly the condition under which a public memory can remain alive."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 456,
+          "end": 520,
+          "text": "In the end, contested ground is the ground that still remembers."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        }
+      ],
+      "reference_candidates": [
+        {
+          "id": "ref-2",
+          "slot": "q-a-10",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "d",
+            "text": "Its",
+            "sentence_id": "d2"
+          },
+          "context_sentence_ids": [
+            "d1",
+            "d2"
+          ],
+          "options": [
+            "a school slate",
+            "a valley town",
+            "a wool cap",
+            "the little museum"
+          ]
+        }
+      ],
+      "segment": "reference_review",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000019-20261228-203345+0330-reference_review-operation-started.json"
+}

@@ -1,0 +1,20 @@
+{
+  "sequence": 6,
+  "timestamp_utc": "2026-12-29T07:06:18.968239Z",
+  "timestamp_local": "2026-12-29T10:36:18.968239+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:36:18 +0330",
+  "filename": "20261229-103618+0330",
+  "stage": "passage",
+  "event": "wire-body",
+  "status": null,
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "status": 429,
+    "complete": true,
+    "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode ([redacted URL] subscribe to OpenCode Go to keep going: [redacted URL]\"}}"
+  },
+  "artifact": "events/000006-20261229-103618+0330-passage-wire-body.json"
+}

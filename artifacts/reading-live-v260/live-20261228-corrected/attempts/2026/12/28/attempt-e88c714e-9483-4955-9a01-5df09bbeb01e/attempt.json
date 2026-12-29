@@ -1,0 +1,126 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "e88c714e-9483-4955-9a01-5df09bbeb01e",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "B2",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-28T13:01:26.285321+03:30",
+    "timestamp_utc": "2026-12-28T09:31:26.285321Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-28T13:01:31.322702+03:30",
+    "timestamp_utc": "2026-12-28T09:31:31.322702Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000015-20261228-130131+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "rate_limit",
+    "provider_transport": "rejected",
+    "approval": "rejected"
+  },
+  "operation_count": 2,
+  "usage": {
+    "operations": 2,
+    "requests_attempted": 2,
+    "responses_received": 2,
+    "validation_failures": 0
+  },
+  "provider_and_model": {
+    "passage": {
+      "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "length_repair": {
+      "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "questions": {
+      "digest": "eb3aed15603e3219da9854237123f33ad4bc1548297d076027941cd3b6c9dcbd",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "review": {
+      "digest": "b47583b5f0b813dc3fc850c1800e10cb93f5fbf3652e8b1ee873193ec07e1c0e",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "refine": {
+      "digest": "a06263bb421b726231958d3ca0e4f3e74dd480acf158644866940e53358459cb",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    }
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000003-20261228-130126+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000008-20261228-130128+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000013-20261228-130131+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000014-20261228-130131+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000015-20261228-130131+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000008-20261228-130128+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "rate_limit"
+    },
+    {
+      "artifact": "events/000013-20261228-130131+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "rate_limit"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261228-130126+0330-attempt-created.json",
+    "events/000002-20261228-130126+0330-configuration-stage-routes.json",
+    "events/000003-20261228-130126+0330-configuration-allocation-resolved.json",
+    "events/000004-20261228-130126+0330-passage-operation-started.json",
+    "events/000005-20261228-130127+0330-passage-wire-body.json",
+    "events/000006-20261228-130127+0330-passage-http-result.json",
+    "events/000007-20261228-130128+0330-passage-operation-finished.json",
+    "events/000008-20261228-130128+0330-provider_transport-validation-rejected.json",
+    "events/000009-20261228-130130+0330-passage-operation-started.json",
+    "events/000010-20261228-130131+0330-passage-wire-body.json",
+    "events/000011-20261228-130131+0330-passage-http-result.json",
+    "events/000012-20261228-130131+0330-passage-operation-finished.json",
+    "events/000013-20261228-130131+0330-provider_transport-validation-rejected.json",
+    "events/000014-20261228-130131+0330-approval-candidate-rejected.json",
+    "events/000015-20261228-130131+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "rate_limit",
+  "last_completed_stage": "configuration"
+}

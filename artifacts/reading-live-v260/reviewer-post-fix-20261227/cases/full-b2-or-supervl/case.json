@@ -1,0 +1,215 @@
+{
+  "case_id": "full-b2-or-supervl",
+  "kind": "full_lifecycle",
+  "blueprint": "B2",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "review_provider": "openrouter",
+  "review_model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "json_object",
+  "max_posts": 10,
+  "posts": 10,
+  "completed_at": "2026-12-27T13:37:12.476441+00:00",
+  "elapsed_ms": 144993,
+  "error": null,
+  "report": {
+    "outcome": "awaiting_independent_review",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": true,
+    "slot_plan_valid": false,
+    "allocation_valid": true,
+    "passage_valid": false,
+    "questions_projected": true,
+    "evidence_validated": true,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 10,
+      "request_budget_used": 10,
+      "call_counts": {
+        "refine": 1,
+        "review": 2
+      },
+      "trace_usage": {
+        "operations": 10,
+        "input_tokens": {
+          "sum": 37307,
+          "observations": 10
+        },
+        "total_tokens": {
+          "sum": 47048,
+          "observations": 10
+        },
+        "output_tokens": {
+          "sum": 9741,
+          "observations": 10
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "requests_attempted": 10,
+        "responses_received": 10,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "validation_failures": 8,
+        "reported_total_tokens": {
+          "sum": 47048,
+          "observations": 10
+        },
+        "uncached_input_tokens": {
+          "sum": 37307,
+          "observations": 10
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 10
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 9741,
+          "observations": 10
+        }
+      }
+    },
+    "stages": {
+      "assembly": "passed",
+      "refinement": "validated",
+      "refine_draft": "passed",
+      "review_draft": "passed",
+      "canonical_schema": "passed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed",
+      "review_response_evidence": "failed"
+    },
+    "defects": [
+      {
+        "code": "synthesis_span",
+        "path": [],
+        "stage": "review_response_evidence",
+        "entity": "q-a-2",
+        "category": "contract",
+        "expected": "Cite exact evidence in two different paragraphs for synthesis.",
+        "observed": null,
+        "severity": null
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": {
+      "status": "pending",
+      "first_pending_at": "2026-12-27T13:37:12.128090+00:00"
+    },
+    "operation_ledger": {
+      "candidate_attempts": 3,
+      "logical_operations_started": 10,
+      "logical_operations_completed": 10,
+      "open_or_unverified_legacy_operations": 0,
+      "legacy_attempts_without_rows": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 10,
+        "requests_attempted": 10,
+        "responses_received": 10,
+        "validation_failures": 8,
+        "input_tokens": {
+          "sum": 37307,
+          "observations": 10
+        },
+        "output_tokens": {
+          "sum": 9741,
+          "observations": 10
+        },
+        "total_tokens": {
+          "sum": 47048,
+          "observations": 10
+        },
+        "reported_total_tokens": {
+          "sum": 47048,
+          "observations": 10
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "uncached_input_tokens": {
+          "sum": 37307,
+          "observations": 10
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 10
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 9741,
+          "observations": 10
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 10
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 4,
+        "passage": 2,
+        "questions": 1,
+        "refine": 1,
+        "review": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "openrouter",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 10
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 10
+      },
+      "observed_content_responses": 10,
+      "decoded_json_responses": 10,
+      "structurally_valid_responses": 2,
+      "locally_valid_candidates": 1
+    },
+    "reasons": [
+      "passage_length",
+      "difficulty_mix",
+      "synthesis_span",
+      "review_pending"
+    ]
+  },
+  "case_settings": {
+    "READING_GENERATION_PROVIDER": "openrouter",
+    "READING_GENERATION_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_REVIEW_PROVIDER": "openrouter",
+    "READING_REVIEW_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_REFINEMENT_PROVIDER": "openrouter",
+    "READING_REFINEMENT_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_GENERATION_OUTPUT_MODE": "json_object",
+    "READING_REVIEW_OUTPUT_MODE": "json_object",
+    "READING_REFINEMENT_OUTPUT_MODE": "json_object",
+    "READING_GENERATION_THINKING": "false",
+    "READING_REVIEW_THINKING": "false",
+    "READING_REFINEMENT_THINKING": "false",
+    "READING_GENERATION_REASONING_EFFORT": "",
+    "READING_REVIEW_REASONING_EFFORT": "",
+    "READING_REFINEMENT_REASONING_EFFORT": "",
+    "READING_PASSAGE_MODEL": "",
+    "READING_PASSAGE_REPAIR_MODEL": "",
+    "READING_QUESTIONS_MODEL": ""
+  }
+}

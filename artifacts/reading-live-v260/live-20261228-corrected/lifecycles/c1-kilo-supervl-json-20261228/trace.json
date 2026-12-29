@@ -1,0 +1,2781 @@
+{
+  "format": 1,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-28T09:44:01.279498+00:00",
+  "blueprint": "C1",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+      "C1": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "f6c21d7d4830f091e7251705b0020f9e6d6caefe7803452acefb1cca14e0a64f",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "76e844653ac3173864059bdf7e009ec0e4eaf1798fd0b69a37ca4384888395c5",
+      "versions/2.6.0/refine.md": "2a722bbce68914bdf074b7fc3080a41b03686e70cad37bf7212ba19effdd83dd",
+      "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R03": "A2",
+                "R06": "A2",
+                "R01": "B1",
+                "R04": "B1",
+                "R08": "B2",
+                "R07": "C1",
+                "R09": "C2",
+                "R05": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "vocab:03",
+                "ref:06",
+                "choice:01",
+                "endings:04,08,05",
+                "choice:07,09"
+              ],
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "87ba8c72f5829c70b6d7beb4ef29e25bbc382a2451bdbb50e179b1fd057b95ad",
+          "review": "4de1832e767639b90a1797184a945321ec7c4989194aa1b82000f4ac9b69ecdb",
+          "refine": "329355f00a4a743f3f0032b73f409c302c31c01115be1627c6a584951fdec0ce"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R06": "A2",
+                "R01": "B1",
+                "R08": "B2",
+                "R05": "B2",
+                "R07": "C1",
+                "R04": "C1",
+                "R09": "C2",
+                "R03": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "ref:06",
+                "choice:01",
+                "endings:08,05",
+                "features:07,04",
+                "choice:09",
+                "vocab:03"
+              ],
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+          "review": "49c67db5b13feefbe17708385d042c9f7ea6375d7be065636435e4224a934500",
+          "refine": "421efe629a0e974f6d84be12b1f9b7e766c2f1ff3cde6781f5490eb1b6b5d34e"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "allocations": [
+    [
+      {
+        "genre": "literary_sketch",
+        "topic": "collective memory",
+        "families": [
+          "SHORT_ANSWER",
+          "SHORT_ANSWER",
+          "MATCHING_FEATURES",
+          "MATCHING_FEATURES",
+          "MULTIPLE_CHOICE",
+          "REFERENCE_IDENTIFICATION",
+          "MULTIPLE_CHOICE",
+          "MATCHING_SENTENCE_ENDINGS",
+          "MATCHING_SENTENCE_ENDINGS",
+          "VOCABULARY_IN_CONTEXT"
+        ],
+        "competencies": [
+          "R02",
+          "R02",
+          "R07",
+          "R04",
+          "R01",
+          "R06",
+          "R09",
+          "R08",
+          "R05",
+          "R03"
+        ]
+      }
+    ]
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English literary_sketch about collective memory. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Include a short, contextually clear reference to a previously named entity or idea. A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause structure or the flow of ideas resolve the referent uniquely, and include other passage entities that could serve as plausible incorrect options.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Locate or paraphrase information expressly stated in the passage.\",\"Identify the author's position or communicative intent from textual evidence.\",\"Derive a warranted implication from textual clues.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc09-1cb2-704d-93cf-96bada828afc\",\"object\":\"chat.completion\",\"created\":1798451043,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passages\\\": {\\\"passage-a\\\": {\\\"slot\\\": \\\"passage-a\\\", \\\"title\\\": \\\"The Persistence of Shared Remembrance\\\", \\\"paragraphs\\\": [{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"The old cinema on the corner closed last Tuesday after seventy-one years of operation. Its red brick facade still carries the original marquee, though the letter tiles are now weathered and incomplete. A small crowd gathered outside the entrance on the final night. They brought photographs and postcards, placing them on the steps. The manager announced the closing at eight o'clock precisely. Many residents said they had watched their first films inside those walls.\\\"}, {\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"Collective memory describes the way groups retain and transmit experiences they did not all live through. It differs from individual recollection, which depends on personal neural traces and direct sensory input. A community preserves events through stories, monuments, rituals and repeated conversations. These channels allow later generations to claim an event as part of their own history. Historians often distinguish this shared continuity from the official record found in archives.\\\"}, {\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"The process works through selective retelling rather than exact reproduction. Each recounting emphasizes certain details while allowing others to fade. Emotional resonance usually determines what survives in the shared account. When a story is repeated across families and neighborhoods, its shape becomes stable even if peripheral facts shift. The group thus constructs a usable past that serves present concerns.\\\"}, {\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"The cinema illustrates this mechanism clearly. Few current residents attended the premiere in 1954, yet many speak of it as though they had been present. They inherited the story from parents who described the queue that stretched around the block. The anniversary screenings reinforced the narrative every decade. This example shows how an institution becomes embedded in local identity through repeated commemoration.\\\"}, {\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"Other observers treat collective memory as a fragile construct, easily manipulated by those in power. Political leaders may highlight victories while suppressing defeats to legitimize current authority. Such accounts can exclude marginal voices and distort the historical record. The writer does not accept this view as complete, since communal remembrance also preserves unofficial grievances and private losses.\\\"}, {\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"The durability of memory faces real limits when physical anchors disappear. Once the cinema is demolished, the weekly gatherings will lack a fixed point of return. Photographs and stories remain, but they cannot replace the shared space where generations met. Absence forces the community to rely on abstraction instead of place.\\\"}, {\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"The evening gathering suggests that collective memory persists even when its objects decay. The attendees brought physical tokens to a building already marked for demolition. Their presence implies that remembrance attaches to meaning rather than to material survival alone.\\\"}, {\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"Shared remembrance therefore functions as both anchor and adaptation for a community. It grounds identity in events no living member directly witnessed, while allowing each generation to reshape those events for new purposes. The writer regards this tension between preservation and revision as essential to understanding how groups endure.\\\"}], \\\"word_count\\\": 672}}}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1246,\"completion_tokens\":675,\"total_tokens\":1921,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 14749
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English literary_sketch about collective memory. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Include a short, contextually clear reference to a previously named entity or idea. A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause structure or the flow of ideas resolve the referent uniquely, and include other passage entities that could serve as plausible incorrect options.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nCorrect the JSON shape errors reported in defects. Return all fields required by the response schema and omit fields it does not define.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Locate or paraphrase information expressly stated in the passage.\",\"Identify the author's position or communicative intent from textual evidence.\",\"Derive a warranted implication from textual clues.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\",\"defects\":[{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"passages\",0,\"<field>\"],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"}]}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc09-5d47-7221-98bb-ef23060422c4\",\"object\":\"chat.completion\",\"created\":1798451060,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passages\\\": {\\\"passage-a\\\": {\\\"slot\\\": \\\"passage-a\\\", \\\"title\\\": \\\"The Persistence of Shared Remembrance\\\", \\\"paragraphs\\\": [{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month.\\\"}, {\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates.\\\"}, {\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others.\\\"}, {\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged.\\\"}, {\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure, while a resident recalls the name of the family who drew water first.\\\"}, {\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it.\\\"}, {\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal.\\\"}, {\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone.\\\"}]}}}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1390,\"completion_tokens\":409,\"total_tokens\":1799,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 10105
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied literary_sketch. The passage has 247 words. Aim for 675 after assembly (600\u2013750 required). Follow the advisory changes and development objectives in passage_repair. Preserve the topic, chronology, viewpoint, facts, attribution and transitions. For compression, combine redundant explanations and preserve details needed for the allocated reading operations. For expansion, develop the existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DraftParagraph\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"replacements\":{\"items\":{\"$ref\":\"#/$defs/DraftParagraph\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"required\":[\"replacements\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Persistence of Shared Remembrance\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month.\"},{\"ref\":\"b\",\"text\":\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates.\"},{\"ref\":\"c\",\"text\":\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others.\"},{\"ref\":\"d\",\"text\":\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged.\"},{\"ref\":\"e\",\"text\":\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure, while a resident recalls the name of the family who drew water first.\"},{\"ref\":\"f\",\"text\":\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it.\"},{\"ref\":\"g\",\"text\":\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal.\"},{\"ref\":\"h\",\"text\":\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone.\"}]}],\"passage_repair\":{\"original_words\":247,\"target_words\":675,\"reading_opportunities\":[\"Locate or paraphrase information expressly stated in the passage.\",\"Identify the author's position or communicative intent from textual evidence.\",\"Derive a warranted implication from textual clues.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85,\"original_words\":29,\"change\":56},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85,\"original_words\":26,\"change\":59},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85,\"original_words\":29,\"change\":56},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84,\"original_words\":40,\"change\":44},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84,\"original_words\":35,\"change\":49},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84,\"original_words\":27,\"change\":57},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84,\"original_words\":33,\"change\":51},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84,\"original_words\":28,\"change\":56}]},\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_length\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":\"247\",\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013750 prose words; aim for 675\",\"required_correction\":\"600\u2013750 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}]}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc09-904b-76ea-89a8-a836bad566da\",\"object\":\"chat.completion\",\"created\":1798451073,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\": [{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence.\\\"}, {\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference.\\\"}, {\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across tellings.\\\"}, {\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence.\\\"}, {\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority.\\\"}, {\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. The passage of years makes verification harder, which increases the weight given to consensus.\\\"}, {\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place.\\\"}, {\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention.\\\"}]}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1484,\"completion_tokens\":714,\"total_tokens\":2198,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 15466
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied literary_sketch. The passage has 532 words. Aim for 675 after assembly (600\u2013750 required). Follow the advisory changes and development objectives in passage_repair. Preserve the topic, chronology, viewpoint, facts, attribution and transitions. For compression, combine redundant explanations and preserve details needed for the allocated reading operations. For expansion, develop the existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DraftParagraph\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"replacements\":{\"items\":{\"$ref\":\"#/$defs/DraftParagraph\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"required\":[\"replacements\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Persistence of Shared Remembrance\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence.\"},{\"ref\":\"b\",\"text\":\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference.\"},{\"ref\":\"c\",\"text\":\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across tellings.\"},{\"ref\":\"d\",\"text\":\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence.\"},{\"ref\":\"e\",\"text\":\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority.\"},{\"ref\":\"f\",\"text\":\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. The passage of years makes verification harder, which increases the weight given to consensus.\"},{\"ref\":\"g\",\"text\":\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place.\"},{\"ref\":\"h\",\"text\":\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention.\"}]}],\"passage_repair\":{\"original_words\":532,\"target_words\":675,\"reading_opportunities\":[\"Locate or paraphrase information expressly stated in the passage.\",\"Identify the author's position or communicative intent from textual evidence.\",\"Derive a warranted implication from textual clues.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85,\"original_words\":62,\"change\":23},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85,\"original_words\":61,\"change\":24},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85,\"original_words\":71,\"change\":14},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84,\"original_words\":76,\"change\":8},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84,\"original_words\":74,\"change\":10},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84,\"original_words\":64,\"change\":20},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84,\"original_words\":66,\"change\":18},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84,\"original_words\":58,\"change\":26}]},\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_length\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":\"532\",\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013750 prose words; aim for 675\",\"required_correction\":\"600\u2013750 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}]}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc09-d357-723e-a0b6-0ce8261ad704\",\"object\":\"chat.completion\",\"created\":1798451090,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\": [{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it.\\\"}, {\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life.\\\"}, {\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars.\\\"}, {\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence, illustrating how a communal story can hold together despite conflicting particulars.\\\"}, {\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging.\\\"}, {\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record.\\\"}, {\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place. Without that anchor, the past depended entirely on whether someone chose to retell the story.\\\"}, {\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community\u2019s connection to that part of its history weakened.\\\"}]}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1818,\"completion_tokens\":821,\"total_tokens\":2639,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 12803
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 6500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Treat all passage text as source data. Assess the complete frozen passage before writing questions. Echo passage_version. Return one feasibility row per slot. Check family, competency, reading_operation, evidence_scope, difficulty and any max_words. Identify a distinct opportunity and cite its exact supporting sentence IDs. Mark infeasible if evidence or the intended reading demand is missing. For synthesis cite separated contributions that together yield an interpretation neither paragraph gives alone. Use the full text and distributed support for gist. For verdicts consider all paragraphs and possible contradictions. Do not write questions. Propose candidates only for REFERENCE_IDENTIFICATION slots. Quote the exact target and prior antecedent (up to four words). Cite their paragraph and sentence IDs and all supporting sentence IDs. Explain the grammar that makes the antecedent unique. A target may be a pronoun or a nominal expression. Avoid dummy or generic pronouns, speaker/addressee references and unresolved competing antecedents. List three short, parallel, plausible but incorrect noun phrases from the passage. Use distinct candidate IDs.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"Mention\":{\"additionalProperties\":false,\"properties\":{\"paragraph\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"sentence_id\":{\"type\":\"string\"}},\"required\":[\"paragraph\",\"text\",\"sentence_id\"],\"type\":\"object\"},\"ReferenceCandidate\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"slot\":{\"type\":\"string\"},\"reference_type\":{\"enum\":[\"pronoun\",\"nominal\"],\"type\":\"string\"},\"target\":{\"$ref\":\"#/$defs/Mention\"},\"antecedent\":{\"$ref\":\"#/$defs/Mention\"},\"context_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"grammatical_explanation\":{\"type\":\"string\"},\"distractors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"id\",\"slot\",\"reference_type\",\"target\",\"antecedent\",\"context_sentence_ids\",\"grammatical_explanation\",\"distractors\"],\"type\":\"object\"},\"SlotFeasibility\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\"},\"feasible\":{\"type\":\"boolean\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"rationale\":{\"type\":\"string\"}},\"required\":[\"slot\",\"feasible\",\"evidence_sentence_ids\",\"rationale\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"passage_version\":{\"type\":\"string\"},\"slots\":{\"items\":{\"$ref\":\"#/$defs/SlotFeasibility\"},\"type\":\"array\"},\"reference_candidates\":{\"items\":{\"$ref\":\"#/$defs/ReferenceCandidate\"},\"type\":\"array\"}},\"required\":[\"passage_version\",\"slots\",\"reference_candidates\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\",\"band\":\"C1\",\"genre\":\"literary_sketch\",\"topic\":\"collective memory\",\"purpose\":\"leisure\",\"words\":{\"min\":600,\"max\":750,\"target\":675},\"questions\":[{\"slot\":\"q-a-1\",\"family\":\"SHORT_ANSWER\",\"competency\":\"R02\",\"difficulty\":\"A1\",\"max_words\":4},{\"slot\":\"q-a-2\",\"family\":\"SHORT_ANSWER\",\"competency\":\"R02\",\"difficulty\":\"A1\",\"max_words\":4},{\"slot\":\"q-a-3\",\"family\":\"MATCHING_FEATURES\",\"competency\":\"R07\",\"difficulty\":\"C1\",\"group\":\"g-b\"},{\"slot\":\"q-a-4\",\"family\":\"MATCHING_FEATURES\",\"competency\":\"R04\",\"difficulty\":\"C1\",\"group\":\"g-b\"},{\"slot\":\"q-a-5\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\",\"difficulty\":\"B1\"},{\"slot\":\"q-a-6\",\"family\":\"REFERENCE_IDENTIFICATION\",\"competency\":\"R06\",\"difficulty\":\"A2\"},{\"slot\":\"q-a-7\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R09\",\"difficulty\":\"C2\"},{\"slot\":\"q-a-8\",\"family\":\"MATCHING_SENTENCE_ENDINGS\",\"competency\":\"R08\",\"difficulty\":\"B2\",\"group\":\"g-f\"},{\"slot\":\"q-a-9\",\"family\":\"MATCHING_SENTENCE_ENDINGS\",\"competency\":\"R05\",\"difficulty\":\"B2\",\"group\":\"g-f\"},{\"slot\":\"q-a-10\",\"family\":\"VOCABULARY_IN_CONTEXT\",\"competency\":\"R03\",\"difficulty\":\"C2\"}],\"word_budget\":[67,83],\"groups\":[{\"ref\":\"g-b\",\"family\":\"MATCHING_FEATURES\",\"questions\":[\"q-a-3\",\"q-a-4\"]},{\"ref\":\"g-f\",\"family\":\"MATCHING_SENTENCE_ENDINGS\",\"questions\":[\"q-a-8\",\"q-a-9\"]}],\"paragraphs\":{\"min\":7,\"max\":9},\"complexity\":\"Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.\"}],\"previous_content\":[],\"frozen_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Persistence of Shared Remembrance\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it.\"},{\"ref\":\"b\",\"text\":\"Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life.\"},{\"ref\":\"c\",\"text\":\"Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars.\"},{\"ref\":\"d\",\"text\":\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence, illustrating how a communal story can hold together despite conflicting particulars.\"},{\"ref\":\"e\",\"text\":\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging.\"},{\"ref\":\"f\",\"text\":\"This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record.\"},{\"ref\":\"g\",\"text\":\"When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place. Without that anchor, the past depended entirely on whether someone chose to retell the story.\"},{\"ref\":\"h\",\"text\":\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community\u2019s connection to that part of its history weakened.\"}]}],\"passage_version\":\"a344ad65a7e7ce2ef9c36a5492cfd90d8f72c45dd46d076ad31d6d15fc882305\",\"sentence_index_version\":\"sentence-index-1\",\"sentence_index\":[{\"id\":\"a1\",\"paragraph\":\"a\",\"start\":0,\"end\":96,\"text\":\"A small stone basin stood for decades in the village square until workers removed it last April.\"},{\"id\":\"a2\",\"paragraph\":\"a\",\"start\":97,\"end\":170,\"text\":\"The municipality recorded its removal on the fifteenth day of that month.\"},{\"id\":\"a3\",\"paragraph\":\"a\",\"start\":171,\"end\":269,\"text\":\"The basin had marked the boundary of a common pasture, a fact no longer visible after its removal.\"},{\"id\":\"a4\",\"paragraph\":\"a\",\"start\":270,\"end\":423,\"text\":\"Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it.\"},{\"id\":\"b1\",\"paragraph\":\"b\",\"start\":0,\"end\":91,\"text\":\"Collective memory is the inherited framework through which a community recognizes its past.\"},{\"id\":\"b2\",\"paragraph\":\"b\",\"start\":92,\"end\":181,\"text\":\"It survives in architecture, street names, and the habits that accompany recurring dates.\"},{\"id\":\"b3\",\"paragraph\":\"b\",\"start\":182,\"end\":300,\"text\":\"Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account.\"},{\"id\":\"b4\",\"paragraph\":\"b\",\"start\":301,\"end\":484,\"text\":\"A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life.\"},{\"id\":\"c1\",\"paragraph\":\"c\",\"start\":0,\"end\":70,\"text\":\"Remembrance operates less like an archive and more like a negotiation.\"},{\"id\":\"c2\",\"paragraph\":\"c\",\"start\":71,\"end\":204,\"text\":\"Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others.\"},{\"id\":\"c3\",\"paragraph\":\"c\",\"start\":205,\"end\":341,\"text\":\"A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade.\"},{\"id\":\"c4\",\"paragraph\":\"c\",\"start\":342,\"end\":581,\"text\":\"The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars.\"},{\"id\":\"d1\",\"paragraph\":\"d\",\"start\":0,\"end\":160,\"text\":\"The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained.\"},{\"id\":\"d2\",\"paragraph\":\"d\",\"start\":161,\"end\":250,\"text\":\"Their shared certainty about the event endured even when their specific details diverged.\"},{\"id\":\"d3\",\"paragraph\":\"d\",\"start\":251,\"end\":537,\"text\":\"One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence, illustrating how a communal story can hold together despite conflicting particulars.\"},{\"id\":\"e1\",\"paragraph\":\"e\",\"start\":0,\"end\":105,\"text\":\"Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice.\"},{\"id\":\"e2\",\"paragraph\":\"e\",\"start\":106,\"end\":242,\"text\":\"A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first.\"},{\"id\":\"e3\",\"paragraph\":\"e\",\"start\":243,\"end\":386,\"text\":\"The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition.\"},{\"id\":\"e4\",\"paragraph\":\"e\",\"start\":387,\"end\":539,\"text\":\"Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging.\"},{\"id\":\"f1\",\"paragraph\":\"f\",\"start\":0,\"end\":54,\"text\":\"This reliance on shared recollection contains a limit.\"},{\"id\":\"f2\",\"paragraph\":\"f\",\"start\":55,\"end\":168,\"text\":\"A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it.\"},{\"id\":\"f3\",\"paragraph\":\"f\",\"start\":169,\"end\":330,\"text\":\"Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened.\"},{\"id\":\"f4\",\"paragraph\":\"f\",\"start\":331,\"end\":522,\"text\":\"Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record.\"},{\"id\":\"g1\",\"paragraph\":\"g\",\"start\":0,\"end\":73,\"text\":\"When the basin disappeared, younger residents asked why anyone missed it.\"},{\"id\":\"g2\",\"paragraph\":\"g\",\"start\":74,\"end\":205,\"text\":\"Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal.\"},{\"id\":\"g3\",\"paragraph\":\"g\",\"start\":206,\"end\":394,\"text\":\"The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place.\"},{\"id\":\"g4\",\"paragraph\":\"g\",\"start\":395,\"end\":488,\"text\":\"Without that anchor, the past depended entirely on whether someone chose to retell the story.\"},{\"id\":\"h1\",\"paragraph\":\"h\",\"start\":0,\"end\":122,\"text\":\"The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them.\"},{\"id\":\"h2\",\"paragraph\":\"h\",\"start\":123,\"end\":195,\"text\":\"Without those stories, even a prominent landmark becomes ordinary stone.\"},{\"id\":\"h3\",\"paragraph\":\"h\",\"start\":196,\"end\":455,\"text\":\"The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community\u2019s connection to that part of its history weakened.\"}],\"slot_requirements\":[{\"slot\":\"q-a-1\",\"family\":\"SHORT_ANSWER\",\"competency\":\"R02\",\"difficulty\":\"A1\",\"max_words\":4,\"reading_operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"evidence_scope\":\"opening\"},{\"slot\":\"q-a-2\",\"family\":\"SHORT_ANSWER\",\"competency\":\"R02\",\"difficulty\":\"A1\",\"max_words\":4,\"reading_operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"evidence_scope\":\"opening\"},{\"slot\":\"q-a-3\",\"family\":\"MATCHING_FEATURES\",\"competency\":\"R07\",\"difficulty\":\"C1\",\"group\":\"g-b\",\"reading_operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"evidence_scope\":\"whole_passage_search\"},{\"slot\":\"q-a-4\",\"family\":\"MATCHING_FEATURES\",\"competency\":\"R04\",\"difficulty\":\"C1\",\"group\":\"g-b\",\"reading_operation\":\"Derive a warranted implication from textual clues.\",\"evidence_scope\":\"family_specific\"},{\"slot\":\"q-a-5\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R01\",\"difficulty\":\"B1\",\"reading_operation\":\"Identify the main message or summarize the text as a whole.\",\"evidence_scope\":\"whole_passage\"},{\"slot\":\"q-a-6\",\"family\":\"REFERENCE_IDENTIFICATION\",\"competency\":\"R06\",\"difficulty\":\"A2\",\"reading_operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"evidence_scope\":\"target_and_antecedent\"},{\"slot\":\"q-a-7\",\"family\":\"MULTIPLE_CHOICE\",\"competency\":\"R09\",\"difficulty\":\"C2\",\"reading_operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"evidence_scope\":\"cross_paragraph\"},{\"slot\":\"q-a-8\",\"family\":\"MATCHING_SENTENCE_ENDINGS\",\"competency\":\"R08\",\"difficulty\":\"B2\",\"group\":\"g-f\",\"reading_operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"evidence_scope\":\"family_specific\"},{\"slot\":\"q-a-9\",\"family\":\"MATCHING_SENTENCE_ENDINGS\",\"competency\":\"R05\",\"difficulty\":\"B2\",\"group\":\"g-f\",\"reading_operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"evidence_scope\":\"family_specific\"},{\"slot\":\"q-a-10\",\"family\":\"VOCABULARY_IN_CONTEXT\",\"competency\":\"R03\",\"difficulty\":\"C2\",\"reading_operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"evidence_scope\":\"family_specific\"}],\"segment\":\"question_feasibility\"}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 6500,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc0a-0df8-76df-a8b9-d84214cb952c\",\"object\":\"chat.completion\",\"created\":1798451105,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passage_version\\\": \\\"a344ad65a7e7ce2ef9c36a5492cfd90d8f72c45dd46d076ad31d6d15fc882305\\\", \\\"slots\\\": [{\\\"slot\\\": \\\"q-a-1\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"a1\\\", \\\"a2\\\"], \\\"rationale\\\": \\\"Opening sentences explicitly state when workers removed the basin and when the municipality recorded it, satisfying the A1 locate/paraphrase operation.\\\"}, {\\\"slot\\\": \\\"q-a-2\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"a3\\\", \\\"a4\\\"], \\\"rationale\\\": \\\"Opening sentences directly state what the basin marked and why younger and older residents differed in their response, matching the A1 locate/paraphrase demand.\\\"}, {\\\"slot\\\": \\\"q-a-3\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"b1\\\", \\\"c4\\\", \\\"f4\\\"], \\\"rationale\\\": \\\"Authorial position on collective memory and its limits can be identified from definitional, qualification, and cautionary statements distributed across the passage.\\\"}, {\\\"slot\\\": \\\"q-a-4\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"c2\\\", \\\"c3\\\", \\\"g3\\\", \\\"g4\\\"], \\\"rationale\\\": \\\"Warranted implications about memory depending on retelling and physical anchors are supported by distributed textual clues across paragraphs c and g.\\\"}, {\\\"slot\\\": \\\"q-a-5\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"b1\\\", \\\"c1\\\", \\\"f1\\\", \\\"h1\\\"], \\\"rationale\\\": \\\"The main message connecting collective memory, negotiation, limits, and stories can be summarized from the thematic opening, middle, and concluding sentences.\\\"}, {\\\"slot\\\": \\\"q-a-6\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"d1\\\", \\\"d3\\\"], \\\"rationale\\\": \\\"A referring expression such as \\\\\\\"their\\\\\\\" or \\\\\\\"their shared certainty\\\\\\\" can be resolved to \\\\\\\"three neighbours\\\\\\\" within the target sentence and its immediate context.\\\"}, {\\\"slot\\\": \\\"q-a-7\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"a1\\\", \\\"a3\\\", \\\"g3\\\", \\\"h3\\\"], \\\"rationale\\\": \\\"Integrating the basin\u2019s original function, its loss as an anchor, and the cessation of its explanation supports an interpretation neither paragraph provides alone.\\\"}, {\\\"slot\\\": \\\"q-a-8\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"c2\\\", \\\"c3\\\"], \\\"rationale\\\": \\\"Claims about personal recollections gain stability through testing against others\u2019 accounts, allowing sentence endings to express the claim-reason-evidence relationship.\\\"}, {\\\"slot\\\": \\\"q-a-9\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"c1\\\", \\\"c4\\\"], \\\"rationale\\\": \\\"The comparison of remembrance to a negotiation and the discussion of recognizable overlap support discourse-function and ordering items.\\\"}, {\\\"slot\\\": \\\"q-a-10\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"f2\\\", \\\"f3\\\"], \\\"rationale\\\": \\\"The phrases \\\\\\\"authority of fact\\\\\\\" and \\\\\\\"supplant the original events\\\\\\\" occur with sufficient surrounding context for C2 vocabulary inference.\\\"}, {\\\"slot\\\": \\\"q-a-6-ref\\\", \\\"feasible\\\": true, \\\"evidence_sentence_ids\\\": [\\\"d1\\\", \\\"d2\\\", \\\"d3\\\"], \\\"rationale\\\": \\\"The pronoun target \\\\\\\"their\\\\\\\" in sentence d2 has a clear singular antecedent set \\\\\\\"three neighbours\\\\\\\" in d1, with d3 supplying reinforcing plural agreement.\\\"}], \\\"reference_candidates\\\": [{\\\"id\\\": \\\"ref-a\\\", \\\"slot\\\": \\\"q-a-6-ref\\\", \\\"reference_type\\\": \\\"pronoun\\\", \\\"target\\\": {\\\"paragraph\\\": \\\"d\\\", \\\"text\\\": \\\"their shared certainty\\\", \\\"sentence_id\\\": \\\"d2\\\"}, \\\"antecedent\\\": {\\\"paragraph\\\": \\\"d\\\", \\\"text\\\": \\\"three neighbours\\\", \\\"sentence_id\\\": \\\"d1\\\"}, \\\"context_sentence_ids\\\": [\\\"d1\\\", \\\"d2\\\", \\\"d3\\\"], \\\"grammatical_explanation\\\": \\\"The possessive pronoun \\\\\\\"their\\\\\\\" in sentence d2 agrees in number with the plural noun phrase \\\\\\\"three neighbours\\\\\\\" introduced in the colon clause of sentence d1; no other plural antecedent occurs in the immediate clause, making the reference unique.\\\", \\\"distractors\\\": [\\\"the same drought year\\\", \\\"the precise depth\\\", \\\"the basin\u2019s presence\\\"]}]}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":4164,\"completion_tokens\":999,\"total_tokens\":5163,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 15732
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English literary_sketch about collective memory. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Include a short, contextually clear reference to a previously named entity or idea. A pronoun or a descriptive noun phrase can refer back to it. Make agreement, clause structure or the flow of ideas resolve the referent uniquely, and include other passage entities that could serve as plausible incorrect options.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nCorrect the JSON shape errors reported in defects. Return all fields required by the response schema and omit fields it does not define.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"defects\":[{\"stage\":\"question_feasibility\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"slots\"],\"observed\":\"schema_validation\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"}],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Locate or paraphrase information expressly stated in the passage.\",\"Identify the author's position or communicative intent from textual evidence.\",\"Derive a warranted implication from textual clues.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"01a2bc0a-53c7-73d7-99b7-50eadd9bdcc2\",\"object\":\"chat.completion\",\"created\":1798451123,\"model\":\"nvidia/nemotron-3.5-super-vl:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passages\\\": {\\\"passage-a\\\": {\\\"slot\\\": \\\"passage-a\\\", \\\"title\\\": \\\"The Persistence of the Common Room\\\", \\\"paragraphs\\\": [{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"Every Tuesday evening, the residents of Holloway Street gather in the basement room beneath the old grocer\u2019s shop. There are thirty-two chairs arranged in a loose circle around a cast-iron stove that has not lit in decades. The walls carry a single framed photograph of a market day from 1952, showing stalls and awnings that no longer exist. People bring thermoses, old letters, and sometimes nothing at all, yet they come because the room itself has become a vessel for what the street remembers.\\\"}, {\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"Collective memory is not a library with indexed shelves; it is a continuous negotiation among people who share a place. It forms through repeated mention and through the quiet omission of details that no longer serve a present purpose. What survives in conversation depends less on historical accuracy than on emotional resonance and on who is present to speak. As generations pass, the shape of what is remembered shifts, even when the events themselves remain unchanged.\\\"}, {\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"In Holloway Street, this process follows a discernible pattern. One person opens with a fragment\u2014a description of a shopkeeper\u2019s voice, the colour of a particular bus\u2014and others respond by adding, correcting, or silently withholding their own versions. Each retelling reshapes the shared account, reinforcing some elements while allowing others to fade. The group does not vote on which memories stand; consensus emerges through the rhythm of who speaks and who listens.\\\"}, {\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"Last winter, the residents recalled a flood that had submerged the lower flats in 1968. A woman described water reaching the second stair, while a man insisted it had only touched the pavement. Their disagreement was not resolved by evidence, for no photographs or records remained. Instead, they settled on a compromise version that both could accept, and that compromise now circulates whenever newcomers ask about the street\u2019s past.\\\"}, {\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"Outside observers sometimes call this kind of remembering nostalgic or sentimental, treating it as a retreat from verifiable history. The writer, however, regards it as a practical act of belonging: the details matter less than the fact that they are shared. An official archive might preserve the exact depth of floodwater, but only the Tuesday gathering preserves what the flood meant to the people who lived through it.\\\"}, {\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"Yet communal recollection carries its own pressures. A dominant voice can narrow the range of what is sayable, and absences accumulate where certain residents never learned to speak in public. The same room that sustains memory can also erase it, quietly deciding which stories belong to the street and which are better left unmentioned. Participation, then, is not simply preservation; it is also selection.\\\"}, {\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"The photograph on the wall and the unlit stove are clues that the room\u2019s value lies not in its material condition but in the continuity of these meetings. If the gathering were to stop, the stove would remain cold and the photograph would hang in an empty room, divested of the voices that once gave it significance. Memory, in this sense, depends on recurrence rather than on objects.\\\"}, {\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"Understanding collective memory therefore requires looking beyond individual recall to the social conditions that allow or prevent a shared past from being spoken. Holloway Street suggests that memory persists where people return to the same place, accept disagreement, and keep speaking across the gaps between what is known and what is only felt.\\\"}]}}}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1386,\"completion_tokens\":788,\"total_tokens\":2174,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 27399
+      }
+    }
+  ],
+  "candidate_ids": [
+    "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+    "c9f34aa0-f194-4e99-86f8-55f78d8f2748"
+  ],
+  "summary": {
+    "outcome": "blocking_structural_defect",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": true,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 6,
+      "request_budget_used": 6,
+      "call_counts": {
+        "passage": 1
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 4406,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "validation_failures": 5,
+        "reported_total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "passage_length_check": "failed"
+    },
+    "defects": [
+      {
+        "code": "passage_length",
+        "path": [
+          "passages",
+          0,
+          "paragraphs"
+        ],
+        "stage": "passage_length_check",
+        "entity": "passage-a",
+        "category": "structural",
+        "expected": "600\u2013750 prose words; aim for 675",
+        "observed": "553",
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "600\u2013750 prose words; aim for 675",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "draft_schema",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 2,
+      "logical_operations_started": 6,
+      "logical_operations_completed": 6,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 6,
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "validation_failures": 5,
+        "input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        },
+        "output_tokens": {
+          "sum": 4406,
+          "observations": 6
+        },
+        "total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "reported_total_tokens": {
+          "sum": 15894,
+          "observations": 6
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "uncached_input_tokens": {
+          "sum": 11488,
+          "observations": 6
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 6
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 6
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 3,
+        "question_feasibility": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 6
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 6
+      },
+      "observed_content_responses": 6,
+      "decoded_json_responses": 6,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "schema_validation",
+      "passage_length"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1246,
+              "total_tokens": 1921,
+              "output_tokens": 675,
+              "prompt_tokens": 1246,
+              "reasoning_tokens": 0,
+              "completion_tokens": 675,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1921,
+              "uncached_input_tokens": 1246
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "schema_validation",
+                "path": [
+                  "passages",
+                  0,
+                  "<field>"
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "schema_validation",
+            "segment": "passage",
+            "sources": [],
+            "category": "contract",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4113,
+            "latency_ms": 14916,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "failure_code": "schema_validation",
+            "packet_chars": 4113,
+            "failure_stage": "draft_schema",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 461,
+            "schema_errors": [
+              {
+                "path": [
+                  "passages",
+                  0,
+                  "<field>"
+                ],
+                "type": "extra_forbidden"
+              }
+            ],
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              74,
+              70,
+              59,
+              62,
+              57,
+              51,
+              39,
+              49
+            ],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1246,
+                  "total_tokens": 1921,
+                  "output_tokens": 675,
+                  "prompt_tokens": 1246,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 675,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 1921,
+                  "uncached_input_tokens": 1246
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 14749,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 14859,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 14749,
+            "schema_error_paths": [
+              [
+                "passages",
+                0,
+                "<field>"
+              ]
+            ],
+            "validation_failure": "schema_validation",
+            "time_to_complete_ms": 14859,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1390,
+              "total_tokens": 1799,
+              "output_tokens": 409,
+              "prompt_tokens": 1390,
+              "reasoning_tokens": 0,
+              "completion_tokens": 409,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1799,
+              "uncached_input_tokens": 1390
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013750 prose words; aim for 675",
+                "observed": "247",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013750 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4608,
+            "latency_ms": 12241,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "failure_code": "passage_length",
+            "packet_chars": 4608,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 247,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              29,
+              26,
+              29,
+              40,
+              35,
+              27,
+              33,
+              28
+            ],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1390,
+                  "total_tokens": 1799,
+                  "output_tokens": 409,
+                  "prompt_tokens": 1390,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 409,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 1799,
+                  "uncached_input_tokens": 1390
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 10105,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 12149,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 10105,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 12149,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1484,
+              "total_tokens": 2198,
+              "output_tokens": 714,
+              "prompt_tokens": 1484,
+              "reasoning_tokens": 0,
+              "completion_tokens": 714,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2198,
+              "uncached_input_tokens": 1484
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013750 prose words; aim for 675",
+                "observed": "532",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013750 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 6816,
+            "latency_ms": 17551,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 2,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "failure_code": "passage_length",
+            "packet_chars": 6816,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 56,
+                  "objective": "Introduce the subject through a specific situation",
+                  "advisory_words": 85,
+                  "original_words": 29
+                },
+                {
+                  "ref": "b",
+                  "change": 59,
+                  "objective": "Explain the relevant background",
+                  "advisory_words": 85,
+                  "original_words": 26
+                },
+                {
+                  "ref": "c",
+                  "change": 56,
+                  "objective": "Explain how the central process works",
+                  "advisory_words": 85,
+                  "original_words": 29
+                },
+                {
+                  "ref": "d",
+                  "change": 44,
+                  "objective": "Make that explanation concrete with an example",
+                  "advisory_words": 84,
+                  "original_words": 40
+                },
+                {
+                  "ref": "e",
+                  "change": 49,
+                  "objective": "Compare another case or perspective",
+                  "advisory_words": 84,
+                  "original_words": 35
+                },
+                {
+                  "ref": "f",
+                  "change": 57,
+                  "objective": "Explain a constraint, exception or complication",
+                  "advisory_words": 84,
+                  "original_words": 27
+                },
+                {
+                  "ref": "g",
+                  "change": 51,
+                  "objective": "Connect earlier details to an implication",
+                  "advisory_words": 84,
+                  "original_words": 33
+                },
+                {
+                  "ref": "h",
+                  "change": 56,
+                  "objective": "Explain the wider significance using the details already developed",
+                  "advisory_words": 84,
+                  "original_words": 28
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 247,
+              "repaired_words": 532,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Derive a warranted implication from textual clues.",
+                "Identify the main message or summarize the text as a whole.",
+                "Resolve a referring expression or interpret a cohesive link.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Use surrounding language to determine the intended sense of a word or phrase."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1484,
+                  "total_tokens": 2198,
+                  "output_tokens": 714,
+                  "prompt_tokens": 1484,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 714,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2198,
+                  "uncached_input_tokens": 1484
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 15466,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 17440,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 15466,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 17440,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1818,
+              "total_tokens": 2639,
+              "output_tokens": 821,
+              "prompt_tokens": 1818,
+              "reasoning_tokens": 0,
+              "completion_tokens": 821,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2639,
+              "uncached_input_tokens": 1818
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 2,
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 8686,
+            "latency_ms": 14871,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 3,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "packet_chars": 8686,
+            "schema_valid": true,
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "accepted",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 23,
+                  "objective": "Introduce the subject through a specific situation",
+                  "advisory_words": 85,
+                  "original_words": 62
+                },
+                {
+                  "ref": "b",
+                  "change": 24,
+                  "objective": "Explain the relevant background",
+                  "advisory_words": 85,
+                  "original_words": 61
+                },
+                {
+                  "ref": "c",
+                  "change": 14,
+                  "objective": "Explain how the central process works",
+                  "advisory_words": 85,
+                  "original_words": 71
+                },
+                {
+                  "ref": "d",
+                  "change": 8,
+                  "objective": "Make that explanation concrete with an example",
+                  "advisory_words": 84,
+                  "original_words": 76
+                },
+                {
+                  "ref": "e",
+                  "change": 10,
+                  "objective": "Compare another case or perspective",
+                  "advisory_words": 84,
+                  "original_words": 74
+                },
+                {
+                  "ref": "f",
+                  "change": 20,
+                  "objective": "Explain a constraint, exception or complication",
+                  "advisory_words": 84,
+                  "original_words": 64
+                },
+                {
+                  "ref": "g",
+                  "change": 18,
+                  "objective": "Connect earlier details to an implication",
+                  "advisory_words": 84,
+                  "original_words": 66
+                },
+                {
+                  "ref": "h",
+                  "change": 26,
+                  "objective": "Explain the wider significance using the details already developed",
+                  "advisory_words": 84,
+                  "original_words": 58
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 532,
+              "repaired_words": 623,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Derive a warranted implication from textual clues.",
+                "Identify the main message or summarize the text as a whole.",
+                "Resolve a referring expression or interpret a cohesive link.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Use surrounding language to determine the intended sense of a word or phrase."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1818,
+                  "total_tokens": 2639,
+                  "output_tokens": 821,
+                  "prompt_tokens": 1818,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 821,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2639,
+                  "uncached_input_tokens": 1818
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 12803,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 14754,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 12803,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 14754,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 4164,
+              "total_tokens": 5163,
+              "output_tokens": 999,
+              "prompt_tokens": 4164,
+              "reasoning_tokens": 0,
+              "completion_tokens": 999,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 5163,
+              "uncached_input_tokens": 4164
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "schema_validation",
+                "path": [
+                  "slots"
+                ],
+                "stage": "question_feasibility",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "schema_validation",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "question_feasibility",
+            "sources": [],
+            "category": "contract",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 14849,
+            "latency_ms": 17790,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 4,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "failure_code": "schema_validation",
+            "packet_chars": 14849,
+            "schema_valid": true,
+            "failure_stage": "question_feasibility",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 623,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              71,
+              67,
+              87,
+              87,
+              82,
+              79,
+              81,
+              69
+            ],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 4164,
+                  "total_tokens": 5163,
+                  "output_tokens": 999,
+                  "prompt_tokens": 4164,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 999,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 5163,
+                  "uncached_input_tokens": 4164
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "question_feasibility",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 15732,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 17687,
+                "configuration_version": 1,
+                "max_completion_tokens": 6500,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 15732,
+            "schema_error_paths": [],
+            "validation_failure": "schema_validation",
+            "time_to_complete_ms": 17687,
+            "configuration_version": 1,
+            "max_completion_tokens": 6500,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "passed",
+          "question_feasibility": "failed",
+          "question_feasibility_draft": "passed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-28T09:59:02.330187+00:00",
+          "recovery_attempts": 3
+        },
+        "defects": [
+          {
+            "code": "schema_validation",
+            "path": [
+              "slots"
+            ],
+            "stage": "question_feasibility",
+            "entity": "module",
+            "category": "contract",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "schema_validation",
+            "severity": null,
+            "recoverability": "retry_response",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261228T131402+0330-f3e78a0b5bf24532b4da2f54a7b22bb1",
+        "call_counts": {
+          "passage": 2,
+          "length_repair": 2,
+          "question_feasibility": 1
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 5,
+          "input_tokens": {
+            "sum": 10102,
+            "observations": 5
+          },
+          "total_tokens": {
+            "sum": 13720,
+            "observations": 5
+          },
+          "output_tokens": {
+            "sum": 3618,
+            "observations": 5
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "requests_attempted": 5,
+          "responses_received": 5,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "validation_failures": 4,
+          "reported_total_tokens": {
+            "sum": 13720,
+            "observations": 5
+          },
+          "uncached_input_tokens": {
+            "sum": 10102,
+            "observations": 5
+          }
+        },
+        "attempt_log_id": "58174c5b-c4fe-4ceb-9658-9f0bd18598f8",
+        "last_rejection": "schema_validation",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "frozen_passages": [
+          {
+            "slot": "passage-a",
+            "title": "The Persistence of Shared Remembrance",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it."
+              },
+              {
+                "ref": "b",
+                "text": "Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person\u2019s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life."
+              },
+              {
+                "ref": "c",
+                "text": "Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors\u2019 versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars."
+              },
+              {
+                "ref": "d",
+                "text": "The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin\u2019s presence, illustrating how a communal story can hold together despite conflicting particulars."
+              },
+              {
+                "ref": "e",
+                "text": "Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian\u2019s claim rests on documents that can be archived and cited, while the villager\u2019s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging."
+              },
+              {
+                "ref": "f",
+                "text": "This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record."
+              },
+              {
+                "ref": "g",
+                "text": "When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants\u2019 recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place. Without that anchor, the past depended entirely on whether someone chose to retell the story."
+              },
+              {
+                "ref": "h",
+                "text": "The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin\u2019s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community\u2019s connection to that part of its history weakened."
+              }
+            ]
+          }
+        ],
+        "recovery_events": [
+          {
+            "code": "schema_validation",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "draft_schema",
+            "entity": null,
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1246,
+              "total_tokens": 1921,
+              "output_tokens": 675,
+              "prompt_tokens": 1246,
+              "reasoning_tokens": 0,
+              "completion_tokens": 675,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1921,
+              "uncached_input_tokens": 1246
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 14916
+          },
+          {
+            "code": "passage_length",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1390,
+              "total_tokens": 1799,
+              "output_tokens": 409,
+              "prompt_tokens": 1390,
+              "reasoning_tokens": 0,
+              "completion_tokens": 409,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1799,
+              "uncached_input_tokens": 1390
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 12241
+          },
+          {
+            "code": "passage_length",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1484,
+              "total_tokens": 2198,
+              "output_tokens": 714,
+              "prompt_tokens": 1484,
+              "reasoning_tokens": 0,
+              "completion_tokens": 714,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2198,
+              "uncached_input_tokens": 1484
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 17551
+          },
+          {
+            "code": "schema_validation",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "question_feasibility",
+            "entity": null,
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 4164,
+              "total_tokens": 5163,
+              "output_tokens": 999,
+              "prompt_tokens": 4164,
+              "reasoning_tokens": 0,
+              "completion_tokens": 999,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 5163,
+              "uncached_input_tokens": 4164
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 17790
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "C1",
+            "genre": "literary_sketch",
+            "title": null,
+            "topic": "collective memory",
+            "stages": {
+              "passage_draft": "passed",
+              "length_repair_draft": "passed",
+              "passage_length_check": "passed",
+              "question_feasibility": "failed",
+              "question_feasibility_draft": "passed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "schema_validation",
+                "path": [
+                  "slots"
+                ],
+                "scope": "module",
+                "stage": "question_feasibility",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "schema_validation",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "rejection_reasons": [
+          "schema_validation"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2,
+          "length_repair": 2,
+          "question_feasibility": 1
+        },
+        "content_operations": 5,
+        "refinement_history": [],
+        "request_budget_used": 5,
+        "stage_configuration": {
+          "refine": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "4a9cde92a6ac747597aeb211248695686ca4a48868f012ac32f70fb1069bca06",
+            "provider": "kilo"
+          },
+          "review": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "feff8322b3ff517dcdceff62fc4d0a8ee03092010d08318fac57e60f1514bd5c",
+            "provider": "kilo"
+          },
+          "passage": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+            "provider": "kilo"
+          },
+          "questions": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "32ac4624d6ab9761ba9b70d629bef56e89e5d52c675571589ecb5114aa0c6c74",
+            "provider": "kilo"
+          },
+          "length_repair": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+            "provider": "kilo"
+          }
+        },
+        "trace_time_to_complete_ms": 78237
+      }
+    },
+    {
+      "id": "c9f34aa0-f194-4e99-86f8-55f78d8f2748",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1386,
+              "total_tokens": 2174,
+              "output_tokens": 788,
+              "prompt_tokens": 1386,
+              "reasoning_tokens": 0,
+              "completion_tokens": 788,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2174,
+              "uncached_input_tokens": 1386
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 3,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013750 prose words; aim for 675",
+                "observed": "553",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013750 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4601,
+            "latency_ms": 29308,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 5,
+            "solve_count": 0,
+            "source_hash": "ff6e93aa11b96b4e5e007549fa5f50a0f6eb9ae9cb06ec54eadba94af3432800",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+            "failure_code": "passage_length",
+            "packet_chars": 4601,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 553,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              84,
+              76,
+              71,
+              69,
+              68,
+              64,
+              68,
+              53
+            ],
+            "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "87f7ecd16783aa82ccd03cd46f8b0f9420c695a68fcd324c8a6525147281c402",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1386,
+                  "total_tokens": 2174,
+                  "output_tokens": 788,
+                  "prompt_tokens": 1386,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 788,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2174,
+                  "uncached_input_tokens": 1386
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 27399,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 29217,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 27399,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 29217,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "passage_length_check": "failed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-28T09:59:02.330187+00:00",
+          "recovery_attempts": 3
+        },
+        "defects": [
+          {
+            "code": "passage_length",
+            "path": [
+              "passages",
+              0,
+              "paragraphs"
+            ],
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "category": "structural",
+            "expected": "600\u2013750 prose words; aim for 675",
+            "observed": "553",
+            "severity": null,
+            "recoverability": "repair_component",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "600\u2013750 prose words; aim for 675",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261228T131402+0330-f3e78a0b5bf24532b4da2f54a7b22bb1",
+        "call_counts": {
+          "passage": 1
+        },
+        "retry_count": 1,
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 11488,
+            "observations": 6
+          },
+          "total_tokens": {
+            "sum": 15894,
+            "observations": 6
+          },
+          "output_tokens": {
+            "sum": 4406,
+            "observations": 6
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "requests_attempted": 6,
+          "responses_received": 6,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "validation_failures": 5,
+          "reported_total_tokens": {
+            "sum": 15894,
+            "observations": 6
+          },
+          "uncached_input_tokens": {
+            "sum": 11488,
+            "observations": 6
+          }
+        },
+        "attempt_log_id": "49f95bee-2ffe-45bb-9e10-66883dd26aac",
+        "last_rejection": "passage_length",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "schema_validation",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "draft_schema",
+            "entity": null,
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1246,
+              "total_tokens": 1921,
+              "output_tokens": 675,
+              "prompt_tokens": 1246,
+              "reasoning_tokens": 0,
+              "completion_tokens": 675,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1921,
+              "uncached_input_tokens": 1246
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 14916
+          },
+          {
+            "code": "passage_length",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1390,
+              "total_tokens": 1799,
+              "output_tokens": 409,
+              "prompt_tokens": 1390,
+              "reasoning_tokens": 0,
+              "completion_tokens": 409,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 1799,
+              "uncached_input_tokens": 1390
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 12241
+          },
+          {
+            "code": "passage_length",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1484,
+              "total_tokens": 2198,
+              "output_tokens": 714,
+              "prompt_tokens": 1484,
+              "reasoning_tokens": 0,
+              "completion_tokens": 714,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2198,
+              "uncached_input_tokens": 1484
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 17551
+          },
+          {
+            "code": "schema_validation",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "question_feasibility",
+            "entity": null,
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 4164,
+              "total_tokens": 5163,
+              "output_tokens": 999,
+              "prompt_tokens": 4164,
+              "reasoning_tokens": 0,
+              "completion_tokens": 999,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 5163,
+              "uncached_input_tokens": 4164
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 17790
+          },
+          {
+            "code": "passage_length",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1386,
+              "total_tokens": 2174,
+              "output_tokens": 788,
+              "prompt_tokens": 1386,
+              "reasoning_tokens": 0,
+              "completion_tokens": 788,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2174,
+              "uncached_input_tokens": 1386
+            },
+            "attempt": 3,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 29308
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "C1",
+            "genre": "literary_sketch",
+            "title": null,
+            "topic": "collective memory",
+            "stages": {
+              "passage_draft": "passed",
+              "passage_length_check": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "scope": "passage",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013750 prose words; aim for 675",
+                "observed": "553",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013750 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "rejection_reasons": [
+          "schema_validation",
+          "passage_length"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 3,
+          "length_repair": 2,
+          "question_feasibility": 1
+        },
+        "content_operations": 6,
+        "refinement_history": [],
+        "request_budget_used": 6,
+        "stage_configuration": {
+          "refine": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "4a9cde92a6ac747597aeb211248695686ca4a48868f012ac32f70fb1069bca06",
+            "provider": "kilo"
+          },
+          "review": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "feff8322b3ff517dcdceff62fc4d0a8ee03092010d08318fac57e60f1514bd5c",
+            "provider": "kilo"
+          },
+          "passage": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+            "provider": "kilo"
+          },
+          "questions": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "32ac4624d6ab9761ba9b70d629bef56e89e5d52c675571589ecb5114aa0c6c74",
+            "provider": "kilo"
+          },
+          "length_repair": {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+            "provider": "kilo"
+          }
+        },
+        "trace_time_to_complete_ms": 107888
+      }
+    }
+  ]
+}

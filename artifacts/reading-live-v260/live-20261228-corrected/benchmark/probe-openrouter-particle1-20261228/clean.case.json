@@ -1,0 +1,468 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 96774,
+    "usage": {
+      "prompt_tokens": 5124,
+      "input_tokens": 5124,
+      "completion_tokens": 4630,
+      "output_tokens": 4630,
+      "total_tokens": 9754,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 5124,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 3333,
+      "non_reasoning_output_tokens": 1297,
+      "cost": 0,
+      "provider_reported_cost": 0,
+      "cost_currency": "USD",
+      "reported_total_tokens": 9754
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": true,
+    "review_error": "review_cefr",
+    "decision": "incorrect_rejection",
+    "error_source": "model",
+    "evidence": {
+      "true_positive": 6,
+      "false_positive": 15,
+      "false_negative": 7
+    },
+    "evidence_precision": {
+      "value": 0.2857142857142857,
+      "numerator": 6,
+      "denominator": 21
+    },
+    "evidence_recall": {
+      "value": 0.46153846153846156,
+      "numerator": 6,
+      "denominator": 13
+    },
+    "answer_accuracy": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "answer_agreement": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "exact_evidence_accuracy": {
+      "value": 0.1,
+      "numerator": 1,
+      "denominator": 10
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 2,
+      "false_negative": 0
+    },
+    "precision": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2
+    },
+    "severity_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "finding_target_accuracy": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2
+    },
+    "mechanical_actionability": {
+      "value": 1.0,
+      "numerator": 2,
+      "denominator": 2
+    },
+    "accepted": false,
+    "false_rejection": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "false_acceptance": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": false,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "cefr",
+        "severity": "major",
+        "affected": [
+          "q-a-8"
+        ],
+        "reason": "Assigned C2 difficulty is not warranted. The item can be answered by a direct local relation in paragraph f: the explicit statement that moving evening cover from the afternoon may make existing afternoon users wait. This does not require distinguishing a fine shade of meaning or integrating separated qualifications.",
+        "evidence": [
+          "f2",
+          "f4"
+        ],
+        "scope": "question",
+        "intended_difficulty": "C2",
+        "estimated_difficulty": "B1–B2",
+        "reading_operation": "R05: identify the function or relationship of part of the discourse; here, a locally explicit cost qualification in paragraph f."
+      },
+      {
+        "dimension": "cefr",
+        "severity": "major",
+        "affected": [
+          "q-a-9"
+        ],
+        "reason": "Assigned C1 difficulty overstates the operation. The author's stance is explicitly stated in e2: a crowd on the first evening \"would prove equally little\". Option c directly paraphrases that point, so no nuanced implicit stance or competing reading is needed.",
+        "evidence": [
+          "e2",
+          "e3"
+        ],
+        "scope": "question",
+        "intended_difficulty": "C1",
+        "estimated_difficulty": "B1–B2",
+        "reading_operation": "R07: identify the author's communicative position about the evidential value of a busy first evening."
+      }
+    ],
+    "units": {
+      "q-a-1": {
+        "explanation": "The opening sentence directly names the library's street.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "King Street"
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "The second sentence explicitly gives the return box's colour.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "blue"
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "The contrast with a tight budget and the phrase 'in the staffing rota' show that 'slack' means spare availability or capacity.",
+        "confidence": "high",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "some slack in the staffing rota"
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "The pronoun in b2 refers back to the singular noun phrase at the start of b1, the evening bus that makes another trip.",
+        "confidence": "high",
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "It"
+            },
+            {
+              "paragraph": "b",
+              "text": "The evening bus"
+            }
+          ],
+          "sentence_ids": [
+            "b2",
+            "b1"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "The article advocates testing a smaller or limited evening extension at King Street before broader decisions, rather than a wider scheme or unrelated options.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "a narrower extension at this branch first"
+            }
+          ],
+          "sentence_ids": [
+            "a5",
+            "h4"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph c says routine processing can be left until the following morning when the staff overlap is moved later, supporting option a.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "leave routine processing for the following morning"
+            }
+          ],
+          "sentence_ids": [
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "The housing-form example shows that a locker alone cannot meet some visitors' ordinary need for help from a person.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f notes that moving evening cover from the afternoon could make people who already rely on staffed desks wait, directly supporting option c.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "some people who already rely on a staffed desk may have to wait"
+            }
+          ],
+          "sentence_ids": [
+            "f2"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "The author explicitly says that attracting a crowd on the first evening would prove equally little as a quiet evening, so such a crowd is insufficient evidence.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "attracting a crowd on its first evening would prove equally little"
+            }
+          ],
+          "sentence_ids": [
+            "e2"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph f asks the trial to measure service delays and visits locally; paragraph g adds that transport conditions shape whether results can transfer to another branch. Together they support testing the local trade-off first and checking transport before copying the schedule.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "record delays in the existing service alongside visits during the extension"
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "particle-ai/particle-1:free",
+  "usage": {
+    "prompt_tokens": 5124,
+    "input_tokens": 5124,
+    "completion_tokens": 4630,
+    "output_tokens": 4630,
+    "total_tokens": 9754,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 5124,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 3333,
+    "non_reasoning_output_tokens": 1297,
+    "cost": 0,
+    "provider_reported_cost": 0,
+    "cost_currency": "USD",
+    "reported_total_tokens": 9754
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "openrouter",
+    "adapter": "openrouter",
+    "transport": "chat_completions",
+    "requested_model": "particle-ai/particle-1:free",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": null,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {},
+    "request_latency_ms": 4427,
+    "http_status": 200,
+    "upstream_provider": "Particle AI",
+    "usage": {
+      "prompt_tokens": 5124,
+      "input_tokens": 5124,
+      "completion_tokens": 4630,
+      "output_tokens": 4630,
+      "total_tokens": 9754,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 5124,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 3333,
+      "non_reasoning_output_tokens": 1297,
+      "cost": 0,
+      "provider_reported_cost": 0,
+      "cost_currency": "USD",
+      "reported_total_tokens": 9754
+    },
+    "actual_model": "particle-ai/particle-1:free",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 96608,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "openrouter",
+        "adapter": "openrouter",
+        "transport": "chat_completions",
+        "requested_model": "particle-ai/particle-1:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {},
+        "request_latency_ms": 4427,
+        "http_status": 200,
+        "upstream_provider": "Particle AI",
+        "usage": {
+          "prompt_tokens": 5124,
+          "input_tokens": 5124,
+          "completion_tokens": 4630,
+          "output_tokens": 4630,
+          "total_tokens": 9754,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 5124,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 3333,
+          "non_reasoning_output_tokens": 1297,
+          "cost": 0,
+          "provider_reported_cost": 0,
+          "cost_currency": "USD",
+          "reported_total_tokens": 9754
+        },
+        "actual_model": "particle-ai/particle-1:free",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 96608,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

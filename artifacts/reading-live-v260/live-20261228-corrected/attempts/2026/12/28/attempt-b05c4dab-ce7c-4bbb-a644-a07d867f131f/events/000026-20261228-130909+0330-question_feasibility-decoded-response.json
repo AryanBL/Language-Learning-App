@@ -1,0 +1,148 @@
+{
+  "sequence": 26,
+  "timestamp_utc": "2026-12-28T09:39:09.276271Z",
+  "timestamp_local": "2026-12-28T13:09:09.276271+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:09:09 +0330",
+  "filename": "20261228-130909+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "4099b3fdb6275989a3601b5c0a58d3cf51fd2b9f077746ac19021439fabc3dec",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g4"
+        ],
+        "rationale": "g4 states the writer's position explicitly, identifying which of the two views the author supports."
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "f1",
+          "f4",
+          "h2"
+        ],
+        "rationale": "Synthesis of f1/f4 (levy is a partial remedy) and h2 (carefully exempted levy offers the most transparent path forward) yields an interpretation neither sentence gives alone."
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": false,
+        "evidence_sentence_ids": [],
+        "rationale": "No target word or phrase is specified in the prompt, so no vocabulary item can be selected and tested."
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a2",
+          "c2",
+          "c3"
+        ],
+        "rationale": "Target 'the pool' in c2 ('reopen the pool on Monday mornings') refers back to 'The central swimming pool' in a2. The definite article 'the' and shared municipal leisure context make this antecedent unique; c3 supports the context of the levy funding it."
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1",
+          "c3"
+        ],
+        "rationale": "c1 and c3 together support the implication that a dedicated levy's money remains visible and traceable unlike general taxation."
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d1",
+          "d2",
+          "d3"
+        ],
+        "rationale": "d1 presents the claim (transparency achieves results), d2 gives evidence (dumping fell, satisfaction rose), and d3 explains the reason (people could see where money went)."
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g1",
+          "g2",
+          "g3",
+          "g4"
+        ],
+        "rationale": "g1 introduces two views, g2/g3 state them conditionally, and g4 states the writer's position and discourse function."
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "a1 expressly states the library closes every evening at eight o'clock."
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a2"
+        ],
+        "rationale": "a2 expressly states the central swimming pool is shut on Monday mornings."
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a6",
+          "g4",
+          "h3"
+        ],
+        "rationale": "The main message across the passage is the writer's argument for a dedicated levy to fund public services rather than cutting hours."
+      },
+      {
+        "slot": "q-a-4_distractors",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2",
+          "c1"
+        ],
+        "rationale": "Three plausible but incorrect noun phrases drawn from the passage are 'The city library' (a1), 'general taxation' (c1), and 'a central pot' (c1)."
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "ref-q-a-4-1",
+        "slot": "q-a-4",
+        "reference_type": "nominal",
+        "target": {
+          "paragraph": "c",
+          "text": "the pool",
+          "sentence_id": "c2"
+        },
+        "antecedent": {
+          "paragraph": "a",
+          "text": "The central swimming pool",
+          "sentence_id": "a2"
+        },
+        "context_sentence_ids": [
+          "a2",
+          "c2",
+          "c3"
+        ],
+        "grammatical_explanation": "The target 'the pool' is a definite noun phrase with a common noun head that is definitively resolved by prior mention of 'The central swimming pool' in a2. No other pool is introduced in the text, making the antecedent unique.",
+        "distractors": [
+          ">cid=dist-a",
+          "=cid=dist-b",
+          "=cid=dist-c"
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000026-20261228-130909+0330-question_feasibility-decoded-response.json"
+}

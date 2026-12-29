@@ -1,0 +1,402 @@
+{
+  "sequence": 63,
+  "timestamp_utc": "2026-12-27T20:46:55.239473Z",
+  "timestamp_local": "2026-12-28T00:16:55.239473+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:16:55 +0330",
+  "filename": "20261228-001655+0330",
+  "stage": "refine",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "The quiet cost of municipal services",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The city library closed on a Tuesday evening at six o'clock. A single clerk turned off the lights and locked the heavy oak doors, leaving the entrance dark long before most residents finished their workday. Mayor Elena Ruiz announced the early closure two weeks earlier, citing sustained budget pressure. She said the facility would reopen at ten the next morning, giving patrons only a narrow window to adjust their plans. The building served more than four hundred visitors each week, most of them students and older residents who relied on its reading rooms and computers. Public services shape daily routines in ways that citizens rarely notice until hours change."
+          },
+          {
+            "ref": "b",
+            "text": "Municipal administrations fund libraries, waste collection and street maintenance through local taxes and state transfers. Residents expect predictable schedules, clean sidewalks and accessible buildings in exchange for those payments. The finance office calculates revenue each quarter and allocates money to departments based on population density and building age. That system produces stable funding for routine tasks, yet it struggles when sudden repairs appear or energy prices rise. Understanding this background helps explain why service hours sometimes shift without warning, even when citizens have received no direct explanation."
+          },
+          {
+            "ref": "c",
+            "text": "The library board reviews usage statistics before adjusting opening times. Staff record foot traffic at the front desk and enter the figures into a shared spreadsheet every Friday. The director compares current totals with the previous year and proposes changes only when attendance falls below a set limit. If numbers stay low for three consecutive months, the board votes on reduced hours. The process depends on consistent record-keeping, though it cannot capture why people visit or what they need once inside."
+          },
+          {
+            "ref": "d",
+            "text": "Last winter, the branch on Maple Street reduced weekday hours after attendance averaged forty people per afternoon. Regular patrons complained that they could not finish research projects before closing, and some students said they lost access to reference materials needed for coursework. The board reversed the decision within a month when morning usage rose sharply, revealing that the afternoon figure alone had obscured a different pattern of demand. This example shows that raw counts can mislead decision-makers when they ignore the purpose of each visit."
+          },
+          {
+            "ref": "e",
+            "text": "Other cities handle the same problem differently. In one coastal town, community volunteers staff the library during evenings so the municipality keeps full hours without adding salaries. Critics argue that unpaid labour shifts responsibility away from public employees and creates uneven service quality, since volunteers may lack specialized training. The writer believes that volunteer support may supplement but should not replace stable public funding, because reliance on goodwill makes provision vulnerable to changing personal circumstances."
+          },
+          {
+            "ref": "f",
+            "text": "Staffing rules create another complication. Union contracts guarantee breaks and limit shift lengths, so the library cannot simply ask existing employees to stay later. Hiring temporary workers requires advertising posts, checking references and completing training, which takes at least six weeks. These constraints mean that a sudden budget cut cannot be solved by extending opening hours overnight, and administrators must plan staffing changes well before any new schedule takes effect."
+          },
+          {
+            "ref": "g",
+            "text": "The Tuesday closure, the visitor count and the hiring delay connect to a broader implication. When administrators reduce service hours to save money, they may overlook the people who depend on those hours for work or study. A short-term financial saving can produce longer-term exclusion for residents without alternative spaces, especially older residents who have nowhere else to gather and study."
+          },
+          {
+            "ref": "h",
+            "text": "Public services therefore involve more than balancing accounts. They require attention to patterns of use, labour rules, community alternatives and the quiet consequences of administrative choices. Citizens who track opening times and voice concerns help keep those services accountable to the communities they serve."
+          }
+        ],
+        "groups": [
+          {
+            "ref": "g-a",
+            "instructions": "Match each sentence stem with its correct ending.",
+            "headers": "[redacted]",
+            "reuse": false,
+            "options": [
+              {
+                "ref": "a",
+                "text": "because it depends on a single measure that hides the real pattern."
+              },
+              {
+                "ref": "b",
+                "text": "to show how factors outside the director's control can delay a new timetable."
+              },
+              {
+                "ref": "c",
+                "text": "because sudden changes can exclude people who depend on steady access."
+              },
+              {
+                "ref": "d",
+                "text": "to illustrate how raw attendance figures can mislead decision-makers."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "slot": "q-a-1",
+        "prompt": "The writer gives the Maple Street branch as an example",
+        "justification": "The Maple Street case demonstrates that afternoon-only averages concealed the morning surge in demand.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "revealing that the afternoon figure alone had obscured a different pattern of demand"
+            }
+          ],
+          "sentence_ids": [
+            "d3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-2",
+        "prompt": "The hiring delay described in paragraph f is mentioned",
+        "justification": "The temporary-hiring process takes at least six weeks, which explains why administrators cannot extend opening hours immediately after a budget cut.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "which takes at least six weeks"
+            },
+            {
+              "paragraph": "f",
+              "text": "a sudden budget cut cannot be solved by extending opening hours overnight"
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-3",
+        "prompt": "The final paragraph frames service hours as more than a budget issue",
+        "justification": "Paragraph h expands from balancing accounts to use patterns, labour rules, alternatives and administrative consequences.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-a",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "may overlook the people who depend on those hours for work or study"
+            },
+            {
+              "paragraph": "g",
+              "text": "longer-term exclusion for residents without alternative spaces"
+            }
+          ],
+          "sentence_ids": [
+            "g2",
+            "g3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-4",
+        "prompt": "Who does “she” refer to in paragraph a?",
+        "justification": "Paragraph a contains exactly one third-person pronoun, “She” in sentence a4, and its antecedent is “Mayor Elena Ruiz.”",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Mayor Elena Ruiz"
+          },
+          {
+            "ref": "b",
+            "text": "A single clerk"
+          },
+          {
+            "ref": "c",
+            "text": "The building"
+          },
+          {
+            "ref": "d",
+            "text": "Most residents"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "a",
+          "text": "She"
+        },
+        "referent": {
+          "paragraph": "a",
+          "text": "Mayor Elena Ruiz"
+        },
+        "additional_anchors": []
+      },
+      {
+        "slot": "q-a-5",
+        "prompt": "What is the central message of the passage as a whole?",
+        "justification": "Paragraphs g and h conclude that administrative decisions about public services have quiet human consequences beyond balancing accounts.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Public services should always keep full opening hours."
+          },
+          {
+            "ref": "b",
+            "text": "Changing service hours affects residents in ways that budgets alone cannot capture."
+          },
+          {
+            "ref": "c",
+            "text": "Libraries are the only municipal service that depends on volunteer staffing."
+          },
+          {
+            "ref": "d",
+            "text": "Attendance statistics provide a complete picture of community needs."
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "Public services therefore involve more than balancing accounts"
+            },
+            {
+              "paragraph": "g",
+              "text": "A short-term financial saving can produce longer-term exclusion for residents without alternative spaces"
+            }
+          ],
+          "sentence_ids": [
+            "h1",
+            "g3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-6",
+        "prompt": "What is the writer's position on volunteers staffing libraries in the evenings?",
+        "justification": "Paragraph e states that volunteer support may supplement but should not replace stable public funding because goodwill is unreliable.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Volunteers are better trained than public employees."
+          },
+          {
+            "ref": "b",
+            "text": "Volunteer staffing should completely replace municipal employees."
+          },
+          {
+            "ref": "c",
+            "text": "Volunteers may help but should not take the place of stable public funding."
+          },
+          {
+            "ref": "d",
+            "text": "Volunteers should work only during daytime hours."
+          }
+        ],
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "volunteer support may supplement but should not replace stable public funding"
+            },
+            {
+              "paragraph": "e",
+              "text": "reliance on goodwill makes provision vulnerable to changing personal circumstances"
+            }
+          ],
+          "sentence_ids": [
+            "e4"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-7",
+        "prompt": "How do paragraphs d and g together explain the effect of closing the library early?",
+        "justification": "Paragraph d shows that narrow attendance data hid real demand, while paragraph g shows that reduced hours can exclude residents who depend on the service.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Early closing saves money but never affects regular patrons."
+          },
+          {
+            "ref": "b",
+            "text": "Relying on one measure can hide demand, and reduced hours can exclude those without alternatives."
+          },
+          {
+            "ref": "c",
+            "text": "Volunteers should replace staff whenever attendance falls."
+          },
+          {
+            "ref": "d",
+            "text": "Morning usage always rises after afternoon hours are cut."
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "the afternoon figure alone had obscured a different pattern of demand"
+            },
+            {
+              "paragraph": "g",
+              "text": "longer-term exclusion for residents without alternative spaces"
+            }
+          ],
+          "sentence_ids": [
+            "d3",
+            "g3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-8",
+        "prompt": "Who announced the early closure?",
+        "justification": "Paragraph a states that Mayor Elena Ruiz announced the early closure. The answer is a complete continuous extract from paragraph a.",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "Mayor Elena Ruiz"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Mayor Elena Ruiz announced the early closure two weeks earlier, citing sustained budget pressure."
+            }
+          ],
+          "sentence_ids": [
+            "a3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-9",
+        "prompt": "Who announced the early closure?",
+        "justification": "Paragraph a states that Mayor Elena Ruiz announced the early closure.",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "Mayor Elena Ruiz"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Mayor Elena Ruiz announced the early closure two weeks earlier"
+            }
+          ],
+          "sentence_ids": [
+            "a3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-10",
+        "prompt": "What does “prompt” mean in paragraph a?",
+        "justification": "The text never uses the word prompt; this question targets “narrow.”",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "options": [
+          {
+            "ref": "a",
+            "text": "wide"
+          },
+          {
+            "ref": "b",
+            "text": "limited"
+          },
+          {
+            "ref": "c",
+            "text": "quick"
+          },
+          {
+            "ref": "d",
+            "text": "certain"
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "giving patrons only a narrow window to adjust their plans"
+            }
+          ],
+          "sentence_ids": [
+            "a4"
+          ]
+        }
+      }
+    ],
+    "rationale": "The passage opens with concrete facts about a library closure before developing funding, staffing and accountability arguments. q-a-8 and q-a-9 draw explicit A1 facts from paragraph a. q-a-10 asks for the contextual sense of “narrow” in paragraph a. q-a-1 uses the Maple Street case to test inference about misleading raw figures, q-a-2 connects staffing rules to delayed timetables, and q-a-3 integrates exclusion effects across paragraphs g and h. q-a-5 and q-a-6 target overall message and author position; q-a-9 requires integration across paragraphs d and g. q-a-4 identifies the unique pronoun “She” in paragraph a and its antecedent “Mayor Elena Ruiz."
+  },
+  "artifact": "events/000063-20261228-001655+0330-refine-validated-response.json"
+}

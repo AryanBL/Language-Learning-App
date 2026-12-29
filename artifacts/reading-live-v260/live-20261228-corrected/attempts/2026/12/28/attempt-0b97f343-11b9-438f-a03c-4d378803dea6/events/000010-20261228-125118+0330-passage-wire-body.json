@@ -1,0 +1,20 @@
+{
+  "sequence": 10,
+  "timestamp_utc": "2026-12-28T09:21:18.083573Z",
+  "timestamp_local": "2026-12-28T12:51:18.083573+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 12:51:18 +0330",
+  "filename": "20261228-125118+0330",
+  "stage": "passage",
+  "event": "wire-body",
+  "status": null,
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "status": 503,
+    "complete": true,
+    "body": "[{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  },
+  "artifact": "events/000010-20261228-125118+0330-passage-wire-body.json"
+}

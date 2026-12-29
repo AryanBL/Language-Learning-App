@@ -1,0 +1,398 @@
+{
+  "sequence": 28,
+  "timestamp_utc": "2026-12-27T20:51:45.628568Z",
+  "timestamp_local": "2026-12-28T00:21:45.628568+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:21:45 +0330",
+  "filename": "20261228-002145+0330",
+  "stage": "questions",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "470f3393-e728-4f20-9b46-c358ef208bfa",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "470f3393-e728-4f20-9b46-c358ef208bfa",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [
+            "replacements"
+          ],
+          "observed": "missing",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation",
+            "unaffected_slots"
+          ]
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": null,
+          "path": [],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation",
+            "unaffected_slots"
+          ]
+        }
+      ],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "Who Should Decide What Our Local Services Do?",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Public services shape daily life in quiet but constant ways. The town council runs two libraries and three bus routes. It also sets the hours for the community pool and the recycling depot. I argue that elected officials should keep the final say over how these services change, even when outside consultants offer advice. Expert reports can be useful, yet they rarely capture the habits and needs of actual users. Decisions made far from the street often miss small but telling details."
+            },
+            {
+              "ref": "b",
+              "text": "The council recently faced a choice about the Saturday morning market. Traders asked for extra stalls and later opening times. Residents complained about noise and blocked parking spaces. Consultants hired by the council produced a report recommending a smaller market on Tuesday evenings instead. The report cited traffic counts and rental income, but it ignored the social role the market plays for older neighbours. Elected members must weigh commercial data against community experience."
+            },
+            {
+              "ref": "c",
+              "text": "One reason to keep decisions local is that councillors meet users face to face. They hear complaints at the bus stop and suggestions outside the library. A report can describe average waiting times, but it cannot show how an elderly passenger struggles to board a high-floor bus. This direct contact lets officials notice problems that data smooths over. Still, direct contact is not the same as technical expertise, and enthusiasm can override careful analysis."
+            },
+            {
+              "ref": "d",
+              "text": "Last winter the council closed the afternoon swimming class at the pool after a consultant found low attendance. Regular swimmers pointed out that the class attracted shift workers and parents who could not come at other times. The consultation lasted only one week, so many affected people never learned about it. When the class reopened in spring, attendance rose by one third within two months. The reversal shows that narrow figures can mislead when context is absent."
+            },
+            {
+              "ref": "e",
+              "text": "Critics of local control say elected officials often follow short-term political pressure rather than long-term planning. They note that councillors may protect visible projects while neglecting invisible maintenance. Professional managers, they argue, can compare costs across towns and avoid favouritism. A central agency might also apply the same safety standard to every pool, rather than letting one neighbourhood skip repairs because the council prefers new paint. These concerns deserve serious attention, though they do not prove that experts should replace elected decision-makers."
+            },
+            {
+              "ref": "f",
+              "text": "Yet expertise has its own limits, and consultants sometimes propose solutions that fit a spreadsheet but not a street. A planner may recommend closing a little-used library branch to save money, overlooking that the branch serves people who cannot travel across town. The same planner might also suggest raising fees to cover a deficit, without considering that higher prices exclude the very residents who need the service most. Efficiency and fairness do not always point in the same direction."
+            },
+            {
+              "ref": "g",
+              "text": "The tension between expert advice and local knowledge cannot be resolved by simply choosing one side. Technical evidence should inform choices, while residents should judge whether the result fits their lives. Councillors who ignore data risk waste; councillors who ignore residents risk legitimacy. For example, dropping a bus route because ridership figures look weak may save money, yet it could cut off the only transport for people without cars. The best outcomes usually combine both, with elected members asking hard questions before they accept any recommendation."
+            },
+            {
+              "ref": "h",
+              "text": "Public services work best when decisions stay close to the people who use them, provided that officials remain willing to learn from evidence and admit mistakes. The council should keep authority over service changes, but it must also extend consultation periods and publish clearer data. Only then can local knowledge and expert analysis serve the same goal."
+            }
+          ]
+        }
+      ],
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "text": "Public services shape daily life in quiet but constant ways."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "text": "The town council runs two libraries and three bus routes."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "text": "It also sets the hours for the community pool and the recycling depot."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "text": "I argue that elected officials should keep the final say over how these services change, even when outside consultants offer advice."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "text": "Expert reports can be useful, yet they rarely capture the habits and needs of actual users."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "text": "Decisions made far from the street often miss small but telling details."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "text": "The council recently faced a choice about the Saturday morning market."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "text": "Traders asked for extra stalls and later opening times."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "text": "Residents complained about noise and blocked parking spaces."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "text": "Consultants hired by the council produced a report recommending a smaller market on Tuesday evenings instead."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "text": "The report cited traffic counts and rental income, but it ignored the social role the market plays for older neighbours."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "text": "Elected members must weigh commercial data against community experience."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "text": "One reason to keep decisions local is that councillors meet users face to face."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "text": "They hear complaints at the bus stop and suggestions outside the library."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "text": "A report can describe average waiting times, but it cannot show how an elderly passenger struggles to board a high-floor bus."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "text": "This direct contact lets officials notice problems that data smooths over."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "text": "Still, direct contact is not the same as technical expertise, and enthusiasm can override careful analysis."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "text": "Last winter the council closed the afternoon swimming class at the pool after a consultant found low attendance."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "text": "Regular swimmers pointed out that the class attracted shift workers and parents who could not come at other times."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "text": "The consultation lasted only one week, so many affected people never learned about it."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "text": "When the class reopened in spring, attendance rose by one third within two months."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "text": "The reversal shows that narrow figures can mislead when context is absent."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "text": "Critics of local control say elected officials often follow short-term political pressure rather than long-term planning."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "text": "They note that councillors may protect visible projects while neglecting invisible maintenance."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "text": "Professional managers, they argue, can compare costs across towns and avoid favouritism."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "text": "A central agency might also apply the same safety standard to every pool, rather than letting one neighbourhood skip repairs because the council prefers new paint."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "text": "These concerns deserve serious attention, though they do not prove that experts should replace elected decision-makers."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "text": "Yet expertise has its own limits, and consultants sometimes propose solutions that fit a spreadsheet but not a street."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "text": "A planner may recommend closing a little-used library branch to save money, overlooking that the branch serves people who cannot travel across town."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "text": "The same planner might also suggest raising fees to cover a deficit, without considering that higher prices exclude the very residents who need the service most."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "text": "Efficiency and fairness do not always point in the same direction."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "text": "The tension between expert advice and local knowledge cannot be resolved by simply choosing one side."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "text": "Technical evidence should inform choices, while residents should judge whether the result fits their lives."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "text": "Councillors who ignore data risk waste; councillors who ignore residents risk legitimacy."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "text": "For example, dropping a bus route because ridership figures look weak may save money, yet it could cut off the only transport for people without cars."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "text": "The best outcomes usually combine both, with elected members asking hard questions before they accept any recommendation."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "text": "Public services work best when decisions stay close to the people who use them, provided that officials remain willing to learn from evidence and admit mistakes."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "text": "The council should keep authority over service changes, but it must also extend consultation periods and publish clearer data."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "text": "Only then can local knowledge and expert analysis serve the same goal."
+        }
+      ],
+      "segment": "questions",
+      "_http_reserve": 1
+    }
+  },
+  "artifact": "events/000028-20261228-002145+0330-questions-operation-started.json"
+}

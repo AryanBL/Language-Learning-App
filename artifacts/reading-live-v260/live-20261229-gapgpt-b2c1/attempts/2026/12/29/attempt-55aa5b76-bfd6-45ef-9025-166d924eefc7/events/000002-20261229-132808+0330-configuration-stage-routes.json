@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T09:58:08.945960Z",
+  "timestamp_local": "2026-12-29T13:28:08.945960+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:28:08 +0330",
+  "filename": "20261229-132808+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "length_repair": {
+      "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "questions": {
+      "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "question_feasibility": {
+      "digest": "b5319cfd43d8754bcceb7cbf2c3c57167b04040ef9c0353cdd61a8ce2cd4d734",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "opportunity_review": {
+      "digest": "6b6b377a766a4f40c0319c295da77997de603a96cccf4bff1e57be2f47f2453c",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "review": {
+      "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    },
+    "refine": {
+      "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+      "provider": "gapgpt",
+      "model": "deepseek-v4.1-flash"
+    }
+  },
+  "artifact": "events/000002-20261229-132808+0330-configuration-stage-routes.json"
+}

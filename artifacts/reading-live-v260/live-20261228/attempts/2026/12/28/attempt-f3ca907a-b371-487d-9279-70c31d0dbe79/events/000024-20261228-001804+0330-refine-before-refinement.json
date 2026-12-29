@@ -1,0 +1,418 @@
+{
+  "sequence": 24,
+  "timestamp_utc": "2026-12-27T20:48:04.494105Z",
+  "timestamp_local": "2026-12-28T00:18:04.494105+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:18:04 +0330",
+  "filename": "20261228-001804+0330",
+  "stage": "refine",
+  "event": "before-refinement",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "draft": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Burden of Urgency",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The departmental noticeboard displayed only two messages on the morning of March twelve. One announced a staff meeting at ten o'clock; the other reminded employees to return borrowed equipment by Friday. Both were brief, concrete and left no room for interpretation. Such everyday messages form the backbone of public communication within any institution, yet their simplicity conceals a deeper problem. When every communication competes for attention through an insistence on immediacy, the distinction between what is important and what is merely urgent erodes. I have observed this erosion not as a distant critic but as someone responsible for drafting and distributing these notices."
+            },
+            {
+              "ref": "b",
+              "text": "Formal correspondence traditionally assumes a stable relationship between sender and recipient, one in which tone, timing and channel are calibrated to the message's purpose. A letter, memo or noticeboard posting each carries an implicit contract about response time and expected action. In recent years, however, digital platforms have compressed that contract into near-instantaneity. Staff now receive alerts on personal devices at all hours, blurring the boundary between workplace communication and private time. The result is not simply faster exchange but a reconfiguration of what constitutes a reasonable reply."
+            },
+            {
+              "ref": "c",
+              "text": "The central process works by layering urgency upon routine. A message is composed, flagged with a priority marker, transmitted through multiple channels simultaneously, and then tracked for acknowledgment. Each layer adds pressure on the recipient to respond before considering whether the content warrants it. This design privileges speed over deliberation, on the assumption that quick replies indicate efficiency. Yet efficiency depends not on how swiftly a message is answered but on whether the answer addresses the underlying need."
+            },
+            {
+              "ref": "d",
+              "text": "Take the case of a project update sent at nine p.m. on a Tuesday, marked urgent, with a request for comment by nine a.m. the next day. The sender intended to accelerate progress; the recipients experienced it as an invasion of personal time and responded with perfunctory remarks. Here the example complicates the claim that urgency improves outcomes: the very mechanism designed to expedite decision-making produced shallow engagement instead. One could argue that clear deadlines prevent procrastination, but this argument overlooks the cost of constant availability."
+            },
+            {
+              "ref": "e",
+              "text": "Another perspective holds that public communication must adapt to the expectations of a younger workforce accustomed to real-time messaging. Proponents claim that resistance to instant channels reflects generational discomfort rather than structural flaw. I find this claim insufficiently qualified, because it conflates familiarity with effectiveness. Just because employees use a tool constantly does not mean the tool serves institutional goals. The distinction matters when we evaluate communication not by preference but by consequence."
+            },
+            {
+              "ref": "f",
+              "text": "A further constraint emerges when messages address diverse audiences with differing literacy levels, languages and technological access. Not every recipient can parse a dense notice or retrieve an attachment on a mobile device. Moreover, reliance on immediate platforms excludes those who work off-site or keep nonstandard hours. These exceptions challenge the premise that universal, instant reach constitutes progress. Communication that cannot be understood or accessed by all its intended recipients fails at its most basic function."
+            },
+            {
+              "ref": "g",
+              "text": "Integrating the facts about the noticeboard message with the account of the late-night project update suggests an implication not stated directly: brevity does not guarantee clarity, and speed does not guarantee legitimacy. The two concrete details—the board's two messages and the nine p.m. dispatch—sit at opposite ends of a spectrum, yet both illustrate how public communication can bypass thoughtful consideration. The board's notices were simple and effective because their purpose was unambiguous; the late-night update failed because its urgency masked a lack of purpose."
+            },
+            {
+              "ref": "h",
+              "text": "The wider significance lies in recovering intentionality as the core value of public communication. If institutions continue to equate rapid transmission with successful exchange, they will produce more messages and less understanding. My position is that correspondence should begin with the question of whether a message needs to be sent at all, and only then address how quickly it must travel. Weighing the evidence across these examples leads to the conclusion that restraint, not acceleration, is the measure of responsible public discourse."
+            }
+          ],
+          "groups": [
+            {
+              "ref": "g-a",
+              "instructions": "Match each perspective below with the paragraph that expresses it.",
+              "headers": "[redacted]",
+              "reuse": true,
+              "options": [
+                {
+                  "ref": "a",
+                  "text": "Resistance to instant channels reflects generational discomfort."
+                },
+                {
+                  "ref": "b",
+                  "text": "Instant reach cannot be universal because access varies."
+                },
+                {
+                  "ref": "c",
+                  "text": "Brief notices may still lack clarity when purpose is unclear."
+                },
+                {
+                  "ref": "d",
+                  "text": "Quick replies do not equal efficient communication."
+                }
+              ]
+            },
+            {
+              "ref": "g-f",
+              "instructions": "Match each sentence stem with the correct ending. Use each ending once.",
+              "headers": "[redacted]",
+              "reuse": false,
+              "options": [
+                {
+                  "ref": "a",
+                  "text": "the recipients treated it as an intrusion into personal time."
+                },
+                {
+                  "ref": "b",
+                  "text": "brevity cannot substitute for genuine clarity."
+                },
+                {
+                  "ref": "c",
+                  "text": "it reshapes what counts as a reasonable reply."
+                },
+                {
+                  "ref": "d",
+                  "text": "quick replies are mistaken for efficient work."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "prompt": "The writer’s position that restraint matters more than speed.",
+          "justification": "Paragraph h explicitly presents restraint, not acceleration, as the measure of responsible public discourse.",
+          "family": "MATCHING_FEATURES",
+          "group": "g-a",
+          "answer": "d",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "h",
+                "text": "restraint, not acceleration, is the measure of responsible public discourse."
+              }
+            ],
+            "sentence_ids": [
+              "h4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-2",
+          "prompt": "The claim that short messages can still fail to make meaning clear.",
+          "justification": "Paragraph g states directly that brevity does not guarantee clarity.",
+          "family": "MATCHING_FEATURES",
+          "group": "g-a",
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "g",
+                "text": "brevity does not guarantee clarity"
+              }
+            ],
+            "sentence_ids": [
+              "g1"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-3",
+          "prompt": "In paragraph c, what does “deliberation” mean?",
+          "justification": "The paragraph contrasts acting under pressure with considering whether content warrants a response, so “deliberation” means careful thought before replying.",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "options": [
+            {
+              "ref": "a",
+              "text": "haste"
+            },
+            {
+              "ref": "b",
+              "text": "careful consideration"
+            },
+            {
+              "ref": "c",
+              "text": "urgency"
+            },
+            {
+              "ref": "d",
+              "text": "acknowledgment"
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "c",
+                "text": "respond before considering whether the content warrants it."
+              }
+            ],
+            "sentence_ids": [
+              "c3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-4",
+          "prompt": "What time was the staff meeting?",
+          "justification": "Paragraph a states that one noticeboard message announced a staff meeting at ten o’clock.",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "ten o'clock"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "a staff meeting at ten o'clock"
+              }
+            ],
+            "sentence_ids": [
+              "a2"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-5",
+          "prompt": "By when did employees need to return borrowed equipment?",
+          "justification": "Paragraph a states that the other notice reminded employees to return borrowed equipment by Friday.",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "Friday"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "return borrowed equipment by Friday"
+              }
+            ],
+            "sentence_ids": [
+              "a2"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-6",
+          "prompt": "Which word refers back to “a message”?",
+          "justification": "Paragraph c introduces “a message” and uses “it” once in that paragraph to refer to that message.",
+          "family": "REFERENCE_IDENTIFICATION",
+          "options": [
+            {
+              "ref": "a",
+              "text": "they"
+            },
+            {
+              "ref": "b",
+              "text": "it"
+            },
+            {
+              "ref": "c",
+              "text": "we"
+            },
+            {
+              "ref": "d",
+              "text": "you"
+            }
+          ],
+          "answer": "b",
+          "expression": {
+            "paragraph": "c",
+            "text": "it"
+          },
+          "referent": {
+            "paragraph": "c",
+            "text": "a message"
+          },
+          "additional_anchors": [
+            {
+              "paragraph": "c",
+              "text": "A message is composed"
+            }
+          ]
+        },
+        {
+          "slot": "q-a-7",
+          "prompt": "What does the relationship between the noticeboard messages and the late-night update imply about communication?",
+          "justification": "Paragraph g integrates both examples to conclude that brevity does not guarantee clarity and speed does not guarantee legitimacy.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Short messages are always easier to understand than long ones."
+            },
+            {
+              "ref": "b",
+              "text": "Simple notices are ineffective unless marked urgent."
+            },
+            {
+              "ref": "c",
+              "text": "Urgency can hide a lack of real purpose."
+            },
+            {
+              "ref": "d",
+              "text": "Late-night messages always produce shallow responses."
+            }
+          ],
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "g",
+                "text": "brevity does not guarantee clarity, and speed does not guarantee legitimacy."
+              },
+              {
+                "paragraph": "g",
+                "text": "its urgency masked a lack of purpose."
+              }
+            ],
+            "sentence_ids": [
+              "g1",
+              "g4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-8",
+          "prompt": "What is the writer’s overall message about public communication?",
+          "justification": "The passage concludes that responsible discourse is measured by restraint rather than acceleration.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "All institutional messages should be sent instantly."
+            },
+            {
+              "ref": "b",
+              "text": "Messages should be sent only when necessary."
+            },
+            {
+              "ref": "c",
+              "text": "Younger employees prefer real-time messaging."
+            },
+            {
+              "ref": "d",
+              "text": "Noticeboards are obsolete for staff communication."
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "h",
+                "text": "correspondence should begin with the question of whether a message needs to be sent at all"
+              }
+            ],
+            "sentence_ids": [
+              "h3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-9",
+          "prompt": "The late-night project update shows that",
+          "justification": "Paragraph d states that recipients experienced the late-night update as an invasion of personal time.",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-f",
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "d",
+                "text": "the recipients experienced it as an invasion of personal time"
+              }
+            ],
+            "sentence_ids": [
+              "d4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-10",
+          "prompt": "Digital platforms have compressed the implicit contract of correspondence into near-instantaneity, so",
+          "justification": "Paragraph b explains that faster exchange has reshaped expectations about reasonable response time.",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-f",
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "b",
+                "text": "a reconfiguration of what constitutes a reasonable reply."
+              }
+            ],
+            "sentence_ids": [
+              "b5"
+            ]
+          }
+        }
+      ],
+      "rationale": "q-a-1 maps to paragraph h because it states the writer’s final position on restraint. q-a-2 maps to paragraph g because it explicitly links brevity with clarity. q-a-3 uses paragraph c context where deliberation contrasts with pressured replies. q-a-4 and q-a-5 extract the two explicit facts from paragraphs a and b respectively. q-a-6 identifies the unique third-person pronoun it in paragraph c referring to a message. q-a-7 synthesizes paragraphs g and h, requiring both to see how urgency can mask purposelessness. q-a-8 captures the overall claim that messages should be sent only when necessary. q-a-9 and q-a-10 complete sentences from paragraphs d and b with endings a and c respectively."
+    },
+    "scope": [
+      "q-a-6"
+    ],
+    "defects": [
+      {
+        "stage": "reference_resolution",
+        "code": "reference_target",
+        "entity": "q-a-6",
+        "path": [],
+        "observed": null,
+        "category": "structural",
+        "severity": null,
+        "expected": "Replace the rejected reference item with a different example. Choose a pronoun with a clear antecedent from these unique occurrences (paragraph: exact pronoun): c: it, d: it, e: it, h: they, h: it. Put the pronoun only in expression.text. Put the exact noun phrase it refers to in referent.text and in the selected option. Keep its article and wording exactly as printed.",
+        "required_correction": "Cite the public expression and the exact text of the chosen option.",
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ]
+      }
+    ],
+    "frozen_passage_fingerprint": "27c5aadac72aa576619e3fad444e0e4e6e7b09ea03c72b86317e1678d88da916"
+  },
+  "artifact": "events/000024-20261228-001804+0330-refine-before-refinement.json"
+}

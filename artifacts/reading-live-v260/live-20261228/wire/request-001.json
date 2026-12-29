@@ -1,0 +1,8 @@
+{
+  "request_number": 1,
+  "label": "review-bench-openrouter-supervl-20261228",
+  "provider": "openrouter",
+  "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+  "status": 429,
+  "response": "{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1798416000000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3JXcoeti8C3vub7SkhY9YcT88fb\"}"
+}

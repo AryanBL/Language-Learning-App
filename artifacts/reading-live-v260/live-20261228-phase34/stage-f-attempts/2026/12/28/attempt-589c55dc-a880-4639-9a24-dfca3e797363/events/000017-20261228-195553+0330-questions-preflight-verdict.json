@@ -1,0 +1,175 @@
+{
+  "sequence": 17,
+  "timestamp_utc": "2026-12-28T16:25:53.742403Z",
+  "timestamp_local": "2026-12-28T19:55:53.742403+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:53 +0330",
+  "filename": "20261228-195553+0330",
+  "stage": "questions",
+  "event": "preflight-verdict",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "e3aa4844ddb098a3eebc649df905053e73e2e959b46c0cb0eb52c051247f0cfd",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "c1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e1",
+          "g1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "f1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "i1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "c1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      }
+    ],
+    "approved": [
+      {
+        "candidate": {
+          "id": "ref-register",
+          "slot": "q-a-4",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "b",
+            "text": "It",
+            "sentence_id": "b2"
+          },
+          "antecedent": {
+            "paragraph": "b",
+            "text": "The register",
+            "sentence_id": "b1"
+          },
+          "context_sentence_ids": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "grammatical_explanation": "The pronoun resumes the preceding subject.",
+          "distractors": [
+            "The cabinet",
+            "the ledger",
+            "the noticeboard"
+          ]
+        },
+        "review": {
+          "id": "ref-register",
+          "verdict": "unique",
+          "resolved_antecedent": {
+            "paragraph": "b",
+            "text": "The register",
+            "sentence_id": "b1"
+          },
+          "explanation": "The pronoun resumes the preceding subject.",
+          "distractors": [
+            {
+              "text": "The cabinet",
+              "plausible": true,
+              "ruled_out": true,
+              "explanation": "The object is introduced after the pronoun's clause."
+            },
+            {
+              "text": "the ledger",
+              "plausible": true,
+              "ruled_out": true,
+              "explanation": "The object is introduced after the pronoun's clause."
+            },
+            {
+              "text": "the noticeboard",
+              "plausible": true,
+              "ruled_out": true,
+              "explanation": "The object is introduced after the pronoun's clause."
+            }
+          ]
+        }
+      }
+    ],
+    "rejected": {}
+  },
+  "artifact": "events/000017-20261228-195553+0330-questions-preflight-verdict.json"
+}

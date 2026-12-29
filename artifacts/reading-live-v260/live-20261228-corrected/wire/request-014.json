@@ -1,0 +1,8 @@
+{
+  "request_number": 14,
+  "label": "probe-openrouter-gemma4-31b-20261228",
+  "provider": "openrouter",
+  "requested_model": "google/gemma-4-31b-it:free",
+  "status": 404,
+  "response": "{\"error\":{\"message\":\"No endpoints found that can handle the requested parameters. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection\",\"code\":404,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":1}],\"failed_routing_step\":\"Filter by Parameters\"}}}"
+}

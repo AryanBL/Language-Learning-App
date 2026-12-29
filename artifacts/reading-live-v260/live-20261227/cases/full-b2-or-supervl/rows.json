@@ -1,0 +1,3439 @@
+[
+  {
+    "id": "8c414580-a25a-4bae-b822-c82f9482a581",
+    "language": "en",
+    "blueprint_id": "B2",
+    "blueprint_version": "2.0.0",
+    "target_band": "B2",
+    "skill_version": "2.6.0",
+    "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "frozen_keys": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "module_hash": null,
+    "passage_hashes": null,
+    "semantic_clusters": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 1237,
+            "total_tokens": 1820,
+            "cost_currency": "USD",
+            "output_tokens": 583,
+            "prompt_tokens": 1237,
+            "reasoning_tokens": 0,
+            "completion_tokens": 583,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 1820,
+            "uncached_input_tokens": 1237,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 583
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "defects": [
+            {
+              "code": "passage_length",
+              "path": [],
+              "stage": "passage_length_check",
+              "entity": "passage-a",
+              "category": "structural",
+              "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "returned",
+          "segment": "passage",
+          "sources": [],
+          "category": "structural",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 4054,
+          "latency_ms": 10520,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 0,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "failure_code": "passage_length",
+          "packet_chars": 4054,
+          "schema_valid": true,
+          "failure_stage": "passage_length_check",
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": 409,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [
+            "unpack_passages"
+          ],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [
+            53,
+            68,
+            52,
+            51,
+            44,
+            46,
+            47,
+            48
+          ],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 1237,
+                "total_tokens": 1820,
+                "cost_currency": "USD",
+                "output_tokens": 583,
+                "prompt_tokens": 1237,
+                "reasoning_tokens": 0,
+                "completion_tokens": 583,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 1820,
+                "uncached_input_tokens": 1237,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 583
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "passage",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 4022,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 10481,
+              "configuration_version": 1,
+              "max_completion_tokens": 3000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 4022,
+          "schema_error_paths": [],
+          "validation_failure": "passage_length",
+          "time_to_complete_ms": 10481,
+          "configuration_version": 1,
+          "max_completion_tokens": 3000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 1595,
+            "total_tokens": 2316,
+            "cost_currency": "USD",
+            "output_tokens": 721,
+            "prompt_tokens": 1595,
+            "reasoning_tokens": 0,
+            "completion_tokens": 721,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2316,
+            "uncached_input_tokens": 1595,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 721
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "defects": [
+            {
+              "code": "passage_length",
+              "path": [],
+              "stage": "passage_length_check",
+              "entity": "passage-a",
+              "category": "structural",
+              "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "returned",
+          "segment": "length_repair",
+          "sources": [],
+          "category": "structural",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 7479,
+          "latency_ms": 8759,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 1,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "failure_code": "passage_length",
+          "packet_chars": 7479,
+          "schema_valid": true,
+          "failure_stage": "passage_length_check",
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": null,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "passage_repair": {
+            "outcome": "passage_length",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "change": 32,
+                "objective": "Frame the question and establish the writer's position",
+                "advisory_words": 85,
+                "original_words": 53
+              },
+              {
+                "ref": "b",
+                "change": 17,
+                "objective": "Explain the background and competing interests",
+                "advisory_words": 85,
+                "original_words": 68
+              },
+              {
+                "ref": "c",
+                "change": 33,
+                "objective": "Develop the first reason and its basis",
+                "advisory_words": 85,
+                "original_words": 52
+              },
+              {
+                "ref": "d",
+                "change": 33,
+                "objective": "Show how a concrete example supports the reason",
+                "advisory_words": 84,
+                "original_words": 51
+              },
+              {
+                "ref": "e",
+                "change": 40,
+                "objective": "Develop an alternative view fairly",
+                "advisory_words": 84,
+                "original_words": 44
+              },
+              {
+                "ref": "f",
+                "change": 38,
+                "objective": "Qualify the claim in light of a limitation",
+                "advisory_words": 84,
+                "original_words": 46
+              },
+              {
+                "ref": "g",
+                "change": 37,
+                "objective": "Compare the implications of the two views",
+                "advisory_words": 84,
+                "original_words": 47
+              },
+              {
+                "ref": "h",
+                "change": 36,
+                "objective": "Draw a qualified conclusion from the preceding reasons",
+                "advisory_words": 84,
+                "original_words": 48
+              }
+            ],
+            "target_words": 675,
+            "http_attempts": 1,
+            "returned_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "original_words": 409,
+            "repaired_words": 549,
+            "logical_operations": 1,
+            "reading_opportunities": [
+              "Resolve a referring expression or interpret a cohesive link.",
+              "Locate or paraphrase information expressly stated in the passage.",
+              "Identify the author's position or communicative intent from textual evidence.",
+              "Integrate information from separated parts of the same passage into a single supported interpretation.",
+              "Derive a warranted implication from textual clues.",
+              "Explain the relationship between a claim, reason, and evidence using the text.",
+              "Identify the function, order, or relationship of parts of the discourse.",
+              "Identify the main message or summarize the text as a whole.",
+              "Use surrounding language to determine the intended sense of a word or phrase."
+            ]
+          },
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 1595,
+                "total_tokens": 2316,
+                "cost_currency": "USD",
+                "output_tokens": 721,
+                "prompt_tokens": 1595,
+                "reasoning_tokens": 0,
+                "completion_tokens": 721,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 2316,
+                "uncached_input_tokens": 1595,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 721
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "length_repair",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 3532,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 8703,
+              "configuration_version": 1,
+              "max_completion_tokens": 3000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 3532,
+          "schema_error_paths": [],
+          "validation_failure": "passage_length",
+          "time_to_complete_ms": 8703,
+          "configuration_version": 1,
+          "max_completion_tokens": 3000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 1759,
+            "total_tokens": 2597,
+            "cost_currency": "USD",
+            "output_tokens": 838,
+            "prompt_tokens": 1759,
+            "reasoning_tokens": 0,
+            "completion_tokens": 838,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2597,
+            "uncached_input_tokens": 1759,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 838
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 2,
+          "outcome": "returned",
+          "segment": "length_repair",
+          "sources": [],
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 8410,
+          "latency_ms": 10412,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 2,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "packet_chars": 8410,
+          "schema_valid": true,
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": null,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "passage_repair": {
+            "outcome": "accepted",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "change": 18,
+                "objective": "Frame the question and establish the writer's position",
+                "advisory_words": 85,
+                "original_words": 67
+              },
+              {
+                "ref": "b",
+                "change": 3,
+                "objective": "Explain the background and competing interests",
+                "advisory_words": 85,
+                "original_words": 82
+              },
+              {
+                "ref": "c",
+                "change": 16,
+                "objective": "Develop the first reason and its basis",
+                "advisory_words": 85,
+                "original_words": 69
+              },
+              {
+                "ref": "d",
+                "change": 11,
+                "objective": "Show how a concrete example supports the reason",
+                "advisory_words": 84,
+                "original_words": 73
+              },
+              {
+                "ref": "e",
+                "change": 17,
+                "objective": "Develop an alternative view fairly",
+                "advisory_words": 84,
+                "original_words": 67
+              },
+              {
+                "ref": "f",
+                "change": 23,
+                "objective": "Qualify the claim in light of a limitation",
+                "advisory_words": 84,
+                "original_words": 61
+              },
+              {
+                "ref": "g",
+                "change": 17,
+                "objective": "Compare the implications of the two views",
+                "advisory_words": 84,
+                "original_words": 67
+              },
+              {
+                "ref": "h",
+                "change": 21,
+                "objective": "Draw a qualified conclusion from the preceding reasons",
+                "advisory_words": 84,
+                "original_words": 63
+              }
+            ],
+            "target_words": 675,
+            "http_attempts": 1,
+            "returned_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "original_words": 549,
+            "repaired_words": 656,
+            "logical_operations": 1,
+            "reading_opportunities": [
+              "Resolve a referring expression or interpret a cohesive link.",
+              "Locate or paraphrase information expressly stated in the passage.",
+              "Identify the author's position or communicative intent from textual evidence.",
+              "Integrate information from separated parts of the same passage into a single supported interpretation.",
+              "Derive a warranted implication from textual clues.",
+              "Explain the relationship between a claim, reason, and evidence using the text.",
+              "Identify the function, order, or relationship of parts of the discourse.",
+              "Identify the main message or summarize the text as a whole.",
+              "Use surrounding language to determine the intended sense of a word or phrase."
+            ]
+          },
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 1759,
+                "total_tokens": 2597,
+                "cost_currency": "USD",
+                "output_tokens": 838,
+                "prompt_tokens": 1759,
+                "reasoning_tokens": 0,
+                "completion_tokens": 838,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 2597,
+                "uncached_input_tokens": 1759,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 838
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "length_repair",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 3901,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 10357,
+              "configuration_version": 1,
+              "max_completion_tokens": 3000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 3901,
+          "schema_error_paths": [],
+          "time_to_complete_ms": 10357,
+          "configuration_version": 1,
+          "max_completion_tokens": 3000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 7504,
+            "total_tokens": 9657,
+            "cost_currency": "USD",
+            "output_tokens": 2153,
+            "prompt_tokens": 7504,
+            "reasoning_tokens": 0,
+            "completion_tokens": 2153,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 9657,
+            "uncached_input_tokens": 7504,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2153
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "defects": [
+            {
+              "code": "cross_question_leakage",
+              "path": [],
+              "stage": "educational_validation",
+              "entity": "q-a-3",
+              "category": "structural",
+              "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "returned",
+          "segment": "questions",
+          "sources": [],
+          "category": "structural",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "generate",
+          "transport": "chat_completions",
+          "full_chars": 11797,
+          "latency_ms": 26762,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 3,
+          "solve_count": 0,
+          "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "failure_code": "cross_question_leakage",
+          "packet_chars": 11797,
+          "schema_valid": true,
+          "failure_stage": "educational_validation",
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": 656,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [
+            "attach_groups_to_passage",
+            "unpack_groups",
+            "unpack_questions",
+            "unpack_passages"
+          ],
+          "question_slots": 10,
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "matching_groups": 1,
+          "model_alias_for": null,
+          "paragraph_words": [
+            82,
+            82,
+            82,
+            85,
+            87,
+            77,
+            77,
+            84
+          ],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 65.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 75.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-generate-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 7504,
+                "total_tokens": 9657,
+                "cost_currency": "USD",
+                "output_tokens": 2153,
+                "prompt_tokens": 7504,
+                "reasoning_tokens": 0,
+                "completion_tokens": 2153,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 9657,
+                "uncached_input_tokens": 7504,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 2153
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "questions",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "generate",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 65.0,
+              "deadline_seconds": 75.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 3648,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 26712,
+              "configuration_version": 1,
+              "max_completion_tokens": 6500,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 3648,
+          "schema_error_paths": [],
+          "validation_failure": "cross_question_leakage",
+          "time_to_complete_ms": 26712,
+          "configuration_version": 1,
+          "max_completion_tokens": 6500,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        }
+      ],
+      "stages": {
+        "assembly": "passed",
+        "passage_draft": "passed",
+        "generate_draft": "passed",
+        "questions_draft": "passed",
+        "canonical_schema": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "failed"
+      },
+      "defects": [
+        {
+          "code": "cross_question_leakage",
+          "path": [],
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "category": "structural",
+          "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "20261227T121725+0330-0f84ae8fe04944488f3d3253dd3b352b",
+      "call_counts": {
+        "passage": 1,
+        "questions": 1,
+        "length_repair": 2
+      },
+      "retry_count": 0,
+      "trace_usage": {
+        "operations": 4,
+        "input_tokens": {
+          "sum": 12095,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 16390,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 4295,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "requests_attempted": 4,
+        "responses_received": 4,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 16390,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 12095,
+          "observations": 4
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 4295,
+          "observations": 4
+        }
+      },
+      "last_rejection": "cross_question_leakage",
+      "normalizations": [],
+      "routing_policy": "reading-routing-6",
+      "scoring_policy": "reading-objective-6",
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Cost of Unanimity",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The town council will vote tomorrow on the future of the old sports ground, a decision that will affect approximately three thousand residents. I believe we should not pretend that unanimity is the only valid outcome of a local debate. Community decisions become weaker when they are measured by agreement rather than by reasoned judgment. A vote should reveal where people truly stand, not simply erase difference. Tomorrow's choice offers a clear test of whether officials value open disagreement or artificial harmony."
+            },
+            {
+              "ref": "b",
+              "text": "The council purchased the field twenty years ago, hoping to create a public space that would serve every age group at once. Developers now want to replace the grass with apartments, while longtime residents want to keep the park exactly as it is. Both sides claim to speak for the whole neighbourhood, yet their interests rarely overlap. A decision that tries to satisfy everyone usually satisfies no one properly, because it avoids the hard choices about what the space should actually be."
+            },
+            {
+              "ref": "c",
+              "text": "One reason to reject forced consensus is that disagreement often reveals what matters most. When residents argue about noise, access and maintenance, they expose priorities that a quiet vote would hide. That conflict is not a failure of community spirit but evidence that people care about different uses of the same place. By listening to those disputes, officials can see which values are non-negotiable and which are merely preferences, allowing them to build a plan on real priorities instead of assumed agreement."
+            },
+            {
+              "ref": "d",
+              "text": "Last month, a proposal to install floodlights was rejected after elderly neighbours explained that the light would disturb their sleep. The council accepted their objection and kept the park dark at night. This concrete example shows how a minority perspective can protect a shared resource better than a bland majority compromise. Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby, demonstrating that disagreement can preserve something a simple vote would have removed."
+            },
+            {
+              "ref": "e",
+              "text": "Critics argue that divided communities cannot act quickly, and that clear decisions require a single voice. They point to towns where months of debate produced no new facilities at all. Their concern is understandable, because prolonged disagreement can stall useful projects and frustrate residents who want results. Yet it mistakes delay for weakness and speed for wisdom, assuming that fast agreement is always better than slower clarity. Even so, the risk of inaction must be weighed against the risk of a decision that ignores genuine local needs."
+            },
+            {
+              "ref": "f",
+              "text": "Still, I do not claim that every disagreement should block action indefinitely. Some issues, such as urgent repairs to a collapsing wall, demand immediate repair regardless of opinion. Safety cannot wait for debate. The question is whether we use disagreement to improve a plan or to prevent any plan from emerging. Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it."
+            },
+            {
+              "ref": "g",
+              "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged. If it accepts division, it may approve apartments for part of the site while preserving a smaller park for the rest. The first path preserves peace; the second preserves choice. Each option carries real trade-offs, but only the second acknowledges that different residents want different things from the same ground, and that a single answer may not fit every household."
+            },
+            {
+              "ref": "h",
+              "text": "Tomorrow's vote should therefore measure clarity, not consensus. A decision made with open disagreement can still serve the public, whereas a decision made in false harmony often serves no one. The strength of a community lies in how it handles difference, not in how well it hides it. Voters should ask whether the outcome reflects genuine judgment, not simply the absence of protest, and whether the council has listened to the divisions that reveal what the field truly means to those who use it."
+            }
+          ]
+        }
+      ],
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1237,
+            "total_tokens": 1820,
+            "cost_currency": "USD",
+            "output_tokens": 583,
+            "prompt_tokens": 1237,
+            "reasoning_tokens": 0,
+            "completion_tokens": 583,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 1820,
+            "uncached_input_tokens": 1237,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 583
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 10520
+        },
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1595,
+            "total_tokens": 2316,
+            "cost_currency": "USD",
+            "output_tokens": 721,
+            "prompt_tokens": 1595,
+            "reasoning_tokens": 0,
+            "completion_tokens": 721,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2316,
+            "uncached_input_tokens": 1595,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 721
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 8759
+        },
+        {
+          "code": "cross_question_leakage",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 7504,
+            "total_tokens": 9657,
+            "cost_currency": "USD",
+            "output_tokens": 2153,
+            "prompt_tokens": 7504,
+            "reasoning_tokens": 0,
+            "completion_tokens": 2153,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 9657,
+            "uncached_input_tokens": 7504,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2153
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": true,
+          "operation": "generate",
+          "latency_ms": 26762
+        }
+      ],
+      "passage_verdicts": [
+        {
+          "band": "B2",
+          "genre": "opinion_article",
+          "title": "The Cost of Unanimity",
+          "topic": "community decisions",
+          "stages": {
+            "assembly": "passed",
+            "passage_draft": "passed",
+            "generate_draft": "passed",
+            "questions_draft": "passed",
+            "canonical_schema": "passed",
+            "length_repair_draft": "passed",
+            "passage_length_check": "passed",
+            "reference_resolution": "passed",
+            "educational_validation": "failed"
+          },
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "code": "cross_question_leakage",
+              "path": [],
+              "scope": "passage",
+              "stage": "educational_validation",
+              "entity": "q-a-3",
+              "category": "structural",
+              "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "warnings": [],
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "word_count": 656,
+          "word_range": {
+            "max": 750,
+            "min": 600,
+            "target": 675
+          },
+          "passage_slot": "passage-a",
+          "module_outcome": "rejected",
+          "question_count": 10,
+          "question_slots": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "paragraph_count": 8
+        }
+      ],
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "cross_question_leakage"
+      ],
+      "semantic_required": false,
+      "trace_call_counts": {
+        "passage": 1,
+        "questions": 1,
+        "length_repair": 2
+      },
+      "content_operations": 4,
+      "request_budget_used": 4,
+      "stage_configuration": {
+        "refine": {
+          "digest": "a1ac0c22496e0df4aa724ef17eccc98e2cd1ffd3c44c1d7cff5e07a68be18ea4"
+        },
+        "review": {
+          "digest": "0257550104079d3a38357d9e0651bc2887cbb6cd09e50421a5785302f5d2af5f"
+        },
+        "passage": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "questions": {
+          "digest": "3081a7cd9585258dd87c42f16502a2bbf8f36e54f0326826e6f872d9e592e62a"
+        },
+        "length_repair": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "scoped_review": {
+          "digest": "522376950a93fc6e49d70908a2c7dfa687331298ec0e36be1f6d97f185fe8e56"
+        }
+      },
+      "trace_time_to_complete_ms": 57416
+    },
+    "generated_at": "2026-12-27 08:47:25.305700+00:00",
+    "accepted_at": null,
+    "invalidated_at": null
+  },
+  {
+    "id": "2f3e4f84-322c-4c44-b3ad-54212b8dc841",
+    "language": "en",
+    "blueprint_id": "B2",
+    "blueprint_version": "2.0.0",
+    "target_band": "B2",
+    "skill_version": "2.6.0",
+    "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+    "status": "rejected",
+    "candidate": null,
+    "public_module": null,
+    "frozen_keys": null,
+    "blind_review": null,
+    "duplicate_checks": null,
+    "module_hash": null,
+    "passage_hashes": null,
+    "semantic_clusters": null,
+    "provenance": {
+      "calls": [
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4388,
+            "total_tokens": 4542,
+            "cost_currency": "USD",
+            "output_tokens": 154,
+            "prompt_tokens": 4388,
+            "reasoning_tokens": 0,
+            "completion_tokens": 154,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 4542,
+            "uncached_input_tokens": 4388,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 154
+          },
+          "scoped": true,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "defects": [
+            {
+              "code": "cross_question_leakage",
+              "path": [],
+              "stage": "educational_validation",
+              "entity": "q-a-2",
+              "category": "structural",
+              "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "outcome": "returned",
+          "segment": "refine",
+          "sources": [],
+          "category": "structural",
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "full_chars": 14612,
+          "latency_ms": 4261,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 0,
+          "solve_count": 0,
+          "source_hash": "6d778b27d3a613c685bcb29cea1c6217c6fa1b9d214f5992a9e4acc88be36f19",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "failure_code": "cross_question_leakage",
+          "packet_chars": 4672,
+          "schema_valid": true,
+          "failure_stage": "educational_validation",
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": 656,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [
+            82,
+            82,
+            82,
+            85,
+            87,
+            77,
+            77,
+            84
+          ],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/refine.md": "a300d39f1d9fa7363c5d585095029914a7e83aa98f9763902f4dbf15521cfe5d",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 4388,
+                "total_tokens": 4542,
+                "cost_currency": "USD",
+                "output_tokens": 154,
+                "prompt_tokens": 4388,
+                "reasoning_tokens": 0,
+                "completion_tokens": 154,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 4542,
+                "uncached_input_tokens": 4388,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 154
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "refine",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "refine",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 120.0,
+              "deadline_seconds": 180.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 4055,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 4215,
+              "configuration_version": 1,
+              "max_completion_tokens": 7000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 4055,
+          "schema_error_paths": [],
+          "validation_failure": "cross_question_leakage",
+          "time_to_complete_ms": 4215,
+          "configuration_version": 1,
+          "max_completion_tokens": 7000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        }
+      ],
+      "stages": {
+        "assembly": "passed",
+        "refine_draft": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "failed"
+      },
+      "defects": [
+        {
+          "code": "cross_question_leakage",
+          "path": [],
+          "stage": "educational_validation",
+          "entity": "q-a-2",
+          "category": "structural",
+          "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "fixture": false,
+      "outcome": "rejected",
+      "trace_id": "20261227T121725+0330-0f84ae8fe04944488f3d3253dd3b352b",
+      "call_counts": {
+        "refine": 1
+      },
+      "retry_count": 1,
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 16483,
+          "observations": 5
+        },
+        "total_tokens": {
+          "sum": 20932,
+          "observations": 5
+        },
+        "output_tokens": {
+          "sum": 4449,
+          "observations": 5
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "requests_attempted": 5,
+        "responses_received": 5,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "validation_failures": 4,
+        "reported_total_tokens": {
+          "sum": 20932,
+          "observations": 5
+        },
+        "uncached_input_tokens": {
+          "sum": 16483,
+          "observations": 5
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 5
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 4449,
+          "observations": 5
+        }
+      },
+      "last_rejection": "cross_question_leakage",
+      "normalizations": [],
+      "routing_policy": "reading-routing-6",
+      "scoring_policy": "reading-objective-6",
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1237,
+            "total_tokens": 1820,
+            "cost_currency": "USD",
+            "output_tokens": 583,
+            "prompt_tokens": 1237,
+            "reasoning_tokens": 0,
+            "completion_tokens": 583,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 1820,
+            "uncached_input_tokens": 1237,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 583
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 10520
+        },
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1595,
+            "total_tokens": 2316,
+            "cost_currency": "USD",
+            "output_tokens": 721,
+            "prompt_tokens": 1595,
+            "reasoning_tokens": 0,
+            "completion_tokens": 721,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2316,
+            "uncached_input_tokens": 1595,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 721
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 8759
+        },
+        {
+          "code": "cross_question_leakage",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 7504,
+            "total_tokens": 9657,
+            "cost_currency": "USD",
+            "output_tokens": 2153,
+            "prompt_tokens": 7504,
+            "reasoning_tokens": 0,
+            "completion_tokens": 2153,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 9657,
+            "uncached_input_tokens": 7504,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2153
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": true,
+          "operation": "generate",
+          "latency_ms": 26762
+        },
+        {
+          "code": "cross_question_leakage",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "educational_validation",
+          "entity": "q-a-2",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 4388,
+            "total_tokens": 4542,
+            "cost_currency": "USD",
+            "output_tokens": 154,
+            "prompt_tokens": 4388,
+            "reasoning_tokens": 0,
+            "completion_tokens": 154,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 4542,
+            "uncached_input_tokens": 4388,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 154
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": true,
+          "operation": "refine",
+          "latency_ms": 4261
+        }
+      ],
+      "passage_verdicts": [
+        {
+          "band": "B2",
+          "genre": "opinion_article",
+          "title": "The Cost of Unanimity",
+          "topic": "community decisions",
+          "stages": {
+            "assembly": "passed",
+            "refine_draft": "passed",
+            "canonical_schema": "passed",
+            "reference_resolution": "passed",
+            "educational_validation": "failed"
+          },
+          "outcome": "rejected",
+          "reasons": [
+            {
+              "code": "cross_question_leakage",
+              "path": [],
+              "scope": "passage",
+              "stage": "educational_validation",
+              "entity": "q-a-2",
+              "category": "structural",
+              "expected": "Discard the previous answer. Ask about a different detail and cite its sentence. Choose a unique extract absent from all other prompts and options.",
+              "observed": null,
+              "severity": null
+            }
+          ],
+          "warnings": [],
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "word_count": 656,
+          "word_range": {
+            "max": 750,
+            "min": 600,
+            "target": 675
+          },
+          "passage_slot": "passage-a",
+          "module_outcome": "rejected",
+          "question_count": 10,
+          "question_slots": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "paragraph_count": 8
+        }
+      ],
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "rejection_reasons": [
+        "cross_question_leakage",
+        "cross_question_leakage"
+      ],
+      "semantic_required": false,
+      "trace_call_counts": {
+        "refine": 1,
+        "passage": 1,
+        "questions": 1,
+        "length_repair": 2
+      },
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "stage_configuration": {
+        "refine": {
+          "digest": "a1ac0c22496e0df4aa724ef17eccc98e2cd1ffd3c44c1d7cff5e07a68be18ea4"
+        },
+        "review": {
+          "digest": "0257550104079d3a38357d9e0651bc2887cbb6cd09e50421a5785302f5d2af5f"
+        },
+        "passage": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "questions": {
+          "digest": "3081a7cd9585258dd87c42f16502a2bbf8f36e54f0326826e6f872d9e592e62a"
+        },
+        "length_repair": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "scoped_review": {
+          "digest": "522376950a93fc6e49d70908a2c7dfa687331298ec0e36be1f6d97f185fe8e56"
+        }
+      },
+      "trace_time_to_complete_ms": 61940
+    },
+    "generated_at": "2026-12-27 08:48:22.810641+00:00",
+    "accepted_at": null,
+    "invalidated_at": null
+  },
+  {
+    "id": "b36568f7-5cb8-443b-b840-39e7bced9038",
+    "language": "en",
+    "blueprint_id": "B2",
+    "blueprint_version": "2.0.0",
+    "target_band": "B2",
+    "skill_version": "2.6.0",
+    "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+    "status": "accepted",
+    "candidate": null,
+    "public_module": {
+      "groups": [
+        {
+          "id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f",
+          "options": [
+            {
+              "id": "option-064bffa36fd977c69002c5815f092233",
+              "text": "it will likely choose the safest option and leave the field unchanged."
+            },
+            {
+              "id": "option-0b66c1bb81726dfdd471a554a0754abf",
+              "text": "after elderly neighbours explained that the light would disturb their sleep."
+            },
+            {
+              "id": "option-105378948387db26e7311b3455f245ca",
+              "text": "the park might have gained illumination but lost its value as a quiet refuge for those who live nearby."
+            },
+            {
+              "id": "option-8103155b5fc7399a47178c574fe19c51",
+              "text": "it avoids the hard choices about what the space should actually be."
+            }
+          ],
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "instructions": "Match each sentence beginning with the correct ending. Use each ending once.",
+          "reuse_headings": false
+        }
+      ],
+      "language": "en",
+      "passages": [
+        {
+          "id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "genre": "opinion_article",
+          "title": "The Cost of Unanimity",
+          "topic": "community decisions",
+          "ordinal": 1,
+          "paragraphs": [
+            {
+              "id": "para-d5c521b5907d5b246eb0167a5cdb1d9d",
+              "text": "The town council will vote tomorrow on the future of the old sports ground, a decision that will affect approximately three thousand residents. I believe we should not pretend that unanimity is the only valid outcome of a local debate. Community decisions become weaker when they are measured by agreement rather than by reasoned judgment. A vote should reveal where people truly stand, not simply erase difference. Tomorrow's choice offers a clear test of whether officials value open disagreement or artificial harmony."
+            },
+            {
+              "id": "para-6bdc310f7831fe16c8b3355e6ecb5f3e",
+              "text": "The council purchased the field twenty years ago, hoping to create a public space that would serve every age group at once. Developers now want to replace the grass with apartments, while longtime residents want to keep the park exactly as it is. Both sides claim to speak for the whole neighbourhood, yet their interests rarely overlap. A decision that tries to satisfy everyone usually satisfies no one properly, because it avoids the hard choices about what the space should actually be."
+            },
+            {
+              "id": "para-007f8ce089b2488b4862bbecf55d34a1",
+              "text": "One reason to reject forced consensus is that disagreement often reveals what matters most. When residents argue about noise, access and maintenance, they expose priorities that a quiet vote would hide. That conflict is not a failure of community spirit but evidence that people care about different uses of the same place. By listening to those disputes, officials can see which values are non-negotiable and which are merely preferences, allowing them to build a plan on real priorities instead of assumed agreement."
+            },
+            {
+              "id": "para-739916075ca9e74bd3559eb38529075b",
+              "text": "Last month, a proposal to install floodlights was rejected after elderly neighbours explained that the light would disturb their sleep. The council accepted their objection and kept the park dark at night. This concrete example shows how a minority perspective can protect a shared resource better than a bland majority compromise. Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby, demonstrating that disagreement can preserve something a simple vote would have removed."
+            },
+            {
+              "id": "para-e20397f570ce5a874129740e5687ab4b",
+              "text": "Critics argue that divided communities cannot act quickly, and that clear decisions require a single voice. They point to towns where months of debate produced no new facilities at all. Their concern is understandable, because prolonged disagreement can stall useful projects and frustrate residents who want results. Yet it mistakes delay for weakness and speed for wisdom, assuming that fast agreement is always better than slower clarity. Even so, the risk of inaction must be weighed against the risk of a decision that ignores genuine local needs."
+            },
+            {
+              "id": "para-e4b720fb308dff19a0241a4192740807",
+              "text": "Still, I do not claim that every disagreement should block action indefinitely. Some issues, such as urgent repairs to a collapsing wall, demand immediate repair regardless of opinion. Safety cannot wait for debate. The question is whether we use disagreement to improve a plan or to prevent any plan from emerging. Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it."
+            },
+            {
+              "id": "para-cab3e56be41003b3cfbc45da69431d4e",
+              "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged. If it accepts division, it may approve apartments for part of the site while preserving a smaller park for the rest. The first path preserves peace; the second preserves choice. Each option carries real trade-offs, but only the second acknowledges that different residents want different things from the same ground, and that a single answer may not fit every household."
+            },
+            {
+              "id": "para-c9d755eb822647ee7a6cb47816e6fb15",
+              "text": "Tomorrow's vote should therefore measure clarity, not consensus. A decision made with open disagreement can still serve the public, whereas a decision made in false harmony often serves no one. The strength of a community lies in how it handles difference, not in how well it hides it. Voters should ask whether the outcome reflects genuine judgment, not simply the absence of protest, and whether the council has listened to the divisions that reveal what the field truly means to those who use it."
+            }
+          ],
+          "word_count": 656,
+          "target_band": "B2",
+          "reading_purpose": "information_and_argument"
+        }
+      ],
+      "target_band": "B2",
+      "blueprint_id": "B2",
+      "scoring_units": [
+        {
+          "id": "unit-a6019f28d558c3be263c753d1c0a764b",
+          "family": "REFERENCE_IDENTIFICATION",
+          "prompt": "Who does \"they\" refer to in paragraph e?",
+          "response": {
+            "options": [
+              {
+                "id": "option-5964dde728fbfc05115adbb622485887",
+                "text": "debate"
+              },
+              {
+                "id": "option-6eacd1cb926f1dd131ed8cca18c05414",
+                "text": "facilities"
+              },
+              {
+                "id": "option-b7ddacb91f9b60393ba2a3ce90c6141e",
+                "text": "towns"
+              },
+              {
+                "id": "option-b97c9bcac2841a42602745091a0c5bb6",
+                "text": "Critics"
+              }
+            ],
+            "expression": {
+              "id": "expression-6ea862d797fac73b4ea6aaa9e0185ae2",
+              "end": 112,
+              "text": "They",
+              "start": 108,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e20397f570ce5a874129740e5687ab4b"
+            }
+          },
+          "competency": "R06",
+          "difficulty": "A2",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-9542f6fe58a6c13adc2590c317beef9e",
+          "family": "SHORT_ANSWER",
+          "prompt": "How old is the field according to paragraph b?",
+          "response": {
+            "max_words": 4
+          },
+          "competency": "R02",
+          "difficulty": "A1",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-1d4110522d8a8d107da6b22b8a39673a",
+          "family": "SHORT_ANSWER",
+          "prompt": "How many residents will be affected by the council vote tomorrow?",
+          "response": {
+            "max_words": 4
+          },
+          "competency": "R02",
+          "difficulty": "A1",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-fc4b90cbe5d736bfc7939d6651b33ebb",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "Which stance does the writer take toward divisions within the community?",
+          "response": {
+            "options": [
+              {
+                "id": "option-1197185be9758896c152c070bdfd31f5",
+                "text": "Only unanimous decisions can serve the public properly."
+              },
+              {
+                "id": "option-2d29e6eacb0ca46505603904e0faedc8",
+                "text": "Division should always be prevented before any decision is made."
+              },
+              {
+                "id": "option-488eef8c73e460dee75d28ab3e5e5ccb",
+                "text": "Open disagreement can improve decisions and reveal what matters most."
+              },
+              {
+                "id": "option-6265c2510f83830cfa0cf7c22899da05",
+                "text": "Residents should avoid disagreement so projects can proceed quickly."
+              }
+            ]
+          },
+          "competency": "R07",
+          "difficulty": "C1",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-4f88aace0103dbd3957ec7ef435e1289",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What does the writer conclude about handling disagreement in community decisions?",
+          "response": {
+            "options": [
+              {
+                "id": "option-2a2460e5e7fa79b462297c71a1074789",
+                "text": "A single voice is necessary to prevent useful projects from stalling."
+              },
+              {
+                "id": "option-6a1857ec131dd1a7d551c97cef940dc8",
+                "text": "Community decisions must always produce unanimous agreement to be valid."
+              },
+              {
+                "id": "option-92e7dcd5c78945244086dc5ee116c1e0",
+                "text": "Officials should distinguish useful dissent from mere delay and judge clarity rather than consensus."
+              },
+              {
+                "id": "option-d496355af3fc0dd49b04bda4b15d831e",
+                "text": "Disagreement should be welcomed only when safety is not involved."
+              }
+            ]
+          },
+          "competency": "R09",
+          "difficulty": "C2",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-fb5fbbf638be6695b403b8104f09993c",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "prompt": "Without that dissent,",
+          "task_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f",
+          "response": {
+            "group_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f"
+          },
+          "competency": "R04",
+          "difficulty": "B1",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-2c3e80c1222de06e824ed00eb4cfd2df",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "prompt": "The council accepted their objection and kept the park dark at night",
+          "task_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f",
+          "response": {
+            "group_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f"
+          },
+          "competency": "R08",
+          "difficulty": "B2",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-30a848e642dce7fbd66314e8959522a3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "prompt": "If the council forces unanimity,",
+          "task_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f",
+          "response": {
+            "group_id": "group-fdbb264d11ddc9d8ca45a0ad40d90c7f"
+          },
+          "competency": "R05",
+          "difficulty": "C2",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-9725d2f366e3615da8b896a84019bfea",
+          "family": "MULTIPLE_CHOICE",
+          "prompt": "What is the main message of the article?",
+          "response": {
+            "options": [
+              {
+                "id": "option-62197a318e9f998d77742e48e163f65f",
+                "text": "The old sports ground should be kept exactly as it is because residents value it."
+              },
+              {
+                "id": "option-9fe70cd9d9e4b242a0f1b6d6768ad236",
+                "text": "Developers and longtime residents will never agree on how to use the field."
+              },
+              {
+                "id": "option-b69f4285063df57cde0f970846052a87",
+                "text": "Local councils should require unanimous agreement before making any decision."
+              },
+              {
+                "id": "option-cc55e5e5099a233a574ae11cd34aceed",
+                "text": "Open disagreement can reveal community priorities and lead to better decisions than artificial harmony."
+              }
+            ]
+          },
+          "competency": "R01",
+          "difficulty": "B1",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        },
+        {
+          "id": "unit-b6b5e46b05642ff90e2e6bdf938a3428",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "prompt": "In paragraph c, what does \"preferences\" mean?",
+          "response": {
+            "options": [
+              {
+                "id": "option-445ea249431b4bd6ff86854b183fa306",
+                "text": "firm rules"
+              },
+              {
+                "id": "option-80c97dab8996d6a13a18d851a8069db0",
+                "text": "optional likes"
+              },
+              {
+                "id": "option-c605f4308408ce35557b60e0c4fb62fa",
+                "text": "legal rights"
+              },
+              {
+                "id": "option-e31f7ed0cad17bd4623bcd84a38176dc",
+                "text": "shared duties"
+              }
+            ]
+          },
+          "competency": "R03",
+          "difficulty": "A2",
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "target_band": "B2"
+        }
+      ],
+      "blueprint_version": "2.0.0"
+    },
+    "frozen_keys": [
+      {
+        "answer": "option-b97c9bcac2841a42602745091a0c5bb6",
+        "unit_id": "unit-a6019f28d558c3be263c753d1c0a764b",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-6ea862d797fac73b4ea6aaa9e0185ae2",
+              "end": 112,
+              "text": "They",
+              "start": 108,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e20397f570ce5a874129740e5687ab4b"
+            },
+            {
+              "id": "option-b97c9bcac2841a42602745091a0c5bb6",
+              "end": 7,
+              "text": "Critics",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e20397f570ce5a874129740e5687ab4b"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph e includes exactly one third-person pronoun \"They\" in sentence e2. Its antecedent is \"Critics\" in sentence e1, the same paragraph's short concrete noun phrase.",
+        "normalization": null
+      },
+      {
+        "answer": [
+          "twenty years"
+        ],
+        "unit_id": "unit-9542f6fe58a6c13adc2590c317beef9e",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-c714f03798f06c1982dd61175e5cd471",
+              "end": 123,
+              "text": "The council purchased the field twenty years ago, hoping to create a public space that would serve every age group at once.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-6bdc310f7831fe16c8b3355e6ecb5f3e"
+            },
+            {
+              "id": "span-7a582ce93c3dbfd62d02615b0d2a87a4",
+              "end": 123,
+              "text": "The council purchased the field twenty years ago, hoping to create a public space that would serve every age group at once.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-6bdc310f7831fe16c8b3355e6ecb5f3e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph b states explicitly that the council purchased the field twenty years ago.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": [
+          "three thousand"
+        ],
+        "unit_id": "unit-1d4110522d8a8d107da6b22b8a39673a",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-99de2fc6cb9a56a7449a1e18973b083f",
+              "end": 143,
+              "text": "The town council will vote tomorrow on the future of the old sports ground, a decision that will affect approximately three thousand residents.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+            },
+            {
+              "id": "span-2122d49341b29f4996e0dc4d91538975",
+              "end": 143,
+              "text": "The town council will vote tomorrow on the future of the old sports ground, a decision that will affect approximately three thousand residents.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph a states expressly that the decision will affect approximately three thousand residents.",
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "answer": "option-488eef8c73e460dee75d28ab3e5e5ccb",
+        "unit_id": "unit-fc4b90cbe5d736bfc7939d6651b33ebb",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-c7b7f5ab74d776fe530a90885881f3aa",
+              "end": 90,
+              "text": "disagreement often reveals what matters most",
+              "start": 46,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+            },
+            {
+              "id": "span-7c9baa989fe15985a525dbf2d95462d2",
+              "end": 356,
+              "text": "Constructive dissent sharpens a proposal",
+              "start": 316,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+            },
+            {
+              "id": "span-201fde3adad5dc297720a6d4ee8ea903",
+              "end": 255,
+              "text": "The strength of a community lies in how it handles difference",
+              "start": 194,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            },
+            {
+              "id": "span-ee43e2e8f71aa119391075004e547fae",
+              "end": 91,
+              "text": "One reason to reject forced consensus is that disagreement often reveals what matters most.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+            },
+            {
+              "id": "span-4f61291f263cfa4567d999b7ba2e8ae2",
+              "end": 504,
+              "text": "Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it.",
+              "start": 316,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+            },
+            {
+              "id": "span-ceac6eaec2b2b20077cb4d3e3dbfe2fa",
+              "end": 285,
+              "text": "The strength of a community lies in how it handles difference, not in how well it hides it.",
+              "start": 194,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The writer treats open disagreement as potentially useful rather than as evidence of weakness. Paragraph c says conflict exposes priorities; paragraph f says constructive dissent sharpens a proposal; paragraph h says the strength of a community lies in how it handles difference.",
+        "normalization": null
+      },
+      {
+        "answer": "option-92e7dcd5c78945244086dc5ee116c1e0",
+        "unit_id": "unit-4f88aace0103dbd3957ec7ef435e1289",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-76eb2a4e23011d0f1646e44a2128ab39",
+              "end": 397,
+              "text": "Constructive dissent sharpens a proposal; obstructive dissent merely postpones it",
+              "start": 316,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+            },
+            {
+              "id": "span-55ada1b818d441043a0ac2735c6bb9d7",
+              "end": 64,
+              "text": "Tomorrow's vote should therefore measure clarity, not consensus.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            },
+            {
+              "id": "span-0568bd2cfdcf934691758889797533a7",
+              "end": 504,
+              "text": "Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it.",
+              "start": 316,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+            },
+            {
+              "id": "span-0ea5fa8850c5fb8d124750df05907004",
+              "end": 64,
+              "text": "Tomorrow's vote should therefore measure clarity, not consensus.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph f qualifies that disagreement should not block action indefinitely, while paragraph h concludes that a decision made with open disagreement can still serve the public; neither paragraph alone states the full conclusion.",
+        "normalization": null
+      },
+      {
+        "answer": "option-105378948387db26e7311b3455f245ca",
+        "unit_id": "unit-fb5fbbf638be6695b403b8104f09993c",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2d56c64fbe6f9d4a33079fe690d14ce9",
+              "end": 456,
+              "text": "Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby",
+              "start": 332,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+            },
+            {
+              "id": "span-dfc1baf418727f10c9292633eb73ab4a",
+              "end": 546,
+              "text": "Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby, demonstrating that disagreement can preserve something a simple vote would have removed.",
+              "start": 332,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph d states that without dissent the park might have gained illumination but lost its value as a quiet refuge.",
+        "normalization": null
+      },
+      {
+        "answer": "option-0b66c1bb81726dfdd471a554a0754abf",
+        "unit_id": "unit-2c3e80c1222de06e824ed00eb4cfd2df",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-c8aded2666b412951270814a4bfce0de",
+              "end": 204,
+              "text": "The council accepted their objection and kept the park dark at night",
+              "start": 136,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+            },
+            {
+              "id": "span-7e9d21b600c36fb13abede98081b5da2",
+              "end": 205,
+              "text": "The council accepted their objection and kept the park dark at night.",
+              "start": 136,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph d says the council accepted elderly neighbours' objection to floodlights and kept the park dark at night.",
+        "normalization": null
+      },
+      {
+        "answer": "option-064bffa36fd977c69002c5815f092233",
+        "unit_id": "unit-30a848e642dce7fbd66314e8959522a3",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-9258899350424448a7d1217a8912fc8f",
+              "end": 103,
+              "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-cab3e56be41003b3cfbc45da69431d4e"
+            },
+            {
+              "id": "span-e72ee4ba6e1315bd352d734ac8117ab7",
+              "end": 103,
+              "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged.",
+              "start": 0,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-cab3e56be41003b3cfbc45da69431d4e"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph g says forcing unanimity would likely lead to the safest option and leave the field unchanged.",
+        "normalization": null
+      },
+      {
+        "answer": "option-cc55e5e5099a233a574ae11cd34aceed",
+        "unit_id": "unit-9725d2f366e3615da8b896a84019bfea",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-9d1fc38c439ca70f5aa72377302987ad",
+              "end": 339,
+              "text": "Community decisions become weaker when they are measured by agreement rather than by reasoned judgment.",
+              "start": 236,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+            },
+            {
+              "id": "span-0fa1cc34e8cf77c6a03b547f98a5ef3c",
+              "end": 193,
+              "text": "A decision made with open disagreement can still serve the public, whereas a decision made in false harmony often serves no one.",
+              "start": 65,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            },
+            {
+              "id": "span-da964e384d7125c4d9f55fe2ca05e798",
+              "end": 339,
+              "text": "Community decisions become weaker when they are measured by agreement rather than by reasoned judgment.",
+              "start": 236,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+            },
+            {
+              "id": "span-89fa3c480b83d479279775a297e55166",
+              "end": 193,
+              "text": "A decision made with open disagreement can still serve the public, whereas a decision made in false harmony often serves no one.",
+              "start": 65,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "The article argues throughout that community decisions are strengthened by open disagreement and clarified judgment, while false unanimity can serve no one; paragraphs a and h frame this central claim.",
+        "normalization": null
+      },
+      {
+        "answer": "option-80c97dab8996d6a13a18d851a8069db0",
+        "unit_id": "unit-b6b5e46b05642ff90e2e6bdf938a3428",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-628d27902415dca86d8852645456b044",
+              "end": 438,
+              "text": "which values are non-negotiable and which are merely preferences",
+              "start": 374,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+            },
+            {
+              "id": "span-6999e595d3b992e635ac78425c14c74c",
+              "end": 518,
+              "text": "By listening to those disputes, officials can see which values are non-negotiable and which are merely preferences, allowing them to build a plan on real priorities instead of assumed agreement.",
+              "start": 324,
+              "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+              "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+            }
+          ],
+          "support_absent": null,
+          "contradiction_absent": null,
+          "searched_paragraph_ids": []
+        },
+        "justification": "Paragraph c contrasts \"non-negotiable\" values with \"merely preferences,\" so preferences here means optional likes rather than essential requirements.",
+        "normalization": null
+      }
+    ],
+    "blind_review": {
+      "units": [
+        {
+          "answer": "option-b97c9bcac2841a42602745091a0c5bb6",
+          "unit_id": "unit-a6019f28d558c3be263c753d1c0a764b",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "expression-6ea862d797fac73b4ea6aaa9e0185ae2",
+                "end": 112,
+                "text": "They",
+                "start": 108,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e20397f570ce5a874129740e5687ab4b"
+              },
+              {
+                "id": "option-b97c9bcac2841a42602745091a0c5bb6",
+                "end": 7,
+                "text": "Critics",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e20397f570ce5a874129740e5687ab4b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "twenty years",
+          "unit_id": "unit-9542f6fe58a6c13adc2590c317beef9e",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-2b1a2370807ab54924515985f992b1d0",
+                "end": 44,
+                "text": "twenty years",
+                "start": 32,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-6bdc310f7831fe16c8b3355e6ecb5f3e"
+              },
+              {
+                "id": "span-b2426a9d24d2b98f2ff0b8e76ffcc2aa",
+                "end": 123,
+                "text": "The council purchased the field twenty years ago, hoping to create a public space that would serve every age group at once.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-6bdc310f7831fe16c8b3355e6ecb5f3e"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "three thousand",
+          "unit_id": "unit-1d4110522d8a8d107da6b22b8a39673a",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-9841c3a0dc08d099415d6ec089c3c070",
+                "end": 132,
+                "text": "three thousand",
+                "start": 118,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+              },
+              {
+                "id": "span-04f551a47083dee17b33d6f2d0762387",
+                "end": 143,
+                "text": "The town council will vote tomorrow on the future of the old sports ground, a decision that will affect approximately three thousand residents.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-488eef8c73e460dee75d28ab3e5e5ccb",
+          "unit_id": "unit-fc4b90cbe5d736bfc7939d6651b33ebb",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-aa6d3d2efb11b95306c77ccab3dda085",
+                "end": 323,
+                "text": "That conflict is not a failure of community spirit but evidence that people care about different uses of the same place.",
+                "start": 203,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              },
+              {
+                "id": "span-c959f53009d2af893edf7f7cdfec80b6",
+                "end": 339,
+                "text": "Community decisions become weaker when they are measured by agreement rather than by reasoned judgment.",
+                "start": 236,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+              },
+              {
+                "id": "span-fa4c5ba538a664dd3d82461499ce33c9",
+                "end": 356,
+                "text": "Constructive dissent sharpens a proposal",
+                "start": 316,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+              },
+              {
+                "id": "span-d0d7810b90b72c281be564ce24f6c1b7",
+                "end": 323,
+                "text": "That conflict is not a failure of community spirit but evidence that people care about different uses of the same place.",
+                "start": 203,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              },
+              {
+                "id": "span-2da6b7fe17c7b957722ff861d839eb6c",
+                "end": 339,
+                "text": "Community decisions become weaker when they are measured by agreement rather than by reasoned judgment.",
+                "start": 236,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-d5c521b5907d5b246eb0167a5cdb1d9d"
+              },
+              {
+                "id": "span-6f7fe7bf721923c5ce41a449a02c25af",
+                "end": 504,
+                "text": "Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it.",
+                "start": 316,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-92e7dcd5c78945244086dc5ee116c1e0",
+          "unit_id": "unit-4f88aace0103dbd3957ec7ef435e1289",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-8d971d4be87455338e36d8623ec9ddf7",
+                "end": 504,
+                "text": "The question is whether we use disagreement to improve a plan or to prevent any plan from emerging. Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it.",
+                "start": 216,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+              },
+              {
+                "id": "span-68d6d51837058b185099f81be2d08d61",
+                "end": 64,
+                "text": "Tomorrow's vote should therefore measure clarity, not consensus.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+              },
+              {
+                "id": "span-183e7bc3956171fc26a2132f1c0d23e0",
+                "end": 315,
+                "text": "The question is whether we use disagreement to improve a plan or to prevent any plan from emerging.",
+                "start": 216,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+              },
+              {
+                "id": "span-ef98984647dcbb0ce2c2361acaa1789b",
+                "end": 504,
+                "text": "Constructive dissent sharpens a proposal; obstructive dissent merely postpones it, so officials must distinguish between arguments that refine a project and arguments that simply delay it.",
+                "start": 316,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-e4b720fb308dff19a0241a4192740807"
+              },
+              {
+                "id": "span-e25c79e6b12c9cd836521720901e1ce7",
+                "end": 64,
+                "text": "Tomorrow's vote should therefore measure clarity, not consensus.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-105378948387db26e7311b3455f245ca",
+          "unit_id": "unit-fb5fbbf638be6695b403b8104f09993c",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-8446a586e469491591a7fc2cdda94dc8",
+                "end": 456,
+                "text": "Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby",
+                "start": 332,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+              },
+              {
+                "id": "span-5e9f84d689ad43b13dfd2c093172fd50",
+                "end": 546,
+                "text": "Without that dissent, the park might have gained illumination but lost its value as a quiet refuge for those who live nearby, demonstrating that disagreement can preserve something a simple vote would have removed.",
+                "start": 332,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-0b66c1bb81726dfdd471a554a0754abf",
+          "unit_id": "unit-2c3e80c1222de06e824ed00eb4cfd2df",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-ede960de3101206933f72769bc399dc6",
+                "end": 135,
+                "text": "Last month, a proposal to install floodlights was rejected after elderly neighbours explained that the light would disturb their sleep.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+              },
+              {
+                "id": "span-9ae0b40e197a23ed269f11b585247330",
+                "end": 135,
+                "text": "Last month, a proposal to install floodlights was rejected after elderly neighbours explained that the light would disturb their sleep.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-739916075ca9e74bd3559eb38529075b"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-064bffa36fd977c69002c5815f092233",
+          "unit_id": "unit-30a848e642dce7fbd66314e8959522a3",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-f2dad3198061db39ae8c903275bc7653",
+                "end": 103,
+                "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-cab3e56be41003b3cfbc45da69431d4e"
+              },
+              {
+                "id": "span-6522ba6163ef218a6233e8b1b84f5d72",
+                "end": 103,
+                "text": "If the council forces unanimity, it will likely choose the safest option and leave the field unchanged.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-cab3e56be41003b3cfbc45da69431d4e"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-cc55e5e5099a233a574ae11cd34aceed",
+          "unit_id": "unit-9725d2f366e3615da8b896a84019bfea",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-735c62f0ab92426067a17f7436bc521a",
+                "end": 91,
+                "text": "One reason to reject forced consensus is that disagreement often reveals what matters most.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              },
+              {
+                "id": "span-0f44f085997657039003deb88b2ff395",
+                "end": 285,
+                "text": "The strength of a community lies in how it handles difference, not in how well it hides it.",
+                "start": 194,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+              },
+              {
+                "id": "span-4f2a5868a706aff3e807ca81dcb21332",
+                "end": 91,
+                "text": "One reason to reject forced consensus is that disagreement often reveals what matters most.",
+                "start": 0,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              },
+              {
+                "id": "span-917050f8ca31a887e014eda98b903748",
+                "end": 285,
+                "text": "The strength of a community lies in how it handles difference, not in how well it hides it.",
+                "start": 194,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-c9d755eb822647ee7a6cb47816e6fb15"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        },
+        {
+          "answer": "option-80c97dab8996d6a13a18d851a8069db0",
+          "unit_id": "unit-b6b5e46b05642ff90e2e6bdf938a3428",
+          "evidence": {
+            "anchors": [
+              {
+                "id": "span-8a67d34ee211433787f0a5cc40451ee6",
+                "end": 438,
+                "text": "which values are non-negotiable and which are merely preferences",
+                "start": 374,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              },
+              {
+                "id": "span-077058d4e0a83374ed05c2fcb4d022f0",
+                "end": 518,
+                "text": "By listening to those disputes, officials can see which values are non-negotiable and which are merely preferences, allowing them to build a plan on real priorities instead of assumed agreement.",
+                "start": 324,
+                "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+                "paragraph_id": "para-007f8ce089b2488b4862bbecf55d34a1"
+              }
+            ],
+            "support_absent": null,
+            "contradiction_absent": null,
+            "searched_paragraph_ids": []
+          },
+          "ambiguous": false,
+          "unanswerable": false,
+          "external_knowledge": false
+        }
+      ],
+      "quality": {
+        "cefr_plausible": true,
+        "competency_fit": true,
+        "fair_and_accessible": true,
+        "topic_and_genre_fit": true,
+        "passages_independent": true,
+        "distractors_plausible": true,
+        "free_of_cross_item_leakage": true,
+        "writing_burden_appropriate": true
+      },
+      "findings": [],
+      "contract_id": "reading-module-review",
+      "contract_version": "2.6.0",
+      "evidence_provenance": [
+        {
+          "source": "reviewer_selected",
+          "unit_id": "unit-a6019f28d558c3be263c753d1c0a764b"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-9542f6fe58a6c13adc2590c317beef9e"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-1d4110522d8a8d107da6b22b8a39673a"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-fc4b90cbe5d736bfc7939d6651b33ebb"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-4f88aace0103dbd3957ec7ef435e1289"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-fb5fbbf638be6695b403b8104f09993c"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-2c3e80c1222de06e824ed00eb4cfd2df"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-30a848e642dce7fbd66314e8959522a3"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-9725d2f366e3615da8b896a84019bfea"
+        },
+        {
+          "source": "reviewer_resolved",
+          "unit_id": "unit-b6b5e46b05642ff90e2e6bdf938a3428"
+        }
+      ]
+    },
+    "duplicate_checks": {
+      "clusters": [],
+      "module_hash": "0c79500a76e7ac584ab7b452e1147a8bd8926ed7d42ea60529fe288711a4107e",
+      "passage_hashes": [
+        "6fd48678534fef24771c0d579590210c974d15335c46c326f19a889555643cb4"
+      ],
+      "semantic_status": "unavailable",
+      "compared_modules": 0
+    },
+    "module_hash": "0c79500a76e7ac584ab7b452e1147a8bd8926ed7d42ea60529fe288711a4107e",
+    "passage_hashes": [
+      "6fd48678534fef24771c0d579590210c974d15335c46c326f19a889555643cb4"
+    ],
+    "semantic_clusters": [],
+    "provenance": {
+      "calls": [
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 4388,
+            "total_tokens": 4540,
+            "cost_currency": "USD",
+            "output_tokens": 152,
+            "prompt_tokens": 4388,
+            "reasoning_tokens": 0,
+            "completion_tokens": 152,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 4540,
+            "uncached_input_tokens": 4388,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 152
+          },
+          "scoped": true,
+          "adapter": "openrouter",
+          "attempt": 2,
+          "outcome": "returned",
+          "segment": "refine",
+          "sources": [],
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "refine",
+          "transport": "chat_completions",
+          "full_chars": 14783,
+          "latency_ms": 2855,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-candidate",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 1,
+          "solve_count": 0,
+          "source_hash": "6d778b27d3a613c685bcb29cea1c6217c6fa1b9d214f5992a9e4acc88be36f19",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "packet_chars": 4670,
+          "schema_valid": true,
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": 656,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [
+            82,
+            82,
+            82,
+            85,
+            87,
+            77,
+            77,
+            84
+          ],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/refine.md": "a300d39f1d9fa7363c5d585095029914a7e83aa98f9763902f4dbf15521cfe5d",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-refine-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 4388,
+                "total_tokens": 4540,
+                "cost_currency": "USD",
+                "output_tokens": 152,
+                "prompt_tokens": 4388,
+                "reasoning_tokens": 0,
+                "completion_tokens": 152,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 4540,
+                "uncached_input_tokens": 4388,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 152
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "refine",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "refine",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 120.0,
+              "deadline_seconds": 180.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 2644,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 2810,
+              "configuration_version": 1,
+              "max_completion_tokens": 7000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 2644,
+          "schema_error_paths": [],
+          "time_to_complete_ms": 2810,
+          "configuration_version": 1,
+          "max_completion_tokens": 7000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "top_k": null,
+          "top_p": null,
+          "usage": {
+            "cost": 0,
+            "input_tokens": 7878,
+            "total_tokens": 8980,
+            "cost_currency": "USD",
+            "output_tokens": 1102,
+            "prompt_tokens": 7878,
+            "reasoning_tokens": 0,
+            "completion_tokens": 1102,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 8980,
+            "uncached_input_tokens": 7878,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 1102
+          },
+          "scoped": false,
+          "adapter": "openrouter",
+          "attempt": 1,
+          "outcome": "returned",
+          "segment": "review",
+          "sources": [],
+          "provider": "openrouter",
+          "thinking": false,
+          "operation": "review",
+          "transport": "chat_completions",
+          "full_chars": 13143,
+          "latency_ms": 13674,
+          "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+          "contract_id": "reading-module-review",
+          "http_status": 200,
+          "output_mode": "json_object",
+          "retry_count": 0,
+          "solve_count": 10,
+          "source_hash": "7bc327461e70c924ac25635c0f9a4486263ea653414099a7ac0b52874cd2624b",
+          "temperature": null,
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "packet_chars": 13143,
+          "schema_valid": true,
+          "finish_reason": "stop",
+          "http_attempts": 1,
+          "passage_words": null,
+          "skill_version": "2.6.0",
+          "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+          "normalizations": [
+            "unpack_units",
+            "repair_draft"
+          ],
+          "wire_reasoning": {
+            "reasoning": {
+              "effort": "none"
+            }
+          },
+          "model_alias_for": null,
+          "paragraph_words": [],
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "source_manifest": {
+            "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+            "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "versions/2.6.0/review.md": "a0decf3fb913da571f6ddda7272e3343dcfa8e5c26542dde6c01bff824bd974e",
+            "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+            "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+            "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+            "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+            "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+            "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+          },
+          "thinking_budget": null,
+          "timeout_seconds": 120.0,
+          "transport_retry": 0,
+          "contract_version": "2.6.0",
+          "deadline_seconds": 180.0,
+          "presence_penalty": null,
+          "reasoning_effort": null,
+          "supplement_chars": 2,
+          "blueprint_version": "2.0.0",
+          "draft_contract_id": "reading-review-draft",
+          "frequency_penalty": null,
+          "reasoning_control": "disable_requested",
+          "request_attempted": true,
+          "upstream_provider": "Nvidia",
+          "competency_version": "1.0.0",
+          "inference_attempts": [
+            {
+              "top_k": null,
+              "top_p": null,
+              "usage": {
+                "cost": 0,
+                "input_tokens": 7878,
+                "total_tokens": 8980,
+                "cost_currency": "USD",
+                "output_tokens": 1102,
+                "prompt_tokens": 7878,
+                "reasoning_tokens": 0,
+                "completion_tokens": 1102,
+                "cache_write_tokens": 0,
+                "cached_input_tokens": 0,
+                "reported_total_tokens": 8980,
+                "uncached_input_tokens": 7878,
+                "provider_reported_cost": 0,
+                "non_reasoning_output_tokens": 1102
+              },
+              "method": "POST",
+              "adapter": "openrouter",
+              "attempt": 1,
+              "outcome": "returned",
+              "segment": "review",
+              "provider": "openrouter",
+              "thinking": false,
+              "operation": "review",
+              "transport": "chat_completions",
+              "http_status": 200,
+              "output_mode": "json_object",
+              "temperature": null,
+              "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+              "finish_reason": "stop",
+              "wire_reasoning": {
+                "reasoning": {
+                  "effort": "none"
+                }
+              },
+              "model_alias_for": null,
+              "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+              "thinking_budget": null,
+              "timeout_seconds": 120.0,
+              "deadline_seconds": 180.0,
+              "presence_penalty": null,
+              "reasoning_effort": null,
+              "frequency_penalty": null,
+              "reasoning_control": "disable_requested",
+              "upstream_provider": "Nvidia",
+              "request_latency_ms": 3748,
+              "compatibility_retry": false,
+              "time_to_complete_ms": 13632,
+              "configuration_version": 1,
+              "max_completion_tokens": 5000,
+              "response_json_decoded": true,
+              "response_content_present": true
+            }
+          ],
+          "request_latency_ms": 3748,
+          "schema_error_paths": [],
+          "time_to_complete_ms": 13632,
+          "configuration_version": 1,
+          "max_completion_tokens": 5000,
+          "response_json_decoded": true,
+          "draft_contract_version": "2.6.0",
+          "http_attempts_reserved": 1,
+          "response_content_present": true
+        }
+      ],
+      "stages": {
+        "review": "passed",
+        "assembly": "passed",
+        "refinement": "validated",
+        "refine_draft": "passed",
+        "review_draft": "passed",
+        "bank_acceptance": "passed",
+        "duplicate_check": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      },
+      "fixture": false,
+      "outcome": "accepted",
+      "trace_id": "20261227T121725+0330-0f84ae8fe04944488f3d3253dd3b352b",
+      "acceptance": {
+        "status": "accepted",
+        "warnings": [],
+        "first_pass": false,
+        "acceptance_attempt": 3
+      },
+      "call_counts": {
+        "refine": 1,
+        "review": 1
+      },
+      "retry_count": 2,
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "validation_failures": 4,
+        "reported_total_tokens": {
+          "sum": 34452,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 28749,
+          "observations": 7
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 7
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 5703,
+          "observations": 7
+        }
+      },
+      "normalizations": [],
+      "routing_policy": "reading-routing-6",
+      "scoring_policy": "reading-objective-6",
+      "recovery_events": [
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1237,
+            "total_tokens": 1820,
+            "cost_currency": "USD",
+            "output_tokens": 583,
+            "prompt_tokens": 1237,
+            "reasoning_tokens": 0,
+            "completion_tokens": 583,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 1820,
+            "uncached_input_tokens": 1237,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 583
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 10520
+        },
+        {
+          "code": "passage_length",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 1595,
+            "total_tokens": 2316,
+            "cost_currency": "USD",
+            "output_tokens": 721,
+            "prompt_tokens": 1595,
+            "reasoning_tokens": 0,
+            "completion_tokens": 721,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 2316,
+            "uncached_input_tokens": 1595,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 721
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 8759
+        },
+        {
+          "code": "cross_question_leakage",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "educational_validation",
+          "entity": "q-a-3",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 7504,
+            "total_tokens": 9657,
+            "cost_currency": "USD",
+            "output_tokens": 2153,
+            "prompt_tokens": 7504,
+            "reasoning_tokens": 0,
+            "completion_tokens": 2153,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 9657,
+            "uncached_input_tokens": 7504,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 2153
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "generate",
+          "latency_ms": 26762
+        },
+        {
+          "code": "cross_question_leakage",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "stage": "educational_validation",
+          "entity": "q-a-2",
+          "tokens": {
+            "cost": 0,
+            "input_tokens": 4388,
+            "total_tokens": 4542,
+            "cost_currency": "USD",
+            "output_tokens": 154,
+            "prompt_tokens": 4388,
+            "reasoning_tokens": 0,
+            "completion_tokens": 154,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 0,
+            "reported_total_tokens": 4542,
+            "uncached_input_tokens": 4388,
+            "provider_reported_cost": 0,
+            "non_reasoning_output_tokens": 154
+          },
+          "attempt": 1,
+          "category": "structural",
+          "recovery": "repair_component",
+          "severity": null,
+          "terminal": false,
+          "operation": "refine",
+          "latency_ms": 4261
+        }
+      ],
+      "passage_verdicts": [
+        {
+          "band": "B2",
+          "genre": "opinion_article",
+          "title": "The Cost of Unanimity",
+          "topic": "community decisions",
+          "stages": {
+            "review": "passed",
+            "assembly": "passed",
+            "refinement": "validated",
+            "refine_draft": "passed",
+            "review_draft": "passed",
+            "review_assembly": "passed",
+            "canonical_schema": "passed",
+            "reference_resolution": "passed",
+            "educational_validation": "passed"
+          },
+          "outcome": "accepted",
+          "reasons": [],
+          "warnings": [],
+          "passage_id": "passage-7ca59b0a12b37c80a049ed26c55618bb",
+          "word_count": 656,
+          "word_range": {
+            "max": 750,
+            "min": 600,
+            "target": 675
+          },
+          "passage_slot": "passage-a",
+          "module_outcome": "accepted",
+          "question_count": 10,
+          "question_slots": [
+            "q-a-1",
+            "q-a-2",
+            "q-a-3",
+            "q-a-4",
+            "q-a-5",
+            "q-a-6",
+            "q-a-7",
+            "q-a-8",
+            "q-a-9",
+            "q-a-10"
+          ],
+          "paragraph_count": 8
+        }
+      ],
+      "competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "semantic_required": false,
+      "trace_call_counts": {
+        "refine": 2,
+        "review": 1,
+        "passage": 1,
+        "questions": 1,
+        "length_repair": 2
+      },
+      "content_operations": 7,
+      "request_budget_used": 7,
+      "stage_configuration": {
+        "refine": {
+          "digest": "a1ac0c22496e0df4aa724ef17eccc98e2cd1ffd3c44c1d7cff5e07a68be18ea4"
+        },
+        "review": {
+          "digest": "0257550104079d3a38357d9e0651bc2887cbb6cd09e50421a5785302f5d2af5f"
+        },
+        "passage": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "questions": {
+          "digest": "3081a7cd9585258dd87c42f16502a2bbf8f36e54f0326826e6f872d9e592e62a"
+        },
+        "length_repair": {
+          "digest": "3032fc53e25b66cad3b2c03cf699c764927d6207a841e181b8d199ec6dca8be0"
+        },
+        "scoped_review": {
+          "digest": "522376950a93fc6e49d70908a2c7dfa687331298ec0e36be1f6d97f185fe8e56"
+        }
+      },
+      "trace_time_to_complete_ms": 78749
+    },
+    "generated_at": "2026-12-27 08:48:27.334917+00:00",
+    "accepted_at": "2026-12-27 08:48:44.032189+00:00",
+    "invalidated_at": null
+  }
+]

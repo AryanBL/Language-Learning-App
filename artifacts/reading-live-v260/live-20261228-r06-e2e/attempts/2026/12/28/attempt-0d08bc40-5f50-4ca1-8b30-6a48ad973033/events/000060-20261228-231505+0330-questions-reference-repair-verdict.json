@@ -1,0 +1,35 @@
+{
+  "sequence": 60,
+  "timestamp_utc": "2026-12-28T19:45:05.073622Z",
+  "timestamp_local": "2026-12-28T23:15:05.073622+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:15:05 +0330",
+  "filename": "20261228-231505+0330",
+  "stage": "questions",
+  "event": "reference-repair-verdict",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "approved": [],
+    "rejected": {
+      "rc-q-a-9-2": [
+        "Defect(stage='question_feasibility', code='distractor_missing_from_passage', entity='q-a-9', path=('distractors', 'B'), observed=None, category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='question_feasibility', code='distractor_missing_from_passage', entity='q-a-9', path=('distractors', 'C'), observed=None, category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)"
+      ],
+      "rc-q-a-9-1": [
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'C'), observed=\"'A routine' appears in a1 as one thing work gives a person, but here it would place 'that person among others in a shared schedule' — a routine does not place people socially, and 'that person' would lack a matching antecedent. The action verb 'places' requires the agentive job, not an abstract by-product.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'C'), observed=\"'A routine' appears in a1 as one thing work gives a person, but here it would place 'that person among others in a shared schedule' — a routine does not place people socially, and 'that person' would lack a matching antecedent. The action verb 'places' requires the agentive job, not an abstract by-product.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='grammatical_distractor_mismatch', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'D'), observed=\"'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='grammatical_distractor_mismatch', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='semantic_distractor_mismatch', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)",
+        "Defect(stage='reference_review', code='implausible_distractor', entity='q-a-9', path=('distractors', 'B'), observed=\"'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.\", category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)"
+      ]
+    }
+  },
+  "artifact": "events/000060-20261228-231505+0330-questions-reference-repair-verdict.json"
+}

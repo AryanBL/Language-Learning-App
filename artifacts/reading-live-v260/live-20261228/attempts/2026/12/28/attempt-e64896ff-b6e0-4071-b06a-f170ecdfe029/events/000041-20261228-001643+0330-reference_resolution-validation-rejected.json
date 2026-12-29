@@ -1,0 +1,52 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-12-27T20:46:43.386298Z",
+  "timestamp_local": "2026-12-28T00:16:43.386298+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:16:43 +0330",
+  "filename": "20261228-001643+0330",
+  "stage": "reference_resolution",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "excerpt_not_found",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "reference_resolution",
+        "code": "excerpt_not_found",
+        "entity": "q-a-8",
+        "path": [
+          "evidence",
+          "anchors",
+          0,
+          "text"
+        ],
+        "observed": null,
+        "category": "structural",
+        "severity": null,
+        "invalid_reference": "a",
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "expected": "Quote an exact substring of the specified paragraph.",
+        "required_correction": "Quote an exact substring of the specified paragraph.",
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ]
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000041-20261228-001643+0330-reference_resolution-validation-rejected.json"
+}

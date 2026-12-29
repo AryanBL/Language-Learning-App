@@ -1,0 +1,508 @@
+{
+  "sequence": 26,
+  "timestamp_utc": "2026-12-28T16:26:05.838919Z",
+  "timestamp_local": "2026-12-28T19:56:05.838919+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:05 +0330",
+  "filename": "20261228-195605+0330",
+  "stage": "review",
+  "event": "normalized-response",
+  "status": null,
+  "code": null,
+  "section": "Reviews",
+  "data": {
+    "units": [
+      {
+        "family": "SHORT_ANSWER",
+        "question": "q-a-1",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "site-520277-00",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-00"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": []
+      },
+      {
+        "family": "SHORT_ANSWER",
+        "question": "q-a-2",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "site-520277-01",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-01"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": []
+      },
+      {
+        "family": "VOCABULARY_IN_CONTEXT",
+        "question": "q-a-3",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "site-520277-02"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "REFERENCE_IDENTIFICATION",
+        "question": "q-a-4",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "It"
+            },
+            {
+              "paragraph": "b",
+              "text": "The register"
+            }
+          ]
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MULTIPLE_CHOICE",
+        "question": "q-a-5",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-520277-04"
+            },
+            {
+              "paragraph": "g",
+              "text": "The register lists site-520277-06"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "question": "q-a-6",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "site-520277-05"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "question": "q-a-7",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "site-520277-06"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "question": "q-a-8",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "site-520277-07"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MULTIPLE_CHOICE",
+        "question": "q-a-9",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "i",
+              "text": "site-520277-08"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ]
+      },
+      {
+        "family": "MULTIPLE_CHOICE",
+        "question": "q-a-10",
+        "explanation": "Synthetic fixture evidence supports this response.",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-09"
+            },
+            {
+              "paragraph": "c",
+              "text": "The register lists site-520277-02"
+            }
+          ],
+          "sentence_ids": []
+        },
+        "option_evaluations": [
+          {
+            "option": "a",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option a."
+          },
+          {
+            "option": "b",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option b."
+          },
+          {
+            "option": "c",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option c."
+          },
+          {
+            "option": "d",
+            "support": "contradicted",
+            "defensible": false,
+            "partially_correct": false,
+            "ambiguous": false,
+            "explanation": "Synthetic fixture verdict for option d."
+          }
+        ],
+        "synthesis": {
+          "requires_combination": true,
+          "contributions": [
+            {
+              "paragraph": "a",
+              "contribution": "Synthetic contribution from a."
+            },
+            {
+              "paragraph": "c",
+              "contribution": "Synthetic contribution from c."
+            }
+          ],
+          "explanation": "Synthetic fixture combines the specified contributions."
+        }
+      }
+    ],
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "clarity",
+        "affected": [
+          "q-a-1"
+        ],
+        "severity": "major",
+        "reason": "The prompt needs an explicit criterion."
+      },
+      {
+        "dimension": "dependency",
+        "severity": "advisory",
+        "relationship": "shared_evidence",
+        "affected": [
+          "q-a-1",
+          "q-a-5"
+        ],
+        "reason": "The questions draw on a shared passage location."
+      }
+    ]
+  },
+  "artifact": "events/000026-20261228-195605+0330-review-normalized-response.json"
+}

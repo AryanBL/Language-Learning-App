@@ -1,0 +1,477 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T09:45:02.630440Z",
+  "timestamp_local": "2026-12-28T13:15:02.630440+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:15:02 +0330",
+  "filename": "20261228-131502+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-3",
+                "q-a-4"
+              ]
+            },
+            {
+              "ref": "g-f",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-8",
+                "q-a-9"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Persistence of Shared Remembrance",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month. The basin had marked the boundary of a common pasture, a fact no longer visible after its removal. Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it."
+            },
+            {
+              "ref": "b",
+              "text": "Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates. Unlike private recollection, collective memory depends on shared retelling rather than on any single person’s account. A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life."
+            },
+            {
+              "ref": "c",
+              "text": "Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others. A memory that agrees with neighbors’ versions becomes part of the communal record, while a version that no one else recognizes may fade. The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars."
+            },
+            {
+              "ref": "d",
+              "text": "The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged. One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin’s presence, illustrating how a communal story can hold together despite conflicting particulars."
+            },
+            {
+              "ref": "e",
+              "text": "Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first. The historian’s claim rests on documents that can be archived and cited, while the villager’s claim rests on repetition and shared recognition. Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging."
+            },
+            {
+              "ref": "f",
+              "text": "This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it. Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened. Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record."
+            },
+            {
+              "ref": "g",
+              "text": "When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal. The loss of the object did not erase the older inhabitants’ recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place. Without that anchor, the past depended entirely on whether someone chose to retell the story."
+            },
+            {
+              "ref": "h",
+              "text": "The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone. The basin’s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community’s connection to that part of its history weakened."
+            }
+          ]
+        }
+      ],
+      "passage_version": "a344ad65a7e7ce2ef9c36a5492cfd90d8f72c45dd46d076ad31d6d15fc882305",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 96,
+          "text": "A small stone basin stood for decades in the village square until workers removed it last April."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 97,
+          "end": 170,
+          "text": "The municipality recorded its removal on the fifteenth day of that month."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 171,
+          "end": 269,
+          "text": "The basin had marked the boundary of a common pasture, a fact no longer visible after its removal."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 270,
+          "end": 423,
+          "text": "Younger residents later asked why anyone missed it, while older inhabitants recalled its long presence and the gatherings that once took place around it."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 91,
+          "text": "Collective memory is the inherited framework through which a community recognizes its past."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 92,
+          "end": 181,
+          "text": "It survives in architecture, street names, and the habits that accompany recurring dates."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 182,
+          "end": 300,
+          "text": "Unlike private recollection, collective memory depends on shared retelling rather than on any single person’s account."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 301,
+          "end": 484,
+          "text": "A community can remember what no individual experienced directly because those memories pass through conversation, ritual, and everyday reference, embedding the past in ordinary life."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 70,
+          "text": "Remembrance operates less like an archive and more like a negotiation."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 71,
+          "end": 204,
+          "text": "Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 205,
+          "end": 341,
+          "text": "A memory that agrees with neighbors’ versions becomes part of the communal record, while a version that no one else recognizes may fade."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 342,
+          "end": 581,
+          "text": "The process does not require perfect agreement; it requires enough overlap for a story to remain recognizable across successive tellings, allowing the group to sustain a shared account even as individuals forget or misremember particulars."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 160,
+          "text": "The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 161,
+          "end": 250,
+          "text": "Their shared certainty about the event endured even when their specific details diverged."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 251,
+          "end": 537,
+          "text": "One remembered a cracked bed of mud, another recalled a shallow pool, and the third described only a trickle, yet all three placed the drought in the same year and connected it to the basin’s presence, illustrating how a communal story can hold together despite conflicting particulars."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 105,
+          "text": "Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 106,
+          "end": 242,
+          "text": "A scholar might cite a census figure to establish population size, while a resident recalls the name of the family who drew water first."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 243,
+          "end": 386,
+          "text": "The historian’s claim rests on documents that can be archived and cited, while the villager’s claim rests on repetition and shared recognition."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 387,
+          "end": 539,
+          "text": "Neither approach invalidates the other, but each privileges a different kind of authority, producing accounts that can coexist without fully converging."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 54,
+          "text": "This reliance on shared recollection contains a limit."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 55,
+          "end": 168,
+          "text": "A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 169,
+          "end": 330,
+          "text": "Over time, the communal version can supplant the original events themselves, so that what people remember becomes more consequential than what actually happened."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 331,
+          "end": 522,
+          "text": "Because the passage of years makes verification harder, the weight given to consensus increases, and the community may preserve a version that no longer corresponds to any recoverable record."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 73,
+          "text": "When the basin disappeared, younger residents asked why anyone missed it."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 74,
+          "end": 205,
+          "text": "Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 206,
+          "end": 394,
+          "text": "The loss of the object did not erase the older inhabitants’ recollection, but it removed the physical anchor that made the memory accessible to those who had never seen the basin in place."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 395,
+          "end": 488,
+          "text": "Without that anchor, the past depended entirely on whether someone chose to retell the story."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 122,
+          "text": "The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 123,
+          "end": 195,
+          "text": "Without those stories, even a prominent landmark becomes ordinary stone."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 196,
+          "end": 455,
+          "text": "The basin’s meaning survived only as long as someone could explain what it had signified; once that explanation ceased to circulate, the object itself lost its claim on collective attention, and the community’s connection to that part of its history weakened."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-b",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-b",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage"
+        },
+        {
+          "slot": "q-a-6",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent"
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-f",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-f",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "family_specific"
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000038-20261228-131502+0330-question_feasibility-operation-started.json"
+}

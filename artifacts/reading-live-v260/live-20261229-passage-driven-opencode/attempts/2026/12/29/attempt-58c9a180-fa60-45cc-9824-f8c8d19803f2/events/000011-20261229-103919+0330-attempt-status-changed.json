@@ -1,0 +1,30 @@
+{
+  "sequence": 11,
+  "timestamp_utc": "2026-12-29T07:09:19.646418Z",
+  "timestamp_local": "2026-12-29T10:39:19.646418+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:39:19 +0330",
+  "filename": "20261229-103919+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "rejected",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": "rate_limit",
+    "chain_operations": 0,
+    "elapsed_ms": 5981,
+    "usage": {
+      "operations": 1,
+      "requests_attempted": 1,
+      "responses_received": 1,
+      "validation_failures": 0
+    },
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "reported_cost": "Not available"
+  },
+  "artifact": "events/000011-20261229-103919+0330-attempt-status-changed.json"
+}

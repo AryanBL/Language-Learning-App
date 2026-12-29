@@ -1,0 +1,1081 @@
+{
+  "format": 1,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-27T08:59:28.748413+00:00",
+  "blueprint": "B2",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.0.0",
+    "blueprint_hashes": {
+      "B2": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "C1": "f86ccbab5d7bd59b79c57c2beeacee05ee428ff47bf943e9d5d949754f55cc47"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "a0decf3fb913da571f6ddda7272e3343dcfa8e5c26542dde6c01bff824bd974e",
+      "versions/2.6.0/refine.md": "a300d39f1d9fa7363c5d585095029914a7e83aa98f9763902f4dbf15521cfe5d",
+      "blueprints/C1.yaml": "f86ccbab5d7bd59b79c57c2beeacee05ee428ff47bf943e9d5d949754f55cc47"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.0.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R03": "A2",
+                "R06": "A2",
+                "R01": "B1",
+                "R04": "B1",
+                "R08": "B2",
+                "R07": "C1",
+                "R09": "C2",
+                "R05": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "vocab:03",
+                "ref:06",
+                "choice:01",
+                "endings:04,08,05",
+                "choice:07,09"
+              ],
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+          "review": "7bc327461e70c924ac25635c0f9a4486263ea653414099a7ac0b52874cd2624b",
+          "refine": "6d778b27d3a613c685bcb29cea1c6217c6fa1b9d214f5992a9e4acc88be36f19"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.0.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_bands": {
+                "R02": "A1",
+                "R06": "A2",
+                "R01": "B1",
+                "R08": "B2",
+                "R05": "B2",
+                "R07": "C1",
+                "R04": "C1",
+                "R09": "C2",
+                "R03": "C2"
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "blocks": [
+                "short:02,02",
+                "ref:06",
+                "choice:01",
+                "endings:08,05",
+                "features:07,04",
+                "choice:09",
+                "vocab:03"
+              ],
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "e4a47a6ff8c1f4ede24b1b58d3a210ce4f34d306b2691756d9f4d8e6ba70948a",
+          "review": "18da85d1132f0a5411e1d83f7b6b24a339f228ae8f704b5be899f131ddb303c5",
+          "refine": "0671ce142794b4d48417ba50f1b5a8ae6c390e2e0ef4e620d87487e4a76d9d1f"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "allocations": [
+    [
+      {
+        "genre": "formal_correspondence",
+        "topic": "public services",
+        "families": [
+          "MULTIPLE_CHOICE",
+          "MULTIPLE_CHOICE",
+          "MULTIPLE_CHOICE",
+          "REFERENCE_IDENTIFICATION",
+          "MATCHING_SENTENCE_ENDINGS",
+          "MATCHING_SENTENCE_ENDINGS",
+          "MATCHING_SENTENCE_ENDINGS",
+          "SHORT_ANSWER",
+          "SHORT_ANSWER",
+          "VOCABULARY_IN_CONTEXT"
+        ],
+        "competencies": [
+          "R07",
+          "R09",
+          "R01",
+          "R06",
+          "R04",
+          "R08",
+          "R05",
+          "R02",
+          "R02",
+          "R03"
+        ]
+      }
+    ]
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English formal_correspondence about public services. The reading purpose is correspondence. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600–750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7–9. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Identify the author's position or communicative intent from textual evidence.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Derive a warranted implication from textual clues.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Locate or paraphrase information expressly stated in the passage.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false
+        },
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "openrouter",
+        "adapter": "openrouter",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-lightning:free",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 404,
+      "response": "{\"error\":{\"message\":\"No endpoints found that can handle the requested parameters. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection\",\"code\":404,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":1}],\"failed_routing_step\":\"Filter by Parameters\"}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 1114
+      }
+    },
+    {
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English formal_correspondence about public services. The reading purpose is correspondence. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots. Write 600–750 prose words excluding the title. Aim for 675 words. Follow the advisory development plan, adapting its objectives to your specific situation. The allowed paragraph count is 7–9. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text.\n- Make the content worth reading on its own: a specific situation, a clear line of thought and naturally connected paragraphs.\n- Provide accessible explicit statements as well as material that requires inference or synthesis, so the passage can support the allocated range of reading operations without becoming a list of facts.\n- Start one paragraph with a concrete noun phrase of up to four words as subject. Start its next sentence with It or They referring to that subject. Use that pronoun only once in the paragraph, counting both cases.\n- Include 2 separate extractable details in different sentences, such as a distinctive number, date or named object stated exactly once.\n- Put a claim and a specific example or qualification that changes its interpretation in two different paragraphs.\n- Place two concrete clues in separate sentences for an implied conclusion.\n- Use precise words whose meaning is recoverable from the surrounding text.\n- Signal shifts, contrasts or qualifications in the argument.\n- Develop the writer's viewpoint and distinguish it from quoted views.\n- Give each paragraph a distinct main idea, developed with identifiable details.\n- Where a simple count fits the topic, state it alongside the countable noun. Use another distinctive literal detail where a quantity would feel forced.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.0.0\",\"draft_version\":\"2.0.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"passage_plan\":{\"target_words\":675,\"reading_opportunities\":[\"Identify the author's position or communicative intent from textual evidence.\",\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"Identify the main message or summarize the text as a whole.\",\"Resolve a referring expression or interpret a cohesive link.\",\"Derive a warranted implication from textual clues.\",\"Explain the relationship between a claim, reason, and evidence using the text.\",\"Identify the function, order, or relationship of parts of the discourse.\",\"Locate or paraphrase information expressly stated in the passage.\",\"Use surrounding language to determine the intended sense of a word or phrase.\"],\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}]},\"segment\":\"passage\"}"
+          }
+        ],
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false
+        },
+        "reasoning": {
+          "effort": "none"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "openrouter",
+        "adapter": "openrouter",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-lightning:free",
+        "model_alias_for": null,
+        "output_mode": "prompt_json",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "\n         \n\n         \n\n         \n\n         \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1798361972-IsVXSqtQMiv8iElBO9Zo\",\"object\":\"chat.completion\",\"created\":1798361972,\"model\":\"nvidia/nemotron-3.5-lightning:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"passages\\\": {\\n    \\\"passage-a\\\": {\\n      \\\"slot\\\": \\\"passage-a\\\",\\n      \\\"title\\\": \\\"A Winter Inquiry into City Transit Reliability\\\",\\n      \\\"paragraphs\\\": [\\n        {\\n          \\\"ref\\\": \\\"a\\\",\\n          \\\"text\\\": \\\"Yesterday morning, commuters gathered at the downtown bus stop. A cold wind rattled the shelter's thin plastic panels. Maya checked the electronic display; it read \\\\\\\"4 minutes\\\\\\\". She had planned to attend a city council meeting about public transport reforms.\\\",\\n          \\\"text\\\": \\\"Yesterday morning, commuters gathered at the downtown bus stop. A cold wind rattled the shelter's thin plastic panels. Maya checked the electronic display; it read \\\\\\\"4 minutes\\\\\\\". She had planned to attend a city council meeting about public transport reforms.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"b\\\",\\n          \\\"text\\\": \\\"The city's bus fleet operates on a fixed schedule designed for peak hours. Route 12, which serves the university district, runs every fifteen minutes from seven a.m. to seven p.m. Outside those times, services drop to once per hour. Maya noted that the timetable does not account for seasonal ridership dips in January.\\\",\\n          \\\"text\\\": \\\"The city's bus fleet operates on a fixed schedule designed for peak hours. Route 12, which serves the university district, runs every fifteen minutes from seven a.m. to seven p.m. Outside those times, services drop to once per hour. Maya noted that the timetable does not account for seasonal ridership dips in January.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"c\\\",\\n          \\\"text\\\": \\\"At the council chambers, the director of transport presented data showing a five percent increase in on‑time performance over the past year. She attributed the improvement to new GPS tracking on buses. However, she acknowledged that delays still occur during heavy snowfall. The data illustrated a trend, but it did not explain the lived experience of regular riders.\\\",\\n          \\\"text\\\": \\\"At the council chambers, the director of transport presented data showing a five percent increase in on‑time performance over the past year. She attributed the improvement to new GPS tracking on buses. However, she acknowledged that delays still occur during heavy snowfall. The data illustrated a trend, but it did not explain the lived experience of regular riders.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"d\\\",\\n          \\\"text\\\": \\\"Maya stood up to ask a question. She explained that her usual route, the 7:15 a.m. bus, had been cancelled twice in the past two weeks due to mechanical faults. She asked whether the maintenance budget had been adjusted to cover winter wear and tear. Her example put a human face on the statistics the director had just cited.\\\",\\n          \\\"text\\\": \\\"Maya stood up to ask a question. She explained that her usual route, the 7:15 a.m. bus, had been cancelled twice in the past two weeks due to mechanical faults. She asked whether the maintenance budget had been adjusted to cover winter wear and tear. Her example put a human face on the statistics the director had just cited.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"e\\\",\\n          \\\"text\\\": \\\"The council member responded by citing a recent budget review. He stated that funds had been reallocated from road repair to passenger safety upgrades. He added that winter-specific vehicle checks were now mandatory, but that implementation lagged behind the policy announcement. The exchange revealed a gap between policy intent and operational reality.\\\",\\n          \\\"text\\\": \\\"The council member responded by citing a recent budget review. He stated that funds had been reallocated from road repair to passenger safety upgrades. He added that winter-specific vehicle checks were now mandatory, but that implementation lagged behind the policy announcement. The exchange revealed a gap between policy intent and operational reality.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"f\\\",\\n          \\\"text\\\": \\\"Later, Maya spoke with a bus driver who described the pressure of adhering to tight schedules when visibility is low. He said that sometimes he has to choose between keeping to the timetable and reporting a minor fault. He admitted that drivers often remain silent about small issues to avoid delaying passengers. This insight suggested that the system's reliability depends as much on driver discretion as on mechanical condition.\\\",\\n          \\\"text\\\": \\\"Later, Maya spoke with a bus driver who described the pressure of adhering to tight schedules when visibility is low. He said that sometimes he has to choose between keeping to the timetable and reporting a minor fault. He admitted that drivers often remain silent about small issues to avoid delaying passengers. This insight suggested that the system's reliability depends as much on driver discretion as on mechanical condition.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"g\\\",\\n          \\\"text\\\": \\\"Maya left the meeting with a handout summarizing the council's upcoming public forum. The forum will focus on rider feedback and proposed service adjustments for the next quarter. She felt that her brief account of repeated cancellations might contribute to a more nuanced discussion about winter preparedness. The handout reinforced the idea that citizen input can shape policy direction.\\\",\\n          \\\"text\\\": \\\"Maya left the meeting with a handout summarizing the council's upcoming public forum. The forum will focus on rider feedback and proposed service adjustments for the next quarter. She felt that her brief account of repeated cancellations might contribute to a more nuanced discussion about winter preparedness. The handout reinforced the idea that citizen input can shape policy direction.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"h\\\",\\n          \\\"text\\\": \\\"In the weeks that followed, Maya noticed that the 7:15 a.m. bus now arrived three minutes late on most days, but no longer cancelled entirely. She speculated that the new mandatory checks had reduced catastrophic failures, even if punctuality remained imperfect. She also observed that the driver she had spoken with seemed more willing to report minor faults, suggesting a cultural shift within the depot.\\\",\\n          \\\"text\\\": \\\"In the weeks that followed, Maya noticed that the 7:15 a.m. bus now arrived three minutes late on most days, but no longer cancelled entirely. She speculated that the new mandatory checks had reduced catastrophic failures, even if punctuality remained imperfect. She also observed that the driver she had spoken with seemed more willing to report minor faults, suggesting a cultural shift within the depot.\\\"\\n        },\\n        {\\n          \\\"ref\\\": \\\"i\\\",\\n          \\\"text\\\": \\\"Maya drafted a short letter to the council, outlining the three main points she had gathered: the need for better winter maintenance funding, the value of driver feedback mechanisms, and the benefit of periodic public forums. She concluded that while progress had been made, the system still fell short of the reliability commuters expect during extreme weather. Her correspondence aimed to bridge the gap between official statistics and the daily reality of city travel.\\\",\\n          \\\"text\\\": \\\"Maya drafted a short letter to the council, outlining the three main points she had gathered: the need for better winter maintenance funding, the value of driver feedback mechanisms, and the benefit of periodic public forums. She concluded that while progress had been made, the system still fell short of the reliability commuters expect during extreme weather. Her correspondence aimed to bridge the gap between official statistics and the daily reality of city travel.\\\"\\n        }\\n      ]\\n    }\\n  }\\n}\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":1231,\"completion_tokens\":1510,\"total_tokens\":2741,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 3526
+      }
+    }
+  ],
+  "candidate_ids": [
+    "6fdf778f-55c5-42b9-9551-975b015442b8"
+  ],
+  "case_settings": {
+    "READING_GENERATION_PROVIDER": "openrouter",
+    "READING_GENERATION_MODEL": "nvidia/nemotron-3.5-lightning:free",
+    "READING_GENERATION_CREDENTIAL_ALIAS": "reading_generation",
+    "READING_GENERATION_OUTPUT_MODE": "json_object",
+    "READING_GENERATION_THINKING": "false",
+    "READING_REVIEW_PROVIDER": "openrouter",
+    "READING_REVIEW_MODEL": "nvidia/nemotron-3.5-lightning:free",
+    "READING_REVIEW_CREDENTIAL_ALIAS": "reading_review",
+    "READING_REVIEW_OUTPUT_MODE": "json_object",
+    "READING_REVIEW_THINKING": "false",
+    "READING_REFINEMENT_PROVIDER": "openrouter",
+    "READING_REFINEMENT_MODEL": "nvidia/nemotron-3.5-lightning:free",
+    "READING_REFINEMENT_CREDENTIAL_ALIAS": "reading_generation",
+    "READING_REFINEMENT_OUTPUT_MODE": "json_object",
+    "READING_REFINEMENT_THINKING": "false",
+    "READING_PASSAGE_MODEL": "",
+    "READING_PASSAGE_REPAIR_MODEL": "",
+    "READING_QUESTIONS_MODEL": ""
+  },
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "input_tokens": {
+          "sum": 1231,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 2741,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 1510,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 2741,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 1231,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1510,
+          "observations": 1
+        }
+      }
+    },
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "budget",
+        "path": [],
+        "stage": "provider_transport",
+        "entity": null,
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null
+      }
+    ],
+    "first_failing_stage": "json_decoding",
+    "recovery": null
+  },
+  "candidates": [
+    {
+      "id": "6fdf778f-55c5-42b9-9551-975b015442b8",
+      "language": "en",
+      "blueprint_id": "B2",
+      "blueprint_version": "2.0.0",
+      "target_band": "B2",
+      "skill_version": "2.6.0",
+      "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "status": "rejected",
+      "candidate": null,
+      "public_module": null,
+      "frozen_keys": null,
+      "blind_review": null,
+      "duplicate_checks": null,
+      "module_hash": null,
+      "passage_hashes": null,
+      "semantic_clusters": null,
+      "provenance": {
+        "calls": [
+          {
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1231,
+              "total_tokens": 2741,
+              "cost_currency": "USD",
+              "output_tokens": 1510,
+              "prompt_tokens": 1231,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1510,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2741,
+              "uncached_input_tokens": 1231,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1510
+            },
+            "scoped": false,
+            "adapter": "openrouter",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "invalid_json",
+                "path": [],
+                "stage": "json_decoding",
+                "entity": null,
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "invalid_json",
+            "segment": "passage",
+            "sources": [],
+            "category": "contract",
+            "provider": "openrouter",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4043,
+            "latency_ms": 25500,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "prompt_json",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "nvidia/nemotron-3.5-lightning:free",
+            "failure_code": "invalid_json",
+            "packet_chars": 4043,
+            "failure_stage": "json_decoding",
+            "finish_reason": "stop",
+            "http_attempts": 2,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "nvidia/nemotron-3.5-lightning:free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Nvidia",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {},
+                "method": "POST",
+                "adapter": "openrouter",
+                "attempt": 1,
+                "outcome": "routing_parameters_unsupported",
+                "segment": "passage",
+                "provider": "openrouter",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 404,
+                "output_mode": "json_object",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-lightning:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 1114,
+                "compatibility_issue": "routing_parameters",
+                "compatibility_retry": false,
+                "time_to_complete_ms": 1333,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              },
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1231,
+                  "total_tokens": 2741,
+                  "cost_currency": "USD",
+                  "output_tokens": 1510,
+                  "prompt_tokens": 1231,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1510,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2741,
+                  "uncached_input_tokens": 1231,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1510
+                },
+                "method": "POST",
+                "adapter": "openrouter",
+                "attempt": 2,
+                "outcome": "invalid_json",
+                "segment": "passage",
+                "provider": "openrouter",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "prompt_json",
+                "temperature": null,
+                "actual_model": "nvidia/nemotron-3.5-lightning:free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "nvidia/nemotron-3.5-lightning:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Nvidia",
+                "request_latency_ms": 3526,
+                "compatibility_retry": true,
+                "time_to_complete_ms": 24158,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 3526,
+            "schema_error_paths": [],
+            "validation_failure": "invalid_json",
+            "time_to_complete_ms": 24158,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "openrouter",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "budget",
+                "path": [],
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "budget",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "openrouter",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4043,
+            "latency_ms": 66,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "failure_code": "budget",
+            "packet_chars": 4043,
+            "failure_stage": "provider_transport",
+            "http_attempts": 0,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "nvidia/nemotron-3.5-lightning:free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": false,
+            "competency_version": "1.0.0",
+            "inference_attempts": [],
+            "schema_error_paths": [],
+            "time_to_complete_ms": 64,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "provider_transport": "failed"
+        },
+        "defects": [
+          {
+            "code": "budget",
+            "path": [],
+            "stage": "provider_transport",
+            "entity": null,
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261227T122929+0330-3e445ca690894e9c90297972af13f45e",
+        "call_counts": {
+          "passage": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 2,
+          "input_tokens": {
+            "sum": 1231,
+            "observations": 1
+          },
+          "total_tokens": {
+            "sum": 2741,
+            "observations": 1
+          },
+          "output_tokens": {
+            "sum": 1510,
+            "observations": 1
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "requests_attempted": 2,
+          "responses_received": 2,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 1
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 2741,
+            "observations": 1
+          },
+          "uncached_input_tokens": {
+            "sum": 1231,
+            "observations": 1
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 1
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 1510,
+            "observations": 1
+          }
+        },
+        "last_rejection": "budget",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "invalid_json",
+            "model": null,
+            "stage": "json_decoding",
+            "entity": null,
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1231,
+              "total_tokens": 2741,
+              "cost_currency": "USD",
+              "output_tokens": 1510,
+              "prompt_tokens": 1231,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1510,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2741,
+              "uncached_input_tokens": 1231,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1510
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 25500
+          },
+          {
+            "code": "budget",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 2,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 66
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "formal_correspondence",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "budget",
+                "path": [],
+                "scope": "passage",
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "budget"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2
+        },
+        "content_operations": 2,
+        "request_budget_used": 2,
+        "stage_configuration": {
+          "refine": {
+            "digest": "9a0799ca638f38ad8f79ab5aaa54d89e1053b7b57efc4756bb879f8e7bc5e682"
+          },
+          "review": {
+            "digest": "a204734bb25e6bbaa8a696e932a00403ce2e5de6d18daea3231b67608175a99a"
+          },
+          "passage": {
+            "digest": "1d5cf119fd995cc329dbd866a5d877140dbe2d887c30e65124e562852ad71e73"
+          },
+          "questions": {
+            "digest": "fa43abdf6d14bbf2eee6a238ebb66b2945f41d2bc209e08b337f7ea25a6932cf"
+          },
+          "length_repair": {
+            "digest": "1d5cf119fd995cc329dbd866a5d877140dbe2d887c30e65124e562852ad71e73"
+          },
+          "scoped_review": {
+            "digest": "d5ddaccf881b62808e0f3866a5071c78e622195bb7164d1f67afe2a8c8d332ee"
+          }
+        },
+        "trace_time_to_complete_ms": 25836
+      },
+      "generated_at": "2026-12-27 08:59:29.538598+00:00",
+      "accepted_at": null,
+      "invalidated_at": null
+    }
+  ]
+}

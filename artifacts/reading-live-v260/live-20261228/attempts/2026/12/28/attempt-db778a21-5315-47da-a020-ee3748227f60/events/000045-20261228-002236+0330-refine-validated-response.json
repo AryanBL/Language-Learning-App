@@ -1,0 +1,402 @@
+{
+  "sequence": 45,
+  "timestamp_utc": "2026-12-27T20:52:36.173740Z",
+  "timestamp_local": "2026-12-28T00:22:36.173740+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:22:36 +0330",
+  "filename": "20261228-002236+0330",
+  "stage": "refine",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "Who Should Decide What Our Local Services Do?",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Public services shape daily life in quiet but constant ways. The town council runs two libraries and three bus routes. It also sets the hours for the community pool and the recycling depot. I argue that elected officials should keep the final say over how these services change, even when outside consultants offer advice. Expert reports can be useful, yet they rarely capture the habits and needs of actual users. Decisions made far from the street often miss small but telling details."
+          },
+          {
+            "ref": "b",
+            "text": "The council recently faced a choice about the Saturday morning market. Traders asked for extra stalls and later opening times. Residents complained about noise and blocked parking spaces. Consultants hired by the council produced a report recommending a smaller market on Tuesday evenings instead. The report cited traffic counts and rental income, but it ignored the social role the market plays for older neighbours. Elected members must weigh commercial data against community experience."
+          },
+          {
+            "ref": "c",
+            "text": "One reason to keep decisions local is that councillors meet users face to face. They hear complaints at the bus stop and suggestions outside the library. A report can describe average waiting times, but it cannot show how an elderly passenger struggles to board a high-floor bus. This direct contact lets officials notice problems that data smooths over. Still, direct contact is not the same as technical expertise, and enthusiasm can override careful analysis."
+          },
+          {
+            "ref": "d",
+            "text": "Last winter the council closed the afternoon swimming class at the pool after a consultant found low attendance. Regular swimmers pointed out that the class attracted shift workers and parents who could not come at other times. The consultation lasted only one week, so many affected people never learned about it. When the class reopened in spring, attendance rose by one third within two months. The reversal shows that narrow figures can mislead when context is absent."
+          },
+          {
+            "ref": "e",
+            "text": "Critics of local control say elected officials often follow short-term political pressure rather than long-term planning. They note that councillors may protect visible projects while neglecting invisible maintenance. Professional managers, they argue, can compare costs across towns and avoid favouritism. A central agency might also apply the same safety standard to every pool, rather than letting one neighbourhood skip repairs because the council prefers new paint. These concerns deserve serious attention, though they do not prove that experts should replace elected decision-makers."
+          },
+          {
+            "ref": "f",
+            "text": "Yet expertise has its own limits, and consultants sometimes propose solutions that fit a spreadsheet but not a street. A planner may recommend closing a little-used library branch to save money, overlooking that the branch serves people who cannot travel across town. The same planner might also suggest raising fees to cover a deficit, without considering that higher prices exclude the very residents who need the service most. Efficiency and fairness do not always point in the same direction."
+          },
+          {
+            "ref": "g",
+            "text": "The tension between expert advice and local knowledge cannot be resolved by simply choosing one side. Technical evidence should inform choices, while residents should judge whether the result fits their lives. Councillors who ignore data risk waste; councillors who ignore residents risk legitimacy. For example, dropping a bus route because ridership figures look weak may save money, yet it could cut off the only transport for people without cars. The best outcomes usually combine both, with elected members asking hard questions before they accept any recommendation."
+          },
+          {
+            "ref": "h",
+            "text": "Public services work best when decisions stay close to the people who use them, provided that officials remain willing to learn from evidence and admit mistakes. The council should keep authority over service changes, but it must also extend consultation periods and publish clearer data. Only then can local knowledge and expert analysis serve the same goal."
+          }
+        ],
+        "groups": [
+          {
+            "ref": "g-c",
+            "instructions": "Match each sentence stem with the ending that best completes it according to the passage. Each ending may be used only once.",
+            "headers": "[redacted]",
+            "reuse": false,
+            "options": [
+              {
+                "ref": "e",
+                "text": "attendance rose by one third within two months after the class reopened"
+              },
+              {
+                "ref": "f",
+                "text": "the class actually served shift workers and parents who could not come at other times"
+              },
+              {
+                "ref": "g",
+                "text": "the market example contrasts commercial data with community experience"
+              },
+              {
+                "ref": "h",
+                "text": "consultants should have complete authority over all local service decisions"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "slot": "q-a-1",
+        "prompt": "How many bus routes does the town council run?",
+        "justification": "A1 extraction of an explicit number from paragraph a.",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "three bus routes"
+        ],
+        "normalization": {
+          "ignore_case": false,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "three bus routes"
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-2",
+        "prompt": "Which facility's hours does the council set?",
+        "justification": "A1 extraction of a specific facility named in paragraph a.",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "community pool"
+        ],
+        "normalization": {
+          "ignore_case": false,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "community pool"
+            }
+          ],
+          "sentence_ids": [
+            "a3"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-3",
+        "prompt": "What is the writer's overall position on who should decide changes to local services?",
+        "justification": "C1 stance inference: the writer favours elected officials keeping final say while treating expert evidence as informative rather than decisive.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Outside consultants should make the final decisions because they are impartial."
+          },
+          {
+            "ref": "b",
+            "text": "Elected officials should keep final say, informed by but not subordinate to expert advice."
+          },
+          {
+            "ref": "c",
+            "text": "Technical experts alone should decide because local knowledge is unreliable."
+          },
+          {
+            "ref": "d",
+            "text": "Decisions should alternate between experts and residents depending on the issue."
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "I argue that elected officials should keep the final say over how these services change, even when outside consultants offer advice."
+            },
+            {
+              "paragraph": "g",
+              "text": "Technical evidence should inform choices, while residents should judge whether the result fits their lives."
+            }
+          ],
+          "sentence_ids": [
+            "a4",
+            "g2"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-4",
+        "prompt": "What does the passage use the market and swimming-class examples to show together?",
+        "justification": "C2 integration across paragraphs b and d: both cases show that narrow data or limited consultation can mislead when local context is ignored.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Consultants always recommend changes that harm local businesses."
+          },
+          {
+            "ref": "b",
+            "text": "Commercial data and attendance figures can mislead when social context and affected users are absent."
+          },
+          {
+            "ref": "c",
+            "text": "Saturday markets should always replace evening markets to protect older neighbours."
+          },
+          {
+            "ref": "d",
+            "text": "Swimming classes attract more people than markets and should receive priority funding."
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The report cited traffic counts and rental income, but it ignored the social role the market plays for older neighbours."
+            },
+            {
+              "paragraph": "d",
+              "text": "The reversal shows that narrow figures can mislead when context is absent."
+            }
+          ],
+          "sentence_ids": [
+            "b5",
+            "d5"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-5",
+        "prompt": "When the class reopened in spring, ___",
+        "justification": "B1 matching sentence ending for R04: infer a warranted consequence from the text.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-c",
+        "answer": "e",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "When the class reopened in spring, attendance rose by one third within two months."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-6",
+        "prompt": "Regular swimmers said that the afternoon class served people who ___",
+        "justification": "B2 matching sentence ending for R08: relate the claim about low attendance to its qualifying context and reversal.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-c",
+        "answer": "f",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "Last winter the council closed the afternoon swimming class at the pool after a consultant found low attendance."
+            },
+            {
+              "paragraph": "d",
+              "text": "Regular swimmers pointed out that the class attracted shift workers and parents who could not come at other times."
+            }
+          ],
+          "sentence_ids": [
+            "d1",
+            "d2"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-7",
+        "prompt": "The market example is used to show that elected members must ___",
+        "justification": "C2 matching sentence ending for R05: identify the discourse function of the market example as contrast between commercial data and community experience.",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-c",
+        "answer": "g",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "Elected members must weigh commercial data against community experience."
+            }
+          ],
+          "sentence_ids": [
+            "b6"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-8",
+        "prompt": "What is the main message of the passage as a whole?",
+        "justification": "B1 main-idea identification spanning the argument and conclusion.",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Consultants should be banned from advising local councils on any service changes."
+          },
+          {
+            "ref": "b",
+            "text": "Elected officials should keep authority over services while using evidence and extending consultation."
+          },
+          {
+            "ref": "c",
+            "text": "Professional managers are better than elected councillors at comparing costs across towns."
+          },
+          {
+            "ref": "d",
+            "text": "Public services should always charge higher fees to cover deficits and improve efficiency."
+          }
+        ],
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "The council should keep authority over service changes, but it must also extend consultation periods and publish clearer data."
+            }
+          ],
+          "sentence_ids": [
+            "h2"
+          ]
+        }
+      },
+      {
+        "slot": "q-a-9",
+        "prompt": "What does the pronoun refer to in paragraph c?",
+        "justification": "A2 reference identification: the unique third-person pronoun They in paragraph c refers back to councillors, introduced two sentences earlier.",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "councillors"
+          },
+          {
+            "ref": "b",
+            "text": "users"
+          },
+          {
+            "ref": "c",
+            "text": "complaints"
+          },
+          {
+            "ref": "d",
+            "text": "suggestions"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "c",
+          "text": "They"
+        },
+        "referent": {
+          "paragraph": "c",
+          "text": "councillors"
+        },
+        "additional_anchors": [
+          {
+            "paragraph": "c",
+            "text": "councillors meet users face to face."
+          },
+          {
+            "paragraph": "c",
+            "text": "They hear complaints at the bus stop and suggestions outside the library."
+          }
+        ]
+      },
+      {
+        "slot": "q-a-10",
+        "prompt": "What does \"low\" mean in \"low attendance\" in paragraph d?",
+        "justification": "A2 vocabulary in context: low describes a small number of attendees, not a physical position or emotional state.",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "options": [
+          {
+            "ref": "a",
+            "text": "small in number or amount"
+          },
+          {
+            "ref": "b",
+            "text": "near the ground"
+          },
+          {
+            "ref": "c",
+            "text": "quiet in volume"
+          },
+          {
+            "ref": "d",
+            "text": "sad in feeling"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "a consultant found low attendance."
+            }
+          ],
+          "sentence_ids": [
+            "d1"
+          ]
+        }
+      }
+    ],
+    "rationale": "The passage is B2-level opinion prose on public services, opening with concrete facts and building to nuanced qualification. q-a-1 and q-a-2 are A1 short answers drawn from paragraphs a and b respectively. q-a-3 (C1) tests author stance; q-a-4 (C2) integrates paragraphs b and d. q-a-5 to q-a-7 use matching bank g-c with distinct endings covering R04, R08 and R05. q-a-8 (B1) identifies the main message. q-a-9 (A2) identifies the unique pronoun They in paragraph c and its antecedent councillors. q-a-10 (A2) tests contextual vocabulary."
+  },
+  "artifact": "events/000045-20261228-002236+0330-refine-validated-response.json"
+}

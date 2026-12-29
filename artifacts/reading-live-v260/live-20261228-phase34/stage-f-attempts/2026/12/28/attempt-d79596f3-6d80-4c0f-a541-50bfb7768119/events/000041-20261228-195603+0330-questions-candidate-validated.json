@@ -1,0 +1,581 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-12-28T16:26:03.449724Z",
+  "timestamp_local": "2026-12-28T19:56:03.449724+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:03 +0330",
+  "filename": "20261228-195603+0330",
+  "stage": "questions",
+  "event": "candidate-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "questions": [
+      {
+        "difficulty": "A1",
+        "id": "unit-d3746149bf237d9f56026d4d5bc36d2a",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R02",
+        "prompt": "What site-37715495 detail appears at number 1?",
+        "family": "SHORT_ANSWER",
+        "response": {
+          "max_words": 4
+        }
+      },
+      {
+        "difficulty": "A1",
+        "id": "unit-c90025f7207b6bcd517bbc620ff65927",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R02",
+        "prompt": "What site-37715495 detail appears at number 2?",
+        "family": "SHORT_ANSWER",
+        "response": {
+          "max_words": 4
+        }
+      },
+      {
+        "difficulty": "A2",
+        "id": "unit-c8bbd81eecd1049b48e85a7621071376",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R06",
+        "prompt": "In paragraph B, what does “They” refer to?",
+        "family": "REFERENCE_IDENTIFICATION",
+        "response": {
+          "options": [
+            {
+              "id": "option-263f3dac6b6e5567630e1a384483c4f0",
+              "text": "The ropes"
+            },
+            {
+              "id": "option-a35466248d90f8a0bd40923607b62c35",
+              "text": "the oars"
+            },
+            {
+              "id": "option-a8515e79ddea1e6630e056404a4532ec",
+              "text": "the sails"
+            },
+            {
+              "id": "option-b06e8af8e0077bef3563e9c488b78853",
+              "text": "The anchors"
+            }
+          ],
+          "expression": {
+            "id": "expression-d2e1cbdbe7fa22675511096a454f02e7",
+            "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+            "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+            "start": 43,
+            "end": 47,
+            "text": "They"
+          }
+        }
+      },
+      {
+        "difficulty": "B1",
+        "id": "unit-e81c7f25c625aa424440668507d4b35a",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R01",
+        "prompt": "What site-37715495 detail appears at number 4?",
+        "family": "MULTIPLE_CHOICE",
+        "response": {
+          "options": [
+            {
+              "id": "option-11fff45369900c05f8c708195a33d8c4",
+              "text": "Option d"
+            },
+            {
+              "id": "option-920c55116278893b36069f7590a8eda4",
+              "text": "Option a"
+            },
+            {
+              "id": "option-ce3f7516f4bbe200da8bb06a113e8039",
+              "text": "Option b"
+            },
+            {
+              "id": "option-fef7933b0eaf7fa5fe731dc311d5585e",
+              "text": "Option c"
+            }
+          ]
+        }
+      },
+      {
+        "difficulty": "B2",
+        "task_id": "group-963f4a898af472a31d0373ba71d9fd1a",
+        "id": "unit-8be27d230ce931e7fe0520c8ab9c82be",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R08",
+        "prompt": "What site-37715495 detail appears at number 5?",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "response": {
+          "group_id": "group-963f4a898af472a31d0373ba71d9fd1a"
+        }
+      },
+      {
+        "difficulty": "B2",
+        "task_id": "group-963f4a898af472a31d0373ba71d9fd1a",
+        "id": "unit-1c898abd93defd784dc1d2911b977a80",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R05",
+        "prompt": "What site-37715495 detail appears at number 6?",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "response": {
+          "group_id": "group-963f4a898af472a31d0373ba71d9fd1a"
+        }
+      },
+      {
+        "difficulty": "C1",
+        "task_id": "group-da319fb5e5aa12ee492bd0e3ad4fc05b",
+        "id": "unit-c00fd2133f07e3934b344a9f771a1949",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R07",
+        "prompt": "What site-37715495 detail appears at number 7?",
+        "family": "MATCHING_FEATURES",
+        "response": {
+          "group_id": "group-da319fb5e5aa12ee492bd0e3ad4fc05b"
+        }
+      },
+      {
+        "difficulty": "C1",
+        "task_id": "group-da319fb5e5aa12ee492bd0e3ad4fc05b",
+        "id": "unit-b91935edec5e5a2c265f933878625a20",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R04",
+        "prompt": "What site-37715495 detail appears at number 8?",
+        "family": "MATCHING_FEATURES",
+        "response": {
+          "group_id": "group-da319fb5e5aa12ee492bd0e3ad4fc05b"
+        }
+      },
+      {
+        "difficulty": "C2",
+        "id": "unit-20b2b36cd3a6dd4c712f71d4ba806728",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R09",
+        "prompt": "What site-37715495 detail appears at number 9? Apply reading criterion 1.",
+        "family": "MULTIPLE_CHOICE",
+        "response": {
+          "options": [
+            {
+              "id": "option-3a2e5b2b8e0f06271d5c170e8def0505",
+              "text": "Option a"
+            },
+            {
+              "id": "option-5b6a9053eda87442e2156c6ef6242c73",
+              "text": "Option c"
+            },
+            {
+              "id": "option-83fdcdc6aeeef2a49e5320babe886085",
+              "text": "Option b"
+            },
+            {
+              "id": "option-efccb9c6d624e64b24ed7eac646966f9",
+              "text": "Option d"
+            }
+          ]
+        }
+      },
+      {
+        "difficulty": "C2",
+        "id": "unit-20926c52d6d5edd9c9bbc9b671dc2934",
+        "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "target_band": "C1",
+        "competency": "R03",
+        "prompt": "What site-37715495 detail appears at number 10?",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "response": {
+          "options": [
+            {
+              "id": "option-40b58f86c07b5708c16c4111743182c2",
+              "text": "Option b"
+            },
+            {
+              "id": "option-9cd4bfa4c29bce6767c17d54d49b7fa0",
+              "text": "Option c"
+            },
+            {
+              "id": "option-b2d9c3b1cc51e36f131153cce44e8725",
+              "text": "Option a"
+            },
+            {
+              "id": "option-b9518400261b965a2906f8830a71c8e6",
+              "text": "Option d"
+            }
+          ]
+        }
+      }
+    ],
+    "author_answers": [
+      {
+        "unit_id": "unit-d3746149bf237d9f56026d4d5bc36d2a",
+        "answer": [
+          "site-37715495-00"
+        ],
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-dbd79873b21049cd1a8acd5195ebc8b7",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ecaa79bf823d207aaf99af9b4d197fd8",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-00"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "unit_id": "unit-c90025f7207b6bcd517bbc620ff65927",
+        "answer": [
+          "site-37715495-01"
+        ],
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-230de789db3e43292abbf981aa63ce92",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ecaa79bf823d207aaf99af9b4d197fd8",
+              "start": 43,
+              "end": 59,
+              "text": "site-37715495-01"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        }
+      },
+      {
+        "unit_id": "unit-c8bbd81eecd1049b48e85a7621071376",
+        "answer": "option-b06e8af8e0077bef3563e9c488b78853",
+        "justification": "The pronoun resumes the preceding subject.",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "expression-d2e1cbdbe7fa22675511096a454f02e7",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 43,
+              "end": 47,
+              "text": "They"
+            },
+            {
+              "id": "option-b06e8af8e0077bef3563e9c488b78853",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 0,
+              "end": 11,
+              "text": "The anchors"
+            },
+            {
+              "id": "span-b46968193576b5d1eb80b40bb0930c52",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 0,
+              "end": 42,
+              "text": "The anchors hold markers site-37715495-02."
+            },
+            {
+              "id": "span-d54f27e8a4fa8914cfed117c4bfa730e",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 43,
+              "end": 57,
+              "text": "They are sunk."
+            },
+            {
+              "id": "span-bf65451936b59f6e4679ebe4ae74d656",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 58,
+              "end": 114,
+              "text": "The ropes and the sails are dry, and the oars are ready."
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-e81c7f25c625aa424440668507d4b35a",
+        "answer": "option-920c55116278893b36069f7590a8eda4",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-dc9bf256d35c6845c146b1384d119c35",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-0dbb3e20e2e6091d0618ac6866c58094",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-03"
+            },
+            {
+              "id": "span-05c20d5e1e0284c7168ec9290d72011b",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-85acb7e7e9acf4a0248edec514c62098",
+              "start": 0,
+              "end": 41,
+              "text": "The anchors hold markers site-37715495-05"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-8be27d230ce931e7fe0520c8ab9c82be",
+        "answer": "option-e4c9157f485957442ecb0adfb086266d",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-900ab8718b96fdaf14467f1578171782",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-6f602e3f6241d8beb46b820c5ac012d6",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-04"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-1c898abd93defd784dc1d2911b977a80",
+        "answer": "option-0f6e3edad320f0de74644f441adaff18",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-1c21eadf071ed682d7f989543bcdf38b",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-85acb7e7e9acf4a0248edec514c62098",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-05"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-c00fd2133f07e3934b344a9f771a1949",
+        "answer": "option-5101fc307bdf7e93ec2163e19163b3a2",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-a2a1565e05b58ac16c680adbfbaa2226",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-dd3b0fc56e87a38ae88c5a85293bd635",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-06"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-b91935edec5e5a2c265f933878625a20",
+        "answer": "option-84d1fa8a1efc67f56b04541a516bd8eb",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2c34f10d08c1c265f3bbbd2e6249afea",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-93e19177f03a53f10a0c01c50cc0c1f4",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-07"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-20b2b36cd3a6dd4c712f71d4ba806728",
+        "answer": "option-3a2e5b2b8e0f06271d5c170e8def0505",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-2203e4e71a8aa9b981a457be847ff831",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-4bb0957f33f66bad25564438c17a24a0",
+              "start": 25,
+              "end": 41,
+              "text": "site-37715495-08"
+            },
+            {
+              "id": "span-ed85ea1e5342f57dbc3000a640410423",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ccc78cd037dcc469b895894739b2eaec",
+              "start": 0,
+              "end": 41,
+              "text": "The anchors hold markers site-37715495-02"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      },
+      {
+        "unit_id": "unit-20926c52d6d5edd9c9bbc9b671dc2934",
+        "answer": "option-b2d9c3b1cc51e36f131153cce44e8725",
+        "justification": "Fixture",
+        "evidence": {
+          "anchors": [
+            {
+              "id": "span-9df06a54fb086b24d0fcb364c6615b08",
+              "passage_id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+              "paragraph_id": "para-ecaa79bf823d207aaf99af9b4d197fd8",
+              "start": 61,
+              "end": 77,
+              "text": "site-37715495-09"
+            }
+          ],
+          "searched_paragraph_ids": [],
+          "support_absent": null,
+          "contradiction_absent": null
+        },
+        "normalization": null
+      }
+    ],
+    "passages": [
+      {
+        "id": "passage-ee5a81dea28ae3a257e7b8e69714c13b",
+        "ordinal": 1,
+        "target_band": "C1",
+        "genre": "analytical_essay",
+        "topic": "public communication",
+        "reading_purpose": "information_and_argument",
+        "title": "site-37715495",
+        "word_count": 675,
+        "paragraphs": [
+          {
+            "id": "para-ecaa79bf823d207aaf99af9b4d197fd8",
+            "text": "The anchors hold markers site-37715495-00, site-37715495-01, site-37715495-09. 742356: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 3908949: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 5390372: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 466812: The sandbank shifts south after storms, closing a channel that once reached the estuary. 7507401 3732158 4439975 3541017 9318729 7319463"
+          },
+          {
+            "id": "para-ccc78cd037dcc469b895894739b2eaec",
+            "text": "The anchors hold markers site-37715495-02. They are sunk. The ropes and the sails are dry, and the oars are ready. 7974587: The sandbank shifts south after storms, closing a channel that once reached the estuary. 5715188: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9243817: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 924916 1772224 1661333 8483150 1162387 383785 3921410 3951371 9134311 8390317 7480097 3536652"
+          },
+          {
+            "id": "para-25ddee68e206f8175e826e6692fe6b96",
+            "text": "The anchors hold markers site-37715495-02. 7124888: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 7404028: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 161914: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 7458186: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 385183 4638162 179787 4566391 1215070 4172 1183949 1856224 1855199 733629 654361 9111996 8994465"
+          },
+          {
+            "id": "para-0dbb3e20e2e6091d0618ac6866c58094",
+            "text": "The anchors hold markers site-37715495-03. 3709771: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 4773714: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 1412033: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 3934172: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 6949170 9895057 4114776 8818814 8217163 7488560 3924583 6439667 6293613 9666809 8359023"
+          },
+          {
+            "id": "para-6f602e3f6241d8beb46b820c5ac012d6",
+            "text": "The anchors hold markers site-37715495-04. 6072292: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 2814556: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 6549149: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 5684378: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 6102179 9733349 17203 1082486 3902940 4838364 9197738"
+          },
+          {
+            "id": "para-85acb7e7e9acf4a0248edec514c62098",
+            "text": "The anchors hold markers site-37715495-05. 1068170: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 2822866: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 3989079: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 8830310: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 8358823 84575 6449679 5008209 4151768 8765014 44218 9447198 1885455 9037772 6178764 1910274"
+          },
+          {
+            "id": "para-dd3b0fc56e87a38ae88c5a85293bd635",
+            "text": "The anchors hold markers site-37715495-06. 5090864: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 5917323: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 7761625: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 1399960: A hand-drawn chart marks the shoal with purple shading to distinguish it from deeper water. 1614766 2024350 3825783 5216288 3375406 7479566"
+          },
+          {
+            "id": "para-93e19177f03a53f10a0c01c50cc0c1f4",
+            "text": "The anchors hold markers site-37715495-07. 3340847: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 7498370: The sandbank shifts south after storms, closing a channel that once reached the estuary. 1097527: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 9525318: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 2477560 6528209 9795737 950886 1295553 9601439 1914593 5162758 10616 69644 5066532"
+          },
+          {
+            "id": "para-4bb0957f33f66bad25564438c17a24a0",
+            "text": "The anchors hold markers site-37715495-08. 586792: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 6505032: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 2339531: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 9689371: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 2681971 7563465 3985761 6611012 2171033 6333581 8401926"
+          }
+        ]
+      }
+    ],
+    "allocation_slots": {
+      "q-a-1": {
+        "question_id": "unit-d3746149bf237d9f56026d4d5bc36d2a",
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage."
+      },
+      "q-a-2": {
+        "question_id": "unit-c90025f7207b6bcd517bbc620ff65927",
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage."
+      },
+      "q-a-3": {
+        "question_id": "unit-c8bbd81eecd1049b48e85a7621071376",
+        "reading_operation": "Resolve a referring expression or interpret a cohesive link."
+      },
+      "q-a-4": {
+        "question_id": "unit-e81c7f25c625aa424440668507d4b35a",
+        "reading_operation": "Identify the main message or summarize the text as a whole."
+      },
+      "q-a-5": {
+        "question_id": "unit-8be27d230ce931e7fe0520c8ab9c82be",
+        "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text."
+      },
+      "q-a-6": {
+        "question_id": "unit-1c898abd93defd784dc1d2911b977a80",
+        "reading_operation": "Identify the function, order, or relationship of parts of the discourse."
+      },
+      "q-a-7": {
+        "question_id": "unit-c00fd2133f07e3934b344a9f771a1949",
+        "reading_operation": "Identify the author's position or communicative intent from textual evidence."
+      },
+      "q-a-8": {
+        "question_id": "unit-b91935edec5e5a2c265f933878625a20",
+        "reading_operation": "Derive a warranted implication from textual clues."
+      },
+      "q-a-9": {
+        "question_id": "unit-20b2b36cd3a6dd4c712f71d4ba806728",
+        "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "q-a-10": {
+        "question_id": "unit-20926c52d6d5edd9c9bbc9b671dc2934",
+        "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase."
+      }
+    }
+  },
+  "artifact": "events/000041-20261228-195603+0330-questions-candidate-validated.json"
+}

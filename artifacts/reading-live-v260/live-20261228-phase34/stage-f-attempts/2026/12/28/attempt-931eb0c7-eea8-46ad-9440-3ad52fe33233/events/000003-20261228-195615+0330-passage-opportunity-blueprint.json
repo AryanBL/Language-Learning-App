@@ -1,0 +1,159 @@
+{
+  "sequence": 3,
+  "timestamp_utc": "2026-12-28T16:26:15.396831Z",
+  "timestamp_local": "2026-12-28T19:56:15.396831+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:15 +0330",
+  "filename": "20261228-195615+0330",
+  "stage": "passage",
+  "event": "opportunity-blueprint",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "slot": "passage-a",
+    "level": "B2",
+    "target_words": 675,
+    "paragraphs": [
+      {
+        "ref": "a",
+        "objective": "Frame the question and establish the writer's position",
+        "advisory_words": 85
+      },
+      {
+        "ref": "b",
+        "objective": "Explain the background and competing interests",
+        "advisory_words": 85
+      },
+      {
+        "ref": "c",
+        "objective": "Develop the first reason and its basis",
+        "advisory_words": 85
+      },
+      {
+        "ref": "d",
+        "objective": "Show how a concrete example supports the reason",
+        "advisory_words": 84
+      },
+      {
+        "ref": "e",
+        "objective": "Develop an alternative view fairly",
+        "advisory_words": 84
+      },
+      {
+        "ref": "f",
+        "objective": "Qualify the claim in light of a limitation",
+        "advisory_words": 84
+      },
+      {
+        "ref": "g",
+        "objective": "Compare the implications of the two views",
+        "advisory_words": 84
+      },
+      {
+        "ref": "h",
+        "objective": "Draw a qualified conclusion from the preceding reasons",
+        "advisory_words": 84
+      }
+    ],
+    "required_opportunities": [
+      {
+        "slot": "q-a-1",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A1",
+        "max_words": 4,
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+        "evidence_scope": "opening",
+        "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+      },
+      {
+        "slot": "q-a-2",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A1",
+        "max_words": 4,
+        "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+        "evidence_scope": "opening",
+        "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+      },
+      {
+        "slot": "q-a-3",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "competency": "R03",
+        "difficulty": "A2",
+        "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "evidence_scope": "contextual",
+        "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+      },
+      {
+        "slot": "q-a-4",
+        "family": "REFERENCE_IDENTIFICATION",
+        "competency": "R06",
+        "difficulty": "A2",
+        "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+        "evidence_scope": "target_and_antecedent",
+        "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+      },
+      {
+        "slot": "q-a-5",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "reading_operation": "Identify the main message or summarize the text as a whole.",
+        "evidence_scope": "whole_passage",
+        "requirement": "A coherent central message developed across the passage."
+      },
+      {
+        "slot": "q-a-6",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R04",
+        "difficulty": "B1",
+        "group": "g-e",
+        "reading_operation": "Derive a warranted implication from textual clues.",
+        "evidence_scope": "contextual",
+        "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+      },
+      {
+        "slot": "q-a-7",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R08",
+        "difficulty": "B2",
+        "group": "g-e",
+        "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "evidence_scope": "contextual",
+        "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+      },
+      {
+        "slot": "q-a-8",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R05",
+        "difficulty": "C2",
+        "group": "g-e",
+        "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+        "evidence_scope": "contextual",
+        "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+      },
+      {
+        "slot": "q-a-9",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R07",
+        "difficulty": "C1",
+        "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+        "evidence_scope": "whole_passage_search",
+        "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+      },
+      {
+        "slot": "q-a-10",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R09",
+        "difficulty": "C2",
+        "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+        "evidence_scope": "cross_paragraph",
+        "requirement": "Complementary information in separate paragraphs that must be combined."
+      }
+    ]
+  },
+  "artifact": "events/000003-20261228-195615+0330-passage-opportunity-blueprint.json"
+}

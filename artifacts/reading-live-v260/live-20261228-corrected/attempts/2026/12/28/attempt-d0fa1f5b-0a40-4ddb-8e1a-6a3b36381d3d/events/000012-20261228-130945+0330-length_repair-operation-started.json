@@ -1,0 +1,277 @@
+{
+  "sequence": 12,
+  "timestamp_utc": "2026-12-28T09:39:45.007753Z",
+  "timestamp_local": "2026-12-28T13:09:45.007753+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:09:45 +0330",
+  "filename": "20261228-130945+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "1d7d89d8-3d05-44fc-bafd-371d901b6856",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "1d7d89d8-3d05-44fc-bafd-371d901b6856",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "403",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "Fixing What Already Exists",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The city library closed for a full month last winter because its roof leaked during heavy rain. Municipal offices replaced only two broken streetlights on the same avenue before the council voted on next year’s budget. Public services matter when they work and become obvious when they do not. I argue that maintaining existing facilities is more urgent than opening new ones."
+            },
+            {
+              "ref": "b",
+              "text": "City planners defend ambitious projects by pointing to growth and modern image. Residents in older neighbourhoods respond that daily reliability matters more than prestige. Both positions rely on limited funds, yet they assign those funds to different outcomes. The tension between expansion and upkeep shapes every decision about transport, sanitation and local schools."
+            },
+            {
+              "ref": "c",
+              "text": "Preventive maintenance costs less than emergency repair and avoids sudden disruption to families who depend on regular routes. A drainage system inspected each autumn prevents flooding that forces shops to close for weeks. Long-term savings justify routine checks even when nothing appears broken."
+            },
+            {
+              "ref": "d",
+              "text": "The library incident illustrates how neglect becomes visible all at once. Rain entered through damaged ceiling panels that inspectors had noted six months earlier. Closing the building disrupted students, job seekers and people without internet access at home. Quick fixes after damage has spread cost far more than the original patch would have."
+            },
+            {
+              "ref": "e",
+              "text": "Critics argue that new facilities attract investment and signal confidence in the future. A modern sports centre, they claim, brings visitors and raises property values across the district. Such projects can inspire pride, but they do not guarantee that everyday services reach the people who need them most."
+            },
+            {
+              "ref": "f",
+              "text": "Budget constraints mean the council cannot fund every desirable project at once. The library renovation now requires twice the sum that timely roof repairs would have cost. Borrowing money for new construction while delaying maintenance transfers the expense to future ratepayers. This limitation forces a hard choice between visibility and responsibility."
+            },
+            {
+              "ref": "g",
+              "text": "New construction creates jobs and photographs for campaign brochures, yet its benefits often arrive only after years of delay. Maintenance produces fewer headlines but keeps buses running and clinics open without interruption. Comparing the two reveals that political appeal and practical value do not always coincide."
+            },
+            {
+              "ref": "h",
+              "text": "The evidence suggests that councils should fund routine upkeep before authorising prestige projects. Citizens notice when potholes are filled and libraries remain open, even if they rarely see the planning documents behind those results. A city functions best when its foundations are sound rather than merely impressive."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 403,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the main message or summarize the text as a whole."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85,
+            "original_words": 62,
+            "change": 23
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85,
+            "original_words": 53,
+            "change": 32
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85,
+            "original_words": 43,
+            "change": 42
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84,
+            "original_words": 53,
+            "change": 31
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84,
+            "original_words": 48,
+            "change": 36
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84,
+            "original_words": 51,
+            "change": 33
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84,
+            "original_words": 46,
+            "change": 38
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84,
+            "original_words": 47,
+            "change": 37
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000012-20261228-130945+0330-length_repair-operation-started.json"
+}

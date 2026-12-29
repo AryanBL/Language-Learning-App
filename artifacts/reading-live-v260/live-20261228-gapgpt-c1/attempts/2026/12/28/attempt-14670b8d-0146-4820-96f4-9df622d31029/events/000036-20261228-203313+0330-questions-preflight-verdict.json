@@ -1,0 +1,163 @@
+{
+  "sequence": 36,
+  "timestamp_utc": "2026-12-28T17:03:13.050599Z",
+  "timestamp_local": "2026-12-28T20:33:13.050599+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:33:13 +0330",
+  "filename": "20261228-203313+0330",
+  "stage": "questions",
+  "event": "preflight-verdict",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "cf8d26cd016da57e17fa12bd130f6c731ae3db0ab3c812821a69c22c2203eccd",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e4",
+          "e5",
+          "e6"
+        ],
+        "rationale": "The phrase 'a soft fog' in e4 is metaphorical, and its intended sense — memory as a vague, obscuring cover that conceals verifiable fact — is recoverable from the surrounding contrast in e3 ('warm stories can smooth over blame', 'hiding the decisions') and the explicit gloss in e4 ('hides hard evidence'), reinforced by e5 ('comfort can become complicity'). The C2 demand lies in reconciling a figurative noun phrase with the passage's wider argument about distortion versus evidence.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "f7",
+          "f8",
+          "f5"
+        ],
+        "rationale": "Paragraph f states a central claim ('A qualified claim is therefore stronger than a sweeping one') and immediately supplies the basis for it in a paired formulation — memory is dangerous when it stops asking who is missing, valuable when it keeps that question alive — with the criterion restated in f8. This gives an identifiable claim plus writer-supplied reason/evidence, exactly what the MATCHING_SENTENCE_ENDINGS slot requires at B2.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e1",
+          "e5",
+          "f1",
+          "f4",
+          "g1"
+        ],
+        "rationale": "The discourse shows a clear progression and qualification: e presents a counter-view ('An alternative view deserves a fair hearing'), then f concedes and rebalances ('Still, the limitation cuts both ways', 'But forgetting has costs too'), and g states that 'The two views imply different futures.' These functional moves are discernible and can support distinct, defensible completions.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "e1",
+          "e5",
+          "f7",
+          "f8",
+          "g5",
+          "g7",
+          "h5",
+          "h6"
+        ],
+        "rationale": "The author's position is recoverable across the whole passage and is distinguishable from the historians' view and from purely corrective or purely celebratory stances: a5–a6 state the central thesis, e1/e5 give the opposing view fair hearing while naming its danger, f7–f8 state the qualified stance, g5/g7 reject both extremes, and h5–h6 close the stance. Authorial intent is thus traceable from textual evidence.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d2",
+          "d6",
+          "d8",
+          "f5",
+          "f6",
+          "h5",
+          "h6"
+        ],
+        "rationale": "Complementary clues jointly warrant an unstated conclusion: the water line in d2/d6 is admittedly not accurate yet 'organize[s] later kindness', and d8 shows behavior guided by it; f5–f6 note that without shared recollection people 'lose the vocabulary of obligation'; h5–h6 say memory becomes trustworthy by staying open to correction. Together these warrant the implication that moral usefulness does not require literal accuracy — a conclusion the text supports but does not state outright.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2"
+        ],
+        "rationale": "Opening paragraph a states explicit, concrete facts with clear subjects and context, e.g., the memorial opened on a rainy Tuesday (a1) and a brass plaque listed forty-two names (a2). Each can yield a unique, contiguous extract within a four-word limit, satisfying the A1 locate/paraphrase requirement.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a2",
+          "a4"
+        ],
+        "rationale": "A second distinct explicit fact from the opening is available: the rain kept the crowd small (a4) or people still came reading the plaque aloud (a4), alongside the dates, place and number of names in a1–a2. These are clearly stated, subject-bearing facts with unique four-word extracts, so a second A1 short-answer is feasible without overlapping q-a-6.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b5",
+          "b6",
+          "b8",
+          "c1",
+          "d6",
+          "d7",
+          "e3",
+          "e5",
+          "f5",
+          "f7",
+          "h5"
+        ],
+        "rationale": "Compatible information is separated across several paragraphs and must be integrated: b5 ('memory serves present needs') and b8 ('it follows who holds the pen') with c1 (emotional rather than archival) and d6–d7 (symbol organizing later kindness, 'moral, not measured'), against e3/e5 (distortion and complicity) and f5/f7 and h5 (obligation and openness to correction). Only combining these yields the passage's nuanced interpretation, so a C2 cross-paragraph MC item is supportable.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a5",
+          "a6",
+          "f7",
+          "f8",
+          "g5",
+          "g6",
+          "g7",
+          "h1",
+          "h2",
+          "h5"
+        ],
+        "rationale": "A coherent central message runs throughout: collective memory is not literal record but a selective, revisable telling whose value depends on remaining answerable and open to correction (a5–a6, f7–f8, g5–g6, h1–h2, h5). This is developed, not merely stated in one place, so a B1 whole-passage main-message item is well supported.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d6",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        "rationale": "Paragraph d offers a clean nominal referring expression: 'It' in d6 ('It supported the reason...') refers back to 'The line' in d5 (a prior antecedent of two words within the same discourse chain, d2–d5). The singular, inanimate referent is unambiguous because d5's 'The line' is the only singular subject matching the predication 'supported the reason... by turning an event into a symbol,' while other nearby noun phrases are plural or external. This supports the A2 reference slot with a unique antecedent and rule-out distractors.",
+        "repair": null
+      }
+    ],
+    "approved": [],
+    "rejected": {
+      "ref-1": "invalid_distractors"
+    }
+  },
+  "artifact": "events/000036-20261228-203313+0330-questions-preflight-verdict.json"
+}

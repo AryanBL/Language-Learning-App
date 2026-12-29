@@ -1,0 +1,53 @@
+{
+  "sequence": 10,
+  "timestamp_utc": "2026-12-29T09:14:08.149842Z",
+  "timestamp_local": "2026-12-29T12:44:08.149842+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 12:44:08 +0330",
+  "filename": "20261229-124408+0330",
+  "stage": "passage",
+  "event": "operation-finished",
+  "status": "returned",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "segment": "passage",
+    "operation": "generate",
+    "attempt": 1,
+    "schema": "PassageResponse",
+    "usage": {
+      "prompt_tokens": 2211,
+      "input_tokens": 2211,
+      "completion_tokens": 997,
+      "output_tokens": 997,
+      "total_tokens": 3208,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 2211,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 997,
+      "cost": 0.00093,
+      "estimated_cost": 0.0009298499999999999,
+      "estimated_cost_rates_usd_per_million": {
+        "input": 0.15,
+        "output": 0.6,
+        "cached_input": null,
+        "cache_write": null
+      },
+      "cost_currency": "USD",
+      "reported_total_tokens": 3208
+    },
+    "model": "deepseek-v4.1-flash",
+    "actual_model": "deepseek-v4.1-flash",
+    "outcome": "returned",
+    "request_attempts": 1,
+    "passage_repair": null,
+    "latency_ms": 14064,
+    "http_status": 200,
+    "finish_reason": "stop",
+    "reasoning_control": "disable_requested",
+    "reasoning_observed": null
+  },
+  "artifact": "events/000010-20261229-124408+0330-passage-operation-finished.json"
+}

@@ -1,0 +1,503 @@
+{
+  "sequence": 31,
+  "timestamp_utc": "2026-12-28T09:33:07.607721Z",
+  "timestamp_local": "2026-12-28T13:03:07.607721+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:03:07 +0330",
+  "filename": "20261228-130307+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-4",
+                "q-a-5",
+                "q-a-6"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Screen We Carry Everywhere",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "I carry a smartphone wherever I go. It wakes me at seven each morning and counts the steps from my bed to the kitchen. The device is useful, but it also decides much of my attention before I am fully dressed. I believe technology in daily life is neither wholly good nor wholly bad; its value depends on the habits we allow it to form. Rather than treating every new feature as an improvement, we should ask what kind of attention a device demands and whether that demand matches the life we want to lead."
+            },
+            {
+              "ref": "b",
+              "text": "Developers design apps to keep eyes on screens for as long as possible, while users want tools that save time and reduce effort. Those two interests often conflict, because a feature that feels convenient may also encourage dependence. Manufacturers highlight speed and connection, yet they rarely explain how constant alerts reshape ordinary routines. When an app sends a notification, it interrupts whatever the person is doing and pulls attention back to the screen; over time, those interruptions can change the rhythm of a day without the user noticing."
+            },
+            {
+              "ref": "c",
+              "text": "One reason to limit digital immersion is the loss of unstructured time. When every empty moment is filled with messages or videos, the mind loses practice in waiting, observing, or thinking without interruption. A commute that once allowed quiet thought can become an opportunity to scroll through news feeds. A queue at a shop can become a reason to check messages. Even a short walk can lose its chance for reflection when a phone supplies constant stimulation."
+            },
+            {
+              "ref": "d",
+              "text": "A neighbour once missed a friend's wave because she was reading a map on her phone, even though the street was familiar. The example shows how a tool meant to provide direction can narrow awareness of what is already present. It also suggests that convenience does not automatically improve attention. Because her eyes were fixed on the screen, she did not see a friendly gesture happening just a few metres away."
+            },
+            {
+              "ref": "e",
+              "text": "Other users argue that portable technology strengthens relationships by making contact immediate across distance. A parent working abroad can read a bedtime story through a video call, and a student can revise notes while waiting for a bus. Someone who lives far from family can share photos and messages daily instead of waiting for letters or expensive phone calls. These benefits are real, though they assume that the connection replaces something worse rather than something valuable."
+            },
+            {
+              "ref": "f",
+              "text": "This optimism has a limitation: digital contact often happens in fragments, and fragmented exchanges may not build the depth that sustained conversation requires. The quality of attention matters more than the speed of reply, yet devices reward quick reactions over careful reflection. Frequent messages can therefore coexist with weaker understanding. Two friends might exchange dozens of short texts in a single day without ever discussing what truly concerns them."
+            },
+            {
+              "ref": "g",
+              "text": "Comparing the two positions reveals that both rely on the same tool but measure success differently. One side values efficiency and reach, while the other values presence and continuity. Neither view can dominate without neglecting the other, so the choice is not between technology and its absence but between different ways of using it. If we focus only on speed, we risk losing moments of real presence; if we reject every digital convenience, we give up useful ways of staying connected."
+            },
+            {
+              "ref": "h",
+              "text": "My conclusion is that daily technology should be adopted deliberately rather than accepted automatically. Because notifications arrive constantly and habits form quietly, the user must decide which interruptions are worth accepting. That decision rests less on the device itself than on the routines we build around it. Turning off non-essential alerts, setting aside phone-free periods, and choosing when to check messages are small steps that can restore a measure of control. The goal is not to abandon the smartphone, but to use it in ways that support attention rather than erode it."
+            }
+          ]
+        }
+      ],
+      "passage_version": "14863d0538c7736e42f55dcc0a251e4e125acf8b48a63c87633621d6cf2c445e",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 35,
+          "text": "I carry a smartphone wherever I go."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 36,
+          "end": 118,
+          "text": "It wakes me at seven each morning and counts the steps from my bed to the kitchen."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 119,
+          "end": 208,
+          "text": "The device is useful, but it also decides much of my attention before I am fully dressed."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 209,
+          "end": 335,
+          "text": "I believe technology in daily life is neither wholly good nor wholly bad; its value depends on the habits we allow it to form."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 336,
+          "end": 505,
+          "text": "Rather than treating every new feature as an improvement, we should ask what kind of attention a device demands and whether that demand matches the life we want to lead."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 128,
+          "text": "Developers design apps to keep eyes on screens for as long as possible, while users want tools that save time and reduce effort."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 129,
+          "end": 235,
+          "text": "Those two interests often conflict, because a feature that feels convenient may also encourage dependence."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 236,
+          "end": 352,
+          "text": "Manufacturers highlight speed and connection, yet they rarely explain how constant alerts reshape ordinary routines."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 353,
+          "end": 558,
+          "text": "When an app sends a notification, it interrupts whatever the person is doing and pulls attention back to the screen; over time, those interruptions can change the rhythm of a day without the user noticing."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 71,
+          "text": "One reason to limit digital immersion is the loss of unstructured time."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 72,
+          "end": 211,
+          "text": "When every empty moment is filled with messages or videos, the mind loses practice in waiting, observing, or thinking without interruption."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 212,
+          "end": 309,
+          "text": "A commute that once allowed quiet thought can become an opportunity to scroll through news feeds."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 310,
+          "end": 366,
+          "text": "A queue at a shop can become a reason to check messages."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 367,
+          "end": 463,
+          "text": "Even a short walk can lose its chance for reflection when a phone supplies constant stimulation."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 120,
+          "text": "A neighbour once missed a friend's wave because she was reading a map on her phone, even though the street was familiar."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 121,
+          "end": 225,
+          "text": "The example shows how a tool meant to provide direction can narrow awareness of what is already present."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 226,
+          "end": 301,
+          "text": "It also suggests that convenience does not automatically improve attention."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 302,
+          "end": 413,
+          "text": "Because her eyes were fixed on the screen, she did not see a friendly gesture happening just a few metres away."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 113,
+          "text": "Other users argue that portable technology strengthens relationships by making contact immediate across distance."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 114,
+          "end": 240,
+          "text": "A parent working abroad can read a bedtime story through a video call, and a student can revise notes while waiting for a bus."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 241,
+          "end": 367,
+          "text": "Someone who lives far from family can share photos and messages daily instead of waiting for letters or expensive phone calls."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 368,
+          "end": 488,
+          "text": "These benefits are real, though they assume that the connection replaces something worse rather than something valuable."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 162,
+          "text": "This optimism has a limitation: digital contact often happens in fragments, and fragmented exchanges may not build the depth that sustained conversation requires."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 163,
+          "end": 285,
+          "text": "The quality of attention matters more than the speed of reply, yet devices reward quick reactions over careful reflection."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 286,
+          "end": 352,
+          "text": "Frequent messages can therefore coexist with weaker understanding."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 353,
+          "end": 467,
+          "text": "Two friends might exchange dozens of short texts in a single day without ever discussing what truly concerns them."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 100,
+          "text": "Comparing the two positions reveals that both rely on the same tool but measure success differently."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 101,
+          "end": 186,
+          "text": "One side values efficiency and reach, while the other values presence and continuity."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 187,
+          "end": 338,
+          "text": "Neither view can dominate without neglecting the other, so the choice is not between technology and its absence but between different ways of using it."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 339,
+          "end": 491,
+          "text": "If we focus only on speed, we risk losing moments of real presence; if we reject every digital convenience, we give up useful ways of staying connected."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 105,
+          "text": "My conclusion is that daily technology should be adopted deliberately rather than accepted automatically."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 106,
+          "end": 232,
+          "text": "Because notifications arrive constantly and habits form quietly, the user must decide which interruptions are worth accepting."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 233,
+          "end": 319,
+          "text": "That decision rests less on the device itself than on the routines we build around it."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 320,
+          "end": 478,
+          "text": "Turning off non-essential alerts, setting aside phone-free periods, and choosing when to check messages are small steps that can restore a measure of control."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 479,
+          "end": 588,
+          "text": "The goal is not to abandon the smartphone, but to use it in ways that support attention rather than erode it."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-c",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-c",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-c",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "family_specific"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage"
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000031-20261228-130307+0330-question_feasibility-operation-started.json"
+}

@@ -1,0 +1,165 @@
+{
+  "sequence": 62,
+  "timestamp_utc": "2026-12-28T16:26:07.066671Z",
+  "timestamp_local": "2026-12-28T19:56:07.066671+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:07 +0330",
+  "filename": "20261228-195607+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-1",
+      "q-a-5"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-1",
+        "before": {
+          "slot": "q-a-1",
+          "prompt": "What site-520277 detail appears at number 1? Apply reading criterion 1.",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-520277-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-520277-00"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-1",
+          "prompt": "What site-520277 detail appears at number 1? Apply reading criterion 1. Apply reading criterion 2.",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-520277-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-520277-00"
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      },
+      {
+        "slot": "q-a-5",
+        "before": {
+          "slot": "q-a-5",
+          "prompt": "What site-520277 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-520277-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-520277-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        "after": {
+          "slot": "q-a-5",
+          "prompt": "What site-520277 detail appears at number 5? Apply reading criterion 2.",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-520277-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-520277-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-4",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "46d58228ca3c3fa6138112ae88ccf07cde72ab06da9f7908703b5928495a8e18",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000062-20261228-195607+0330-refine-refinement-validated.json"
+}

@@ -1,0 +1,300 @@
+{
+  "case_id": "frozen-b2-kilo-supervl",
+  "kind": "replay_frozen_lifecycle",
+  "completed_at": "2026-12-27T09:10:19.723134+00:00",
+  "original_summary": {
+    "outcome": "awaiting_independent_review",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": true,
+    "passage_valid": false,
+    "questions_projected": true,
+    "evidence_validated": true,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 7,
+      "request_budget_used": 5,
+      "call_counts": {
+        "refine": 1,
+        "review": 2
+      },
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 36434,
+          "observations": 5
+        },
+        "total_tokens": {
+          "sum": 42394,
+          "observations": 5
+        },
+        "output_tokens": {
+          "sum": 5960,
+          "observations": 5
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "requests_attempted": 5,
+        "responses_received": 5,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 5
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 42394,
+          "observations": 5
+        },
+        "uncached_input_tokens": {
+          "sum": 36434,
+          "observations": 5
+        }
+      }
+    },
+    "stages": {
+      "assembly": "passed",
+      "refinement": "validated",
+      "refine_draft": "passed",
+      "canonical_schema": "passed",
+      "provider_transport": "failed",
+      "reference_resolution": "passed",
+      "educational_validation": "passed"
+    },
+    "defects": [
+      {
+        "code": "budget",
+        "path": [],
+        "stage": "provider_transport",
+        "entity": null,
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null
+      }
+    ],
+    "first_failing_stage": "review_response_evidence",
+    "recovery": {
+      "status": "pending",
+      "first_pending_at": "2026-12-27T09:10:19.603544+00:00"
+    }
+  },
+  "original_rows": [
+    {
+      "status": "rejected",
+      "outcome": {
+        "outcome": "blocking_educational_defect",
+        "partial": false,
+        "response_decoded": true,
+        "schema_valid": true,
+        "slot_plan_valid": true,
+        "allocation_valid": true,
+        "passage_valid": true,
+        "questions_projected": true,
+        "evidence_validated": true,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": false,
+        "resource_accounting": {
+          "content_operations": 4,
+          "request_budget_used": 3,
+          "call_counts": {
+            "review": 2,
+            "passage": 1,
+            "questions": 1
+          },
+          "trace_usage": {
+            "operations": 4,
+            "input_tokens": {
+              "sum": 24883,
+              "observations": 3
+            },
+            "total_tokens": {
+              "sum": 29324,
+              "observations": 3
+            },
+            "output_tokens": {
+              "sum": 4441,
+              "observations": 3
+            },
+            "reasoning_tokens": {
+              "sum": 0,
+              "observations": 3
+            },
+            "cache_write_tokens": {
+              "sum": 0,
+              "observations": 3
+            },
+            "requests_attempted": 3,
+            "responses_received": 3,
+            "cached_input_tokens": {
+              "sum": 0,
+              "observations": 3
+            },
+            "validation_failures": 2,
+            "reported_total_tokens": {
+              "sum": 29324,
+              "observations": 3
+            },
+            "uncached_input_tokens": {
+              "sum": 24883,
+              "observations": 3
+            }
+          }
+        },
+        "stages": {
+          "review": "failed",
+          "assembly": "passed",
+          "review_draft": "passed",
+          "passage_draft": "passed",
+          "generate_draft": "passed",
+          "questions_draft": "passed",
+          "review_assembly": "passed",
+          "canonical_schema": "passed",
+          "passage_length_check": "passed",
+          "reference_resolution": "passed",
+          "educational_validation": "passed"
+        },
+        "defects": [
+          {
+            "code": "review_disagreement",
+            "path": [],
+            "stage": "review",
+            "entity": "q-a-5",
+            "category": "educational",
+            "expected": "Recheck the answer and grounding for the affected question.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "first_failing_stage": "review_response_evidence",
+        "recovery": null
+      },
+      "stages": {
+        "review": "failed",
+        "assembly": "passed",
+        "review_draft": "passed",
+        "passage_draft": "passed",
+        "generate_draft": "passed",
+        "questions_draft": "passed",
+        "review_assembly": "passed",
+        "canonical_schema": "passed",
+        "passage_length_check": "passed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      }
+    },
+    {
+      "status": "validating",
+      "outcome": {
+        "outcome": "awaiting_independent_review",
+        "partial": false,
+        "response_decoded": false,
+        "schema_valid": false,
+        "slot_plan_valid": false,
+        "allocation_valid": true,
+        "passage_valid": false,
+        "questions_projected": true,
+        "evidence_validated": true,
+        "independent_review_passed": false,
+        "approval_prerequisites_satisfied": false,
+        "bank_approval_completed": false,
+        "provider_failure": true,
+        "resource_accounting": {
+          "content_operations": 7,
+          "request_budget_used": 5,
+          "call_counts": {
+            "refine": 1,
+            "review": 2
+          },
+          "trace_usage": {
+            "operations": 7,
+            "input_tokens": {
+              "sum": 36434,
+              "observations": 5
+            },
+            "total_tokens": {
+              "sum": 42394,
+              "observations": 5
+            },
+            "output_tokens": {
+              "sum": 5960,
+              "observations": 5
+            },
+            "reasoning_tokens": {
+              "sum": 0,
+              "observations": 5
+            },
+            "cache_write_tokens": {
+              "sum": 0,
+              "observations": 5
+            },
+            "requests_attempted": 5,
+            "responses_received": 5,
+            "cached_input_tokens": {
+              "sum": 0,
+              "observations": 5
+            },
+            "validation_failures": 3,
+            "reported_total_tokens": {
+              "sum": 42394,
+              "observations": 5
+            },
+            "uncached_input_tokens": {
+              "sum": 36434,
+              "observations": 5
+            }
+          }
+        },
+        "stages": {
+          "assembly": "passed",
+          "refinement": "validated",
+          "refine_draft": "passed",
+          "canonical_schema": "passed",
+          "provider_transport": "failed",
+          "reference_resolution": "passed",
+          "educational_validation": "passed"
+        },
+        "defects": [
+          {
+            "code": "budget",
+            "path": [],
+            "stage": "provider_transport",
+            "entity": null,
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "first_failing_stage": "review_response_evidence",
+        "recovery": {
+          "status": "pending",
+          "first_pending_at": "2026-12-27T09:10:19.603544+00:00"
+        }
+      },
+      "stages": {
+        "assembly": "passed",
+        "refinement": "validated",
+        "refine_draft": "passed",
+        "canonical_schema": "passed",
+        "provider_transport": "failed",
+        "reference_resolution": "passed",
+        "educational_validation": "passed"
+      }
+    }
+  ],
+  "error": null,
+  "wire_exchanges_used": 5
+}

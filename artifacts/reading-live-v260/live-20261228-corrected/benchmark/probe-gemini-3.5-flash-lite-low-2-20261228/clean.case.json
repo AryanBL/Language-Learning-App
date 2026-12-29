@@ -1,0 +1,355 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 4828,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1563,
+      "output_tokens": 1563,
+      "total_tokens": 6610,
+      "reported_total_tokens": 6610
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "synthesis_span",
+    "error_source": "contract",
+    "defects": [
+      {
+        "stage": "review_response_evidence",
+        "code": "synthesis_span",
+        "entity": "q-a-10",
+        "path": [
+          "evidence"
+        ],
+        "observed": "synthesis_span",
+        "category": "contract",
+        "severity": null,
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "expected": "Cite exact evidence in two different paragraphs for synthesis.",
+        "required_correction": "Cite exact evidence in two different paragraphs for synthesis.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "questions",
+          "options"
+        ],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_review"
+      }
+    ],
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [],
+    "units": {
+      "q-a-1": {
+        "explanation": "The library is located on King Street, as stated explicitly in sentence a1.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "The text states in sentence a2 that the return box is blue.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c, 'slack' refers to available staff capacity (overlapping hours) during the day.",
+        "confidence": "high",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "The pronoun 'It' in the second sentence of paragraph b refers back to 'The evening bus' mentioned in the first sentence.",
+        "confidence": "high",
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library. It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "The main proposal across the text is to test a limited extension at the King Street branch first.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Moving the staff overlap later is practical partly because routine processing can be postponed until the morning.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "A trial could move that overlap to a later hour and leave routine processing for the following morning."
+            }
+          ],
+          "sentence_ids": [
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "The housing form in paragraph d demonstrates that some visitors need the help of a staff member rather than an automated locker.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f qualifies the trial proposal by considering how earlier visitors might face longer waits when staff are shifted.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            }
+          ],
+          "sentence_ids": [
+            "f2"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "The author regards a busy first evening as insufficient evidence on its own to prove long-term success.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "A quiet reading room on one Thursday proves very little, and attracting a crowd on its first evening would prove equally little."
+            }
+          ],
+          "sentence_ids": [
+            "e2"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph g extends the evaluation of local results by noting transport links must be considered before transferring the schedule elsewhere.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "usage": {
+    "prompt_tokens": 5047,
+    "input_tokens": 5047,
+    "completion_tokens": 1563,
+    "output_tokens": 1563,
+    "total_tokens": 6610,
+    "reported_total_tokens": 6610
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "gemini",
+    "adapter": "custom",
+    "transport": "chat_completions",
+    "requested_model": "gemini-3.5-flash-lite",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": null,
+    "reasoning_effort": "low",
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning_effort": "low"
+    },
+    "request_latency_ms": 4611,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1563,
+      "output_tokens": 1563,
+      "total_tokens": 6610,
+      "reported_total_tokens": 6610
+    },
+    "actual_model": "gemini-3.5-flash-lite",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 4650,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "gemini",
+        "adapter": "custom",
+        "transport": "chat_completions",
+        "requested_model": "gemini-3.5-flash-lite",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": "low",
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning_effort": "low"
+        },
+        "request_latency_ms": 4611,
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 5047,
+          "input_tokens": 5047,
+          "completion_tokens": 1563,
+          "output_tokens": 1563,
+          "total_tokens": 6610,
+          "reported_total_tokens": 6610
+        },
+        "actual_model": "gemini-3.5-flash-lite",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 4650,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

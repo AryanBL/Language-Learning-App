@@ -1,0 +1,680 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-28T16:26:15.651288Z",
+  "timestamp_local": "2026-12-28T19:56:15.651288+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:15 +0330",
+  "filename": "20261228-195615+0330",
+  "stage": "reference_review",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "85660d77-cdf0-4e26-b020-fadb5bacd17c",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "85660d77-cdf0-4e26-b020-fadb5bacd17c",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-e"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-e",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-6",
+                "q-a-7",
+                "q-a-8"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "site-52802069",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The register lists site-52802069-00, site-52802069-01, site-52802069-09. 7801014: Before the holidays, the committee asked residents to write one observation on a postcard. 6236257: Once the shelves were empty, people brought the books down to the tram stop together. 5766557: During the second visit, each child received a card with a picture of the garden. 8017230: The night staff disagreed with the decision and asked the director to leave the gate open. 2673006 3107877 2928617 3544181 316069"
+            },
+            {
+              "ref": "b",
+              "text": "The register lists site-52802069-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 3773861: When the rain stopped, the younger volunteers carried every box back inside. 4745391: At first, the application arrived in a sealed envelope that someone left by the main door. 8908682: The night staff disagreed with the decision and asked the director to leave the gate open. 9045250 2901782 4178310 3510337 2764366 2878619 6648253 3043510 6567836"
+            },
+            {
+              "ref": "c",
+              "text": "The register lists site-52802069-02. 6995597: One director worried that changing the entrance would make the building harder to find. 7281037: The new assistant was patient with callers and always let them explain what had happened. 6132774: When the rain stopped, the younger volunteers carried every box back inside. 2994969: Once the shelves were empty, people brought the books down to the tram stop together. 6850488 19965 2670662 6989444 4935877 9481852 4103388 6335626 6302351 2907508 4243986"
+            },
+            {
+              "ref": "d",
+              "text": "The register lists site-52802069-03. 1556527: Several neighbours hoped to share the equipment, although the old timetable made that hard. 6182157: After lunch, visitors could examine the notes next to the window near the staircase. 2402340: During the second visit, each child received a card with a picture of the garden. 6018145: The night staff disagreed with the decision and asked the director to leave the gate open. 627341 644231 7610787 4146087 9241309 7575572 4677737 7434075"
+            },
+            {
+              "ref": "e",
+              "text": "The register lists site-52802069-04. 8565595: The night staff disagreed with the decision and asked the director to leave the gate open. 2260210: Several neighbours hoped to share the equipment, although the old timetable made that hard. 203022: The group met without a formal chair, since nobody had offered to lead the discussion. 3937027: The new assistant was patient with callers and always let them explain what had happened. 5863837 606129 3315008 2089816 8795631 6975710 8950162"
+            },
+            {
+              "ref": "f",
+              "text": "The register lists site-52802069-05. 8770035: After lunch, visitors could examine the notes next to the window near the staircase. 5268214: After lunch, visitors could examine the notes next to the window near the staircase. 5574146: At first, the application arrived in a sealed envelope that someone left by the main door. 2518419: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 58156 7675718 9934793 6164968 602487 960658 6215494 166285"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-52802069-06. 6767206: A month earlier, these changes would have seemed impossible to everyone in the room. 5438967: One director worried that changing the entrance would make the building harder to find. 1584118: People agreed to keep detailed records and come back before the end of the month. 9376934: The new assistant was patient with callers and always let them explain what had happened. 6560395 9664686 1876358 2681876 5933589 4235856 5327632 285060 4109942"
+            },
+            {
+              "ref": "h",
+              "text": "The register lists site-52802069-07. 1066248: The manager cancelled the appointment and put the newspapers back on their original shelf. 1741148: Before the holidays, the committee asked residents to write one observation on a postcard. 3230437: Before the holidays, the committee asked residents to write one observation on a postcard. 8770673: When the rain stopped, the younger volunteers carried every box back inside. 8450246 7846735 7615404 5563238 3849589 160845 6994780 2600275 4526631 1066065 2110937 9656907 1076237"
+            },
+            {
+              "ref": "i",
+              "text": "The register lists site-52802069-08. 3494567: Once the shelves were empty, people brought the books down to the tram stop together. 1490333: Once the shelves were empty, people brought the books down to the tram stop together. 8366129: A month earlier, these changes would have seemed impossible to everyone in the room. 6565530: When the rain stopped, the younger volunteers carried every box back inside. 8938825 2960277 2055914 4470410 5524688 4458204 9037074 6234424 7241107 5306769 7182707"
+            }
+          ]
+        }
+      ],
+      "passage_version": "a094944927389f32860188bae91d22a2ce0390f4597b369acf69cc35688515d6",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 72,
+          "text": "The register lists site-52802069-00, site-52802069-01, site-52802069-09."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 73,
+          "end": 172,
+          "text": "7801014: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 173,
+          "end": 267,
+          "text": "6236257: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 268,
+          "end": 358,
+          "text": "5766557: During the second visit, each child received a card with a picture of the garden."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 359,
+          "end": 458,
+          "text": "8017230: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 459,
+          "end": 497,
+          "text": "2673006 3107877 2928617 3544181 316069"
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-03."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 37,
+          "end": 48,
+          "text": "It is open."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 49,
+          "end": 119,
+          "text": "The cabinet and the ledger are locked, and the noticeboard is covered."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 120,
+          "end": 205,
+          "text": "3773861: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 206,
+          "end": 305,
+          "text": "4745391: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 306,
+          "end": 405,
+          "text": "8908682: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 406,
+          "end": 477,
+          "text": "9045250 2901782 4178310 3510337 2764366 2878619 6648253 3043510 6567836"
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-02."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 37,
+          "end": 133,
+          "text": "6995597: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 134,
+          "end": 232,
+          "text": "7281037: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 233,
+          "end": 318,
+          "text": "6132774: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 319,
+          "end": 413,
+          "text": "2994969: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 414,
+          "end": 499,
+          "text": "6850488 19965 2670662 6989444 4935877 9481852 4103388 6335626 6302351 2907508 4243986"
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-03."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 37,
+          "end": 137,
+          "text": "1556527: Several neighbours hoped to share the equipment, although the old timetable made that hard."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 138,
+          "end": 231,
+          "text": "6182157: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 232,
+          "end": 322,
+          "text": "2402340: During the second visit, each child received a card with a picture of the garden."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 323,
+          "end": 422,
+          "text": "6018145: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 423,
+          "end": 484,
+          "text": "627341 644231 7610787 4146087 9241309 7575572 4677737 7434075"
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-04."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 37,
+          "end": 136,
+          "text": "8565595: The night staff disagreed with the decision and asked the director to leave the gate open."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 137,
+          "end": 237,
+          "text": "2260210: Several neighbours hoped to share the equipment, although the old timetable made that hard."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 238,
+          "end": 332,
+          "text": "203022: The group met without a formal chair, since nobody had offered to lead the discussion."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 333,
+          "end": 431,
+          "text": "3937027: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 432,
+          "end": 486,
+          "text": "5863837 606129 3315008 2089816 8795631 6975710 8950162"
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-05."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 37,
+          "end": 130,
+          "text": "8770035: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 131,
+          "end": 224,
+          "text": "5268214: After lunch, visitors could examine the notes next to the window near the staircase."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 225,
+          "end": 324,
+          "text": "5574146: At first, the application arrived in a sealed envelope that someone left by the main door."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 325,
+          "end": 423,
+          "text": "2518419: Someone suggested putting the sign on the corner, where the afternoon sun would reach it."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 424,
+          "end": 482,
+          "text": "58156 7675718 9934793 6164968 602487 960658 6215494 166285"
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-06."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 37,
+          "end": 130,
+          "text": "6767206: A month earlier, these changes would have seemed impossible to everyone in the room."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 131,
+          "end": 227,
+          "text": "5438967: One director worried that changing the entrance would make the building harder to find."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 228,
+          "end": 318,
+          "text": "1584118: People agreed to keep detailed records and come back before the end of the month."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 319,
+          "end": 417,
+          "text": "9376934: The new assistant was patient with callers and always let them explain what had happened."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 418,
+          "end": 488,
+          "text": "6560395 9664686 1876358 2681876 5933589 4235856 5327632 285060 4109942"
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-07."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 37,
+          "end": 136,
+          "text": "1066248: The manager cancelled the appointment and put the newspapers back on their original shelf."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 137,
+          "end": 236,
+          "text": "1741148: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 237,
+          "end": 336,
+          "text": "3230437: Before the holidays, the committee asked residents to write one observation on a postcard."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 337,
+          "end": 422,
+          "text": "8770673: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 423,
+          "end": 525,
+          "text": "8450246 7846735 7615404 5563238 3849589 160845 6994780 2600275 4526631 1066065 2110937 9656907 1076237"
+        },
+        {
+          "id": "i1",
+          "paragraph": "i",
+          "start": 0,
+          "end": 36,
+          "text": "The register lists site-52802069-08."
+        },
+        {
+          "id": "i2",
+          "paragraph": "i",
+          "start": 37,
+          "end": 131,
+          "text": "3494567: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "i3",
+          "paragraph": "i",
+          "start": 132,
+          "end": 226,
+          "text": "1490333: Once the shelves were empty, people brought the books down to the tram stop together."
+        },
+        {
+          "id": "i4",
+          "paragraph": "i",
+          "start": 227,
+          "end": 320,
+          "text": "8366129: A month earlier, these changes would have seemed impossible to everyone in the room."
+        },
+        {
+          "id": "i5",
+          "paragraph": "i",
+          "start": 321,
+          "end": 406,
+          "text": "6565530: When the rain stopped, the younger volunteers carried every box back inside."
+        },
+        {
+          "id": "i6",
+          "paragraph": "i",
+          "start": 407,
+          "end": 494,
+          "text": "8938825 2960277 2055914 4470410 5524688 4458204 9037074 6234424 7241107 5306769 7182707"
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-e",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-e",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-e",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        }
+      ],
+      "reference_candidates": [
+        {
+          "id": "ref-register",
+          "slot": "q-a-4",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "b",
+            "text": "It",
+            "sentence_id": "b2"
+          },
+          "context_sentence_ids": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "options": [
+            "The cabinet",
+            "the ledger",
+            "the noticeboard",
+            "The register"
+          ]
+        }
+      ],
+      "segment": "reference_review",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000013-20261228-195615+0330-reference_review-operation-started.json"
+}

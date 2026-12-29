@@ -1,0 +1,42 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T16:26:06.204750Z",
+  "timestamp_local": "2026-12-28T19:56:06.204750+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:06 +0330",
+  "filename": "20261228-195606+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-1": {
+        "slot": "q-a-1",
+        "prompt": "What site-520277 detail appears at number 1? Apply reading criterion 1.",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-520277-00"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-00"
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    }
+  },
+  "artifact": "events/000038-20261228-195606+0330-refine-decoded-response.json"
+}

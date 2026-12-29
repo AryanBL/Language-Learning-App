@@ -1,0 +1,201 @@
+{
+  "label": "probe-gemini-3.5-flash-lite-20261228",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "output_mode": "strict_json_schema",
+  "stop_reason": null,
+  "aggregate": {
+    "total": 1,
+    "total_cases": 1,
+    "review_requested": 1,
+    "structural_decisions": 0,
+    "schema_valid": 1,
+    "contract_valid": 0,
+    "correct": 0,
+    "incorrect": 0,
+    "inconclusive": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "true_negative": 0,
+    "false_negative": 0,
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "decisive_coverage": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "clean_case_acceptance": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "defective_case_rejection": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "errors": {
+      "contract": 1
+    },
+    "answer_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "evidence": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "runs": [
+        {
+          "case": "clean",
+          "expected_acceptance": true,
+          "review_requested": true,
+          "latency_ms": 5876,
+          "usage": {
+            "prompt_tokens": 5047,
+            "input_tokens": 5047,
+            "completion_tokens": 1752,
+            "output_tokens": 1752,
+            "total_tokens": 6799,
+            "reported_total_tokens": 6799
+          },
+          "schema_valid": true,
+          "normalizations": [
+            "unpack_review_slots"
+          ],
+          "contract_valid": false,
+          "review_error": "reference_target",
+          "error_source": "contract",
+          "defects": [
+            {
+              "stage": "review_response_evidence",
+              "code": "reference_target",
+              "entity": "q-a-4",
+              "path": [
+                "evidence"
+              ],
+              "observed": {
+                "classification": "invalid_semantic_reference",
+                "reason": "public_expression_not_cited",
+                "selected_option_id": "option-866891a566d2a16acdd9bbbc86dbae27",
+                "selected_option_text": "The evening bus",
+                "target_match_count": 0,
+                "expression": {
+                  "id": "expression-278ae447c7b2c09498b3829073e818eb",
+                  "passage_id": "passage-53c54429b6c252064bf9ff1f161e8b09",
+                  "paragraph_id": "para-85c839df11cdc47c3c9b8529d779fb84",
+                  "paragraph_ref": "b",
+                  "sentence_ids": [
+                    "b2"
+                  ],
+                  "start": 42,
+                  "end": 44,
+                  "offset_unit": "paragraph_character",
+                  "text": "It"
+                }
+              },
+              "category": "contract",
+              "severity": null,
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "expected": "Cite the public expression and the exact text of the chosen option.",
+              "required_correction": "Cite the public expression and the exact text of the chosen option.",
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "questions",
+                "options"
+              ],
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "recoverability": "retry_review"
+            }
+          ],
+          "posts_used": 1
+        }
+      ],
+      "decision_consistency": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  ],
+  "completed_at": "2026-12-28T09:16:09.868493+00:00"
+}

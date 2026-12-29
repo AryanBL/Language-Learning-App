@@ -1,0 +1,219 @@
+{
+  "label": "probe-gemini-3.6-flash-low-20261228",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "output_mode": "strict_json_schema",
+  "stop_reason": null,
+  "aggregate": {
+    "total": 1,
+    "total_cases": 1,
+    "review_requested": 1,
+    "structural_decisions": 0,
+    "schema_valid": 1,
+    "contract_valid": 1,
+    "correct": 1,
+    "incorrect": 0,
+    "inconclusive": 0,
+    "true_positive": 0,
+    "false_positive": 0,
+    "true_negative": 1,
+    "false_negative": 0,
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "decisive_coverage": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "clean_case_acceptance": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "defective_case_rejection": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_positive_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "errors": {},
+    "answer_accuracy": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10
+    },
+    "evidence": {
+      "true_positive": 2,
+      "false_positive": 10,
+      "false_negative": 11,
+      "precision": {
+        "value": 0.16666666666666666,
+        "numerator": 2,
+        "denominator": 12
+      },
+      "recall": {
+        "value": 0.15384615384615385,
+        "numerator": 2,
+        "denominator": 13
+      },
+      "f1": {
+        "value": 0.16,
+        "numerator": 4,
+        "denominator": 25
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "runs": [
+        {
+          "case": "clean",
+          "expected_acceptance": true,
+          "review_requested": true,
+          "latency_ms": 109435,
+          "usage": {
+            "prompt_tokens": 5047,
+            "input_tokens": 5047,
+            "completion_tokens": 1697,
+            "output_tokens": 1697,
+            "total_tokens": 6744,
+            "reported_total_tokens": 6744
+          },
+          "schema_valid": true,
+          "normalizations": [
+            "unpack_review_slots"
+          ],
+          "contract_valid": true,
+          "decision": "correct_acceptance",
+          "error_source": null,
+          "evidence": {
+            "true_positive": 2,
+            "false_positive": 10,
+            "false_negative": 11
+          },
+          "evidence_precision": {
+            "value": 0.16666666666666666,
+            "numerator": 2,
+            "denominator": 12
+          },
+          "evidence_recall": {
+            "value": 0.15384615384615385,
+            "numerator": 2,
+            "denominator": 13
+          },
+          "answer_accuracy": {
+            "value": 1.0,
+            "numerator": 10,
+            "denominator": 10
+          },
+          "answer_agreement": {
+            "value": 1.0,
+            "numerator": 10,
+            "denominator": 10
+          },
+          "exact_evidence_accuracy": {
+            "value": 0.1,
+            "numerator": 1,
+            "denominator": 10
+          },
+          "findings": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0
+          },
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "f1": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "severity_accuracy": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "finding_target_accuracy": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "mechanical_actionability": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "accepted": true,
+          "false_rejection": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1
+          },
+          "false_acceptance": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "posts_used": 1
+        }
+      ],
+      "decision_consistency": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  ],
+  "completed_at": "2026-12-28T09:20:17.870216+00:00"
+}

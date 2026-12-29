@@ -1,0 +1,58 @@
+{
+  "sequence": 7,
+  "timestamp_utc": "2026-12-27T20:54:17.389068Z",
+  "timestamp_local": "2026-12-28T00:24:17.389068+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:24:17 +0330",
+  "filename": "20261228-002417+0330",
+  "stage": "passage",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "The Village Ledger",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The attic held only two cardboard boxes and a leather-bound ledger dated 1947. They remained untouched for decades."
+          },
+          {
+            "ref": "b",
+            "text": "Mira’s grandmother had recorded births, harvest yields and the names of neighbours who left during the war. These entries formed a modest record of daily life rather than a formal history."
+          },
+          {
+            "ref": "c",
+            "text": "Collective memory operates when such private fragments are combined with stories shared at kitchen tables and street corners. People do not simply store facts; they assemble meanings from repeated retellings."
+          },
+          {
+            "ref": "d",
+            "text": "In Mira’s village, three families still speak of a flood that swept away the old bridge, though their accounts disagree about the year and the depth of the water."
+          },
+          {
+            "ref": "e",
+            "text": "Some residents insist that official archives preserve the truth more reliably, yet those documents omit the songs and jokes that neighbours exchanged while rebuilding."
+          },
+          {
+            "ref": "f",
+            "text": "A remembered detail can be emotionally vivid without being factually precise, and the passage of time often smooths contradictions into a single narrative."
+          },
+          {
+            "ref": "g",
+            "text": "Mira noticed that the ledger recorded a harvest failure in the same season when villagers claimed the flood occurred."
+          },
+          {
+            "ref": "h",
+            "text": "This overlap suggests that hardship reshapes what a community chooses to retain, blending practical loss with collective identity."
+          }
+        ],
+        "word_count": 167
+      }
+    ]
+  },
+  "artifact": "events/000007-20261228-002417+0330-passage-decoded-response.json"
+}

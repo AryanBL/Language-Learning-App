@@ -1,0 +1,272 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-27T20:45:45.236712Z",
+  "timestamp_local": "2026-12-28T00:15:45.236712+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:15:45 +0330",
+  "filename": "20261228-001545+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "2b12ed3a-edd5-4dab-b8c9-694286240b29",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "2b12ed3a-edd5-4dab-b8c9-694286240b29",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "feature_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-a",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-1",
+                "q-a-2",
+                "q-a-3"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 2,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The quiet cost of municipal services",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The city library closed on a Tuesday evening at six o'clock. A single clerk turned off the lights and locked the oak doors. Mayor Elena Ruiz announced the early closure two weeks earlier, citing budget pressure. She said the facility would reopen at ten the next morning. The building served more than four hundred visitors each week, most of them students and older residents. Public services shape daily routines in ways that citizens rarely notice until hours change."
+            },
+            {
+              "ref": "b",
+              "text": "Municipal administrations fund libraries, waste collection and street maintenance through local taxes and state transfers. Residents expect predictable schedules, clean sidewalks and accessible buildings in exchange for those payments. The finance office calculates revenue each quarter and allocates money to departments based on population density and building age. That system produces stable funding for routine tasks, yet it struggles when sudden repairs appear or energy prices rise. Understanding this background helps explain why service hours sometimes shift without warning."
+            },
+            {
+              "ref": "c",
+              "text": "The library board reviews usage statistics before adjusting opening times. Staff record foot traffic at the front desk and enter the figures into a shared spreadsheet every Friday. The director compares current totals with the previous year and proposes changes only when attendance falls below a set limit. If numbers stay low for three consecutive months, the board votes on reduced hours. The process depends on consistent record-keeping, though it cannot capture why people visit or what they need once inside."
+            },
+            {
+              "ref": "d",
+              "text": "Last winter, the branch on Maple Street reduced weekday hours after attendance averaged forty people per afternoon. Regular patrons complained that they could not finish research projects before closing. The board reversed the decision within a month when morning usage rose sharply. This example shows that raw counts can mislead decision-makers when they ignore the purpose of each visit."
+            },
+            {
+              "ref": "e",
+              "text": "Other cities handle the same problem differently. In one coastal town, community volunteers staff the library during evenings so the municipality keeps full hours without adding salaries. Critics argue that unpaid labour shifts responsibility away from public employees and creates uneven service quality. The writer believes that volunteer support may supplement but should not replace stable public funding, because reliance on goodwill makes provision vulnerable to changing personal circumstances."
+            },
+            {
+              "ref": "f",
+              "text": "Staffing rules create another complication. Union contracts guarantee breaks and limit shift lengths, so the library cannot simply ask existing employees to stay later. Hiring temporary workers requires advertising posts, checking references and completing training, which takes at least six weeks. These constraints mean that a sudden budget cut cannot be solved by extending opening hours overnight."
+            },
+            {
+              "ref": "g",
+              "text": "The Tuesday closure, the visitor count and the hiring delay connect to a broader implication. When administrators reduce service hours to save money, they may overlook the people who depend on those hours for work or study. A short-term financial saving can produce longer-term exclusion for residents without alternative spaces."
+            },
+            {
+              "ref": "h",
+              "text": "Public services therefore involve more than balancing accounts. They require attention to patterns of use, labour rules, community alternatives and the quiet consequences of administrative choices. Citizens who track opening times and voice concerns help keep those services accountable to the communities they serve."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 517,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Identify the main message or summarize the text as a whole.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Use surrounding language to determine the intended sense of a word or phrase."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "advisory_words": 85,
+            "original_words": 78,
+            "change": 7
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "advisory_words": 85,
+            "original_words": 79,
+            "change": 6
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "advisory_words": 85,
+            "original_words": 81,
+            "change": 4
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "advisory_words": 84,
+            "original_words": 59,
+            "change": 25
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "advisory_words": 84,
+            "original_words": 69,
+            "change": 15
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "advisory_words": 84,
+            "original_words": 57,
+            "change": 27
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "advisory_words": 84,
+            "original_words": 50,
+            "change": 34
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "advisory_words": 84,
+            "original_words": 44,
+            "change": 40
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "517",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation",
+            "unaffected_slots"
+          ]
+        }
+      ]
+    }
+  },
+  "artifact": "events/000013-20261228-001545+0330-length_repair-operation-started.json"
+}

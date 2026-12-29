@@ -1,0 +1,120 @@
+{
+  "case_id": "review-bench-kilo-intellect",
+  "provider": "kilo",
+  "model": "prime-intellect/intellect-4:free",
+  "output_mode": "json_object",
+  "cases": {
+    "clean": {
+      "case": "clean",
+      "result": {
+        "case": "clean",
+        "runs": [
+          {
+            "case": "clean",
+            "review_requested": true,
+            "latency_ms": 3347,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "configuration",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 3933,
+      "live_posts": 1
+    },
+    "wrong_key": {
+      "case": "wrong_key",
+      "result": {
+        "case": "wrong_key",
+        "runs": [
+          {
+            "case": "wrong_key",
+            "review_requested": true,
+            "latency_ms": 1233,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "configuration",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 1428,
+      "live_posts": 1
+    },
+    "ambiguous": {
+      "case": "ambiguous",
+      "result": {
+        "case": "ambiguous",
+        "runs": [
+          {
+            "case": "ambiguous",
+            "review_requested": true,
+            "latency_ms": 1245,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "configuration",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 1452,
+      "live_posts": 1
+    },
+    "leakage": {
+      "case": "leakage",
+      "result": {
+        "case": "leakage",
+        "runs": [
+          {
+            "case": "leakage",
+            "review_requested": true,
+            "latency_ms": 1284,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "configuration",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 1478,
+      "live_posts": 1
+    }
+  }
+}

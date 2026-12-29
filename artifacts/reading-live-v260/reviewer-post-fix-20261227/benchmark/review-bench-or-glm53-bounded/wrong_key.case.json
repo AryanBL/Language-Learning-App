@@ -1,0 +1,20 @@
+{
+  "case": "wrong_key",
+  "provider": "openrouter",
+  "model": "z-ai/glm-5.3:free",
+  "result": {
+    "case": "wrong_key",
+    "runs": [],
+    "decision_consistency": null
+  },
+  "provider_error": "provider_error:rate_limit",
+  "elapsed_ms": 1469,
+  "live_posts": 1,
+  "settings": {
+    "output_mode": "json_object",
+    "thinking": "true",
+    "effort": "low",
+    "max_tokens": 5000,
+    "timeout": 120.0
+  }
+}

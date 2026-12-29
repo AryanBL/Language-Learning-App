@@ -1,0 +1,38 @@
+{
+  "sequence": 65,
+  "timestamp_utc": "2026-12-27T20:46:55.366632Z",
+  "timestamp_local": "2026-12-28T00:16:55.366632+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:16:55 +0330",
+  "filename": "20261228-001655+0330",
+  "stage": "reference_resolution",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "duplicate_span",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "reference_resolution",
+        "code": "duplicate_span",
+        "entity": "q-a-8",
+        "path": [
+          "evidence"
+        ],
+        "observed": null,
+        "category": "structural",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ]
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000065-20261228-001655+0330-reference_resolution-validation-rejected.json"
+}

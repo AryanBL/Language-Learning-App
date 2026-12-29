@@ -1,0 +1,20 @@
+{
+  "sequence": 19,
+  "timestamp_utc": "2026-12-29T06:30:12.044931Z",
+  "timestamp_local": "2026-12-29T10:00:12.044931+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:00:12 +0330",
+  "filename": "20261229-100012+0330",
+  "stage": "question_feasibility",
+  "event": "wire-body",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "status": 429,
+    "complete": true,
+    "body": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: [redacted URL]\",\"provider_name\":\"Particle AI\",\"is_byok\":false,\"provider_error_code\":\"fleet_capacity_exhausted\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits ([redacted URL] or route to another provider with provider routing: [redacted URL]\",\"retry_after_seconds\":1,\"retry_after_seconds_raw\":1,\"headers\":{\"Retry-After\":\"1\"}}},\"user_id\":\"org_2uwFc1szZKyZweUX7pX97kXQf2O\"}"
+  },
+  "artifact": "events/000019-20261229-100012+0330-question_feasibility-wire-body.json"
+}

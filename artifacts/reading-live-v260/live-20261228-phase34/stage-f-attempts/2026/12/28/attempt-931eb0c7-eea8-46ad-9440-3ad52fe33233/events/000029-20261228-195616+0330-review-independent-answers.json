@@ -1,0 +1,622 @@
+{
+  "sequence": 29,
+  "timestamp_utc": "2026-12-28T16:26:16.166144Z",
+  "timestamp_local": "2026-12-28T19:56:16.166144+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:16 +0330",
+  "filename": "20261228-195616+0330",
+  "stage": "review",
+  "event": "independent-answers",
+  "status": "completed",
+  "code": null,
+  "section": "Independent answers",
+  "data": [
+    {
+      "unit_id": "unit-25e6de41867212bb530130a9f0a958e5",
+      "answer": "site-52802069-00",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-4c04a30e7a78e487ee7ce17fe9d167f4",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-547d21ec45a4dce1faa7d47877039385",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-00"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [],
+      "synthesis": null,
+      "author_answer": [
+        "site-52802069-00"
+      ],
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-6d2557178df3501d332ac5ad1a3ec493",
+      "answer": "site-52802069-01",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-6575408a80ed53c6302be54a08d135a6",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-547d21ec45a4dce1faa7d47877039385",
+            "start": 37,
+            "end": 53,
+            "text": "site-52802069-01"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [],
+      "synthesis": null,
+      "author_answer": [
+        "site-52802069-01"
+      ],
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-f1dc5ac6d7e5049baf098f912f0d8309",
+      "answer": "option-c9e99ee69ef49cea928388ad033a206d",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-6b79a77a40fb41d45b81147fd71fce17",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-a32fec8338e19093a8e713b89a4ca30e",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-02"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-c9e99ee69ef49cea928388ad033a206d",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-4e5c153360192251d2316a79ed06509b",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-becc9ba4152857c14451ee93bb08619c",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-6917495b82ff62bd41f2337b97b3831d",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-c9e99ee69ef49cea928388ad033a206d",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-dafeb04caf02bd8207cd2db24807d10c",
+      "answer": "option-0147041a5c19b6fef7fde8fcadf1c592",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "expression-81485cd0cc2feab18535461a824bd6e5",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-2a7b8e5e5311fc670f60bac8816467b8",
+            "start": 37,
+            "end": 39,
+            "text": "It"
+          },
+          {
+            "id": "option-0147041a5c19b6fef7fde8fcadf1c592",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-2a7b8e5e5311fc670f60bac8816467b8",
+            "start": 0,
+            "end": 12,
+            "text": "The register"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-0147041a5c19b6fef7fde8fcadf1c592",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-dc55f4a4ebfdeda7bd7a7473423c377a",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-0fc9b817ec23af849b05959e26ac3f17",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-045be4e4f69b245bfcc228bb445d8daf",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-0147041a5c19b6fef7fde8fcadf1c592",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-551256b455b964dc8ec1d6af0dfbc5d6",
+      "answer": "option-73e9bae746786c2d262a0d04a60aedbb",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-a66498bb6259464ae9a2dbc528b71657",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-7f4f8daed33719eb887cf3b7b386760c",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-04"
+          },
+          {
+            "id": "span-904551195fdaa5a332bee486c4ac76f8",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-4ef8ee0811635b41d770efcfceb49168",
+            "start": 0,
+            "end": 35,
+            "text": "The register lists site-52802069-06"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-73e9bae746786c2d262a0d04a60aedbb",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-b028c999d004b25b18727d205c5c142e",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-aaea709574ff6fd9311f66ed4765f478",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-018472903a48622455cca3570a469d07",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-73e9bae746786c2d262a0d04a60aedbb",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-0736887dce6daa632fb28f2f5ccae33d",
+      "answer": "option-65077a0a63fcdd76c6cdebaff71129ff",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-ac8ed545c39050fec70a6148e670af53",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-88e97b0b82c161f234b9ef2290903f2c",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-05"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-575cc472f36b9990c37004e1fc8512d8",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-65077a0a63fcdd76c6cdebaff71129ff",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-cae574b81fd62ba5c8c9502b6597e355",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-5d33bc9e2adfdfcb954ff331ff8d39d6",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-65077a0a63fcdd76c6cdebaff71129ff",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-7ecf9537c64a4f5495a6fbf37f4d0288",
+      "answer": "option-cae574b81fd62ba5c8c9502b6597e355",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-0f58bbff598abc9b87b9f875bed2028e",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-4ef8ee0811635b41d770efcfceb49168",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-06"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-575cc472f36b9990c37004e1fc8512d8",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-65077a0a63fcdd76c6cdebaff71129ff",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-cae574b81fd62ba5c8c9502b6597e355",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-5d33bc9e2adfdfcb954ff331ff8d39d6",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-cae574b81fd62ba5c8c9502b6597e355",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-cf6b0e0ca2382daf268dd1e9f6c7506b",
+      "answer": "option-5d33bc9e2adfdfcb954ff331ff8d39d6",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-13022cb77ef49535159ad912f70f0a3b",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-d49ac4c305f68b4d45ffd48f23c19c48",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-07"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-575cc472f36b9990c37004e1fc8512d8",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-65077a0a63fcdd76c6cdebaff71129ff",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-cae574b81fd62ba5c8c9502b6597e355",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-5d33bc9e2adfdfcb954ff331ff8d39d6",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-5d33bc9e2adfdfcb954ff331ff8d39d6",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-ee6d0687cf645b93f384e664197500a9",
+      "answer": "option-43422426a7447ebd0595f1b992651a85",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-dc99016c495036f380f140d11cbc19bb",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-99edd18e5dac1a9076df1fc9d76a829f",
+            "start": 19,
+            "end": 35,
+            "text": "site-52802069-08"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-43422426a7447ebd0595f1b992651a85",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-240cc462ffa1c2ca4edb0a1cf10c8587",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-bfacab620c91f0e7597e5fdb52a79441",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-df6b50edefc26d61ad711f4b4f0f24c8",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": null,
+      "author_answer": "option-43422426a7447ebd0595f1b992651a85",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    },
+    {
+      "unit_id": "unit-9fba3fc6813a3bfa6b2f4aab810c8729",
+      "answer": "option-9f1ace6c0c11506e47833c143c1ce6c2",
+      "evidence": {
+        "anchors": [
+          {
+            "id": "span-169117d7c1956e8d35773d291cae9100",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-547d21ec45a4dce1faa7d47877039385",
+            "start": 55,
+            "end": 71,
+            "text": "site-52802069-09"
+          },
+          {
+            "id": "span-f0d73f38f79c84f003e82108ee921699",
+            "passage_id": "passage-e8a45b66a8b19bf2f0cdd73f574f8631",
+            "paragraph_id": "para-a32fec8338e19093a8e713b89a4ca30e",
+            "start": 0,
+            "end": 35,
+            "text": "The register lists site-52802069-02"
+          }
+        ],
+        "searched_paragraph_ids": [],
+        "support_absent": null,
+        "contradiction_absent": null
+      },
+      "explanation": "Synthetic fixture evidence supports this response.",
+      "confidence": null,
+      "unsolved_reason": null,
+      "ambiguous": false,
+      "unanswerable": false,
+      "external_knowledge": false,
+      "option_evaluations": [
+        {
+          "option": "option-9f1ace6c0c11506e47833c143c1ce6c2",
+          "support": "supported",
+          "defensible": true,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option a."
+        },
+        {
+          "option": "option-9798a73dfc0f150ecbab811de40ff423",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option b."
+        },
+        {
+          "option": "option-c8aa1276ac37ebb0ba91ae54b2acfe80",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option c."
+        },
+        {
+          "option": "option-734f2d76c988e0479566be2a255b6df3",
+          "support": "contradicted",
+          "defensible": false,
+          "partially_correct": false,
+          "ambiguous": false,
+          "explanation": "Synthetic fixture verdict for option d."
+        }
+      ],
+      "synthesis": {
+        "requires_combination": true,
+        "contributions": [
+          {
+            "paragraph": "para-547d21ec45a4dce1faa7d47877039385",
+            "contribution": "Synthetic contribution from a."
+          },
+          {
+            "paragraph": "para-a32fec8338e19093a8e713b89a4ca30e",
+            "contribution": "Synthetic contribution from c."
+          }
+        ],
+        "explanation": "Synthetic fixture combines the specified contributions."
+      },
+      "author_answer": "option-9f1ace6c0c11506e47833c143c1ce6c2",
+      "key_agreement": true,
+      "evidence_validation": "passed"
+    }
+  ],
+  "artifact": "events/000029-20261228-195616+0330-review-independent-answers.json"
+}

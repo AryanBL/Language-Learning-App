@@ -1,0 +1,196 @@
+{
+  "sequence": 3,
+  "timestamp_utc": "2026-12-29T07:27:45.146188Z",
+  "timestamp_local": "2026-12-29T10:57:45.146188+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:57:45 +0330",
+  "filename": "20261229-105745+0330",
+  "stage": "configuration",
+  "event": "assessment-contract",
+  "status": "passed",
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "module_id": "b0c2a5ee-9413-4ce3-8f2c-53c090bb1abc",
+    "blueprint": {
+      "id": "C1",
+      "version": "2.6.0",
+      "competency_version": "1.0.0",
+      "intended_use": "full module",
+      "target_band": "C1",
+      "passage_count": 1,
+      "scoring_unit_count": 10,
+      "require_independent_passages": true,
+      "passage_specs": [
+        {
+          "difficulty_quota": {
+            "A1": 2,
+            "A2": 1,
+            "B1": 1,
+            "B2": 2,
+            "C1": 2,
+            "C2": 2
+          },
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "band": "C1",
+          "count": 1,
+          "scoring_units_per_passage": 10,
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "genre_purposes": {
+            "analytical_essay": "information_and_argument",
+            "criticism": "information_and_argument",
+            "formal_correspondence": "correspondence",
+            "literary_sketch": "leisure"
+          },
+          "allowed_topics": [
+            "public communication",
+            "collective memory",
+            "work and social change"
+          ],
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+          "allowed_competencies": [
+            "R02",
+            "R06",
+            "R01",
+            "R08",
+            "R05",
+            "R07",
+            "R04",
+            "R09",
+            "R03"
+          ],
+          "family_max_units_per_passage": {
+            "SHORT_ANSWER": 4,
+            "SENTENCE_COMPLETION": 4,
+            "REFERENCE_IDENTIFICATION": 4,
+            "MULTIPLE_CHOICE": 4,
+            "TRUE_FALSE_NOT_GIVEN": 4,
+            "YES_NO_NOT_GIVEN": 4,
+            "MATCHING_SENTENCE_ENDINGS": 4,
+            "MATCHING_FEATURES": 4,
+            "VOCABULARY_IN_CONTEXT": 4
+          },
+          "extractive_units_per_passage": {
+            "min": 0,
+            "max": 3
+          },
+          "extractive_max_words": {
+            "SHORT_ANSWER": 4,
+            "SENTENCE_COMPLETION": 4
+          }
+        }
+      ],
+      "module_competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R05"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R09"
+        ]
+      ],
+      "band_requirements": [],
+      "min_distinct_families": 3,
+      "max_multiple_choice_units": 3,
+      "selected_units": {
+        "min": 5,
+        "max": 9
+      },
+      "extractive_units": {
+        "min": 1,
+        "max": 5
+      },
+      "evidence_minimum": {
+        "anchored_spans_per_answer": 1,
+        "separated_spans_for_R09": 2,
+        "not_given_scope": "all_paragraphs"
+      },
+      "allow_surrounding_punctuation_normalization": false
+    },
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "C1",
+        "genre": "formal_correspondence",
+        "topic": "collective memory",
+        "purpose": "correspondence",
+        "words": {
+          "min": 600,
+          "max": 750,
+          "target": 675
+        },
+        "questions": [],
+        "word_budget": [
+          67,
+          83
+        ],
+        "groups": [],
+        "paragraphs": {
+          "min": 7,
+          "max": 9
+        },
+        "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+      }
+    ],
+    "stage_configuration": {
+      "passage": {
+        "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "length_repair": {
+        "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "questions": {
+        "digest": "543e5e07c597be56528ed7d8046f470b56a8c840a66aec7272381705ca193827",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "question_feasibility": {
+        "digest": "f264feb2f1f687c876f327fa886fcc02a5ddc547b3f7e19d956a1be0ad1025a5",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "opportunity_review": {
+        "digest": "df17d864dfe8a88dd254cbd4dc02302aa6f2fb11a703972afd1b5aa56d3d62a7",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "review": {
+        "digest": "7f9d8404ee3b34eb36ae88f8779c5e64e6fa5b9124e976af33e3561b35505273",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      },
+      "refine": {
+        "digest": "77e07db0b2e7aae75c9ba8e42be5541aea8a507ada9628981333f590d4e229b1",
+        "provider": "kilo",
+        "model": "prime-intellect/intellect-4:free"
+      }
+    },
+    "budgets": {
+      "operations": 10,
+      "http": 10,
+      "recovery_attempts": 3,
+      "deadline_at": "2026-12-29T07:42:45.120273+00:00"
+    }
+  },
+  "artifact": "events/000003-20261229-105745+0330-configuration-assessment-contract.json"
+}

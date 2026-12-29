@@ -1,0 +1,17 @@
+# Timeline
+
+- 2026-12-28 12:59:50 +0330 (2026-12-28T09:29:50.442559Z) · attempt · created · running · [Event](events/000001-20261228-125950+0330-attempt-created.json)
+- 2026-12-28 12:59:50 +0330 (2026-12-28T09:29:50.694232Z) · configuration · stage-routes · recorded · [Event](events/000002-20261228-125950+0330-configuration-stage-routes.json)
+- 2026-12-28 12:59:50 +0330 (2026-12-28T09:29:50.738522Z) · configuration · allocation-resolved · passed · [Event](events/000003-20261228-125950+0330-configuration-allocation-resolved.json)
+- 2026-12-28 12:59:50 +0330 (2026-12-28T09:29:50.783206Z) · passage · operation-started · running · [Event](events/000004-20261228-125950+0330-passage-operation-started.json)
+- 2026-12-28 12:59:52 +0330 (2026-12-28T09:29:52.174371Z) · passage · wire-body · recorded · [Event](events/000005-20261228-125952+0330-passage-wire-body.json)
+- 2026-12-28 12:59:52 +0330 (2026-12-28T09:29:52.234112Z) · passage · http-result · recorded · [Event](events/000006-20261228-125952+0330-passage-http-result.json)
+- 2026-12-28 12:59:52 +0330 (2026-12-28T09:29:52.283388Z) · passage · operation-finished · rate_limit · [Event](events/000007-20261228-125952+0330-passage-operation-finished.json)
+- 2026-12-28 12:59:52 +0330 (2026-12-28T09:29:52.309794Z) · provider_transport · validation-rejected · rejected · rate_limit · [Event](events/000008-20261228-125952+0330-provider_transport-validation-rejected.json)
+- 2026-12-28 12:59:54 +0330 (2026-12-28T09:29:54.474854Z) · passage · operation-started · running · [Event](events/000009-20261228-125954+0330-passage-operation-started.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.366005Z) · passage · wire-body · recorded · [Event](events/000010-20261228-125955+0330-passage-wire-body.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.428621Z) · passage · http-result · recorded · [Event](events/000011-20261228-125955+0330-passage-http-result.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.475993Z) · passage · operation-finished · rate_limit · [Event](events/000012-20261228-125955+0330-passage-operation-finished.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.503545Z) · provider_transport · validation-rejected · rejected · rate_limit · [Event](events/000013-20261228-125955+0330-provider_transport-validation-rejected.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.585120Z) · approval · candidate-rejected · rejected · rate_limit · [Event](events/000014-20261228-125955+0330-approval-candidate-rejected.json)
+- 2026-12-28 12:59:55 +0330 (2026-12-28T09:29:55.607878Z) · attempt · status-changed · rejected · [Event](events/000015-20261228-125955+0330-attempt-status-changed.json)

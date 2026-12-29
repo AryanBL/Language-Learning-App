@@ -1,0 +1,72 @@
+{
+  "sequence": 58,
+  "timestamp_utc": "2026-12-28T19:45:04.973120Z",
+  "timestamp_local": "2026-12-28T23:15:04.973120+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:15:04 +0330",
+  "filename": "20261228-231504+0330",
+  "stage": "reference_review",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "verdicts": [
+      {
+        "id": "rc-q-a-9-1",
+        "verdict": "unique",
+        "resolved_antecedent": {
+          "paragraph": "c",
+          "text": "A job",
+          "sentence_id": "c3"
+        },
+        "explanation": "The pronoun 'It' in c4 is the subject of 'also places', coordinating with the immediately preceding sentence's action description. In c3, 'A job teaches a person how to be useful' introduces a singular job as the agent; c4 continues that same job's effects: 'It also places that person among others'. The postverbal object 'that person' in c4 directly resumes 'a person' from c3, confirming that 'It' refers to 'A job' — the entity that plays the identifying role. Number (singular), clause role (agent subject), and discourse continuation ('also') all converge on one referent. 'Work' in c2 is a broader mass noun and not the local topic of the adjacent clause pair.",
+        "distractors": [
+          {
+            "option_id": "B",
+            "grammatically_compatible": true,
+            "semantically_compatible": false,
+            "contextually_plausible": false,
+            "ruled_out": true,
+            "difficulty_appropriate": true,
+            "explanation": "'A routine' appears in a1 as one thing work gives a person, but here it would place 'that person among others in a shared schedule' — a routine does not place people socially, and 'that person' would lack a matching antecedent. The action verb 'places' requires the agentive job, not an abstract by-product.",
+            "evidence_sentence_ids": [
+              "a1",
+              "c3",
+              "c4"
+            ]
+          },
+          {
+            "option_id": "C",
+            "grammatically_compatible": false,
+            "semantically_compatible": false,
+            "contextually_plausible": false,
+            "ruled_out": true,
+            "difficulty_appropriate": true,
+            "explanation": "'A shared schedule' is part of the prepositional phrase 'in a shared schedule and a shared set of names', i.e., the setting into which the person is placed, not the placing agent. As a plural-like coordinated phrase and an adjunct, it cannot serve as singular subject 'It' performing 'places'.",
+            "evidence_sentence_ids": [
+              "c4"
+            ]
+          },
+          {
+            "option_id": "D",
+            "grammatically_compatible": false,
+            "semantically_compatible": false,
+            "contextually_plausible": false,
+            "ruled_out": true,
+            "difficulty_appropriate": true,
+            "explanation": "'Pride' is a singular abstract noun in c2, but it is not the local topic of c3–c4 and cannot itself 'place that person among others'. A quality built by work does not act as the agent of placement; the clause structure demands the job.",
+            "evidence_sentence_ids": [
+              "c2",
+              "c3",
+              "c4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000058-20261228-231504+0330-reference_review-validated-response.json"
+}

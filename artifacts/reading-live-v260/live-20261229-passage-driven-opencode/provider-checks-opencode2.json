@@ -1,0 +1,47 @@
+{
+  "campaign_id": "free-provider-live-20261229-passage-driven-opencode",
+  "checked_at_utc": "2026-12-29T07:08:49.382466+00:00",
+  "checked_at_local": "2026-12-29T10:38:49.382481+03:30",
+  "provider": "opencode",
+  "credential_label": "opencode2",
+  "base_url": "https://opencode.ai/inference/openai/v1",
+  "configured_model": "deepseek-v4.1-flash-free",
+  "inference_posts_dispatched": 0,
+  "checks": {
+    "models": {
+      "method": "GET",
+      "url": "https://opencode.ai/inference/openai/v1/models",
+      "http_status": 200,
+      "model_count": 111,
+      "configured_model_present": true,
+      "error": null
+    },
+    "free_eligibility": {
+      "model_id": "deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash 1214 Free",
+      "type": "chat",
+      "cost": {
+        "text": {
+          "input": {
+            "price": 0,
+            "cache": {
+              "read": 0
+            }
+          },
+          "output": {
+            "price": 0
+          }
+        }
+      },
+      "pricing": {
+        "prompt": 0,
+        "completion": 0
+      },
+      "prompt_price_is_zero": true,
+      "completion_price_is_zero": true,
+      "cache_prices_are_zero": true,
+      "free_confirmed": true,
+      "note": "Read-only catalogue check; no inference probe was sent."
+    }
+  }
+}

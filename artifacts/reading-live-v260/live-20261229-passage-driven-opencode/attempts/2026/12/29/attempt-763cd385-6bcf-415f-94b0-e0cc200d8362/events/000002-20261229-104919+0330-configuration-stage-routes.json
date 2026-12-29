@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T07:19:19.853875Z",
+  "timestamp_local": "2026-12-29T10:49:19.853875+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:49:19 +0330",
+  "filename": "20261229-104919+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "f7d13782824f45ba976124817e6fc8473439cefd2258306b73b456d44e45ddb5",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "length_repair": {
+      "digest": "f7d13782824f45ba976124817e6fc8473439cefd2258306b73b456d44e45ddb5",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "questions": {
+      "digest": "4b3a0b15342e091974cf4a442a308358aa81561e7808703f6af1536a142da912",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "question_feasibility": {
+      "digest": "807b9f9e5abcef7332dd0fcf45c2c33ac95716f42666aea5335a566f1c833105",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "opportunity_review": {
+      "digest": "7ed29dcc3b7926a9f0e09fc311947f87544c3108b62e14a95bad0a95f2b5b8d7",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "review": {
+      "digest": "19f05e336952e1ae6dc3f3f7c4010a2a3082b4fa6898ca471530170d042c285c",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    },
+    "refine": {
+      "digest": "def8bbb1fa70d9a43fd2c18fa3e357fe29c3ba2864c4448a0cc8ae3265513452",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free"
+    }
+  },
+  "artifact": "events/000002-20261229-104919+0330-configuration-stage-routes.json"
+}

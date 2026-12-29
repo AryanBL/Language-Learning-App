@@ -1,0 +1,305 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-29T09:58:18.824067Z",
+  "timestamp_local": "2026-12-29T13:28:18.824067+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:28:18 +0330",
+  "filename": "20261229-132818+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "89db8b93-d65b-4d18-a706-46c7198c837a",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "89db8b93-d65b-4d18-a706-46c7198c837a",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "public communication",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 1,
+          "B1": 1,
+          "B2": 2,
+          "C1": 2,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "VOCABULARY_IN_CONTEXT"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4,
+          "MATCHING_FEATURES": 4,
+          "VOCABULARY_IN_CONTEXT": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Message and the Megaphone",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The town council met on Tuesday. It voted to remove the old notice board from the square. The board had stood there for forty years. It held a simple wooden frame and a sheet of glass."
+            },
+            {
+              "ref": "b",
+              "text": "Before the internet, such boards carried school timetables and market days. People stopped to read them on the way to work. The information was public because the place was public. You did not need an account to see it."
+            },
+            {
+              "ref": "c",
+              "text": "Today, official messages often travel through platforms owned by private companies. The council posts a road closure on a social media page. Residents who follow the page learn about it. Residents who do not may drive into the works."
+            },
+            {
+              "ref": "d",
+              "text": "Consider the case of the missing bus route. Last spring, the transport office announced a change online. It used a clear graphic and a short caption. Regular passengers saw the post and adjusted. An elderly man without a smartphone arrived at the old stop and waited an hour."
+            },
+            {
+              "ref": "e",
+              "text": "Some officials argue that this is simply a matter of personal choice. They say anyone can create an account, and the service is free. Critics reply that free access is not the same as equal reach. A platform can deliver a message efficiently to the already connected while missing the disconnected entirely."
+            },
+            {
+              "ref": "f",
+              "text": "The complication is that no single channel reaches everyone. A printed leaflet costs money and labor. A radio spot covers drivers but not the deaf. A website serves the literate and the online. Each option excludes someone, and the choice of channel is therefore a choice of whom to exclude."
+            },
+            {
+              "ref": "g",
+              "text": "This does not mean that digital tools are harmful. It means that a public message is only as public as its weakest channel. The council's notice board was slow, local, and limited. It was also unavoidable for anyone who walked through the square."
+            },
+            {
+              "ref": "h",
+              "text": "The real question is not whether to modernize but how to combine old and new reach. A notice in a shop window and a post on a screen can carry the same words. They do not carry the same people. Public communication succeeds when it treats access as a duty, not a feature."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 360,
+        "target_words": 675,
+        "target_change": 315,
+        "minimum_change": 240,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "original_words": 36,
+            "change": 49,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "original_words": 39,
+            "change": 46,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "original_words": 39,
+            "change": 46,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "original_words": 48,
+            "change": 36,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "original_words": 52,
+            "change": 32,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "original_words": 50,
+            "change": 34,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "original_words": 43,
+            "change": 41,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "original_words": 53,
+            "change": 31,
+            "target_words": 84
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "360",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261229-132818+0330-length_repair-operation-started.json"
+}

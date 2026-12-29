@@ -1,0 +1,372 @@
+{
+  "sequence": 39,
+  "timestamp_utc": "2026-12-28T16:26:06.235335Z",
+  "timestamp_local": "2026-12-28T19:56:06.235335+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:06 +0330",
+  "filename": "20261228-195606+0330",
+  "stage": "refine",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "site-520277",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The register lists site-520277-00, site-520277-01, site-520277-09. 5647536: After lunch, visitors could examine the notes next to the window near the staircase. 2086144: The group met without a formal chair, since nobody had offered to lead the discussion. 5945423: The manager cancelled the appointment and put the newspapers back on their original shelf. 6858021: The group met without a formal chair, since nobody had offered to lead the discussion. 5850104 317842 8769187 8543288 4914192 3872488 3747594"
+          },
+          {
+            "ref": "b",
+            "text": "The register lists site-520277-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 9638324: Before the holidays, the committee asked residents to write one observation on a postcard. 9373224: The manager cancelled the appointment and put the newspapers back on their original shelf. 1856931: Once the shelves were empty, people brought the books down to the tram stop together. 8068254 3456875 2869572 812099 7874936 6769622 4370134 7274091 5938130 9413828"
+          },
+          {
+            "ref": "c",
+            "text": "The register lists site-520277-02. 195608: The night staff disagreed with the decision and asked the director to leave the gate open. 6628866: The night staff disagreed with the decision and asked the director to leave the gate open. 9675192: Older visitors wanted a bench beside the water so they could rest during the walk. 2883453: Before the holidays, the committee asked residents to write one observation on a postcard. 6314745 9138677 2118450 5394638 8647415 4012841"
+          },
+          {
+            "ref": "d",
+            "text": "The register lists site-520277-03. 4210440: The night staff disagreed with the decision and asked the director to leave the gate open. 1517928: The new assistant was patient with callers and always let them explain what had happened. 3247319: A month earlier, these changes would have seemed impossible to everyone in the room. 2932843: At first, the application arrived in a sealed envelope that someone left by the main door. 2750896 7692793 5335084 358134 6548097 7754340"
+          },
+          {
+            "ref": "e",
+            "text": "The register lists site-520277-04. 8136304: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 5017877: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 3002368: Before the holidays, the committee asked residents to write one observation on a postcard. 5519424: At first, the application arrived in a sealed envelope that someone left by the main door. 4633406 2243437 2513935 9433404 915393 6671164 941654"
+          },
+          {
+            "ref": "f",
+            "text": "The register lists site-520277-05. 9386831: Once the shelves were empty, people brought the books down to the tram stop together. 5891532: People agreed to keep detailed records and come back before the end of the month. 8271674: Several neighbours hoped to share the equipment, although the old timetable made that hard. 9465416: During the second visit, each child received a card with a picture of the garden. 4782633 9561540 4797319 6672983 7370067 7848062 9114713 3904499"
+          },
+          {
+            "ref": "g",
+            "text": "The register lists site-520277-06. 7239204: The manager cancelled the appointment and put the newspapers back on their original shelf. 4173583: One director worried that changing the entrance would make the building harder to find. 541826: When the rain stopped, the younger volunteers carried every box back inside. 8908450: Before the holidays, the committee asked residents to write one observation on a postcard. 5683418 9932553 2965455 399994 9613124 2549791 6253485 7697881 4282829 7471380 6556332 3175762 7165427"
+          },
+          {
+            "ref": "h",
+            "text": "The register lists site-520277-07. 9891010: The night staff disagreed with the decision and asked the director to leave the gate open. 9374876: One director worried that changing the entrance would make the building harder to find. 5770969: Someone suggested putting the sign on the corner, where the afternoon sun would reach it. 6002596: Older visitors wanted a bench beside the water so they could rest during the walk. 4496880 5623788 5343801 4442489 9028832 7742818 1406726"
+          },
+          {
+            "ref": "i",
+            "text": "The register lists site-520277-08. 2685124: The manager cancelled the appointment and put the newspapers back on their original shelf. 2919745: One director worried that changing the entrance would make the building harder to find. 1024541: At first, the application arrived in a sealed envelope that someone left by the main door. 9301814: People agreed to keep detailed records and come back before the end of the month. 1761236 3061723 1422109 3277951 8107976 4970329 3254246 53435"
+          }
+        ],
+        "groups": [
+          {
+            "ref": "g-e",
+            "instructions": "Complete the task.",
+            "headers": "[redacted]",
+            "reuse": false,
+            "options": [
+              {
+                "ref": "a",
+                "text": "Option a"
+              },
+              {
+                "ref": "b",
+                "text": "Option b"
+              },
+              {
+                "ref": "c",
+                "text": "Option c"
+              },
+              {
+                "ref": "d",
+                "text": "Option d"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "slot": "q-a-1",
+        "prompt": "What site-520277 detail appears at number 1? Apply reading criterion 1.",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-520277-00"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-00"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-2",
+        "prompt": "What site-520277 detail appears at number 2?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-520277-01"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-01"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-3",
+        "prompt": "What site-520277 detail appears at number 3?",
+        "justification": "Fixture",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "site-520277-02"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-4",
+        "prompt": "What site-520277 detail appears at number 4?",
+        "justification": "Fixture",
+        "family": "REFERENCE_IDENTIFICATION",
+        "options": [
+          {
+            "ref": "a",
+            "text": "The register"
+          },
+          {
+            "ref": "b",
+            "text": "The cabinet"
+          },
+          {
+            "ref": "c",
+            "text": "the ledger"
+          },
+          {
+            "ref": "d",
+            "text": "the noticeboard"
+          }
+        ],
+        "answer": "a",
+        "expression": {
+          "paragraph": "b",
+          "text": "It"
+        },
+        "referent": {
+          "paragraph": "b",
+          "text": "The register"
+        },
+        "additional_anchors": []
+      },
+      {
+        "slot": "q-a-5",
+        "prompt": "What site-520277 detail appears at number 5?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-520277-04"
+            },
+            {
+              "paragraph": "g",
+              "text": "The register lists site-520277-06"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-6",
+        "prompt": "What site-520277 detail appears at number 6?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-e",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "site-520277-05"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-7",
+        "prompt": "What site-520277 detail appears at number 7?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-e",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "g",
+              "text": "site-520277-06"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-8",
+        "prompt": "What site-520277 detail appears at number 8?",
+        "justification": "Fixture",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "group": "g-e",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "h",
+              "text": "site-520277-07"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-9",
+        "prompt": "What site-520277 detail appears at number 9?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "i",
+              "text": "site-520277-08"
+            }
+          ],
+          "sentence_ids": []
+        }
+      },
+      {
+        "slot": "q-a-10",
+        "prompt": "What site-520277 detail appears at number 10?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "Option b"
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "site-520277-09"
+            },
+            {
+              "paragraph": "c",
+              "text": "The register lists site-520277-02"
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    ],
+    "rationale": "Offline fixture"
+  },
+  "artifact": "events/000039-20261228-195606+0330-refine-validated-response.json"
+}

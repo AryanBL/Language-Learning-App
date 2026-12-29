@@ -1,0 +1,8 @@
+{
+  "request_number": 32,
+  "label": "b2-gemini-3.5-flash-lite-low-r2-20261228",
+  "provider": "gemini",
+  "requested_model": "gemini-3.5-flash-lite",
+  "status": 503,
+  "response": "[{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+}

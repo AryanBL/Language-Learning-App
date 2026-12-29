@@ -1,0 +1,3186 @@
+{
+  "case_id": "full-b2-kilo-solar",
+  "kind": "full_lifecycle",
+  "blueprint": "B2",
+  "provider": "kilo",
+  "model": "upstage/solar-mini-4-5-free",
+  "output_mode": "json_object",
+  "case_settings": {
+    "READING_GENERATION_PROVIDER": "kilo",
+    "READING_GENERATION_MODEL": "upstage/solar-mini-4-5-free",
+    "READING_GENERATION_CREDENTIAL_ALIAS": "generate",
+    "READING_GENERATION_OUTPUT_MODE": "json_object",
+    "READING_GENERATION_THINKING": "false",
+    "READING_REVIEW_PROVIDER": "kilo",
+    "READING_REVIEW_MODEL": "upstage/solar-mini-4-5-free",
+    "READING_REVIEW_CREDENTIAL_ALIAS": "review",
+    "READING_REVIEW_OUTPUT_MODE": "json_object",
+    "READING_REVIEW_THINKING": "false",
+    "READING_REFINEMENT_PROVIDER": "kilo",
+    "READING_REFINEMENT_MODEL": "upstage/solar-mini-4-5-free",
+    "READING_REFINEMENT_CREDENTIAL_ALIAS": "refine",
+    "READING_REFINEMENT_OUTPUT_MODE": "json_object",
+    "READING_REFINEMENT_THINKING": "false",
+    "READING_PASSAGE_MODEL": "",
+    "READING_PASSAGE_REPAIR_MODEL": "",
+    "READING_QUESTIONS_MODEL": ""
+  },
+  "max_posts": 7,
+  "start_seq": 45,
+  "posts": 7,
+  "completed_at": "2026-12-27T09:02:27.303425+00:00",
+  "result": {
+    "trace_id": "20261227T123147+0330-66aec70a10964ccbb5732dc93285081e",
+    "module_id": null,
+    "reasons": [
+      "passage_length",
+      "passage_length",
+      "budget"
+    ]
+  },
+  "reasons": [
+    "passage_length",
+    "passage_length",
+    "budget"
+  ],
+  "error": null,
+  "rows": [
+    {
+      "id": "dcbbe574-9c46-4ad4-866f-c08101906f43",
+      "language": "en",
+      "blueprint_id": "B2",
+      "blueprint_version": "2.0.0",
+      "target_band": "B2",
+      "skill_version": "2.6.0",
+      "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "status": "rejected",
+      "candidate": null,
+      "public_module": null,
+      "frozen_keys": null,
+      "blind_review": null,
+      "duplicate_checks": null,
+      "module_hash": null,
+      "passage_hashes": null,
+      "semantic_clusters": null,
+      "provenance": {
+        "calls": [
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1241,
+              "total_tokens": 2395,
+              "cost_currency": "USD",
+              "output_tokens": 1154,
+              "prompt_tokens": 1241,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1154,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2395,
+              "uncached_input_tokens": 1241,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1154
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4050,
+            "latency_ms": 10079,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 4050,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 952,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              126,
+              114,
+              123,
+              115,
+              114,
+              114,
+              120,
+              126
+            ],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1241,
+                  "total_tokens": 2395,
+                  "cost_currency": "USD",
+                  "output_tokens": 1154,
+                  "prompt_tokens": 1241,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1154,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2395,
+                  "uncached_input_tokens": 1241,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1154
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 9828,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 10041,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 9828,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 10041,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 2216,
+              "total_tokens": 3307,
+              "cost_currency": "USD",
+              "output_tokens": 1091,
+              "prompt_tokens": 2216,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1091,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3307,
+              "uncached_input_tokens": 2216,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1091
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 10387,
+            "latency_ms": 2756,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 10387,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": -41,
+                  "objective": "Frame the question and establish the writer's position",
+                  "advisory_words": 85,
+                  "original_words": 126
+                },
+                {
+                  "ref": "b",
+                  "change": -29,
+                  "objective": "Explain the background and competing interests",
+                  "advisory_words": 85,
+                  "original_words": 114
+                },
+                {
+                  "ref": "c",
+                  "change": -38,
+                  "objective": "Develop the first reason and its basis",
+                  "advisory_words": 85,
+                  "original_words": 123
+                },
+                {
+                  "ref": "d",
+                  "change": -31,
+                  "objective": "Show how a concrete example supports the reason",
+                  "advisory_words": 84,
+                  "original_words": 115
+                },
+                {
+                  "ref": "e",
+                  "change": -30,
+                  "objective": "Develop an alternative view fairly",
+                  "advisory_words": 84,
+                  "original_words": 114
+                },
+                {
+                  "ref": "f",
+                  "change": -30,
+                  "objective": "Qualify the claim in light of a limitation",
+                  "advisory_words": 84,
+                  "original_words": 114
+                },
+                {
+                  "ref": "g",
+                  "change": -36,
+                  "objective": "Compare the implications of the two views",
+                  "advisory_words": 84,
+                  "original_words": 120
+                },
+                {
+                  "ref": "h",
+                  "change": -42,
+                  "objective": "Draw a qualified conclusion from the preceding reasons",
+                  "advisory_words": 84,
+                  "original_words": 126
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 952,
+              "repaired_words": 914,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Identify the main message or summarize the text as a whole.",
+                "Use surrounding language to determine the intended sense of a word or phrase.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Derive a warranted implication from textual clues.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Resolve a referring expression or interpret a cohesive link."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 2216,
+                  "total_tokens": 3307,
+                  "cost_currency": "USD",
+                  "output_tokens": 1091,
+                  "prompt_tokens": 2216,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1091,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 3307,
+                  "uncached_input_tokens": 2216,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1091
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 2497,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 2698,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 2497,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 2698,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 2176,
+              "total_tokens": 3246,
+              "cost_currency": "USD",
+              "output_tokens": 1070,
+              "prompt_tokens": 2176,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1070,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3246,
+              "uncached_input_tokens": 2176,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1070
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 10188,
+            "latency_ms": 3841,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 2,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 10188,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": -23,
+                  "objective": "Frame the question and establish the writer's position",
+                  "advisory_words": 85,
+                  "original_words": 108
+                },
+                {
+                  "ref": "b",
+                  "change": -27,
+                  "objective": "Explain the background and competing interests",
+                  "advisory_words": 85,
+                  "original_words": 112
+                },
+                {
+                  "ref": "c",
+                  "change": -33,
+                  "objective": "Develop the first reason and its basis",
+                  "advisory_words": 85,
+                  "original_words": 118
+                },
+                {
+                  "ref": "d",
+                  "change": -28,
+                  "objective": "Show how a concrete example supports the reason",
+                  "advisory_words": 84,
+                  "original_words": 112
+                },
+                {
+                  "ref": "e",
+                  "change": -28,
+                  "objective": "Develop an alternative view fairly",
+                  "advisory_words": 84,
+                  "original_words": 112
+                },
+                {
+                  "ref": "f",
+                  "change": -30,
+                  "objective": "Qualify the claim in light of a limitation",
+                  "advisory_words": 84,
+                  "original_words": 114
+                },
+                {
+                  "ref": "g",
+                  "change": -36,
+                  "objective": "Compare the implications of the two views",
+                  "advisory_words": 84,
+                  "original_words": 120
+                },
+                {
+                  "ref": "h",
+                  "change": -34,
+                  "objective": "Draw a qualified conclusion from the preceding reasons",
+                  "advisory_words": 84,
+                  "original_words": 118
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 914,
+              "repaired_words": 894,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Identify the main message or summarize the text as a whole.",
+                "Use surrounding language to determine the intended sense of a word or phrase.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Derive a warranted implication from textual clues.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Resolve a referring expression or interpret a cohesive link."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 2176,
+                  "total_tokens": 3246,
+                  "cost_currency": "USD",
+                  "output_tokens": 1070,
+                  "prompt_tokens": 2176,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1070,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 3246,
+                  "uncached_input_tokens": 2176,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1070
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 3591,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 3787,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 3591,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 3787,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "failed"
+        },
+        "defects": [
+          {
+            "code": "passage_length",
+            "path": [],
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "category": "structural",
+            "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261227T123147+0330-66aec70a10964ccbb5732dc93285081e",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 5633,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 8948,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 3315,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 8948,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 5633,
+            "observations": 3
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 3315,
+            "observations": 3
+          }
+        },
+        "last_rejection": "passage_length",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1241,
+              "total_tokens": 2395,
+              "cost_currency": "USD",
+              "output_tokens": 1154,
+              "prompt_tokens": 1241,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1154,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2395,
+              "uncached_input_tokens": 1241,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1154
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 10079
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2216,
+              "total_tokens": 3307,
+              "cost_currency": "USD",
+              "output_tokens": 1091,
+              "prompt_tokens": 2216,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1091,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3307,
+              "uncached_input_tokens": 2216,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1091
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 2756
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2176,
+              "total_tokens": 3246,
+              "cost_currency": "USD",
+              "output_tokens": 1070,
+              "prompt_tokens": 2176,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1070,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3246,
+              "uncached_input_tokens": 2176,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1070
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 3841
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "opinion_article",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "passage_draft": "passed",
+              "length_repair_draft": "passed",
+              "passage_length_check": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "scope": "passage",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "passage_length"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "stage_configuration": {
+          "refine": {
+            "digest": "fb7e1d64bc9b152fe17743a6d57d0d15a285fb93be1dcaa4fed15631e5ac0bc4"
+          },
+          "review": {
+            "digest": "3122d1285ffbe084b663e45316465a31aa8427430a9ee24320125dc687f1048c"
+          },
+          "passage": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "questions": {
+            "digest": "7f300713cf0a51982cbc8ca625266e84e06b83ebf5137faa07047190814c76a2"
+          },
+          "length_repair": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "scoped_review": {
+            "digest": "520582962d51ae3dde7bbd8e6e6f24850a8ba1d9128e55d347e5f9b43d422d92"
+          }
+        },
+        "trace_time_to_complete_ms": 17187
+      },
+      "generated_at": "2026-12-27 09:01:48.003759+00:00",
+      "accepted_at": null,
+      "invalidated_at": null
+    },
+    {
+      "id": "6da02c7d-f5d9-44d3-9872-7d0176c2e8af",
+      "language": "en",
+      "blueprint_id": "B2",
+      "blueprint_version": "2.0.0",
+      "target_band": "B2",
+      "skill_version": "2.6.0",
+      "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "status": "rejected",
+      "candidate": null,
+      "public_module": null,
+      "frozen_keys": null,
+      "blind_review": null,
+      "duplicate_checks": null,
+      "module_hash": null,
+      "passage_hashes": null,
+      "semantic_clusters": null,
+      "provenance": {
+        "calls": [
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1303,
+              "total_tokens": 2396,
+              "cost_currency": "USD",
+              "output_tokens": 1093,
+              "prompt_tokens": 1303,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1093,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2396,
+              "uncached_input_tokens": 1303,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1093
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4339,
+            "latency_ms": 10101,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 3,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 4339,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 900,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              91,
+              117,
+              118,
+              119,
+              115,
+              114,
+              116,
+              110
+            ],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1303,
+                  "total_tokens": 2396,
+                  "cost_currency": "USD",
+                  "output_tokens": 1093,
+                  "prompt_tokens": 1303,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1093,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2396,
+                  "uncached_input_tokens": 1303,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1093
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 9684,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 10060,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 9684,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 10060,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 2153,
+              "total_tokens": 3141,
+              "cost_currency": "USD",
+              "output_tokens": 988,
+              "prompt_tokens": 2153,
+              "reasoning_tokens": 0,
+              "completion_tokens": 988,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3141,
+              "uncached_input_tokens": 2153,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 988
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 3,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 10201,
+            "latency_ms": 2756,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 4,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 10201,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": -6,
+                  "objective": "Frame the question and establish the writer's position",
+                  "advisory_words": 85,
+                  "original_words": 91
+                },
+                {
+                  "ref": "b",
+                  "change": -32,
+                  "objective": "Explain the background and competing interests",
+                  "advisory_words": 85,
+                  "original_words": 117
+                },
+                {
+                  "ref": "c",
+                  "change": -33,
+                  "objective": "Develop the first reason and its basis",
+                  "advisory_words": 85,
+                  "original_words": 118
+                },
+                {
+                  "ref": "d",
+                  "change": -35,
+                  "objective": "Show how a concrete example supports the reason",
+                  "advisory_words": 84,
+                  "original_words": 119
+                },
+                {
+                  "ref": "e",
+                  "change": -31,
+                  "objective": "Develop an alternative view fairly",
+                  "advisory_words": 84,
+                  "original_words": 115
+                },
+                {
+                  "ref": "f",
+                  "change": -30,
+                  "objective": "Qualify the claim in light of a limitation",
+                  "advisory_words": 84,
+                  "original_words": 114
+                },
+                {
+                  "ref": "g",
+                  "change": -32,
+                  "objective": "Compare the implications of the two views",
+                  "advisory_words": 84,
+                  "original_words": 116
+                },
+                {
+                  "ref": "h",
+                  "change": -26,
+                  "objective": "Draw a qualified conclusion from the preceding reasons",
+                  "advisory_words": 84,
+                  "original_words": 110
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 900,
+              "repaired_words": 825,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Identify the main message or summarize the text as a whole.",
+                "Use surrounding language to determine the intended sense of a word or phrase.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Derive a warranted implication from textual clues.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Resolve a referring expression or interpret a cohesive link."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 2153,
+                  "total_tokens": 3141,
+                  "cost_currency": "USD",
+                  "output_tokens": 988,
+                  "prompt_tokens": 2153,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 988,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 3141,
+                  "uncached_input_tokens": 2153,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 988
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 2499,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 2701,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 2499,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 2701,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 2033,
+              "total_tokens": 2908,
+              "cost_currency": "USD",
+              "output_tokens": 875,
+              "prompt_tokens": 2033,
+              "reasoning_tokens": 0,
+              "completion_tokens": 875,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2908,
+              "uncached_input_tokens": 2033,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 875
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 4,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 9676,
+            "latency_ms": 3099,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 5,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 9676,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "b",
+                  "change": -9,
+                  "objective": "Explain the background and competing interests",
+                  "advisory_words": 85,
+                  "original_words": 95
+                },
+                {
+                  "ref": "c",
+                  "change": -29,
+                  "objective": "Develop the first reason and its basis",
+                  "advisory_words": 85,
+                  "original_words": 114
+                },
+                {
+                  "ref": "d",
+                  "change": -25,
+                  "objective": "Show how a concrete example supports the reason",
+                  "advisory_words": 84,
+                  "original_words": 109
+                },
+                {
+                  "ref": "e",
+                  "change": -18,
+                  "objective": "Develop an alternative view fairly",
+                  "advisory_words": 84,
+                  "original_words": 102
+                },
+                {
+                  "ref": "f",
+                  "change": -20,
+                  "objective": "Qualify the claim in light of a limitation",
+                  "advisory_words": 84,
+                  "original_words": 104
+                },
+                {
+                  "ref": "g",
+                  "change": -26,
+                  "objective": "Compare the implications of the two views",
+                  "advisory_words": 84,
+                  "original_words": 110
+                },
+                {
+                  "ref": "h",
+                  "change": -23,
+                  "objective": "Draw a qualified conclusion from the preceding reasons",
+                  "advisory_words": 84,
+                  "original_words": 107
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "original_words": 825,
+              "repaired_words": 814,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Identify the main message or summarize the text as a whole.",
+                "Use surrounding language to determine the intended sense of a word or phrase.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Derive a warranted implication from textual clues.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Resolve a referring expression or interpret a cohesive link."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 2033,
+                  "total_tokens": 2908,
+                  "cost_currency": "USD",
+                  "output_tokens": 875,
+                  "prompt_tokens": 2033,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 875,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2908,
+                  "uncached_input_tokens": 2033,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 875
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 2839,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 3043,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 2839,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 3043,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "failed"
+        },
+        "defects": [
+          {
+            "code": "passage_length",
+            "path": [],
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "category": "structural",
+            "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261227T123147+0330-66aec70a10964ccbb5732dc93285081e",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "retry_count": 1,
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 11122,
+            "observations": 6
+          },
+          "total_tokens": {
+            "sum": 17393,
+            "observations": 6
+          },
+          "output_tokens": {
+            "sum": 6271,
+            "observations": 6
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "requests_attempted": 6,
+          "responses_received": 6,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "validation_failures": 6,
+          "reported_total_tokens": {
+            "sum": 17393,
+            "observations": 6
+          },
+          "uncached_input_tokens": {
+            "sum": 11122,
+            "observations": 6
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 6
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 6271,
+            "observations": 6
+          }
+        },
+        "last_rejection": "passage_length",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1241,
+              "total_tokens": 2395,
+              "cost_currency": "USD",
+              "output_tokens": 1154,
+              "prompt_tokens": 1241,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1154,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2395,
+              "uncached_input_tokens": 1241,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1154
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 10079
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2216,
+              "total_tokens": 3307,
+              "cost_currency": "USD",
+              "output_tokens": 1091,
+              "prompt_tokens": 2216,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1091,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3307,
+              "uncached_input_tokens": 2216,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1091
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 2756
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2176,
+              "total_tokens": 3246,
+              "cost_currency": "USD",
+              "output_tokens": 1070,
+              "prompt_tokens": 2176,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1070,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3246,
+              "uncached_input_tokens": 2176,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1070
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 3841
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1303,
+              "total_tokens": 2396,
+              "cost_currency": "USD",
+              "output_tokens": 1093,
+              "prompt_tokens": 1303,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1093,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2396,
+              "uncached_input_tokens": 1303,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1093
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 10101
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2153,
+              "total_tokens": 3141,
+              "cost_currency": "USD",
+              "output_tokens": 988,
+              "prompt_tokens": 2153,
+              "reasoning_tokens": 0,
+              "completion_tokens": 988,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3141,
+              "uncached_input_tokens": 2153,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 988
+            },
+            "attempt": 3,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 2756
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2033,
+              "total_tokens": 2908,
+              "cost_currency": "USD",
+              "output_tokens": 875,
+              "prompt_tokens": 2033,
+              "reasoning_tokens": 0,
+              "completion_tokens": 875,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2908,
+              "uncached_input_tokens": 2033,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 875
+            },
+            "attempt": 4,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 3099
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "opinion_article",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "passage_draft": "passed",
+              "length_repair_draft": "passed",
+              "passage_length_check": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "scope": "passage",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "passage_length",
+          "passage_length"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2,
+          "length_repair": 4
+        },
+        "content_operations": 6,
+        "request_budget_used": 6,
+        "stage_configuration": {
+          "refine": {
+            "digest": "fb7e1d64bc9b152fe17743a6d57d0d15a285fb93be1dcaa4fed15631e5ac0bc4"
+          },
+          "review": {
+            "digest": "3122d1285ffbe084b663e45316465a31aa8427430a9ee24320125dc687f1048c"
+          },
+          "passage": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "questions": {
+            "digest": "7f300713cf0a51982cbc8ca625266e84e06b83ebf5137faa07047190814c76a2"
+          },
+          "length_repair": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "scoped_review": {
+            "digest": "520582962d51ae3dde7bbd8e6e6f24850a8ba1d9128e55d347e5f9b43d422d92"
+          }
+        },
+        "trace_time_to_complete_ms": 33746
+      },
+      "generated_at": "2026-12-27 09:02:05.282953+00:00",
+      "accepted_at": null,
+      "invalidated_at": null
+    },
+    {
+      "id": "176a6705-0521-40fa-a628-0726e98353c9",
+      "language": "en",
+      "blueprint_id": "B2",
+      "blueprint_version": "2.0.0",
+      "target_band": "B2",
+      "skill_version": "2.6.0",
+      "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+      "status": "rejected",
+      "candidate": null,
+      "public_module": null,
+      "frozen_keys": null,
+      "blind_review": null,
+      "duplicate_checks": null,
+      "module_hash": null,
+      "passage_hashes": null,
+      "semantic_clusters": null,
+      "provenance": {
+        "calls": [
+          {
+            "model": "upstage/solar-mini-4-5-free",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0,
+              "input_tokens": 1303,
+              "total_tokens": 2327,
+              "cost_currency": "USD",
+              "output_tokens": 1024,
+              "prompt_tokens": 1303,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1024,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2327,
+              "uncached_input_tokens": 1303,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1024
+            },
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 3,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 4339,
+            "latency_ms": 4706,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 6,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "actual_model": "upstage/solar-mini-4-5-free",
+            "failure_code": "passage_length",
+            "packet_chars": 4339,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 830,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              121,
+              108,
+              109,
+              99,
+              118,
+              99,
+              96,
+              80
+            ],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "upstream_provider": "Upstage",
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0,
+                  "input_tokens": 1303,
+                  "total_tokens": 2327,
+                  "cost_currency": "USD",
+                  "output_tokens": 1024,
+                  "prompt_tokens": 1303,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1024,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2327,
+                  "uncached_input_tokens": 1303,
+                  "provider_reported_cost": 0,
+                  "non_reasoning_output_tokens": 1024
+                },
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "upstage/solar-mini-4-5-free",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "upstage/solar-mini-4-5-free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "upstream_provider": "Upstage",
+                "request_latency_ms": 4458,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 4668,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 4458,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 4668,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 5,
+            "defects": [
+              {
+                "code": "budget",
+                "path": [],
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "outcome": "budget",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "execution",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 9678,
+            "latency_ms": 93,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "json_object",
+            "retry_count": 7,
+            "solve_count": 0,
+            "source_hash": "1899a1d57dcc01a0553670d8ebb8431884fab392c84bba8470974fa9631d7b45",
+            "temperature": null,
+            "failure_code": "budget",
+            "packet_chars": 9678,
+            "failure_stage": "provider_transport",
+            "http_attempts": 0,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "budget",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": -36,
+                  "objective": "Frame the question and establish the writer's position",
+                  "advisory_words": 85,
+                  "original_words": 121
+                },
+                {
+                  "ref": "b",
+                  "change": -23,
+                  "objective": "Explain the background and competing interests",
+                  "advisory_words": 85,
+                  "original_words": 108
+                },
+                {
+                  "ref": "c",
+                  "change": -24,
+                  "objective": "Develop the first reason and its basis",
+                  "advisory_words": 85,
+                  "original_words": 109
+                },
+                {
+                  "ref": "d",
+                  "change": -15,
+                  "objective": "Show how a concrete example supports the reason",
+                  "advisory_words": 84,
+                  "original_words": 99
+                },
+                {
+                  "ref": "e",
+                  "change": -34,
+                  "objective": "Develop an alternative view fairly",
+                  "advisory_words": 84,
+                  "original_words": 118
+                },
+                {
+                  "ref": "f",
+                  "change": -15,
+                  "objective": "Qualify the claim in light of a limitation",
+                  "advisory_words": 84,
+                  "original_words": 99
+                },
+                {
+                  "ref": "g",
+                  "change": -8,
+                  "objective": "Compare the implications of the two views",
+                  "advisory_words": 84,
+                  "original_words": 96
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 0,
+              "original_words": 830,
+              "logical_operations": 1,
+              "reading_opportunities": [
+                "Identify the main message or summarize the text as a whole.",
+                "Use surrounding language to determine the intended sense of a word or phrase.",
+                "Identify the author's position or communicative intent from textual evidence.",
+                "Integrate information from separated parts of the same passage into a single supported interpretation.",
+                "Derive a warranted implication from textual clues.",
+                "Explain the relationship between a claim, reason, and evidence using the text.",
+                "Identify the function, order, or relationship of parts of the discourse.",
+                "Locate or paraphrase information expressly stated in the passage.",
+                "Resolve a referring expression or interpret a cohesive link."
+              ]
+            },
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "upstage/solar-mini-4-5-free",
+            "source_manifest": {
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "e4d21f61cd803e45226f11ac3173f519aa561597de9545f1e79e6c1e9411f1da",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/design.yaml": "514a01ee670925453151b12a36bc8adf9b6856dbfa712b63b03e8c523edf063b",
+              "versions/2.6.0/generate.md": "c6ba05f80d25056e2075db3d63a33198edcdbfa1ebbdfa927850bd0d72204d78",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "850195aae6a946bd9bc1020bbb06e1458ddffda4e47e83d9ea02cf1b13c036cf",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.0.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": false,
+            "competency_version": "1.0.0",
+            "inference_attempts": [],
+            "schema_error_paths": [],
+            "time_to_complete_ms": 73,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "provider_transport": "failed"
+        },
+        "defects": [
+          {
+            "code": "budget",
+            "path": [],
+            "stage": "provider_transport",
+            "entity": null,
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": null,
+            "severity": null
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261227T123147+0330-66aec70a10964ccbb5732dc93285081e",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "retry_count": 2,
+        "trace_usage": {
+          "operations": 8,
+          "input_tokens": {
+            "sum": 12425,
+            "observations": 7
+          },
+          "total_tokens": {
+            "sum": 19720,
+            "observations": 7
+          },
+          "output_tokens": {
+            "sum": 7295,
+            "observations": 7
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "requests_attempted": 7,
+          "responses_received": 7,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "validation_failures": 7,
+          "reported_total_tokens": {
+            "sum": 19720,
+            "observations": 7
+          },
+          "uncached_input_tokens": {
+            "sum": 12425,
+            "observations": 7
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 7
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 7295,
+            "observations": 7
+          }
+        },
+        "last_rejection": "budget",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1241,
+              "total_tokens": 2395,
+              "cost_currency": "USD",
+              "output_tokens": 1154,
+              "prompt_tokens": 1241,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1154,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2395,
+              "uncached_input_tokens": 1241,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1154
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 10079
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2216,
+              "total_tokens": 3307,
+              "cost_currency": "USD",
+              "output_tokens": 1091,
+              "prompt_tokens": 2216,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1091,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3307,
+              "uncached_input_tokens": 2216,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1091
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 2756
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2176,
+              "total_tokens": 3246,
+              "cost_currency": "USD",
+              "output_tokens": 1070,
+              "prompt_tokens": 2176,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1070,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3246,
+              "uncached_input_tokens": 2176,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1070
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 3841
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1303,
+              "total_tokens": 2396,
+              "cost_currency": "USD",
+              "output_tokens": 1093,
+              "prompt_tokens": 1303,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1093,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2396,
+              "uncached_input_tokens": 1303,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1093
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 10101
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2153,
+              "total_tokens": 3141,
+              "cost_currency": "USD",
+              "output_tokens": 988,
+              "prompt_tokens": 2153,
+              "reasoning_tokens": 0,
+              "completion_tokens": 988,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3141,
+              "uncached_input_tokens": 2153,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 988
+            },
+            "attempt": 3,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 2756
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 2033,
+              "total_tokens": 2908,
+              "cost_currency": "USD",
+              "output_tokens": 875,
+              "prompt_tokens": 2033,
+              "reasoning_tokens": 0,
+              "completion_tokens": 875,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2908,
+              "uncached_input_tokens": 2033,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 875
+            },
+            "attempt": 4,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 3099
+          },
+          {
+            "code": "passage_length",
+            "model": "upstage/solar-mini-4-5-free",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0,
+              "input_tokens": 1303,
+              "total_tokens": 2327,
+              "cost_currency": "USD",
+              "output_tokens": 1024,
+              "prompt_tokens": 1303,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1024,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2327,
+              "uncached_input_tokens": 1303,
+              "provider_reported_cost": 0,
+              "non_reasoning_output_tokens": 1024
+            },
+            "attempt": 3,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 4706
+          },
+          {
+            "code": "budget",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 5,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 93
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "opinion_article",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "passage_draft": "passed",
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "budget",
+                "path": [],
+                "scope": "passage",
+                "stage": "provider_transport",
+                "entity": null,
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": null,
+                "severity": null
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 10,
+            "question_slots": [
+              "q-a-1",
+              "q-a-2",
+              "q-a-3",
+              "q-a-4",
+              "q-a-5",
+              "q-a-6",
+              "q-a-7",
+              "q-a-8",
+              "q-a-9",
+              "q-a-10"
+            ],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "passage_length",
+          "passage_length",
+          "budget"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 3,
+          "length_repair": 5
+        },
+        "content_operations": 8,
+        "request_budget_used": 7,
+        "stage_configuration": {
+          "refine": {
+            "digest": "fb7e1d64bc9b152fe17743a6d57d0d15a285fb93be1dcaa4fed15631e5ac0bc4"
+          },
+          "review": {
+            "digest": "3122d1285ffbe084b663e45316465a31aa8427430a9ee24320125dc687f1048c"
+          },
+          "passage": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "questions": {
+            "digest": "7f300713cf0a51982cbc8ca625266e84e06b83ebf5137faa07047190814c76a2"
+          },
+          "length_repair": {
+            "digest": "4c8a1fcfd3ac030378c870d59908151237c0dce711c7f441e1109424e3a573df"
+          },
+          "scoped_review": {
+            "digest": "520582962d51ae3dde7bbd8e6e6f24850a8ba1d9128e55d347e5f9b43d422d92"
+          }
+        },
+        "trace_time_to_complete_ms": 38968
+      },
+      "generated_at": "2026-12-27 09:02:21.844785+00:00",
+      "accepted_at": null,
+      "invalidated_at": null
+    }
+  ],
+  "outcomes": [
+    {
+      "outcome": "blocking_structural_defect",
+      "partial": false,
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": false,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 5633,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 8948,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 3315,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 8948,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 5633,
+            "observations": 3
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 3315,
+            "observations": 3
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "defects": [
+        {
+          "code": "passage_length",
+          "path": [],
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "first_failing_stage": "passage_length_check",
+      "recovery": null
+    },
+    {
+      "outcome": "blocking_structural_defect",
+      "partial": false,
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": false,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 6,
+        "request_budget_used": 6,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 11122,
+            "observations": 6
+          },
+          "total_tokens": {
+            "sum": 17393,
+            "observations": 6
+          },
+          "output_tokens": {
+            "sum": 6271,
+            "observations": 6
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "requests_attempted": 6,
+          "responses_received": 6,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 6
+          },
+          "validation_failures": 6,
+          "reported_total_tokens": {
+            "sum": 17393,
+            "observations": 6
+          },
+          "uncached_input_tokens": {
+            "sum": 11122,
+            "observations": 6
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 6
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 6271,
+            "observations": 6
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "failed"
+      },
+      "defects": [
+        {
+          "code": "passage_length",
+          "path": [],
+          "stage": "passage_length_check",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "Keep the passage prose within the required word range; the backend computes word_count from the prose.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "first_failing_stage": "passage_length_check",
+      "recovery": null
+    },
+    {
+      "outcome": "provider_failure",
+      "partial": false,
+      "response_decoded": false,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": false,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "resource_accounting": {
+        "content_operations": 8,
+        "request_budget_used": 7,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1
+        },
+        "trace_usage": {
+          "operations": 8,
+          "input_tokens": {
+            "sum": 12425,
+            "observations": 7
+          },
+          "total_tokens": {
+            "sum": 19720,
+            "observations": 7
+          },
+          "output_tokens": {
+            "sum": 7295,
+            "observations": 7
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "requests_attempted": 7,
+          "responses_received": 7,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 7
+          },
+          "validation_failures": 7,
+          "reported_total_tokens": {
+            "sum": 19720,
+            "observations": 7
+          },
+          "uncached_input_tokens": {
+            "sum": 12425,
+            "observations": 7
+          },
+          "provider_reported_cost": {
+            "sum": 0,
+            "observations": 7
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 7295,
+            "observations": 7
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "defects": [
+        {
+          "code": "budget",
+          "path": [],
+          "stage": "provider_transport",
+          "entity": null,
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": null,
+          "severity": null
+        }
+      ],
+      "first_failing_stage": "passage_length_check",
+      "recovery": null
+    }
+  ],
+  "ledger": {
+    "candidate_attempts": 3,
+    "logical_operations_started": 8,
+    "logical_operations_completed": 8,
+    "open_or_unverified_legacy_operations": 0,
+    "legacy_attempts_without_rows": 0,
+    "approved_candidates": 0,
+    "preflight_requests": null,
+    "resources": {
+      "operations": 8,
+      "requests_attempted": 7,
+      "responses_received": 7,
+      "validation_failures": 7,
+      "input_tokens": {
+        "sum": 12425,
+        "observations": 7
+      },
+      "output_tokens": {
+        "sum": 7295,
+        "observations": 7
+      },
+      "total_tokens": {
+        "sum": 19720,
+        "observations": 7
+      },
+      "reported_total_tokens": {
+        "sum": 19720,
+        "observations": 7
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 7
+      },
+      "uncached_input_tokens": {
+        "sum": 12425,
+        "observations": 7
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 7
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 7
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 7295,
+        "observations": 7
+      },
+      "provider_reported_cost": {
+        "sum": 0,
+        "observations": 7
+      }
+    },
+    "http_attempts_by_stage": {
+      "length_repair": 4,
+      "passage": 3
+    },
+    "http_attempts_by_route": [
+      {
+        "provider": "kilo",
+        "requested_model": "upstage/solar-mini-4-5-free",
+        "actual_model": "upstage/solar-mini-4-5-free",
+        "upstream_provider": "Upstage",
+        "http_attempts": 7
+      }
+    ],
+    "http_attempt_outcomes": {
+      "returned": 7
+    },
+    "observed_content_responses": 7,
+    "decoded_json_responses": 7,
+    "structurally_valid_responses": 0,
+    "locally_valid_candidates": 0
+  },
+  "sync": {
+    "matched": true,
+    "posts": 7
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "sequence": 23,
+  "timestamp_utc": "2026-12-28T19:43:45.750464Z",
+  "timestamp_local": "2026-12-28T23:13:45.750464+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:13:45 +0330",
+  "filename": "20261228-231345+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "25ebc233-00c5-4783-bdda-073ad9ceb32d",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "25ebc233-00c5-4783-bdda-073ad9ceb32d",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "work and social change",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-4",
+                "q-a-5"
+              ]
+            },
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "required_opportunities": [
+        {
+          "slot": "q-a-1",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-d",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+          "requirement": "A referring expression with one defensible antecedent and three credible, difficulty-appropriate alternatives that passage evidence eliminates. Include a prior antecedent of at most four words and three genuine competing antecedents that the text rules out. Integrate the competing entities or concepts naturally in the discourse."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        }
+      ],
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "Work, Worth, and the Claims of Change",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Factories close. Offices empty. A manager posts the news at noon, and within an hour the parking lot is half empty. Ana reads the message on her phone and calls her mother. This is the everyday face of economic change. We often treat such change as progress, a wave that inevitably lifts everyone. I do not. I see work as more than income. It is also a place where people make a self. A wage buys food and rent, but a job also gives a person a role, a routine, and a reason to be somewhere at eight in the morning. Take away the job, and something less visible disappears too. That view drives the argument here."
+            },
+            {
+              "ref": "b",
+              "text": "The background matters. For a century, steady jobs gave millions a firm footing. A single factory could support a whole town: the school, the church, the diner, the hardware store. Then automation and trade shifted the ground. Some gains went to owners and consumers, who enjoyed cheaper goods and higher returns. Some costs fell on workers and towns, which lost wages, population, and confidence. Both stories are true, and neither cancels the other. A fair argument must hold them together rather than choose the comfortable half. I try to do that."
+            },
+            {
+              "ref": "c",
+              "text": "My first reason is simple but easily overlooked. Work builds skill, pride, and belonging. A job teaches a person how to be useful, and usefulness is not only a private feeling; it is confirmed by other people who depend on the work being done. It also places that person among others, in a shared schedule and a shared set of names. When the job goes, those goods often go too. They do not appear in paychecks, and no statistic records them. Yet they shape a life, quietly and continuously. This loss is real even when the bank balance looks the same."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a concrete case. A plant closes in a town built around it. The factory job paid well. It also organized the week, from the Monday shift to the Friday whistle. It gave neighbors a shared purpose. Some workers retrain and move. Others stay and search, driving an hour for interviews that lead nowhere. The skills remain. They simply have no setting in which to be used. A call center opens. The pay is lower. The work is watched, timed, and scripted. That is not the same. Ana learns this when her mother says, “Your father was somebody there.”"
+            },
+            {
+              "ref": "e",
+              "text": "An alternative view deserves a fair hearing. Economists say change creates new roles, and historically it often has. They point to cheaper goods for everyone, which help the poor most of all. They also note that workers can retrain, and many do, finding better-paid work in new sectors. This view has force. It explains why many people gain and why blocking change can protect the wrong things. It does not explain why some places lose twice. First they lose the work. Then they lose the young, who leave for cities and do not return. The claim is true in part. It misses local weight."
+            },
+            {
+              "ref": "f",
+              "text": "Yet I must qualify my own claim. Not every loss deserves a rescue, and nostalgia is a poor guide to policy. Sometimes a job is bad. It can be dangerous, dull, or demeaning, and its disappearance may be a release rather than a wound. In that case, closing may help. The question is not “old or new,” nor “protect or adapt.” It is who bears the cost and who gets the gain, and whether anyone is counting. The argument must ask that question carefully. Otherwise it becomes sentiment, and sentiment persuades no one who was not already persuaded."
+            },
+            {
+              "ref": "g",
+              "text": "The two views differ in implication. If work is only income, then cheaper goods and new jobs can settle the matter, and any remaining loss is merely transitional. If work is also identity, then a town can lose more than wages. It can lose its story: the way people describe themselves, the reasons they give for staying, the names on the memorial. The economist counts the first and calls it complete. The worker lives the second and is told it cannot be counted. A good reading of this issue must count both. That is the test."
+            },
+            {
+              "ref": "h",
+              "text": "My conclusion is therefore qualified. I do not oppose change, and I do not pretend that old jobs can be frozen in place. I oppose cost-blind change that records the gains and forgets the losses. Policy should protect income and dignity together, not one at the expense of the other. It should help people move, but also help places last through the transition. It should treat work as a material fact and a social one at the same time. Change is welcome. Its costs must be named, and named before the damage is done. That is the argument I offer."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 806,
+        "target_words": 675,
+        "target_change": -131,
+        "minimum_change": 56,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "original_words": 117,
+            "change": -32,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "original_words": 91,
+            "change": -6,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "original_words": 101,
+            "change": -16,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "original_words": 99,
+            "change": -15,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "original_words": 104,
+            "change": -20,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "original_words": 98,
+            "change": -14,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "original_words": 96,
+            "change": -12,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "original_words": 100,
+            "change": -16,
+            "target_words": 84
+          }
+        ],
+        "last_attempt": {
+          "paragraph_words": [
+            117,
+            91,
+            101,
+            99,
+            104,
+            98,
+            96,
+            100
+          ],
+          "passage_words": 806,
+          "distance_to_range": 56,
+          "improved": true
+        }
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": {
+            "paragraph_words": [
+              117,
+              91,
+              101,
+              99,
+              104,
+              98,
+              96,
+              100
+            ],
+            "passage_words": 806,
+            "distance_to_range": 56,
+            "improved": true
+          },
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000023-20261228-231345+0330-length_repair-operation-started.json"
+}

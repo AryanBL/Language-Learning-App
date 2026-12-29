@@ -1,0 +1,194 @@
+{
+  "sequence": 4,
+  "timestamp_utc": "2026-12-28T09:32:16.805534Z",
+  "timestamp_local": "2026-12-28T13:02:16.805534+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:02:16 +0330",
+  "filename": "20261228-130216+0330",
+  "stage": "passage",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "module_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-4",
+                "q-a-5",
+                "q-a-6"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "passage_plan": {
+        "target_words": 675,
+        "reading_opportunities": [
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Identify the main message or summarize the text as a whole."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84
+          }
+        ]
+      },
+      "segment": "passage",
+      "_http_reserve": 4
+    }
+  },
+  "artifact": "events/000004-20261228-130216+0330-passage-operation-started.json"
+}

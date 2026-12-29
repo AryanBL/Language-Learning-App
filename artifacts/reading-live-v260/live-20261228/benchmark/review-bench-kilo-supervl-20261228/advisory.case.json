@@ -1,0 +1,650 @@
+{
+  "case": "advisory",
+  "result": {
+    "case": "advisory",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 28507,
+    "usage": {
+      "prompt_tokens": 4797,
+      "input_tokens": 4797,
+      "completion_tokens": 1551,
+      "output_tokens": 1551,
+      "total_tokens": 6348,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 4797,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 6348
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "review_quality_writing_burden_appropriate",
+    "error_source": "contract",
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": false,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": false,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "distractors",
+        "severity": "major",
+        "affected": [
+          "q-a-4"
+        ],
+        "reason": "Expression fails contractual rules: opening pronoun in b1 is 'Its', not paragraph-opening 'It'; exact repetition of 'It' in b2 makes paragraph-level count fail; options do not all meet noun-phrase formatting.",
+        "evidence": [
+          "b1",
+          "b2"
+        ],
+        "scope": "question",
+        "intended_difficulty": "A2",
+        "estimated_difficulty": "UNSOLVABLE",
+        "reading_operation": "reference resolution"
+      },
+      {
+        "dimension": "distractors",
+        "severity": "minor",
+        "affected": [
+          "q-a-6"
+        ],
+        "reason": "No grammatical opening ending '...'; paragraph b option lacks semantics tied to transport.",
+        "evidence": [
+          "b",
+          "stem"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B1",
+        "estimated_difficulty": "UNSOLVABLE",
+        "reading_operation": "sentence-ending completion"
+      }
+    ],
+    "units": {
+      "q-a-1": {
+        "explanation": "Paragraph a names King Street in its first sentence.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a states that the blue return box stands beside the front steps.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "Paragraph c means unused available capacity in the staffing rota.",
+        "confidence": null,
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "UNSOLVED because the expression and options violate the reference-identification contract: paragraph b opens with Its, not It, and It repeats later; options include sentences.",
+        "confidence": null,
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            },
+            {
+              "paragraph": "b",
+              "text": "It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "Paragraph a proposes testing a narrower extension at this branch first rather than asking every branch to stay open each evening.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "UNSOLVED: group g-e has no grammatical continuation attached to the stem; options are not valid sentence endings.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "King Street has the advantage that someone can reach the reading room and leave again without arranging a lift or paying for a taxi."
+            }
+          ],
+          "sentence_ids": [
+            "b5"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "UNSOLVED: no option is a grammatical sentence ending.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f introduces the cost that moving evening cover from the afternoon may make existing desk users wait, recording delays alongside visits, which qualifies the proposal.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            },
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph f states the later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f4"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph f asks the trial to record delays alongside visits locally; paragraph g adds that results travel cautiously because transport links differ and must be examined before another branch copies the schedule.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The council should record delays in the existing service alongside visits during the extension."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "g3"
+          ]
+        }
+      }
+    }
+  },
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "usage": {
+    "prompt_tokens": 4797,
+    "input_tokens": 4797,
+    "completion_tokens": 1551,
+    "output_tokens": 1551,
+    "total_tokens": 6348,
+    "cached_input_tokens": 0,
+    "uncached_input_tokens": 4797,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost": 0,
+    "reported_total_tokens": 6348
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "kilo",
+    "adapter": "kilo",
+    "transport": "chat_completions",
+    "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning": {
+        "effort": "none"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 1842,
+    "http_status": 200,
+    "upstream_provider": "Nvidia",
+    "usage": {
+      "prompt_tokens": 4797,
+      "input_tokens": 4797,
+      "completion_tokens": 1551,
+      "output_tokens": 1551,
+      "total_tokens": 6348,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 4797,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost": 0,
+      "reported_total_tokens": 6348
+    },
+    "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 28335,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning": {
+            "effort": "none"
+          }
+        },
+        "reasoning_control": "disable_requested",
+        "request_latency_ms": 1842,
+        "http_status": 200,
+        "upstream_provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 4797,
+          "input_tokens": 4797,
+          "completion_tokens": 1551,
+          "output_tokens": 1551,
+          "total_tokens": 6348,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 4797,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost": 0,
+          "reported_total_tokens": 6348
+        },
+        "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 28335,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  },
+  "normalized_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": false,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": false,
+      "passages_independent": true
+    },
+    "findings": [
+      {
+        "dimension": "distractors",
+        "severity": "major",
+        "affected": [
+          "q-a-4"
+        ],
+        "reason": "Expression fails contractual rules: opening pronoun in b1 is 'Its', not paragraph-opening 'It'; exact repetition of 'It' in b2 makes paragraph-level count fail; options do not all meet noun-phrase formatting.",
+        "evidence": [
+          "b1",
+          "b2"
+        ],
+        "scope": "question",
+        "intended_difficulty": "A2",
+        "estimated_difficulty": "UNSOLVABLE",
+        "reading_operation": "reference resolution"
+      },
+      {
+        "dimension": "distractors",
+        "severity": "minor",
+        "affected": [
+          "q-a-6"
+        ],
+        "reason": "No grammatical opening ending '...'; paragraph b option lacks semantics tied to transport.",
+        "evidence": [
+          "b",
+          "stem"
+        ],
+        "scope": "question",
+        "intended_difficulty": "B1",
+        "estimated_difficulty": "UNSOLVABLE",
+        "reading_operation": "sentence-ending completion"
+      }
+    ],
+    "units": [
+      {
+        "explanation": "Paragraph a names King Street in its first sentence.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        },
+        "question": "q-a-1"
+      },
+      {
+        "explanation": "Paragraph a states that the blue return box stands beside the front steps.",
+        "confidence": null,
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        },
+        "question": "q-a-2"
+      },
+      {
+        "explanation": "Paragraph c means unused available capacity in the staffing rota.",
+        "confidence": null,
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        },
+        "question": "q-a-3"
+      },
+      {
+        "explanation": "UNSOLVED because the expression and options violate the reference-identification contract: paragraph b opens with Its, not It, and It repeats later; options include sentences.",
+        "confidence": null,
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            },
+            {
+              "paragraph": "b",
+              "text": "It makes a second trip forty minutes later."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2"
+          ]
+        },
+        "question": "q-a-4"
+      },
+      {
+        "explanation": "Paragraph a proposes testing a narrower extension at this branch first rather than asking every branch to stay open each evening.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        },
+        "question": "q-a-5"
+      },
+      {
+        "explanation": "UNSOLVED: group g-e has no grammatical continuation attached to the stem; options are not valid sentence endings.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "King Street has the advantage that someone can reach the reading room and leave again without arranging a lift or paying for a taxi."
+            }
+          ],
+          "sentence_ids": [
+            "b5"
+          ]
+        },
+        "question": "q-a-6"
+      },
+      {
+        "explanation": "UNSOLVED: no option is a grammatical sentence ending.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d4"
+          ]
+        },
+        "question": "q-a-7"
+      },
+      {
+        "explanation": "Paragraph f introduces the cost that moving evening cover from the afternoon may make existing desk users wait, recording delays alongside visits, which qualifies the proposal.",
+        "confidence": null,
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            },
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f2",
+            "f4"
+          ]
+        },
+        "question": "q-a-8"
+      },
+      {
+        "explanation": "Paragraph f states the later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "A later closing time is worth keeping only if it improves access without creating a comparable barrier earlier in the day."
+            }
+          ],
+          "sentence_ids": [
+            "f4"
+          ]
+        },
+        "question": "q-a-9"
+      },
+      {
+        "explanation": "Paragraph f asks the trial to record delays alongside visits locally; paragraph g adds that results travel cautiously because transport links differ and must be examined before another branch copies the schedule.",
+        "confidence": null,
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The council should record delays in the existing service alongside visits during the extension."
+            },
+            {
+              "paragraph": "g",
+              "text": "Before another branch copies the schedule, it should examine when people can reach the building and when they can leave."
+            }
+          ],
+          "sentence_ids": [
+            "f3",
+            "g3"
+          ]
+        },
+        "question": "q-a-10"
+      }
+    ]
+  },
+  "normalization_records": [
+    "unpack_review_slots"
+  ],
+  "normalization_error": null
+}

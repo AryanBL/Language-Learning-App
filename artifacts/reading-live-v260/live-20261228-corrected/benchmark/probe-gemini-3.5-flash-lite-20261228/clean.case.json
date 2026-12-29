@@ -1,0 +1,381 @@
+{
+  "case": "clean",
+  "result": {
+    "case": "clean",
+    "expected_acceptance": true,
+    "review_requested": true,
+    "latency_ms": 5876,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1752,
+      "output_tokens": 1752,
+      "total_tokens": 6799,
+      "reported_total_tokens": 6799
+    },
+    "schema_valid": true,
+    "normalizations": [
+      "unpack_review_slots"
+    ],
+    "contract_valid": false,
+    "review_error": "reference_target",
+    "error_source": "contract",
+    "defects": [
+      {
+        "stage": "review_response_evidence",
+        "code": "reference_target",
+        "entity": "q-a-4",
+        "path": [
+          "evidence"
+        ],
+        "observed": {
+          "classification": "invalid_semantic_reference",
+          "reason": "public_expression_not_cited",
+          "selected_option_id": "option-866891a566d2a16acdd9bbbc86dbae27",
+          "selected_option_text": "The evening bus",
+          "target_match_count": 0,
+          "expression": {
+            "id": "expression-278ae447c7b2c09498b3829073e818eb",
+            "passage_id": "passage-53c54429b6c252064bf9ff1f161e8b09",
+            "paragraph_id": "para-85c839df11cdc47c3c9b8529d779fb84",
+            "paragraph_ref": "b",
+            "sentence_ids": [
+              "b2"
+            ],
+            "start": 42,
+            "end": 44,
+            "offset_unit": "paragraph_character",
+            "text": "It"
+          }
+        },
+        "category": "contract",
+        "severity": null,
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "expected": "Cite the public expression and the exact text of the chosen option.",
+        "required_correction": "Cite the public expression and the exact text of the chosen option.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "questions",
+          "options"
+        ],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_review"
+      }
+    ],
+    "posts_used": 1
+  },
+  "decoded_value": {
+    "quality": {
+      "cefr_plausible": true,
+      "competency_fit": true,
+      "distractors_plausible": true,
+      "free_of_cross_item_leakage": true,
+      "fair_and_accessible": true,
+      "topic_and_genre_fit": true,
+      "writing_burden_appropriate": true,
+      "passages_independent": true
+    },
+    "findings": [],
+    "units": {
+      "q-a-1": {
+        "explanation": "Paragraph a states that the public library is on King Street.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "King Street",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "On King Street, the public library closes at six."
+            }
+          ],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      },
+      "q-a-2": {
+        "explanation": "Paragraph a mentions that its return box is blue.",
+        "confidence": "high",
+        "family": "SHORT_ANSWER",
+        "answer": "blue",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Its blue return box stands beside the front steps."
+            }
+          ],
+          "sentence_ids": [
+            "a2"
+          ]
+        }
+      },
+      "q-a-3": {
+        "explanation": "In paragraph c, 'slack in the staffing rota' refers to available employee capacity where staff members overlap.",
+        "confidence": "high",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "The municipal budget is tight, but there is some slack in the staffing rota on Thursdays."
+            }
+          ],
+          "sentence_ids": [
+            "c1"
+          ]
+        }
+      },
+      "q-a-4": {
+        "explanation": "In paragraph b, the second sentence starts with 'It', which refers back to the previously mentioned 'The evening bus'.",
+        "confidence": "high",
+        "family": "REFERENCE_IDENTIFICATION",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "b",
+              "text": "The evening bus stops beside the library."
+            }
+          ],
+          "sentence_ids": [
+            "b1"
+          ]
+        }
+      },
+      "q-a-5": {
+        "explanation": "The author repeatedly proposes a narrower or limited test extension at the King Street branch before expanding or making permanent changes.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Instead of asking every branch to stay open each evening, the council should test a narrower extension at this branch first."
+            }
+          ],
+          "sentence_ids": [
+            "a5"
+          ]
+        }
+      },
+      "q-a-6": {
+        "explanation": "Paragraph c explains that staff already overlap on Thursdays for tasks like processing deliveries and requests, so some routine back-office work can wait until the following morning.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "c",
+              "text": "Two employees already overlap at the end of the afternoon while they check deliveries and prepare requests. A trial could move that overlap to a later hour and leave routine processing for the following morning."
+            }
+          ],
+          "sentence_ids": [
+            "c2",
+            "c3"
+          ]
+        }
+      },
+      "q-a-7": {
+        "explanation": "Paragraph d uses the example of an online housing form to illustrate that visitors require human assistance rather than just lockers.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "b",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "That proposal sounds efficient until we ask which parts of the service need a person. A reader who cannot finish an online housing form gains little from a locker."
+            }
+          ],
+          "sentence_ids": [
+            "d3",
+            "d4"
+          ]
+        }
+      },
+      "q-a-8": {
+        "explanation": "Paragraph f addresses the potential trade-off that shifting evening cover might cause delays for people who rely on daytime staffed desks.",
+        "confidence": "high",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "If the branch moves its evening cover from the afternoon, some people who already rely on a staffed desk may have to wait."
+            }
+          ],
+          "sentence_ids": [
+            "f2"
+          ]
+        }
+      },
+      "q-a-9": {
+        "explanation": "Paragraph e explicitly asserts that attracting a crowd or a big audience on its first evening would prove very little, meaning it offers insufficient evidence by itself.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "c",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "A quiet reading room on one Thursday proves very little, and attracting a crowd on its first evening would prove equally little."
+            }
+          ],
+          "sentence_ids": [
+            "e2"
+          ]
+        }
+      },
+      "q-a-10": {
+        "explanation": "Paragraph f asks the trial to measure local visits and delays, while paragraph g qualifies this by warning that transport links are part of the treatment, advising caution before transferring results.",
+        "confidence": "high",
+        "family": "MULTIPLE_CHOICE",
+        "answer": "d",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "f",
+              "text": "The trial is a way to test this trade off in a branch where we can observe both sides."
+            },
+            {
+              "paragraph": "g",
+              "text": "That qualification also explains why the King Street results should travel cautiously. Its transport links are part of the treatment, even though the library controls only its own timetable."
+            }
+          ],
+          "sentence_ids": [
+            "f5",
+            "g1",
+            "g2"
+          ]
+        }
+      }
+    }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "usage": {
+    "prompt_tokens": 5047,
+    "input_tokens": 5047,
+    "completion_tokens": 1752,
+    "output_tokens": 1752,
+    "total_tokens": 6799,
+    "reported_total_tokens": 6799
+  },
+  "configured_metadata": {
+    "configuration_version": 1,
+    "provider": "gemini",
+    "adapter": "custom",
+    "transport": "chat_completions",
+    "requested_model": "gemini-3.5-flash-lite",
+    "model_alias_for": null,
+    "output_mode": "strict_json_schema",
+    "max_completion_tokens": 5000,
+    "timeout_seconds": 120.0,
+    "deadline_seconds": 180.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": null,
+    "reasoning_effort": "minimal",
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "operation": "review",
+    "wire_reasoning": {
+      "reasoning_effort": "minimal"
+    },
+    "request_latency_ms": 5673,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 5047,
+      "input_tokens": 5047,
+      "completion_tokens": 1752,
+      "output_tokens": 1752,
+      "total_tokens": 6799,
+      "reported_total_tokens": 6799
+    },
+    "actual_model": "gemini-3.5-flash-lite",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 5710,
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "gemini",
+        "adapter": "custom",
+        "transport": "chat_completions",
+        "requested_model": "gemini-3.5-flash-lite",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": null,
+        "reasoning_effort": "minimal",
+        "thinking_budget": null,
+        "operation": "review",
+        "wire_reasoning": {
+          "reasoning_effort": "minimal"
+        },
+        "request_latency_ms": 5673,
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 5047,
+          "input_tokens": 5047,
+          "completion_tokens": 1752,
+          "output_tokens": 1752,
+          "total_tokens": 6799,
+          "reported_total_tokens": 6799
+        },
+        "actual_model": "gemini-3.5-flash-lite",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 5710,
+        "segment": "review",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "normalizations": []
+  }
+}

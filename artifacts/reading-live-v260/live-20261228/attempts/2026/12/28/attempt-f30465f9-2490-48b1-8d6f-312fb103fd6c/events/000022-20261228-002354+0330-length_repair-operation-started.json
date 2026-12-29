@@ -1,0 +1,280 @@
+{
+  "sequence": 22,
+  "timestamp_utc": "2026-12-27T20:53:54.411459Z",
+  "timestamp_local": "2026-12-28T00:23:54.411459+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:23:54 +0330",
+  "filename": "20261228-002354+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "11b090ad-0a8f-4f9e-b471-5f12b9b7c651",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "11b090ad-0a8f-4f9e-b471-5f12b9b7c651",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-g"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-g"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-5",
+                "q-a-6"
+              ]
+            },
+            {
+              "ref": "g-g",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-9",
+                "q-a-10"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 2,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Fruit Stall",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "A wooden crate sits on the stone step outside the small house, and its weight settles into the porch boards each morning. Inside the crate are seventeen red apples and a single bruised pear, arranged so that the bruised pear rests near the front edge where it is visible to anyone who pauses. The crate itself is stained by years of damp and sun, its slats worn smooth where hands have lifted it down from the cart. This arrangement is not accidental; it marks a routine that has continued long enough for the wood to record the pattern of its placement. The fruit, the crate, and the step together form a small tableau that neighbours recognize without needing an explanation."
+            },
+            {
+              "ref": "b",
+              "text": "Mrs Alvarez purchased the fruit at the market on Thursday morning, when the stalls were still damp from overnight mist and the early customers were selecting their weekly supplies. She carries the crate home along the same street, sets it down on the step, and arranges the fruit in exactly the same order every week: the apples grouped by size, their stems aligned, and the bruised pear placed last as though acknowledging its imperfection. This repetition has become so habitual that she no longer thinks about the sequence, yet her hands move through it with the precision of someone who has measured the gesture hundreds of times. The market, the walk home, and the placement on the step constitute a ritual that connects her household to the wider neighbourhood."
+            },
+            {
+              "ref": "c",
+              "text": "Neighbours pause at the gate as they pass, drawn by the sight of the crate and the familiar figure of Mrs Alvarez tending to the fruit. Beside the door rests a chipped blue ledger, its pages softened by handling and its ink slightly faded at the margins. Those who stop add their names to the ledger, sometimes recording the date, sometimes noting which fruit they prefer, and sometimes simply signing as evidence that they were present. The ledger functions as a communal memory, a tangible record of who has acknowledged the ritual and when. Each entry is brief, yet the accumulation of names creates a chronology of neighbourhood attention that extends far beyond any single transaction."
+            },
+            {
+              "ref": "d",
+              "text": "A child placed a red marble on the top apple last Tuesday, leaving the small glass sphere there as though it were an offering or a marker. The marble caught the afternoon light and reflected the street, the house, and the sky in distorted miniature, turning the ordinary apple into something momentarily strange. No one removed it immediately; the fruit remained undisturbed beneath the marble while the day passed and the light shifted. The incident is small, yet it reveals how the routine invites intervention and observation, allowing even a child to participate in the quiet economy of the step by adding a transient object to the established arrangement."
+            },
+            {
+              "ref": "e",
+              "text": "The grocer across the street keeps his own list in ink, a ledger bound in leather that records debts, deliveries, and the names of customers who buy on account. His records are commercial, precise, and organized by transaction rather than by visit, and they remain behind the counter where only he can consult them. Unlike the chipped blue ledger beside the door, his list is not open to neighbours who happen to pause, nor does it invite signatures from passersby. The contrast between the two records highlights different forms of documentation: one public, informal, and cumulative; the other private, formal, and strictly functional."
+            },
+            {
+              "ref": "f",
+              "text": "Yet no one visits the shop after rain, when the street becomes slick and the awning drips steadily onto the pavement. The grocer waits behind his counter during those hours, his ink ledger open but unconsulted, while the neighbourhood retreats indoors and the footpath outside his door remains empty. The rain imposes a constraint on the usual rhythm of exchange, suspending the commercial interaction that defines the rest of the week. This interruption reveals how dependent both the shop and the step are on weather and on the willingness of people to move through the street."
+            },
+            {
+              "ref": "g",
+              "text": "Memory here follows footsteps rather than dates, which means that the neighbourhood recalls events by where they occurred and who was present, not by the precise day recorded in any ledger. The red marble on the apple, Mrs Alvarez’s Thursday routine, and the names in the blue ledger are connected in residents’ minds by the geography of the step and the gate, not by a calendar. This way of remembering privileges physical presence and repeated action over exact chronology, allowing the community to preserve its history through the landmarks of daily life."
+            },
+            {
+              "ref": "h",
+              "text": "The step remembers more than the ledger ever could, because it holds the pressure of countless feet, the stain of wet fruit, and the trace of the red marble long after the ink has faded. Wood retains impressions that paper cannot capture, and the repeated return to the same place embeds the routine into the very structure of the porch. While the ledger records names and dates, the step records presence itself, preserving the wider significance of the ritual through the accumulated evidence of ordinary use."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 851,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the main message or summarize the text as a whole.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Derive a warranted implication from textual clues.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "advisory_words": 85,
+            "original_words": 120,
+            "change": -35
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "advisory_words": 85,
+            "original_words": 129,
+            "change": -44
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "advisory_words": 85,
+            "original_words": 116,
+            "change": -31
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "advisory_words": 84,
+            "original_words": 109,
+            "change": -25
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "advisory_words": 84,
+            "original_words": 103,
+            "change": -19
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "advisory_words": 84,
+            "original_words": 96,
+            "change": -12
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "advisory_words": 84,
+            "original_words": 92,
+            "change": -8
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "advisory_words": 84,
+            "original_words": 86,
+            "change": -2
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "851",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation",
+            "unaffected_slots"
+          ]
+        }
+      ]
+    }
+  },
+  "artifact": "events/000022-20261228-002354+0330-length_repair-operation-started.json"
+}

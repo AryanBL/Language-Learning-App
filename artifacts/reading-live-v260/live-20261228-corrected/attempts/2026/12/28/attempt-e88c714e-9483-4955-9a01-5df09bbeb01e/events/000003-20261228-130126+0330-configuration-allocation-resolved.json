@@ -1,0 +1,269 @@
+{
+  "sequence": 3,
+  "timestamp_utc": "2026-12-28T09:31:26.589575Z",
+  "timestamp_local": "2026-12-28T13:01:26.589575+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:01:26 +0330",
+  "filename": "20261228-130126+0330",
+  "stage": "configuration",
+  "event": "allocation-resolved",
+  "status": "passed",
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "module_id": "ef3c08d0-0883-424c-a2d6-74d4da56a64b",
+    "blueprint": {
+      "id": "B2",
+      "version": "2.6.0",
+      "competency_version": "1.0.0",
+      "intended_use": "full module",
+      "target_band": "B2",
+      "passage_count": 1,
+      "scoring_unit_count": 10,
+      "require_independent_passages": true,
+      "passage_specs": [
+        {
+          "difficulty_bands": {
+            "R02": "A1",
+            "R03": "A2",
+            "R06": "A2",
+            "R01": "B1",
+            "R04": "B1",
+            "R08": "B2",
+            "R07": "C1",
+            "R09": "C2",
+            "R05": "C2"
+          },
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "blocks": [
+            "short:02,02",
+            "vocab:03",
+            "ref:06",
+            "choice:01",
+            "endings:04,08,05",
+            "choice:07,09"
+          ],
+          "band": "B2",
+          "count": 1,
+          "scoring_units_per_passage": 10,
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "genre_purposes": {
+            "opinion_article": "information_and_argument",
+            "feature_article": "information_and_argument",
+            "formal_correspondence": "correspondence",
+            "reflective_narrative": "leisure"
+          },
+          "allowed_topics": [
+            "public services",
+            "technology in daily life",
+            "community decisions"
+          ],
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots.",
+          "allowed_competencies": [
+            "R02",
+            "R03",
+            "R06",
+            "R01",
+            "R04",
+            "R08",
+            "R07",
+            "R09",
+            "R05"
+          ],
+          "family_max_units_per_passage": {
+            "SHORT_ANSWER": 4,
+            "VOCABULARY_IN_CONTEXT": 4,
+            "REFERENCE_IDENTIFICATION": 4,
+            "MULTIPLE_CHOICE": 4,
+            "MATCHING_SENTENCE_ENDINGS": 4
+          },
+          "extractive_units_per_passage": {
+            "min": 0,
+            "max": 3
+          },
+          "extractive_max_words": {
+            "SHORT_ANSWER": 4
+          }
+        }
+      ],
+      "module_competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "band_requirements": [],
+      "min_distinct_families": 3,
+      "max_multiple_choice_units": 3,
+      "selected_units": {
+        "min": 5,
+        "max": 9
+      },
+      "extractive_units": {
+        "min": 1,
+        "max": 5
+      },
+      "evidence_minimum": {
+        "anchored_spans_per_answer": 1,
+        "separated_spans_for_R09": 2,
+        "not_given_scope": "all_paragraphs"
+      },
+      "allow_surrounding_punctuation_normalization": false
+    },
+    "slots": [
+      {
+        "slot": "passage-a",
+        "band": "B2",
+        "genre": "feature_article",
+        "topic": "technology in daily life",
+        "purpose": "information_and_argument",
+        "words": {
+          "min": 600,
+          "max": 750,
+          "target": 675
+        },
+        "questions": [
+          {
+            "slot": "q-a-1",
+            "family": "VOCABULARY_IN_CONTEXT",
+            "competency": "R03",
+            "difficulty": "A2"
+          },
+          {
+            "slot": "q-a-2",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R07",
+            "difficulty": "C1"
+          },
+          {
+            "slot": "q-a-3",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R09",
+            "difficulty": "C2"
+          },
+          {
+            "slot": "q-a-4",
+            "family": "MULTIPLE_CHOICE",
+            "competency": "R01",
+            "difficulty": "B1"
+          },
+          {
+            "slot": "q-a-5",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A1",
+            "max_words": 4
+          },
+          {
+            "slot": "q-a-6",
+            "family": "SHORT_ANSWER",
+            "competency": "R02",
+            "difficulty": "A1",
+            "max_words": 4
+          },
+          {
+            "slot": "q-a-7",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R04",
+            "difficulty": "B1",
+            "group": "g-d"
+          },
+          {
+            "slot": "q-a-8",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R08",
+            "difficulty": "B2",
+            "group": "g-d"
+          },
+          {
+            "slot": "q-a-9",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "competency": "R05",
+            "difficulty": "C2",
+            "group": "g-d"
+          },
+          {
+            "slot": "q-a-10",
+            "family": "REFERENCE_IDENTIFICATION",
+            "competency": "R06",
+            "difficulty": "A2"
+          }
+        ],
+        "word_budget": [
+          67,
+          83
+        ],
+        "groups": [
+          {
+            "ref": "g-d",
+            "family": "MATCHING_SENTENCE_ENDINGS",
+            "questions": [
+              "q-a-7",
+              "q-a-8",
+              "q-a-9"
+            ]
+          }
+        ],
+        "paragraphs": {
+          "min": 7,
+          "max": 9
+        },
+        "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+      }
+    ],
+    "stage_configuration": {
+      "passage": {
+        "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free"
+      },
+      "length_repair": {
+        "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free"
+      },
+      "questions": {
+        "digest": "eb3aed15603e3219da9854237123f33ad4bc1548297d076027941cd3b6c9dcbd",
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free"
+      },
+      "review": {
+        "digest": "b47583b5f0b813dc3fc850c1800e10cb93f5fbf3652e8b1ee873193ec07e1c0e",
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free"
+      },
+      "refine": {
+        "digest": "a06263bb421b726231958d3ca0e4f3e74dd480acf158644866940e53358459cb",
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free"
+      }
+    },
+    "budgets": {
+      "operations": 10,
+      "http": 10,
+      "recovery_attempts": 3,
+      "deadline_at": "2026-12-28T09:46:26.567614+00:00"
+    }
+  },
+  "artifact": "events/000003-20261228-130126+0330-configuration-allocation-resolved.json"
+}

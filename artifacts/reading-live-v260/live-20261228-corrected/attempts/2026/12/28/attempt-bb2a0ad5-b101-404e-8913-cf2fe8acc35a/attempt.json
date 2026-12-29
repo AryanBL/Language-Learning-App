@@ -1,0 +1,126 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "bb2a0ad5-b101-404e-8913-cf2fe8acc35a",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "B2",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-28T13:07:30.066507+03:30",
+    "timestamp_utc": "2026-12-28T09:37:30.066507Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-28T13:07:42.203627+03:30",
+    "timestamp_utc": "2026-12-28T09:37:42.203627Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "rejected",
+  "last_event": "events/000015-20261228-130742+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "rejected",
+    "configuration": "passed",
+    "passage": "provider_error",
+    "provider_transport": "rejected",
+    "approval": "rejected"
+  },
+  "operation_count": 2,
+  "usage": {
+    "operations": 2,
+    "requests_attempted": 2,
+    "responses_received": 2,
+    "validation_failures": 0
+  },
+  "provider_and_model": {
+    "passage": {
+      "digest": "02eb0d8e2f65093849c76b8633e03b29923f30375b8f5779cdd4a05cdf2d4950",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "length_repair": {
+      "digest": "02eb0d8e2f65093849c76b8633e03b29923f30375b8f5779cdd4a05cdf2d4950",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "questions": {
+      "digest": "1049a79616f8928f13f565391dbdc58ac81409d2f8b78eadd3fd5b7387400e8b",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "review": {
+      "digest": "7098e10c92e51df9980bc400e447715bc52b0006d2e8280e27f7bbad2c8bdf6c",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "refine": {
+      "digest": "ad5d71f0eac09b7daba7f2029128e7843a8cfbb84cfa0c8f2f0fdd2e82772d8d",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    }
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000003-20261228-130730+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000008-20261228-130733+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "provider_transport",
+      "status": "rejected",
+      "artifact": "events/000013-20261228-130742+0330-provider_transport-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000014-20261228-130742+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "rejected",
+      "artifact": "events/000015-20261228-130742+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000008-20261228-130733+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "provider_error"
+    },
+    {
+      "artifact": "events/000013-20261228-130742+0330-provider_transport-validation-rejected.json",
+      "stage": "provider_transport",
+      "code": "provider_error"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261228-130730+0330-attempt-created.json",
+    "events/000002-20261228-130730+0330-configuration-stage-routes.json",
+    "events/000003-20261228-130730+0330-configuration-allocation-resolved.json",
+    "events/000004-20261228-130730+0330-passage-operation-started.json",
+    "events/000005-20261228-130733+0330-passage-wire-body.json",
+    "events/000006-20261228-130733+0330-passage-http-result.json",
+    "events/000007-20261228-130733+0330-passage-operation-finished.json",
+    "events/000008-20261228-130733+0330-provider_transport-validation-rejected.json",
+    "events/000009-20261228-130736+0330-passage-operation-started.json",
+    "events/000010-20261228-130741+0330-passage-wire-body.json",
+    "events/000011-20261228-130742+0330-passage-http-result.json",
+    "events/000012-20261228-130742+0330-passage-operation-finished.json",
+    "events/000013-20261228-130742+0330-provider_transport-validation-rejected.json",
+    "events/000014-20261228-130742+0330-approval-candidate-rejected.json",
+    "events/000015-20261228-130742+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": "provider_error",
+  "last_completed_stage": "configuration"
+}

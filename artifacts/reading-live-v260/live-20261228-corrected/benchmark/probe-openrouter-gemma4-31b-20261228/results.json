@@ -1,0 +1,131 @@
+{
+  "label": "probe-openrouter-gemma4-31b-20261228",
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it:free",
+  "output_mode": "strict_json_schema",
+  "stop_reason": "provider_error:rate_limit",
+  "aggregate": {
+    "total": 1,
+    "total_cases": 1,
+    "review_requested": 1,
+    "structural_decisions": 0,
+    "schema_valid": 0,
+    "contract_valid": 0,
+    "correct": 0,
+    "incorrect": 0,
+    "inconclusive": 1,
+    "true_positive": 0,
+    "false_positive": 0,
+    "true_negative": 0,
+    "false_negative": 0,
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "f1": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "decisive_coverage": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "clean_case_acceptance": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1
+    },
+    "defective_case_rejection": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "errors": {
+      "provider": 1
+    },
+    "answer_accuracy": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "evidence": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    },
+    "findings": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      },
+      "f1": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "runs": [
+        {
+          "case": "clean",
+          "expected_acceptance": true,
+          "review_requested": true,
+          "error_source": "provider",
+          "review_error": "rate_limit",
+          "posts_used": 2
+        }
+      ],
+      "decision_consistency": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0
+      }
+    }
+  ],
+  "completed_at": "2026-12-28T09:26:12.775865+00:00"
+}

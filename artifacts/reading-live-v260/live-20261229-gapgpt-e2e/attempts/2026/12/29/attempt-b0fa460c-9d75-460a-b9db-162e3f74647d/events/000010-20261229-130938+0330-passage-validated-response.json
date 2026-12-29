@@ -1,0 +1,57 @@
+{
+  "sequence": 10,
+  "timestamp_utc": "2026-12-29T09:39:38.308544Z",
+  "timestamp_local": "2026-12-29T13:09:38.308544+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:09:38 +0330",
+  "filename": "20261229-130938+0330",
+  "stage": "passage",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "When the Council Writes Back",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Last Monday I got a letter from the council. It said my housing benefit would stop in April. The letter gave a phone number and a date: 14 April. I read it twice."
+          },
+          {
+            "ref": "b",
+            "text": "The letter was short but not simple. It referred to a 'change in circumstances' without naming the change. I had reported my new part-time job in January. The form included a reference number. I assumed the two were connected, though nothing in the letter said so directly."
+          },
+          {
+            "ref": "c",
+            "text": "The council's process, as far as I could reconstruct it, works like this: a form is scanned, a clerk checks it against records, and a decision is posted. If the clerk finds a mismatch, a standard letter is generated. That letter lists the consequence—the benefit stopping—before it lists the cause. This ordering may reflect how the software templates were designed rather than any intent to confuse, but the effect on the reader is the same."
+          },
+          {
+            "ref": "d",
+            "text": "A neighbour had a similar letter last year. Hers mentioned a missed appointment she never received. She phoned the number three times. On the third call, a officer said the appointment had been cancelled by the office and not by her. The letter had not been updated. Her benefit resumed after six weeks. She showed me the letters. The first one looked almost identical to mine."
+          },
+          {
+            "ref": "e",
+            "text": "Some argue that such letters protect the council: a clear deadline and a clear consequence discourage delay. Others, including the local advice centre, counter that the wording places the burden of interpretation on the claimant. Both positions contain a grain of truth. The deadline is real. The explanation is not. A letter can be formally correct and still fail its reader."
+          },
+          {
+            "ref": "f",
+            "text": "The complication is that not all unclear letters are mistakes. Data protection rules limit what a clerk may put in writing before identity is verified. A letter that withholds the reason may be following procedure, not hiding it. This does not excuse every vague phrase, but it means the problem cannot be fixed by better templates alone. The constraint is legal as well as technical."
+          },
+          {
+            "ref": "g",
+            "text": "If the reason is absent from the letter, the reader must supply it—or phone. That phone call carries its own cost: waiting time, repeated explanations, and the risk of being told something different each time. Seen this way, the letter is not the end of the process but a step that shifts effort from the office to the household. The shift is invisible in any budget, yet it is paid in hours."
+          },
+          {
+            "ref": "h",
+            "text": "I now keep every letter, note the date I receive it, and write down the name of anyone I speak to. This is not distrust exactly, more a recognition that a formal document can be accurate in its parts and misleading as a whole. The council writes to thousands of households each month. If even a minority of those letters leave the reason implicit, the cumulative effect is a quiet, widespread transfer of interpretive work. The question is not whether the council communicates, but whether its communication leaves room for the person reading it."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000010-20261229-130938+0330-passage-validated-response.json"
+}

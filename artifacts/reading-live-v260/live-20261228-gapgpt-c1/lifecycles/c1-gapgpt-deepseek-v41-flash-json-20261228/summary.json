@@ -1,0 +1,218 @@
+{
+  "label": "c1-gapgpt-deepseek-v41-flash-json-20261228",
+  "blueprint": "C1",
+  "provider": "gapgpt",
+  "model": "deepseek-v4.1-flash",
+  "output_mode": "json_object",
+  "posts_used": 7,
+  "cost_usd": 0.00811305,
+  "budget_spent_usd": 0.00811305,
+  "budget_remaining_usd": 0.04188695,
+  "halted_reason": null,
+  "elapsed_ms": 107794,
+  "report": {
+    "outcome": "blocking_structural_defect",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": true,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": false,
+    "resource_accounting": {
+      "content_operations": 7,
+      "request_budget_used": 7,
+      "call_counts": {
+        "passage": 1,
+        "reference_review": 1,
+        "question_feasibility": 1
+      },
+      "trace_usage": {
+        "operations": 7,
+        "input_tokens": {
+          "sum": 27031,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 33795,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 6764,
+          "observations": 7
+        },
+        "estimated_cost": {
+          "sum": 0.00811305,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 33795,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 27031,
+          "observations": 7
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 6764,
+          "observations": 7
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "passage_length_check": "passed",
+      "question_feasibility": "failed",
+      "reference_review_draft": "passed",
+      "question_feasibility_draft": "passed"
+    },
+    "defects": [
+      {
+        "code": "infeasible_question_slot",
+        "path": [
+          "questions",
+          "q-a-10"
+        ],
+        "stage": "question_feasibility",
+        "entity": "q-a-10",
+        "category": "structural",
+        "expected": "Develop passage support for the allocated reading operation.",
+        "observed": {
+          "reason": "no_defensible_reference",
+          "repair": null,
+          "candidates": {
+            "ref-1": "invalid_antecedent_location",
+            "ref-2": "invalid_distractors",
+            "ref-3": "invalid_target_location"
+          }
+        },
+        "severity": null,
+        "recoverability": "repair_component",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 2,
+      "logical_operations_started": 7,
+      "logical_operations_completed": 7,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 7,
+        "requests_attempted": 7,
+        "responses_received": 7,
+        "validation_failures": 3,
+        "input_tokens": {
+          "sum": 27031,
+          "observations": 7
+        },
+        "output_tokens": {
+          "sum": 6764,
+          "observations": 7
+        },
+        "total_tokens": {
+          "sum": 33795,
+          "observations": 7
+        },
+        "reported_total_tokens": {
+          "sum": 33795,
+          "observations": 7
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "uncached_input_tokens": {
+          "sum": 27031,
+          "observations": 7
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 7
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 6764,
+          "observations": 7
+        },
+        "estimated_cost": {
+          "sum": 0.00811305,
+          "observations": 7
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 1,
+        "passage": 2,
+        "question_feasibility": 2,
+        "reference_review": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": "deepseek-v4.1-flash",
+          "upstream_provider": null,
+          "http_attempts": 7
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 7
+      },
+      "observed_content_responses": 7,
+      "decoded_json_responses": 7,
+      "structurally_valid_responses": 4,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "infeasible_question_slot",
+      "infeasible_question_slot"
+    ]
+  },
+  "error": null,
+  "synced_attempts": 7,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-gapgpt-c1/attempts",
+  "attempt_log_ids": [
+    "0406ec7d-3147-45fb-b82e-bed76b081557",
+    "14670b8d-0146-4820-96f4-9df622d31029"
+  ]
+}

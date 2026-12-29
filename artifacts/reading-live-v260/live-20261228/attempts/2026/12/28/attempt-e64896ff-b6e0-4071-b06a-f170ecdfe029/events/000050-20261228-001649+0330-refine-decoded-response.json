@@ -1,0 +1,44 @@
+{
+  "sequence": 50,
+  "timestamp_utc": "2026-12-27T20:46:49.484335Z",
+  "timestamp_local": "2026-12-28T00:16:49.484335+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:16:49 +0330",
+  "filename": "20261228-001649+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-8": {
+        "slot": "q-a-8",
+        "prompt": "Who does “She” refer to in paragraph a?",
+        "justification": "Paragraph a contains the unique third-person pronoun “She,” which refers back to “Mayor Elena Ruiz.”",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "Mayor Elena Ruiz"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "a",
+              "text": "Mayor Elena Ruiz announced the early closure two weeks earlier, citing sustained budget pressure."
+            }
+          ],
+          "sentence_ids": [
+            "a3"
+          ]
+        }
+      }
+    }
+  },
+  "artifact": "events/000050-20261228-001649+0330-refine-decoded-response.json"
+}

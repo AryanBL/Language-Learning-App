@@ -1,0 +1,106 @@
+{
+  "sequence": 42,
+  "timestamp_utc": "2026-12-28T16:26:00.560108Z",
+  "timestamp_local": "2026-12-28T19:56:00.560108+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:00 +0330",
+  "filename": "20261228-195600+0330",
+  "stage": "refine",
+  "event": "refinement-validated",
+  "status": "passed",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "scope": [
+      "q-a-4"
+    ],
+    "changes": [
+      {
+        "slot": "q-a-4",
+        "before": {
+          "slot": "q-a-4",
+          "prompt": "What site-65818177 detail appears at number 4?",
+          "justification": "Fixture",
+          "family": "REFERENCE_IDENTIFICATION",
+          "options": [
+            {
+              "ref": "a",
+              "text": "The register"
+            },
+            {
+              "ref": "b",
+              "text": "The cabinet"
+            },
+            {
+              "ref": "c",
+              "text": "the ledger"
+            },
+            {
+              "ref": "d",
+              "text": "the noticeboard"
+            }
+          ],
+          "answer": "a",
+          "expression": {
+            "paragraph": "b",
+            "text": "It"
+          },
+          "referent": {
+            "paragraph": "b",
+            "text": "The register"
+          },
+          "additional_anchors": []
+        },
+        "after": {
+          "slot": "q-a-4",
+          "prompt": "What site-65818177 detail appears at number 4?",
+          "justification": "Fixture",
+          "family": "REFERENCE_IDENTIFICATION",
+          "options": [
+            {
+              "ref": "a",
+              "text": "An inspector"
+            },
+            {
+              "ref": "b",
+              "text": "The cabinet"
+            },
+            {
+              "ref": "c",
+              "text": "the ledger"
+            },
+            {
+              "ref": "d",
+              "text": "the noticeboard"
+            }
+          ],
+          "answer": "a",
+          "expression": {
+            "paragraph": "b",
+            "text": "She"
+          },
+          "referent": {
+            "paragraph": "b",
+            "text": "An inspector"
+          },
+          "additional_anchors": []
+        }
+      }
+    ],
+    "unchanged_slots": [
+      "q-a-1",
+      "q-a-10",
+      "q-a-2",
+      "q-a-3",
+      "q-a-5",
+      "q-a-6",
+      "q-a-7",
+      "q-a-8",
+      "q-a-9"
+    ],
+    "frozen_passage_fingerprint": "d68068b6c24b90aea818cfcc5fe2381ced3cfbf35a07eb15e456813f0b34f832",
+    "requires_fresh_review": true
+  },
+  "artifact": "events/000042-20261228-195600+0330-refine-refinement-validated.json"
+}

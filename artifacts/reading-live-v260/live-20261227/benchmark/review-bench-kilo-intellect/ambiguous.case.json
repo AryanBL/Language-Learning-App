@@ -1,0 +1,28 @@
+{
+  "case": "ambiguous",
+  "result": {
+    "case": "ambiguous",
+    "runs": [
+      {
+        "case": "ambiguous",
+        "review_requested": true,
+        "latency_ms": 1245,
+        "usage": {},
+        "schema_valid": false,
+        "review_error": "schema_validation"
+      }
+    ],
+    "decision_consistency": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "provider_error": {
+    "code": "configuration",
+    "parameter": null
+  },
+  "error": null,
+  "elapsed_ms": 1452,
+  "live_posts": 1
+}

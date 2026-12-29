@@ -1,0 +1,50 @@
+{
+  "sequence": 15,
+  "timestamp_utc": "2026-12-28T16:25:53.692113Z",
+  "timestamp_local": "2026-12-28T19:55:53.692113+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:53 +0330",
+  "filename": "20261228-195553+0330",
+  "stage": "reference_review",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "e3aa4844ddb098a3eebc649df905053e73e2e959b46c0cb0eb52c051247f0cfd",
+    "verdicts": [
+      {
+        "id": "ref-register",
+        "verdict": "unique",
+        "resolved_antecedent": {
+          "paragraph": "b",
+          "text": "The register",
+          "sentence_id": "b1"
+        },
+        "explanation": "The pronoun resumes the preceding subject.",
+        "distractors": [
+          {
+            "text": "The cabinet",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          },
+          {
+            "text": "the ledger",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          },
+          {
+            "text": "the noticeboard",
+            "plausible": true,
+            "ruled_out": true,
+            "explanation": "The object is introduced after the pronoun's clause."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000015-20261228-195553+0330-reference_review-validated-response.json"
+}

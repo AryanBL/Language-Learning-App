@@ -1,0 +1,164 @@
+{
+  "sequence": 50,
+  "timestamp_utc": "2026-12-28T16:26:10.284720Z",
+  "timestamp_local": "2026-12-28T19:56:10.284720+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:10 +0330",
+  "filename": "20261228-195610+0330",
+  "stage": "refinement",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "refinement_scope",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "refinement",
+        "code": "refinement_scope",
+        "entity": "q-a-4",
+        "path": [
+          "questions",
+          "q-a-4",
+          "options",
+          "c"
+        ],
+        "observed": {
+          "field": [
+            "options",
+            "c"
+          ],
+          "editable_fields": [
+            [
+              "justification"
+            ],
+            [
+              "options",
+              "b"
+            ],
+            [
+              "options",
+              "b"
+            ],
+            [
+              "options",
+              "b"
+            ]
+          ]
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Change only the question fields identified by the repair plan.",
+        "required_correction": "Change only the question fields identified by the repair plan.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-78095368 detail appears at number 4?",
+          "paragraphs": [
+            {
+              "ref": "d",
+              "text": "The anchors hold markers site-78095368-03. 3699626: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 3973896: When the harbor mouth silts up, commercial crews follow a route marked by paired beacons. 1711823: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 7844546: The sandbank shifts south after storms, closing a channel that once reached the estuary. 4470876 8291969 3947272 7832351 8253424 5912729 5957450 3145463"
+            },
+            {
+              "ref": "f",
+              "text": "The anchors hold markers site-78095368-05. 6470358: Sheltered moorings retain heat, whereas temperatures beside the breakwater fall after dusk. 383769: A sheltered marina often disguises the force of a swell moving beneath its pontoons. 2369: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 8546833: Buoys remain useful after sunset because reflective panels catch a flashlight beam. 6813374 4379852 3791037 1775053 9545020 661773 8966133 4524456 8964369 5083434 7486942 3193091 4513089 7634760 2345465 3848189"
+            }
+          ],
+          "sentence_ids": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "repair_component"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000050-20261228-195610+0330-refinement-validation-rejected.json"
+}

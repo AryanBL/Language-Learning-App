@@ -1,0 +1,149 @@
+{
+  "sequence": 28,
+  "timestamp_utc": "2026-12-28T16:22:05.577072Z",
+  "timestamp_local": "2026-12-28T19:52:05.577072+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:52:05 +0330",
+  "filename": "20261228-195205+0330",
+  "stage": "question_feasibility",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "infeasible_question_slot",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot",
+        "entity": "q-a-1",
+        "path": [
+          "questions",
+          "q-a-1"
+        ],
+        "observed": {
+          "reason": "The passage contains no referential slot with a single defensible grammatical or discourse antecedent that supports a distinct question at A2 level without relying on a generic pronoun like \"they\" or \"it\", which violates the slot requirement.",
+          "allocation_recovery": true
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Develop passage support for the allocated reading operation.",
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      },
+      {
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot",
+        "entity": "q-a-2",
+        "path": [
+          "questions",
+          "q-a-2"
+        ],
+        "observed": {
+          "reason": "The passage lacks explicit complementary textual clues that jointly warrant a conclusion left unstated at B1 level; implications are distributed rather than linked by clear complementary cues.",
+          "allocation_recovery": true
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Develop passage support for the allocated reading operation.",
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      },
+      {
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot",
+        "entity": "q-a-3",
+        "path": [
+          "questions",
+          "q-a-3"
+        ],
+        "observed": {
+          "reason": "The passage does not present an identifiable claim with distinct reason or evidence support that can be developed into defensible sentence-endings at B2 level within a matching framework.",
+          "allocation_recovery": true
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Develop passage support for the allocated reading operation.",
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      },
+      {
+        "stage": "question_feasibility",
+        "code": "infeasible_question_slot",
+        "entity": "q-a-4",
+        "path": [
+          "questions",
+          "q-a-4"
+        ],
+        "observed": {
+          "reason": "The passage shows no discernible function, contrast, qualification or progression in discourse structure that supports distinct C2-level sentence-endings with unique completions.",
+          "allocation_recovery": true
+        },
+        "category": "structural",
+        "severity": null,
+        "expected": "Develop passage support for the allocated reading operation.",
+        "required_correction": "Develop passage support for the allocated reading operation.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000028-20261228-195205+0330-question_feasibility-validation-rejected.json"
+}

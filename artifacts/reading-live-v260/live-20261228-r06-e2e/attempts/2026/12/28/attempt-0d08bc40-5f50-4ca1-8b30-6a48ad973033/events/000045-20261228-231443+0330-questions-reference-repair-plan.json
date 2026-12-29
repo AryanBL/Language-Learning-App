@@ -1,0 +1,694 @@
+{
+  "sequence": 45,
+  "timestamp_utc": "2026-12-28T19:44:43.966131Z",
+  "timestamp_local": "2026-12-28T23:14:43.966131+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:14:43 +0330",
+  "filename": "20261228-231443+0330",
+  "stage": "questions",
+  "event": "reference-repair-plan",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "candidates": {
+      "rc-q-a-9-1": {
+        "candidate": {
+          "id": "rc-q-a-9-1",
+          "slot": "q-a-9",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "c",
+            "text": "It",
+            "sentence_id": "c4",
+            "start": 210,
+            "end": 212
+          },
+          "antecedent": {
+            "paragraph": "c",
+            "text": "A job",
+            "sentence_id": "c3"
+          },
+          "context_sentence_ids": [
+            "c2",
+            "c3",
+            "c4"
+          ],
+          "grammatical_explanation": "In c4, \"It also places that person among others...\" the subject pronoun is singular and non-human, and its predicate must describe what a job does in addition to \"teaches\" (c3). \"A job\" (c3) is the singular inanimate subject of the immediately preceding clause and supplies the parallel action (also places... alongside teaches...). No intervening plural or competing singular noun (skill, pride, belonging, usefulness, other people) fits a predicate about placing someone among others.",
+          "distractors": [
+            {
+              "text": "skill",
+              "initial_plausibility": "c2 lists \"skill, pride, and belonging\" as things work builds, so a reader may carry the nearest of those nouns forward as the referent of \"It.\"",
+              "shared_features": "Both are singular and are associated with the same sentence about work; both can be seen as something a job “places” among people.",
+              "elimination": "\"Skill\" is not a place, agent, or setting and cannot literally \"place that person among others\"; the coordinated list is plural material, and \"skill\" alone is never the subject of a placing action.",
+              "evidence_sentence_ids": [
+                "c2",
+                "c3",
+                "c4"
+              ]
+            },
+            {
+              "text": "usefulness",
+              "initial_plausibility": "\"Usefulness\" is the immediately preceding noun in c3 and is confirmed by other people, so it is temporally closest and semantically tied to the workplace.",
+              "shared_features": "Both are singular abstract/entity nouns in c3-c4 with a workplace role, and both can notionally involve other people.",
+              "elimination": "\"Usefulness\" is confirmed by others and cannot \"place that person among others\"; the pronoun's predicate is about social placement, which is the specific action ascribed to the job, not to usefulness.",
+              "evidence_sentence_ids": [
+                "c3",
+                "c4"
+              ]
+            },
+            {
+              "text": "the work",
+              "initial_plausibility": "c3 ends with \"the work being done,\" a singular noun phrase that could be read as the antecedent of the following \"It.\"",
+              "shared_features": "Both are singular noun phrases in adjacent clauses and both are job-related, so either could appear in a place-and-people sentence.",
+              "elimination": "\"The work\" is the object inside a dependent clause describing what others depend on, not an entity that places the person into a schedule; only the job, as the subject of c3, performs the placing action.",
+              "evidence_sentence_ids": [
+                "c3",
+                "c4"
+              ]
+            }
+          ]
+        },
+        "difficulty": "A2",
+        "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+        "defects": [
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'skill' appears in c2 as part of a coordinated list ('skill, pride, and belonging'). It is not the entity that teaches usefulness (c3: 'A job teaches...') or that places a person among others in a shared schedule (c4). A skill cannot plausibly act as the agent of 'places'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'the work being done' in c3 is the object of other people's dependence ('other people who depend on the work being done'). It is not an antecedent capable of placing a person among others; that role is assigned to 'A job' in c3 and continued in c4.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'usefulness' in c3 is a quality confirmed by other people. It cannot plausibly serve as the subject of 'places that person among others, in a shared schedule and a shared set of names'. The agent in the discourse is 'A job'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          }
+        ]
+      },
+      "rc-q-a-9-2": {
+        "candidate": {
+          "id": "rc-q-a-9-2",
+          "slot": "q-a-9",
+          "reference_type": "nominal",
+          "target": {
+            "paragraph": "d",
+            "text": "The skills",
+            "sentence_id": "d7",
+            "start": 310,
+            "end": 320
+          },
+          "antecedent": {
+            "paragraph": "c",
+            "text": "Work builds skill",
+            "sentence_id": "c2"
+          },
+          "context_sentence_ids": [
+            "c2",
+            "c3",
+            "d2",
+            "d3",
+            "d4",
+            "d7",
+            "d8"
+          ],
+          "grammatical_explanation": "\"The skills\" in d7 is a definite nominal with a missing plural antecedent: c2 says \"Work builds skill,\" and c3-c4 specify that a job teaches usefulness and places the worker in shared routines. Unlike \"the factory job,\" which is an active agent that pays and organizes, or \"the town,\" which is a place, skills are the worker-held capacities that can survive a plant closing and have \"no setting in which to be used\" (d8). The definite article signals an entity already introduced by the conceptual antecedent in c2.",
+          "distractors": [
+            {
+              "text": "the factory job",
+              "initial_plausibility": "d3-d4 describe the factory job as paying well and organizing the week, so a reader may treat the closing plant's job as the subject of d7.",
+              "shared_features": "Both are definite noun phrases in the case narrative, and both are things that can be described as remaining after the plant closes.",
+              "elimination": "d7 says the skills remain and d8 says they have no setting; a job cannot remain yet lack a setting in which to be used — only concrete capacities can be unused. The job has already ended and cannot be a retained capacity.",
+              "evidence_sentence_ids": [
+                "d2",
+                "d3",
+                "d4",
+                "d7",
+                "d8"
+              ]
+            },
+            {
+              "text": "some workers",
+              "initial_plausibility": "d5 begins \"Some workers retrain and move,\" and multitudes stand in as the people associated with the surviving capacity.",
+              "shared_features": "Both are plural noun phrases connected to the plant closing, and both are plausibly the subject of a sentence about what remains.",
+              "elimination": "d6 contrasts \"Others\" who stay, and d7 shifts to what remains of the skill set, not which people remain: workers can drive an hour for interviews, but they are not \"used\" in a setting. The plural people referent does not fit the inanimate passive \"to be used.\"",
+              "evidence_sentence_ids": [
+                "d5",
+                "d6",
+                "d7",
+                "d8"
+              ]
+            },
+            {
+              "text": "a call center",
+              "initial_plausibility": "d9 introduces \"A call center\" with \"watched, timed, scripted work,\" which is itself a setting the following sentences discuss.",
+              "shared_features": "Both are work-related nouns and d7/d8 speak of a setting for work, so the call center looks like a candidate target.",
+              "elimination": "A call center is a place, not something that remains without a setting; d8's relative clause \"no setting in which to be used\" describes what the skills lack, not what the call center is. The call center opens later and supplies a different, lesser setting, not an unused capacity.",
+              "evidence_sentence_ids": [
+                "d7",
+                "d8",
+                "d9",
+                "d10"
+              ]
+            }
+          ]
+        },
+        "difficulty": "A2",
+        "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+        "defects": [
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'a call center' is introduced only in d9, after d7, and is an institution, not a skill. It cannot be the antecedent of 'The skills' and is not available at d7 in the discourse order.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'Some workers' in d5 is a group of people, not a skill, and d6 says others stay and search; 'skills' are attributes they possess, not 'some workers' themselves.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-9",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'the factory job' in d3-d4 is a job, not a skill. It can give skills, but cannot be the referent of 'The skills' that remain and need a setting to be used.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000045-20261228-231443+0330-questions-reference-repair-plan.json"
+}

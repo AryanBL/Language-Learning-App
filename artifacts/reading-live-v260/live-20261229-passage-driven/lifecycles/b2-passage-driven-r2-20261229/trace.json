@@ -1,0 +1,865 @@
+{
+  "format": 2,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-29T06:45:28.825183+00:00",
+  "blueprint": "B2",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+      "C1": "3f8f37752e81c76a2abd64bb76fd4c9d1192ee0272a2614402cbb2441a4e3527"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "d1af732ad7360dc95618c767e39ac886f7573ea3aeff5a463ca2548283337e7f",
+      "versions/2.6.0/refine.md": "ea8a0d72a153c0d214127541d5c40c48867562443c0af49d31787c0e5d598ca4",
+      "blueprints/C1.yaml": "3f8f37752e81c76a2abd64bb76fd4c9d1192ee0272a2614402cbb2441a4e3527"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 2,
+                "B1": 2,
+                "B2": 1,
+                "C1": 1,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "e536179a9ee6eaf43f064cdcc3ce8177ad85762a4786f833cf3d00eef8414e2b",
+          "review": "a397f9198b22d1f7fc6b9e9cbbdac692b6ecf23df5734a21919ffd82d033126a",
+          "refine": "e8572572ba4379deb3d357e99bdfa975afe655331c028263bba8fbf1c41e0b35"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 1,
+                "B1": 1,
+                "B2": 2,
+                "C1": 2,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 750,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "a29c56ebf39bed4d50539e816fe6c7584bbd8c42931d53205752fde311ed3a9b",
+          "review": "e4100b72c7e1227164e88a7b01f2022f073122f167aedc45532478549af6c999",
+          "refine": "2a738a4149ccee132f5cdd7b49240f307abedaa6578d7661c1a0e5cfffe78481"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_opportunity_discovery_max_completion_tokens": 10500,
+    "reading_opportunity_review_max_completion_tokens": 10500,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "passage_plans": [
+    {
+      "genre": "reflective_narrative",
+      "topic": "public services"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "particle-ai/particle-1:free",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English reflective_narrative about public services. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. Write 600\u2013750 prose words excluding the title. Aim for 675 words. Use the per-paragraph advisory_words budgets in passage_plan, adapting the objectives to your situation. Before returning, estimate each paragraph's count and sum the prose words. Develop the text further if the total is below the minimum, or tighten it if it exceeds the maximum. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text. Build natural material for the required competency groups and item difficulty ranges in assessment_contract. Use short distinct facts in A or B and develop several genuinely different concepts across the passage. Where synthesis is required, distribute complementary evidence across paragraphs. Make author and attributed viewpoints distinguishable. Do not write questions or keys.\nReturn passages as an object keyed by passage slot."
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"passage_plan\":{\"level\":\"B2\",\"target_words\":675,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Establish the setting, viewpoint and stakes\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Show the initial situation through a concrete detail\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Develop an event and its cause\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Show a character's choice through action\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Develop the consequences of that choice\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Complicate the situation with a new constraint\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect the turning point to earlier clues\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Resolve the sequence and show what changed\",\"advisory_words\":84}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}}},\"segment\":\"passage\"}"
+          }
+        ],
+        "reasoning": {
+          "effort": "none"
+        },
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "PassageResponse",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "passages": {
+                  "type": "object",
+                  "properties": {
+                    "passage-a": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "slot": {
+                          "type": "string",
+                          "enum": [
+                            "passage-a"
+                          ]
+                        },
+                        "title": {
+                          "maxLength": 6000,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "paragraphs": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "ref": {
+                                "type": "string",
+                                "enum": [
+                                  "a",
+                                  "b",
+                                  "c",
+                                  "d",
+                                  "e",
+                                  "f",
+                                  "g",
+                                  "h",
+                                  "i"
+                                ]
+                              },
+                              "text": {
+                                "maxLength": 6000,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ref",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array",
+                          "minItems": 7,
+                          "maxItems": 9
+                        }
+                      },
+                      "required": [
+                        "slot",
+                        "title",
+                        "paragraphs"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "passage-a"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "passages"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "kilo",
+        "adapter": "kilo",
+        "transport": "chat_completions",
+        "requested_model": "particle-ai/particle-1:free",
+        "model_alias_for": null,
+        "output_mode": "strict_json_schema",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 429,
+      "response": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Particle AI\",\"is_byok\":false,\"provider_error_code\":\"fleet_capacity_exhausted\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\",\"retry_after_seconds\":1,\"retry_after_seconds_raw\":1,\"headers\":{\"Retry-After\":\"1\"}}},\"user_id\":\"org_2uwFc1szZKyZweUX7pX97kXQf2O\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 1860,
+        "retry_after": "1"
+      }
+    }
+  ],
+  "candidate_ids": [
+    "49987fad-c451-4494-a519-cc677d21b62f"
+  ],
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 0,
+      "request_budget_used": 1,
+      "call_counts": {
+        "passage": 1
+      },
+      "trace_usage": {
+        "operations": 1,
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "validation_failures": 0
+      }
+    },
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "rate_limit",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "rate_limit",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 1,
+      "logical_operations_completed": 1,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 1,
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "validation_failures": 0
+      },
+      "http_attempts_by_stage": {
+        "passage": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "particle-ai/particle-1:free",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "rate_limit": 1
+      },
+      "observed_content_responses": 0,
+      "decoded_json_responses": 0,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "rate_limit"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "49987fad-c451-4494-a519-cc677d21b62f",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "top_k": null,
+            "top_p": null,
+            "usage": {},
+            "scoped": false,
+            "adapter": "kilo",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "rate_limit",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "rate_limit",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "rate_limit",
+            "segment": "passage",
+            "sources": [],
+            "category": "execution",
+            "provider": "kilo",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 5684,
+            "latency_ms": 2072,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 429,
+            "output_mode": "strict_json_schema",
+            "retry_after": "1",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "e536179a9ee6eaf43f064cdcc3ce8177ad85762a4786f833cf3d00eef8414e2b",
+            "temperature": null,
+            "failure_code": "rate_limit",
+            "packet_chars": 5684,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+            "normalizations": [],
+            "wire_reasoning": {
+              "reasoning": {
+                "effort": "none"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "particle-ai/particle-1:free",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "86699509efac201bab67b63d99eeaf55dfd4d808992d5b1fc57600e82b162c68",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {},
+                "method": "POST",
+                "adapter": "kilo",
+                "attempt": 1,
+                "outcome": "rate_limit",
+                "segment": "passage",
+                "provider": "kilo",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 429,
+                "output_mode": "strict_json_schema",
+                "retry_after": "1",
+                "temperature": null,
+                "wire_reasoning": {
+                  "reasoning": {
+                    "effort": "none"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "particle-ai/particle-1:free",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 1860,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 2028,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000
+              }
+            ],
+            "request_latency_ms": 1860,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 2028,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "provider_transport": "failed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-29T07:00:30.329324+00:00",
+          "recovery_attempts": 3
+        },
+        "defects": [
+          {
+            "code": "rate_limit",
+            "path": [
+              "module"
+            ],
+            "stage": "provider_transport",
+            "entity": "module",
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "rate_limit",
+            "severity": null,
+            "recoverability": "retry_operation",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261229T101529+0330-934ec8c6f2914186ad6284fd693f6272",
+        "call_counts": {
+          "passage": 1
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 1,
+          "requests_attempted": 1,
+          "responses_received": 1,
+          "validation_failures": 0
+        },
+        "attempt_log_id": "91f7ee06-bec5-4181-9e47-114c30e4f32c",
+        "last_rejection": "rate_limit",
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "rate_limit",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": {},
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 2072
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "reflective_narrative",
+            "title": null,
+            "topic": "public services",
+            "stages": {
+              "provider_transport": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "rate_limit",
+                "path": [
+                  "module"
+                ],
+                "scope": "module",
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "rate_limit",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 750,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 0,
+            "question_slots": [],
+            "paragraph_count": 0
+          }
+        ],
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "rate_limit"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 1
+        },
+        "content_operations": 0,
+        "refinement_history": [],
+        "request_budget_used": 1,
+        "stage_configuration": {
+          "refine": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "b7fcdb4e047def34879dd492280d1d2ef0b19abde33a50b24ea547d377709ac2",
+            "provider": "kilo"
+          },
+          "review": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "9b8cdafcd7f5927cba86e96d8324a3e993ff34d6b0e9c566abcf88ce41839ad5",
+            "provider": "kilo"
+          },
+          "passage": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+            "provider": "kilo"
+          },
+          "questions": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3c877888ab3a5b8b2f6ad3892495a94a07aae8d4e41f0a761404a62c3594fb61",
+            "provider": "kilo"
+          },
+          "length_repair": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3d50f48fa8701db7c31efbc330a0041b2a8bc8ade9bbcf4db689ee3bb54fdcec",
+            "provider": "kilo"
+          },
+          "opportunity_review": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "3fac645b48d689f4b3a344a761e4e433d371bfe0c870ea93622a4eb786220ac5",
+            "provider": "kilo"
+          },
+          "question_feasibility": {
+            "model": "particle-ai/particle-1:free",
+            "digest": "bff9ee36891cc05213fb97c1f93fb54b5d887e25feeed13ac39309b85ec5e5e0",
+            "provider": "kilo"
+          }
+        },
+        "trace_time_to_complete_ms": 2380
+      }
+    }
+  ]
+}

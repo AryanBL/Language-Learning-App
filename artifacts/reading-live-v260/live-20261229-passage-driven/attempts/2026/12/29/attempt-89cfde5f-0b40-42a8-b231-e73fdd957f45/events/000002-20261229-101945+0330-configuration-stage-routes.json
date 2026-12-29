@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T06:49:45.898076Z",
+  "timestamp_local": "2026-12-29T10:19:45.898076+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:19:45 +0330",
+  "filename": "20261229-101945+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "e80a47ebca2d2498fefe80bef5c5cc4fbdf4878d01109d36e7d48fdce449a21e",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "length_repair": {
+      "digest": "e80a47ebca2d2498fefe80bef5c5cc4fbdf4878d01109d36e7d48fdce449a21e",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "questions": {
+      "digest": "b060776b3df2408946966b0401687533a8dab8b142bed7cb113514900184537d",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "question_feasibility": {
+      "digest": "e2c19b568ccf495ac45835879f8aae894fc55f44e74d4b771536692dd129cff5",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "opportunity_review": {
+      "digest": "d3582875bc22362f7e70532524b6b97afabae3c16bf86f78e5e735ff267441b8",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "review": {
+      "digest": "446d855128fc0166ddcdc0aa472ae57514b7c24461352803cf20b9347f62eded",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    },
+    "refine": {
+      "digest": "d8b4635feabb6691c1e229cbf7153ce240c0323fe67eeb5813749cbbaf8ff08b",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor"
+    }
+  },
+  "artifact": "events/000002-20261229-101945+0330-configuration-stage-routes.json"
+}

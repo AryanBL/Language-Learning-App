@@ -1,0 +1,208 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "589c55dc-a880-4639-9a24-dfca3e797363",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "B2",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-28T19:55:52.516533+03:30",
+    "timestamp_utc": "2026-12-28T16:25:52.516533Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": {
+    "timestamp_local": "2026-12-28T19:55:54.961268+03:30",
+    "timestamp_utc": "2026-12-28T16:25:54.961268Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "final_status": "approved",
+  "last_event": "events/000053-20261228-195554+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "approved",
+    "configuration": "passed",
+    "passage": "passed",
+    "question_feasibility": "returned",
+    "reference_review": "returned",
+    "questions": "passed",
+    "review": "completed",
+    "approval": "passed",
+    "refine": "passed"
+  },
+  "operation_count": 7,
+  "usage": {
+    "operations": 7,
+    "requests_attempted": 0,
+    "responses_received": 0,
+    "validation_failures": 0,
+    "total_tokens": {
+      "sum": 70,
+      "observations": 7
+    }
+  },
+  "provider_and_model": {
+    "provider": "injected"
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000002-20261228-195552+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000006-20261228-195553+0330-passage-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000008-20261228-195553+0330-passage-passage-validation.json"
+    },
+    {
+      "stage": "question_feasibility",
+      "status": "passed",
+      "artifact": "events/000011-20261228-195553+0330-question_feasibility-validated-response.json"
+    },
+    {
+      "stage": "reference_review",
+      "status": "passed",
+      "artifact": "events/000015-20261228-195553+0330-reference_review-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000018-20261228-195553+0330-passage-passage-frozen.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000021-20261228-195553+0330-questions-validated-response.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000023-20261228-195553+0330-questions-candidate-validated.json"
+    },
+    {
+      "stage": "review",
+      "status": "passed",
+      "artifact": "events/000027-20261228-195554+0330-review-validated-response.json"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "artifact": "events/000032-20261228-195554+0330-review-validation-rejected.json"
+    },
+    {
+      "stage": "approval",
+      "status": "rejected",
+      "artifact": "events/000033-20261228-195554+0330-approval-candidate-rejected.json"
+    },
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000035-20261228-195554+0330-configuration-allocation-resolved.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000039-20261228-195554+0330-refine-validated-response.json"
+    },
+    {
+      "stage": "questions",
+      "status": "passed",
+      "artifact": "events/000041-20261228-195554+0330-questions-candidate-validated.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000042-20261228-195554+0330-refine-refinement-validated.json"
+    },
+    {
+      "stage": "review",
+      "status": "passed",
+      "artifact": "events/000046-20261228-195554+0330-review-validated-response.json"
+    },
+    {
+      "stage": "refine",
+      "status": "passed",
+      "artifact": "events/000051-20261228-195554+0330-refine-fresh-review-decision.json"
+    },
+    {
+      "stage": "approval",
+      "status": "passed",
+      "artifact": "events/000052-20261228-195554+0330-approval-gates-passed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [
+    {
+      "artifact": "events/000032-20261228-195554+0330-review-validation-rejected.json",
+      "stage": "review",
+      "code": "review_ambiguous"
+    }
+  ],
+  "artifacts": [
+    "events/000001-20261228-195552+0330-attempt-created.json",
+    "events/000002-20261228-195552+0330-configuration-allocation-resolved.json",
+    "events/000003-20261228-195552+0330-passage-opportunity-blueprint.json",
+    "events/000004-20261228-195553+0330-passage-operation-started.json",
+    "events/000005-20261228-195553+0330-passage-decoded-response.json",
+    "events/000006-20261228-195553+0330-passage-validated-response.json",
+    "events/000007-20261228-195553+0330-passage-operation-finished.json",
+    "events/000008-20261228-195553+0330-passage-passage-validation.json",
+    "events/000009-20261228-195553+0330-question_feasibility-operation-started.json",
+    "events/000010-20261228-195553+0330-question_feasibility-decoded-response.json",
+    "events/000011-20261228-195553+0330-question_feasibility-validated-response.json",
+    "events/000012-20261228-195553+0330-question_feasibility-operation-finished.json",
+    "events/000013-20261228-195553+0330-reference_review-operation-started.json",
+    "events/000014-20261228-195553+0330-reference_review-decoded-response.json",
+    "events/000015-20261228-195553+0330-reference_review-validated-response.json",
+    "events/000016-20261228-195553+0330-reference_review-operation-finished.json",
+    "events/000017-20261228-195553+0330-questions-preflight-verdict.json",
+    "events/000018-20261228-195553+0330-passage-passage-frozen.json",
+    "events/000019-20261228-195553+0330-questions-operation-started.json",
+    "events/000020-20261228-195553+0330-questions-decoded-response.json",
+    "events/000021-20261228-195553+0330-questions-validated-response.json",
+    "events/000022-20261228-195553+0330-questions-operation-finished.json",
+    "events/000023-20261228-195553+0330-questions-candidate-validated.json",
+    "events/000024-20261228-195553+0330-review-operation-started.json",
+    "events/000025-20261228-195553+0330-review-decoded-response.json",
+    "events/000026-20261228-195554+0330-review-normalized-response.json",
+    "events/000027-20261228-195554+0330-review-validated-response.json",
+    "events/000028-20261228-195554+0330-review-operation-finished.json",
+    "events/000029-20261228-195554+0330-review-independent-answers.json",
+    "events/000030-20261228-195554+0330-review-canonical-review.json",
+    "events/000031-20261228-195554+0330-review-question-dependencies.json",
+    "events/000032-20261228-195554+0330-review-validation-rejected.json",
+    "events/000033-20261228-195554+0330-approval-candidate-rejected.json",
+    "events/000034-20261228-195554+0330-attempt-refinement-started.json",
+    "events/000035-20261228-195554+0330-configuration-allocation-resolved.json",
+    "events/000036-20261228-195554+0330-refine-before-refinement.json",
+    "events/000037-20261228-195554+0330-refine-operation-started.json",
+    "events/000038-20261228-195554+0330-refine-decoded-response.json",
+    "events/000039-20261228-195554+0330-refine-validated-response.json",
+    "events/000040-20261228-195554+0330-refine-operation-finished.json",
+    "events/000041-20261228-195554+0330-questions-candidate-validated.json",
+    "events/000042-20261228-195554+0330-refine-refinement-validated.json",
+    "events/000043-20261228-195554+0330-review-operation-started.json",
+    "events/000044-20261228-195554+0330-review-decoded-response.json",
+    "events/000045-20261228-195554+0330-review-normalized-response.json",
+    "events/000046-20261228-195554+0330-review-validated-response.json",
+    "events/000047-20261228-195554+0330-review-operation-finished.json",
+    "events/000048-20261228-195554+0330-review-independent-answers.json",
+    "events/000049-20261228-195554+0330-review-canonical-review.json",
+    "events/000050-20261228-195554+0330-review-question-dependencies.json",
+    "events/000051-20261228-195554+0330-refine-fresh-review-decision.json",
+    "events/000052-20261228-195554+0330-approval-gates-passed.json",
+    "events/000053-20261228-195554+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": null,
+  "last_completed_stage": "approval"
+}

@@ -1,0 +1,143 @@
+{
+  "sequence": 11,
+  "timestamp_utc": "2026-12-28T16:26:09.068834Z",
+  "timestamp_local": "2026-12-28T19:56:09.068834+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:09 +0330",
+  "filename": "20261228-195609+0330",
+  "stage": "question_feasibility",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "3959e05a08d8df457d7af26e5d7f8d8d767a0be4092a82f09cfd1ad5dd720365",
+    "slots": [
+      {
+        "slot": "q-a-1",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-2",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-3",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-4",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "d1",
+          "f1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-5",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-6",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "f1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-7",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-8",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-9",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "i1",
+          "b1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      },
+      {
+        "slot": "q-a-10",
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Synthetic fixture has evidence for the assigned operation.",
+        "repair": null
+      }
+    ],
+    "reference_candidates": [
+      {
+        "id": "ref-register",
+        "slot": "q-a-3",
+        "reference_type": "pronoun",
+        "target": {
+          "paragraph": "b",
+          "text": "They",
+          "sentence_id": "b2"
+        },
+        "antecedent": {
+          "paragraph": "b",
+          "text": "The anchors",
+          "sentence_id": "b1"
+        },
+        "context_sentence_ids": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "grammatical_explanation": "The pronoun resumes the preceding subject.",
+        "distractors": [
+          "The ropes",
+          "the sails",
+          "the oars"
+        ]
+      }
+    ],
+    "coherence_issue": null
+  },
+  "artifact": "events/000011-20261228-195609+0330-question_feasibility-validated-response.json"
+}

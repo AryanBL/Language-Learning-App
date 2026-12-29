@@ -1,0 +1,346 @@
+{
+  "sequence": 33,
+  "timestamp_utc": "2026-12-28T19:48:39.323144Z",
+  "timestamp_local": "2026-12-28T23:18:39.323144+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:39 +0330",
+  "filename": "20261228-231839+0330",
+  "stage": "questions",
+  "event": "reference-repair-plan",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2",
+    "candidates": {
+      "q-a-10-rc1": {
+        "candidate": {
+          "id": "q-a-10-rc1",
+          "slot": "q-a-10",
+          "reference_type": "pronoun",
+          "target": {
+            "paragraph": "b",
+            "text": "she",
+            "sentence_id": "b4",
+            "start": 244,
+            "end": 247
+          },
+          "antecedent": {
+            "paragraph": "b",
+            "text": "Rosa",
+            "sentence_id": "b4"
+          },
+          "context_sentence_ids": [
+            "b4"
+          ],
+          "grammatical_explanation": "In b4, 'Rosa herself retrained twice: she learned inventory software... before... she returned...' the target 'she' is the subject of the clause 'she learned inventory software' and is anaphorically linked to the same person as the immediately preceding proper name 'Rosa'. Agreement, clause structure and the semantics of retraining/learning/returning to shifts all require a human agent; no other noun phrase in b4 is a plausible subject for learning or returning to shifts. The prior antecedent 'Rosa' is a single word, within the four-word limit.",
+          "distractors": [
+            {
+              "text": "a clinic",
+              "initial_plausibility": "Introduced in the same sentence before the second 'she' clause, so a reader scanning nearby nouns might briefly consider it as the subject of 'returned to short shifts'.",
+              "shared_features": "It is a singular noun phrase in b4 and appears immediately before the target clause; it is also associated with an employment disruption event (closing).",
+              "elimination": "'A clinic' is an institution, not a person, and cannot learn inventory software or medical records, nor return to short shifts as a worker. The grammar and meaning require a human agent, so the clinic cannot be the antecedent.",
+              "evidence_sentence_ids": [
+                "b4"
+              ]
+            },
+            {
+              "text": "medical records",
+              "initial_plausibility": "It is the object of 'learned' in the first 'she' clause and is a plural noun phrase near the target, so a reader might momentarily connect it with the following clause.",
+              "shared_features": "It is a noun phrase in b4 and part of Rosa's retraining sequence; it occupies a grammatically salient object position.",
+              "elimination": "'Medical records' is a plural inanimate noun phrase and cannot be the subject of 'returned to short shifts'. Number agreement and semantic role rule it out.",
+              "evidence_sentence_ids": [
+                "b4"
+              ]
+            },
+            {
+              "text": "inventory software",
+              "initial_plausibility": "It is the first object of 'learned' in the same sentence and could be seen as a nearby entity associated with the retraining process.",
+              "shared_features": "It is a noun phrase in b4 and part of the same list of things Rosa learned; it shares the sentence with the target pronoun.",
+              "elimination": "'Inventory software' is an inanimate object and cannot perform the human action 'returned to short shifts'. Its grammatical role as object rather than subject also makes it unavailable as the antecedent of the subject pronoun.",
+              "evidence_sentence_ids": [
+                "b4"
+              ]
+            }
+          ]
+        },
+        "difficulty": "A2",
+        "distractor_expectation": "Simple, understandable alternatives with clear contextual elimination.",
+        "defects": [
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'a clinic' is singular and could in principle be referred to by a pronoun, but it appears later in b4 inside the subordinate clause 'before a clinic closed' and is inanimate; it cannot be the subject who 'learned inventory software, then medical records'. The pronoun precedes this mention, so a cataphoric reading is also excluded by the coordinate verb sequence.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'a clinic' is singular and could in principle be referred to by a pronoun, but it appears later in b4 inside the subordinate clause 'before a clinic closed' and is inanimate; it cannot be the subject who 'learned inventory software, then medical records'. The pronoun precedes this mention, so a cataphoric reading is also excluded by the coordinate verb sequence.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "B"
+            ],
+            "observed": "'a clinic' is singular and could in principle be referred to by a pronoun, but it appears later in b4 inside the subordinate clause 'before a clinic closed' and is inanimate; it cannot be the subject who 'learned inventory software, then medical records'. The pronoun precedes this mention, so a cataphoric reading is also excluded by the coordinate verb sequence.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'inventory software' is an inanimate noun phrase and cannot serve as the subject of 'learned' in the clause 'she learned inventory software'. It is the object of the learning verb, not its agent, and cannot antecede 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'inventory software' is an inanimate noun phrase and cannot serve as the subject of 'learned' in the clause 'she learned inventory software'. It is the object of the learning verb, not its agent, and cannot antecede 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "D"
+            ],
+            "observed": "'inventory software' is an inanimate noun phrase and cannot serve as the subject of 'learned' in the clause 'she learned inventory software'. It is the object of the learning verb, not its agent, and cannot antecede 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "grammatical_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'medical records' is likewise inanimate and appears as the object of 'learned' after 'then'. It cannot be the agent of learning or the referent of the preceding 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with a grammatically compatible phrase.",
+            "required_correction": "Replace the option with a grammatically compatible phrase.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "semantic_distractor_mismatch",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'medical records' is likewise inanimate and appears as the object of 'learned' after 'then'. It cannot be the agent of learning or the referent of the preceding 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Replace the option with one that can plausibly fill the role.",
+            "required_correction": "Replace the option with one that can plausibly fill the role.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "replace_distractor"
+          },
+          {
+            "stage": "reference_review",
+            "code": "implausible_distractor",
+            "entity": "q-a-10",
+            "path": [
+              "distractors",
+              "C"
+            ],
+            "observed": "'medical records' is likewise inanimate and appears as the object of 'learned' after 'then'. It cannot be the agent of learning or the referent of the preceding 'she'.",
+            "category": "educational",
+            "severity": null,
+            "expected": "Choose a competing interpretation that the context can eliminate.",
+            "required_correction": "Choose a competing interpretation that the context can eliminate.",
+            "immutable_fields": [
+              "passage",
+              "paragraph_ids",
+              "sentence_ids",
+              "group_banks",
+              "question_ids",
+              "allocation",
+              "unaffected_slots"
+            ],
+            "available_identifiers": [],
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "recoverability": "refine_question",
+            "repair_action": "strengthen_distractor"
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000033-20261228-231839+0330-questions-reference-repair-plan.json"
+}

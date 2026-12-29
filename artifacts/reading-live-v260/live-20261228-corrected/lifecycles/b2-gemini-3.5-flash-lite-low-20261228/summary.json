@@ -1,0 +1,151 @@
+{
+  "label": "b2-gemini-3.5-flash-lite-low-20261228",
+  "blueprint": "B2",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "output_mode": "strict_json_schema",
+  "posts_used": 3,
+  "elapsed_ms": 20777,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 3,
+      "request_budget_used": 3,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 1
+      },
+      "trace_usage": {
+        "operations": 3,
+        "input_tokens": {
+          "sum": 1003,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 491,
+          "observations": 1
+        },
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 3,
+      "logical_operations_completed": 3,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 1003,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 491,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        },
+        "reported_total_tokens": {
+          "sum": 1494,
+          "observations": 1
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 1,
+        "passage": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gemini",
+          "requested_model": "gemini-3.5-flash-lite",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        },
+        {
+          "provider": "gemini",
+          "requested_model": "gemini-3.5-flash-lite",
+          "actual_model": "gemini-3.5-flash-lite",
+          "upstream_provider": null,
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "provider_error": 2,
+        "returned": 1
+      },
+      "observed_content_responses": 1,
+      "decoded_json_responses": 1,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "provider_error"
+    ]
+  },
+  "error": null,
+  "synced_attempts": 3,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/attempts",
+  "attempt_log_ids": [
+    "e7e802b2-5137-4549-9b9b-c3d683a47e4a"
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "case_id": "review-bench-or-supervl",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "json_object",
+  "cases": {
+    "clean": {
+      "case": "clean",
+      "result": {
+        "case": "clean",
+        "runs": [
+          {
+            "case": "clean",
+            "review_requested": true,
+            "latency_ms": 12442,
+            "usage": {
+              "prompt_tokens": 7864,
+              "input_tokens": 7864,
+              "completion_tokens": 997,
+              "output_tokens": 997,
+              "total_tokens": 8861,
+              "cached_input_tokens": 0,
+              "uncached_input_tokens": 7864,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 997,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8861
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 12978,
+      "live_posts": 1
+    },
+    "wrong_key": {
+      "case": "wrong_key",
+      "result": {
+        "case": "wrong_key",
+        "runs": [
+          {
+            "case": "wrong_key",
+            "review_requested": true,
+            "latency_ms": 11920,
+            "usage": {
+              "prompt_tokens": 7864,
+              "input_tokens": 7864,
+              "completion_tokens": 1027,
+              "output_tokens": 1027,
+              "total_tokens": 8891,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3528,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1027,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8891
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 12107,
+      "live_posts": 1
+    },
+    "ambiguous": {
+      "case": "ambiguous",
+      "result": {
+        "case": "ambiguous",
+        "runs": [
+          {
+            "case": "ambiguous",
+            "review_requested": true,
+            "latency_ms": 9646,
+            "usage": {
+              "prompt_tokens": 7861,
+              "input_tokens": 7861,
+              "completion_tokens": 1000,
+              "output_tokens": 1000,
+              "total_tokens": 8861,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3525,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1000,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8861
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 9832,
+      "live_posts": 1
+    },
+    "unanswerable": {
+      "case": "unanswerable",
+      "result": {
+        "case": "unanswerable",
+        "runs": [
+          {
+            "case": "unanswerable",
+            "review_requested": true,
+            "latency_ms": 10779,
+            "usage": {
+              "prompt_tokens": 7864,
+              "input_tokens": 7864,
+              "completion_tokens": 951,
+              "output_tokens": 951,
+              "total_tokens": 8815,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3528,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 951,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8815
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 10963,
+      "live_posts": 1
+    },
+    "unsupported_inference": {
+      "case": "unsupported_inference",
+      "result": {
+        "case": "unsupported_inference",
+        "runs": [
+          {
+            "case": "unsupported_inference",
+            "review_requested": true,
+            "latency_ms": 18361,
+            "usage": {
+              "prompt_tokens": 7866,
+              "input_tokens": 7866,
+              "completion_tokens": 1749,
+              "output_tokens": 1749,
+              "total_tokens": 9615,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3530,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1749,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 9615
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 18902,
+      "live_posts": 1
+    },
+    "implausible_distractor": {
+      "case": "implausible_distractor",
+      "result": {
+        "case": "implausible_distractor",
+        "runs": [
+          {
+            "case": "implausible_distractor",
+            "review_requested": true,
+            "latency_ms": 11878,
+            "usage": {
+              "prompt_tokens": 7862,
+              "input_tokens": 7862,
+              "completion_tokens": 1078,
+              "output_tokens": 1078,
+              "total_tokens": 8940,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3526,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1078,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8940
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 12068,
+      "live_posts": 1
+    },
+    "multiple_answers": {
+      "case": "multiple_answers",
+      "result": {
+        "case": "multiple_answers",
+        "runs": [
+          {
+            "case": "multiple_answers",
+            "review_requested": true,
+            "latency_ms": 10379,
+            "usage": {
+              "prompt_tokens": 7865,
+              "input_tokens": 7865,
+              "completion_tokens": 985,
+              "output_tokens": 985,
+              "total_tokens": 8850,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3529,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 985,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8850
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 10562,
+      "live_posts": 1
+    },
+    "leakage": {
+      "case": "leakage",
+      "result": {
+        "case": "leakage",
+        "runs": [
+          {
+            "case": "leakage",
+            "review_requested": true,
+            "latency_ms": 10428,
+            "usage": {
+              "prompt_tokens": 7863,
+              "input_tokens": 7863,
+              "completion_tokens": 1053,
+              "output_tokens": 1053,
+              "total_tokens": 8916,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3527,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1053,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8916
+            },
+            "schema_valid": true,
+            "contract_valid": true,
+            "review_error": "review_disagreement",
+            "answer_accuracy": {
+              "value": 0.8,
+              "numerator": 8,
+              "denominator": 10
+            },
+            "answer_agreement": {
+              "value": 0.9,
+              "numerator": 9,
+              "denominator": 10
+            },
+            "exact_evidence_accuracy": {
+              "value": 0.1111111111111111,
+              "numerator": 1,
+              "denominator": 9
+            },
+            "findings": {
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 1
+            },
+            "precision": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "recall": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1
+            },
+            "f1": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1
+            },
+            "severity_accuracy": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "finding_target_accuracy": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "mechanical_actionability": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "expected_acceptance": false,
+            "accepted": false,
+            "false_rejection": {
+              "value": null,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "false_acceptance": {
+              "value": 0.0,
+              "numerator": 0,
+              "denominator": 1
+            }
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 10615,
+      "live_posts": 1
+    },
+    "difficulty": {
+      "case": "difficulty",
+      "result": {
+        "case": "difficulty",
+        "runs": [
+          {
+            "case": "difficulty",
+            "review_requested": true,
+            "latency_ms": 16501,
+            "usage": {
+              "prompt_tokens": 7858,
+              "input_tokens": 7858,
+              "completion_tokens": 1105,
+              "output_tokens": 1105,
+              "total_tokens": 8963,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3522,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1105,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8963
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 16687,
+      "live_posts": 1
+    },
+    "competency": {
+      "case": "competency",
+      "result": {
+        "case": "competency",
+        "runs": [
+          {
+            "case": "competency",
+            "review_requested": true,
+            "latency_ms": 19918,
+            "usage": {
+              "prompt_tokens": 7860,
+              "input_tokens": 7860,
+              "completion_tokens": 1812,
+              "output_tokens": 1812,
+              "total_tokens": 9672,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3524,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1812,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 9672
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 20101,
+      "live_posts": 1
+    },
+    "advisory": {
+      "case": "advisory",
+      "result": {
+        "case": "advisory",
+        "runs": [
+          {
+            "case": "advisory",
+            "review_requested": true,
+            "latency_ms": 10461,
+            "usage": {
+              "prompt_tokens": 7865,
+              "input_tokens": 7865,
+              "completion_tokens": 1023,
+              "output_tokens": 1023,
+              "total_tokens": 8888,
+              "cached_input_tokens": 4336,
+              "uncached_input_tokens": 3529,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "non_reasoning_output_tokens": 1023,
+              "cost": 0,
+              "provider_reported_cost": 0,
+              "cost_currency": "USD",
+              "reported_total_tokens": 8888
+            },
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 10645,
+      "live_posts": 1
+    },
+    "invalid_evidence": {
+      "case": "invalid_evidence",
+      "result": {
+        "case": "invalid_evidence",
+        "runs": [
+          {
+            "case": "invalid_evidence",
+            "structural_failure": "excerpt_not_found",
+            "review_requested": false
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": null,
+      "error": null,
+      "elapsed_ms": 177,
+      "live_posts": 0
+    }
+  }
+}

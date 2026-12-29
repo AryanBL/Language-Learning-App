@@ -1,0 +1,323 @@
+{
+  "label": "b2-gapgpt-b2c1-20261229-r1",
+  "blueprint": "B2",
+  "provider": "gapgpt",
+  "model": "deepseek-v4.1-flash",
+  "output_mode": "json_object",
+  "posts_used": 5,
+  "prior_candidate_attempts": 2,
+  "candidate_attempts_this_lifecycle": 1,
+  "max_refinements_applied": 0,
+  "candidate_retry_index": 2,
+  "mandatory_requests": 0,
+  "retry_requests": 0,
+  "segments": [
+    "passage",
+    "length_repair",
+    "length_repair",
+    "question_feasibility",
+    "question_feasibility"
+  ],
+  "retry_indices": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "elapsed_ms": 192747,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 2,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 5,
+        "input_tokens": {
+          "sum": 6964,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0025613999999999997,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "requests_attempted": 5,
+        "responses_received": 3,
+        "cached_input_tokens": {
+          "sum": 2048,
+          "observations": 3
+        },
+        "validation_failures": 2,
+        "reported_total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4916,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 5,
+      "logical_operations_completed": 5,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 5,
+        "requests_attempted": 5,
+        "responses_received": 3,
+        "validation_failures": 2,
+        "input_tokens": {
+          "sum": 6964,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 9492,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 2048,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 4916,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 2528,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.0025613999999999997,
+          "observations": 3
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": "deepseek-v4.1-flash",
+          "upstream_provider": null,
+          "http_attempts": 3
+        },
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 3,
+        "timeout": 2
+      },
+      "observed_content_responses": 3,
+      "decoded_json_responses": 3,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "timeout"
+    ]
+  },
+  "error": null,
+  "halted_reason": null,
+  "synced_attempts": 5,
+  "route_validation": {
+    "valid": true,
+    "operations": {
+      "generation": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "deadline_seconds": 75.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "credential_present": true,
+        "credential_required": true
+      },
+      "generation_questions": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 6500,
+        "timeout_seconds": 65.0,
+        "deadline_seconds": 75.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "credential_present": true,
+        "credential_required": true
+      },
+      "review": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 5000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "credential_present": true,
+        "credential_required": true
+      },
+      "refinement": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 7000,
+        "timeout_seconds": 120.0,
+        "deadline_seconds": 180.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "credential_present": true,
+        "credential_required": true
+      }
+    }
+  },
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-gapgpt-b2c1/attempts",
+  "attempt_log_ids": [
+    "d19d1dc7-8439-4556-ba3e-a25e970f9c22"
+  ],
+  "selected_passage_plan": [
+    {
+      "genre": "opinion_article",
+      "topic": "public services"
+    }
+  ]
+}

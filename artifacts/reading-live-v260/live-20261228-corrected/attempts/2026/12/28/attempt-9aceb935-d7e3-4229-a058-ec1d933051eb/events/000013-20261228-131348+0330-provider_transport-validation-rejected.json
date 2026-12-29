@@ -1,0 +1,43 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-28T09:43:48.641033Z",
+  "timestamp_local": "2026-12-28T13:13:48.641033+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:13:48 +0330",
+  "filename": "20261228-131348+0330",
+  "stage": "provider_transport",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "provider_error",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "provider_transport",
+        "code": "provider_error",
+        "entity": "module",
+        "path": [
+          "module"
+        ],
+        "observed": "provider_error",
+        "category": "execution",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_operation"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "retry_operation"
+  },
+  "artifact": "events/000013-20261228-131348+0330-provider_transport-validation-rejected.json"
+}

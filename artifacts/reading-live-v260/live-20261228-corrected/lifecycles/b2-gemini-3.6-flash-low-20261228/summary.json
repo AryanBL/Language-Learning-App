@@ -1,0 +1,108 @@
+{
+  "label": "b2-gemini-3.6-flash-low-20261228",
+  "blueprint": "B2",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "output_mode": "strict_json_schema",
+  "posts_used": 2,
+  "elapsed_ms": 10155,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 2,
+      "request_budget_used": 2,
+      "call_counts": {
+        "passage": 2
+      },
+      "trace_usage": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      }
+    },
+    "stages": {
+      "provider_transport": "failed"
+    },
+    "defects": [
+      {
+        "code": "provider_error",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "provider_error",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 2,
+      "logical_operations_completed": 2,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 2,
+        "requests_attempted": 2,
+        "responses_received": 2,
+        "validation_failures": 0
+      },
+      "http_attempts_by_stage": {
+        "passage": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gemini",
+          "requested_model": "gemini-3.6-flash",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "provider_error": 2
+      },
+      "observed_content_responses": 0,
+      "decoded_json_responses": 0,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "provider_error"
+    ]
+  },
+  "error": null,
+  "synced_attempts": 2,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-corrected/attempts",
+  "attempt_log_ids": [
+    "0b97f343-11b9-438f-a03c-4d378803dea6"
+  ]
+}

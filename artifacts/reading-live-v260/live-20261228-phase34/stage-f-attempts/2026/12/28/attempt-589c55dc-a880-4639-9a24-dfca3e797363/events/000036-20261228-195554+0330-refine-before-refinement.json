@@ -1,0 +1,899 @@
+{
+  "sequence": 36,
+  "timestamp_utc": "2026-12-28T16:25:54.320887Z",
+  "timestamp_local": "2026-12-28T19:55:54.320887+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:54 +0330",
+  "filename": "20261228-195554+0330",
+  "stage": "refine",
+  "event": "before-refinement",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "draft": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "site-63789530",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The register lists site-63789530-00, site-63789530-01, site-63789530-09. 9481180: The new assistant was patient with callers and always let them explain what had happened. 5890969: Several neighbours hoped to share the equipment, although the old timetable made that hard. 9485066: Once the shelves were empty, people brought the books down to the tram stop together. 2203886: Once the shelves were empty, people brought the books down to the tram stop together. 7307560 4912349 6112463 8713716 216926 2822669"
+            },
+            {
+              "ref": "b",
+              "text": "The register lists site-63789530-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 7586165: When the rain stopped, the younger volunteers carried every box back inside. 1329109: A month earlier, these changes would have seemed impossible to everyone in the room. 4195447: Several neighbours hoped to share the equipment, although the old timetable made that hard. 351612 5718323 4565814 2039488 2409622 9659307 3162334 1937006 9739127 2715636 7001914 8090849 8947040"
+            },
+            {
+              "ref": "c",
+              "text": "The register lists site-63789530-02. 8728034: The manager cancelled the appointment and put the newspapers back on their original shelf. 8218118: Once the shelves were empty, people brought the books down to the tram stop together. 7075324: A month earlier, these changes would have seemed impossible to everyone in the room. 4925772: Older visitors wanted a bench beside the water so they could rest during the walk. 9730270 2188166 9270976 5223515 2641041 1706134 4944751 991492 9519663"
+            },
+            {
+              "ref": "d",
+              "text": "The register lists site-63789530-03. 8759344: Older visitors wanted a bench beside the water so they could rest during the walk. 3768392: One director worried that changing the entrance would make the building harder to find. 8895877: The group met without a formal chair, since nobody had offered to lead the discussion. 2240361: The new assistant was patient with callers and always let them explain what had happened. 3064252 8339364 8548979 5759721 942817 6791071 9694543 1539823"
+            },
+            {
+              "ref": "e",
+              "text": "The register lists site-63789530-04. 3376212: Before the holidays, the committee asked residents to write one observation on a postcard. 7688375: People agreed to keep detailed records and come back before the end of the month. 1205539: One director worried that changing the entrance would make the building harder to find. 4210738: Several neighbours hoped to share the equipment, although the old timetable made that hard. 4710908 7344909 1610085 3512228 3269216 9063197 4838483 2805703 6320616 8482463"
+            },
+            {
+              "ref": "f",
+              "text": "The register lists site-63789530-05. 138660: People agreed to keep detailed records and come back before the end of the month. 5359196: The group met without a formal chair, since nobody had offered to lead the discussion. 1176905: Several neighbours hoped to share the equipment, although the old timetable made that hard. 8423073: Older visitors wanted a bench beside the water so they could rest during the walk. 1770007 7016581 9441999 1146307 855808 2863355 6486609 7993521"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-63789530-06. 5166175: Several neighbours hoped to share the equipment, although the old timetable made that hard. 5343239: The manager cancelled the appointment and put the newspapers back on their original shelf. 2480242: The group met without a formal chair, since nobody had offered to lead the discussion. 4772646: At first, the application arrived in a sealed envelope that someone left by the main door. 1702758 7439771 6147259 4665554 2450182 2704473 7941529 5210328"
+            },
+            {
+              "ref": "h",
+              "text": "The register lists site-63789530-07. 3904088: The manager cancelled the appointment and put the newspapers back on their original shelf. 4223724: One director worried that changing the entrance would make the building harder to find. 7100868: A month earlier, these changes would have seemed impossible to everyone in the room. 9368584: People agreed to keep detailed records and come back before the end of the month. 1985667 9665085 5320063 5873785 322240 6683265 9831783 3701826 8817890 1587650"
+            },
+            {
+              "ref": "i",
+              "text": "The register lists site-63789530-08. 9421090: Before the holidays, the committee asked residents to write one observation on a postcard. 1454633: Before the holidays, the committee asked residents to write one observation on a postcard. 8266828: Several neighbours hoped to share the equipment, although the old timetable made that hard. 8286202: People agreed to keep detailed records and come back before the end of the month. 8564677 2904383 4577650 8284395 8333923 4866276 2166972 4174892 3875838 3849507"
+            }
+          ],
+          "groups": [
+            {
+              "ref": "g-e",
+              "instructions": "Complete the task.",
+              "headers": "[redacted]",
+              "reuse": false,
+              "options": [
+                {
+                  "ref": "a",
+                  "text": "Option a"
+                },
+                {
+                  "ref": "b",
+                  "text": "Option b"
+                },
+                {
+                  "ref": "c",
+                  "text": "Option c"
+                },
+                {
+                  "ref": "d",
+                  "text": "Option d"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "prompt": "What site-63789530 detail appears at number 1?",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-63789530-00"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-63789530-00"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-2",
+          "prompt": "What site-63789530 detail appears at number 2?",
+          "justification": "Fixture",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "site-63789530-01"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-63789530-01"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-3",
+          "prompt": "What site-63789530 detail appears at number 3?",
+          "justification": "Fixture",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "c",
+                "text": "site-63789530-02"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-4",
+          "prompt": "What site-63789530 detail appears at number 4?",
+          "justification": "Fixture",
+          "family": "REFERENCE_IDENTIFICATION",
+          "options": [
+            {
+              "ref": "a",
+              "text": "The register"
+            },
+            {
+              "ref": "b",
+              "text": "The cabinet"
+            },
+            {
+              "ref": "c",
+              "text": "the ledger"
+            },
+            {
+              "ref": "d",
+              "text": "the noticeboard"
+            }
+          ],
+          "answer": "a",
+          "expression": {
+            "paragraph": "b",
+            "text": "It"
+          },
+          "referent": {
+            "paragraph": "b",
+            "text": "The register"
+          },
+          "additional_anchors": []
+        },
+        {
+          "slot": "q-a-5",
+          "prompt": "What site-63789530 detail appears at number 5?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-6",
+          "prompt": "What site-63789530 detail appears at number 6?",
+          "justification": "Fixture",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-e",
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "f",
+                "text": "site-63789530-05"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-7",
+          "prompt": "What site-63789530 detail appears at number 7?",
+          "justification": "Fixture",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-e",
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "g",
+                "text": "site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-8",
+          "prompt": "What site-63789530 detail appears at number 8?",
+          "justification": "Fixture",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-e",
+          "answer": "d",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "h",
+                "text": "site-63789530-07"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-9",
+          "prompt": "What site-63789530 detail appears at number 9?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "i",
+                "text": "site-63789530-08"
+              }
+            ],
+            "sentence_ids": []
+          }
+        },
+        {
+          "slot": "q-a-10",
+          "prompt": "What site-63789530 detail appears at number 10?",
+          "justification": "Fixture",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Option a"
+            },
+            {
+              "ref": "b",
+              "text": "Option b"
+            },
+            {
+              "ref": "c",
+              "text": "Option c"
+            },
+            {
+              "ref": "d",
+              "text": "Option d"
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-63789530-09"
+              },
+              {
+                "paragraph": "c",
+                "text": "The register lists site-63789530-02"
+              }
+            ],
+            "sentence_ids": []
+          }
+        }
+      ],
+      "rationale": "Offline fixture"
+    },
+    "scope": [
+      "q-a-5"
+    ],
+    "defects": [
+      {
+        "stage": "review",
+        "code": "review_ambiguous",
+        "entity": "q-a-5",
+        "path": [
+          "questions",
+          "q-a-5",
+          "options",
+          "b"
+        ],
+        "observed": {
+          "explanation": "Options a and b are both defensible.",
+          "alternative": {
+            "option": "option-f40f437934f69df7d6ce2c522238e611",
+            "support": "supported",
+            "defensible": true,
+            "partially_correct": true,
+            "ambiguous": true,
+            "explanation": "Option b expresses a competing reading of the same criterion."
+          }
+        },
+        "category": "educational",
+        "severity": "blocking",
+        "expected": "Revise the item so only one answer is defensible.",
+        "required_correction": "Revise the item so only one answer is defensible.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots",
+          "passage_version",
+          "competency",
+          "difficulty",
+          "unaffected_keys",
+          "unaffected_evidence"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-63789530 detail appears at number 5?",
+          "paragraphs": [
+            {
+              "ref": "e",
+              "text": "The register lists site-63789530-04. 3376212: Before the holidays, the committee asked residents to write one observation on a postcard. 7688375: People agreed to keep detailed records and come back before the end of the month. 1205539: One director worried that changing the entrance would make the building harder to find. 4210738: Several neighbours hoped to share the equipment, although the old timetable made that hard. 4710908 7344909 1610085 3512228 3269216 9063197 4838483 2805703 6320616 8482463"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-63789530-06. 5166175: Several neighbours hoped to share the equipment, although the old timetable made that hard. 5343239: The manager cancelled the appointment and put the newspapers back on their original shelf. 2480242: The group met without a formal chair, since nobody had offered to lead the discussion. 4772646: At first, the application arrived in a sealed envelope that someone left by the main door. 1702758 7439771 6147259 4665554 2450182 2704473 7941529 5210328"
+            }
+          ],
+          "sentence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question",
+        "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+        "slot_id": "q-a-5",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "defective_field": [
+          "options",
+          "b"
+        ],
+        "reviewer_explanation": "Options a and b are both defensible.",
+        "supporting_evidence": {
+          "author": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          },
+          "independent": []
+        },
+        "repair_action": "replace_distractor",
+        "editable_fields": [
+          [
+            "options",
+            "b"
+          ]
+        ],
+        "repair_scope": [
+          "q-a-5"
+        ]
+      },
+      {
+        "stage": "review",
+        "code": "review_ambiguity",
+        "entity": "q-a-5",
+        "path": [
+          "questions",
+          "q-a-5",
+          "options",
+          "b"
+        ],
+        "observed": {
+          "reason": "Option b is a second answer to the existing stem.",
+          "affected_ids": [
+            "unit-854c4f81e8ee0cb378d79ce535d4ef76"
+          ],
+          "affected_slots": [
+            "q-a-5"
+          ],
+          "evidence_identifiers": [],
+          "relationship": null
+        },
+        "category": "educational",
+        "severity": "blocking",
+        "expected": "Revise the question so only one answer is defensible.",
+        "required_correction": "Revise the question so only one answer is defensible.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots",
+          "passage_version",
+          "competency",
+          "difficulty",
+          "unaffected_keys",
+          "unaffected_evidence"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-63789530 detail appears at number 5?",
+          "paragraphs": [
+            {
+              "ref": "e",
+              "text": "The register lists site-63789530-04. 3376212: Before the holidays, the committee asked residents to write one observation on a postcard. 7688375: People agreed to keep detailed records and come back before the end of the month. 1205539: One director worried that changing the entrance would make the building harder to find. 4210738: Several neighbours hoped to share the equipment, although the old timetable made that hard. 4710908 7344909 1610085 3512228 3269216 9063197 4838483 2805703 6320616 8482463"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-63789530-06. 5166175: Several neighbours hoped to share the equipment, although the old timetable made that hard. 5343239: The manager cancelled the appointment and put the newspapers back on their original shelf. 2480242: The group met without a formal chair, since nobody had offered to lead the discussion. 4772646: At first, the application arrived in a sealed envelope that someone left by the main door. 1702758 7439771 6147259 4665554 2450182 2704473 7941529 5210328"
+            }
+          ],
+          "sentence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question",
+        "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+        "slot_id": "q-a-5",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "defective_field": [
+          "options",
+          "b"
+        ],
+        "reviewer_explanation": "Option b is a second answer to the existing stem.",
+        "supporting_evidence": {
+          "author": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          },
+          "independent": []
+        },
+        "repair_action": "replace_distractor",
+        "editable_fields": [
+          [
+            "options",
+            "b"
+          ]
+        ],
+        "repair_scope": [
+          "q-a-5"
+        ]
+      },
+      {
+        "stage": "review",
+        "code": "review_distractors",
+        "entity": "q-a-5",
+        "path": [
+          "questions",
+          "q-a-5",
+          "options",
+          "b"
+        ],
+        "observed": {
+          "reason": "One option is defensible.",
+          "affected_ids": [
+            "unit-854c4f81e8ee0cb378d79ce535d4ef76"
+          ],
+          "affected_slots": [
+            "q-a-5"
+          ],
+          "evidence_identifiers": [],
+          "relationship": null
+        },
+        "category": "educational",
+        "severity": "major",
+        "expected": "Replace weak alternatives with plausible but unsupported readings.",
+        "required_correction": "Replace weak alternatives with plausible but unsupported readings.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots",
+          "passage_version",
+          "competency",
+          "difficulty",
+          "unaffected_keys",
+          "unaffected_evidence"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-63789530 detail appears at number 5?",
+          "paragraphs": [
+            {
+              "ref": "e",
+              "text": "The register lists site-63789530-04. 3376212: Before the holidays, the committee asked residents to write one observation on a postcard. 7688375: People agreed to keep detailed records and come back before the end of the month. 1205539: One director worried that changing the entrance would make the building harder to find. 4210738: Several neighbours hoped to share the equipment, although the old timetable made that hard. 4710908 7344909 1610085 3512228 3269216 9063197 4838483 2805703 6320616 8482463"
+            },
+            {
+              "ref": "g",
+              "text": "The register lists site-63789530-06. 5166175: Several neighbours hoped to share the equipment, although the old timetable made that hard. 5343239: The manager cancelled the appointment and put the newspapers back on their original shelf. 2480242: The group met without a formal chair, since nobody had offered to lead the discussion. 4772646: At first, the application arrived in a sealed envelope that someone left by the main door. 1702758 7439771 6147259 4665554 2450182 2704473 7941529 5210328"
+            }
+          ],
+          "sentence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question",
+        "question_id": "unit-854c4f81e8ee0cb378d79ce535d4ef76",
+        "slot_id": "q-a-5",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "B1",
+        "defective_field": [
+          "options",
+          "b"
+        ],
+        "reviewer_explanation": "One option is defensible.",
+        "supporting_evidence": {
+          "author": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "e",
+                "text": "site-63789530-04"
+              },
+              {
+                "paragraph": "g",
+                "text": "The register lists site-63789530-06"
+              }
+            ],
+            "sentence_ids": []
+          },
+          "independent": []
+        },
+        "repair_action": "replace_distractor",
+        "editable_fields": [
+          [
+            "options",
+            "b"
+          ]
+        ],
+        "repair_scope": [
+          "q-a-5"
+        ]
+      }
+    ],
+    "frozen_passage_fingerprint": "65a86637a2279d872eb79e3eb5c75d1cfcf7c0e2e88a0e056e6ee4cae083d634"
+  },
+  "artifact": "events/000036-20261228-195554+0330-refine-before-refinement.json"
+}

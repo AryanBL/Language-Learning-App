@@ -1,0 +1,272 @@
+{
+  "sequence": 19,
+  "timestamp_utc": "2026-12-27T20:50:18.801638Z",
+  "timestamp_local": "2026-12-28T00:20:18.801638+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:20:18 +0330",
+  "filename": "20261228-002018+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "3924c7c3-ca6d-423a-99b0-fe20a4981a8f",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "3924c7c3-ca6d-423a-99b0-fe20a4981a8f",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 2,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "What Should Public Services Cost?",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Public libraries often stay open well into the evening. The main office of the city hall processes one hundred applications each weekday. This situation raises a direct question about who should pay for services everyone can use. I believe the answer requires balancing fairness against practical limits. The burden cannot fall only on property owners, yet free access cannot mean unlimited spending without scrutiny."
+            },
+            {
+              "ref": "b",
+              "text": "Residents want well-maintained parks, prompt waste collection, and reliable transport. Municipal budgets must also cover street lighting and emergency response. The tension grows when tax revenues do not rise as quickly as operating costs. Supporters of higher funding argue that strong services attract business and improve quality of life. Critics warn that every extra expense eventually appears on household bills."
+            },
+            {
+              "ref": "c",
+              "text": "One reason to maintain current funding levels is that preventive services reduce more expensive crises later. A neighborhood clinic that treats minor injuries early can prevent costly hospital admissions. When libraries close early, people lose access to job-search resources at exactly the moment they need them most. Cuts that seem small today often produce larger social costs tomorrow."
+            },
+            {
+              "ref": "d",
+              "text": "The city repaired the central library roof last March after water damaged several reading rooms. The repair bill exceeded original estimates because the structure had deteriorated unseen for years. This example shows that delaying routine maintenance does not save money; it merely moves the expense to a later date. Neglect eventually forces decisions that are both urgent and costly."
+            },
+            {
+              "ref": "e",
+              "text": "Other residents point out that not every service benefits the whole community equally. A specialized sports complex serves a narrow group while requiring general tax support. Some users can afford modest fees without hardship, so universal free provision may distribute resources inefficiently. Charges targeted at those able to pay could preserve funding for services that genuinely serve everyone."
+            },
+            {
+              "ref": "f",
+              "text": "This argument has an obvious limitation: fees create barriers for people with limited incomes. A small entrance charge might exclude families who depend on free recreation programs. Means-testing also costs money to administer and can embarrass those who qualify. Therefore, any pricing scheme must include genuine exemptions and remain administratively simple."
+            },
+            {
+              "ref": "g",
+              "text": "Viewed together, these positions reveal different priorities rather than simple error. One side emphasizes prevention and equal access, while the other stresses fiscal responsibility and targeted contributions. Neither view alone explains how a city should allocate a fixed budget. The disagreement persists because each side measures value against a different standard."
+            },
+            {
+              "ref": "h",
+              "text": "The conclusion is that sustainable funding requires both investment and restraint. Services that prevent larger problems deserve protection, while programs with narrow benefits should justify their cost. Citizens should expect transparency about where money goes and a willingness to adjust fees as circumstances change. Public services work best when communities treat them as shared responsibilities rather than automatic entitlements."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 460,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Identify the main message or summarize the text as a whole.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Use surrounding language to determine the intended sense of a word or phrase."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85,
+            "original_words": 64,
+            "change": 21
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85,
+            "original_words": 60,
+            "change": 25
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85,
+            "original_words": 58,
+            "change": 27
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84,
+            "original_words": 59,
+            "change": 25
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84,
+            "original_words": 58,
+            "change": 26
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84,
+            "original_words": 51,
+            "change": 33
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84,
+            "original_words": 51,
+            "change": 33
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84,
+            "original_words": 59,
+            "change": 25
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "460",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation",
+            "unaffected_slots"
+          ]
+        }
+      ]
+    }
+  },
+  "artifact": "events/000019-20261228-002018+0330-length_repair-operation-started.json"
+}

@@ -1,0 +1,195 @@
+{
+  "label": "b2-passage-driven-beam-20261229",
+  "blueprint": "B2",
+  "provider": "kilo",
+  "model": "reflection/beam-contributor",
+  "output_mode": "strict_json_schema",
+  "posts_used": 1,
+  "mandatory_requests": 1,
+  "retry_requests": 0,
+  "segments": [
+    "passage"
+  ],
+  "retry_indices": [
+    2
+  ],
+  "elapsed_ms": 21380,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": true,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": false,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 1,
+      "request_budget_used": 1,
+      "call_counts": {
+        "passage": 1
+      },
+      "trace_usage": {
+        "operations": 1,
+        "input_tokens": {
+          "sum": 2002,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 4021,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 2019,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 1250,
+          "observations": 1
+        },
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "validation_failures": 0,
+        "reported_total_tokens": {
+          "sum": 4021,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 2002,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 769,
+          "observations": 1
+        }
+      }
+    },
+    "stages": {
+      "draft_schema": "failed"
+    },
+    "defects": [
+      {
+        "code": "unsupported_parameters",
+        "path": [
+          "module"
+        ],
+        "stage": "draft_schema",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "unsupported_parameters",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "draft_schema",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "logical_operations_started": 1,
+      "logical_operations_completed": 1,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 1,
+        "requests_attempted": 1,
+        "responses_received": 1,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 2002,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 2019,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 4021,
+          "observations": 1
+        },
+        "reported_total_tokens": {
+          "sum": 4021,
+          "observations": 1
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 2002,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 1250,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 769,
+          "observations": 1
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 1
+        }
+      },
+      "http_attempts_by_stage": {
+        "passage": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "kilo",
+          "requested_model": "reflection/beam-contributor",
+          "actual_model": "reflection/beam-contributor",
+          "upstream_provider": null,
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "unsupported_parameters": 1
+      },
+      "observed_content_responses": 1,
+      "decoded_json_responses": 1,
+      "structurally_valid_responses": 0,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "unsupported_parameters"
+    ]
+  },
+  "error": null,
+  "halted_reason": null,
+  "synced_attempts": 1,
+  "attempt_log_root": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/attempts",
+  "attempt_log_ids": [
+    "89cfde5f-0b40-42a8-b231-e73fdd957f45"
+  ],
+  "selected_passage_plan": [
+    {
+      "genre": "feature_article",
+      "topic": "technology in daily life"
+    }
+  ]
+}

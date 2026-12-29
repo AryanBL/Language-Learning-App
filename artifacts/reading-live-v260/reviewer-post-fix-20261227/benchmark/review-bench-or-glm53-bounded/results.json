@@ -1,0 +1,82 @@
+[
+  {
+    "case": "clean",
+    "provider": "openrouter",
+    "model": "z-ai/glm-5.3:free",
+    "result": {
+      "case": "clean",
+      "runs": [],
+      "decision_consistency": null
+    },
+    "provider_error": "provider_error:rate_limit",
+    "elapsed_ms": 3206,
+    "live_posts": 1,
+    "settings": {
+      "output_mode": "json_object",
+      "thinking": "true",
+      "effort": "low",
+      "max_tokens": 5000,
+      "timeout": 120.0
+    }
+  },
+  {
+    "case": "wrong_key",
+    "provider": "openrouter",
+    "model": "z-ai/glm-5.3:free",
+    "result": {
+      "case": "wrong_key",
+      "runs": [],
+      "decision_consistency": null
+    },
+    "provider_error": "provider_error:rate_limit",
+    "elapsed_ms": 1469,
+    "live_posts": 1,
+    "settings": {
+      "output_mode": "json_object",
+      "thinking": "true",
+      "effort": "low",
+      "max_tokens": 5000,
+      "timeout": 120.0
+    }
+  },
+  {
+    "case": "leakage",
+    "provider": "openrouter",
+    "model": "z-ai/glm-5.3:free",
+    "result": {
+      "case": "leakage",
+      "runs": [],
+      "decision_consistency": null
+    },
+    "provider_error": "provider_error:rate_limit",
+    "elapsed_ms": 1486,
+    "live_posts": 1,
+    "settings": {
+      "output_mode": "json_object",
+      "thinking": "true",
+      "effort": "low",
+      "max_tokens": 5000,
+      "timeout": 120.0
+    }
+  },
+  {
+    "case": "ambiguous",
+    "provider": "openrouter",
+    "model": "z-ai/glm-5.3:free",
+    "result": {
+      "case": "ambiguous",
+      "runs": [],
+      "decision_consistency": null
+    },
+    "provider_error": "provider_error:rate_limit",
+    "elapsed_ms": 1459,
+    "live_posts": 1,
+    "settings": {
+      "output_mode": "json_object",
+      "thinking": "true",
+      "effort": "low",
+      "max_tokens": 5000,
+      "timeout": 120.0
+    }
+  }
+]

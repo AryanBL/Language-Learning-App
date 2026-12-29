@@ -1,0 +1,28 @@
+{
+  "case": "leakage",
+  "result": {
+    "case": "leakage",
+    "runs": [
+      {
+        "case": "leakage",
+        "review_requested": true,
+        "latency_ms": 1284,
+        "usage": {},
+        "schema_valid": false,
+        "review_error": "schema_validation"
+      }
+    ],
+    "decision_consistency": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "provider_error": {
+    "code": "configuration",
+    "parameter": null
+  },
+  "error": null,
+  "elapsed_ms": 1478,
+  "live_posts": 1
+}

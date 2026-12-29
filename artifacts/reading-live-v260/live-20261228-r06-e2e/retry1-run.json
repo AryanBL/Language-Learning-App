@@ -1,0 +1,22 @@
+{
+  "used": 15,
+  "remaining": 45,
+  "spent_usd": 0.0208986,
+  "remaining_usd": 0.0291014,
+  "halted": null,
+  "last_phase": {
+    "kind": "lifecycle",
+    "label": "c1-r06-gapgpt-deepseek-v41-json-20261228-retry1",
+    "blueprint": "C1",
+    "provider": "gapgpt",
+    "model": "deepseek-v4.1-flash",
+    "output_mode": "json_object",
+    "posts_used": 8,
+    "cost_usd": 0.010221,
+    "completed_at": "2026-12-28T19:48:48.496476+00:00",
+    "outcome": "blocking_structural_defect",
+    "halted_reason": null,
+    "error": null,
+    "summary_path": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261228-r06-e2e/lifecycles/c1-r06-gapgpt-deepseek-v41-json-20261228-retry1/summary.json"
+  }
+}

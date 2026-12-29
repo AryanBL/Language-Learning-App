@@ -1,0 +1,17 @@
+# Timeline
+
+- 2026-12-28 12:51:09 +0330 (2026-12-28T09:21:09.294431Z) · attempt · created · running · [Event](events/000001-20261228-125109+0330-attempt-created.json)
+- 2026-12-28 12:51:09 +0330 (2026-12-28T09:21:09.573594Z) · configuration · stage-routes · recorded · [Event](events/000002-20261228-125109+0330-configuration-stage-routes.json)
+- 2026-12-28 12:51:09 +0330 (2026-12-28T09:21:09.619282Z) · configuration · allocation-resolved · passed · [Event](events/000003-20261228-125109+0330-configuration-allocation-resolved.json)
+- 2026-12-28 12:51:09 +0330 (2026-12-28T09:21:09.663048Z) · passage · operation-started · running · [Event](events/000004-20261228-125109+0330-passage-operation-started.json)
+- 2026-12-28 12:51:11 +0330 (2026-12-28T09:21:11.382860Z) · passage · wire-body · recorded · [Event](events/000005-20261228-125111+0330-passage-wire-body.json)
+- 2026-12-28 12:51:11 +0330 (2026-12-28T09:21:11.444782Z) · passage · http-result · recorded · [Event](events/000006-20261228-125111+0330-passage-http-result.json)
+- 2026-12-28 12:51:11 +0330 (2026-12-28T09:21:11.489640Z) · passage · operation-finished · provider_error · [Event](events/000007-20261228-125111+0330-passage-operation-finished.json)
+- 2026-12-28 12:51:11 +0330 (2026-12-28T09:21:11.513906Z) · provider_transport · validation-rejected · rejected · provider_error · [Event](events/000008-20261228-125111+0330-provider_transport-validation-rejected.json)
+- 2026-12-28 12:51:14 +0330 (2026-12-28T09:21:14.438545Z) · passage · operation-started · running · [Event](events/000009-20261228-125114+0330-passage-operation-started.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.083573Z) · passage · wire-body · recorded · [Event](events/000010-20261228-125118+0330-passage-wire-body.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.146178Z) · passage · http-result · recorded · [Event](events/000011-20261228-125118+0330-passage-http-result.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.194849Z) · passage · operation-finished · provider_error · [Event](events/000012-20261228-125118+0330-passage-operation-finished.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.221385Z) · provider_transport · validation-rejected · rejected · provider_error · [Event](events/000013-20261228-125118+0330-provider_transport-validation-rejected.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.307122Z) · approval · candidate-rejected · rejected · provider_error · [Event](events/000014-20261228-125118+0330-approval-candidate-rejected.json)
+- 2026-12-28 12:51:18 +0330 (2026-12-28T09:21:18.330264Z) · attempt · status-changed · rejected · [Event](events/000015-20261228-125118+0330-attempt-status-changed.json)

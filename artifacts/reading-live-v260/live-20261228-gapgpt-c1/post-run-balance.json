@@ -1,0 +1,33 @@
+{
+  "billing_subscription": {
+    "http_status": 200,
+    "payload": {
+      "soft_limit_usd": 0.2,
+      "hard_limit_usd": 0.2,
+      "system_hard_limit_usd": 0.2,
+      "has_payment_method": true
+    }
+  },
+  "billing_usage": {
+    "http_status": 200,
+    "payload": {
+      "total_usage": 0.8111999999999999
+    }
+  },
+  "credits": {
+    "http_status": 200,
+    "payload": {
+      "total_credits": 0.2,
+      "total_usage": 0.008112
+    }
+  },
+  "auth_key": {
+    "http_status": 200,
+    "payload": {
+      "limit": 0.2,
+      "limit_remaining": 0.191888,
+      "usage": 0.008112,
+      "is_free_tier": false
+    }
+  }
+}

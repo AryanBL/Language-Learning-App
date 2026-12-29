@@ -1,0 +1,194 @@
+{
+  "sequence": 4,
+  "timestamp_utc": "2026-12-28T09:29:50.783206Z",
+  "timestamp_local": "2026-12-28T12:59:50.783206+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 12:59:50 +0330",
+  "filename": "20261228-125950+0330",
+  "stage": "passage",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "module_id": "6bcb8a4e-10ff-4c1d-9c96-6249ea9defce",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "6bcb8a4e-10ff-4c1d-9c96-6249ea9defce",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "reflective_narrative",
+          "topic": "community decisions",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-a"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-7",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-8",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-a",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-1",
+                "q-a-2",
+                "q-a-3"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "passage_plan": {
+        "target_words": 675,
+        "reading_opportunities": [
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Identify the main message or summarize the text as a whole.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Establish the setting, viewpoint and stakes",
+            "advisory_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Show the initial situation through a concrete detail",
+            "advisory_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop an event and its cause",
+            "advisory_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show a character's choice through action",
+            "advisory_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop the consequences of that choice",
+            "advisory_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Complicate the situation with a new constraint",
+            "advisory_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect the turning point to earlier clues",
+            "advisory_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Resolve the sequence and show what changed",
+            "advisory_words": 84
+          }
+        ]
+      },
+      "segment": "passage",
+      "_http_reserve": 4
+    }
+  },
+  "artifact": "events/000004-20261228-125950+0330-passage-operation-started.json"
+}

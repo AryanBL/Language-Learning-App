@@ -1,0 +1,40 @@
+{
+  "sequence": 11,
+  "timestamp_utc": "2026-12-28T09:42:29.613622Z",
+  "timestamp_local": "2026-12-28T13:12:29.613622+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:12:29 +0330",
+  "filename": "20261228-131229+0330",
+  "stage": "passage",
+  "event": "passage-validation",
+  "status": "passed",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "paragraph_words": [
+      96,
+      83,
+      77,
+      78,
+      74,
+      83,
+      68,
+      87
+    ],
+    "passage_words": 646,
+    "paragraph_count": 8,
+    "requirements": {
+      "words": {
+        "min": 600,
+        "max": 750,
+        "target": 675
+      },
+      "paragraphs": {
+        "min": 7,
+        "max": 9
+      }
+    }
+  },
+  "artifact": "events/000011-20261228-131229+0330-passage-passage-validation.json"
+}

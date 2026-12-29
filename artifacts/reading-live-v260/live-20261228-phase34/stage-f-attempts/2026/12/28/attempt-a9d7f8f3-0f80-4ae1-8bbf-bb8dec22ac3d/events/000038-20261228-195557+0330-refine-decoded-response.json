@@ -1,0 +1,39 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T16:25:57.449900Z",
+  "timestamp_local": "2026-12-28T19:55:57.449900+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:57 +0330",
+  "filename": "20261228-195557+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-1": {
+        "slot": "q-a-1",
+        "prompt": "What site-90190535 detail appears at number 1?",
+        "justification": "Fixture",
+        "family": "SHORT_ANSWER",
+        "answer": [
+          "site-90190535-00"
+        ],
+        "normalization": {
+          "ignore_case": true,
+          "surrounding_punctuation": ""
+        },
+        "evidence": {
+          "kind": "text",
+          "anchors": [],
+          "sentence_ids": [
+            "a1"
+          ]
+        }
+      }
+    }
+  },
+  "artifact": "events/000038-20261228-195557+0330-refine-decoded-response.json"
+}

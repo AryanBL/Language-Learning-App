@@ -1,0 +1,56 @@
+{
+  "sequence": 34,
+  "timestamp_utc": "2026-12-28T17:03:12.956564Z",
+  "timestamp_local": "2026-12-28T20:33:12.956564+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:33:12 +0330",
+  "filename": "20261228-203312+0330",
+  "stage": "reference_review",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "cf8d26cd016da57e17fa12bd130f6c731ae3db0ab3c812821a69c22c2203eccd",
+    "verdicts": [
+      {
+        "id": "ref-1",
+        "verdict": "unique",
+        "resolved_antecedent": {
+          "paragraph": "d",
+          "text": "The line",
+          "sentence_id": "d5"
+        },
+        "explanation": "In d6, “It supported the reason by turning an event into a symbol that could organize later kindness,” the pronoun is the subject of “supported.” The established discourse topic in the immediately preceding sentences is “the line”: d2 introduces the painted water line, d3 calls it “the mark,” d5 refers to “The line” and states it was not accurate, and d6 continues describing its function. Number and discourse continuity therefore favor “The line.” “the reason” cannot be the antecedent because it is the object of “supported,” not its subject; “later kindness” is the result of the supporting, not the supporter; and “a new storm” appears only in the following sentence d8 and is a temporal setting rather than the entity doing the supporting.",
+        "distractors": [
+          {
+            "text": "a new storm",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "“A new storm” first occurs in d8, after the pronoun, and would be an agent that came later rather than the subject already described as supporting the reason; the text gives it no supportive role in d6."
+          },
+          {
+            "text": "later kindness",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "“Later kindness” is the outcome that the symbol could organize; it is not the grammatical subject of “supported” and is not established before the pronoun."
+          },
+          {
+            "text": "The line",
+            "plausible": true,
+            "ruled_out": false,
+            "explanation": "This is the independently resolved antecedent: d5 names “The line,” says it need not be accurate, and d6’s “It” continues that description by explaining what the line supported and how."
+          },
+          {
+            "text": "the reason",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "“The reason” appears in d6 as the object of “supported.” A pronoun subject cannot refer back to the object of the same clause, and no earlier noun phrase explicitly named “the reason” in d2–d5."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000034-20261228-203312+0330-reference_review-validated-response.json"
+}

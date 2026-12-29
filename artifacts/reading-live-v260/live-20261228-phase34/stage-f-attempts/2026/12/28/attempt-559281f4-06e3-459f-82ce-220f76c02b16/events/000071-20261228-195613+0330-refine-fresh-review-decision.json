@@ -1,0 +1,177 @@
+{
+  "sequence": 71,
+  "timestamp_utc": "2026-12-28T16:26:13.893595Z",
+  "timestamp_local": "2026-12-28T19:56:13.893595+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:13 +0330",
+  "filename": "20261228-195613+0330",
+  "stage": "refine",
+  "event": "fresh-review-decision",
+  "status": "rejected",
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "original_defects_resolved": false,
+    "remaining_original_defects": [
+      {
+        "stage": "review",
+        "code": "review_clarity",
+        "entity": "q-a-1",
+        "path": [
+          "questions",
+          "q-a-1",
+          "prompt"
+        ],
+        "observed": {
+          "reason": "The prompt needs an explicit criterion.",
+          "affected_ids": [
+            "unit-2e5e7d1bcc98beac45c7a7d644860938"
+          ],
+          "affected_slots": [
+            "q-a-1"
+          ],
+          "evidence_identifiers": [],
+          "relationship": null
+        },
+        "category": "educational",
+        "severity": "major",
+        "expected": "Narrow the prompt to one defensible answer from the passage.",
+        "required_correction": "Narrow the prompt to one defensible answer from the passage.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots",
+          "passage_version",
+          "competency",
+          "difficulty",
+          "unaffected_keys",
+          "unaffected_evidence"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "What site-9005324 detail appears at number 1? Apply reading criterion 1.",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The anchors hold markers site-9005324-00, site-9005324-01, site-9005324-09. 557213: The sandbank shifts south after storms, closing a channel that once reached the estuary. 4582713: The sandbank shifts south after storms, closing a channel that once reached the estuary. 2511646: During a neap tide, a shallow inlet may stay calm while the narrows become turbulent. 797876: At low tide, the exposed mud absorbs the vibration that otherwise travels through the hull. 4448679 7282165 7793866 7581720 9247265 7445805"
+            }
+          ],
+          "sentence_ids": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question",
+        "question_id": "unit-2e5e7d1bcc98beac45c7a7d644860938",
+        "slot_id": "q-a-1",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A1",
+        "defective_field": [
+          "prompt"
+        ],
+        "reviewer_explanation": "The prompt needs an explicit criterion.",
+        "supporting_evidence": {
+          "author": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "a",
+                "text": "site-9005324-00"
+              }
+            ],
+            "sentence_ids": []
+          },
+          "independent": []
+        },
+        "repair_action": "rewrite_prompt",
+        "editable_fields": [
+          [
+            "prompt"
+          ]
+        ],
+        "repair_scope": [
+          "q-a-1"
+        ]
+      }
+    ],
+    "new_blocking_defects": []
+  },
+  "artifact": "events/000071-20261228-195613+0330-refine-fresh-review-decision.json"
+}

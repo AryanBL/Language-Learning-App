@@ -1,0 +1,683 @@
+{
+  "sequence": 22,
+  "timestamp_utc": "2026-12-28T17:02:47.467206Z",
+  "timestamp_local": "2026-12-28T20:32:47.467206+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:32:47 +0330",
+  "filename": "20261228-203247+0330",
+  "stage": "question_feasibility",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "module_id": "22d761d3-7fdb-4315-85c1-14c26f548388",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "22d761d3-7fdb-4315-85c1-14c26f548388",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "analytical_essay",
+          "topic": "collective memory",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-7",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3"
+              ]
+            },
+            {
+              "ref": "g-c",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-4",
+                "q-a-5"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "frozen_passages": [
+        {
+          "slot": "passage-a",
+          "title": "What We Choose to Remember",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The memorial opened on a rainy Tuesday. A brass plaque listed forty-two names. These two facts matter because they show how memory becomes public: a date, a place, and names carved where anyone can touch them. The rain kept the crowd small, yet people still came, holding umbrellas and reading the plaque aloud. I argue that collective memory is not what happened. It is what a community keeps telling itself about what happened, and why that telling still feels necessary. A date alone records time; a plaque turns time into an obligation."
+            },
+            {
+              "ref": "b",
+              "text": "Communities rarely remember everything. They select. A school may honor its founders but forget the workers who laid the bricks. A city may rename a street after a poet while quietly erasing the market that once stood there. The background is simple: memory serves present needs. Groups want continuity, identity, and a usable past. But different groups want different pasts, and what one community treasures another may treat as an inconvenience. The selection is not random; it follows who holds the pen and who pays for the stone."
+            },
+            {
+              "ref": "c",
+              "text": "The first reason for this selective remembering is emotional rather than archival. A shared story gives people a place to stand. It says: we suffered this, we survived it, we are still here. The basis is not proof but recognition. When a grandmother tells the same story every winter, she is not filing a record. She is handing down a way of belonging. The repetition is the point, and the details may drift without the meaning dissolving. Children learn the shape of the story before they learn the dates, and that shape teaches them who they are."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a concrete case. After a flood, neighbors painted a water line on a wall and left it there for years. Visitors asked why the mark stayed. Residents said it reminded them who came with boats. The line was not accurate to the centimeter; it did not need to be. It supported the reason by turning an event into a symbol that could organize later kindness. The purpose was moral, not measured. When a new storm came, people looked at the line and knew what was expected of them."
+            },
+            {
+              "ref": "e",
+              "text": "An alternative view deserves a fair hearing. Historians warn that memory distorts. They point out that warm stories can smooth over blame, that commemorations often flatter the powerful, and that a plaque may honor victims while hiding the decisions that harmed them. On this view, collective memory is a soft fog that hides hard evidence. The critique is serious because it names a real danger: comfort can become complicity. A ceremony can quiet a question that should have been asked aloud, and the quiet can last for generations."
+            },
+            {
+              "ref": "f",
+              "text": "Still, the limitation cuts both ways. Yes, memory can exclude. It can turn a complex dispute into a tidy parable. But forgetting has costs too. Without shared recollection, people lose the vocabulary of obligation. They cannot say, this happened before, and we promised. A qualified claim is therefore stronger than a sweeping one: collective memory is dangerous when it stops asking who is missing from the plaque, and valuable when it keeps that question alive. The test is not whether the story is flattering but whether it remains answerable."
+            },
+            {
+              "ref": "g",
+              "text": "The two views imply different futures. If memory is mainly distortion, the responsible move is constant correction, archives over ceremonies, and suspicion of every comforting tale. If memory is mainly a bond, the responsible move is participation: more voices, more names, more awkward revisions. The first view risks coldness; the second risks nostalgia. Both are incomplete because they treat memory as either an enemy of truth or a substitute for it. It is neither. A community that only corrects may lose its warmth, and one that only celebrates may lose its conscience."
+            },
+            {
+              "ref": "h",
+              "text": "A community does not need a perfect past. It needs a past it can revise without shame. The brass plaque with forty-two names is not the final record. It is an invitation to ask who else belongs there. Collective memory becomes trustworthy not by being exact but by staying open to correction, and by letting the excluded speak before the ceremony ends. That is why the rainy Tuesday matters: someone chose to remember, and someone else can choose to remember more."
+            }
+          ]
+        }
+      ],
+      "passage_version": "cf8d26cd016da57e17fa12bd130f6c731ae3db0ab3c812821a69c22c2203eccd",
+      "sentence_index_version": "sentence-index-1",
+      "sentence_index": [
+        {
+          "id": "a1",
+          "paragraph": "a",
+          "start": 0,
+          "end": 39,
+          "text": "The memorial opened on a rainy Tuesday."
+        },
+        {
+          "id": "a2",
+          "paragraph": "a",
+          "start": 40,
+          "end": 78,
+          "text": "A brass plaque listed forty-two names."
+        },
+        {
+          "id": "a3",
+          "paragraph": "a",
+          "start": 79,
+          "end": 209,
+          "text": "These two facts matter because they show how memory becomes public: a date, a place, and names carved where anyone can touch them."
+        },
+        {
+          "id": "a4",
+          "paragraph": "a",
+          "start": 210,
+          "end": 311,
+          "text": "The rain kept the crowd small, yet people still came, holding umbrellas and reading the plaque aloud."
+        },
+        {
+          "id": "a5",
+          "paragraph": "a",
+          "start": 312,
+          "end": 364,
+          "text": "I argue that collective memory is not what happened."
+        },
+        {
+          "id": "a6",
+          "paragraph": "a",
+          "start": 365,
+          "end": 473,
+          "text": "It is what a community keeps telling itself about what happened, and why that telling still feels necessary."
+        },
+        {
+          "id": "a7",
+          "paragraph": "a",
+          "start": 474,
+          "end": 540,
+          "text": "A date alone records time; a plaque turns time into an obligation."
+        },
+        {
+          "id": "b1",
+          "paragraph": "b",
+          "start": 0,
+          "end": 39,
+          "text": "Communities rarely remember everything."
+        },
+        {
+          "id": "b2",
+          "paragraph": "b",
+          "start": 40,
+          "end": 52,
+          "text": "They select."
+        },
+        {
+          "id": "b3",
+          "paragraph": "b",
+          "start": 53,
+          "end": 128,
+          "text": "A school may honor its founders but forget the workers who laid the bricks."
+        },
+        {
+          "id": "b4",
+          "paragraph": "b",
+          "start": 129,
+          "end": 224,
+          "text": "A city may rename a street after a poet while quietly erasing the market that once stood there."
+        },
+        {
+          "id": "b5",
+          "paragraph": "b",
+          "start": 225,
+          "end": 279,
+          "text": "The background is simple: memory serves present needs."
+        },
+        {
+          "id": "b6",
+          "paragraph": "b",
+          "start": 280,
+          "end": 332,
+          "text": "Groups want continuity, identity, and a usable past."
+        },
+        {
+          "id": "b7",
+          "paragraph": "b",
+          "start": 333,
+          "end": 447,
+          "text": "But different groups want different pasts, and what one community treasures another may treat as an inconvenience."
+        },
+        {
+          "id": "b8",
+          "paragraph": "b",
+          "start": 448,
+          "end": 533,
+          "text": "The selection is not random; it follows who holds the pen and who pays for the stone."
+        },
+        {
+          "id": "c1",
+          "paragraph": "c",
+          "start": 0,
+          "end": 82,
+          "text": "The first reason for this selective remembering is emotional rather than archival."
+        },
+        {
+          "id": "c2",
+          "paragraph": "c",
+          "start": 83,
+          "end": 128,
+          "text": "A shared story gives people a place to stand."
+        },
+        {
+          "id": "c3",
+          "paragraph": "c",
+          "start": 129,
+          "end": 190,
+          "text": "It says: we suffered this, we survived it, we are still here."
+        },
+        {
+          "id": "c4",
+          "paragraph": "c",
+          "start": 191,
+          "end": 230,
+          "text": "The basis is not proof but recognition."
+        },
+        {
+          "id": "c5",
+          "paragraph": "c",
+          "start": 231,
+          "end": 312,
+          "text": "When a grandmother tells the same story every winter, she is not filing a record."
+        },
+        {
+          "id": "c6",
+          "paragraph": "c",
+          "start": 313,
+          "end": 352,
+          "text": "She is handing down a way of belonging."
+        },
+        {
+          "id": "c7",
+          "paragraph": "c",
+          "start": 353,
+          "end": 439,
+          "text": "The repetition is the point, and the details may drift without the meaning dissolving."
+        },
+        {
+          "id": "c8",
+          "paragraph": "c",
+          "start": 440,
+          "end": 548,
+          "text": "Children learn the shape of the story before they learn the dates, and that shape teaches them who they are."
+        },
+        {
+          "id": "d1",
+          "paragraph": "d",
+          "start": 0,
+          "end": 25,
+          "text": "Consider a concrete case."
+        },
+        {
+          "id": "d2",
+          "paragraph": "d",
+          "start": 26,
+          "end": 110,
+          "text": "After a flood, neighbors painted a water line on a wall and left it there for years."
+        },
+        {
+          "id": "d3",
+          "paragraph": "d",
+          "start": 111,
+          "end": 146,
+          "text": "Visitors asked why the mark stayed."
+        },
+        {
+          "id": "d4",
+          "paragraph": "d",
+          "start": 147,
+          "end": 199,
+          "text": "Residents said it reminded them who came with boats."
+        },
+        {
+          "id": "d5",
+          "paragraph": "d",
+          "start": 200,
+          "end": 267,
+          "text": "The line was not accurate to the centimeter; it did not need to be."
+        },
+        {
+          "id": "d6",
+          "paragraph": "d",
+          "start": 268,
+          "end": 361,
+          "text": "It supported the reason by turning an event into a symbol that could organize later kindness."
+        },
+        {
+          "id": "d7",
+          "paragraph": "d",
+          "start": 362,
+          "end": 398,
+          "text": "The purpose was moral, not measured."
+        },
+        {
+          "id": "d8",
+          "paragraph": "d",
+          "start": 399,
+          "end": 483,
+          "text": "When a new storm came, people looked at the line and knew what was expected of them."
+        },
+        {
+          "id": "e1",
+          "paragraph": "e",
+          "start": 0,
+          "end": 44,
+          "text": "An alternative view deserves a fair hearing."
+        },
+        {
+          "id": "e2",
+          "paragraph": "e",
+          "start": 45,
+          "end": 82,
+          "text": "Historians warn that memory distorts."
+        },
+        {
+          "id": "e3",
+          "paragraph": "e",
+          "start": 83,
+          "end": 267,
+          "text": "They point out that warm stories can smooth over blame, that commemorations often flatter the powerful, and that a plaque may honor victims while hiding the decisions that harmed them."
+        },
+        {
+          "id": "e4",
+          "paragraph": "e",
+          "start": 268,
+          "end": 339,
+          "text": "On this view, collective memory is a soft fog that hides hard evidence."
+        },
+        {
+          "id": "e5",
+          "paragraph": "e",
+          "start": 340,
+          "end": 426,
+          "text": "The critique is serious because it names a real danger: comfort can become complicity."
+        },
+        {
+          "id": "e6",
+          "paragraph": "e",
+          "start": 427,
+          "end": 533,
+          "text": "A ceremony can quiet a question that should have been asked aloud, and the quiet can last for generations."
+        },
+        {
+          "id": "f1",
+          "paragraph": "f",
+          "start": 0,
+          "end": 37,
+          "text": "Still, the limitation cuts both ways."
+        },
+        {
+          "id": "f2",
+          "paragraph": "f",
+          "start": 38,
+          "end": 62,
+          "text": "Yes, memory can exclude."
+        },
+        {
+          "id": "f3",
+          "paragraph": "f",
+          "start": 63,
+          "end": 113,
+          "text": "It can turn a complex dispute into a tidy parable."
+        },
+        {
+          "id": "f4",
+          "paragraph": "f",
+          "start": 114,
+          "end": 143,
+          "text": "But forgetting has costs too."
+        },
+        {
+          "id": "f5",
+          "paragraph": "f",
+          "start": 144,
+          "end": 214,
+          "text": "Without shared recollection, people lose the vocabulary of obligation."
+        },
+        {
+          "id": "f6",
+          "paragraph": "f",
+          "start": 215,
+          "end": 270,
+          "text": "They cannot say, this happened before, and we promised."
+        },
+        {
+          "id": "f7",
+          "paragraph": "f",
+          "start": 271,
+          "end": 463,
+          "text": "A qualified claim is therefore stronger than a sweeping one: collective memory is dangerous when it stops asking who is missing from the plaque, and valuable when it keeps that question alive."
+        },
+        {
+          "id": "f8",
+          "paragraph": "f",
+          "start": 464,
+          "end": 546,
+          "text": "The test is not whether the story is flattering but whether it remains answerable."
+        },
+        {
+          "id": "g1",
+          "paragraph": "g",
+          "start": 0,
+          "end": 38,
+          "text": "The two views imply different futures."
+        },
+        {
+          "id": "g2",
+          "paragraph": "g",
+          "start": 39,
+          "end": 181,
+          "text": "If memory is mainly distortion, the responsible move is constant correction, archives over ceremonies, and suspicion of every comforting tale."
+        },
+        {
+          "id": "g3",
+          "paragraph": "g",
+          "start": 182,
+          "end": 297,
+          "text": "If memory is mainly a bond, the responsible move is participation: more voices, more names, more awkward revisions."
+        },
+        {
+          "id": "g4",
+          "paragraph": "g",
+          "start": 298,
+          "end": 356,
+          "text": "The first view risks coldness; the second risks nostalgia."
+        },
+        {
+          "id": "g5",
+          "paragraph": "g",
+          "start": 357,
+          "end": 454,
+          "text": "Both are incomplete because they treat memory as either an enemy of truth or a substitute for it."
+        },
+        {
+          "id": "g6",
+          "paragraph": "g",
+          "start": 455,
+          "end": 469,
+          "text": "It is neither."
+        },
+        {
+          "id": "g7",
+          "paragraph": "g",
+          "start": 470,
+          "end": 575,
+          "text": "A community that only corrects may lose its warmth, and one that only celebrates may lose its conscience."
+        },
+        {
+          "id": "h1",
+          "paragraph": "h",
+          "start": 0,
+          "end": 41,
+          "text": "A community does not need a perfect past."
+        },
+        {
+          "id": "h2",
+          "paragraph": "h",
+          "start": 42,
+          "end": 86,
+          "text": "It needs a past it can revise without shame."
+        },
+        {
+          "id": "h3",
+          "paragraph": "h",
+          "start": 87,
+          "end": 149,
+          "text": "The brass plaque with forty-two names is not the final record."
+        },
+        {
+          "id": "h4",
+          "paragraph": "h",
+          "start": 150,
+          "end": 200,
+          "text": "It is an invitation to ask who else belongs there."
+        },
+        {
+          "id": "h5",
+          "paragraph": "h",
+          "start": 201,
+          "end": 352,
+          "text": "Collective memory becomes trustworthy not by being exact but by staying open to correction, and by letting the excluded speak before the ceremony ends."
+        },
+        {
+          "id": "h6",
+          "paragraph": "h",
+          "start": 353,
+          "end": 464,
+          "text": "That is why the rainy Tuesday matters: someone chose to remember, and someone else can choose to remember more."
+        }
+      ],
+      "slot_requirements": [
+        {
+          "slot": "q-a-1",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "C2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_FEATURES",
+          "competency": "R07",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MATCHING_FEATURES",
+          "competency": "R04",
+          "difficulty": "C1",
+          "group": "g-c",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Make the relevant people, viewpoints or categories distinguishable."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        }
+      ],
+      "segment": "question_feasibility",
+      "_http_reserve": 3
+    }
+  },
+  "artifact": "events/000022-20261228-203247+0330-question_feasibility-operation-started.json"
+}

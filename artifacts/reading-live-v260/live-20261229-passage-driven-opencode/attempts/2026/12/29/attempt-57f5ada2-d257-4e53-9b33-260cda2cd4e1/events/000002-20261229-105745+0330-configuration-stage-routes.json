@@ -1,0 +1,52 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-29T07:27:45.058052Z",
+  "timestamp_local": "2026-12-29T10:57:45.058052+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:57:45 +0330",
+  "filename": "20261229-105745+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "length_repair": {
+      "digest": "08582af872dc98ce180c2454676af2a86f1dd259fff4d7b41b6368462f394748",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "questions": {
+      "digest": "543e5e07c597be56528ed7d8046f470b56a8c840a66aec7272381705ca193827",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "question_feasibility": {
+      "digest": "f264feb2f1f687c876f327fa886fcc02a5ddc547b3f7e19d956a1be0ad1025a5",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "opportunity_review": {
+      "digest": "df17d864dfe8a88dd254cbd4dc02302aa6f2fb11a703972afd1b5aa56d3d62a7",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "review": {
+      "digest": "7f9d8404ee3b34eb36ae88f8779c5e64e6fa5b9124e976af33e3561b35505273",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    },
+    "refine": {
+      "digest": "77e07db0b2e7aae75c9ba8e42be5541aea8a507ada9628981333f590d4e229b1",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free"
+    }
+  },
+  "artifact": "events/000002-20261229-105745+0330-configuration-stage-routes.json"
+}

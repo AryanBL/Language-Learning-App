@@ -1,0 +1,8 @@
+{
+  "request_number": 3,
+  "label": "probe-gemini-3.8-flash-minimal-20261228",
+  "provider": "gemini",
+  "requested_model": "gemini-3.8-flash",
+  "status": 400,
+  "response": "[{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n]"
+}

@@ -1,0 +1,355 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-28T16:21:29.918966Z",
+  "timestamp_local": "2026-12-28T19:51:29.918966+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:51:29 +0330",
+  "filename": "20261228-195129+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "fabe698c-d239-4ce3-8315-0bff32e880fa",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "fabe698c-d239-4ce3-8315-0bff32e880fa",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-2",
+                "q-a-3",
+                "q-a-4"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "331",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ],
+      "required_opportunities": [
+        {
+          "slot": "q-a-1",
+          "family": "REFERENCE_IDENTIFICATION",
+          "competency": "R06",
+          "difficulty": "A2",
+          "reading_operation": "Resolve a referring expression or interpret a cohesive link.",
+          "evidence_scope": "target_and_antecedent",
+          "requirement": "A referring expression with one defensible grammatical or discourse antecedent. Include a prior antecedent of at most four words and three plausible alternative noun phrases that the text rules out."
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R04",
+          "difficulty": "B1",
+          "group": "g-b",
+          "reading_operation": "Derive a warranted implication from textual clues.",
+          "evidence_scope": "contextual",
+          "requirement": "Complementary textual clues that jointly warrant a conclusion left unstated. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R08",
+          "difficulty": "B2",
+          "group": "g-b",
+          "reading_operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "evidence_scope": "contextual",
+          "requirement": "An identifiable claim and the reason or evidence the writer uses to support it. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R05",
+          "difficulty": "C2",
+          "group": "g-b",
+          "reading_operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "evidence_scope": "contextual",
+          "requirement": "A discernible function, contrast, qualification or progression in the discourse. Develop relationships with distinct, defensible completions."
+        },
+        {
+          "slot": "q-a-5",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C1",
+          "reading_operation": "Identify the author's position or communicative intent from textual evidence.",
+          "evidence_scope": "whole_passage_search",
+          "requirement": "A discernible authorial attitude, stance, purpose or claim distinct from other views."
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "reading_operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "evidence_scope": "cross_paragraph",
+          "requirement": "Complementary information in separate paragraphs that must be combined."
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R01",
+          "difficulty": "B1",
+          "reading_operation": "Identify the main message or summarize the text as a whole.",
+          "evidence_scope": "whole_passage",
+          "requirement": "A coherent central message developed across the passage."
+        },
+        {
+          "slot": "q-a-8",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-9",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A1",
+          "max_words": 4,
+          "reading_operation": "Locate or paraphrase information expressly stated in the passage.",
+          "evidence_scope": "opening",
+          "requirement": "Distinct, explicitly stated information with a clear subject and context. Provide a unique, contiguous extract within the slot's word limit."
+        },
+        {
+          "slot": "q-a-10",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "A2",
+          "reading_operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "evidence_scope": "contextual",
+          "requirement": "A word or phrase whose intended sense is recoverable from surrounding language."
+        }
+      ],
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Double-Edged Device",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Mobile phones now sit in almost every pocket. People check them more than eighty times each day. These devices carry messages, maps and memories. I use mine for work and for rest. Yet I believe they demand more attention than they deserve. The convenience is real, but the cost is rarely counted."
+            },
+            {
+              "ref": "b",
+              "text": "Manufacturers promise faster processors and longer battery life. App designers compete for every spare second. Users want connection, entertainment and control. Schools encourage digital tools, while doctors warn about screen time. The public enjoys the benefits but fears the dependence."
+            },
+            {
+              "ref": "c",
+              "text": "Constant notifications break concentration and extend the working day. A message arrives during dinner, and a reply seems necessary. The boundary between office and home grows thin. My own sleep suffers when I scroll late at night. Evidence suggests that interrupted focus lowers productivity more than many admit."
+            },
+            {
+              "ref": "d",
+              "text": "Last month I missed a train because I watched a video instead of checking the departure board. The screen held my gaze while the real world moved on. That small failure revealed a larger pattern. Digital convenience can distract from urgent physical tasks."
+            },
+            {
+              "ref": "e",
+              "text": "Others argue that phones increase safety and efficiency. Parents can locate children instantly. Workers coordinate shifts through group chats. Emergency services receive alerts within seconds. These advantages matter, especially for people living alone or far from family."
+            },
+            {
+              "ref": "f",
+              "text": "Still, efficiency does not equal well-being. Fast replies often replace thoughtful conversation. A message can solve a problem without building a relationship. The tool remains useful only when the user controls it. Unlimited access does not require unlimited use."
+            },
+            {
+              "ref": "g",
+              "text": "The two views pull in opposite directions. One side celebrates connection; the other warns of isolation. Both speak from experience, yet neither tells the whole story. The difference lies in how much authority we grant the device."
+            },
+            {
+              "ref": "h",
+              "text": "I conclude that technology should serve daily life, not dominate it. Limits on evening use protect rest and attention. The best devices remain silent when human presence matters more. Wise use brings benefit without surrender."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 331,
+        "target_words": 675,
+        "target_change": 344,
+        "minimum_change": 269,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "original_words": 52,
+            "change": 33,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "original_words": 40,
+            "change": 45,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "original_words": 48,
+            "change": 37,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "original_words": 43,
+            "change": 41,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "original_words": 37,
+            "change": 47,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "original_words": 39,
+            "change": 45,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "original_words": 37,
+            "change": 47,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "original_words": 35,
+            "change": 49,
+            "target_words": 84
+          }
+        ]
+      }
+    }
+  },
+  "artifact": "events/000013-20261228-195129+0330-length_repair-operation-started.json"
+}

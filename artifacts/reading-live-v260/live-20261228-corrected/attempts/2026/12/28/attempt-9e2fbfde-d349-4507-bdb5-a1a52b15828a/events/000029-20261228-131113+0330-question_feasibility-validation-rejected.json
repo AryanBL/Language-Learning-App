@@ -1,0 +1,43 @@
+{
+  "sequence": 29,
+  "timestamp_utc": "2026-12-28T09:41:13.714981Z",
+  "timestamp_local": "2026-12-28T13:11:13.714981+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:11:13 +0330",
+  "filename": "20261228-131113+0330",
+  "stage": "question_feasibility",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "schema_validation",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "question_feasibility",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "slots"
+        ],
+        "observed": "schema_validation",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "normalize_or_retry_contract"
+  },
+  "artifact": "events/000029-20261228-131113+0330-question_feasibility-validation-rejected.json"
+}

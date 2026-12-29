@@ -1,0 +1,57 @@
+{
+  "sequence": 9,
+  "timestamp_utc": "2026-12-27T20:53:33.549804Z",
+  "timestamp_local": "2026-12-28T00:23:33.549804+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:23:33 +0330",
+  "filename": "20261228-002333+0330",
+  "stage": "passage",
+  "event": "validated-response",
+  "status": "passed",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "The Fruit Stall",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "The wooden crate sits on the step. It holds seventeen apples and one bruised pear."
+          },
+          {
+            "ref": "b",
+            "text": "Mrs. Alvarez purchased them at the market on Thursday morning. She arranged the fruit in the same order every week."
+          },
+          {
+            "ref": "c",
+            "text": "Neighbours pause at the gate. They add names to the chipped blue ledger beside the door."
+          },
+          {
+            "ref": "d",
+            "text": "A child placed a red marble on the top apple last Tuesday."
+          },
+          {
+            "ref": "e",
+            "text": "The grocer across the street keeps his own list in ink."
+          },
+          {
+            "ref": "f",
+            "text": "Yet no one visits the shop after rain."
+          },
+          {
+            "ref": "g",
+            "text": "Memory here follows footsteps rather than dates."
+          },
+          {
+            "ref": "h",
+            "text": "The step remembers more than the ledger ever could."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000009-20261228-002333+0330-passage-validated-response.json"
+}

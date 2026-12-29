@@ -1,0 +1,109 @@
+{
+  "sequence": 10,
+  "timestamp_utc": "2026-12-28T19:47:43.908013Z",
+  "timestamp_local": "2026-12-28T23:17:43.908013+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:17:43 +0330",
+  "filename": "20261228-231743+0330",
+  "stage": "draft_schema",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "schema_validation",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "<field>"
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "module"
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "<field>"
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "module"
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      }
+    ],
+    "retrying_stage": true,
+    "recovery": "normalize_or_retry_contract"
+  },
+  "artifact": "events/000010-20261228-231743+0330-draft_schema-validation-rejected.json"
+}

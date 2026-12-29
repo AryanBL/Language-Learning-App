@@ -1,0 +1,57 @@
+{
+  "sequence": 9,
+  "timestamp_utc": "2026-12-29T07:25:22.743326Z",
+  "timestamp_local": "2026-12-29T10:55:22.743326+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:55:22 +0330",
+  "filename": "20261229-105522+0330",
+  "stage": "passage",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "passages": [
+      {
+        "slot": "passage-a",
+        "title": "The Park Bench Vote",
+        "paragraphs": [
+          {
+            "ref": "a",
+            "text": "Last spring, the town of Oakfield held a vote. Residents chose between a new park bench and a small garden. The bench cost $400. The garden cost $800. Both ideas came from a neighborhood meeting."
+          },
+          {
+            "ref": "b",
+            "text": "The town council had a small budget for improvements. They asked residents to suggest ideas. Then they posted the ideas online. People could comment for two weeks. After that, the council made a short list. The bench and the garden were on it."
+          },
+          {
+            "ref": "c",
+            "text": "To decide, the council used a simple process. First, they estimated costs. Then they asked how many people would use each idea. Finally, they held a public vote. The idea with more votes would be built. This process seemed fair to many people. It gave everyone a chance to speak."
+          },
+          {
+            "ref": "d",
+            "text": "The bench won easily. Many older residents said they needed a place to rest. The garden was pretty, but it needed care. The council did not have money for a gardener. So the bench was cheaper and easier. After the vote, volunteers built the bench in one day."
+          },
+          {
+            "ref": "e",
+            "text": "Not everyone was happy. A local teacher said the garden would teach children about plants. She argued that the vote only looked at cost and use. It did not consider learning. Others disagreed. They said the town already had a school garden. They wanted something for everyone, not just children."
+          },
+          {
+            "ref": "f",
+            "text": "The council learned a lesson. Simple votes can miss important values. Next time, they plan to ask for a short reason with each vote. They hope this will show what people care about. It may also help the council explain its choices better."
+          },
+          {
+            "ref": "g",
+            "text": "This small decision shows a bigger problem. Community choices are never just about money. They are about what a place stands for. A bench says, “Rest here.” A garden says, “Grow here.” Both are good. But a town can only pick one at a time."
+          },
+          {
+            "ref": "h",
+            "text": "Oakfield’s experience suggests that fair processes need more than votes. They need clear reasons and open talk. When people understand why a choice was made, they may accept it—even if they wanted something else. In the end, the bench is not just a seat. It is a reminder of how the town decided."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000009-20261229-105522+0330-passage-decoded-response.json"
+}

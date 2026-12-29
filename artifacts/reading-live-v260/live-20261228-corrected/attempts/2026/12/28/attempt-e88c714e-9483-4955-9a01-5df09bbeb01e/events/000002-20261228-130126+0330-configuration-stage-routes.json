@@ -1,0 +1,42 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-28T09:31:26.544050Z",
+  "timestamp_local": "2026-12-28T13:01:26.544050+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:01:26 +0330",
+  "filename": "20261228-130126+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "length_repair": {
+      "digest": "1835a8442279dd1a0c66bc236592c69a6e7051d7a66fcbbab5facd681739005f",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "questions": {
+      "digest": "eb3aed15603e3219da9854237123f33ad4bc1548297d076027941cd3b6c9dcbd",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "review": {
+      "digest": "b47583b5f0b813dc3fc850c1800e10cb93f5fbf3652e8b1ee873193ec07e1c0e",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    },
+    "refine": {
+      "digest": "a06263bb421b726231958d3ca0e4f3e74dd480acf158644866940e53358459cb",
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free"
+    }
+  },
+  "artifact": "events/000002-20261228-130126+0330-configuration-stage-routes.json"
+}

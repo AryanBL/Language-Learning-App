@@ -1,0 +1,16 @@
+{
+  "sequence": 28,
+  "timestamp_utc": "2026-12-28T19:48:39.140753Z",
+  "timestamp_local": "2026-12-28T23:18:39.140753+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:39 +0330",
+  "filename": "20261228-231839+0330",
+  "stage": "reference_review",
+  "event": "wire-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": "{\"passage_version\":\"75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2\",\"verdicts\":[{\"id\":\"q-a-10-rc1\",\"verdict\":\"unique\",\"resolved_antecedent\":{\"paragraph\":\"b\",\"text\":\"Rosa\",\"sentence_id\":\"b4\"},\"explanation\":\"The pronoun 'she' in b4 occurs in the clause 'she learned inventory software, then medical records', immediately following the proper name 'Rosa' in the same sentence ('Rosa herself retrained twice: she learned...'). Because 'herself' is an emphatic appositive tied directly to Rosa as subject, the following 'she' can only refer to Rosa. The nearest feminine candidates in the coordinate noun phrases ('inventory software', 'medical records') are inanimate and cannot perform learning, and 'a clinic' appears only later in a subordinate clause ('before a clinic closed'). So a single defensible antecedent exists: Rosa mentioned in b4.\",\"distractors\":[{\"option_id\":\"A\",\"grammatically_compatible\":false,\"semantically_compatible\":false,\"contextually_plausible\":false,\"ruled_out\":true,\"difficulty_appropriate\":true,\"explanation\":\"'a clinic' is singular and could in principle be referred to by a pronoun, but it appears later in b4 inside the subordinate clause 'before a clinic closed' and is inanimate; it cannot be the subject who 'learned inventory software, then medical records'. The pronoun precedes this mention, so a cataphoric reading is also excluded by the coordinate verb sequence.\",\"evidence_sentence_ids\":[\"b4\"]},{\"option_id\":\"B\",\"grammatically_compatible\":false,\"semantically_compatible\":false,\"contextually_plausible\":false,\"ruled_out\":true,\"difficulty_appropriate\":true,\"explanation\":\"'inventory software' is an inanimate noun phrase and cannot serve as the subject of 'learned' in the clause 'she learned inventory software'. It is the object of the learning verb, not its agent, and cannot antecede 'she'.\",\"evidence_sentence_ids\":[\"b4\"]},{\"option_id\":\"C\",\"grammatically_compatible\":false,\"semantically_compatible\":false,\"contextually_plausible\":false,\"ruled_out\":true,\"difficulty_appropriate\":true,\"explanation\":\"'medical records' is likewise inanimate and appears as the object of 'learned' after 'then'. It cannot be the agent of learning or the referent of the preceding 'she'.\",\"evidence_sentence_ids\":[\"b4\"]},{\"option_id\":\"D\",\"grammatically_compatible\":true,\"semantically_compatible\":true,\"contextually_plausible\":true,\"ruled_out\":false,\"difficulty_appropriate\":true,\"explanation\":\"'Rosa' is the only compatible antecedent: feminine singular, animate, agentive, and directly linked to the emphatic 'herself' in the same clause. The passage's opening establishes Rosa as the central worker figure, and b4 continues her retraining narrative.\",\"evidence_sentence_ids\":[\"a1\",\"b4\"]}]}]}",
+  "artifact": "events/000028-20261228-231839+0330-reference_review-wire-response.json"
+}

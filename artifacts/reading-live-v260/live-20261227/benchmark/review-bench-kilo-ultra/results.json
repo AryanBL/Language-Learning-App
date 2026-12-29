@@ -1,0 +1,36 @@
+{
+  "case_id": "review-bench-kilo-ultra",
+  "provider": "kilo",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "output_mode": "prompt_json",
+  "cases": {
+    "clean": {
+      "case": "clean",
+      "result": {
+        "case": "clean",
+        "runs": [
+          {
+            "case": "clean",
+            "review_requested": true,
+            "latency_ms": 1755,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "configuration",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 2308,
+      "live_posts": 1
+    }
+  }
+}

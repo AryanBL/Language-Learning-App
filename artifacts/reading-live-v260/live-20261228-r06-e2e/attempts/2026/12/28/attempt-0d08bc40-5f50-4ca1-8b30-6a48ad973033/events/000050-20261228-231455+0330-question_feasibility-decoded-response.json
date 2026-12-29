@@ -1,0 +1,121 @@
+{
+  "sequence": 50,
+  "timestamp_utc": "2026-12-28T19:44:55.152463Z",
+  "timestamp_local": "2026-12-28T23:14:55.152463+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:14:55 +0330",
+  "filename": "20261228-231455+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "7a85772706d2e87dcc1296098b93d34061905e7ebaf04aadc271205e249c1c23",
+    "repairs": [
+      {
+        "id": "rc-q-a-9-1",
+        "target": null,
+        "antecedent": null,
+        "context_sentence_ids": null,
+        "distractors": [
+          {
+            "option_id": "B",
+            "distractor": {
+              "text": "pride",
+              "initial_plausibility": "c2 lists “skill, pride, and belonging” as things work builds, so a reader may carry the nearest of those nouns forward as the referent of “It.”",
+              "shared_features": "Both are singular, abstract nouns in c2–c4, and both are goods attributed to work in the same sentence about what a job provides.",
+              "elimination": "“Pride” is a feeling, not an agent that can “place that person among others, in a shared schedule and a shared set of names” (c4); the subject of c3 (“A job”) performs the parallel action of teaching and placing, while pride is one of the things that action produces.",
+              "evidence_sentence_ids": [
+                "c2",
+                "c3",
+                "c4"
+              ]
+            }
+          },
+          {
+            "option_id": "C",
+            "distractor": {
+              "text": "a routine",
+              "initial_plausibility": "a7 lists “a role, a routine, and a reason to be somewhere at eight in the morning” as what work gives, so “a routine” is a salient singular noun in the same work-and-dignity discussion.",
+              "shared_features": "Both are singular noun phrases associated with work in the passage, and both can involve schedules and repeated arrangements.",
+              "elimination": "“A routine” is an element of the job, not the entity that “places that person among others” in c4; the pronoun’s predicate describes social placement by the job itself, and a routine cannot perform it.",
+              "evidence_sentence_ids": [
+                "a7",
+                "c3",
+                "c4"
+              ]
+            }
+          },
+          {
+            "option_id": "D",
+            "distractor": {
+              "text": "a shared schedule",
+              "initial_plausibility": "c4 mentions “a shared schedule” right after the pronoun’s clause, so a reader may take the nearest singular noun phrase as the referent of “It.”",
+              "shared_features": "Both are singular noun phrases in c4 describing the workplace, and both are tied to the social side of a job.",
+              "elimination": "“A shared schedule” is the setting or result of the placing action, inside a prepositional phrase (“in a shared schedule…”); it cannot be the subject that places the person. Only “A job” (c3) fills the agent role.",
+              "evidence_sentence_ids": [
+                "c3",
+                "c4"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rc-q-a-9-2",
+        "target": null,
+        "antecedent": null,
+        "context_sentence_ids": null,
+        "distractors": [
+          {
+            "option_id": "B",
+            "distractor": {
+              "text": "the plant",
+              "initial_plausibility": "d2 says “A plant closes in a town built around it,” so the plant is the prominent singular entity in the case narrative and could be read as the subject of d7.",
+              "shared_features": "Both are definite noun phrases tied to the local economy, and both are present in the paragraph’s account of what changes after a closing.",
+              "elimination": "The plant is the thing that closes (d2) and cannot “remain” as a capacity that “has no setting in which to be used” (d7–d8); the closing is precisely what removes the skills’ setting.",
+              "evidence_sentence_ids": [
+                "d2",
+                "d7",
+                "d8"
+              ]
+            }
+          },
+          {
+            "option_id": "C",
+            "distractor": {
+              "text": "the town",
+              "initial_plausibility": "d2 describes a “town built around it,” and the town is the other central singular entity in the case, so a reader may return to it when reading “The skills remain.”",
+              "shared_features": "Both are definite noun phrases from the case narrative, and both are affected by the factory closing.",
+              "elimination": "The town is a place, not a worker-held capacity; “The skills remain” refers to what workers still possess, while d8’s “no setting in which to be used” describes an absence of suitable work, not the town’s survival.",
+              "evidence_sentence_ids": [
+                "d2",
+                "d7",
+                "d8"
+              ]
+            }
+          },
+          {
+            "option_id": "D",
+            "distractor": {
+              "text": "the factory job",
+              "initial_plausibility": "d3–d4 describe the factory job as paying well and organizing the week, making it the most salient singular job-related entity before d7.",
+              "shared_features": "Both are definite noun phrases in the case narrative, and both are things discussed as affected by the closing.",
+              "elimination": "The factory job has already ended in d2 and cannot be the same referent as the skills that “remain” and lack a setting; d7–d8 are about retained capacities, not the closed role.",
+              "evidence_sentence_ids": [
+                "d2",
+                "d3",
+                "d4",
+                "d7",
+                "d8"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000050-20261228-231455+0330-question_feasibility-decoded-response.json"
+}

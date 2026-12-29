@@ -1,0 +1,107 @@
+{
+  "sequence": 25,
+  "timestamp_utc": "2026-12-28T16:22:05.457841Z",
+  "timestamp_local": "2026-12-28T19:52:05.457841+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:52:05 +0330",
+  "filename": "20261228-195205+0330",
+  "stage": "question_feasibility",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "cc408116db5b505c7b30155cafb5a7356a085ad8cbb2013aec2ead3f6baa9707",
+    "slots": [
+      {
+        "feasible": false,
+        "evidence_sentence_ids": [],
+        "rationale": "The passage contains no referential slot with a single defensible grammatical or discourse antecedent that supports a distinct question at A2 level without relying on a generic pronoun like \"they\" or \"it\", which violates the slot requirement.",
+        "repair": null,
+        "slot": "q-a-1"
+      },
+      {
+        "feasible": false,
+        "evidence_sentence_ids": [],
+        "rationale": "The passage lacks explicit complementary textual clues that jointly warrant a conclusion left unstated at B1 level; implications are distributed rather than linked by clear complementary cues.",
+        "repair": null,
+        "slot": "q-a-2"
+      },
+      {
+        "feasible": false,
+        "evidence_sentence_ids": [],
+        "rationale": "The passage does not present an identifiable claim with distinct reason or evidence support that can be developed into defensible sentence-endings at B2 level within a matching framework.",
+        "repair": null,
+        "slot": "q-a-3"
+      },
+      {
+        "feasible": false,
+        "evidence_sentence_ids": [],
+        "rationale": "The passage shows no discernible function, contrast, qualification or progression in discourse structure that supports distinct C2-level sentence-endings with unique completions.",
+        "repair": null,
+        "slot": "q-a-4"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "h1"
+        ],
+        "rationale": "Sentence h1 expresses the author's stance that technology should serve daily life rather than dominate it, supported by h2-h4 which outline limits and wise use, establishing a clear authorial attitude distinct from other views for C1-level multiple-choice.",
+        "repair": null,
+        "slot": "q-a-5"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "e1",
+          "f1"
+        ],
+        "rationale": "Paragraph e presents safety and efficiency advantages while paragraph f counters that efficiency does not equal well-being; integrating these separated paragraphs yields the interpretation that benefits exist but do not guarantee well-being, satisfying C2 cross-paragraph synthesis.",
+        "repair": null,
+        "slot": "q-a-6"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1",
+          "a5",
+          "h1"
+        ],
+        "rationale": "The opening states mobile phones sit in every pocket and demand more attention than deserved, while h1 concludes technology should serve not dominate daily life, together forming a coherent central message about balanced device use for B1-level main-idea identification.",
+        "repair": null,
+        "slot": "q-a-7"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a1"
+        ],
+        "rationale": "Sentence a1 explicitly states mobile phones sit in almost every pocket, providing a unique contiguous extract within four words for A1-level information location.",
+        "repair": null,
+        "slot": "q-a-8"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "a2"
+        ],
+        "rationale": "Sentence a2 explicitly states people check phones more than eighty times each day, providing a unique contiguous extract within four words for A1-level information location.",
+        "repair": null,
+        "slot": "q-a-9"
+      },
+      {
+        "feasible": true,
+        "evidence_sentence_ids": [
+          "g2"
+        ],
+        "rationale": "Sentence g2 uses \"celebrates\" in context of devices keeping distant friends and family within reach, allowing surrounding language to determine the intended sense of positive recognition for A2-level vocabulary inference.",
+        "repair": null,
+        "slot": "q-a-10"
+      }
+    ],
+    "reference_candidates": [],
+    "coherence_issue": null
+  },
+  "artifact": "events/000025-20261228-195205+0330-question_feasibility-decoded-response.json"
+}

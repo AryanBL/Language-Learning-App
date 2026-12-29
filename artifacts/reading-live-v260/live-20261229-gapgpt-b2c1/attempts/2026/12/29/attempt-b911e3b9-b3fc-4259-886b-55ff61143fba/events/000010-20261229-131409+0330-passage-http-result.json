@@ -1,0 +1,49 @@
+{
+  "sequence": 10,
+  "timestamp_utc": "2026-12-29T09:44:09.019587Z",
+  "timestamp_local": "2026-12-29T13:14:09.019587+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:14:09 +0330",
+  "filename": "20261229-131409+0330",
+  "stage": "passage",
+  "event": "http-result",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "configuration_version": 1,
+    "provider": "gapgpt",
+    "adapter": "deepseek",
+    "transport": "chat_completions",
+    "requested_model": "deepseek-v4.1-flash",
+    "model_alias_for": null,
+    "output_mode": "json_object",
+    "max_completion_tokens": 3000,
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "operation": "generate",
+    "wire_reasoning": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 5256,
+    "time_to_complete_ms": 7475,
+    "segment": "passage",
+    "method": "POST",
+    "outcome": "timeout",
+    "attempt": 1,
+    "compatibility_retry": false
+  },
+  "artifact": "events/000010-20261229-131409+0330-passage-http-result.json"
+}

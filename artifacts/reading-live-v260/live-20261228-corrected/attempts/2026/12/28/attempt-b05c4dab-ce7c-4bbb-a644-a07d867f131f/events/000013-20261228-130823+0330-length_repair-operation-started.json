@@ -1,0 +1,277 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-28T09:38:23.821084Z",
+  "timestamp_local": "2026-12-28T13:08:23.821084+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:08:23 +0330",
+  "filename": "20261228-130823+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "a61b4419-3e6d-448c-92eb-23bbf1f18f98",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "a61b4419-3e6d-448c-92eb-23bbf1f18f98",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "public services",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-3",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-9",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-5",
+                "q-a-6",
+                "q-a-7"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "What Should Public Services Cost?",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The city library closes every evening at eight o'clock. The central swimming pool is shut on Monday mornings. These are not small inconveniences. They are symptoms of a budget system that treats public services as expendable rather than essential. I argue that local councils should stop balancing their accounts by cutting opening hours and instead fund services through a modest, dedicated levy on property owners."
+            },
+            {
+              "ref": "b",
+              "text": "Municipal budgets sit between two pressures that rarely point in the same direction. Residents expect libraries, pools and refuse collection to remain available without any noticeable rise in taxation, while central government reduces annual grants and expects efficiency savings at the same time. Councillors therefore face a choice: reduce the quality of services or find another source of income. Both paths carry political risk."
+            },
+            {
+              "ref": "c",
+              "text": "A dedicated property levy would solve the immediate problem because it ties revenue directly to the services it funds, unlike general taxation, which disappears into a central pot. If every household in the borough paid twenty pounds per year, the council could keep all libraries open until ten at night and reopen the pool on Mondays. Critics of new charges say that any extra payment is a tax by another name, yet the money would remain visible and accountable."
+            },
+            {
+              "ref": "d",
+              "text": "The example of the northern borough that introduced a five-pound monthly refuse levy shows what transparency can achieve. Within one year, illegal dumping fell by forty percent, and resident satisfaction with street cleaning rose sharply. People tolerated the charge because they could see exactly where the money went. A similar logic should apply to libraries and leisure centres."
+            },
+            {
+              "ref": "e",
+              "text": "Opponents point out that property owners already pay council tax, and that a further levy would fall hardest on pensioners living in larger homes they cannot easily downsize. A retired couple in a four-bedroom house might pay more while using fewer services than a young family in a flat. This objection is serious, but it does not invalidate the principle; it only means the scheme needs exemptions or a graduated scale."
+            },
+            {
+              "ref": "f",
+              "text": "Even a graduated levy cannot solve every financial problem, because property values do not move in step with service costs. Heating a pool in winter costs more when energy prices spike, and no fixed annual charge adjusts automatically for that inflation. Councils would still need contingency reserves, and they would still have to reject some spending proposals. The levy is therefore a partial remedy, not a complete answer."
+            },
+            {
+              "ref": "g",
+              "text": "The two views imply different ideas about what public services are for. If services are merely discretionary amenities, then cutting hours during budget shortages is reasonable. If they are part of the social infrastructure that makes neighbourhoods liveable, then stable funding matters more than short-term savings. The writer's position is that the second view describes reality more accurately, even though the first view dominates current council debates."
+            },
+            {
+              "ref": "h",
+              "text": "Public services will continue to deteriorate unless councils separate service funding from general budget bargaining. A dedicated levy, carefully exempted for low-income households and reviewed against rising costs, offers the most transparent path forward. The choice is not between paying nothing and paying too much, but between invisible cuts and visible contributions."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 524,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the main message or summarize the text as a whole."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85,
+            "original_words": 65,
+            "change": 20
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85,
+            "original_words": 64,
+            "change": 21
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85,
+            "original_words": 79,
+            "change": 6
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84,
+            "original_words": 58,
+            "change": 26
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84,
+            "original_words": 71,
+            "change": 13
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84,
+            "original_words": 68,
+            "change": 16
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84,
+            "original_words": 67,
+            "change": 17
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84,
+            "original_words": 52,
+            "change": 32
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "524",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000013-20261228-130823+0330-length_repair-operation-started.json"
+}

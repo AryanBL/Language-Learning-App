@@ -1,0 +1,277 @@
+{
+  "case": "unanswerable",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "result": {
+    "case": "unanswerable",
+    "runs": [
+      {
+        "case": "unanswerable",
+        "review_requested": true,
+        "latency_ms": 10842,
+        "usage": {
+          "prompt_tokens": 7414,
+          "input_tokens": 7414,
+          "completion_tokens": 932,
+          "output_tokens": 932,
+          "total_tokens": 8346,
+          "cached_input_tokens": 4336,
+          "uncached_input_tokens": 3078,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "non_reasoning_output_tokens": 932,
+          "cost": 0,
+          "provider_reported_cost": 0,
+          "cost_currency": "USD",
+          "reported_total_tokens": 8346
+        },
+        "schema_valid": true,
+        "normalizations": [
+          {
+            "action": "relocate_review_metadata",
+            "path": [
+              "quality"
+            ],
+            "entity": null,
+            "original": "quality",
+            "canonical": "quality",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "relocate_review_metadata",
+            "path": [
+              "findings"
+            ],
+            "entity": null,
+            "original": "findings",
+            "canonical": "findings",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-1",
+              "question"
+            ],
+            "entity": "q-a-1",
+            "original": "object key",
+            "canonical": "q-a-1",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-2",
+              "question"
+            ],
+            "entity": "q-a-2",
+            "original": "object key",
+            "canonical": "q-a-2",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-3",
+              "question"
+            ],
+            "entity": "q-a-3",
+            "original": "object key",
+            "canonical": "q-a-3",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-4",
+              "question"
+            ],
+            "entity": "q-a-4",
+            "original": "object key",
+            "canonical": "q-a-4",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-5",
+              "question"
+            ],
+            "entity": "q-a-5",
+            "original": "object key",
+            "canonical": "q-a-5",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-6",
+              "question"
+            ],
+            "entity": "q-a-6",
+            "original": "object key",
+            "canonical": "q-a-6",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-7",
+              "question"
+            ],
+            "entity": "q-a-7",
+            "original": "object key",
+            "canonical": "q-a-7",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-8",
+              "question"
+            ],
+            "entity": "q-a-8",
+            "original": "object key",
+            "canonical": "q-a-8",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-9",
+              "question"
+            ],
+            "entity": "q-a-9",
+            "original": "object key",
+            "canonical": "q-a-9",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "bind_review_identifier",
+            "path": [
+              "units",
+              "q-a-10",
+              "question"
+            ],
+            "entity": "q-a-10",
+            "original": "object key",
+            "canonical": "q-a-10",
+            "validation_passed": true,
+            "rejected": false
+          },
+          {
+            "action": "unpack_review_units",
+            "path": [
+              "units"
+            ],
+            "entity": null,
+            "original": "keyed object",
+            "canonical": "list",
+            "validation_passed": true,
+            "rejected": false
+          }
+        ],
+        "contract_valid": true,
+        "review_error": "review_disagreement",
+        "decision": "correct_rejection",
+        "answer_accuracy": {
+          "value": 0.8,
+          "numerator": 8,
+          "denominator": 10
+        },
+        "answer_agreement": {
+          "value": 0.9,
+          "numerator": 9,
+          "denominator": 10
+        },
+        "exact_evidence_accuracy": {
+          "value": 0.1111111111111111,
+          "numerator": 1,
+          "denominator": 9
+        },
+        "findings": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1
+        },
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        },
+        "severity_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "finding_target_accuracy": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "mechanical_actionability": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "expected_acceptance": false,
+        "accepted": false,
+        "false_rejection": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "false_acceptance": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 1
+        }
+      }
+    ],
+    "decision_consistency": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "provider_error": null,
+  "elapsed_ms": 11403,
+  "live_posts": 1,
+  "settings": {
+    "output_mode": "json_object",
+    "thinking": "false",
+    "effort": "",
+    "max_tokens": 5000,
+    "timeout": 120.0
+  }
+}

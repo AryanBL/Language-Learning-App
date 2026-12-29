@@ -1,0 +1,36 @@
+{
+  "case_id": "review-bench-kilo-particle",
+  "provider": "kilo",
+  "model": "particle-ai/particle-1:free",
+  "output_mode": "json_object",
+  "cases": {
+    "clean": {
+      "case": "clean",
+      "result": {
+        "case": "clean",
+        "runs": [
+          {
+            "case": "clean",
+            "review_requested": true,
+            "latency_ms": 1888,
+            "usage": {},
+            "schema_valid": false,
+            "review_error": "schema_validation"
+          }
+        ],
+        "decision_consistency": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "provider_error": {
+        "code": "rate_limit",
+        "parameter": null
+      },
+      "error": null,
+      "elapsed_ms": 2493,
+      "live_posts": 1
+    }
+  }
+}

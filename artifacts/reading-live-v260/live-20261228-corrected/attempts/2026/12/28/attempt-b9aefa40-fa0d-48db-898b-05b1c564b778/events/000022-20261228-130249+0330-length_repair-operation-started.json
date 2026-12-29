@@ -1,0 +1,277 @@
+{
+  "sequence": 22,
+  "timestamp_utc": "2026-12-28T09:32:49.879668Z",
+  "timestamp_local": "2026-12-28T13:02:49.879668+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:02:49 +0330",
+  "filename": "20261228-130249+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "7f99fd8c-0abb-4555-b94c-32613ea4217f",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "opinion_article",
+          "topic": "technology in daily life",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R04",
+              "difficulty": "B1",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "C2",
+              "group": "g-c"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R07",
+              "difficulty": "C1"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-c",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-4",
+                "q-a-5",
+                "q-a-6"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Screen We Carry Everywhere",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "I carry a smartphone wherever I go. It wakes me at seven each morning and records the forty-two steps from my bed to the kitchen. The device is useful, but it also decides much of my attention before I have fully dressed. I believe technology in daily life is neither wholly good nor wholly bad; its value depends on the habits we allow it to form. Rather than treating every new feature as an improvement, I think we should ask what kind of attention a device asks for and whether that demand matches the life we want to lead."
+            },
+            {
+              "ref": "b",
+              "text": "Developers design apps to keep eyes on screens for as long as possible, while users want tools that save time and reduce effort. Those two interests often conflict, because a feature that feels convenient may also encourage dependence. Manufacturers highlight speed and connection, yet they rarely explain how constant alerts reshape ordinary routines. When an app sends a notification, it interrupts whatever the person is doing and pulls attention back to the screen; over time, those interruptions can change the rhythm of a day without the user noticing."
+            },
+            {
+              "ref": "c",
+              "text": "One reason to limit digital immersion is the loss of unstructured time. When every empty moment is filled with messages or videos, the mind loses practice in waiting, observing, or thinking without interruption. A commute that once allowed quiet thought can become an opportunity to scroll through news feeds. A queue at a shop can become a reason to check messages. Even a short walk can lose its chance for reflection when a phone supplies constant stimulation. A person who checks notifications while walking may arrive at a destination without remembering what was seen along the way."
+            },
+            {
+              "ref": "d",
+              "text": "A neighbour once described missing a friend's wave because she was reading a map on her phone, even though the street was familiar. The example shows how a tool meant to provide direction can narrow awareness of what is already present. It also suggests that convenience does not automatically improve attention. Because her eyes were fixed on the screen, she did not see a friendly gesture happening just a few metres away. The map helped her find a route, yet it simultaneously cut her off from the social world around her."
+            },
+            {
+              "ref": "e",
+              "text": "Other users argue that portable technology strengthens relationships by making contact immediate across distance. A parent working abroad can read a bedtime story through a video call, and a student can revise notes while waiting for a bus. Someone who lives far from family can share photos and messages daily instead of waiting for letters or expensive phone calls. These benefits are real, though they assume that the connection replaces something worse rather than something valuable. A video call may be better than no contact at all, but it is not necessarily better than an unhurried visit or a long, uninterrupted conversation."
+            },
+            {
+              "ref": "f",
+              "text": "This optimism has a limitation: digital contact often happens in fragments, and fragmented exchanges may not build the depth that sustained conversation requires. The quality of attention matters more than the speed of reply, yet devices reward quick reactions over careful reflection. Frequent messages can therefore coexist with weaker understanding. Two friends might exchange dozens of short texts in a single day without ever discussing what truly concerns them. The ease of sending a quick reply can create the illusion of closeness while leaving important thoughts unexpressed."
+            },
+            {
+              "ref": "g",
+              "text": "Comparing the two positions reveals that both rely on the same tool but measure success differently. One side values efficiency and reach, while the other values presence and continuity. Neither view can dominate without neglecting the other, so the choice is not between technology and its absence but between different ways of using it. If we focus only on speed, we risk losing moments of real presence; if we reject every digital convenience, we give up useful ways of staying connected. The question becomes which uses serve our deeper purposes and which merely fill time."
+            },
+            {
+              "ref": "h",
+              "text": "My conclusion is that daily technology should be adopted deliberately rather than accepted automatically. Because notifications arrive constantly and habits form quietly, the user must decide which interruptions are worth accepting. That decision rests less on the device itself than on the routines we build around it. Turning off non-essential alerts, setting aside phone-free periods, and choosing when to check messages are small steps that can restore a measure of control. The goal is not to abandon the smartphone, but to use it in ways that support attention rather than erode it."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 751,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Derive a warranted implication from textual clues.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Identify the main message or summarize the text as a whole."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Frame the question and establish the writer's position",
+            "advisory_words": 85,
+            "original_words": 99,
+            "change": -14
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the background and competing interests",
+            "advisory_words": 85,
+            "original_words": 88,
+            "change": -3
+          },
+          {
+            "ref": "c",
+            "objective": "Develop the first reason and its basis",
+            "advisory_words": 85,
+            "original_words": 97,
+            "change": -12
+          },
+          {
+            "ref": "d",
+            "objective": "Show how a concrete example supports the reason",
+            "advisory_words": 84,
+            "original_words": 91,
+            "change": -7
+          },
+          {
+            "ref": "e",
+            "objective": "Develop an alternative view fairly",
+            "advisory_words": 84,
+            "original_words": 102,
+            "change": -18
+          },
+          {
+            "ref": "f",
+            "objective": "Qualify the claim in light of a limitation",
+            "advisory_words": 84,
+            "original_words": 87,
+            "change": -3
+          },
+          {
+            "ref": "g",
+            "objective": "Compare the implications of the two views",
+            "advisory_words": 84,
+            "original_words": 95,
+            "change": -11
+          },
+          {
+            "ref": "h",
+            "objective": "Draw a qualified conclusion from the preceding reasons",
+            "advisory_words": 84,
+            "original_words": 92,
+            "change": -8
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "751",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000022-20261228-130249+0330-length_repair-operation-started.json"
+}

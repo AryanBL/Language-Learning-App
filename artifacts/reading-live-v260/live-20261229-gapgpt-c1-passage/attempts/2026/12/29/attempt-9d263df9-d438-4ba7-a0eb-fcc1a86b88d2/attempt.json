@@ -1,0 +1,94 @@
+{
+  "logging_schema_version": 1,
+  "attempt_id": "9d263df9-d438-4ba7-a0eb-fcc1a86b88d2",
+  "parent_attempt_id": null,
+  "retry_number": 0,
+  "timezone": "Asia/Tehran",
+  "source_host": "AryanDesktop",
+  "reading_skill_version": "2.6.0",
+  "blueprint_version": "2.6.0",
+  "cefr_level": "C1",
+  "language": "en",
+  "created": {
+    "timestamp_local": "2026-12-29T12:43:53.912645+03:30",
+    "timestamp_utc": "2026-12-29T09:13:53.912645Z",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran"
+  },
+  "completed": null,
+  "final_status": "passed",
+  "last_event": "events/000013-20261229-124408+0330-attempt-status-changed.json",
+  "stage_statuses": {
+    "attempt": "passed",
+    "configuration": "passed",
+    "passage": "passed"
+  },
+  "operation_count": 1,
+  "usage": null,
+  "provider_and_model": {
+    "configuration_version": 1,
+    "provider": "gapgpt",
+    "adapter": "deepseek",
+    "transport": "chat_completions",
+    "requested_model": "deepseek-v4.1-flash",
+    "model_alias_for": null,
+    "output_mode": "json_object",
+    "max_completion_tokens": 3000,
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null
+  },
+  "validation_outcomes": [
+    {
+      "stage": "configuration",
+      "status": "passed",
+      "artifact": "events/000002-20261229-124353+0330-configuration-assessment-contract.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000009-20261229-124408+0330-passage-validated-response.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000011-20261229-124408+0330-passage-passage-validation.json"
+    },
+    {
+      "stage": "passage",
+      "status": "passed",
+      "artifact": "events/000012-20261229-124408+0330-passage-passage-frozen.json"
+    },
+    {
+      "stage": "attempt",
+      "status": "passed",
+      "artifact": "events/000013-20261229-124408+0330-attempt-status-changed.json"
+    }
+  ],
+  "recovery_count": 0,
+  "rejections": [],
+  "artifacts": [
+    "events/000001-20261229-124353+0330-attempt-created.json",
+    "events/000002-20261229-124353+0330-configuration-assessment-contract.json",
+    "events/000003-20261229-124354+0330-passage-passage-blueprint.json",
+    "events/000004-20261229-124354+0330-passage-operation-started.json",
+    "events/000005-20261229-124407+0330-passage-wire-body.json",
+    "events/000006-20261229-124408+0330-passage-wire-response.json",
+    "events/000007-20261229-124408+0330-passage-http-result.json",
+    "events/000008-20261229-124408+0330-passage-decoded-response.json",
+    "events/000009-20261229-124408+0330-passage-validated-response.json",
+    "events/000010-20261229-124408+0330-passage-operation-finished.json",
+    "events/000011-20261229-124408+0330-passage-passage-validation.json",
+    "events/000012-20261229-124408+0330-passage-passage-frozen.json",
+    "events/000013-20261229-124408+0330-attempt-status-changed.json"
+  ],
+  "final_rejection_reason": null,
+  "last_completed_stage": "passage"
+}

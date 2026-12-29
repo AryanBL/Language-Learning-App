@@ -1,0 +1,40 @@
+{
+  "sequence": 9,
+  "timestamp_utc": "2026-12-27T20:54:17.466577Z",
+  "timestamp_local": "2026-12-28T00:24:17.466577+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:24:17 +0330",
+  "filename": "20261228-002417+0330",
+  "stage": "draft_schema",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "schema_validation",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": null,
+        "path": [
+          "passages",
+          0,
+          "<field>"
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation",
+          "unaffected_slots"
+        ]
+      }
+    ],
+    "retrying_stage": true,
+    "recovery": "normalize_or_retry_contract"
+  },
+  "artifact": "events/000009-20261228-002417+0330-draft_schema-validation-rejected.json"
+}

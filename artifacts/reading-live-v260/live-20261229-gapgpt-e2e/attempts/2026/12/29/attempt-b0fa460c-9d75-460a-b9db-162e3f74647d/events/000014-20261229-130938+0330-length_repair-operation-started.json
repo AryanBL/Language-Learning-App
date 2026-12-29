@@ -1,0 +1,295 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-29T09:39:38.507737Z",
+  "timestamp_local": "2026-12-29T13:09:38.507737+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 13:09:38 +0330",
+  "filename": "20261229-130938+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "0a395ad6-69a3-4433-b257-9149915a7726",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "0a395ad6-69a3-4433-b257-9149915a7726",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "formal_correspondence",
+          "topic": "public services",
+          "purpose": "correspondence",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 2,
+          "B1": 2,
+          "B2": 1,
+          "C1": 1,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "VOCABULARY_IN_CONTEXT": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "When the Council Writes Back",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Last Monday I got a letter from the council. It said my housing benefit would stop in April. The letter gave a phone number and a date: 14 April. I read it twice."
+            },
+            {
+              "ref": "b",
+              "text": "The letter was short but not simple. It referred to a 'change in circumstances' without naming the change. I had reported my new part-time job in January. The form included a reference number. I assumed the two were connected, though nothing in the letter said so directly."
+            },
+            {
+              "ref": "c",
+              "text": "The council's process, as far as I could reconstruct it, works like this: a form is scanned, a clerk checks it against records, and a decision is posted. If the clerk finds a mismatch, a standard letter is generated. That letter lists the consequence—the benefit stopping—before it lists the cause. This ordering may reflect how the software templates were designed rather than any intent to confuse, but the effect on the reader is the same."
+            },
+            {
+              "ref": "d",
+              "text": "A neighbour had a similar letter last year. Hers mentioned a missed appointment she never received. She phoned the number three times. On the third call, a officer said the appointment had been cancelled by the office and not by her. The letter had not been updated. Her benefit resumed after six weeks. She showed me the letters. The first one looked almost identical to mine."
+            },
+            {
+              "ref": "e",
+              "text": "Some argue that such letters protect the council: a clear deadline and a clear consequence discourage delay. Others, including the local advice centre, counter that the wording places the burden of interpretation on the claimant. Both positions contain a grain of truth. The deadline is real. The explanation is not. A letter can be formally correct and still fail its reader."
+            },
+            {
+              "ref": "f",
+              "text": "The complication is that not all unclear letters are mistakes. Data protection rules limit what a clerk may put in writing before identity is verified. A letter that withholds the reason may be following procedure, not hiding it. This does not excuse every vague phrase, but it means the problem cannot be fixed by better templates alone. The constraint is legal as well as technical."
+            },
+            {
+              "ref": "g",
+              "text": "If the reason is absent from the letter, the reader must supply it—or phone. That phone call carries its own cost: waiting time, repeated explanations, and the risk of being told something different each time. Seen this way, the letter is not the end of the process but a step that shifts effort from the office to the household. The shift is invisible in any budget, yet it is paid in hours."
+            },
+            {
+              "ref": "h",
+              "text": "I now keep every letter, note the date I receive it, and write down the name of anyone I speak to. This is not distrust exactly, more a recognition that a formal document can be accurate in its parts and misleading as a whole. The council writes to thousands of households each month. If even a minority of those letters leave the reason implicit, the cumulative effect is a quiet, widespread transfer of interpretive work. The question is not whether the council communicates, but whether its communication leaves room for the person reading it."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 513,
+        "target_words": 675,
+        "target_change": 162,
+        "minimum_change": 87,
+        "unchanged_words": 94,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "original_words": 33,
+            "change": 49,
+            "target_words": 82
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "original_words": 47,
+            "change": 36,
+            "target_words": 83
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "original_words": 75,
+            "change": 9,
+            "target_words": 84
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "original_words": 66,
+            "change": 17,
+            "target_words": 83
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "original_words": 61,
+            "change": 22,
+            "target_words": 83
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "original_words": 65,
+            "change": 18,
+            "target_words": 83
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "original_words": 72,
+            "change": 11,
+            "target_words": 83
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "513",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261229-130938+0330-length_repair-operation-started.json"
+}

@@ -1,0 +1,58 @@
+{
+  "sequence": 47,
+  "timestamp_utc": "2026-12-28T16:26:10.180372Z",
+  "timestamp_local": "2026-12-28T19:56:10.180372+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:10 +0330",
+  "filename": "20261228-195610+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-4": {
+        "slot": "q-a-4",
+        "prompt": "What site-78095368 detail appears at number 4?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "A new plausible alternative."
+          },
+          {
+            "ref": "c",
+            "text": "An unauthorized option change."
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "d",
+              "text": "site-78095368-03"
+            },
+            {
+              "paragraph": "f",
+              "text": "The anchors hold markers site-78095368-05"
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    }
+  },
+  "artifact": "events/000047-20261228-195610+0330-refine-decoded-response.json"
+}

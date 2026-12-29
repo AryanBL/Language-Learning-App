@@ -1,0 +1,16 @@
+# Timeline
+
+- 2026-12-29 13:13:52 +0330 (2026-12-29T09:43:52.564448Z) · attempt · created · running · [Event](events/000001-20261229-131352+0330-attempt-created.json)
+- 2026-12-29 13:13:52 +0330 (2026-12-29T09:43:52.849675Z) · configuration · stage-routes · recorded · [Event](events/000002-20261229-131352+0330-configuration-stage-routes.json)
+- 2026-12-29 13:13:52 +0330 (2026-12-29T09:43:52.896131Z) · configuration · assessment-contract · passed · [Event](events/000003-20261229-131352+0330-configuration-assessment-contract.json)
+- 2026-12-29 13:13:52 +0330 (2026-12-29T09:43:52.926396Z) · passage · passage-blueprint · recorded · [Event](events/000004-20261229-131352+0330-passage-passage-blueprint.json)
+- 2026-12-29 13:13:52 +0330 (2026-12-29T09:43:52.969987Z) · passage · operation-started · running · [Event](events/000005-20261229-131352+0330-passage-operation-started.json)
+- 2026-12-29 13:13:58 +0330 (2026-12-29T09:43:58.767673Z) · passage · http-result · recorded · [Event](events/000006-20261229-131358+0330-passage-http-result.json)
+- 2026-12-29 13:13:58 +0330 (2026-12-29T09:43:58.828733Z) · passage · operation-finished · timeout · [Event](events/000007-20261229-131358+0330-passage-operation-finished.json)
+- 2026-12-29 13:13:58 +0330 (2026-12-29T09:43:58.860442Z) · provider_transport · validation-rejected · rejected · timeout · [Event](events/000008-20261229-131358+0330-provider_transport-validation-rejected.json)
+- 2026-12-29 13:14:01 +0330 (2026-12-29T09:44:01.511943Z) · passage · operation-started · running · [Event](events/000009-20261229-131401+0330-passage-operation-started.json)
+- 2026-12-29 13:14:09 +0330 (2026-12-29T09:44:09.019587Z) · passage · http-result · recorded · [Event](events/000010-20261229-131409+0330-passage-http-result.json)
+- 2026-12-29 13:14:09 +0330 (2026-12-29T09:44:09.075635Z) · passage · operation-finished · timeout · [Event](events/000011-20261229-131409+0330-passage-operation-finished.json)
+- 2026-12-29 13:14:09 +0330 (2026-12-29T09:44:09.107063Z) · provider_transport · validation-rejected · rejected · timeout · [Event](events/000012-20261229-131409+0330-provider_transport-validation-rejected.json)
+- 2026-12-29 13:14:09 +0330 (2026-12-29T09:44:09.206935Z) · approval · candidate-rejected · rejected · timeout · [Event](events/000013-20261229-131409+0330-approval-candidate-rejected.json)
+- 2026-12-29 13:14:09 +0330 (2026-12-29T09:44:09.232846Z) · attempt · status-changed · rejected · [Event](events/000014-20261229-131409+0330-attempt-status-changed.json)

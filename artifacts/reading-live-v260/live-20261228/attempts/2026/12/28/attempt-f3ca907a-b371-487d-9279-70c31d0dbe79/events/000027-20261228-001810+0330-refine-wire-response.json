@@ -1,0 +1,16 @@
+{
+  "sequence": 27,
+  "timestamp_utc": "2026-12-27T20:48:10.650403Z",
+  "timestamp_local": "2026-12-28T00:18:10.650403+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:18:10 +0330",
+  "filename": "20261228-001810+0330",
+  "stage": "refine",
+  "event": "wire-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": "{\"questions\": {\"q-a-6\": {\"slot\": \"q-a-6\", \"prompt\": \"Which word refers back to “the content” in paragraph c?\", \"justification\": \"Paragraph c introduces “the content” as a concrete object and uses “it” once in that paragraph to refer to that content.\", \"family\": \"REFERENCE_IDENTIFICATION\", \"options\": [{\"ref\": \"a\", \"text\": \"they\"}, {\"ref\": \"b\", \"text\": \"it\"}, {\"ref\": \"c\", \"text\": \"we\"}, {\"ref\": \"d\", \"text\": \"you\"}], \"answer\": \"b\", \"expression\": {\"paragraph\": \"c\", \"text\": \"it\"}, \"referent\": {\"paragraph\": \"c\", \"text\": \"the content\"}, \"additional_anchors\": [{\"paragraph\": \"c\", \"text\": \"whether the content warrants it\"}]}}}",
+  "artifact": "events/000027-20261228-001810+0330-refine-wire-response.json"
+}

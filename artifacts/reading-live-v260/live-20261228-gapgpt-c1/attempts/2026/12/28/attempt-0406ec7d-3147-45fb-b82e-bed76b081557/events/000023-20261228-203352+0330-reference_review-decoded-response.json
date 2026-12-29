@@ -1,0 +1,50 @@
+{
+  "sequence": 23,
+  "timestamp_utc": "2026-12-28T17:03:52.237429Z",
+  "timestamp_local": "2026-12-28T20:33:52.237429+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 20:33:52 +0330",
+  "filename": "20261228-203352+0330",
+  "stage": "reference_review",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "2770dff9613dfd78d0e6d07d216efa882bda0e644065c6c29090161f6bc73f21",
+    "verdicts": [
+      {
+        "id": "ref-2",
+        "verdict": "unique",
+        "resolved_antecedent": {
+          "paragraph": "d",
+          "text": "the little museum",
+          "sentence_id": "d1"
+        },
+        "explanation": "'Its' in d2 is the possessive determiner of the subject NP 'Its glass case', which must be attributed to the museum introduced in d1. Number (singular) and discourse proximity both select 'the little museum'; the town is the location of the museum rather than the possessor of a glass case, and the glass case containing a cap, slate and letter is the museum's display case, not the town's. The three remaining options are singular NPs within the same sentence but are all contents of the case, so they cannot possess the case itself.",
+        "distractors": [
+          {
+            "text": "a school slate",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "A school slate is one of the objects held inside the case (d2); an object contained within the case cannot be the possessor of the case, and possessives require an antecedent distinct from the possessed NP's contents."
+          },
+          {
+            "text": "a valley town",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "'A valley town' is the locative modifier of the museum in d1; attributing the glass case to the town rather than the museum misconreads the nested structure, and no other sentence gives the town a display case."
+          },
+          {
+            "text": "a wool cap",
+            "plausible": false,
+            "ruled_out": true,
+            "explanation": "A wool cap is a contained item in the glass case and is listed after 'Its', so it cannot be the antecedent of a possessive that determines that same case."
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": "events/000023-20261228-203352+0330-reference_review-decoded-response.json"
+}

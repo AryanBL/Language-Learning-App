@@ -1,0 +1,202 @@
+{
+  "sequence": 4,
+  "timestamp_utc": "2026-12-27T20:53:28.423047Z",
+  "timestamp_local": "2026-12-28T00:23:28.423047+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 00:23:28 +0330",
+  "filename": "20261228-002328+0330",
+  "stage": "passage",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage generation",
+  "data": {
+    "module_id": "11b090ad-0a8f-4f9e-b471-5f12b9b7c651",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "11b090ad-0a8f-4f9e-b471-5f12b9b7c651",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-d"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-g"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-g"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-d",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-5",
+                "q-a-6"
+              ]
+            },
+            {
+              "ref": "g-g",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-9",
+                "q-a-10"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "passage_plan": {
+        "target_words": 675,
+        "reading_opportunities": [
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the main message or summarize the text as a whole.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Derive a warranted implication from textual clues.",
+          "Use surrounding language to determine the intended sense of a word or phrase.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "advisory_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "advisory_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "advisory_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "advisory_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "advisory_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "advisory_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "advisory_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "advisory_words": 84
+          }
+        ]
+      },
+      "segment": "passage",
+      "_http_reserve": 2
+    }
+  },
+  "artifact": "events/000004-20261228-002328+0330-passage-operation-started.json"
+}

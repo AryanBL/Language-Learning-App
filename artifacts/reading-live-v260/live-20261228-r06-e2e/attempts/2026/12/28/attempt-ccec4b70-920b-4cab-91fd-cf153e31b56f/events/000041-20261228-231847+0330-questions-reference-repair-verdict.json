@@ -1,0 +1,24 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-12-28T19:48:47.956636Z",
+  "timestamp_local": "2026-12-28T23:18:47.956636+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 23:18:47 +0330",
+  "filename": "20261228-231847+0330",
+  "stage": "questions",
+  "event": "reference-repair-verdict",
+  "status": null,
+  "code": null,
+  "section": "Question generation",
+  "data": {
+    "passage_version": "75165c190f4474a6999282436d8de963167b22e10ff2470bc30259ab91dcd3b2",
+    "approved": [],
+    "rejected": {
+      "q-a-10-rc1": [
+        "Defect(stage='question_feasibility', code='distractor_missing_from_passage', entity='q-a-10', path=('distractors', 'D'), observed=None, category=None, severity=None, expected_type=None, actual_type=None, missing_ids=(), expected_count=None, actual_count=None, invalid_reference=None, available_identifiers=(), expected=None)"
+      ]
+    }
+  },
+  "artifact": "events/000041-20261228-231847+0330-questions-reference-repair-verdict.json"
+}

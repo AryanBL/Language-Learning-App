@@ -1,0 +1,42 @@
+{
+  "sequence": 2,
+  "timestamp_utc": "2026-12-28T09:44:02.306789Z",
+  "timestamp_local": "2026-12-28T13:14:02.306789+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:14:02 +0330",
+  "filename": "20261228-131402+0330",
+  "stage": "configuration",
+  "event": "stage-routes",
+  "status": null,
+  "code": null,
+  "section": "Generation configuration",
+  "data": {
+    "passage": {
+      "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "length_repair": {
+      "digest": "697e3064b1d50db879e95408ec353b86c40463c2420314e842b46fdc8c19b039",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "questions": {
+      "digest": "32ac4624d6ab9761ba9b70d629bef56e89e5d52c675571589ecb5114aa0c6c74",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "review": {
+      "digest": "feff8322b3ff517dcdceff62fc4d0a8ee03092010d08318fac57e60f1514bd5c",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    "refine": {
+      "digest": "4a9cde92a6ac747597aeb211248695686ca4a48868f012ac32f70fb1069bca06",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free"
+    }
+  },
+  "artifact": "events/000002-20261228-131402+0330-configuration-stage-routes.json"
+}

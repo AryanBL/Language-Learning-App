@@ -1,0 +1,302 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-29T07:25:23.032722Z",
+  "timestamp_local": "2026-12-29T10:55:23.032722+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 10:55:23 +0330",
+  "filename": "20261229-105523+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "d8385376-a550-45dd-8afe-c81614a6df20",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "d8385376-a550-45dd-8afe-c81614a6df20",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "feature_article",
+          "topic": "community decisions",
+          "purpose": "information_and_argument",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 2,
+          "B1": 2,
+          "B2": 1,
+          "C1": 1,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "VOCABULARY_IN_CONTEXT": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Park Bench Vote",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Last spring, the town of Oakfield held a vote. Residents chose between a new park bench and a small garden. The bench cost $400. The garden cost $800. Both ideas came from a neighborhood meeting."
+            },
+            {
+              "ref": "b",
+              "text": "The town council had a small budget for improvements. They asked residents to suggest ideas. Then they posted the ideas online. People could comment for two weeks. After that, the council made a short list. The bench and the garden were on it."
+            },
+            {
+              "ref": "c",
+              "text": "To decide, the council used a simple process. First, they estimated costs. Then they asked how many people would use each idea. Finally, they held a public vote. The idea with more votes would be built. This process seemed fair to many people. It gave everyone a chance to speak."
+            },
+            {
+              "ref": "d",
+              "text": "The bench won easily. Many older residents said they needed a place to rest. The garden was pretty, but it needed care. The council did not have money for a gardener. So the bench was cheaper and easier. After the vote, volunteers built the bench in one day."
+            },
+            {
+              "ref": "e",
+              "text": "Not everyone was happy. A local teacher said the garden would teach children about plants. She argued that the vote only looked at cost and use. It did not consider learning. Others disagreed. They said the town already had a school garden. They wanted something for everyone, not just children."
+            },
+            {
+              "ref": "f",
+              "text": "The council learned a lesson. Simple votes can miss important values. Next time, they plan to ask for a short reason with each vote. They hope this will show what people care about. It may also help the council explain its choices better."
+            },
+            {
+              "ref": "g",
+              "text": "This small decision shows a bigger problem. Community choices are never just about money. They are about what a place stands for. A bench says, “Rest here.” A garden says, “Grow here.” Both are good. But a town can only pick one at a time."
+            },
+            {
+              "ref": "h",
+              "text": "Oakfield’s experience suggests that fair processes need more than votes. They need clear reasons and open talk. When people understand why a choice was made, they may accept it—even if they wanted something else. In the end, the bench is not just a seat. It is a reminder of how the town decided."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 367,
+        "target_words": 675,
+        "target_change": 308,
+        "minimum_change": 233,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "original_words": 35,
+            "change": 50,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "original_words": 43,
+            "change": 42,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "original_words": 50,
+            "change": 35,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "original_words": 48,
+            "change": 36,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "original_words": 50,
+            "change": 34,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "original_words": 43,
+            "change": 41,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "original_words": 45,
+            "change": 39,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "original_words": 53,
+            "change": 31,
+            "target_words": 84
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "367",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261229-105523+0330-length_repair-operation-started.json"
+}

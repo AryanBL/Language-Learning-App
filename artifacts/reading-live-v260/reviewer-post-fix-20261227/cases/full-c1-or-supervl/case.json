@@ -1,0 +1,211 @@
+{
+  "case_id": "full-c1-or-supervl",
+  "kind": "full_lifecycle",
+  "blueprint": "C1",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "review_provider": "openrouter",
+  "review_model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_mode": "json_object",
+  "max_posts": 10,
+  "posts": 6,
+  "completed_at": "2026-12-27T13:40:34.208295+00:00",
+  "elapsed_ms": 70312,
+  "error": null,
+  "report": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 4,
+      "request_budget_used": 6,
+      "call_counts": {
+        "passage": 1,
+        "questions": 2
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 5907,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 9276,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 3369,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 9276,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 5907,
+          "observations": 4
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3369,
+          "observations": 4
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "rate_limit",
+        "path": [],
+        "stage": "provider_transport",
+        "entity": null,
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": null,
+        "severity": null
+      }
+    ],
+    "first_failing_stage": "passage_length_check",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 2,
+      "logical_operations_started": 6,
+      "logical_operations_completed": 6,
+      "open_or_unverified_legacy_operations": 0,
+      "legacy_attempts_without_rows": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 6,
+        "requests_attempted": 6,
+        "responses_received": 6,
+        "validation_failures": 3,
+        "input_tokens": {
+          "sum": 5907,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 3369,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 9276,
+          "observations": 4
+        },
+        "reported_total_tokens": {
+          "sum": 9276,
+          "observations": 4
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 5907,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 3369,
+          "observations": 4
+        },
+        "provider_reported_cost": {
+          "sum": 0,
+          "observations": 4
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 2,
+        "questions": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "openrouter",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": "nvidia/nemotron-3.5-super-vl:free",
+          "upstream_provider": "Nvidia",
+          "http_attempts": 4
+        },
+        {
+          "provider": "openrouter",
+          "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 2
+        }
+      ],
+      "http_attempt_outcomes": {
+        "rate_limit": 2,
+        "returned": 4
+      },
+      "observed_content_responses": 4,
+      "decoded_json_responses": 4,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "passage_length",
+      "rate_limit"
+    ]
+  },
+  "case_settings": {
+    "READING_GENERATION_PROVIDER": "openrouter",
+    "READING_GENERATION_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_REVIEW_PROVIDER": "openrouter",
+    "READING_REVIEW_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_REFINEMENT_PROVIDER": "openrouter",
+    "READING_REFINEMENT_MODEL": "nvidia/nemotron-3.5-super-vl:free",
+    "READING_GENERATION_OUTPUT_MODE": "json_object",
+    "READING_REVIEW_OUTPUT_MODE": "json_object",
+    "READING_REFINEMENT_OUTPUT_MODE": "json_object",
+    "READING_GENERATION_THINKING": "false",
+    "READING_REVIEW_THINKING": "false",
+    "READING_REFINEMENT_THINKING": "false",
+    "READING_GENERATION_REASONING_EFFORT": "",
+    "READING_REVIEW_REASONING_EFFORT": "",
+    "READING_REFINEMENT_REASONING_EFFORT": "",
+    "READING_PASSAGE_MODEL": "",
+    "READING_PASSAGE_REPAIR_MODEL": "",
+    "READING_QUESTIONS_MODEL": ""
+  }
+}

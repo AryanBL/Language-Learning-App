@@ -1,0 +1,285 @@
+{
+  "sequence": 20,
+  "timestamp_utc": "2026-12-28T09:44:29.863179Z",
+  "timestamp_local": "2026-12-28T13:14:29.863179+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 13:14:29 +0330",
+  "filename": "20261228-131429+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "38ee12c4-985b-47d6-b8bd-b9396cf3d62c",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 750,
+            "target": 675
+          },
+          "questions": [
+            {
+              "slot": "q-a-1",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-2",
+              "family": "SHORT_ANSWER",
+              "competency": "R02",
+              "difficulty": "A1",
+              "max_words": 4
+            },
+            {
+              "slot": "q-a-3",
+              "family": "MATCHING_FEATURES",
+              "competency": "R07",
+              "difficulty": "C1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-4",
+              "family": "MATCHING_FEATURES",
+              "competency": "R04",
+              "difficulty": "C1",
+              "group": "g-b"
+            },
+            {
+              "slot": "q-a-5",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R01",
+              "difficulty": "B1"
+            },
+            {
+              "slot": "q-a-6",
+              "family": "REFERENCE_IDENTIFICATION",
+              "competency": "R06",
+              "difficulty": "A2"
+            },
+            {
+              "slot": "q-a-7",
+              "family": "MULTIPLE_CHOICE",
+              "competency": "R09",
+              "difficulty": "C2"
+            },
+            {
+              "slot": "q-a-8",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R08",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-9",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "competency": "R05",
+              "difficulty": "B2",
+              "group": "g-f"
+            },
+            {
+              "slot": "q-a-10",
+              "family": "VOCABULARY_IN_CONTEXT",
+              "competency": "R03",
+              "difficulty": "C2"
+            }
+          ],
+          "word_budget": [
+            67,
+            83
+          ],
+          "groups": [
+            {
+              "ref": "g-b",
+              "family": "MATCHING_FEATURES",
+              "questions": [
+                "q-a-3",
+                "q-a-4"
+              ]
+            },
+            {
+              "ref": "g-f",
+              "family": "MATCHING_SENTENCE_ENDINGS",
+              "questions": [
+                "q-a-8",
+                "q-a-9"
+              ]
+            }
+          ],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 question slots."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "_reading_operations": {
+        "R01": "Identify the main message or summarize the text as a whole.",
+        "R02": "Locate or paraphrase information expressly stated in the passage.",
+        "R03": "Use surrounding language to determine the intended sense of a word or phrase.",
+        "R04": "Derive a warranted implication from textual clues.",
+        "R05": "Identify the function, order, or relationship of parts of the discourse.",
+        "R06": "Resolve a referring expression or interpret a cohesive link.",
+        "R07": "Identify the author's position or communicative intent from textual evidence.",
+        "R08": "Explain the relationship between a claim, reason, and evidence using the text.",
+        "R09": "Integrate information from separated parts of the same passage into a single supported interpretation."
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Persistence of Shared Remembrance",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "A small stone basin stood for decades in the village square until workers removed it last April. The municipality recorded its removal on the fifteenth day of that month."
+            },
+            {
+              "ref": "b",
+              "text": "Collective memory is the inherited framework through which a community recognizes its past. It survives in architecture, street names, and the habits that accompany recurring dates."
+            },
+            {
+              "ref": "c",
+              "text": "Remembrance operates less like an archive and more like a negotiation. Individuals carry personal recollections, yet those recollections gain stability when they are tested against the accounts of others."
+            },
+            {
+              "ref": "d",
+              "text": "The basin offered one clear case: three neighbours each recalled the same drought year, though none could agree on the precise depth of the water that remained. Their shared certainty about the event endured even when their specific details diverged."
+            },
+            {
+              "ref": "e",
+              "text": "Historians treat official records as fixed evidence, whereas villagers treat memory as a living practice. A scholar might cite a census figure, while a resident recalls the name of the family who drew water first."
+            },
+            {
+              "ref": "f",
+              "text": "This reliance on shared recollection contains a limit. A story repeated often enough may acquire the authority of fact, regardless of whether any witness can verify it."
+            },
+            {
+              "ref": "g",
+              "text": "When the basin disappeared, younger residents asked why anyone missed it. Older inhabitants explained that the basin had marked the boundary of a common pasture, a fact no longer visible after its removal."
+            },
+            {
+              "ref": "h",
+              "text": "The disappearance suggests that shared memory persists not through objects alone but through the stories attached to them. Without those stories, even a prominent landmark becomes ordinary stone."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 247,
+        "target_words": 675,
+        "reading_opportunities": [
+          "Locate or paraphrase information expressly stated in the passage.",
+          "Identify the author's position or communicative intent from textual evidence.",
+          "Derive a warranted implication from textual clues.",
+          "Identify the main message or summarize the text as a whole.",
+          "Resolve a referring expression or interpret a cohesive link.",
+          "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "Explain the relationship between a claim, reason, and evidence using the text.",
+          "Identify the function, order, or relationship of parts of the discourse.",
+          "Use surrounding language to determine the intended sense of a word or phrase."
+        ],
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "advisory_words": 85,
+            "original_words": 29,
+            "change": 56
+          },
+          {
+            "ref": "b",
+            "objective": "Explain the relevant background",
+            "advisory_words": 85,
+            "original_words": 26,
+            "change": 59
+          },
+          {
+            "ref": "c",
+            "objective": "Explain how the central process works",
+            "advisory_words": 85,
+            "original_words": 29,
+            "change": 56
+          },
+          {
+            "ref": "d",
+            "objective": "Make that explanation concrete with an example",
+            "advisory_words": 84,
+            "original_words": 40,
+            "change": 44
+          },
+          {
+            "ref": "e",
+            "objective": "Compare another case or perspective",
+            "advisory_words": 84,
+            "original_words": 35,
+            "change": 49
+          },
+          {
+            "ref": "f",
+            "objective": "Explain a constraint, exception or complication",
+            "advisory_words": 84,
+            "original_words": 27,
+            "change": 57
+          },
+          {
+            "ref": "g",
+            "objective": "Connect earlier details to an implication",
+            "advisory_words": 84,
+            "original_words": 33,
+            "change": 51
+          },
+          {
+            "ref": "h",
+            "objective": "Explain the wider significance using the details already developed",
+            "advisory_words": 84,
+            "original_words": 28,
+            "change": 56
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "247",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–750 prose words; aim for 675",
+          "required_correction": "600–750 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000020-20261228-131429+0330-length_repair-operation-started.json"
+}

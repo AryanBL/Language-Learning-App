@@ -1,0 +1,58 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-12-28T16:25:29.795586Z",
+  "timestamp_local": "2026-12-28T19:55:29.795586+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:55:29 +0330",
+  "filename": "20261228-195529+0330",
+  "stage": "refine",
+  "event": "decoded-response",
+  "status": null,
+  "code": null,
+  "section": "Refinement",
+  "data": {
+    "questions": {
+      "q-a-5": {
+        "slot": "q-a-5",
+        "prompt": "What site-38313740 detail appears at number 5?",
+        "justification": "Fixture",
+        "family": "MULTIPLE_CHOICE",
+        "options": [
+          {
+            "ref": "a",
+            "text": "Option a"
+          },
+          {
+            "ref": "b",
+            "text": "A new plausible alternative."
+          },
+          {
+            "ref": "c",
+            "text": "Option c"
+          },
+          {
+            "ref": "d",
+            "text": "Option d"
+          }
+        ],
+        "answer": "a",
+        "evidence": {
+          "kind": "text",
+          "anchors": [
+            {
+              "paragraph": "e",
+              "text": "site-38313740-04"
+            },
+            {
+              "paragraph": "g",
+              "text": "The register lists site-38313740-06"
+            }
+          ],
+          "sentence_ids": []
+        }
+      }
+    }
+  },
+  "artifact": "events/000038-20261228-195529+0330-refine-decoded-response.json"
+}

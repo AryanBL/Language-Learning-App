@@ -1,0 +1,151 @@
+{
+  "sequence": 32,
+  "timestamp_utc": "2026-12-28T16:26:00.231276Z",
+  "timestamp_local": "2026-12-28T19:56:00.231276+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-28 19:56:00 +0330",
+  "filename": "20261228-195600+0330",
+  "stage": "review",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "review_reference",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "review",
+        "code": "review_reference",
+        "entity": "q-a-4",
+        "path": [
+          "questions",
+          "q-a-4",
+          "options"
+        ],
+        "observed": {
+          "reason": "The original target is ambiguous.",
+          "affected_ids": [
+            "unit-22c0ab4d712c68eaf16461346977bdc7"
+          ],
+          "affected_slots": [
+            "q-a-4"
+          ],
+          "evidence_identifiers": [],
+          "relationship": null
+        },
+        "category": "educational",
+        "severity": "major",
+        "expected": "Ask for an unambiguous antecedent supported by the frozen context.",
+        "required_correction": "Ask for an unambiguous antecedent supported by the frozen context.",
+        "immutable_fields": [
+          "passage",
+          "paragraph_ids",
+          "sentence_ids",
+          "group_banks",
+          "question_ids",
+          "allocation",
+          "unaffected_slots"
+        ],
+        "available_identifiers": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "passage_context": {
+          "passage": "passage-a",
+          "question_prompt": "In paragraph B, what does “It” refer to?",
+          "expression": {
+            "paragraph": "b",
+            "text": "It"
+          },
+          "proposed_antecedent": null,
+          "paragraphs": [
+            {
+              "ref": "b",
+              "text": "The register lists site-65818177-03. It is open. The cabinet and the ledger are locked, and the noticeboard is covered. 5463159: The manager cancelled the appointment and put the newspapers back on their original shelf. 4493789: Several neighbours hoped to share the equipment, although the old timetable made that hard. 3646854: The manager cancelled the appointment and put the newspapers back on their original shelf. 9605874 4151418 5641700 1638814 5497991 8006079 5439584 4480577 6494589 8426356 8188166. An inspector visited the archive. She checked the seals."
+            }
+          ],
+          "sentence_ids": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9"
+          ],
+          "full_passage_in_packet": true
+        },
+        "recoverability": "refine_question"
+      }
+    ],
+    "retrying_stage": false,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000032-20261228-195600+0330-review-validation-rejected.json"
+}
