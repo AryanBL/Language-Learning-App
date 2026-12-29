@@ -990,8 +990,10 @@ def _segment_prompt(segment, data):
         "competency guidance where it naturally develops the subject. Focus on priority groups "
         "and give each covered concept a purpose in the passage. Avoid manufacturing sentences "
         "for assessment or forcing every competency or family into the text. "
-        "When a revised plan identifies gaps, choose a fresh situation or line of development "
-        "that supplies that material naturally. "
+        "When a revised plan identifies gaps, write fresh prose that develops the target "
+        "competencies, beginning with uncovered priority groups and difficulty shortfalls. "
+        "Retain previously approved reading opportunities where their evidence still fits "
+        "the new passage. Treat unavailable families as diagnostics. "
         "Do not write questions or keys."
     )
 
@@ -1060,16 +1062,21 @@ def _competency_content_plan(contract, feedback):
         **preflight.OPPORTUNITIES,
         "R06": "Natural links between referring expressions and clear antecedents in context.",
     }
+    groups = contract["required_competency_groups"]
+    if feedback:
+        uncovered = {tuple(group) for group in feedback["uncovered_competency_groups"]}
+        groups = sorted(groups, key=lambda group: tuple(group) not in uncovered)
     plan = {
         "priority_groups": [
             {"alternatives": {c: guidance[c] for c in group}}
-            for group in contract["required_competency_groups"]
+            for group in groups
         ],
         "content_options": {c: guidance[c] for c in contract["competencies"]},
         "direction": "Develop the topics and relationships that serve the genre and argument. "
                      "Use the alternatives flexibly and leave room for distinct reading demands.",
     }
     if feedback:
+        plan["target_competencies"] = feedback["target_competencies"]
         plan["revision"] = feedback
     return plan
 
@@ -1408,18 +1415,49 @@ def _prepare_passage(
         ],
     }
     contract = data["assessment_contract"]
+    suitability_data = {
+        **source, "assessment_contract": contract, "_frozen_passages": data["frozen_passages"],
+    }
+    if retained:
+        suitability_data["retained_proposals"] = preflight.blind_opportunities(
+            {item.id: item for item in retained},
+        )
     check()
     analysis = request(
-        preflight.SuitabilityResponse, preflight.SUITABILITY,
-        {**source, "assessment_contract": contract, "_frozen_passages": data["frozen_passages"]},
+        preflight.SuitabilityResponse, preflight.SUITABILITY, suitability_data,
         remaining[preflight.SUITABILITY], GENERATION_OPERATIONS - 2,
         validate=lambda response, _: preflight.validate_suitability(response, index, contract),
     )
     viable = preflight.viable_pairs(analysis)
     limits = preflight.suitability_limits(contract, viable)
-    passage_supported = not any(limits.values())
     attempt_log.record("passage", "passage-suitability-reviewed", data=analysis,
                        section="Passage generation")
+    targets = preflight.confirmation_targets(contract, analysis, viable, limits)
+    confirmation = None
+    if targets and remaining[preflight.SUITABILITY] and room(GENERATION_OPERATIONS - 1):
+        target_contract = {**contract, "competencies": targets}
+        confirmation = request(
+            preflight.SuitabilityResponse, preflight.SUITABILITY,
+            {**suitability_data, "assessment_contract": target_contract,
+             "confirmation_findings": [
+                 row.model_dump() for row in analysis.competencies if row.competency in targets
+             ]},
+            1, GENERATION_OPERATIONS - 2,
+            validate=lambda response, _: preflight.validate_suitability(
+                response, index, target_contract,
+            ),
+        )
+        attempt_log.record("passage", "passage-suitability-confirmed", data=confirmation,
+                           section="Passage generation")
+        confirmed = {row.competency: row for row in confirmation.competencies}
+        effective = analysis.model_copy(update={
+            "competencies": [confirmed.get(row.competency, row) for row in analysis.competencies],
+        })
+        viable = preflight.viable_pairs(effective)
+        limits = preflight.suitability_limits(contract, viable)
+    else:
+        effective = analysis
+    passage_supported = not any(limits.values())
     excluded_tasks = {
         item.task_id for item in retained
         if item.task_id and item.family not in viable.get(item.competency, ())
@@ -1435,7 +1473,7 @@ def _prepare_passage(
         discovery = {
             **source, "blueprint": blueprint.model_dump(), "assessment_contract": contract,
             "candidate_limit": preflight.SUPPLEMENT_OPPORTUNITIES if supplemental else limit,
-            "competency_suitability": analysis.model_dump()["competencies"],
+            "competency_suitability": effective.model_dump()["competencies"],
         }
         if queued:
             discovery["retained_proposals"] = preflight.blind_opportunities(
@@ -1450,7 +1488,7 @@ def _prepare_passage(
                 ],
                 allocation_feedback=feedback,
             )
-        if viable:
+        if passage_supported:
             response, proposals, discovery_rejections = request(
                 preflight.FeasibilityResponse, preflight.PLANNING, discovery,
                 remaining[preflight.PLANNING], 3,
@@ -1511,9 +1549,10 @@ def _prepare_passage(
                     == (item.competency, item.difficulty)
                 ]
                 records.append(record)
-        attempt_log.record("questions", "opportunities-qualified", data={
-            "passage_version": index.version, "approved": approved, "discarded": records,
-        })
+        if passage_supported:
+            attempt_log.record("questions", "opportunities-qualified", data={
+                "passage_version": index.version, "approved": approved, "discarded": records,
+            })
         try:
             require(passage_supported, "insufficient_passage_potential")
             require(passage_issue is None, "passage_coherence")
@@ -1531,14 +1570,14 @@ def _prepare_passage(
             shortfall = {band: count - bands[band]
                          for band, count in contract["difficulty_quota"].items()
                          if bands[band] < count}
-            targets = sorted({c for group in groups for c in group if c in viable})
+            uncovered = {c for group in groups for c in group}
             feedback = {
                 "uncovered_competencies": groups,
                 "difficulty_shortfall": shortfall,
                 "approved_family_counts": dict(families),
                 "minimum_family_shortfall": max(0, contract["minimum_families"] - len(families)),
                 "extractive_shortfall": max(0, contract["extractive_units"]["min"] - extracts),
-                "target_competencies": targets or sorted(viable),
+                "target_competencies": sorted(uncovered & viable.keys()) or sorted(viable),
                 "approved": [
                     {"id": item.proposal.id, "family": item.proposal.family,
                      "competency": item.proposal.competency, "difficulty": item.proposal.difficulty,
@@ -1574,19 +1613,41 @@ def _prepare_passage(
                 }, section="Question generation")
                 continue
             code = str(exc)
+            revision_groups = (
+                groups if passage_supported else limits["unsupported_competency_groups"]
+            )
+            unavailable = set(contract["family_caps"]) - {
+                family for families in viable.values() for family in families
+            }
+            revision_targets = {c for group in revision_groups for c in group}
+            if not passage_supported and not revision_targets:
+                revision_targets = {
+                    c for c, definition in contract["competencies"].items()
+                    if unavailable.intersection(definition["families"])
+                }
             revision = {
-                **limits, "uncovered_competency_groups": groups,
+                **limits,
+                "uncovered_competency_groups": revision_groups,
+                "target_competencies": sorted(
+                    revision_targets or viable or contract["competencies"],
+                ),
                 "difficulty_shortfall": shortfall,
                 "approved_unit_count": len(approved),
                 "approved_family_counts": dict(families),
                 "extractive_shortfall": feedback["extractive_shortfall"],
-                "missing_families": sorted(set(contract["family_caps"]) - {
-                    family for families in viable.values() for family in families
-                }),
+                "unavailable_families": sorted(unavailable),
+                "preserve_opportunities": [
+                    record | {"evidence": [index.sentences[ref].text
+                                           for ref in record["evidence_sentence_ids"]]}
+                    for record in feedback["approved"]
+                ],
                 "suitability_findings": {
                     row.competency: row.justification for row in analysis.competencies
                     if not row.worthwhile or any(row.competency in group for group in groups)
                 },
+                "confirmation_findings": confirmation.model_dump()["competencies"]
+                if confirmation is not None else [],
+                "unconfirmed_competencies": sorted(targets) if confirmation is None else [],
                 "passage_issue": passage_issue,
                 "reason": code,
             }
@@ -1596,7 +1657,15 @@ def _prepare_passage(
                           "passage_repairs": hints, "passage_issue": passage_issue,
                           "source_passage_version": index.version, "source_title": index.title,
                           "source_prose_hash": content_hash(" ".join(index.paragraphs.values())),
+                          "initial_suitability": analysis.model_dump(),
                           "approved_pool": [a.model_dump() for a in approved],
+                          "approval_evidence": {
+                              ref: {"paragraph": index.sentences[ref].paragraph,
+                                    "text": index.sentences[ref].text}
+                              for item in approved
+                              for ref in (*item.proposal.evidence_sentence_ids,
+                                          *item.verdict.evidence_sentence_ids)
+                          },
                           "content_plan_revision": revision},
                 expected="Provide passage opportunities satisfying the competency groups, "
                          "difficulty quotas and family limits.",
@@ -1651,7 +1720,10 @@ def _opportunity_patch(index, repairs):
     return {"mode": "opportunity", "paragraphs": list(paragraphs.values())}
 
 
-def _author_module(ask, room, record_failure, details, settings, ctx, metadata, install, check):
+def _author_module(
+    ask, room, record_failure, details, settings, ctx, metadata, install, check,
+    *, previous_preflight=None,
+):
     remaining = dict.fromkeys(preflight.STAGES, settings.reading_question_attempts)
     repairs_left = settings.reading_length_repairs
 
@@ -1717,6 +1789,14 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
         repairs_left -= 1
         return ask(schema, operation, data)
 
+    def retain(feedback, index):
+        if not feedback:
+            return ()
+        approved = [
+            preflight.ApprovedOpportunity.model_validate(row) for row in feedback["approved_pool"]
+        ]
+        return preflight.retain_proposals(approved, feedback["approval_evidence"], index)
+
     plan = details["slots"][0]
     bounds = plan["paragraphs"]
     count = (bounds["min"] + bounds["max"]) // 2
@@ -1745,7 +1825,7 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
     try:
         preparation, allocation = _prepare_passage(
             request, question_data, index, ctx.blueprint, metadata, remaining, room, check,
-            repair_available=repairs_left > 0,
+            retained=retain(previous_preflight, index), repair_available=repairs_left > 0,
         )
     except DraftFailure as failure:
         if str(failure) not in {"no_feasible_allocation", "passage_coherence"}:
@@ -1785,8 +1865,7 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
         except DraftFailure as repair_failure:
             primary, *others = repair_failure.defects
             raise DraftFailure(replace(primary, observed={
-                "source_passage_version": index.version, "source_title": index.title,
-                "source_prose_hash": feedback["source_prose_hash"],
+                **feedback,
                 "repair_observed": primary.observed,
                 "content_plan_revision": {
                     **feedback["content_plan_revision"], "failed_paragraph_repair": primary.code,
@@ -1802,11 +1881,7 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
         remaining.update(dict.fromkeys(preflight.STAGES, settings.reading_question_attempts))
         preparation, allocation = _prepare_passage(
             request, question_data, revised_index, ctx.blueprint, metadata, remaining,
-            room, check, retained=preflight.retain_proposals(
-                tuple(preflight.ApprovedOpportunity.model_validate(row)
-                      for row in feedback["approved_pool"]),
-                index, revised_index,
-            ),
+            room, check, retained=retain(feedback, revised_index),
         )
     check()
     slots = install(allocation, preparation)
@@ -3974,6 +4049,7 @@ def _generate(
     reasons: list[str] = []
     feedback: list[Defect] = []
     passage_plan_revision: dict | None = None
+    previous_preflight: dict | None = None
     retired_prose: set[str] = set()
     previous: scoped.GenerationResponse | None = None
     previous_assembly: Assembly | None = None
@@ -4191,7 +4267,9 @@ def _generate(
                     if f.sources[0].endswith("levels.yaml")
                 )
             elif segment in preflight.STAGES:
-                system = preflight.instruction(segment) + "\n" + "\n".join(
+                system = preflight.instruction(
+                    segment, confirming="confirmation_findings" in data,
+                ) + "\n" + "\n".join(
                     f.content for f in context.instruction_fragments
                     if f.sources[0].endswith(("difficulty.md", "levels.yaml"))
                 )
@@ -4640,6 +4718,7 @@ def _generate(
                         ctx.blueprint, reading_operations,
                     )}, settings, ctx, metadata, install,
                     lambda: configuration.check_context(config, blueprint_id, ctx),
+                    previous_preflight=previous_preflight,
                 )
                 provenance["stages"]["generate_draft"] = "passed"
             else:
@@ -4970,6 +5049,7 @@ def _generate(
                 if regenerate:
                     previous_content = (*previous_content, source_title)
                     retired_prose.add(observed["source_prose_hash"])
+                    previous_preflight = observed
                     passage_plan_revision = {
                         **revision,
                         "source_passage_version": observed["source_passage_version"],

@@ -144,6 +144,28 @@ def suitability_limits(contract, viable):
     }
 
 
+def confirmation_targets(contract, analysis, viable, limits):
+    """Recheck ambiguous findings only when they could change the preflight decision."""
+    uncovered = {c for group in limits["unsupported_competency_groups"] for c in group}
+    family_gap = limits["family_shortfall"] or limits["insufficient_family_capacity"]
+    available = {family for families in viable.values() for family in families}
+    targets = {}
+    possible = dict(viable)
+    for row in analysis.competencies:
+        # A near miss can still have candidate evidence. An unsupported operation
+        # with no candidate material gives confirmation nothing concrete to test.
+        if row.suitability != "moderate" and not (
+            row.suitability == "unsuitable" and (row.sentence_ids or row.potential_concepts)
+        ):
+            continue
+        definition = contract["competencies"][row.competency]
+        families = frozenset(definition["families"])
+        if row.competency in uncovered or (family_gap and families - available):
+            targets[row.competency] = definition
+            possible[row.competency] = families
+    return {} if any(suitability_limits(contract, possible).values()) else targets
+
+
 class Mention(Excerpt):
     sentence_id: Ref
     start: StrictInt | None = None
@@ -568,9 +590,12 @@ def qualified_proposals(
     return found, rejected
 
 
-def retain_proposals(approved, index, revised):
+def retain_proposals(approved, source_evidence, revised):
     """Keep proposals with unchanged anchors. Review them again against the revised whole."""
-    same = set(index.sentences) & set(revised.sentences)
+    same = {
+        ref for ref, row in revised.sentences.items()
+        if source_evidence.get(ref) == {"paragraph": row.paragraph, "text": row.text}
+    }
     tasks = {}
     for item in approved:
         proposal = item.proposal
@@ -904,8 +929,21 @@ class Preparation:
             raise DraftFailure(*failures)
 
 
-def instruction(stage):
+def instruction(stage, *, confirming=False):
     if stage == SUITABILITY:
+        if confirming:
+            return (
+                "Independently recheck only the competencies in assessment_contract.competencies. "
+                "Use the frozen sentence index and the initial findings in confirmation_findings. "
+                "Does a defensible opportunity genuinely exist for the defined reading operation? "
+                "Return one entry per target. Mark worthwhile only when you can identify a "
+                "specific concept and cite decisive existing sentence IDs with their paragraph "
+                "refs. For R01 and R09 cite at least two paragraphs when worthwhile. List only "
+                "compatible families the evidence supports, including a complete package for "
+                "grouped families. If the evidence falls short, report unsuitable with false "
+                "and no viable families. Never invent an opportunity, question, key or "
+                "distractor. Echo passage_version."
+            )
         return (
             "Read the entire frozen passage before evaluating the assessment contract. Return "
             "exactly one entry for each competency listed, including alternatives in required "
@@ -913,7 +951,9 @@ def instruction(stage):
             "opportunities exist, moderate when careful construction is needed, or unsuitable "
             "when the content or evidence is insufficient. Supply the relevant sentence IDs and "
             "their paragraph refs, up to four potential concepts and a brief justification. "
-            "Use empty lists where evidence or concepts are absent. Mark worthwhile only if "
+            "For a near miss, cite the most plausible existing clues or concepts and say why "
+            "they fall short. Use empty lists where evidence or concepts are absent. "
+            "Mark worthwhile only if "
             "further discovery is justified. List only compatible families genuinely workable "
             "for that competency, considering that grouped_families need a complete package "
             "of 2–4 distinct units. Omit families whose format the passage cannot sustain. "
