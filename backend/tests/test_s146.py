@@ -154,6 +154,16 @@ def test_english_diagnostic_to_roadmap_to_practice(
     c.patch("/api/me/settings", json={"interface_language": "fa"})
     group = start(c, scope)
     report = run_group(c, group, lang, monkeypatch=monkeypatch, errors=budget == 24)
+
+    def assert_frozen_report():
+        current = c.get("/api/diagnostics/" + group["id"]).json()
+        # The feedback worker may update the reading view after placement is frozen.
+        for snapshot in (current, report):
+            reading = snapshot["result"]["skills"]["reading"]
+            for field in ("report_status", "report", "report_error"):
+                reading.pop(field, None)
+        assert current == report
+
     collection = scope + "/roadmaps"
     assert c.get(collection).json()["versions"] == []
     with monkeypatch.context() as patch:
@@ -199,7 +209,7 @@ def test_english_diagnostic_to_roadmap_to_practice(
         assert scored["feedback"]["verdict"] == "meets" and scored["feedback"]["transcript"]
     assert c.post(route, json={"skill": "listening"}).json()["id"] == activity["id"]
     assert c.get(collection).json()["versions"][0]["completed"] == 1
-    assert c.get("/api/diagnostics/" + group["id"]).json() == report
+    assert_frozen_report()
 
     if True:
         fresh = start(c, scope)
@@ -226,7 +236,7 @@ def test_english_diagnostic_to_roadmap_to_practice(
         retry = c.post(writing_path + "/process", json={}).json()
         assert retry["state"] == "complete" and len(retry["feedback"]["findings"]) == 7
         assert c.post(writing_path + "/response", json=body).json()["answer"] == body["answer"]
-        assert c.get("/api/diagnostics/" + group["id"]).json() == report
+        assert_frozen_report()
     c.post("/api/auth/logout")
     assert c.get(activity_path).status_code == 401
     signin(c, site[1], "observer@example.org")
