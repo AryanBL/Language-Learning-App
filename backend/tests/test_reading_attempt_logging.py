@@ -7,7 +7,7 @@ import psycopg
 import pytest
 from psycopg.rows import dict_row
 
-from app.assessment.reading import attempt_log, bank, reviewer_benchmark
+from app.assessment.reading import attempt_log, bank, preflight, reviewer_benchmark
 from app.assessment.reading.fixtures import ReadingFixture, blind_draft
 from app.assessment.text_ai.configuration import ProviderError
 from app.config import get_settings
@@ -66,7 +66,7 @@ def test_c1_attempt_report_contains_all_stages(local_bank):
     ((path, metadata),) = read_journal(root())
     assert metadata["final_status"] == "approved"
     assert metadata["reading_skill_version"] == metadata["blueprint_version"] == "2.6.0"
-    assert metadata["operation_count"] == 5
+    assert metadata["operation_count"] == 6
     report = (path / "README.md").read_text()
     for section in (
         "Generation configuration",
@@ -79,8 +79,9 @@ def test_c1_attempt_report_contains_all_stages(local_bank):
         assert f"## {section}" in report
     assert "author_answers" in report
     assert "canonical-review" in report
+    assert "passage-suitability-reviewed" in report
     assert content.calls == [
-        "passage", "question_feasibility", "opportunity_review", "questions", "review",
+        "passage", *preflight.STAGES, "questions", "review",
     ]
 
 
@@ -175,7 +176,7 @@ def test_retry_and_resume_preserve_original_review_artifacts(local_bank, databas
     assert (path / "timeline.md").read_bytes().startswith(old_timeline)
     assert all(event.read_bytes() == value for event, value in original.items())
     assert content.calls == [
-        "passage", "question_feasibility", "opportunity_review", "questions", "review",
+        "passage", *preflight.STAGES, "questions", "review",
     ]
 
 
@@ -287,7 +288,7 @@ def test_malformed_wire_body_is_durable_before_decoder(local_bank, monkeypatch):
         monkeypatch.setenv(f"READING_{role}_PROVIDER", "openai")
         monkeypatch.setenv(f"READING_{role}_MODEL", "gpt-4.1-mini")
     monkeypatch.setenv("READING_PASSAGE_ATTEMPTS", "1")
-    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "5")
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(bank.GENERATION_OPERATIONS))
 
     async def exchange(config, body, metadata, max_bytes, deadline):
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
@@ -368,7 +369,7 @@ def test_full_review_runs_again_after_scoped_revision(local_bank):
     result = bank.generate(local_bank, "en", "B2", content, fixture=True)
     assert result.module_id, result.reasons
     assert content.calls == [
-        "passage", "question_feasibility", "opportunity_review", "questions",
+        "passage", *preflight.STAGES, "questions",
         "review", "refine", "review",
     ]
     ((path, metadata),) = read_journal(root())

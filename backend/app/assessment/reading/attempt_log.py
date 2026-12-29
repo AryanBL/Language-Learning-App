@@ -422,6 +422,7 @@ def section_for(stage):
     return {
         "passage": "Passage generation",
         "length_repair": "Passage revisions",
+        "passage_suitability": "Passage generation",
         "question_feasibility": "Question generation",
         "opportunity_review": "Question generation",
         "questions": "Question generation",

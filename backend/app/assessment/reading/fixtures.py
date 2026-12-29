@@ -359,7 +359,7 @@ class ReadingFixture:
         from . import preflight
         from .contracts import EXTRACTIVE
 
-        if data.get("previously_discovered"):
+        if "allocation_feedback" in data or data.get("previously_discovered"):
             return {"passage_version": data["passage_version"], "opportunities": []}
 
         sentences = data["sentence_index"]
@@ -423,9 +423,27 @@ class ReadingFixture:
             "evidence": {"kind": "text", "anchors": [{"paragraph": "a", "text": alternate_answer}]},
             "prompt": "Which auxiliary record is listed?",
         }
-        rows = rows[:data.get("candidate_limit", preflight.INITIAL_OPPORTUNITIES)]
         self.opportunities = {row["id"]: preflight.Opportunity.model_validate(row) for row in rows}
+        retained = {row["id"] for row in data.get("retained_proposals", ())}
+        rows = [row for row in rows if row["id"] not in retained]
+        rows = rows[:data.get("candidate_limit", preflight.INITIAL_OPPORTUNITIES)]
         return {"passage_version": data["passage_version"], "opportunities": rows}
+
+    def _suitability(self, data):
+        sentences = data["sentence_index"]
+        rows = []
+        for competency, definition in data["assessment_contract"]["competencies"].items():
+            distributed = competency in {"R01", "R09"}
+            support = [sentences[0], sentences[-1]] if distributed else sentences[:1]
+            rows.append({
+                "competency": competency, "suitability": "strong",
+                "paragraph_refs": list(dict.fromkeys(row["paragraph"] for row in support)),
+                "sentence_ids": [row["id"] for row in support],
+                "potential_concepts": [f"Fixture content for {competency}"],
+                "justification": "Fixture passages supply the requisite material.",
+                "worthwhile": True, "viable_families": definition["families"],
+            })
+        return {"passage_version": data["passage_version"], "competencies": rows}
 
     def _review_opportunities(self, data):
         verdicts = []
@@ -474,6 +492,8 @@ class ReadingFixture:
                             question["prompt"] += " ___"
                 result[ref] = question
             return {"questions": result}
+        if segment == preflight.SUITABILITY:
+            return self._suitability(data)
         if segment == preflight.PLANNING:
             return self._discover(data)
         if segment == preflight.REVIEW:

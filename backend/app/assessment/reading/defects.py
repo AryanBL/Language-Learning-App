@@ -108,6 +108,7 @@ GUIDANCE = {
     "distractor_difficulty_mismatch": "Match the allocated CEFR level and retain a unique answer.",
     "reference_context": "Use a validated occurrence and its supporting frozen context.",
     "no_feasible_allocation": "Develop supported opportunities meeting the assessment contract.",
+    "insufficient_passage_potential": "Develop a new passage around the missing competencies.",
     "whole_passage_evidence": "Cite different paragraphs for the overall interpretation.",
     "placeholder_option": "Replace each placeholder with a plausible unused matching option.",
     "paragraph_evidence_mismatch": (

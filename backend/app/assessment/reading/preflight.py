@@ -18,9 +18,11 @@ from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
 from .text import normal, word_count
 
+SUITABILITY = "passage_suitability"
 PLANNING = "question_feasibility"
 REVIEW = "opportunity_review"
-STAGES = (PLANNING, REVIEW)
+OPPORTUNITY_STAGES = (PLANNING, REVIEW)
+STAGES = (SUITABILITY, *OPPORTUNITY_STAGES)
 ShortText = Annotated[str, Field(min_length=1, max_length=180)]
 PassageVersion = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 ContextSentences = Annotated[list[Ref], Field(min_length=1, max_length=12)]
@@ -55,6 +57,91 @@ OPPORTUNITIES = {
     "R08": "An identifiable claim and the reason or evidence the writer uses to support it.",
     "R09": "Complementary information in separate paragraphs that must be combined.",
 }
+
+
+class CompetencySuitability(Contract):
+    competency: Competency
+    suitability: Literal["strong", "moderate", "unsuitable"]
+    paragraph_refs: list[Ref] = Field(max_length=9)
+    sentence_ids: list[Ref] = Field(max_length=12)
+    potential_concepts: list[ShortText] = Field(max_length=4)
+    justification: ShortText
+    worthwhile: StrictBool
+    viable_families: list[Family] = Field(max_length=12)
+
+
+class SuitabilityResponse(Contract):
+    passage_version: PassageVersion
+    competencies: list[CompetencySuitability] = Field(max_length=len(OPPORTUNITIES))
+
+
+def validate_suitability(response, index, contract):
+    _require_version(response.passage_version, index, SUITABILITY)
+    expected = contract["competencies"]
+    rows = {row.competency: row for row in response.competencies}
+    if rows.keys() != expected.keys() or len(rows) != len(response.competencies):
+        raise DraftFailure(Defect(
+            SUITABILITY, "schema_validation", path=("competencies",),
+            expected="Return exactly one suitability entry per contract competency.",
+            observed={"missing": sorted(expected.keys() - rows.keys()),
+                      "unexpected": sorted(rows.keys() - expected.keys())},
+        ))
+    for row in rows.values():
+        paragraphs = set(row.paragraph_refs)
+        sentence_paragraphs = _support(index, row.sentence_ids)
+        families = set(row.viable_families)
+        if (
+            len(paragraphs) != len(row.paragraph_refs) or not paragraphs <= index.paragraphs.keys()
+            or (row.sentence_ids and sentence_paragraphs != paragraphs)
+            or (paragraphs and not row.sentence_ids)
+            or len(families) != len(row.viable_families)
+            or not families <= set(expected[row.competency]["families"])
+            or not row.justification.strip()
+            or not all(concept.strip() for concept in row.potential_concepts)
+            or (row.suitability == "unsuitable" and (row.worthwhile or families))
+            or (row.suitability == "strong" and not row.worthwhile)
+            or bool(families) != row.worthwhile
+            or (row.worthwhile and (
+                not sentence_paragraphs or not row.potential_concepts
+                or (row.competency in {"R01", "R09"} and len(paragraphs) < 2)
+            ))
+        ):
+            raise DraftFailure(Defect(
+                SUITABILITY, "schema_validation", row.competency, path=("competencies",),
+                expected="Use consistent suitability, discoverability, compatible families "
+                         "and valid frozen paragraph and sentence IDs.",
+                observed=row.model_dump(),
+            ))
+    return response
+
+
+def viable_pairs(analysis):
+    return {
+        row.competency: frozenset(row.viable_families)
+        for row in analysis.competencies if row.worthwhile
+    }
+
+
+def suitability_limits(contract, viable):
+    """Report only blueprint constraints the judged passage cannot possibly meet."""
+    groups = [
+        group for group in contract["required_competency_groups"]
+        if not any(competency in viable for competency in group)
+    ]
+    families = {family for options in viable.values() for family in options}
+    extracts = sum(contract["family_caps"][family] for family in families & EXTRACTIVE)
+    selected = sum(contract["family_caps"][family] for family in families - EXTRACTIVE)
+    units = contract["scoring_units"]
+    selected_range = contract["selected_units"]
+    extractive_range = contract["extractive_units"]
+    minimum_extracts = max(extractive_range["min"], units - selected_range["max"],
+                           units - selected)
+    maximum_extracts = min(extractive_range["max"], units - selected_range["min"], extracts)
+    return {
+        "unsupported_competency_groups": groups,
+        "family_shortfall": max(0, contract["minimum_families"] - len(families)),
+        "insufficient_family_capacity": minimum_extracts > maximum_extracts,
+    }
 
 
 class Mention(Excerpt):
@@ -313,7 +400,9 @@ class OpportunityVerdict(Contract):
 class OpportunityConflict(Contract):
     left: Ref
     right: Ref
-    reason: Literal["duplicate_concept", "duplicate_reasoning", "answer_leakage"]
+    reason: Literal[
+        "duplicate_concept", "duplicate_reasoning", "overlapping_evidence", "answer_leakage",
+    ]
     explanation: ShortText
 
 
@@ -430,18 +519,22 @@ def _evidence_issue(item, index, ids, *, allows_absence):
 
 def qualified_proposals(
     response, index, spec, *, limit=INITIAL_OPPORTUNITIES, existing=(), previous_approved=(),
+    viable=None, retained=(),
 ):
     _require_version(response.passage_version, index, PLANNING)
-    ids = {item.id for item in response.opportunities}
-    if (len(response.opportunities) > limit or len(ids) != len(response.opportunities)
-            or ids.intersection(item.id for item in existing)):
+    candidates = [*retained, *response.opportunities]
+    ids = {item.id for item in candidates}
+    retained_tasks = {item.task_id for item in retained if item.task_id}
+    if (len(response.opportunities) > limit or len(ids) != len(candidates)
+            or ids.intersection(item.id for item in existing)
+            or any(item.task_id in retained_tasks for item in response.opportunities)):
         raise DraftFailure(Defect(
             PLANNING, "schema_validation", path=("opportunities",),
-            expected=f"Return at most {limit} opportunities with unused IDs.",
+            expected=f"Return at most {limit} opportunities with unused IDs and fresh task IDs.",
         ))
     found, rejected = {}, {}
     concepts = {normal(item.proposal.concept) for item in previous_approved}
-    for item in response.opportunities:
+    for item in candidates:
         paragraphs = set(item.paragraph_refs)
         cited = _support(index, item.evidence_sentence_ids)
         issue = _evidence_issue(
@@ -451,6 +544,8 @@ def qualified_proposals(
                 or item.competency not in spec.allowed_competencies
                 or item.competency not in COMPATIBLE[item.family]):
             issue = "incompatible_task", CORRECTIONS["incompatible_task"]
+        elif viable is not None and item.family not in viable.get(item.competency, ()):
+            issue = "unsuitable_opportunity", "Use a viable competency and family pairing."
         elif (item.family in GROUPED) != bool(item.task_id):
             issue = "invalid_task_package", CORRECTIONS["invalid_task_package"]
         elif (len(paragraphs) != len(item.paragraph_refs)
@@ -468,9 +563,32 @@ def qualified_proposals(
         else:
             found[item.id] = item
             concepts.add(normal(item.concept))
-    _prune_tasks(index, response.opportunities, found, rejected,
+    _prune_tasks(index, candidates, found, rejected,
                  reserved={item.task_id for item in existing if item.task_id})
     return found, rejected
+
+
+def retain_proposals(approved, index, revised):
+    """Keep proposals with unchanged anchors. Review them again against the revised whole."""
+    same = set(index.sentences) & set(revised.sentences)
+    tasks = {}
+    for item in approved:
+        proposal = item.proposal
+        key = ("task", proposal.task_id) if proposal.task_id else ("item", proposal.id)
+        tasks.setdefault(key, []).append(item)
+    retained = []
+    for members in tasks.values():
+        # Leave space for new opportunities, including a complete two-member task.
+        if len(retained) + len(members) > INITIAL_OPPORTUNITIES - 2:
+            continue
+        if all(
+            item.verdict.evidence_sentence_ids
+            and set(item.verdict.evidence_sentence_ids) <= same
+            and set(item.proposal.evidence_sentence_ids) <= same
+            for item in members
+        ):
+            retained.extend(item.proposal for item in members)
+    return tuple(retained)
 
 
 def _prune_tasks(index, proposals, found, rejected, *, reserved=()):
@@ -569,7 +687,8 @@ def approve_opportunities(response, index, proposals, *, previous=(), spec):
                     "Choose a reference with one independently resolved antecedent occurrence.",
                     verdict=verdict,
                 ))
-    _prune_tasks(index, proposals.values(), combined, rejected)
+    _prune_tasks(index, [*(item.proposal for item in previous), *proposals.values()],
+                 combined, rejected)
     return tuple(combined.values()), rejected
 
 
@@ -631,11 +750,15 @@ def passage_requirements(bp, operations):
             for f, n in spec.family_max_units_per_passage.items()
         },
         "minimum_families": bp.min_distinct_families,
+        "grouped_families": [
+            f for f in spec.family_max_units_per_passage if f in GROUPED
+        ],
         "extractive_units": {
             "min": max(bp.extractive_units.min, spec.extractive_units_per_passage.min),
             "max": min(bp.extractive_units.max, spec.extractive_units_per_passage.max),
         },
         "extractive_word_limits": spec.extractive_max_words,
+        "evidence_minimum": bp.evidence_minimum.model_dump(),
     }
 
 
@@ -782,19 +905,41 @@ class Preparation:
 
 
 def instruction(stage):
+    if stage == SUITABILITY:
+        return (
+            "Read the entire frozen passage before evaluating the assessment contract. Return "
+            "exactly one entry for each competency listed, including alternatives in required "
+            "groups and optional competencies. Classify each as strong when clear defensible "
+            "opportunities exist, moderate when careful construction is needed, or unsuitable "
+            "when the content or evidence is insufficient. Supply the relevant sentence IDs and "
+            "their paragraph refs, up to four potential concepts and a brief justification. "
+            "Use empty lists where evidence or concepts are absent. Mark worthwhile only if "
+            "further discovery is justified. List only compatible families genuinely workable "
+            "for that competency, considering that grouped_families need a complete package "
+            "of 2–4 distinct units. Omit families whose format the passage cannot sustain. "
+            "For unsuitable "
+            "competencies use false and no viable families. For R01 or R09 cite at least two "
+            "paragraphs when worthwhile. Do not write questions, keys or distractors. "
+            "Echo passage_version."
+        )
     if stage == PLANNING:
         return (
-            "Scan every paragraph of the complete frozen passage for distinct concepts. Follow "
-            "candidate_limit as a hard cap and candidate_target as guidance. Return fewer when "
-            "quality warrants it. Give one compatible family per candidate. Multiple candidates "
-            "can share a family. Skip unsuitable families. Aim for diversity across competency "
+            "Scan the complete frozen passage systematically by worthwhile competency, using "
+            "competency_suitability as guidance. Use only its viable competency and family "
+            "pairings. Treat candidate_limit as a hard cap with no minimum. Return only defensible "
+            "opportunities. Give one compatible family per candidate. Multiple candidates "
+            "may share a competency or family if they test distinct concepts. Avoid reusing "
+            "decisive evidence for the same reading operation. Aim for coverage across competency "
             "groups and difficulty quotas. For A1 cite opening evidence. R01 and R09 need evidence "
             "across paragraphs. With R01, R07, R09 and judgment use all paragraph refs for scope. "
             "For absence in a judgment use an empty evidence list and the full passage scope. "
             "For grouped families give 2–4 distinct concepts with one family and shared task_id; "
             "otherwise use null. Give a brief concept, reasoning operation and evidence IDs. "
             "Do not draft stems, answers, option banks, distractors or explanations for options. "
-            "Use fresh IDs and task IDs for additional opportunities. Echo passage_version."
+            "When allocation_feedback is present, work on its target competencies and "
+            "allocation gaps. Account for prior approved and rejected opportunities. When "
+            "retained_proposals are supplied, discover fresh opportunities to complement them. "
+            "Use fresh IDs and task IDs. Echo passage_version."
         )
     return (
         "Independently evaluate each opportunity against the complete passage and assessment "
@@ -810,7 +955,8 @@ def instruction(stage):
         "and antecedent together; return the exact antecedent as answer and give both spans as "
         "sentence IDs with zero-based end-exclusive offsets. If a target is ambiguous, keep its "
         "location and use null antecedent. Use null reference for other families. "
-        "Report conflicts between overlapping concepts, duplicate reasoning and answer leakage, "
+        "Report conflicts between overlapping concepts, substantially overlapping decisive "
+        "evidence used for the same reading operation, duplicate reasoning and answer leakage, "
         "including conflicts with earlier approved candidates supplied for comparison. Supply "
         "verdicts only for the current batch. Report a passage_issue only for a material "
         "coherence problem, and give targeted paragraph repair hints only when the passage "

@@ -156,7 +156,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
     else:
         assert recorded["bank_approval_completed"], recorded
         assert seen == [
-            "passage", "length_repair", "question_feasibility", "opportunity_review",
+            "passage", "length_repair", *preflight.STAGES,
             "questions", "refine", "review",
         ]
     if mode == "recover":

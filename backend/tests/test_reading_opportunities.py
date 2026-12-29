@@ -238,6 +238,10 @@ class OpportunityContent(Content):
                         row["evidence_sentence_ids"] = [stale_id]
         if stage == preflight.REVIEW:
             assert not {"frozen_passages", "private_answers", "question_blueprints"} & data.keys()
+            if count == 1 and self.mode == "supplement":
+                next(row for row in value["verdicts"] if row["id"] == "o-11").update(
+                    quality="rejected", rejection_code="duplicate_concept",
+                )
             if count == 1 and self.mode in {
                 "repair",
                 "stale",
@@ -302,7 +306,7 @@ def run(level, mode, monkeypatch, *, limit=10):
 @pytest.mark.parametrize("level", ("B2", "C1"))
 @pytest.mark.parametrize("mode", ("clean", "repair"))
 def test_generation_batches_complete_passage_and_freezes_the_plan(monkeypatch, level, mode):
-    result, store, content = run(level, mode, monkeypatch)
+    result, store, content = run(level, mode, monkeypatch, limit=12 if mode == "repair" else 10)
     assert result.module_id, result.reasons
     extra = [preflight.PLANNING, "length_repair", *preflight.STAGES] if mode == "repair" else []
     assert content.calls == ["passage", *preflight.STAGES, *extra, "questions", "review"]
@@ -332,19 +336,27 @@ def test_generation_batches_complete_passage_and_freezes_the_plan(monkeypatch, l
         assert discovery[0]["passage_version"] != index.version
         for row in discovery[0]["sentence_index"]:
             assert (row["id"] in index.sentences) is (row["paragraph"] != "d")
+        retained = {row["id"] for row in discovery[-1]["retained_proposals"]}
+        assert {"o-01", "o-02"} <= retained
+        assert retained <= {row["id"] for row in packets[preflight.REVIEW]["opportunities"]}
 
 
 def test_supplement_fills_missing_quota_without_rewriting_passage(monkeypatch):
     result, store, content = run("C1", "supplement", monkeypatch)
     assert result.module_id, result.reasons
     assert content.calls == [
-        "passage", *preflight.STAGES, *preflight.STAGES, "questions", "review",
+        "passage", *preflight.STAGES, *preflight.OPPORTUNITY_STAGES, "questions", "review",
     ]
     first, second = [packet for stage, packet in content.packets if stage == preflight.PLANNING]
     assert first["passage_version"] == second["passage_version"]
     assert first["sentence_index"] == second["sentence_index"]
     assert second["candidate_limit"] == preflight.SUPPLEMENT_OPPORTUNITIES
-    assert second["allocation_feedback"]["approved"]
+    feedback = second["allocation_feedback"]
+    assert feedback["target_competencies"] == ["R09"]
+    assert feedback["uncovered_competencies"] == [["R09"]]
+    assert feedback["difficulty_shortfall"] == {"C2": 1}
+    assert feedback["approved"]
+    assert [row["id"] for row in feedback["rejected"]] == ["o-11"]
     selected = store.rows[result.module_id]["provenance"]["opportunity_plan"]["selected"]
     assert "extra-synthesis" in {row[1] for row in selected}
 
@@ -400,11 +412,11 @@ def test_discovery_wire_distinguishes_truncated_and_malformed_json(finish, outpu
     ("mode", "limit", "reason"),
     [
         # Allow the repair but leave too few calls to regenerate a whole passage.
-        ("short", 9, "passage_length"),
-        ("duplicate", 9, "repeated_paragraph"),
+        ("short", 10, "passage_length"),
+        ("duplicate", 10, "repeated_paragraph"),
         ("stale", 10, "passage_version_mismatch"),
         ("stale_ids", 10, "no_feasible_allocation"),
-        ("budget", 5, "no_feasible_allocation"),
+        ("budget", 6, "no_feasible_allocation"),
     ],
 )
 def test_unrecoverable_passage_is_bounded(monkeypatch, mode, limit, reason):
@@ -438,12 +450,13 @@ def test_replacement_reuses_pool_and_preserves_other_items(monkeypatch, mode):
         assert after["public"]["scoring_units"][0]["family"] == "SENTENCE_COMPLETION"
 
 
-def test_review_conflicts_and_missing_verdicts_block_selection():
+@pytest.mark.parametrize("reason", ("answer_leakage", "overlapping_evidence"))
+def test_review_conflicts_and_missing_verdicts_block_selection(reason):
     ctx, metadata, fixture, index, raw = fixture_packet()
     candidates, _, _, verdicts = qualified(fixture, index, raw)
     verdicts["conflicts"].append(dict(
-        left="o-01", right="o-02", reason="answer_leakage",
-        explanation="The second probe gives away the first key.",
+        left="o-01", right="o-02", reason=reason,
+        explanation="The second probe tests the same decisive evidence as the first.",
     ))
     pool, _ = approve(ctx, index, candidates, verdicts)
     selected = select_opportunities(ctx.blueprint, metadata, pool)
@@ -473,7 +486,7 @@ def test_restored_review_binds_the_pool_to_the_frozen_passage(monkeypatch):
 
 
 @pytest.mark.parametrize("stage", preflight.STAGES)
-def test_batched_opportunity_wire_schema_and_independent_model_route(stage):
+def test_preflight_wire_schema_and_independent_model_route(stage):
     import json
 
     from pydantic import SecretStr
@@ -481,6 +494,10 @@ def test_batched_opportunity_wire_schema_and_independent_model_route(stage):
 
     ctx, _, fixture, index, raw = fixture_packet()
     _, _, blind, reviewed = qualified(fixture, index, raw)
+    contract = preflight.passage_requirements(ctx.blueprint, {})
+    suitability = fixture.complete("generate", {
+        **index.packet(), "segment": preflight.SUITABILITY, "assessment_contract": contract,
+    })
 
     async def exchange(config, body, metadata, max_bytes, deadline):
         packet = json.loads(body["messages"][-1]["content"])
@@ -494,11 +511,17 @@ def test_batched_opportunity_wire_schema_and_independent_model_route(stage):
             }
             assert all(not {"answer", "distractors", "probe"} & row.keys()
                        for row in packet["opportunities"])
-        else:
+        elif stage == preflight.PLANNING:
             assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "opportunities"}
+        else:
+            assert config.model == "gpt-4.1-mini"
+            assert set(schema["properties"]) == {"passage_version", "competencies"}
+            assert packet["assessment_contract"] == contract
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
-        return 200, _reply(json.dumps(reviewed if stage == preflight.REVIEW else raw))
+        value = {preflight.SUITABILITY: suitability, preflight.PLANNING: raw,
+                 preflight.REVIEW: reviewed}[stage]
+        return 200, _reply(json.dumps(value))
 
     provider = _content(exchange=exchange)
     provider.settings = provider.settings.model_copy(update={
@@ -510,15 +533,15 @@ def test_batched_opportunity_wire_schema_and_independent_model_route(stage):
         "reading_review_model": "gpt-4.1",
         "reading_review_output_mode": "strict_json_schema",
     })
-    schema = (
-        preflight.OpportunityReviewResponse if stage == preflight.REVIEW
-        else preflight.FeasibilityResponse
-    )
-    packet = {**bank._config(ctx), **index.packet(), "segment": stage}
+    schema = {
+        preflight.SUITABILITY: preflight.SuitabilityResponse,
+        preflight.PLANNING: preflight.FeasibilityResponse,
+        preflight.REVIEW: preflight.OpportunityReviewResponse,
+    }[stage]
+    packet = {**bank._config(ctx), **index.packet(), "segment": stage,
+              "assessment_contract": contract}
     if stage == preflight.REVIEW:
         packet["opportunities"] = blind
-    else:
-        packet["assessment_contract"] = preflight.passage_requirements(ctx.blueprint, {})
     decoded, _, _ = provider.complete(schema, "generate", packet, preflight.instruction(stage))
     assert schema.model_validate(decoded).passage_version == index.version
 
