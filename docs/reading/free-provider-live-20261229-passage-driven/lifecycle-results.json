@@ -1,0 +1,711 @@
+{
+  "campaign_id": "free-provider-live-20261229-passage-driven",
+  "tested_commit": "3267d1ddba5f2d20d17f3aa052f9d01de1dbe234",
+  "note": "All lifecycles ran the unmodified production diagnostic pipeline on a disposable PostgreSQL bank. No candidate was approved. Provider/model values come from ledger phase metadata because wrapper summaries did not populate those two context fields.",
+  "total_lifecycles": 11,
+  "approved_count": 0,
+  "blocked_dispatches": [
+    {
+      "wrapper": "kilo-initial",
+      "timestamp_utc": "2026-12-29T06:48:19.157777+00:00",
+      "timestamp_local": "2026-12-29T10:18:19.157788+03:30",
+      "label": "b2-passage-driven-supervl-20261229",
+      "blueprint": "B2",
+      "reason": "retry_limit",
+      "segment": "question_feasibility",
+      "operation": "generate",
+      "prior_retry_count": 2,
+      "max_retries": 2
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "timestamp_utc": "2026-12-29T07:25:23.095694+00:00",
+      "timestamp_local": "2026-12-29T10:55:23.095706+03:30",
+      "label": "b2-passage-driven-particle-nt-20261229",
+      "blueprint": "B2",
+      "reason": "retry_limit",
+      "segment": "length_repair",
+      "operation": "generate",
+      "prior_retry_count": 2,
+      "max_retries": 2
+    }
+  ],
+  "lifecycles": [
+    {
+      "wrapper": "kilo-initial",
+      "label": "b2-passage-driven-20261229",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 3,
+      "retry_requests": 1,
+      "completed_at_utc": "2026-12-29T06:30:12.750014+00:00",
+      "completed_at_local": "2026-12-29T10:00:12.750025+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "passage_length_check": "passed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage",
+        "question_feasibility",
+        "question_feasibility"
+      ],
+      "retry_indices": [
+        0,
+        0,
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 147870,
+      "attempt_log_ids": [
+        "58ca4c87-9224-4d82-a761-899bcd70adb2"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-20261229/summary.json"
+    },
+    {
+      "wrapper": "kilo-initial",
+      "label": "b2-passage-driven-r2-20261229",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T06:45:33.132498+00:00",
+      "completed_at_local": "2026-12-29T10:15:33.132513+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 4024,
+      "attempt_log_ids": [
+        "91f7ee06-bec5-4181-9e47-114c30e4f32c"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-r2-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-r2-20261229/summary.json"
+    },
+    {
+      "wrapper": "kilo-initial",
+      "label": "b2-passage-driven-supervl-20261229",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 3,
+      "retry_requests": 1,
+      "completed_at_utc": "2026-12-29T06:48:20.011958+00:00",
+      "completed_at_local": "2026-12-29T10:18:20.011973+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "passed"
+      },
+      "reasons": [
+        "campaign_retry_limit"
+      ],
+      "defects": [
+        {
+          "code": "campaign_retry_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "campaign_retry_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage",
+        "length_repair",
+        "question_feasibility"
+      ],
+      "retry_indices": [
+        1,
+        2,
+        2
+      ],
+      "halted_reason": "campaign_retry_limit",
+      "elapsed_ms": 117652,
+      "attempt_log_ids": [
+        "bbaf932b-8524-4bae-b4f4-ec96ef14a491"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-supervl-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-supervl-20261229/summary.json"
+    },
+    {
+      "wrapper": "kilo-initial",
+      "label": "b2-passage-driven-beam-20261229",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "reflection/beam-contributor",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T06:50:06.186561+00:00",
+      "completed_at_local": "2026-12-29T10:20:06.186576+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "draft_schema",
+      "stages": {
+        "draft_schema": "failed"
+      },
+      "reasons": [
+        "unsupported_parameters"
+      ],
+      "defects": [
+        {
+          "code": "unsupported_parameters",
+          "path": [
+            "module"
+          ],
+          "stage": "draft_schema",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "unsupported_parameters",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        2
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 21380,
+      "attempt_log_ids": [
+        "89cfde5f-0b40-42a8-b231-e73fdd957f45"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-beam-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven/lifecycles/b2-passage-driven-beam-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-opencode-20261229",
+      "blueprint": "C1",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free",
+      "output_mode": "prompt_json",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:06:19.675970+00:00",
+      "completed_at_local": "2026-12-29T10:36:19.675987+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        0
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 15249,
+      "attempt_log_ids": [
+        "951e8cf7-9edc-4a05-8fb4-ba5d87641a00"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-opencode-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-opencode-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-opencode-20261229",
+      "blueprint": "C1",
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free",
+      "output_mode": "prompt_json",
+      "posts_used": 1,
+      "retry_requests": 1,
+      "completed_at_utc": "2026-12-29T07:09:20.002240+00:00",
+      "completed_at_local": "2026-12-29T10:39:20.002259+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage",
+        "passage"
+      ],
+      "retry_indices": [
+        0,
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 7072,
+      "attempt_log_ids": [
+        "58c9a180-fa60-45cc-9824-f8c8d19803f2"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-opencode-20261229-run2/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-opencode-20261229-run2/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-intellect4-20261229",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:16:52.252230+00:00",
+      "completed_at_local": "2026-12-29T10:46:52.252245+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "configuration"
+      ],
+      "defects": [
+        {
+          "code": "configuration",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "configuration",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 10267,
+      "attempt_log_ids": [
+        "2bd66c7a-f23b-4cb0-ab90-fb89f21f6e8c"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-intellect4-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-intellect4-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-flint-20261229",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "recursive/flint-v1.1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:20:29.473563+00:00",
+      "completed_at_local": "2026-12-29T10:50:29.473580+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "reasoning_only_truncated"
+      ],
+      "defects": [
+        {
+          "code": "reasoning_only_truncated",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "reasoning_only_truncated",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 70719,
+      "attempt_log_ids": [
+        "763cd385-6bcf-415f-94b0-e0cc200d8362"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-flint-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-flint-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "b2-passage-driven-particle-nt-20261229",
+      "blueprint": "B2",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:25:23.848878+00:00",
+      "completed_at_local": "2026-12-29T10:55:23.848893+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "campaign_retry_limit"
+      ],
+      "defects": [
+        {
+          "code": "campaign_retry_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "campaign_retry_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        2
+      ],
+      "halted_reason": "campaign_retry_limit",
+      "elapsed_ms": 17406,
+      "attempt_log_ids": [
+        "778cf66c-7264-4fea-8e8d-406c4886c4d5"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/b2-passage-driven-particle-nt-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/b2-passage-driven-particle-nt-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-particle-nt-20261229",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "particle-ai/particle-1:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:26:27.925677+00:00",
+      "completed_at_local": "2026-12-29T10:56:27.925695+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 7855,
+      "attempt_log_ids": [
+        "a7336609-70b1-49ec-ac78-566c9db6128f"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-particle-nt-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-particle-nt-20261229/summary.json"
+    },
+    {
+      "wrapper": "opencode-wrapper",
+      "label": "c1-passage-driven-intellect4-think-20261229",
+      "blueprint": "C1",
+      "provider": "kilo",
+      "model": "prime-intellect/intellect-4:free",
+      "output_mode": "strict_json_schema",
+      "posts_used": 1,
+      "retry_requests": 0,
+      "completed_at_utc": "2026-12-29T07:27:52.730800+00:00",
+      "completed_at_local": "2026-12-29T10:57:52.730816+03:30",
+      "outcome": "provider_failure",
+      "approved": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "first_failing_stage": "provider_transport",
+      "stages": {
+        "provider_transport": "failed"
+      },
+      "reasons": [
+        "rate_limit"
+      ],
+      "defects": [
+        {
+          "code": "rate_limit",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "rate_limit",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "segments": [
+        "passage"
+      ],
+      "retry_indices": [
+        1
+      ],
+      "halted_reason": null,
+      "elapsed_ms": 8761,
+      "attempt_log_ids": [
+        "57f5ada2-d257-4e53-9b33-260cda2cd4e1"
+      ],
+      "trace_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-intellect4-think-20261229/trace.json",
+      "summary_path_private": "/mnt/f/Software Engineering/Project/Language-Learning-App/artifacts/reading-live-v260/live-20261229-passage-driven-opencode/lifecycles/c1-passage-driven-intellect4-think-20261229/summary.json"
+    }
+  ]
+}

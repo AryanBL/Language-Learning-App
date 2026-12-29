@@ -1,0 +1,481 @@
+{
+  "campaign_id": "free-provider-live-20261229-passage-driven",
+  "tested_commit": "3267d1ddba5f2d20d17f3aa052f9d01de1dbe234",
+  "attempt_roots_private": [
+    "artifacts/reading-live-v260/live-20261229-passage-driven/attempts",
+    "artifacts/reading-live-v260/live-20261229-passage-driven-opencode/attempts"
+  ],
+  "schema": "existing production AttemptLog schema version 1",
+  "live_attempt_count": 11,
+  "timezone": "Asia/Tehran (+0330) local timestamps plus UTC",
+  "diagnostics_command": "backend/.venv/bin/python scripts/diagnostics.py --attempt-root <root> --attempts",
+  "diagnostics_output": [
+    "2026-12-29T06:27:45.524570Z 58ca4c87-9224-4d82-a761-899bcd70adb2 rejected operations=3",
+    "2026-12-29T06:45:29.955326Z 91f7ee06-bec5-4181-9e47-114c30e4f32c rejected operations=1",
+    "2026-12-29T06:46:23.048918Z bbaf932b-8524-4bae-b4f4-ec96ef14a491 rejected operations=4",
+    "2026-12-29T06:49:45.531528Z 89cfde5f-0b40-42a8-b231-e73fdd957f45 rejected operations=1",
+    "2026-12-29T07:06:05.104101Z 951e8cf7-9edc-4a05-8fb4-ba5d87641a00 rejected operations=1",
+    "2026-12-29T07:09:13.665106Z 58c9a180-fa60-45cc-9824-f8c8d19803f2 rejected operations=1",
+    "2026-12-29T07:16:42.727548Z 2bd66c7a-f23b-4cb0-ab90-fb89f21f6e8c rejected operations=1",
+    "2026-12-29T07:19:19.491196Z 763cd385-6bcf-415f-94b0-e0cc200d8362 rejected operations=1",
+    "2026-12-29T07:25:07.088947Z 778cf66c-7264-4fea-8e8d-406c4886c4d5 rejected operations=2",
+    "2026-12-29T07:26:20.818233Z a7336609-70b1-49ec-ac78-566c9db6128f rejected operations=1",
+    "2026-12-29T07:27:44.723168Z 57f5ada2-d257-4e53-9b33-260cda2cd4e1 rejected operations=1"
+  ],
+  "runs": [
+    {
+      "attempt_id": "58ca4c87-9224-4d82-a761-899bcd70adb2",
+      "lifecycle_label": "b2-passage-driven-20261229",
+      "wrapper_root": "live-20261229-passage-driven",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_local": "2026-12-29T09:57:45.524570+03:30",
+      "created_utc": "2026-12-29T06:27:45.524570Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 3,
+      "stage_statuses": {
+        "passage": "returned",
+        "question_feasibility": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 24,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 3,
+        "wire-body": 3,
+        "wire-response": 1,
+        "http-result": 3,
+        "decoded-response": 1,
+        "validated-response": 1,
+        "operation-finished": 3,
+        "passage-validation": 1,
+        "validation-rejected": 2,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-58ca4c87-9224-4d82-a761-899bcd70adb2"
+    },
+    {
+      "attempt_id": "91f7ee06-bec5-4181-9e47-114c30e4f32c",
+      "lifecycle_label": "b2-passage-driven-r2-20261229",
+      "wrapper_root": "live-20261229-passage-driven",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_local": "2026-12-29T10:15:29.955326+03:30",
+      "created_utc": "2026-12-29T06:45:29.955326Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-91f7ee06-bec5-4181-9e47-114c30e4f32c"
+    },
+    {
+      "attempt_id": "bbaf932b-8524-4bae-b4f4-ec96ef14a491",
+      "lifecycle_label": "b2-passage-driven-supervl-20261229",
+      "wrapper_root": "live-20261229-passage-driven",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_local": "2026-12-29T10:16:23.048918+03:30",
+      "created_utc": "2026-12-29T06:46:23.048918Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "campaign_retry_limit",
+      "operation_count": 4,
+      "stage_statuses": {
+        "passage": "returned",
+        "passage_length_check": "passage_length",
+        "length_repair": "returned",
+        "question_feasibility": "campaign_retry_limit",
+        "provider_transport": "campaign_retry_limit"
+      },
+      "event_count": 31,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 4,
+        "wire-body": 3,
+        "wire-response": 2,
+        "http-result": 3,
+        "decoded-response": 2,
+        "validated-response": 2,
+        "operation-finished": 4,
+        "passage-validation": 2,
+        "validation-rejected": 3,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-bbaf932b-8524-4bae-b4f4-ec96ef14a491"
+    },
+    {
+      "attempt_id": "89cfde5f-0b40-42a8-b231-e73fdd957f45",
+      "lifecycle_label": "b2-passage-driven-beam-20261229",
+      "wrapper_root": "live-20261229-passage-driven",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_local": "2026-12-29T10:19:45.531528+03:30",
+      "created_utc": "2026-12-29T06:49:45.531528Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "unsupported_parameters",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "unsupported_parameters",
+        "draft_schema": "unsupported_parameters"
+      },
+      "event_count": 12,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "wire-response": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-89cfde5f-0b40-42a8-b231-e73fdd957f45"
+    },
+    {
+      "attempt_id": "951e8cf7-9edc-4a05-8fb4-ba5d87641a00",
+      "lifecycle_label": "c1-passage-driven-opencode-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:36:05.104101+03:30",
+      "created_utc": "2026-12-29T07:06:05.104101Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-951e8cf7-9edc-4a05-8fb4-ba5d87641a00"
+    },
+    {
+      "attempt_id": "58c9a180-fa60-45cc-9824-f8c8d19803f2",
+      "lifecycle_label": "c1-passage-driven-opencode-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:39:13.665106+03:30",
+      "created_utc": "2026-12-29T07:09:13.665106Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-58c9a180-fa60-45cc-9824-f8c8d19803f2"
+    },
+    {
+      "attempt_id": "2bd66c7a-f23b-4cb0-ab90-fb89f21f6e8c",
+      "lifecycle_label": "c1-passage-driven-intellect4-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:46:42.727548+03:30",
+      "created_utc": "2026-12-29T07:16:42.727548Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "configuration",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "configuration",
+        "provider_transport": "configuration"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-2bd66c7a-f23b-4cb0-ab90-fb89f21f6e8c"
+    },
+    {
+      "attempt_id": "763cd385-6bcf-415f-94b0-e0cc200d8362",
+      "lifecycle_label": "c1-passage-driven-flint-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:49:19.491196+03:30",
+      "created_utc": "2026-12-29T07:19:19.491196Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "reasoning_only_truncated",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "reasoning_only_truncated",
+        "provider_transport": "reasoning_only_truncated"
+      },
+      "event_count": 12,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "wire-response": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-763cd385-6bcf-415f-94b0-e0cc200d8362"
+    },
+    {
+      "attempt_id": "778cf66c-7264-4fea-8e8d-406c4886c4d5",
+      "lifecycle_label": "b2-passage-driven-particle-nt-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "B2",
+      "language": "en",
+      "created_local": "2026-12-29T10:55:07.088947+03:30",
+      "created_utc": "2026-12-29T07:25:07.088947Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "campaign_retry_limit",
+      "operation_count": 2,
+      "stage_statuses": {
+        "passage": "returned",
+        "passage_length_check": "passage_length",
+        "length_repair": "campaign_retry_limit",
+        "provider_transport": "campaign_retry_limit"
+      },
+      "event_count": 18,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 2,
+        "wire-body": 1,
+        "wire-response": 1,
+        "http-result": 1,
+        "decoded-response": 1,
+        "validated-response": 1,
+        "operation-finished": 2,
+        "passage-validation": 1,
+        "validation-rejected": 2,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-778cf66c-7264-4fea-8e8d-406c4886c4d5"
+    },
+    {
+      "attempt_id": "a7336609-70b1-49ec-ac78-566c9db6128f",
+      "lifecycle_label": "c1-passage-driven-particle-nt-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:56:20.818233+03:30",
+      "created_utc": "2026-12-29T07:26:20.818233Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-a7336609-70b1-49ec-ac78-566c9db6128f"
+    },
+    {
+      "attempt_id": "57f5ada2-d257-4e53-9b33-260cda2cd4e1",
+      "lifecycle_label": "c1-passage-driven-intellect4-think-20261229",
+      "wrapper_root": "live-20261229-passage-driven-opencode",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "cefr_level": "C1",
+      "language": "en",
+      "created_local": "2026-12-29T10:57:44.723168+03:30",
+      "created_utc": "2026-12-29T07:27:44.723168Z",
+      "timezone": "Asia/Tehran",
+      "utc_offset": "+0330",
+      "final_status": "rejected",
+      "final_reason": "rate_limit",
+      "operation_count": 1,
+      "stage_statuses": {
+        "passage": "rate_limit",
+        "provider_transport": "rate_limit"
+      },
+      "event_count": 11,
+      "event_type_counts": {
+        "created": 1,
+        "stage-routes": 1,
+        "assessment-contract": 1,
+        "passage-blueprint": 1,
+        "operation-started": 1,
+        "wire-body": 1,
+        "http-result": 1,
+        "operation-finished": 1,
+        "validation-rejected": 1,
+        "candidate-rejected": 1,
+        "status-changed": 1
+      },
+      "human_readable": {
+        "readme_present": true,
+        "timeline_present": true
+      },
+      "relative_location_in_private_attempt_root": "2026/12/29/attempt-57f5ada2-d257-4e53-9b33-260cda2cd4e1"
+    }
+  ],
+  "notes": [
+    "All 11 live lifecycle attempts ended rejected; none reached question generation, independent review, refinement, or backend approval.",
+    "Every attempt journal includes event JSON files, attempt.json, README.md, and timeline.md with local Asia/Tehran (+0330) timestamps and UTC timestamps.",
+    "Raw journals, wire captures, and traces remain in gitignored private artifacts; only sanitized summaries are copied here."
+  ]
+}
