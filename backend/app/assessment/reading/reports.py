@@ -46,6 +46,13 @@ def validated_feedback(value, citations):
 
 
 def generate(result, breakdown, *, trace_id=None):
+    if result["weighted"]["valid"] == 0:
+        return Feedback(
+            summary="There was insufficient assessment evidence. A1 is the fallback.",
+            strengths=[],
+            next_steps=["Complete a reading diagnostic to get feedback on your reading skills."],
+            resources=[],
+        )
     if result["fixture"]:
         return Feedback(
             summary="Practice assessment completed.",
@@ -74,7 +81,7 @@ def generate(result, breakdown, *, trace_id=None):
         )
         instructions += (
             "Explain the weighted score and use the per-question CEFR difficulty counts. "
-            "An A1 floor with zero valid answers provides no evidence of strengths. "
+            "Use competencies_assessed for interpretations. Acknowledge unassessed competencies. "
         )
         if config.web_search:
             instructions += (

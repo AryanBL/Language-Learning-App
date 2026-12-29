@@ -1,8 +1,10 @@
 from collections import Counter
+from pathlib import Path
 from time import sleep
 from uuid import uuid4
 
 import pytest
+from psycopg.types.json import Jsonb
 from reading_test_support import answers, make_profile, start
 
 from app.assessment.contracts import BANDS
@@ -23,23 +25,23 @@ def placement(correct):
     return policy_v6.placement(counts)
 
 
-@pytest.mark.parametrize("band", BANDS[1:])
-def test_weighted_cutoffs(band):
+@pytest.mark.parametrize(("band", "cut"), zip(BANDS[1:], (4, 16, 30, 48, 65), strict=True))
+def test_weighted_cutoffs(band, cut):
     index = BANDS.index(band)
     counts = policy_v6.difficulty_counts()
     scores = [counts[b].total if i < index else 2 if i == index else 0
               for i, b in enumerate(BANDS)]
-    assert placement(scores) == (band, policy_v6.CUTS[band], 70)
-    scores[0] -= 1
+    assert placement(scores) == (band, cut, 77)
+    scores[index] -= 1
     assert placement(scores)[0] == BANDS[index - 1]
 
 
 def test_weighted_floor_and_difficulty_evidence():
-    assert placement([0, 0, 0, 0, 0, 0]) == ("A1", 0, 70)
-    assert placement([4, 1, 0, 0, 0, 0]) == ("A1", 6, 70)
-    assert placement([2, 3, 0, 0, 0, 0]) == ("A2", 8, 70)
-    assert placement([4, 3, 3, 1, 1, 1]) == ("B1", 34, 70)
-    assert placement([4, 3, 3, 3, 3, 4]) == ("C2", 70, 70)
+    assert placement([0, 0, 0, 0, 0, 0]) == ("A1", 0, 77)
+    assert placement([0, 1, 0, 0, 0, 0]) == ("A1", 2, 77)
+    assert placement([0, 3, 0, 0, 0, 0]) == ("A2", 6, 77)
+    assert placement([0, 3, 3, 1, 1, 1]) == ("B1", 30, 77)
+    assert placement([0, 5, 4, 4, 3, 4]) == ("C2", 77, 77)
 
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
@@ -196,12 +198,72 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
     assert result["result_version"] == 3
     assert result["assessment_versions"]["skill_version"] == MODERN.skill_version
     evidence = result["weighted"]
-    assert evidence["max_points"] == 70
+    assert evidence["max_points"] == 77
+    assert evidence["difficulty"]["A1"] == {"correct": 0, "total": 0, "weight": 1}
     if mode == "timeout":
+        assert result["status"] == "inconclusive"
+        assert result["reasons"] == ["insufficient_assessment_evidence"]
+        assert all(not module["competencies_assessed"] and
+                   len(module["competencies_unassessed"]) == 9 for module in result["modules"])
         assert (result["level"], evidence["reason"], evidence["valid"], evidence["points"]) == (
             "A1", "timeout", 0, 0,
         )
     else:
         assert (result["level"], evidence["reason"], evidence["correct"], evidence["points"]) == (
-            "C2", "manual", 20, 70,
+            "C2", "manual", 20, 77,
         )
+    if mode == "combined":
+        older = []
+        for module in result["modules"]:
+            row = {key: value for key, value in module.items()
+                   if key not in {"competencies_assessed", "competencies_unassessed"}}
+            older.append(row | {"competency_groups_supported": [["R04"]],
+                                "competency_groups_not_supported": []})
+        with db.transaction():
+            db.execute("ALTER TABLE reading_phases DISABLE TRIGGER reading_phase")
+            db.execute("ALTER TABLE assessment_attempts DISABLE TRIGGER attempt_transition")
+            db.execute(
+                "ALTER TABLE assessment_attempts DISABLE TRIGGER reading_configuration_guard",
+            )
+            db.execute("ALTER TABLE diagnostic_reports DISABLE TRIGGER immutable_diagnostic_report")
+            db.execute(
+                "UPDATE reading_phases SET evidence=jsonb_set(evidence,'{modules}',%s) "
+                "WHERE attempt_id=%s", (Jsonb(older), attempt),
+            )
+            db.execute(
+                "UPDATE assessment_attempts SET "
+                "reading_config=jsonb_set(reading_config,'{snapshot_version}','5'::jsonb), "
+                "reading_result=jsonb_set(reading_result,'{modules}',%s) WHERE id=%s",
+                (Jsonb(older), attempt),
+            )
+            db.execute(
+                "UPDATE diagnostic_reports "
+                "SET report=jsonb_set(report,'{skills,reading,reading,modules}',%s) "
+                "WHERE diagnostic_id=%s", (Jsonb(older), group["id"]),
+            )
+            migration = Path(__file__).parents[1] / "migrations/023_reading_flexible_coverage.sql"
+            db.execute(migration.read_text())
+        updated = client.get(f"/api/diagnostics/{group['id']}").json()
+        assert updated["result"]["skills"]["reading"]["reading"] == result
+        assert client.get(attempt_path).json()["reading"]["result"] == result
+
+
+def test_stale_individual_attempt_can_be_archived_to_start_with_current_blueprints(
+    configured_reading_site,
+):
+    client, db = configured_reading_site
+    profile = make_profile(client)
+    attempt = start(client, profile)
+    with db.transaction():
+        db.execute("ALTER TABLE assessment_attempts DISABLE TRIGGER reading_configuration_guard")
+        db.execute("""
+            UPDATE assessment_attempts SET reading_config=jsonb_set(
+                reading_config,'{snapshot_version}','5'::jsonb
+            ) WHERE id=%s
+        """, (attempt,))
+        db.execute("ALTER TABLE assessment_attempts ENABLE TRIGGER reading_configuration_guard")
+    path = f"/api/attempts/{attempt}"
+    assert client.get(path).status_code == 409
+    archived = client.post(path + "/reading/archive", json={})
+    assert archived.status_code == 200 and archived.json()["reading"]["state"] == "archived"
+    assert start(client, profile) != attempt

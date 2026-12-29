@@ -9,7 +9,6 @@ from pydantic import Field
 from . import authoring as timed
 from .contracts import EXTRACTIVE, Contract, Text
 from .draft_contracts import DraftParagraph, Ref
-from .profiles import is_modern, is_weighted
 from .sentences import annotated_passage
 
 
@@ -20,7 +19,7 @@ class PassageOnly(Contract):
 
 
 class ParagraphRepair(Contract):
-    replacements: list[DraftParagraph] = Field(min_length=1, max_length=9)
+    replacements: list[DraftParagraph] = Field(min_length=1, max_length=11)
 
 
 class GroupsOnly(Contract):
@@ -108,52 +107,8 @@ def packet(details, *, index=None):
     prev = details["previous_draft"]
     passage = prev["passages"][0]
     questions = [q for q in prev["questions"] if q["slot"] in scope]
-    planned = [q for q in slot["questions"] if q["slot"] in scope]
     groups = {g["ref"] for g in slot["groups"] if scope.intersection(g["questions"])}
-
-    def refs(value):
-        if isinstance(value, dict):
-            if "paragraph" in value:
-                yield value["paragraph"]
-            for v in value.values():
-                yield from refs(v)
-        elif isinstance(value, list):
-            for v in value:
-                yield from refs(v)
-
-    needed = set(refs(questions))
-    if is_weighted(details.get("skill_version")) and any(
-        q["slot"] in scope and q.get("difficulty") == "A1" for q in slot["questions"]
-    ):
-        needed.update(("a", "b"))
-    # Judgments require a complete absence/contradiction search. Synthesis must
-    # see every paragraph so its two anchors can come from distinct ones, and
-    # repair of a reviewer disagreement needs the full text to recheck the key.
-    modern = is_modern(details.get("skill_version"))
-    full = (
-        modern
-        or passage["slot"] in scope
-        or any("judgment" in q for q in questions)
-        or any(q.get("competency") == "R09" for q in planned)
-        or any(q.get("family") == "REFERENCE_IDENTIFICATION" for q in planned)
-        or any(
-            defect["code"]
-            in {
-                "reference_context",
-                "reference_target",
-                "synthesis_span",
-                "review_disagreement",
-                "duplicate_prompt",
-                "difficulty_mix",
-            }
-            for defect in details.get("defects", ())
-        )
-    )
-    part = {
-        **passage,
-        "groups": [g for g in passage["groups"] if g["ref"] in groups],
-        "paragraphs": [p for p in passage["paragraphs"] if full or p["ref"] in needed],
-    }
+    part = {**passage, "groups": [g for g in passage["groups"] if g["ref"] in groups]}
     plan = {
         **slot,
         "questions": [q for q in slot["questions"] if q["slot"] in scope],
@@ -165,13 +120,12 @@ def packet(details, *, index=None):
         "previous_content": [],
         "previous_draft": {"passages": [part], "questions": questions},
     }
-    if modern:
-        packet["sentences"] = annotated_passage(
-            {p["ref"]: p["text"] for p in part["paragraphs"]},
-            index=index.sentences if index is not None else None,
-        )
-        if index is not None:
-            packet.update(index.packet())
+    packet["sentences"] = annotated_passage(
+        {p["ref"]: p["text"] for p in part["paragraphs"]},
+        index=index.sentences if index is not None else None,
+    )
+    if index is not None:
+        packet.update(index.packet())
     dependencies = [
         row for row in details.get("question_dependencies", ())
         if row["relationship"] != "shared_evidence" and scope.intersection(row["slots"])

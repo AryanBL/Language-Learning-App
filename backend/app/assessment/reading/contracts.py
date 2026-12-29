@@ -273,7 +273,7 @@ class ReviewFinding(Contract):
 
 class DistractorCheck(Contract):
     ruled_out: StrictBool
-    evidence_sentence_ids: list[Id] = Field(max_length=6)
+    evidence_sentence_ids: list[Id] = Field(max_length=12)
     plausible: StrictBool | None = None
     difficulty_appropriate: StrictBool | None = None
     grammatical: StrictBool | None = None
@@ -376,8 +376,8 @@ class ModuleEvidence(Contract):
     total_correct: int
     competencies_sampled: list[Competency]
     competencies_correct: list[Competency]
-    competency_groups_supported: list[list[Competency]]
-    competency_groups_not_supported: list[list[Competency]]
+    competencies_assessed: list[Competency]
+    competencies_unassessed: list[Competency]
 
 
 class AssessmentVersions(Contract):

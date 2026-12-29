@@ -1,32 +1,43 @@
 """Scoring and weighted placement for Reading v2.6.0."""
 
 from collections import Counter
-from typing import Final
+from typing import Final, get_args
 
 from app.assessment.contracts import BANDS
 
 from . import text
-from .contracts import Answered, ModuleEvidence, WeightedBandCount
+from .contracts import Answered, Competency, ModuleEvidence, WeightedBandCount
 
 SKILL = "2.6.0"
-SNAPSHOT: Final = 5
-VERSION = "reading-routing-6"
-SCORING_VERSION = "reading-objective-6"
+SNAPSHOT: Final = 6
+VERSION = "reading-routing-7"
+SCORING_VERSION = "reading-objective-7"
 TIMING = "reading-timing-4"
 BLUEPRINTS = ("B2", "C1")
 UNITS_PER_PASSAGE = 10
 WEIGHTS = dict(zip(BANDS, range(1, 7), strict=True))
-CUTS = dict(zip(BANDS, (0, 8, 16, 27, 41, 58), strict=True))
 QUOTAS = {
-    "B2": dict(zip(BANDS, (2, 2, 2, 1, 1, 2), strict=True)),
-    "C1": dict(zip(BANDS, (2, 1, 1, 2, 2, 2), strict=True)),
+    "B2": dict(zip(BANDS[1:], (3, 2, 2, 1, 2), strict=True)),
+    "C1": dict(zip(BANDS[1:], (2, 2, 2, 2, 2), strict=True)),
 }
+
+
+def _total(band):
+    return sum(quota.get(band, 0) for quota in QUOTAS.values())
+
+
+# Two correct at the target band plus all available points below it.
+CUTS = {"A1": 0}
+points_below = 0
+for band in BANDS[1:]:
+    CUTS[band] = points_below + 2 * WEIGHTS[band]
+    points_below += _total(band) * WEIGHTS[band]
 
 
 def difficulty_counts():
     return {
         band: WeightedBandCount(
-            weight=weight, correct=0, total=sum(quota[band] for quota in QUOTAS.values())
+            weight=weight, correct=0, total=_total(band)
         )
         for band, weight in WEIGHTS.items()
     }
@@ -73,10 +84,12 @@ def score(public, keys, responses):
     return scores
 
 
-def evidence(public, scores, groups, reason):
+def evidence(public, scores, reason):
     units = public.scoring_units
     correct = {unit.competency for unit in units if scores[unit.id] == "answered_correctly"}
-    missing = [g for g in groups if not correct.intersection(g)]
+    assessed = {unit.competency for unit in units if scores[unit.id] in {
+        "answered_correctly", "answered_incorrectly",
+    }}
     outcomes = Counter(scores.values())
     points = outcomes["answered_correctly"]
     return ModuleEvidence(
@@ -86,6 +99,6 @@ def evidence(public, scores, groups, reason):
         outcomes=dict(outcomes), submission_reason=reason,
         competencies_sampled=sorted({unit.competency for unit in units}),
         competencies_correct=sorted(correct),
-        competency_groups_supported=[g for g in groups if g not in missing],
-        competency_groups_not_supported=missing,
+        competencies_assessed=sorted(assessed),
+        competencies_unassessed=sorted(set(get_args(Competency)) - assessed),
     )

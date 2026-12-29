@@ -397,7 +397,7 @@ def test_forward_migration_preserves_other_skills(database, tmp_path):
     from app.migrate import FILES
 
     for migration in FILES.glob("*.sql"):
-        if not migration.name.startswith("022_"):
+        if not migration.name.startswith(("022_", "023_")):
             copyfile(migration, tmp_path / migration.name)
     migrate(database, tmp_path)
     owner, profile, diagnostic, reading, writing, listening = [uuid4() for _ in range(6)]
@@ -447,6 +447,7 @@ def test_forward_migration_preserves_other_skills(database, tmp_path):
         ).fetchone()
         assert current_reading["id"] != reading
         assert current_reading["reading_config"]["skill_version"] == "2.6.0"
+        assert current_reading["reading_config"]["snapshot_version"] == 6
         assert len(diagnostics.detail(db, owner, diagnostic)["attempts"]) == 3
         assert not db.execute("SELECT * FROM reading_modules").fetchone()
         assert (

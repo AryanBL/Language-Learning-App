@@ -31,7 +31,6 @@ from app.assessment.reading.skill import (
     COMPATIBLE,
     Allocation,
     ReadingSkillContext,
-    covers,
     family_counts,
     family_mix,
 )
@@ -212,10 +211,6 @@ def validate_evidence(
         seen[location] = i
     if unit.competency == "R09" and require_synthesis_span:
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
-    if index is not None and unit.competency == "R01":
-        require(
-            len({span.paragraph_id for span in evidence.anchors}) >= 2, "whole_passage_evidence",
-        )
     if isinstance(unit, MatchingHeading) and unit.family == "MATCHING_HEADINGS":
         require(
             any(span.paragraph_id == unit.response.paragraph_id for span in evidence.anchors),
@@ -375,7 +370,7 @@ def validate_public(
             require(family_counts(families, spec), "invalid_family")
             require(
                 set(competencies) <= set(spec.allowed_competencies)
-                and covers(competencies, bp.groups(spec.band)),
+                and len(set(competencies)) >= bp.min_distinct_competencies,
                 "invalid_competency",
             )
             if allocations:
@@ -415,10 +410,6 @@ def validate_public(
                             "completion_gap",
                         )
     require(family_mix([u.family for u in public.scoring_units], bp), "invalid_family_mix")
-    require(
-        covers([u.competency for u in public.scoring_units], bp.module_competency_groups),
-        "invalid_competency",
-    )
     passages = {p.id: p for p in public.passages}
     groups = {g.id: g for g in public.groups}
     for group in public.groups:
@@ -561,13 +552,6 @@ def validate_candidate(
     for unit in public.scoring_units:
         key = keys[unit.id]
         with validation_entity(unit.id):
-            if is_weighted(ctx.skill_version) and unit.difficulty == "A1":
-                opening = {p.id for p in passages[unit.passage_id].paragraphs[:2]}
-                require(
-                    bool(key.evidence.anchors)
-                    and all(span.paragraph_id in opening for span in key.evidence.anchors),
-                    "difficulty_mix",
-                )
             passage = passages[unit.passage_id]
             require(bool(key.justification.strip()), "missing_justification")
             index = indexes.get(passage.id)

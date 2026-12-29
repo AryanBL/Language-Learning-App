@@ -7,7 +7,7 @@ from string import ascii_lowercase
 
 from .compatibility import distinct_metadata
 from .contracts import EXTRACTIVE, GROUP_GAPS, MATCHING
-from .skill import COMPATIBLE, Allocation, PassagePlan, covers, family_counts, family_mix
+from .skill import COMPATIBLE, Allocation, PassagePlan, family_counts, family_mix
 from .text import ReadingError, normal, require
 
 GROUPED = GROUP_GAPS | MATCHING | {"TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"}
@@ -50,7 +50,7 @@ def validate_revision(bp, allocations):
         and Counter(plan.difficulties) == spec.difficulty_quota
         and family_mix(plan.families, bp)
         and family_counts(plan.families, spec)
-        and covers(plan.competencies, bp.module_competency_groups + bp.groups(spec.band))
+        and len(set(plan.competencies)) >= bp.min_distinct_competencies
         and all(
             c in COMPATIBLE[f]
             and c in spec.allowed_competencies
@@ -92,7 +92,7 @@ def _packages(pool, excluded):
             packages.extend(((item, family),) for family in item.families)
     for members in tasks.values():
         families = set.intersection(*(set(item.families) for item in members))
-        if not any(item.proposal.id in excluded for item in members):
+        if 2 <= len(members) <= 4 and not any(item.proposal.id in excluded for item in members):
             packages.extend(
                 tuple((item, family) for item in sorted(members, key=lambda a: a.proposal.id))
                 for family in sorted(families)
@@ -122,7 +122,9 @@ def _conflict(left, right):
     )
 
 
-def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissible=None):
+def select_opportunities(
+    bp, metadata, pool, *, fixed=(), excluded=(), admissible=None, feedback=None,
+):
     """Maximize independent quality over legal task packages within a bounded search."""
     (spec,) = bp.specs
     fixed = tuple(fixed)
@@ -143,7 +145,8 @@ def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissibl
         and not any(clashes(a, b) for a, _ in p for b, _ in fixed)
     ]
     need = spec.difficulty_quota
-    cover = bp.module_competency_groups + bp.groups(spec.band)
+    extract_max = min(bp.extractive_units.max, spec.extractive_units_per_passage.max,
+                      spec.scoring_units_per_passage - bp.selected_units.min)
 
     def ranking(package):
         return (
@@ -164,7 +167,7 @@ def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissibl
         if len(chosen) == spec.scoring_units_per_passage:
             if (
                 score > best_score
-                and covers(competencies, cover)
+                and len(competencies) >= bp.min_distinct_competencies
                 and family_mix(counts.elements(), bp)
                 and family_counts(counts.elements(), spec)
                 and (admissible is None or admissible(chosen))
@@ -182,6 +185,9 @@ def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissibl
             cap = spec.family_max_units_per_passage[family]
             if family == "MULTIPLE_CHOICE":
                 cap = min(cap, bp.max_multiple_choice_units)
+            if (family in EXTRACTIVE
+                    and sum(counts[f] for f in EXTRACTIVE) + len(package) > extract_max):
+                continue
             if counts[family] + len(package) > cap or any(
                 n > missing.get(band, 0) for band, n in demand.items()
             ):
@@ -189,7 +195,8 @@ def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissibl
             possible.update(item.proposal.competency for item, _ in package)
             for band in demand:
                 candidates[band].append(package)
-        if not covers(possible, cover) or any(not choices for choices in candidates.values()):
+        if (len(possible) < bp.min_distinct_competencies
+                or any(not choices for choices in candidates.values())):
             return
         if (
             score
@@ -238,12 +245,124 @@ def select_opportunities(bp, metadata, pool, *, fixed=(), excluded=(), admissibl
         sum(item.score_for(family) for item, family in fixed),
     )
     if best is None:
+        if feedback is not None:
+            feedback.update(_allocation_deficits(bp, spec, packages, fixed, conflicts, pool))
+            feedback["allocation_search_exhausted"] = visited >= MAX_SEARCH_NODES
         raise ReadingError(
             "allocation_search_limit" if visited >= MAX_SEARCH_NODES else "no_feasible_allocation"
         )
     plan = allocation_for(metadata, best)
     validate_revision(bp, [plan])
     return best
+
+
+
+def _allocation_deficits(bp, spec, packages, fixed, conflicts, pool):
+    """Describe a jointly selectable partial allocation under the actual upper quotas."""
+    caps = dict(spec.family_max_units_per_passage)
+    caps["MULTIPLE_CHOICE"] = min(caps.get("MULTIPLE_CHOICE", 0), bp.max_multiple_choice_units)
+    units = spec.scoring_units_per_passage
+    min_extracts = max(bp.extractive_units.min, spec.extractive_units_per_passage.min,
+                       units - bp.selected_units.max)
+    max_extracts = min(bp.extractive_units.max, spec.extractive_units_per_passage.max,
+                       units - bp.selected_units.min)
+    # Rule out impossible packages before the bounded partial search.
+    options = [
+        (package, Counter(item.proposal.difficulty for item, _ in package),
+         Counter(family for _, family in package))
+        for package in packages
+    ]
+    best = fixed
+    best_rank = ()
+    visited = 0
+
+    def search(start, chosen, bands, families, competencies, blocked):
+        nonlocal best, best_rank, visited
+        visited += 1
+        extracts = sum(families[f] for f in EXTRACTIVE)
+        gaps = (max(0, bp.min_distinct_competencies - len(competencies)),
+                max(0, bp.min_distinct_families - len(families)),
+                max(0, min_extracts - extracts))
+        rank = (len(chosen), -sum(gaps), *(-gap for gap in gaps))
+        if rank > best_rank:
+            best, best_rank = chosen, rank
+        if len(chosen) == units or len(chosen) + sum(
+            len(package) for package, _, _ in options[start:]
+        ) < len(best):
+            return
+        for position in range(start, len(options)):
+            if visited >= 25_000:
+                return
+            package, demand, mix = options[position]
+            ids = {item.proposal.id for item, _ in package}
+            if ids & blocked or any(
+                n + bands[band] > spec.difficulty_quota.get(band, 0)
+                for band, n in demand.items()
+            ) or any(n + families[f] > caps[f] for f, n in mix.items()):
+                continue
+            if (extracts + sum(mix[f] for f in EXTRACTIVE) > max_extracts
+                    or sum(families.values()) - extracts + sum(
+                        n for f, n in mix.items() if f not in EXTRACTIVE
+                    ) > bp.selected_units.max):
+                continue
+            search(position + 1, chosen + package, bands + demand, families + mix,
+                   competencies | {item.proposal.competency for item, _ in package},
+                   blocked | set().union(*(conflicts[id_] for id_ in ids)))
+
+    search(0, fixed, Counter(item.proposal.difficulty for item, _ in fixed),
+           Counter(family for _, family in fixed),
+           {item.proposal.competency for item, _ in fixed}, set())
+    bands = Counter(item.proposal.difficulty for item, _ in best)
+    families = Counter(family for _, family in best)
+    competencies = {item.proposal.competency for item, _ in best}
+    selected = {item.proposal.id for item, _ in best}
+    packaged = {item.proposal.id for package in packages for item, _ in package}
+    extracts = sum(families[f] for f in EXTRACTIVE)
+    blocked_packages = []
+    for package, demand, mix in options:
+        ids = {item.proposal.id for item, _ in package}
+        if ids <= selected:
+            continue
+        clashes = sorted(set().union(*(conflicts[id_] for id_ in ids)) & selected)
+        quota_caps = sorted(b for b, n in demand.items()
+                            if bands[b] + n > spec.difficulty_quota.get(b, 0))
+        family_caps = sorted(f for f, n in mix.items() if families[f] + n > caps[f])
+        additional_extracts = sum(mix[f] for f in EXTRACTIVE)
+        if clashes or quota_caps or family_caps or additional_extracts + extracts > max_extracts:
+            blocked_packages.append({
+                "ids": sorted(ids),
+                "family": package[0][1],
+                "conflicts_with_selection": clashes,
+                "difficulty_caps": quota_caps,
+                "family_caps": family_caps,
+                "extractive_cap": additional_extracts + extracts > max_extracts,
+            })
+    return {
+        "selectable_opportunities": [
+            {"id": item.proposal.id, "family": family} for item, family in best
+        ],
+        "question_shortfall": units - len(best),
+        "difficulty_counts": dict(bands),
+        "difficulty_shortfall": dict(Counter(spec.difficulty_quota) - bands),
+        "competencies_covered": sorted(competencies),
+        "distinct_competency_shortfall": max(0, bp.min_distinct_competencies - len(competencies)),
+        "family_counts": dict(families),
+        "minimum_family_shortfall": max(0, bp.min_distinct_families - len(families)),
+        "families_at_cap": sorted(f for f in families if families[f] >= caps[f]),
+        "extractive_shortfall": max(0, min_extracts - extracts),
+        "extractive_limits": {"min": min_extracts, "max": max_extracts},
+        "approved_outside_selection": sorted({a.proposal.id for a in pool} - selected),
+        "blocked_packages": blocked_packages,
+        "unselectable_task_members": [
+            {"id": a.proposal.id, "task_id": a.proposal.task_id}
+            for a in pool if a.proposal.task_id and a.proposal.id not in packaged
+        ],
+        "conflicts": [
+            [left, right] for left in sorted(conflicts) for right in sorted(conflicts[left])
+            if left < right
+        ],
+        "partial_search_exhausted": visited >= 25_000,
+    }
 
 
 def expand_slots(slots, bp):

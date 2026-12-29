@@ -32,6 +32,12 @@ python scripts/diagnostics.py --attempts --trace ATTEMPT_UUID
 python scripts/diagnostics.py --trace ATTEMPT_UUID --call 1
 ```
 
+## Opportunity recovery
+
+The discovery event records every returned opportunity and its individual validation result. Qualification events show accepted and discarded records, including their exact reason and passage evidence. Revision requests carry the field, expected constraint, actual value and corrective action. The journal links original and replacement records and records which unaffected approvals were retained.
+
+Allocation events record a jointly selectable set, uncovered capacity, conflicting opportunities, approved difficulty and competency distribution, and search exhaustion. Recovery events give reasons for skipped or exhausted attempts, including remaining budget, paragraph repairs and full passage regeneration.
+
 ## B2 and C1 campaigns
 
 The Reading diagnostic supports `--live --campaign` with the existing live opt-in, an explicit disposable local database, and a new `--artifacts` directory. Each level has its own disposable bank, session UUID, trace, and attempt journals. Up to `READING_GENERATION_CONCURRENCY` sessions can run together. Sessions share the provider route's request admission, cooldown, and rate-limit state within the campaign. Requests to a route with capacity for one call wait for admission within the session's deadline.
@@ -52,7 +58,7 @@ A synthetic C1 run completes with three logical stages.
 | Review | Persisted ten independently anchored answers | Passed |
 | Approval | Passed validation and duplicate gates | Approved |
 
-This excerpt comes from the offline underlength-passage regression. It omits generated prose and identifiers. The full journal preserved the passage, the failed rule and the link to the next candidate attempt.
+This historical excerpt comes from the offline underlength-passage regression before the current length limits. It omits generated prose and identifiers. The full journal preserved the passage, the failed rule and the link to the next candidate attempt.
 
 ```text
 # Reading attempt

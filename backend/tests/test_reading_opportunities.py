@@ -117,12 +117,15 @@ def test_discovery_inventory_is_compact_and_has_a_hard_cap():
 def test_allocator_rejects_duplicate_concepts_and_preserves_groups():
     ctx, metadata, fixture, index, raw = fixture_packet()
     rows = raw["opportunities"]
-    rows[1]["concept"] = rows[0]["concept"]
+    rows[0]["concept"] = rows[1]["concept"]
     candidates, rejected, _, verdicts = qualified(fixture, index, raw)
-    assert rejected["o-02"][0].code == "duplicate_concept"
-    approved, _ = approve(ctx, index, candidates, verdicts)
+    assert not rejected
+    next(v for v in verdicts["verdicts"] if v["id"] == "o-01")["quality"] = "adequate"
+    approved, rejected = approve(ctx, index, candidates, verdicts)
+    assert rejected["o-01"][0].code == "duplicate_concept"
     selected = select_opportunities(ctx.blueprint, metadata, approved)
     ids = {item.proposal.id for item, _ in selected}
+    assert "o-02" in ids
     assert "o-11" in ids and len(ids & {"o-01", "o-02"}) == 1
     assert {"o-06", "o-07", "o-08"} <= ids
     with pytest.raises(ReadingError, match="no_feasible_allocation"):
@@ -188,14 +191,16 @@ class OpportunityContent(Content):
                 old = "The case changed."
             elif self.mode == "duplicate":
                 old = data["previous_passages"][0]["paragraphs"][2]["text"]
+            elif self.mode == "double-repair" and ref == "e":
+                old += " The following record then put those events into a different context."
             else:
                 old += " Later accounts clarified how the earlier decisions were understood."
             self.calls.append(stage)
             return {"replacements": [{"ref": ref, "text": old}]}, "offline", {}
         value, model, usage = super().complete(schema, operation, data, system)
         if stage == "passage" and self.mode == "short":
-            paragraph = value["passages"][0]["paragraphs"][-1]
-            paragraph["text"] = " ".join(paragraph["text"].split()[:-15])
+            for paragraph in value["passages"][0]["paragraphs"][-2:]:
+                paragraph["text"] = " ".join(paragraph["text"].split()[:-58])
         if stage == preflight.PLANNING:
             if self.mode == "supplement":
                 if count == 1:
@@ -206,7 +211,7 @@ class OpportunityContent(Content):
                 else:
                     original_id = self.missing["id"]
                     added = {**self.missing, "id": "extra-synthesis"}
-                    value["opportunities"].append(added)
+                    value["opportunities"] = [added] if "allocation_feedback" in data else []
                     self.fixture.opportunities[added["id"]] = (
                         preflight.Opportunity.model_validate(added)
                     )
@@ -220,13 +225,16 @@ class OpportunityContent(Content):
                 ] = "SENTENCE_COMPLETION"
                 self.fixture.opportunities["o-11"].family = "SENTENCE_COMPLETION"
             assert not {"slot_requirements", "slots"} & data.keys()
-            if self.mode == "stale" and count >= 2 and not data.get("previously_discovered"):
+            retrying_passage = count >= 2 and not (
+                data.get("allocation_feedback") or data.get("revision_targets")
+            )
+            if self.mode == "stale" and retrying_passage:
                 value["passage_version"] = next(
                     packet["passage_version"]
                     for stage, packet in self.packets
                     if stage == preflight.PLANNING
                 )
-            if self.mode == "stale_ids" and count >= 2 and not data.get("previously_discovered"):
+            if self.mode == "stale_ids" and retrying_passage:
                 first = next(
                     packet for stage, packet in self.packets if stage == preflight.PLANNING
                 )
@@ -238,9 +246,14 @@ class OpportunityContent(Content):
                         row["evidence_sentence_ids"] = [stale_id]
         if stage == preflight.REVIEW:
             assert not {"frozen_passages", "private_answers", "question_blueprints"} & data.keys()
+            if self.mode == "double-repair" and count in {1, 2}:
+                value["passage_issue"] = "One comparison needs a clearer transition."
+                value["passage_repairs"] = [
+                    {"paragraph": "d" if count == 1 else "e", "objective": "Connect the cases."}
+                ]
             if count == 1 and self.mode == "supplement":
                 next(row for row in value["verdicts"] if row["id"] == "o-11").update(
-                    quality="rejected", rejection_code="duplicate_concept",
+                    quality="rejected", rejection_code="unsupported_opportunity",
                 )
             if count == 1 and self.mode in {
                 "repair",
@@ -311,7 +324,7 @@ def test_generation_batches_complete_passage_and_freezes_the_plan(monkeypatch, l
     extra = [preflight.PLANNING, "length_repair", *preflight.STAGES] if mode == "repair" else []
     assert content.calls == ["passage", *preflight.STAGES, *extra, "questions", "review"]
     (candidate,) = store.accepted
-    assert 600 <= candidate["passages"][0]["word_count"] <= 800
+    assert 600 <= candidate["passages"][0]["word_count"] <= 950
     assert len(candidate["scoring_units"]) == 10
     assert candidate["passages"][0]["id"] == identifier(result.module_id, "passage", "passage-a")
     packets = dict(content.packets)
@@ -341,6 +354,19 @@ def test_generation_batches_complete_passage_and_freezes_the_plan(monkeypatch, l
         assert retained <= {row["id"] for row in packets[preflight.REVIEW]["opportunities"]}
 
 
+def test_consecutive_scoped_passage_repairs_requalify_instead_of_regenerating(monkeypatch):
+    result, _, content = run("C1", "double-repair", monkeypatch, limit=14)
+    assert result.module_id, result.reasons
+    assert content.calls == [
+        "passage", *preflight.STAGES, "length_repair", *preflight.STAGES,
+        "length_repair", *preflight.STAGES, "questions", "review",
+    ]
+    reviewed = [packet for stage, packet in content.packets if stage == preflight.REVIEW]
+    assert len({packet["passage_version"] for packet in reviewed}) == 3
+    assert all(packet["opportunities"] for packet in reviewed)
+
+
+
 def test_supplement_fills_missing_quota_without_rewriting_passage(monkeypatch):
     result, store, content = run("C1", "supplement", monkeypatch)
     assert result.module_id, result.reasons
@@ -352,11 +378,11 @@ def test_supplement_fills_missing_quota_without_rewriting_passage(monkeypatch):
     assert first["sentence_index"] == second["sentence_index"]
     assert second["candidate_limit"] == preflight.SUPPLEMENT_OPPORTUNITIES
     feedback = second["allocation_feedback"]
-    assert feedback["target_competencies"] == ["R09"]
-    assert feedback["uncovered_competencies"] == [["R09"]]
+    assert "R09" in feedback["candidate_competencies_for_added_coverage"]
+    assert feedback["question_shortfall"] == 1
     assert feedback["difficulty_shortfall"] == {"C2": 1}
     assert feedback["approved"]
-    assert [row["id"] for row in feedback["rejected"]] == ["o-11"]
+    assert [row["opportunity_id"] for row in feedback["rejected"]] == ["o-11"]
     selected = store.rows[result.module_id]["provenance"]["opportunity_plan"]["selected"]
     assert "extra-synthesis" in {row[1] for row in selected}
 
@@ -364,12 +390,12 @@ def test_supplement_fills_missing_quota_without_rewriting_passage(monkeypatch):
 @pytest.mark.parametrize(("mode", "accepted", "code"), [
     ("timeout", True, "timeout"), ("truncated", False, "truncated_json"),
 ])
-def test_discovery_recovers_with_smaller_packet_once(monkeypatch, mode, accepted, code):
-    result, store, content = run("B2", mode, monkeypatch)
+def test_discovery_retries_with_compact_output_once(monkeypatch, mode, accepted, code):
+    result, store, content = run("B2", mode, monkeypatch, limit=16)
     assert bool(result.module_id) is accepted
     assert content.calls.count("passage") == 1
     first, second = [p for stage, p in content.packets if stage == preflight.PLANNING]
-    assert second["candidate_limit"] < first["candidate_limit"]
+    assert second["candidate_limit"] == first["candidate_limit"]
     assert second["retry_mode"] == "compact"
     assert first["sentence_index"] == second["sentence_index"]
     if accepted:
@@ -460,11 +486,12 @@ def test_review_conflicts_and_missing_verdicts_block_selection(reason):
     ))
     pool, _ = approve(ctx, index, candidates, verdicts)
     selected = select_opportunities(ctx.blueprint, metadata, pool)
-    assert len({a.proposal.id for a, _ in selected} & {"o-01", "o-02"}) == 1
+    assert "o-02" in {a.proposal.id for a, _ in selected}
+    assert "o-01" not in {a.proposal.id for a, _ in selected}
     verdicts["verdicts"] = [row for row in verdicts["verdicts"] if row["id"] != "o-05"]
-    with pytest.raises(bank.DraftFailure, match="schema_validation") as exc:
-        approve(ctx, index, candidates, verdicts)
-    assert exc.value.defects[0].observed["missing"] == ["o-05"]
+    approved, rejected = approve(ctx, index, candidates, verdicts)
+    assert len(approved) == len(candidates) - 1
+    assert rejected["o-05"][0].code == "missing_verdict"
 
 
 def test_restored_review_binds_the_pool_to_the_frozen_passage(monkeypatch):
@@ -580,20 +607,21 @@ def test_matching_package_replacement_keeps_the_shared_bank_and_other_assignment
         assert (previous != revised) is (previous[0] in scope)
 
 
-def test_both_opportunity_operations_keep_every_sentence_of_800_word_passage():
+def test_both_opportunity_operations_keep_every_sentence_of_950_word_passage():
     ctx, metadata, fixture, _, _ = fixture_packet("C1")
     passage = deepcopy(fixture.source["passages"][0])
     del passage["groups"]
     count = sum(bank.word_count(p["text"]) for p in passage["paragraphs"])
-    additions = [f"record-{i}" for i in range(800 - count)]
+    additions = [f"record-{i}" for i in range(950 - count)]
     passage["paragraphs"][-1]["text"] += " " + " ".join(additions) + "."
     index = FrozenPassageIndex.freeze(passage)
     packets = {}
 
-    def request(schema, stage, packet, attempts, reserve, *, validate):
+    def request(schema, stage, packet, attempts, reserve, *, validate=None):
         packets[stage] = packet
         response = fixture.complete("generate", {**packet, "segment": stage})
-        return validate(schema.model_validate(response), packet)
+        parsed = bank._validate_response(schema, response)
+        return validate(parsed, packet) if validate else parsed
 
     preparation, allocation = bank._prepare_passage(
         request, {**index.packet(), "assessment_contract": preflight.passage_requirements(
@@ -602,7 +630,7 @@ def test_both_opportunity_operations_keep_every_sentence_of_800_word_passage():
         dict.fromkeys(preflight.STAGES, 2), lambda _: True, lambda: None,
     )
     for packet in packets.values():
-        assert sum(bank.word_count(row["text"]) for row in packet["sentence_index"]) == 800
+        assert sum(bank.word_count(row["text"]) for row in packet["sentence_index"]) == 950
         assert packet["sentence_index"][-1]["text"].endswith(additions[-1] + ".")
         assert [row["id"] for row in packet["sentence_index"]] == list(index.sentences)
     assert preparation.index == index

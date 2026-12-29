@@ -8,22 +8,21 @@ scoring_unit_count: 10
 require_independent_passages: true
 passage_specs:
 - difficulty_quota:
-    A1: 2
-    A2: 2
+    A2: 3
     B1: 2
-    B2: 1
+    B2: 2
     C1: 1
     C2: 2
   paragraphs:
     min: 7
-    max: 9
+    max: 11
   band: B2
   count: 1
   scoring_units_per_passage: 10
   words:
     min: 600
-    max: 800
-    target: 675
+    max: 950
+    target: 750
   genre_purposes:
     opinion_article: information_and_argument
     feature_article: information_and_argument
@@ -33,8 +32,8 @@ passage_specs:
   - public services
   - technology in daily life
   - community decisions
-  complexity: Open with short everyday sentences and two prominent concrete facts. Develop increasingly
-    nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.
+  complexity: Include accessible explicit details throughout the passage alongside nuanced claims,
+    qualifications and perspectives that support C1 and C2 reading demands.
   allowed_competencies:
   - R02
   - R03
@@ -58,18 +57,9 @@ passage_specs:
     min: 0
     max: 3
   extractive_max_words:
-    SHORT_ANSWER: 4
-    SENTENCE_COMPLETION: 4
-module_competency_groups:
-- - R04
-- - R07
-- - R08
-- - R01
-  - R02
-  - R03
-  - R05
-  - R06
-band_requirements: []
+    SHORT_ANSWER: 6
+    SENTENCE_COMPLETION: 6
+min_distinct_competencies: 6
 min_distinct_families: 3
 max_multiple_choice_units: 3
 selected_units:

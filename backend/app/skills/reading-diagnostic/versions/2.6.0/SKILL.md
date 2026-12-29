@@ -17,3 +17,5 @@ For gaps and short answers copy only the complete missing expression within max_
 
 
 Version 2.6.0 uses severity-based findings. Minor findings are recorded without rejecting an otherwise valid assessment. Reviewer execution or response-contract failures are recovered without treating the candidate as educationally invalid.
+
+Each passage supports ten scoring units across at least six distinct competencies. Choose from all nine based on the passage. Use 600–950 words in 7–11 paragraphs and aim for about 750 words. Use the full passage as reading context for overall meaning, synthesis, author purpose and absence judgments. Cite only the decisive evidence, with separate necessary anchors for synthesis. The extractive maximum is six words. Keep explanations concise and complete.

@@ -41,7 +41,7 @@ const puppeteer = require(process.env.PUPPETEER_MODULE || "puppeteer");
     const result = await (await submitted).json();
     assert.equal(result.reading.version, 5);
     assert.equal(result.reading.state, "complete");
-    assert.equal(result.reading.result.weighted.max_points, 70);
+    assert.equal(result.reading.result.weighted.max_points, 77);
   } finally {
     await browser.close();
   }

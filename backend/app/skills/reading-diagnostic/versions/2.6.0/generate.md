@@ -1,6 +1,6 @@
 # Author questions from the approved passage opportunities
 
-Use the frozen sentence index and the question_blueprints provided by the backend. Write the assigned format around the tested concept and required reading operation. Keep the approved answer defensible in the final wording. Make the stem precise enough to determine the intended person, time, quantity, contrast or relationship. Use the context identified by the blueprint, including all necessary paragraphs for an inference or synthesis.
+Use the frozen sentence index and the question_blueprints provided by the backend. Write the assigned format around the tested concept and required reading operation. Keep the approved answer defensible in the final wording. Make the stem precise enough to determine the intended person, time, quantity, contrast or relationship. Use the backend's reading_scope and cite the decisive evidence separately. A question may require full-passage context and a focused citation.
 
 Generate distractors only for the selected choice items. Derive a likely learner error from the
 specific concept and reasoning operation and check it against the passage. For an explicit fact, a nearby detail with the wrong owner can be attractive and directly eliminable. For an advanced argument, a qualification applied too broadly can be attractive and require checking the writer's actual scope. Use only errors that fit the passage and intended difficulty. Keep options parallel where appropriate and check that each competing answer fails the exact stem. For matching, build a coherent shared option bank with plausible spare options and unique keys
@@ -12,3 +12,5 @@ other exact passage phrases that fit grammatically and semantically but are rule
 For R01 support the central meaning across the text. For R04 build the stem around a conclusion the learner has to infer. For R09 make each contributing paragraph necessary to the answer. For R07 distinguish the writer's position from views attributed to others. For Not Given search the entire passage for both support and contradiction. Cite stable sentence IDs for ordinary support and exact spans where a specific substring is necessary.
 
 Return the final wording, group data, private key, evidence and concise justification for each selected slot. Keep items answerable independently of the other prompts or options.
+
+An extractive question may assess an explicit detail, a contextual meaning, or the role of an argument’s support. For contextual meaning, use a paraphrase that leads to the exact passage phrase. For argument, make the reader identify the relationship between the claim and its support before copying the phrase.

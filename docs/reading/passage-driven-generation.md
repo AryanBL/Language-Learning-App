@@ -1,5 +1,7 @@
 # Reading opportunity discovery and blueprint verification
 
+This report records an earlier v2.6.0 blueprint. See the [current Reading runtime guide](README.md) for active limits and recovery behavior.
+
 ## Verified blueprints
 
 Both blueprints come from commit `055767f` on `reading-skill-revise`. Each specifies 600–800 prose words inclusive, with a target of 675, 7–9 paragraphs, and ten scoring units.

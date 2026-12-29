@@ -111,7 +111,7 @@ class SuitabilityContent(Content):
         if stage == preflight.SUITABILITY:
             confirming = "confirmation_findings" in data
             if confirming:
-                assert set(data["assessment_contract"]["competencies"]) == {"R09"}
+                assert set(data["assessment_contract"]["competencies"]) == {"R02"}
                 assert "genuinely exist" in system
             for row in value["competencies"]:
                 if self.mode == "none" or (
@@ -132,7 +132,14 @@ class SuitabilityContent(Content):
                         row["viable_families"] = ["MULTIPLE_CHOICE"]
                     else:
                         omit(row)
-                if first and row["competency"] == "R09" and self.mode in {
+                if first and row["competency"] in {"R03", "R08"} and self.mode in {
+                    "borderline", "false_negative", "confirmed_absent", "invalid_confirmation",
+                }:
+                    row["viable_families"] = [
+                        family for family in row["viable_families"]
+                        if family not in {"SHORT_ANSWER", "SENTENCE_COMPLETION"}
+                    ]
+                if first and row["competency"] == "R02" and self.mode in {
                     "borderline", "false_negative", "confirmed_absent", "invalid_confirmation",
                 }:
                     if not confirming:
@@ -145,51 +152,42 @@ class SuitabilityContent(Content):
                         row["sentence_ids"] = ["unknown"]
             if self.expire:
                 self.expire()
-        if stage == preflight.PLANNING and first and self.mode in {"missed", "preserve"}:
-            value["opportunities"] = [
-                row for row in value["opportunities"] if row["competency"] != "R09"
-            ]
+        if stage == preflight.PLANNING:
+            if "allocation_feedback" in data or self.mode == "none":
+                value["opportunities"] = []
+            elif self.mode == "persistent" or (
+                first and self.mode in {"missed", "preserve", "copy"}
+            ):
+                value["opportunities"] = [
+                    row for row in value["opportunities"] if row["competency"] != "R09"
+                ]
         return value, model, usage
 
 
-@pytest.mark.parametrize(("mode", "limit", "reason"), [
-    ("unsuitable", 10, "insufficient_passage_potential"),
-    ("missed", 12, "no_feasible_allocation"),
-])
-def test_generation_replans_and_replaces_the_passage(monkeypatch, mode, limit, reason):
-    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(limit))
-    store, content = CampaignBank(), SuitabilityContent(mode)
+def test_generation_replans_and_replaces_the_passage(monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+    store, content = CampaignBank(), SuitabilityContent("missed")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and result.reasons == (reason,)
+    assert result.module_id and result.reasons == ("no_feasible_allocation",)
     assert content.calls.count("passage") == 2
+    assert content.calls.count(preflight.PLANNING) == 3
     assert content.calls.count("questions") == content.calls.count("review") == 1
-    if mode == "unsuitable":
-        assert content.calls == ["passage", preflight.SUITABILITY, "passage",
-                                 *preflight.STAGES, "questions", "review"]
-    else:
-        assert content.calls.count(preflight.PLANNING) == 3
 
     first, revised = [packet for stage, packet in content.packets if stage == "passage"]
     plan = revised["passage_plan"]["competency_content_plan"]
-    assert {"R02", "R03", "R04", "R05", "R07", "R08", "R09"} <= plan["content_options"].keys()
+    assert plan["minimum_distinct_competencies"] == 6
+    assert len(plan["content_options"]) == 9
     assert "revision" not in first["passage_plan"]["competency_content_plan"]
-    assert ["R09"] in plan["revision"]["uncovered_competency_groups"]
-    assert plan["target_competencies"] == plan["revision"]["target_competencies"] == ["R09"]
-    assert next(iter(plan["priority_groups"][0]["alternatives"])) == "R09"
-    assert "unavailable_families" in plan["revision"] and "missing_families" not in plan["revision"]
-    assert (["R09"] in plan["revision"]["unsupported_competency_groups"]) == (mode == "unsuitable")
+    assert plan["revision"]["difficulty_shortfall"] == {"C2": 1}
+    assert "R09" in plan["target_competencies"]
+    assert plan["revision"]["distinct_competency_shortfall"] == 0
     assessments = [packet for stage, packet in content.packets if stage == preflight.SUITABILITY]
     assert len({packet["passage_version"] for packet in assessments}) == 2
     assert all(packet["assessment_contract"] == first["assessment_contract"]
                for packet in assessments)
     assert all(packet["blueprint_hash"] == first["blueprint_hash"] for _, packet in content.packets)
-    assert set(assessments[0]["sentence_index"][0]) == {"id", "paragraph", "text"}
-
     rejected = next(row for row in store.rows.values() if row["status"] == "rejected")
     assert rejected["provenance"]["passage_disposition"]["action"] == "regenerate"
-    assert rejected["provenance"]["passage_disposition"]["reason"] == {
-        key: value for key, value in plan["revision"].items() if key != "source_passage_version"
-    }
     frozen = store.rows[result.module_id]["provenance"]["review_input"]
     ctx = bank.load_blueprint_contexts("en", "C1", "2.6.0")["generate"]
     allocation = bank.Allocation.model_validate(frozen["allocations"][0])
@@ -204,8 +202,9 @@ def test_unsuitable_passages_exhaust_only_the_candidate_bound(monkeypatch, mode)
     store, content = CampaignBank(), SuitabilityContent(mode)
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id is None and not store.accepted
-    assert result.reasons == ("insufficient_passage_potential",) * 2
-    assert content.calls == ["passage", preflight.SUITABILITY] * 2
+    assert result.reasons == ("no_feasible_allocation",) * 2
+    assert content.calls.count("passage") == 2
+    assert "questions" not in content.calls and "review" not in content.calls
     assert [row["provenance"]["passage_disposition"]["action"] for row in store.rows.values()] == [
         "regenerate", "reject",
     ]
@@ -213,11 +212,12 @@ def test_unsuitable_passages_exhaust_only_the_candidate_bound(monkeypatch, mode)
 
 def test_regeneration_rejects_repeated_prose_before_another_analysis(monkeypatch):
     monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "2")
+    monkeypatch.setenv("READING_QUESTION_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("copy")
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id is None and not store.accepted
-    assert result.reasons == ("insufficient_passage_potential", "regenerated_passage_unchanged")
-    assert content.calls == ["passage", preflight.SUITABILITY, "passage"]
+    assert result.reasons == ("no_feasible_allocation", "regenerated_passage_unchanged")
+    assert content.calls == ["passage", *preflight.STAGES, "passage"]
 
 
 def test_optional_unsuitable_competency_allows_discovery_and_review(monkeypatch):
@@ -225,10 +225,8 @@ def test_optional_unsuitable_competency_allows_discovery_and_review(monkeypatch)
     monkeypatch.setenv("READING_QUESTION_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("optional")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    # This fixture has no replacement for its reference item. The approved
-    # pool, rather than the suitability screen, determines that allocation fails.
-    assert result.reasons == ("no_feasible_allocation",)
-    assert content.calls == ["passage", *preflight.STAGES]
+    assert result.module_id and not result.reasons
+    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
     review = dict(content.packets)[preflight.REVIEW]
     assert all(row["competency"] != "R06" for row in review["opportunities"])
 
@@ -243,48 +241,33 @@ def test_unavailable_family_is_not_required_when_the_blueprint_can_be_met():
                    for row in discovery["competency_suitability"])
 
 
-def test_insufficient_family_mix_skips_discovery_even_with_all_mandatory_groups(monkeypatch):
+def test_discovery_can_correct_an_inaccurate_suitability_family_shortfall(monkeypatch):
     monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("family_shortfall")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.reasons == ("insufficient_passage_potential",)
-    assert content.calls == ["passage", preflight.SUITABILITY]
-    row, = store.rows.values()
-    reason = row["provenance"]["passage_disposition"]["reason"]
-    assert not reason["unsupported_competency_groups"]
-    assert reason["family_shortfall"] > 0 and reason["insufficient_family_capacity"]
+    assert result.module_id and not result.reasons
+    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
+    limits = dict(content.packets)[preflight.PLANNING]["suitability_limits"]
+    assert limits["family_shortfall"] > 0 and limits["insufficient_family_capacity"]
 
 
 @pytest.mark.parametrize("mode", ("borderline", "false_negative", "confirmed_absent"))
-def test_only_uncertain_mandatory_competency_is_confirmed(mode):
+def test_only_uncertain_competency_affecting_family_capacity_is_confirmed(mode):
     store, content = CampaignBank(), SuitabilityContent(mode)
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id
-    initial, confirmation, *later = [
+    assert result.module_id and not result.reasons
+    initial, confirmation = [
         packet for stage, packet in content.packets if stage == preflight.SUITABILITY
     ]
     assert initial["passage_version"] == confirmation["passage_version"]
     finding, = confirmation["confirmation_findings"]
-    assert finding["competency"] == "R09" and not finding["worthwhile"]
+    assert finding["competency"] == "R02" and not finding["worthwhile"]
     assert set(finding["sentence_ids"]) <= {row["id"] for row in confirmation["sentence_index"]}
-    assert confirmation["assessment_contract"]["competencies"]["R09"] == (
-        initial["assessment_contract"]["competencies"]["R09"]
+    assert confirmation["assessment_contract"]["competencies"]["R02"] == (
+        initial["assessment_contract"]["competencies"]["R02"]
     )
-    if mode == "confirmed_absent":
-        assert result.reasons == ("insufficient_passage_potential",)
-        assert content.calls == ["passage", preflight.SUITABILITY, preflight.SUITABILITY,
-                                 "passage", *preflight.STAGES, "questions", "review"]
-        revised, = later
-        assert revised["passage_version"] != initial["passage_version"]
-        plan = dict(content.packets)["passage"]["passage_plan"]["competency_content_plan"]
-        assert plan["revision"]["confirmation_findings"][0]["suitability"] == "unsuitable"
-        assert plan["target_competencies"] == ["R09"]
-    else:
-        assert not later and not result.reasons
-        assert content.calls == ["passage", preflight.SUITABILITY, *preflight.STAGES,
-                                 "questions", "review"]
-        review = dict(content.packets)[preflight.REVIEW]
-        assert any(row["competency"] == "R09" for row in review["opportunities"])
+    assert content.calls == ["passage", preflight.SUITABILITY, *preflight.STAGES,
+                             "questions", "review"]
 
 
 @pytest.mark.parametrize(("setting", "value"), [
@@ -296,13 +279,9 @@ def test_confirmation_respects_existing_budgets(monkeypatch, setting, value):
     monkeypatch.setenv(setting, value)
     store, content = CampaignBank(), SuitabilityContent("borderline")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.reasons == ("insufficient_passage_potential",)
-    assert content.calls[:2] == ["passage", preflight.SUITABILITY]
+    assert result.module_id and not result.reasons
+    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
     assert not any("confirmation_findings" in packet for _, packet in content.packets)
-    rejected = next(row for row in store.rows.values() if row["status"] == "rejected")
-    assert rejected["provenance"]["passage_disposition"]["reason"][
-        "unconfirmed_competencies"
-    ] == ["R09"]
 
 
 def test_confirmation_respects_module_deadline(monkeypatch):

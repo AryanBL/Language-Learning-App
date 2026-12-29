@@ -22,7 +22,6 @@ def _owned(db, owner, attempt, *, writable=False):
 def view(db, a, *, review_available, group_archived=False):
     from . import phases
 
-    phases.runtime(a)
     return phases.view(db, a, review_available, group_archived)
 
 

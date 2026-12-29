@@ -119,7 +119,7 @@ def test_recorded_b2_repair_keeps_all_returned_words_and_still_misses_hard_floor
     assert calibrated["minimum_change"] == 197
     assert calibrated["unchanged_words"] + sum(
         p["target_words"] for p in calibrated["paragraphs"]
-    ) == 675
+    ) == 750
 
 
 @pytest.mark.parametrize(
@@ -224,13 +224,12 @@ def test_synthesis_evidence_requires_both_relevant_contributions(
     assert result["evidence_recall"]["value"] == (11 + tp) / (11 + tp + fn)
 
 
-def test_current_benchmark_applies_frozen_whole_passage_evidence_contract():
+def test_current_benchmark_accepts_decisive_global_evidence_from_one_paragraph():
     result = reviewer_benchmark.run(
         lambda _schema, _operation, data, _system: (annotated_review("clean", data["public"]), {}),
         [reviewer_benchmark.CASES[0]],
     )[0]["runs"][0]
-    assert result["schema_valid"] and not result["contract_valid"]
-    assert result["review_error"] == "whole_passage_evidence"
+    assert result["schema_valid"] and result["contract_valid"]
 
 
 def test_archived_review_cannot_bypass_required_option_evaluations():

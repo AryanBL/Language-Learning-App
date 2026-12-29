@@ -183,7 +183,7 @@ def timed_draft(data):
         positions = [i % count for i in range(len(slot["questions"]))]
         if is_weighted(data.get("skill_version")):
             for i, question in enumerate(slot["questions"]):
-                if question["difficulty"] == "A1":
+                if question["family"] == "SHORT_ANSWER":
                     positions[i] = 0
                 elif question["family"] == "REFERENCE_IDENTIFICATION":
                     positions[i] = 1
@@ -300,8 +300,8 @@ def fixture_allocations(blueprint, *, metadata=None, randomize=False):
 
     plan = metadata or passage_plan(blueprint, randomize=randomize)
     rows = (
-        ("SHORT_ANSWER", "R02", "A1", None),
-        ("SHORT_ANSWER", "R02", "A1", None),
+        ("SHORT_ANSWER", "R02", "A2", None),
+        ("SHORT_ANSWER", "R02", "B2", None),
         ("VOCABULARY_IN_CONTEXT", "R03", "A2", None),
         ("REFERENCE_IDENTIFICATION", "R06", "A2", None),
         ("MULTIPLE_CHOICE", "R01", "B1", None),
@@ -311,8 +311,8 @@ def fixture_allocations(blueprint, *, metadata=None, randomize=False):
         ("MULTIPLE_CHOICE", "R07", "C1", None),
         ("MULTIPLE_CHOICE", "R09", "C2", None),
     ) if blueprint.id == "B2" else (
-        ("SHORT_ANSWER", "R02", "A1", None),
-        ("SHORT_ANSWER", "R02", "A1", None),
+        ("SHORT_ANSWER", "R02", "A2", None),
+        ("SHORT_ANSWER", "R02", "B1", None),
         ("REFERENCE_IDENTIFICATION", "R06", "A2", None),
         ("MULTIPLE_CHOICE", "R01", "B1", None),
         ("MATCHING_SENTENCE_ENDINGS", "R08", "B2", "endings"),
@@ -433,7 +433,7 @@ class ReadingFixture:
         sentences = data["sentence_index"]
         rows = []
         for competency, definition in data["assessment_contract"]["competencies"].items():
-            distributed = competency in {"R01", "R09"}
+            distributed = competency == "R09"
             support = [sentences[0], sentences[-1]] if distributed else sentences[:1]
             rows.append({
                 "competency": competency, "suitability": "strong",

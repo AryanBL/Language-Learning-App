@@ -1,6 +1,5 @@
-Use the assigned A1–C2 difficulty of each question. Passage band metadata identifies the bank blueprint. It does not set the difficulty of any question.
+Use the assigned A2–C2 difficulty of each question. Passage band metadata identifies the bank blueprint. It does not set the difficulty of any question.
 
-- A1 locates one explicit everyday fact from a short sentence in the opening two paragraphs.
 - A2 resolves basic paraphrase, vocabulary or a nearby reference in straightforward connected prose.
 - B1 identifies the main idea or follows a local inference from clearly connected clues.
 - B2 relates a claim to its support, or identifies how a paragraph contributes to an explanation.

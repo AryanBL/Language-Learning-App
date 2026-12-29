@@ -142,7 +142,7 @@ class Settings(BaseSettings):
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
     reading_candidate_attempts: int = Field(default=4, ge=1, le=4)
     reading_passage_attempts: int = Field(default=2, ge=1, le=3)
-    reading_question_attempts: int = Field(default=2, ge=1, le=3)
+    reading_question_attempts: int = Field(default=3, ge=1, le=3)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
     reading_transport_retries: int = Field(default=2, ge=0, le=2)
     reading_question_refinements: int = Field(default=3, ge=0, le=3)
@@ -150,10 +150,10 @@ class Settings(BaseSettings):
     reading_passage_model: str = ""
     reading_passage_repair_model: str = ""
     reading_questions_model: str = ""
-    reading_passage_max_completion_tokens: PositiveInt = 2500
-    reading_questions_max_completion_tokens: PositiveInt = 5000
-    reading_opportunity_discovery_max_completion_tokens: PositiveInt = 4400
-    reading_opportunity_review_max_completion_tokens: PositiveInt = 4600
+    reading_passage_max_completion_tokens: PositiveInt = 3500
+    reading_questions_max_completion_tokens: PositiveInt = 8000
+    reading_opportunity_discovery_max_completion_tokens: PositiveInt = 12000
+    reading_opportunity_review_max_completion_tokens: PositiveInt = 14000
     reading_waiting_only: bool = True
     reading_stock_per_band: int = Field(default=3, ge=0, le=50)
     reading_custom_spacing_seconds: float | None = Field(default=None, ge=0, le=120)
@@ -211,7 +211,7 @@ class Settings(BaseSettings):
     reading_review_thinking: OptionalBool = None
     reading_review_reasoning_effort: str = ""
     reading_review_thinking_budget: OptionalInt = None
-    reading_review_max_completion_tokens: OptionalInt = None
+    reading_review_max_completion_tokens: OptionalInt = 12000
     reading_review_timeout_seconds: OptionalSeconds = None
     reading_review_deadline_seconds: OptionalSeconds = None
     reading_review_output_mode: OptionalOutputMode = None

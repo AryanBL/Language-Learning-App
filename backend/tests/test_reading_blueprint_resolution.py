@@ -14,8 +14,8 @@ from app.assessment.reading.contracts import RUBRIC
 from app.assessment.reading.text import ReadingError
 
 EXPECTED_HASHES = {
-    "B2": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
-    "C1": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+    "B2": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
+    "C1": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
 }
 
 
@@ -31,7 +31,7 @@ def test_latest_blueprint_metadata_and_operation_pins(level):
     for context in contexts.values():
         assert context.blueprint.id == context.blueprint.target_band == level
         assert context.blueprint.specs[0].words.model_dump() == {
-            "min": 600, "max": 800, "target": 675,
+            "min": 600, "max": 950, "target": 750,
         }
         configuration.check_context(config, level, context)
     other = "C1" if level == "B2" else "B2"
@@ -54,7 +54,7 @@ def blueprint_assets(tmp_path, monkeypatch):
 )
 def test_stale_blueprint_sources_fail_without_fallback(blueprint_assets, change, code):
     b2 = blueprint_assets / "B2.yaml"
-    stale = b2.read_text().replace("max: 800", "max: 750")
+    stale = b2.read_text().replace("max: 950", "max: 900")
     # A second directory must not act as a fallback after the canonical file fails.
     other = blueprint_assets.parent / "versions" / "2.6.0" / "blueprints"
     other.mkdir()
@@ -117,7 +117,7 @@ def test_running_generation_keeps_original_pin_until_complete(blueprint_assets):
             assert data["blueprint_hash"] == EXPECTED_HASHES["B2"]
             if data.get("segment") == "passage":
                 path = blueprint_assets / "B2.yaml"
-                path.write_text(path.read_text().replace("max: 800", "max: 750"))
+                path.write_text(path.read_text().replace("max: 950", "max: 900"))
             return result
 
     store = RecordingBank()

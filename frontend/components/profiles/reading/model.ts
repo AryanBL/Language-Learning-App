@@ -59,8 +59,8 @@ export type ModuleEvidence = {
   total_correct: number;
   competencies_sampled: string[];
   competencies_correct: string[];
-  competency_groups_supported: string[][];
-  competency_groups_not_supported: string[][];
+  competencies_assessed: string[];
+  competencies_unassessed: string[];
 };
 
 export type ReadingResult = {

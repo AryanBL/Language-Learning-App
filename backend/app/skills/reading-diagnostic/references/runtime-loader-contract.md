@@ -1,6 +1,6 @@
 # Reading v2.6.0 runtime contract
 
-A bank module contains one B2 or C1 passage and ten scoring units. A complete assessment pairs two independently authored modules for twenty scoring units. The blueprint specifies passage bounds, difficulty quotas, competency groups, family caps and extractive limits. The worker initially assigns passage metadata only.
+A bank module contains one B2 or C1 passage and ten scoring units. A complete assessment pairs two independently authored modules for twenty scoring units. The blueprint specifies passage bounds, difficulty quotas, a six-competency coverage minimum, family caps and extractive limits. The worker initially assigns passage metadata only.
 
 1. Write, measure and validate the passage. Freeze text and index its sentences.
 2. Discover a compact inventory from the complete passage. Independently review concepts,
@@ -13,6 +13,6 @@ A bank module contains one B2 or C1 passage and ten scoring units. A complete as
 
 All model-authored question and evidence refs are resolved by the backend. Assessments retain their scoring and placement policies. The versioned opportunity artifact ties selection and qualification to a specific frozen passage. A prose revision invalidates the opportunity artifact and requires new discovery and qualification. Attempt journals are private and redact credentials.
 
-The runtime verifies the exact committed B2 and C1 blueprint hashes and their 600–800 word range
-with a target of 675. Sessions carry the selected blueprint ID, version and hash. Persisted
+The runtime verifies the exact committed B2 and C1 blueprint hashes and their 600–950 word range
+with a target of 750. Sessions carry the selected blueprint ID, version and hash. Persisted
 configurations must match the verified snapshot before delivery or generation recovery.

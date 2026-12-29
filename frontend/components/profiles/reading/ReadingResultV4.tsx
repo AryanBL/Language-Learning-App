@@ -26,8 +26,6 @@ function ModuleEvidenceView({ module, locale }: { module: ModuleEvidence; locale
   const t = copy(locale);
   const names = (ids: string[]) =>
     ids.map(id => competency[id]?.[fa ? 1 : 0] ?? id).join(", ");
-  const groups = (values: string[][]) =>
-    values.map(group => names(group)).join(" · ") || "—";
   const total = moduleTotal(module);
   return <details className="evidence">
     <summary>
@@ -48,30 +46,26 @@ function ModuleEvidenceView({ module, locale }: { module: ModuleEvidence; locale
         </bdi>)}</dd>
       </div>
       <div>
-        <dt>{t("Competencies sampled", "مهارت‌های ارزیابی‌شده")}</dt>
-        <dd>{names(module.competencies_sampled)}</dd>
+        <dt>{t("Competencies assessed", "مهارت‌های ارزیابی‌شده")}</dt>
+        <dd>{names(module.competencies_assessed) || "—"}</dd>
       </div>
       <div>
         <dt>{t("Competencies with correct responses", "مهارت‌های دارای پاسخ درست")}</dt>
         <dd>{names(module.competencies_correct) || "—"}</dd>
       </div>
-      {module.band && <>
-        <div>
-          <dt>{t("Supported competency groups", "گروه‌های دارای شواهد کافی")}</dt>
-          <dd>{groups(module.competency_groups_supported)}</dd>
-        </div>
-        <div>
-          <dt>{t("Competency groups with insufficient evidence", "گروه‌های دارای شواهد ناکافی")}</dt>
-          <dd>{groups(module.competency_groups_not_supported)}</dd>
-        </div>
-      </>}
+      <div>
+        <dt>{t("Unassessed competencies", "مهارت‌های ارزیابی‌نشده")}</dt>
+        <dd>{names(module.competencies_unassessed) || "—"}</dd>
+      </div>
     </dl>
   </details>;
 }
 
 function WeightedResult({ evidence, locale }: { evidence: WeightedEvidence; locale: Interface }) {
   const t = copy(locale);
-  const counts = Object.entries(evidence.difficulty).sort(([, a], [, b]) => a.weight - b.weight);
+  const counts = Object.entries(evidence.difficulty)
+    .filter(([, count]) => count.total > 0)
+    .sort(([, a], [, b]) => a.weight - b.weight);
   const total = counts.reduce((sum, [, count]) => sum + count.total, 0);
   const format = new Intl.NumberFormat(locale);
   const fraction = (value: number, max: number) => `${format.format(value)}/${format.format(max)}`;
@@ -81,8 +75,8 @@ function WeightedResult({ evidence, locale }: { evidence: WeightedEvidence; loca
       "زمان تمام شد. پاسخ‌های ذخیره‌شده ثبت شدند.",
     )}</p>}
     {evidence.valid === 0 && <p>{t(
-      "There were no valid answers. A1 is the lowest band this assessment reports.",
-      "هیچ پاسخ معتبری ثبت نشد. A1 پایین‌ترین سطحی است که این ارزیابی گزارش می‌کند.",
+      "No valid answers were recorded. A1 is the fallback because there is insufficient assessment evidence.",
+      "هیچ پاسخ معتبری ثبت نشد. به دلیل شواهد ناکافی، سطح پیش‌فرض A1 گزارش می‌شود.",
     )}</p>}
     <dl className="profile-details">
       <div><dt>{t("Correct answers", "پاسخ‌های درست")}</dt>

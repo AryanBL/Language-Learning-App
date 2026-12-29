@@ -35,13 +35,15 @@ from .profiles import MODERN
 from .skill import PassagePlan
 from .text import ReadingError
 
-TRACE_FORMAT = 3
+TRACE_FORMAT = 4
 BUDGET_FIELDS = (
     "reading_max_calls_per_module", "reading_max_http_attempts",
     "reading_module_deadline_seconds", "reading_passage_attempts", "reading_question_attempts",
     "reading_length_repairs", "reading_recovery_max_attempts", "reading_similarity_enabled",
     "reading_candidate_attempts", "reading_transport_retries", "reading_question_refinements",
     "reading_independent_review_attempts",
+    "reading_passage_max_completion_tokens", "reading_questions_max_completion_tokens",
+    "reading_review_max_completion_tokens",
     "reading_opportunity_discovery_max_completion_tokens",
     "reading_opportunity_review_max_completion_tokens",
     "reading_free_spacing_seconds", "reading_custom_spacing_seconds",

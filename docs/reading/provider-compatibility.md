@@ -13,3 +13,7 @@ Set the provider and model explicitly for each Reading bank operation.
 Use `python -m app.assessment.reading validate` from the backend to validate configuration locally. The command displays credential presence and effective provider and model. Keep credentials in the existing environment or credential aliases. Attempt logs record safe route metadata and qualitative provider errors.
 
 The offline fixture route uses provider `fixture` and model `synthetic-v1` for all three bank operations. Clear stage output-mode and model-specific sampling or reasoning options when using this fixture route. Mocked transport tests cover provider wire modes. These results establish parsing and pipeline behavior.
+
+## Active stage budgets
+
+The default completion allowances are 3,500 tokens for passage authoring or paragraph repair, 12,000 for suitability or discovery, 14,000 for opportunity review, 8,000 for question authoring, and 12,000 for final blind review. Provider-specific settings still apply. The schema defines maximum record counts and text lengths. Prompts ask for concise content within those limits. A provider interruption or truncated JSON can leave no parseable records to recover, so the worker uses its bounded response retry.

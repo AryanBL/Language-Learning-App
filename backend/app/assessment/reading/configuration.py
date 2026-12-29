@@ -36,7 +36,7 @@ class BlueprintPin(Contract):
 
 
 class AssessmentConfig(AssessmentVersions):
-    snapshot_version: Literal[5]
+    snapshot_version: Literal[6]
     language: Language
     source_manifest: dict[str, str]
     blueprints: dict[str, BlueprintPin]

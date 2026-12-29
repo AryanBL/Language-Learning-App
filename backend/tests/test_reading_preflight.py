@@ -345,12 +345,12 @@ def test_distractor_has_to_be_plausible_and_excluded(
 
 
 @pytest.mark.parametrize("competency", ["R01", "R09"])
-def test_global_opportunities_require_evidence_across_paragraphs(indexed_passage, competency):
+def test_reading_scope_is_independent_of_decisive_evidence(indexed_passage, competency):
     from test_reading_opportunities import fixture_packet
 
     ctx, _, _, _, raw = fixture_packet()
     row = next(r for r in raw["opportunities"] if r["competency"] == competency)
-    row["paragraph_refs"] = list(indexed_passage.paragraphs)
+    row["paragraph_refs"] = ["a"]
     row["evidence_sentence_ids"] = ["a1", "a2"]
     response = preflight.FeasibilityResponse(
         passage_version=indexed_passage.version, opportunities=[preflight.Opportunity(**row)],
@@ -358,8 +358,14 @@ def test_global_opportunities_require_evidence_across_paragraphs(indexed_passage
     proposals, rejected = preflight.qualified_proposals(
         response, indexed_passage, ctx.blueprint.specs[0],
     )
-    assert not proposals
-    assert rejection_codes(rejected)[row["id"]] == {"insufficient_distributed_evidence"}
+    if competency == "R09":
+        assert not proposals
+        assert rejection_codes(rejected)[row["id"]] == {"insufficient_distributed_evidence"}
+    else:
+        assert not rejected
+        assert preflight.reading_scope(indexed_passage, proposals[row["id"]]) == {
+            "mode": "whole_passage", "paragraph_refs": list(indexed_passage.paragraphs),
+        }
     row["evidence_sentence_ids"] = ["a1", "b1"]
     response.opportunities = [preflight.Opportunity(**row)]
     proposals, rejected = preflight.qualified_proposals(

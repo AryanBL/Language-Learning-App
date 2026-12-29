@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 SKILL_VERSION = "2.6.0"
 # Both policies share a version with older files. Verify the committed bytes as well.
 BLUEPRINT_HASHES = MappingProxyType({
-    "B2": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
-    "C1": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+    "B2": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
+    "C1": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
 })
 PREFIX = f"versions/{SKILL_VERSION}/"
 OPERATIONS = {op: PREFIX + op + ".md" for op in ("generate", "review", "refine")}
@@ -83,11 +83,6 @@ class PassageSpec(Contract):
     extractive_max_words: dict[ExtractiveFamily, Positive]
 
 
-class BandRequirement(Contract):
-    band: Band
-    competency_groups: list[list[Competency]]
-
-
 class EvidenceMinimum(Contract):
     anchored_spans_per_answer: Literal[1]
     separated_spans_for_R09: Literal[2]
@@ -104,8 +99,7 @@ class Blueprint(Contract):
     scoring_unit_count: Positive
     require_independent_passages: Literal[True]
     passage_specs: list[PassageSpec]
-    module_competency_groups: list[list[Competency]]
-    band_requirements: list[BandRequirement] = Field(default_factory=list)
+    min_distinct_competencies: Positive
     min_distinct_families: Positive
     max_multiple_choice_units: Annotated[int, Field(ge=0, le=3)]
     selected_units: Bounds
@@ -116,11 +110,6 @@ class Blueprint(Contract):
     @property
     def specs(self) -> list[PassageSpec]:
         return [spec for spec in self.passage_specs for _ in range(spec.count)]
-
-    def groups(self, band: Band):
-        return next(
-            (row.competency_groups for row in self.band_requirements if row.band == band), []
-        )
 
 
 class CompetencyDefinition(Contract):
@@ -174,9 +163,6 @@ class ReadingSkillContext:
         return "\n\n".join(compiled)
 
 
-def covers(ids, groups):
-    return all(set(ids).intersection(group) for group in groups)
-
 
 def family_mix(families, blueprint: Blueprint):
     counts = Counter(families)
@@ -224,8 +210,8 @@ COMPATIBLE: dict[str, tuple[Competency, ...]] = {
     "TRUE_FALSE_NOT_GIVEN": ("R02", "R07", "R08"),
     "REFERENCE_IDENTIFICATION": ("R06",),
     "MATCHING_HEADINGS": ("R05",),
-    "SHORT_ANSWER": ("R02",),
-    "SENTENCE_COMPLETION": ("R02",),
+    "SHORT_ANSWER": ("R02", "R03", "R08"),
+    "SENTENCE_COMPLETION": ("R02", "R03", "R08"),
 }
 
 
@@ -299,12 +285,13 @@ def load_reading_skill(
     require(
         spec.difficulty_quota == policy_v6.QUOTAS[blueprint_id]
         and sum(spec.difficulty_quota.values()) == spec.scoring_units_per_passage
-        and (spec.words.min, spec.words.max, spec.words.target) == (600, 800, 675)
-        and (spec.paragraphs.min, spec.paragraphs.max) == (7, 9)
+        and (spec.words.min, spec.words.max, spec.words.target) == (600, 950, 750)
+        and (spec.paragraphs.min, spec.paragraphs.max) == (7, 11)
         and (spec.family_max_units_per_passage.keys() & EXTRACTIVE)
         == spec.extractive_max_words.keys()
-        and {c for group in bp.module_competency_groups for c in group}
-        <= set(spec.allowed_competencies)
+        and set(spec.allowed_competencies) == ids
+        and bp.min_distinct_competencies == 6
+        and all(n == 6 for n in spec.extractive_max_words.values())
         and all(any(c in COMPATIBLE[f] for f in spec.family_max_units_per_passage)
                 for c in spec.allowed_competencies),
         "invalid_blueprint",
@@ -321,7 +308,7 @@ def load_reading_skill(
     levels = PREFIX + "levels.yaml"
     descriptors = parse(read(levels))
     parts.extend(
-        Fragment("instruction", (levels,), f"{band}: {descriptors[band]}") for band in BANDS
+        Fragment("instruction", (levels,), f"{band}: {descriptors[band]}") for band in BANDS[1:]
     )
     families = PREFIX + "families.yaml"
     parts.append(Fragment("families", (families,), read(families)))

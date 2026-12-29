@@ -111,7 +111,7 @@ def placement(db, attempts, *, review_available=True) -> Placement:
                 level=reading.level if reading else None,
                 status=reading.status if reading else "incomplete",
                 rubric_version=RUBRIC,
-                diverse_evidence=bool(reading and reading.level),
+                diverse_evidence=bool(reading and reading.status == "supported"),
                 evidence=_reading_evidence(db, attempt["id"]) if reading else [],
                 reading=reading,
                 **(report_view(db, attempt["id"]) if reading else {}),
@@ -184,6 +184,8 @@ def placement(db, attempts, *, review_available=True) -> Placement:
     highest = priority(order[-1])
     writing_v2 = any(a.get("writing_v2") for a in attempts)
     weaknesses = [s for s in order if priority(s) == lowest and (lowest < 0 or lowest < highest)]
+    weaknesses = [s for s in weaknesses
+                  if s != "reading" or skills[s].status == "supported"]
     if writing_v2:
         # Operational or evidence gaps do not establish an area of weakness.
         weaknesses = [s for s in weaknesses

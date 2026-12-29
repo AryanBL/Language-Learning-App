@@ -17,7 +17,7 @@ from the passage and cite the decisive evidence_sentence_ids. For a NOT_GIVEN an
 passage absence evidence may stand in for sentence IDs. Assess plausible and
 difficulty_appropriate for authored options, and grammatical and semantic for reference
 alternatives. A reference alternative should be plausible in form and meaning while the specific
-context rules it out. Use null for checks that do not apply. For synthesis, read all relevant paragraphs, cite each necessary contribution across the passage, and explain how their relationship establishes the answer. For NOT_GIVEN, list every passage paragraph and explain why both support and contradiction are absent.
+context rules it out. Use null for checks that do not apply. Read the entire passage for overall meaning, synthesis and author purpose. Cite only the evidence needed to answer the question. For synthesis, explain how the separate contributions establish the answer together. For NOT_GIVEN, list every passage paragraph and explain why both support and contradiction are absent.
 
 For a solved R09 item, return synthesis with requires_combination, contributions (paragraph ref and what it establishes), and explanation. Try answering from each paragraph alone. If any one paragraph suffices, mark requires_combination false and identify that paragraph. When it is true, cite evidence from each necessary paragraph and explain how the answer depends on combining those contributions. Two citations that establish the same fact do not constitute synthesis. Use confidence and the explanation to report any uncertainty about the reading or support.
 

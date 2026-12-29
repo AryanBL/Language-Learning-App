@@ -208,10 +208,7 @@ def score(db, a, row, reason):
             public, keys, {u.id: row["frozen"][prefix + u.id] for u in public.scoring_units}
         )
         scores.update({prefix + k: v for k, v in outcomes.items()})
-        groups = a["reading_config"]["blueprints"][m["blueprint_id"]]["definition"][
-            "module_competency_groups"
-        ]
-        module = policy_v6.evidence(public, outcomes, groups, reason)
+        module = policy_v6.evidence(public, outcomes, reason)
         evidence.append(module.model_dump())
         for unit in public.scoring_units:
             if outcomes[unit.id] == "answered_correctly":
@@ -249,10 +246,10 @@ def finish(db, a):
         weighted=WeightedEvidence.model_validate({
             key: evidence[key] for key in WeightedEvidence.model_fields
         }),
-        status="supported",
+        status="supported" if evidence["valid"] else "inconclusive",
         level=evidence["placement"],
         modules=evidence["modules"],
-        reasons=[],
+        reasons=[] if evidence["valid"] else ["insufficient_assessment_evidence"],
         limitation="Pilot estimate. Timing and thresholds await calibration.",
         fixture=evidence["fixture"],
         assessment_versions=cfg.versions(),
