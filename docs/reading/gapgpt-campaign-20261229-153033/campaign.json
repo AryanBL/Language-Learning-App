@@ -1,0 +1,3414 @@
+{
+  "campaign_id": "fcf85ecf-5855-4979-bd28-003ec50b68bc",
+  "status": "failed",
+  "started": {
+    "timestamp_utc": "2026-12-29T15:31:43.110576Z",
+    "timestamp_local": "2026-12-29T19:01:43.110576+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 19:01:43 +0330",
+    "filename": "20261229-190143+0330"
+  },
+  "completed": {
+    "timestamp_utc": "2026-12-29T15:33:23.803394Z",
+    "timestamp_local": "2026-12-29T19:03:23.803394+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 19:03:23 +0330",
+    "filename": "20261229-190323+0330"
+  },
+  "approved_sessions": 0,
+  "bank_approval_completed": false,
+  "sessions": {
+    "B2": {
+      "session_id": "746fa48a-7095-43c5-92eb-ba0ed3e36a4f",
+      "level": "B2",
+      "started": {
+        "timestamp_utc": "2026-12-29T15:31:43.890339Z",
+        "timestamp_local": "2026-12-29T19:01:43.890339+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 19:01:43 +0330",
+        "filename": "20261229-190143+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-29T15:33:16.368614Z",
+        "timestamp_local": "2026-12-29T19:03:16.368614+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 19:03:16 +0330",
+        "filename": "20261229-190316+0330"
+      },
+      "trace": "b2-746fa48a-7095-43c5-92eb-ba0ed3e36a4f/trace.json",
+      "outcome": "blocking_structural_defect",
+      "partial": false,
+      "blueprint_id": "B2",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 4,
+        "request_budget_used": 4,
+        "call_counts": {
+          "passage": 1,
+          "opportunity_review": 1,
+          "question_feasibility": 2
+        },
+        "trace_usage": {
+          "operations": 4,
+          "input_tokens": {
+            "sum": 14424,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 19317,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 4893,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.0050994,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "requests_attempted": 4,
+          "responses_received": 4,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "validation_failures": 2,
+          "reported_total_tokens": {
+            "sum": 19317,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 14424,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4893,
+            "observations": 4
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "passage_length_check": "passed",
+        "question_feasibility": "failed",
+        "opportunity_review_draft": "passed",
+        "question_feasibility_draft": "passed"
+      },
+      "defects": [
+        {
+          "code": "no_feasible_allocation",
+          "path": [
+            "passages",
+            "passage-a"
+          ],
+          "stage": "question_feasibility",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+          "observed": {
+            "approved": [
+              "op4-a2-funding",
+              "op5-b1-delay",
+              "op6-b1-deed",
+              "op7-b2-arithmetic"
+            ],
+            "discarded": [
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "op8-c1-concession"
+                ],
+                "stage": "question_feasibility",
+                "entity": "op8-c1-concession",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "It was a small move, barely a concession, but it changed the room.",
+                    "paragraph": "d",
+                    "sentence_id": "d6"
+                  },
+                  {
+                    "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                    "paragraph": "h",
+                    "sentence_id": "h6"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "It was a small move, barely a concession, but it changed the room.",
+                      "paragraph": "d",
+                      "sentence_id": "d6"
+                    },
+                    {
+                      "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                      "paragraph": "h",
+                      "sentence_id": "h6"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op8-c1-concession",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Small concession deliberately reframes decision rather than yields.",
+                    "task_id": null,
+                    "reasoning": "Distinguish strategic intent from stated concession.",
+                    "competency": "R07",
+                    "difficulty": "C1",
+                    "explanation": "Barely concession changes room and ownership.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "d",
+                      "h"
+                    ],
+                    "evidence_sentence_ids": [
+                      "d6",
+                      "h6"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op8-c1-concession",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Small concession deliberately reframes decision rather than yields.",
+                  "task_id": null,
+                  "reasoning": "Distinguish strategic intent from stated concession.",
+                  "competency": "R07",
+                  "difficulty": "C1",
+                  "explanation": "Barely concession changes room and ownership.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "d",
+                    "h"
+                  ],
+                  "evidence_sentence_ids": [
+                    "d6",
+                    "h6"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "op9-c2-speed"
+                ],
+                "stage": "question_feasibility",
+                "entity": "op9-c2-speed",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "Her position was not simply that money mattered less than people; it was that a decision made too quickly would be felt for years, while a decision made slowly could still fail, but at least it would be theirs.",
+                    "paragraph": "e",
+                    "sentence_id": "e5"
+                  },
+                  {
+                    "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                    "paragraph": "h",
+                    "sentence_id": "h6"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "Her position was not simply that money mattered less than people; it was that a decision made too quickly would be felt for years, while a decision made slowly could still fail, but at least it would be theirs.",
+                      "paragraph": "e",
+                      "sentence_id": "e5"
+                    },
+                    {
+                      "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                      "paragraph": "h",
+                      "sentence_id": "h6"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op9-c2-speed",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Slow decision may fail but remains community-owned.",
+                    "task_id": null,
+                    "reasoning": "Integrate speed, risk and ownership across paragraphs.",
+                    "competency": "R09",
+                    "difficulty": "C2",
+                    "explanation": "Delay can fail, yet decision belongs to more.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "e",
+                      "h"
+                    ],
+                    "evidence_sentence_ids": [
+                      "e5",
+                      "h6"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op9-c2-speed",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Slow decision may fail but remains community-owned.",
+                  "task_id": null,
+                  "reasoning": "Integrate speed, risk and ownership across paragraphs.",
+                  "competency": "R09",
+                  "difficulty": "C2",
+                  "explanation": "Delay can fail, yet decision belongs to more.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "e",
+                    "h"
+                  ],
+                  "evidence_sentence_ids": [
+                    "e5",
+                    "h6"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "op10-c2-count"
+                ],
+                "stage": "question_feasibility",
+                "entity": "op10-c2-count",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "She was careful to say that she did not think Mr. Hale was dishonest, only that he counted money and she counted people.",
+                    "paragraph": "c",
+                    "sentence_id": "c6"
+                  },
+                  {
+                    "text": "Afterward, in the corridor, he said that he had counted money because someone had to, and she said she had counted people because someone had to, and neither of them was wrong.",
+                    "paragraph": "h",
+                    "sentence_id": "h4"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "She was careful to say that she did not think Mr. Hale was dishonest, only that he counted money and she counted people.",
+                      "paragraph": "c",
+                      "sentence_id": "c6"
+                    },
+                    {
+                      "text": "Afterward, in the corridor, he said that he had counted money because someone had to, and she said she had counted people because someone had to, and neither of them was wrong.",
+                      "paragraph": "h",
+                      "sentence_id": "h4"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op10-c2-count",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Counting money and counting people both legitimate.",
+                    "task_id": null,
+                    "reasoning": "Distinguish each perspective's partial validity.",
+                    "competency": "R07",
+                    "difficulty": "C2",
+                    "explanation": "Neither counting is wrong; different duties collide.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "c",
+                      "h"
+                    ],
+                    "evidence_sentence_ids": [
+                      "c6",
+                      "h4"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op10-c2-count",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Counting money and counting people both legitimate.",
+                  "task_id": null,
+                  "reasoning": "Distinguish each perspective's partial validity.",
+                  "competency": "R07",
+                  "difficulty": "C2",
+                  "explanation": "Neither counting is wrong; different duties collide.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "c",
+                    "h"
+                  ],
+                  "evidence_sentence_ids": [
+                    "c6",
+                    "h4"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_extractive_span",
+                "path": [
+                  "opportunities",
+                  "op1-a1-roof"
+                ],
+                "stage": "opportunity_review",
+                "entity": "op1-a1-roof",
+                "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "Most of the neighbours had come for one reason: the council wanted to sell the small plot behind the hall to a developer, and the money would pay for repairs.",
+                    "paragraph": "a",
+                    "sentence_id": "a4"
+                  },
+                  {
+                    "text": "Nobody disagreed that the roof leaked.",
+                    "paragraph": "a",
+                    "sentence_id": "a5"
+                  }
+                ],
+                "expected": "Use one exact extract within the family word limit.",
+                "observed": {
+                  "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                  "evidence": [
+                    {
+                      "text": "Most of the neighbours had come for one reason: the council wanted to sell the small plot behind the hall to a developer, and the money would pay for repairs.",
+                      "paragraph": "a",
+                      "sentence_id": "a4"
+                    },
+                    {
+                      "text": "Nobody disagreed that the roof leaked.",
+                      "paragraph": "a",
+                      "sentence_id": "a5"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op1-a1-roof",
+                    "family": "SHORT_ANSWER",
+                    "concept": "Explicit fact: roof leaks, so nobody disagrees.",
+                    "task_id": null,
+                    "reasoning": "Locate stated everyday fact in opening paragraphs.",
+                    "competency": "R02",
+                    "difficulty": "A1",
+                    "explanation": "Opening states council wants sale; roof leak undisputed.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "a"
+                    ],
+                    "evidence_sentence_ids": [
+                      "a4",
+                      "a5"
+                    ]
+                  },
+                  "review_findings": {
+                    "id": "op1-a1-roof",
+                    "answer": "The roof leaks.",
+                    "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                    "quality": "strong",
+                    "reference": null,
+                    "rejection_code": null,
+                    "distractors_feasible": true,
+                    "estimated_difficulty": "A1",
+                    "evidence_sentence_ids": [
+                      "a5"
+                    ]
+                  },
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op1-a1-roof",
+                  "family": "SHORT_ANSWER",
+                  "concept": "Explicit fact: roof leaks, so nobody disagrees.",
+                  "task_id": null,
+                  "reasoning": "Locate stated everyday fact in opening paragraphs.",
+                  "competency": "R02",
+                  "difficulty": "A1",
+                  "explanation": "Opening states council wants sale; roof leak undisputed.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "a"
+                  ],
+                  "evidence_sentence_ids": [
+                    "a4",
+                    "a5"
+                  ]
+                },
+                "required_correction": "Use one exact extract within the family word limit.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_extractive_span",
+                "path": [
+                  "opportunities",
+                  "op2-a1-time"
+                ],
+                "stage": "opportunity_review",
+                "entity": "op2-a1-time",
+                "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "The heating was broken again, and the meeting had already run forty minutes past its usual end.",
+                    "paragraph": "a",
+                    "sentence_id": "a3"
+                  }
+                ],
+                "expected": "Use one exact extract within the family word limit.",
+                "observed": {
+                  "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                  "evidence": [
+                    {
+                      "text": "The heating was broken again, and the meeting had already run forty minutes past its usual end.",
+                      "paragraph": "a",
+                      "sentence_id": "a3"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op2-a1-time",
+                    "family": "SHORT_ANSWER",
+                    "concept": "Explicit meeting length: forty minutes past usual end.",
+                    "task_id": null,
+                    "reasoning": "Recognize concrete time detail in simple clause.",
+                    "competency": "R02",
+                    "difficulty": "A1",
+                    "explanation": "Sentence a3 states meeting ran forty minutes past usual end.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "a"
+                    ],
+                    "evidence_sentence_ids": [
+                      "a3"
+                    ]
+                  },
+                  "review_findings": {
+                    "id": "op2-a1-time",
+                    "answer": "Forty minutes",
+                    "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                    "quality": "strong",
+                    "reference": null,
+                    "rejection_code": null,
+                    "distractors_feasible": true,
+                    "estimated_difficulty": "A1",
+                    "evidence_sentence_ids": [
+                      "a3"
+                    ]
+                  },
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op2-a1-time",
+                  "family": "SHORT_ANSWER",
+                  "concept": "Explicit meeting length: forty minutes past usual end.",
+                  "task_id": null,
+                  "reasoning": "Recognize concrete time detail in simple clause.",
+                  "competency": "R02",
+                  "difficulty": "A1",
+                  "explanation": "Sentence a3 states meeting ran forty minutes past usual end.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "a"
+                  ],
+                  "evidence_sentence_ids": [
+                    "a3"
+                  ]
+                },
+                "required_correction": "Use one exact extract within the family word limit.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_extractive_span",
+                "path": [
+                  "opportunities",
+                  "op3-a2-offer"
+                ],
+                "stage": "opportunity_review",
+                "entity": "op3-a2-offer",
+                "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "Offer: thirty thousand.",
+                    "paragraph": "b",
+                    "sentence_id": "b6"
+                  }
+                ],
+                "expected": "Use one exact extract within the family word limit.",
+                "observed": {
+                  "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                  "evidence": [
+                    {
+                      "text": "Offer: thirty thousand.",
+                      "paragraph": "b",
+                      "sentence_id": "b6"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "op3-a2-offer",
+                    "family": "SENTENCE_COMPLETION",
+                    "concept": "Developer's offer amount via basic paraphrase.",
+                    "task_id": null,
+                    "reasoning": "Find predictable figure in straightforward list.",
+                    "competency": "R02",
+                    "difficulty": "A2",
+                    "explanation": "Offer: thirty thousand stated plainly.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "b"
+                    ],
+                    "evidence_sentence_ids": [
+                      "b6"
+                    ]
+                  },
+                  "review_findings": {
+                    "id": "op3-a2-offer",
+                    "answer": "Thirty thousand",
+                    "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                    "quality": "strong",
+                    "reference": null,
+                    "rejection_code": null,
+                    "distractors_feasible": true,
+                    "estimated_difficulty": "A2",
+                    "evidence_sentence_ids": [
+                      "b6"
+                    ]
+                  },
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "op3-a2-offer",
+                  "family": "SENTENCE_COMPLETION",
+                  "concept": "Developer's offer amount via basic paraphrase.",
+                  "task_id": null,
+                  "reasoning": "Find predictable figure in straightforward list.",
+                  "competency": "R02",
+                  "difficulty": "A2",
+                  "explanation": "Offer: thirty thousand stated plainly.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "b"
+                  ],
+                  "evidence_sentence_ids": [
+                    "b6"
+                  ]
+                },
+                "required_correction": "Use one exact extract within the family word limit.",
+                "available_identifiers": [],
+                "alternative_opportunities": [
+                  "op4-a2-funding"
+                ]
+              }
+            ],
+            "passage_issue": null,
+            "passage_repairs": []
+          },
+          "severity": null,
+          "recoverability": "repair_component",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "question_feasibility",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 4,
+        "logical_operations_completed": 4,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 4,
+          "requests_attempted": 4,
+          "responses_received": 4,
+          "validation_failures": 2,
+          "input_tokens": {
+            "sum": 14424,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 4893,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 19317,
+            "observations": 4
+          },
+          "reported_total_tokens": {
+            "sum": 19317,
+            "observations": 4
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 14424,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4893,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.0050994,
+            "observations": 4
+          }
+        },
+        "http_attempts_by_stage": {
+          "opportunity_review": 1,
+          "passage": 1,
+          "question_feasibility": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 4
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 4
+        },
+        "observed_content_responses": 4,
+        "decoded_json_responses": 4,
+        "structurally_valid_responses": 2,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "no_feasible_allocation"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "fadf0b93-fdc5-45dd-a1dc-5e9fd7469413",
+          "status": "rejected",
+          "attempt_id": "9c5a1f1e-1296-4c55-9f3d-93e31373649b",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 717,
+          "final_words": 717,
+          "stages": {
+            "passage_draft": "passed",
+            "passage_length_check": "passed",
+            "question_feasibility": "failed",
+            "opportunity_review_draft": "passed",
+            "question_feasibility_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "no_feasible_allocation",
+              "path": [
+                "passages",
+                "passage-a"
+              ],
+              "stage": "question_feasibility",
+              "entity": "passage-a",
+              "category": "structural",
+              "expected": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+              "observed": {
+                "approved": [
+                  "op4-a2-funding",
+                  "op5-b1-delay",
+                  "op6-b1-deed",
+                  "op7-b2-arithmetic"
+                ],
+                "discarded": [
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "op8-c1-concession"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "op8-c1-concession",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "It was a small move, barely a concession, but it changed the room.",
+                        "paragraph": "d",
+                        "sentence_id": "d6"
+                      },
+                      {
+                        "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                        "paragraph": "h",
+                        "sentence_id": "h6"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "It was a small move, barely a concession, but it changed the room.",
+                          "paragraph": "d",
+                          "sentence_id": "d6"
+                        },
+                        {
+                          "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                          "paragraph": "h",
+                          "sentence_id": "h6"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op8-c1-concession",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Small concession deliberately reframes decision rather than yields.",
+                        "task_id": null,
+                        "reasoning": "Distinguish strategic intent from stated concession.",
+                        "competency": "R07",
+                        "difficulty": "C1",
+                        "explanation": "Barely concession changes room and ownership.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "d",
+                          "h"
+                        ],
+                        "evidence_sentence_ids": [
+                          "d6",
+                          "h6"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op8-c1-concession",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Small concession deliberately reframes decision rather than yields.",
+                      "task_id": null,
+                      "reasoning": "Distinguish strategic intent from stated concession.",
+                      "competency": "R07",
+                      "difficulty": "C1",
+                      "explanation": "Barely concession changes room and ownership.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "d",
+                        "h"
+                      ],
+                      "evidence_sentence_ids": [
+                        "d6",
+                        "h6"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "op9-c2-speed"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "op9-c2-speed",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "Her position was not simply that money mattered less than people; it was that a decision made too quickly would be felt for years, while a decision made slowly could still fail, but at least it would be theirs.",
+                        "paragraph": "e",
+                        "sentence_id": "e5"
+                      },
+                      {
+                        "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                        "paragraph": "h",
+                        "sentence_id": "h6"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "Her position was not simply that money mattered less than people; it was that a decision made too quickly would be felt for years, while a decision made slowly could still fail, but at least it would be theirs.",
+                          "paragraph": "e",
+                          "sentence_id": "e5"
+                        },
+                        {
+                          "text": "What changed was that the village had bought itself time, and the decision, whatever it became, would now belong to more of them.",
+                          "paragraph": "h",
+                          "sentence_id": "h6"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op9-c2-speed",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Slow decision may fail but remains community-owned.",
+                        "task_id": null,
+                        "reasoning": "Integrate speed, risk and ownership across paragraphs.",
+                        "competency": "R09",
+                        "difficulty": "C2",
+                        "explanation": "Delay can fail, yet decision belongs to more.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "e",
+                          "h"
+                        ],
+                        "evidence_sentence_ids": [
+                          "e5",
+                          "h6"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op9-c2-speed",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Slow decision may fail but remains community-owned.",
+                      "task_id": null,
+                      "reasoning": "Integrate speed, risk and ownership across paragraphs.",
+                      "competency": "R09",
+                      "difficulty": "C2",
+                      "explanation": "Delay can fail, yet decision belongs to more.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "e",
+                        "h"
+                      ],
+                      "evidence_sentence_ids": [
+                        "e5",
+                        "h6"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "op10-c2-count"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "op10-c2-count",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "She was careful to say that she did not think Mr. Hale was dishonest, only that he counted money and she counted people.",
+                        "paragraph": "c",
+                        "sentence_id": "c6"
+                      },
+                      {
+                        "text": "Afterward, in the corridor, he said that he had counted money because someone had to, and she said she had counted people because someone had to, and neither of them was wrong.",
+                        "paragraph": "h",
+                        "sentence_id": "h4"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "She was careful to say that she did not think Mr. Hale was dishonest, only that he counted money and she counted people.",
+                          "paragraph": "c",
+                          "sentence_id": "c6"
+                        },
+                        {
+                          "text": "Afterward, in the corridor, he said that he had counted money because someone had to, and she said she had counted people because someone had to, and neither of them was wrong.",
+                          "paragraph": "h",
+                          "sentence_id": "h4"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op10-c2-count",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Counting money and counting people both legitimate.",
+                        "task_id": null,
+                        "reasoning": "Distinguish each perspective's partial validity.",
+                        "competency": "R07",
+                        "difficulty": "C2",
+                        "explanation": "Neither counting is wrong; different duties collide.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "c",
+                          "h"
+                        ],
+                        "evidence_sentence_ids": [
+                          "c6",
+                          "h4"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op10-c2-count",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Counting money and counting people both legitimate.",
+                      "task_id": null,
+                      "reasoning": "Distinguish each perspective's partial validity.",
+                      "competency": "R07",
+                      "difficulty": "C2",
+                      "explanation": "Neither counting is wrong; different duties collide.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "c",
+                        "h"
+                      ],
+                      "evidence_sentence_ids": [
+                        "c6",
+                        "h4"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_extractive_span",
+                    "path": [
+                      "opportunities",
+                      "op1-a1-roof"
+                    ],
+                    "stage": "opportunity_review",
+                    "entity": "op1-a1-roof",
+                    "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "Most of the neighbours had come for one reason: the council wanted to sell the small plot behind the hall to a developer, and the money would pay for repairs.",
+                        "paragraph": "a",
+                        "sentence_id": "a4"
+                      },
+                      {
+                        "text": "Nobody disagreed that the roof leaked.",
+                        "paragraph": "a",
+                        "sentence_id": "a5"
+                      }
+                    ],
+                    "expected": "Use one exact extract within the family word limit.",
+                    "observed": {
+                      "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                      "evidence": [
+                        {
+                          "text": "Most of the neighbours had come for one reason: the council wanted to sell the small plot behind the hall to a developer, and the money would pay for repairs.",
+                          "paragraph": "a",
+                          "sentence_id": "a4"
+                        },
+                        {
+                          "text": "Nobody disagreed that the roof leaked.",
+                          "paragraph": "a",
+                          "sentence_id": "a5"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op1-a1-roof",
+                        "family": "SHORT_ANSWER",
+                        "concept": "Explicit fact: roof leaks, so nobody disagrees.",
+                        "task_id": null,
+                        "reasoning": "Locate stated everyday fact in opening paragraphs.",
+                        "competency": "R02",
+                        "difficulty": "A1",
+                        "explanation": "Opening states council wants sale; roof leak undisputed.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "a"
+                        ],
+                        "evidence_sentence_ids": [
+                          "a4",
+                          "a5"
+                        ]
+                      },
+                      "review_findings": {
+                        "id": "op1-a1-roof",
+                        "answer": "The roof leaks.",
+                        "reason": "Explicit everyday fact in the opening paragraphs, solvable by direct location.",
+                        "quality": "strong",
+                        "reference": null,
+                        "rejection_code": null,
+                        "distractors_feasible": true,
+                        "estimated_difficulty": "A1",
+                        "evidence_sentence_ids": [
+                          "a5"
+                        ]
+                      },
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op1-a1-roof",
+                      "family": "SHORT_ANSWER",
+                      "concept": "Explicit fact: roof leaks, so nobody disagrees.",
+                      "task_id": null,
+                      "reasoning": "Locate stated everyday fact in opening paragraphs.",
+                      "competency": "R02",
+                      "difficulty": "A1",
+                      "explanation": "Opening states council wants sale; roof leak undisputed.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "a"
+                      ],
+                      "evidence_sentence_ids": [
+                        "a4",
+                        "a5"
+                      ]
+                    },
+                    "required_correction": "Use one exact extract within the family word limit.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_extractive_span",
+                    "path": [
+                      "opportunities",
+                      "op2-a1-time"
+                    ],
+                    "stage": "opportunity_review",
+                    "entity": "op2-a1-time",
+                    "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "The heating was broken again, and the meeting had already run forty minutes past its usual end.",
+                        "paragraph": "a",
+                        "sentence_id": "a3"
+                      }
+                    ],
+                    "expected": "Use one exact extract within the family word limit.",
+                    "observed": {
+                      "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                      "evidence": [
+                        {
+                          "text": "The heating was broken again, and the meeting had already run forty minutes past its usual end.",
+                          "paragraph": "a",
+                          "sentence_id": "a3"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op2-a1-time",
+                        "family": "SHORT_ANSWER",
+                        "concept": "Explicit meeting length: forty minutes past usual end.",
+                        "task_id": null,
+                        "reasoning": "Recognize concrete time detail in simple clause.",
+                        "competency": "R02",
+                        "difficulty": "A1",
+                        "explanation": "Sentence a3 states meeting ran forty minutes past usual end.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "a"
+                        ],
+                        "evidence_sentence_ids": [
+                          "a3"
+                        ]
+                      },
+                      "review_findings": {
+                        "id": "op2-a1-time",
+                        "answer": "Forty minutes",
+                        "reason": "Concrete time detail in a short simple clause, explicit and unambiguous.",
+                        "quality": "strong",
+                        "reference": null,
+                        "rejection_code": null,
+                        "distractors_feasible": true,
+                        "estimated_difficulty": "A1",
+                        "evidence_sentence_ids": [
+                          "a3"
+                        ]
+                      },
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op2-a1-time",
+                      "family": "SHORT_ANSWER",
+                      "concept": "Explicit meeting length: forty minutes past usual end.",
+                      "task_id": null,
+                      "reasoning": "Recognize concrete time detail in simple clause.",
+                      "competency": "R02",
+                      "difficulty": "A1",
+                      "explanation": "Sentence a3 states meeting ran forty minutes past usual end.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "a"
+                      ],
+                      "evidence_sentence_ids": [
+                        "a3"
+                      ]
+                    },
+                    "required_correction": "Use one exact extract within the family word limit.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_extractive_span",
+                    "path": [
+                      "opportunities",
+                      "op3-a2-offer"
+                    ],
+                    "stage": "opportunity_review",
+                    "entity": "op3-a2-offer",
+                    "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "Offer: thirty thousand.",
+                        "paragraph": "b",
+                        "sentence_id": "b6"
+                      }
+                    ],
+                    "expected": "Use one exact extract within the family word limit.",
+                    "observed": {
+                      "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                      "evidence": [
+                        {
+                          "text": "Offer: thirty thousand.",
+                          "paragraph": "b",
+                          "sentence_id": "b6"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "op3-a2-offer",
+                        "family": "SENTENCE_COMPLETION",
+                        "concept": "Developer's offer amount via basic paraphrase.",
+                        "task_id": null,
+                        "reasoning": "Find predictable figure in straightforward list.",
+                        "competency": "R02",
+                        "difficulty": "A2",
+                        "explanation": "Offer: thirty thousand stated plainly.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "b"
+                        ],
+                        "evidence_sentence_ids": [
+                          "b6"
+                        ]
+                      },
+                      "review_findings": {
+                        "id": "op3-a2-offer",
+                        "answer": "Thirty thousand",
+                        "reason": "Predictable figure in a straightforward list; slight paraphrase needed for the completion frame.",
+                        "quality": "strong",
+                        "reference": null,
+                        "rejection_code": null,
+                        "distractors_feasible": true,
+                        "estimated_difficulty": "A2",
+                        "evidence_sentence_ids": [
+                          "b6"
+                        ]
+                      },
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "op3-a2-offer",
+                      "family": "SENTENCE_COMPLETION",
+                      "concept": "Developer's offer amount via basic paraphrase.",
+                      "task_id": null,
+                      "reasoning": "Find predictable figure in straightforward list.",
+                      "competency": "R02",
+                      "difficulty": "A2",
+                      "explanation": "Offer: thirty thousand stated plainly.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "b"
+                      ],
+                      "evidence_sentence_ids": [
+                        "b6"
+                      ]
+                    },
+                    "required_correction": "Use one exact extract within the family word limit.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": [
+                      "op4-a2-funding"
+                    ]
+                  }
+                ],
+                "passage_issue": null,
+                "passage_repairs": []
+              },
+              "severity": null,
+              "recoverability": "repair_component",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "session_id": "2dbf1be8-c29f-4691-9ec9-ac7633988703",
+      "level": "C1",
+      "started": {
+        "timestamp_utc": "2026-12-29T15:31:43.890718Z",
+        "timestamp_local": "2026-12-29T19:01:43.890718+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 19:01:43 +0330",
+        "filename": "20261229-190143+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-29T15:33:23.593452Z",
+        "timestamp_local": "2026-12-29T19:03:23.593452+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 19:03:23 +0330",
+        "filename": "20261229-190323+0330"
+      },
+      "trace": "c1-2dbf1be8-c29f-4691-9ec9-ac7633988703/trace.json",
+      "outcome": "blocking_structural_defect",
+      "partial": false,
+      "blueprint_id": "C1",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 4,
+        "request_budget_used": 4,
+        "call_counts": {
+          "passage": 1,
+          "opportunity_review": 1,
+          "question_feasibility": 2
+        },
+        "trace_usage": {
+          "operations": 4,
+          "input_tokens": {
+            "sum": 13999,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 18538,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 4539,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.004823249999999999,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "requests_attempted": 4,
+          "responses_received": 4,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "validation_failures": 2,
+          "reported_total_tokens": {
+            "sum": 18538,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 13999,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4539,
+            "observations": 4
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "passage_length_check": "passed",
+        "question_feasibility": "failed",
+        "opportunity_review_draft": "passed",
+        "question_feasibility_draft": "passed"
+      },
+      "defects": [
+        {
+          "code": "no_feasible_allocation",
+          "path": [
+            "passages",
+            "passage-a"
+          ],
+          "stage": "question_feasibility",
+          "entity": "passage-a",
+          "category": "structural",
+          "expected": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+          "observed": {
+            "approved": [
+              "bell-a1-when",
+              "bell-a2-signal",
+              "bell-b2-example",
+              "bell-c1-honest"
+            ],
+            "discarded": [
+              {
+                "code": "invalid_task_package",
+                "path": [
+                  "opportunities",
+                  "bell-a1-object"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-a1-object",
+                "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "My grandmother kept a small brass bell on her kitchen windowsill.",
+                    "paragraph": "a",
+                    "sentence_id": "a1"
+                  }
+                ],
+                "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "observed": {
+                  "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                  "evidence": [
+                    {
+                      "text": "My grandmother kept a small brass bell on her kitchen windowsill.",
+                      "paragraph": "a",
+                      "sentence_id": "a1"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-a1-object",
+                    "family": "TRUE_FALSE_NOT_GIVEN",
+                    "concept": "Bell location on kitchen windowsill",
+                    "task_id": null,
+                    "reasoning": "Verify concrete object and place",
+                    "competency": "R02",
+                    "difficulty": "A1",
+                    "explanation": "Sentence a1 states bell on windowsill.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "a"
+                    ],
+                    "evidence_sentence_ids": [
+                      "a1"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-a1-object",
+                  "family": "TRUE_FALSE_NOT_GIVEN",
+                  "concept": "Bell location on kitchen windowsill",
+                  "task_id": null,
+                  "reasoning": "Verify concrete object and place",
+                  "competency": "R02",
+                  "difficulty": "A1",
+                  "explanation": "Sentence a1 states bell on windowsill.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "a"
+                  ],
+                  "evidence_sentence_ids": [
+                    "a1"
+                  ]
+                },
+                "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "available_identifiers": [],
+                "alternative_opportunities": [
+                  "bell-a1-when"
+                ]
+              },
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "bell-b1-purpose"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-b1-purpose",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                    "paragraph": "a",
+                    "sentence_id": "a4"
+                  },
+                  {
+                    "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                    "paragraph": "b",
+                    "sentence_id": "b4"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                      "paragraph": "a",
+                      "sentence_id": "a4"
+                    },
+                    {
+                      "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                      "paragraph": "b",
+                      "sentence_id": "b4"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-b1-purpose",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Bell's consistent purpose across homes",
+                    "task_id": null,
+                    "reasoning": "Combine opening and paragraph b clues",
+                    "competency": "R01",
+                    "difficulty": "B1",
+                    "explanation": "Both gatherings share unifying purpose.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "a",
+                      "b"
+                    ],
+                    "evidence_sentence_ids": [
+                      "a4",
+                      "b4"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-b1-purpose",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Bell's consistent purpose across homes",
+                  "task_id": null,
+                  "reasoning": "Combine opening and paragraph b clues",
+                  "competency": "R01",
+                  "difficulty": "B1",
+                  "explanation": "Both gatherings share unifying purpose.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "a",
+                    "b"
+                  ],
+                  "evidence_sentence_ids": [
+                    "a4",
+                    "b4"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "incompatible_task",
+                "path": [
+                  "opportunities",
+                  "bell-b2-history"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-b2-history",
+                "reason": "Use an allowed family that can assess this competency.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "This small fact changed how I heard it.",
+                    "paragraph": "b",
+                    "sentence_id": "b5"
+                  },
+                  {
+                    "text": "The bell was a habit with a history.",
+                    "paragraph": "b",
+                    "sentence_id": "b6"
+                  }
+                ],
+                "expected": "Use an allowed family that can assess this competency.",
+                "observed": {
+                  "reason": "Use an allowed family that can assess this competency.",
+                  "evidence": [
+                    {
+                      "text": "This small fact changed how I heard it.",
+                      "paragraph": "b",
+                      "sentence_id": "b5"
+                    },
+                    {
+                      "text": "The bell was a habit with a history.",
+                      "paragraph": "b",
+                      "sentence_id": "b6"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-b2-history",
+                    "family": "SENTENCE_COMPLETION",
+                    "concept": "Small fact changes hearing of bell",
+                    "task_id": null,
+                    "reasoning": "Link claim b5 to support b6",
+                    "competency": "R08",
+                    "difficulty": "B2",
+                    "explanation": "Habit-with-history claim restates changed perception.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "b"
+                    ],
+                    "evidence_sentence_ids": [
+                      "b5",
+                      "b6"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-b2-history",
+                  "family": "SENTENCE_COMPLETION",
+                  "concept": "Small fact changes hearing of bell",
+                  "task_id": null,
+                  "reasoning": "Link claim b5 to support b6",
+                  "competency": "R08",
+                  "difficulty": "B2",
+                  "explanation": "Habit-with-history claim restates changed perception.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "b"
+                  ],
+                  "evidence_sentence_ids": [
+                    "b5",
+                    "b6"
+                  ]
+                },
+                "required_correction": "Use an allowed family that can assess this competency.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_task_package",
+                "path": [
+                  "opportunities",
+                  "bell-c1-scholars"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-c1-scholars",
+                "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "Others insist that this fragility is precisely what makes collective memory honest: it persists only as long as it is lived, not merely displayed.",
+                    "paragraph": "e",
+                    "sentence_id": "e3"
+                  },
+                  {
+                    "text": "Yet the two views are not as opposed as they seem.",
+                    "paragraph": "f",
+                    "sentence_id": "f1"
+                  },
+                  {
+                    "text": "What appears fragile is often resilient in a different register.",
+                    "paragraph": "f",
+                    "sentence_id": "f2"
+                  }
+                ],
+                "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "observed": {
+                  "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                  "evidence": [
+                    {
+                      "text": "Others insist that this fragility is precisely what makes collective memory honest: it persists only as long as it is lived, not merely displayed.",
+                      "paragraph": "e",
+                      "sentence_id": "e3"
+                    },
+                    {
+                      "text": "Yet the two views are not as opposed as they seem.",
+                      "paragraph": "f",
+                      "sentence_id": "f1"
+                    },
+                    {
+                      "text": "What appears fragile is often resilient in a different register.",
+                      "paragraph": "f",
+                      "sentence_id": "f2"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-c1-scholars",
+                    "family": "YES_NO_NOT_GIVEN",
+                    "concept": "Author's balanced stance on fragility debate",
+                    "task_id": null,
+                    "reasoning": "Weigh competing views e and f clause",
+                    "competency": "R07",
+                    "difficulty": "C1",
+                    "explanation": "Author softens opposition between scholars.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "e",
+                      "f"
+                    ],
+                    "evidence_sentence_ids": [
+                      "e3",
+                      "f1",
+                      "f2"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-c1-scholars",
+                  "family": "YES_NO_NOT_GIVEN",
+                  "concept": "Author's balanced stance on fragility debate",
+                  "task_id": null,
+                  "reasoning": "Weigh competing views e and f clause",
+                  "competency": "R07",
+                  "difficulty": "C1",
+                  "explanation": "Author softens opposition between scholars.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "e",
+                    "f"
+                  ],
+                  "evidence_sentence_ids": [
+                    "e3",
+                    "f1",
+                    "f2"
+                  ]
+                },
+                "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "bell-c2-question"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-c2-question",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                    "paragraph": "a",
+                    "sentence_id": "a4"
+                  },
+                  {
+                    "text": "The sound is not a command anymore; it is a question.",
+                    "paragraph": "h",
+                    "sentence_id": "h3"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                      "paragraph": "a",
+                      "sentence_id": "a4"
+                    },
+                    {
+                      "text": "The sound is not a command anymore; it is a question.",
+                      "paragraph": "h",
+                      "sentence_id": "h3"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-c2-question",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Bell's sound shifts from command to question",
+                    "task_id": null,
+                    "reasoning": "Integrate paragraph a and h meanings",
+                    "competency": "R09",
+                    "difficulty": "C2",
+                    "explanation": "a4 command contrasts h3 question.",
+                    "feasibility": "uncertain",
+                    "paragraph_refs": [
+                      "a",
+                      "h"
+                    ],
+                    "evidence_sentence_ids": [
+                      "a4",
+                      "h3"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-c2-question",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Bell's sound shifts from command to question",
+                  "task_id": null,
+                  "reasoning": "Integrate paragraph a and h meanings",
+                  "competency": "R09",
+                  "difficulty": "C2",
+                  "explanation": "a4 command contrasts h3 question.",
+                  "feasibility": "uncertain",
+                  "paragraph_refs": [
+                    "a",
+                    "h"
+                  ],
+                  "evidence_sentence_ids": [
+                    "a4",
+                    "h3"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_opportunity_evidence",
+                "path": [
+                  "opportunities",
+                  "bell-c2-carriers"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-c2-carriers",
+                "reason": "Cite valid paragraphs and required scope.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "What appears fragile is often resilient in a different register.",
+                    "paragraph": "f",
+                    "sentence_id": "f2"
+                  },
+                  {
+                    "text": "The choice is not between memory and forgetting but between different carriers of memory.",
+                    "paragraph": "f",
+                    "sentence_id": "f6"
+                  },
+                  {
+                    "text": "If collective memory lives in practices, then preserving a building while displacing the people who used it may destroy the very thing the building was meant to hold.",
+                    "paragraph": "g",
+                    "sentence_id": "g2"
+                  },
+                  {
+                    "text": "Conversely, a community that loses its buildings but keeps its practices may retain more than outsiders expect.",
+                    "paragraph": "g",
+                    "sentence_id": "g3"
+                  }
+                ],
+                "expected": "Cite valid paragraphs and required scope.",
+                "observed": {
+                  "reason": "Cite valid paragraphs and required scope.",
+                  "evidence": [
+                    {
+                      "text": "What appears fragile is often resilient in a different register.",
+                      "paragraph": "f",
+                      "sentence_id": "f2"
+                    },
+                    {
+                      "text": "The choice is not between memory and forgetting but between different carriers of memory.",
+                      "paragraph": "f",
+                      "sentence_id": "f6"
+                    },
+                    {
+                      "text": "If collective memory lives in practices, then preserving a building while displacing the people who used it may destroy the very thing the building was meant to hold.",
+                      "paragraph": "g",
+                      "sentence_id": "g2"
+                    },
+                    {
+                      "text": "Conversely, a community that loses its buildings but keeps its practices may retain more than outsiders expect.",
+                      "paragraph": "g",
+                      "sentence_id": "g3"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-c2-carriers",
+                    "family": "MULTIPLE_CHOICE",
+                    "concept": "Choice between different carriers of memory",
+                    "task_id": null,
+                    "reasoning": "Integrate fragile-solid claims with carriers",
+                    "competency": "R09",
+                    "difficulty": "C2",
+                    "explanation": "f6 reframes debate as carriers not loss.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "e",
+                      "f",
+                      "g"
+                    ],
+                    "evidence_sentence_ids": [
+                      "f2",
+                      "f6",
+                      "g2",
+                      "g3"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-c2-carriers",
+                  "family": "MULTIPLE_CHOICE",
+                  "concept": "Choice between different carriers of memory",
+                  "task_id": null,
+                  "reasoning": "Integrate fragile-solid claims with carriers",
+                  "competency": "R09",
+                  "difficulty": "C2",
+                  "explanation": "f6 reframes debate as carriers not loss.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "e",
+                    "f",
+                    "g"
+                  ],
+                  "evidence_sentence_ids": [
+                    "f2",
+                    "f6",
+                    "g2",
+                    "g3"
+                  ]
+                },
+                "required_correction": "Cite valid paragraphs and required scope.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "invalid_task_package",
+                "path": [
+                  "opportunities",
+                  "bell-r06-it"
+                ],
+                "stage": "question_feasibility",
+                "entity": "bell-r06-it",
+                "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "The bell did not need the windowsill.",
+                    "paragraph": "g",
+                    "sentence_id": "g4"
+                  },
+                  {
+                    "text": "It needed someone to ring it.",
+                    "paragraph": "g",
+                    "sentence_id": "g5"
+                  }
+                ],
+                "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "observed": {
+                  "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                  "evidence": [
+                    {
+                      "text": "The bell did not need the windowsill.",
+                      "paragraph": "g",
+                      "sentence_id": "g4"
+                    },
+                    {
+                      "text": "It needed someone to ring it.",
+                      "paragraph": "g",
+                      "sentence_id": "g5"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-r06-it",
+                    "family": "MATCHING_SENTENCE_ENDINGS",
+                    "concept": "It needed someone to ring it",
+                    "task_id": null,
+                    "reasoning": "Resolve it to bell and practice",
+                    "competency": "R06",
+                    "difficulty": "B1",
+                    "explanation": "It in g4-g5 refers to bell.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "g"
+                    ],
+                    "evidence_sentence_ids": [
+                      "g4",
+                      "g5"
+                    ]
+                  },
+                  "review_findings": null,
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-r06-it",
+                  "family": "MATCHING_SENTENCE_ENDINGS",
+                  "concept": "It needed someone to ring it",
+                  "task_id": null,
+                  "reasoning": "Resolve it to bell and practice",
+                  "competency": "R06",
+                  "difficulty": "B1",
+                  "explanation": "It in g4-g5 refers to bell.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "g"
+                  ],
+                  "evidence_sentence_ids": [
+                    "g4",
+                    "g5"
+                  ]
+                },
+                "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              },
+              {
+                "code": "ambiguous_opportunity",
+                "path": [
+                  "opportunities",
+                  "bell-r06-this"
+                ],
+                "stage": "opportunity_review",
+                "entity": "bell-r06-this",
+                "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                "category": "structural",
+                "evidence": [
+                  {
+                    "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                    "paragraph": "b",
+                    "sentence_id": "b4"
+                  },
+                  {
+                    "text": "Collective memory often works this way.",
+                    "paragraph": "c",
+                    "sentence_id": "c1"
+                  },
+                  {
+                    "text": "It survives less in monuments than in repeated domestic actions, which carry meanings that the people performing them may not consciously hold.",
+                    "paragraph": "c",
+                    "sentence_id": "c2"
+                  }
+                ],
+                "expected": "Narrow the concept to one defensible answer.",
+                "observed": {
+                  "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                  "evidence": [
+                    {
+                      "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                      "paragraph": "b",
+                      "sentence_id": "b4"
+                    },
+                    {
+                      "text": "Collective memory often works this way.",
+                      "paragraph": "c",
+                      "sentence_id": "c1"
+                    },
+                    {
+                      "text": "It survives less in monuments than in repeated domestic actions, which carry meanings that the people performing them may not consciously hold.",
+                      "paragraph": "c",
+                      "sentence_id": "c2"
+                    }
+                  ],
+                  "rejected": {
+                    "id": "bell-r06-this",
+                    "family": "REFERENCE_IDENTIFICATION",
+                    "concept": "Referent of this way in collective memory",
+                    "task_id": null,
+                    "reasoning": "Resolve pronoun to preceding practice description",
+                    "competency": "R06",
+                    "difficulty": "A2",
+                    "explanation": "This way points to gathering practice.",
+                    "feasibility": "promising",
+                    "paragraph_refs": [
+                      "b",
+                      "c"
+                    ],
+                    "evidence_sentence_ids": [
+                      "b4",
+                      "c1",
+                      "c2"
+                    ]
+                  },
+                  "review_findings": {
+                    "id": "bell-r06-this",
+                    "answer": null,
+                    "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                    "quality": "rejected",
+                    "reference": null,
+                    "rejection_code": "ambiguous_opportunity",
+                    "distractors_feasible": false,
+                    "estimated_difficulty": "A2",
+                    "evidence_sentence_ids": []
+                  },
+                  "immutable_fields": [
+                    "passage_version",
+                    "blueprint_hash",
+                    "assessment_contract"
+                  ]
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "passage_version",
+                  "blueprint_hash",
+                  "assessment_contract"
+                ],
+                "rejected_content": {
+                  "id": "bell-r06-this",
+                  "family": "REFERENCE_IDENTIFICATION",
+                  "concept": "Referent of this way in collective memory",
+                  "task_id": null,
+                  "reasoning": "Resolve pronoun to preceding practice description",
+                  "competency": "R06",
+                  "difficulty": "A2",
+                  "explanation": "This way points to gathering practice.",
+                  "feasibility": "promising",
+                  "paragraph_refs": [
+                    "b",
+                    "c"
+                  ],
+                  "evidence_sentence_ids": [
+                    "b4",
+                    "c1",
+                    "c2"
+                  ]
+                },
+                "required_correction": "Narrow the concept to one defensible answer.",
+                "available_identifiers": [],
+                "alternative_opportunities": []
+              }
+            ],
+            "passage_issue": null,
+            "passage_repairs": []
+          },
+          "severity": null,
+          "recoverability": "repair_component",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "question_feasibility",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 4,
+        "logical_operations_completed": 4,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 4,
+          "requests_attempted": 4,
+          "responses_received": 4,
+          "validation_failures": 2,
+          "input_tokens": {
+            "sum": 13999,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 4539,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 18538,
+            "observations": 4
+          },
+          "reported_total_tokens": {
+            "sum": 18538,
+            "observations": 4
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 13999,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4539,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.004823249999999999,
+            "observations": 4
+          }
+        },
+        "http_attempts_by_stage": {
+          "opportunity_review": 1,
+          "passage": 1,
+          "question_feasibility": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 4
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 4
+        },
+        "observed_content_responses": 4,
+        "decoded_json_responses": 4,
+        "structurally_valid_responses": 2,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "no_feasible_allocation"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "709ffc0c-48b4-4b6a-b3f5-bf6d6f6bef81",
+          "status": "rejected",
+          "attempt_id": "ac305c42-e901-45e7-949f-15e5d3796a1c",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 655,
+          "final_words": 655,
+          "stages": {
+            "passage_draft": "passed",
+            "passage_length_check": "passed",
+            "question_feasibility": "failed",
+            "opportunity_review_draft": "passed",
+            "question_feasibility_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "no_feasible_allocation",
+              "path": [
+                "passages",
+                "passage-a"
+              ],
+              "stage": "question_feasibility",
+              "entity": "passage-a",
+              "category": "structural",
+              "expected": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+              "observed": {
+                "approved": [
+                  "bell-a1-when",
+                  "bell-a2-signal",
+                  "bell-b2-example",
+                  "bell-c1-honest"
+                ],
+                "discarded": [
+                  {
+                    "code": "invalid_task_package",
+                    "path": [
+                      "opportunities",
+                      "bell-a1-object"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-a1-object",
+                    "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "My grandmother kept a small brass bell on her kitchen windowsill.",
+                        "paragraph": "a",
+                        "sentence_id": "a1"
+                      }
+                    ],
+                    "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "observed": {
+                      "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                      "evidence": [
+                        {
+                          "text": "My grandmother kept a small brass bell on her kitchen windowsill.",
+                          "paragraph": "a",
+                          "sentence_id": "a1"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-a1-object",
+                        "family": "TRUE_FALSE_NOT_GIVEN",
+                        "concept": "Bell location on kitchen windowsill",
+                        "task_id": null,
+                        "reasoning": "Verify concrete object and place",
+                        "competency": "R02",
+                        "difficulty": "A1",
+                        "explanation": "Sentence a1 states bell on windowsill.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "a"
+                        ],
+                        "evidence_sentence_ids": [
+                          "a1"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-a1-object",
+                      "family": "TRUE_FALSE_NOT_GIVEN",
+                      "concept": "Bell location on kitchen windowsill",
+                      "task_id": null,
+                      "reasoning": "Verify concrete object and place",
+                      "competency": "R02",
+                      "difficulty": "A1",
+                      "explanation": "Sentence a1 states bell on windowsill.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "a"
+                      ],
+                      "evidence_sentence_ids": [
+                        "a1"
+                      ]
+                    },
+                    "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": [
+                      "bell-a1-when"
+                    ]
+                  },
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "bell-b1-purpose"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-b1-purpose",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                        "paragraph": "a",
+                        "sentence_id": "a4"
+                      },
+                      {
+                        "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                        "paragraph": "b",
+                        "sentence_id": "b4"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                          "paragraph": "a",
+                          "sentence_id": "a4"
+                        },
+                        {
+                          "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                          "paragraph": "b",
+                          "sentence_id": "b4"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-b1-purpose",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Bell's consistent purpose across homes",
+                        "task_id": null,
+                        "reasoning": "Combine opening and paragraph b clues",
+                        "competency": "R01",
+                        "difficulty": "B1",
+                        "explanation": "Both gatherings share unifying purpose.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "a",
+                          "b"
+                        ],
+                        "evidence_sentence_ids": [
+                          "a4",
+                          "b4"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-b1-purpose",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Bell's consistent purpose across homes",
+                      "task_id": null,
+                      "reasoning": "Combine opening and paragraph b clues",
+                      "competency": "R01",
+                      "difficulty": "B1",
+                      "explanation": "Both gatherings share unifying purpose.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "a",
+                        "b"
+                      ],
+                      "evidence_sentence_ids": [
+                        "a4",
+                        "b4"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "incompatible_task",
+                    "path": [
+                      "opportunities",
+                      "bell-b2-history"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-b2-history",
+                    "reason": "Use an allowed family that can assess this competency.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "This small fact changed how I heard it.",
+                        "paragraph": "b",
+                        "sentence_id": "b5"
+                      },
+                      {
+                        "text": "The bell was a habit with a history.",
+                        "paragraph": "b",
+                        "sentence_id": "b6"
+                      }
+                    ],
+                    "expected": "Use an allowed family that can assess this competency.",
+                    "observed": {
+                      "reason": "Use an allowed family that can assess this competency.",
+                      "evidence": [
+                        {
+                          "text": "This small fact changed how I heard it.",
+                          "paragraph": "b",
+                          "sentence_id": "b5"
+                        },
+                        {
+                          "text": "The bell was a habit with a history.",
+                          "paragraph": "b",
+                          "sentence_id": "b6"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-b2-history",
+                        "family": "SENTENCE_COMPLETION",
+                        "concept": "Small fact changes hearing of bell",
+                        "task_id": null,
+                        "reasoning": "Link claim b5 to support b6",
+                        "competency": "R08",
+                        "difficulty": "B2",
+                        "explanation": "Habit-with-history claim restates changed perception.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "b"
+                        ],
+                        "evidence_sentence_ids": [
+                          "b5",
+                          "b6"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-b2-history",
+                      "family": "SENTENCE_COMPLETION",
+                      "concept": "Small fact changes hearing of bell",
+                      "task_id": null,
+                      "reasoning": "Link claim b5 to support b6",
+                      "competency": "R08",
+                      "difficulty": "B2",
+                      "explanation": "Habit-with-history claim restates changed perception.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "b"
+                      ],
+                      "evidence_sentence_ids": [
+                        "b5",
+                        "b6"
+                      ]
+                    },
+                    "required_correction": "Use an allowed family that can assess this competency.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_task_package",
+                    "path": [
+                      "opportunities",
+                      "bell-c1-scholars"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-c1-scholars",
+                    "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "Others insist that this fragility is precisely what makes collective memory honest: it persists only as long as it is lived, not merely displayed.",
+                        "paragraph": "e",
+                        "sentence_id": "e3"
+                      },
+                      {
+                        "text": "Yet the two views are not as opposed as they seem.",
+                        "paragraph": "f",
+                        "sentence_id": "f1"
+                      },
+                      {
+                        "text": "What appears fragile is often resilient in a different register.",
+                        "paragraph": "f",
+                        "sentence_id": "f2"
+                      }
+                    ],
+                    "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "observed": {
+                      "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                      "evidence": [
+                        {
+                          "text": "Others insist that this fragility is precisely what makes collective memory honest: it persists only as long as it is lived, not merely displayed.",
+                          "paragraph": "e",
+                          "sentence_id": "e3"
+                        },
+                        {
+                          "text": "Yet the two views are not as opposed as they seem.",
+                          "paragraph": "f",
+                          "sentence_id": "f1"
+                        },
+                        {
+                          "text": "What appears fragile is often resilient in a different register.",
+                          "paragraph": "f",
+                          "sentence_id": "f2"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-c1-scholars",
+                        "family": "YES_NO_NOT_GIVEN",
+                        "concept": "Author's balanced stance on fragility debate",
+                        "task_id": null,
+                        "reasoning": "Weigh competing views e and f clause",
+                        "competency": "R07",
+                        "difficulty": "C1",
+                        "explanation": "Author softens opposition between scholars.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "e",
+                          "f"
+                        ],
+                        "evidence_sentence_ids": [
+                          "e3",
+                          "f1",
+                          "f2"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-c1-scholars",
+                      "family": "YES_NO_NOT_GIVEN",
+                      "concept": "Author's balanced stance on fragility debate",
+                      "task_id": null,
+                      "reasoning": "Weigh competing views e and f clause",
+                      "competency": "R07",
+                      "difficulty": "C1",
+                      "explanation": "Author softens opposition between scholars.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "e",
+                        "f"
+                      ],
+                      "evidence_sentence_ids": [
+                        "e3",
+                        "f1",
+                        "f2"
+                      ]
+                    },
+                    "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "bell-c2-question"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-c2-question",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                        "paragraph": "a",
+                        "sentence_id": "a4"
+                      },
+                      {
+                        "text": "The sound is not a command anymore; it is a question.",
+                        "paragraph": "h",
+                        "sentence_id": "h3"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "My brother and I knew only that the sound meant supper was near and that we should wash our hands.",
+                          "paragraph": "a",
+                          "sentence_id": "a4"
+                        },
+                        {
+                          "text": "The sound is not a command anymore; it is a question.",
+                          "paragraph": "h",
+                          "sentence_id": "h3"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-c2-question",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Bell's sound shifts from command to question",
+                        "task_id": null,
+                        "reasoning": "Integrate paragraph a and h meanings",
+                        "competency": "R09",
+                        "difficulty": "C2",
+                        "explanation": "a4 command contrasts h3 question.",
+                        "feasibility": "uncertain",
+                        "paragraph_refs": [
+                          "a",
+                          "h"
+                        ],
+                        "evidence_sentence_ids": [
+                          "a4",
+                          "h3"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-c2-question",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Bell's sound shifts from command to question",
+                      "task_id": null,
+                      "reasoning": "Integrate paragraph a and h meanings",
+                      "competency": "R09",
+                      "difficulty": "C2",
+                      "explanation": "a4 command contrasts h3 question.",
+                      "feasibility": "uncertain",
+                      "paragraph_refs": [
+                        "a",
+                        "h"
+                      ],
+                      "evidence_sentence_ids": [
+                        "a4",
+                        "h3"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_opportunity_evidence",
+                    "path": [
+                      "opportunities",
+                      "bell-c2-carriers"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-c2-carriers",
+                    "reason": "Cite valid paragraphs and required scope.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "What appears fragile is often resilient in a different register.",
+                        "paragraph": "f",
+                        "sentence_id": "f2"
+                      },
+                      {
+                        "text": "The choice is not between memory and forgetting but between different carriers of memory.",
+                        "paragraph": "f",
+                        "sentence_id": "f6"
+                      },
+                      {
+                        "text": "If collective memory lives in practices, then preserving a building while displacing the people who used it may destroy the very thing the building was meant to hold.",
+                        "paragraph": "g",
+                        "sentence_id": "g2"
+                      },
+                      {
+                        "text": "Conversely, a community that loses its buildings but keeps its practices may retain more than outsiders expect.",
+                        "paragraph": "g",
+                        "sentence_id": "g3"
+                      }
+                    ],
+                    "expected": "Cite valid paragraphs and required scope.",
+                    "observed": {
+                      "reason": "Cite valid paragraphs and required scope.",
+                      "evidence": [
+                        {
+                          "text": "What appears fragile is often resilient in a different register.",
+                          "paragraph": "f",
+                          "sentence_id": "f2"
+                        },
+                        {
+                          "text": "The choice is not between memory and forgetting but between different carriers of memory.",
+                          "paragraph": "f",
+                          "sentence_id": "f6"
+                        },
+                        {
+                          "text": "If collective memory lives in practices, then preserving a building while displacing the people who used it may destroy the very thing the building was meant to hold.",
+                          "paragraph": "g",
+                          "sentence_id": "g2"
+                        },
+                        {
+                          "text": "Conversely, a community that loses its buildings but keeps its practices may retain more than outsiders expect.",
+                          "paragraph": "g",
+                          "sentence_id": "g3"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-c2-carriers",
+                        "family": "MULTIPLE_CHOICE",
+                        "concept": "Choice between different carriers of memory",
+                        "task_id": null,
+                        "reasoning": "Integrate fragile-solid claims with carriers",
+                        "competency": "R09",
+                        "difficulty": "C2",
+                        "explanation": "f6 reframes debate as carriers not loss.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "e",
+                          "f",
+                          "g"
+                        ],
+                        "evidence_sentence_ids": [
+                          "f2",
+                          "f6",
+                          "g2",
+                          "g3"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-c2-carriers",
+                      "family": "MULTIPLE_CHOICE",
+                      "concept": "Choice between different carriers of memory",
+                      "task_id": null,
+                      "reasoning": "Integrate fragile-solid claims with carriers",
+                      "competency": "R09",
+                      "difficulty": "C2",
+                      "explanation": "f6 reframes debate as carriers not loss.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "e",
+                        "f",
+                        "g"
+                      ],
+                      "evidence_sentence_ids": [
+                        "f2",
+                        "f6",
+                        "g2",
+                        "g3"
+                      ]
+                    },
+                    "required_correction": "Cite valid paragraphs and required scope.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "invalid_task_package",
+                    "path": [
+                      "opportunities",
+                      "bell-r06-it"
+                    ],
+                    "stage": "question_feasibility",
+                    "entity": "bell-r06-it",
+                    "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "The bell did not need the windowsill.",
+                        "paragraph": "g",
+                        "sentence_id": "g4"
+                      },
+                      {
+                        "text": "It needed someone to ring it.",
+                        "paragraph": "g",
+                        "sentence_id": "g5"
+                      }
+                    ],
+                    "expected": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "observed": {
+                      "reason": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                      "evidence": [
+                        {
+                          "text": "The bell did not need the windowsill.",
+                          "paragraph": "g",
+                          "sentence_id": "g4"
+                        },
+                        {
+                          "text": "It needed someone to ring it.",
+                          "paragraph": "g",
+                          "sentence_id": "g5"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-r06-it",
+                        "family": "MATCHING_SENTENCE_ENDINGS",
+                        "concept": "It needed someone to ring it",
+                        "task_id": null,
+                        "reasoning": "Resolve it to bell and practice",
+                        "competency": "R06",
+                        "difficulty": "B1",
+                        "explanation": "It in g4-g5 refers to bell.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "g"
+                        ],
+                        "evidence_sentence_ids": [
+                          "g4",
+                          "g5"
+                        ]
+                      },
+                      "review_findings": null,
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-r06-it",
+                      "family": "MATCHING_SENTENCE_ENDINGS",
+                      "concept": "It needed someone to ring it",
+                      "task_id": null,
+                      "reasoning": "Resolve it to bell and practice",
+                      "competency": "R06",
+                      "difficulty": "B1",
+                      "explanation": "It in g4-g5 refers to bell.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "g"
+                      ],
+                      "evidence_sentence_ids": [
+                        "g4",
+                        "g5"
+                      ]
+                    },
+                    "required_correction": "Use 2\u20134 distinct members of one family that can form a shared task.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  },
+                  {
+                    "code": "ambiguous_opportunity",
+                    "path": [
+                      "opportunities",
+                      "bell-r06-this"
+                    ],
+                    "stage": "opportunity_review",
+                    "entity": "bell-r06-this",
+                    "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                    "category": "structural",
+                    "evidence": [
+                      {
+                        "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                        "paragraph": "b",
+                        "sentence_id": "b4"
+                      },
+                      {
+                        "text": "Collective memory often works this way.",
+                        "paragraph": "c",
+                        "sentence_id": "c1"
+                      },
+                      {
+                        "text": "It survives less in monuments than in repeated domestic actions, which carry meanings that the people performing them may not consciously hold.",
+                        "paragraph": "c",
+                        "sentence_id": "c2"
+                      }
+                    ],
+                    "expected": "Narrow the concept to one defensible answer.",
+                    "observed": {
+                      "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                      "evidence": [
+                        {
+                          "text": "In our house it kept a different schedule, but the same purpose: to gather people who belonged together.",
+                          "paragraph": "b",
+                          "sentence_id": "b4"
+                        },
+                        {
+                          "text": "Collective memory often works this way.",
+                          "paragraph": "c",
+                          "sentence_id": "c1"
+                        },
+                        {
+                          "text": "It survives less in monuments than in repeated domestic actions, which carry meanings that the people performing them may not consciously hold.",
+                          "paragraph": "c",
+                          "sentence_id": "c2"
+                        }
+                      ],
+                      "rejected": {
+                        "id": "bell-r06-this",
+                        "family": "REFERENCE_IDENTIFICATION",
+                        "concept": "Referent of this way in collective memory",
+                        "task_id": null,
+                        "reasoning": "Resolve pronoun to preceding practice description",
+                        "competency": "R06",
+                        "difficulty": "A2",
+                        "explanation": "This way points to gathering practice.",
+                        "feasibility": "promising",
+                        "paragraph_refs": [
+                          "b",
+                          "c"
+                        ],
+                        "evidence_sentence_ids": [
+                          "b4",
+                          "c1",
+                          "c2"
+                        ]
+                      },
+                      "review_findings": {
+                        "id": "bell-r06-this",
+                        "answer": null,
+                        "reason": "'This way' in c1 refers to the whole account in paragraph b, not a single preceding expression; the antecedent cannot be uniquely fixed from c2 alone.",
+                        "quality": "rejected",
+                        "reference": null,
+                        "rejection_code": "ambiguous_opportunity",
+                        "distractors_feasible": false,
+                        "estimated_difficulty": "A2",
+                        "evidence_sentence_ids": []
+                      },
+                      "immutable_fields": [
+                        "passage_version",
+                        "blueprint_hash",
+                        "assessment_contract"
+                      ]
+                    },
+                    "severity": null,
+                    "recoverability": "repair_component",
+                    "passage_context": {
+                      "paragraphs": [],
+                      "sentence_ids": []
+                    },
+                    "immutable_fields": [
+                      "passage_version",
+                      "blueprint_hash",
+                      "assessment_contract"
+                    ],
+                    "rejected_content": {
+                      "id": "bell-r06-this",
+                      "family": "REFERENCE_IDENTIFICATION",
+                      "concept": "Referent of this way in collective memory",
+                      "task_id": null,
+                      "reasoning": "Resolve pronoun to preceding practice description",
+                      "competency": "R06",
+                      "difficulty": "A2",
+                      "explanation": "This way points to gathering practice.",
+                      "feasibility": "promising",
+                      "paragraph_refs": [
+                        "b",
+                        "c"
+                      ],
+                      "evidence_sentence_ids": [
+                        "b4",
+                        "c1",
+                        "c2"
+                      ]
+                    },
+                    "required_correction": "Narrow the concept to one defensible answer.",
+                    "available_identifiers": [],
+                    "alternative_opportunities": []
+                  }
+                ],
+                "passage_issue": null,
+                "passage_repairs": []
+              },
+              "severity": null,
+              "recoverability": "repair_component",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Provide passage opportunities satisfying the competency groups, difficulty quotas and family limits.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
