@@ -1,0 +1,90 @@
+{
+  "sequence": 33,
+  "timestamp_utc": "2026-12-29T11:28:10.257796Z",
+  "timestamp_local": "2026-12-29T14:58:10.257796+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:58:10 +0330",
+  "filename": "20261229-145810+0330",
+  "stage": "attempt",
+  "event": "status-changed",
+  "status": "rejected",
+  "code": null,
+  "section": null,
+  "data": {
+    "reason": "passage_repair_no_progress",
+    "chain_operations": 3,
+    "elapsed_ms": 75698,
+    "usage": {
+      "operations": 3,
+      "requests_attempted": 3,
+      "responses_received": 3,
+      "validation_failures": 1,
+      "input_tokens": {
+        "sum": 7295,
+        "observations": 3
+      },
+      "output_tokens": {
+        "sum": 4016,
+        "observations": 3
+      },
+      "total_tokens": {
+        "sum": 11311,
+        "observations": 3
+      },
+      "reported_total_tokens": {
+        "sum": 11311,
+        "observations": 3
+      },
+      "cached_input_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "uncached_input_tokens": {
+        "sum": 7295,
+        "observations": 3
+      },
+      "cache_write_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "reasoning_tokens": {
+        "sum": 0,
+        "observations": 3
+      },
+      "non_reasoning_output_tokens": {
+        "sum": 4016,
+        "observations": 3
+      },
+      "estimated_cost": {
+        "sum": 0.00350385,
+        "observations": 3
+      }
+    },
+    "passage_word_counts": {
+      "initial_words": 376,
+      "final_words": 1704
+    },
+    "retry_counters": {
+      "candidate_attempts": 1,
+      "candidate_retries": 0,
+      "passage_draft_repairs": 0,
+      "passage_length_repairs": 2,
+      "passage_opportunity_repairs": 0,
+      "opportunity_retries": 0,
+      "transport_retries": 0,
+      "provider_response_retries": 0,
+      "wire_compatibility_retries": 0,
+      "question_generation_repairs": 0,
+      "question_refinements": 0,
+      "independent_review_repairs": 0
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "failed"
+    },
+    "reported_cost": "Not available"
+  },
+  "artifact": "events/000033-20261229-145810+0330-attempt-status-changed.json"
+}

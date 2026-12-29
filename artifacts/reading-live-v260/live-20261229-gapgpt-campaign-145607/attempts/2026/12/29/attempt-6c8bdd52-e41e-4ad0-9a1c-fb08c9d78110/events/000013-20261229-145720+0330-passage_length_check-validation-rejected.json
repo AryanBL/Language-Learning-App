@@ -1,0 +1,45 @@
+{
+  "sequence": 13,
+  "timestamp_utc": "2026-12-29T11:27:20.267812Z",
+  "timestamp_local": "2026-12-29T14:57:20.267812+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:20 +0330",
+  "filename": "20261229-145720+0330",
+  "stage": "passage_length_check",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "passage_length",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "passage_length_check",
+        "code": "passage_length",
+        "entity": "passage-a",
+        "path": [
+          "passages",
+          0,
+          "paragraphs"
+        ],
+        "observed": "581",
+        "category": "structural",
+        "severity": null,
+        "expected": "600–800 prose words; aim for 675",
+        "required_correction": "600–800 prose words; aim for 675",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "repair_component"
+      }
+    ],
+    "retrying_stage": true,
+    "recovery": "repair_component"
+  },
+  "artifact": "events/000013-20261229-145720+0330-passage_length_check-validation-rejected.json"
+}

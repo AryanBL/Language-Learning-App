@@ -1,0 +1,338 @@
+{
+  "sequence": 20,
+  "timestamp_utc": "2026-12-29T11:27:38.639572Z",
+  "timestamp_local": "2026-12-29T14:57:38.639572+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:38 +0330",
+  "filename": "20261229-145738+0330",
+  "stage": "length_repair",
+  "event": "operation-finished",
+  "status": "schema_validation",
+  "code": null,
+  "section": null,
+  "data": {
+    "operation": "generate",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647"
+    },
+    "blueprint_version": "2.6.0",
+    "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+    "competency_version": "1.0.0",
+    "contract_id": "reading-module-candidate",
+    "contract_version": "2.6.0",
+    "draft_contract_version": "2.6.0",
+    "draft_contract_id": "reading-generate-draft",
+    "segment": "length_repair",
+    "attempt": 1,
+    "paragraph_words": [],
+    "passage_words": null,
+    "normalizations": [],
+    "schema_error_paths": [
+      [
+        "replacements",
+        0
+      ],
+      [
+        "replacements",
+        1
+      ],
+      [
+        "replacements",
+        2
+      ],
+      [
+        "replacements",
+        3
+      ],
+      [
+        "replacements",
+        4
+      ],
+      [
+        "replacements",
+        5
+      ],
+      [
+        "replacements",
+        6
+      ],
+      [
+        "replacements",
+        7
+      ]
+    ],
+    "http_attempts_reserved": 1,
+    "retry_count": 1,
+    "scoped": false,
+    "transport_retry": 0,
+    "retry_kind": null,
+    "full_chars": 6870,
+    "packet_chars": 6870,
+    "solve_count": 0,
+    "sources": [],
+    "supplement_chars": 2,
+    "passage_repair": {
+      "original_words": 376,
+      "target_words": 675,
+      "target_change": 299,
+      "minimum_change": 224,
+      "unchanged_words": 0,
+      "paragraphs": [
+        {
+          "ref": "a",
+          "objective": "Establish the setting, viewpoint and stakes",
+          "original_words": 34,
+          "change": 51,
+          "target_words": 85
+        },
+        {
+          "ref": "b",
+          "objective": "Show the initial situation through a concrete detail",
+          "original_words": 33,
+          "change": 52,
+          "target_words": 85
+        },
+        {
+          "ref": "c",
+          "objective": "Develop an event and its cause",
+          "original_words": 54,
+          "change": 31,
+          "target_words": 85
+        },
+        {
+          "ref": "d",
+          "objective": "Show a character's choice through action",
+          "original_words": 37,
+          "change": 47,
+          "target_words": 84
+        },
+        {
+          "ref": "e",
+          "objective": "Develop the consequences of that choice",
+          "original_words": 61,
+          "change": 23,
+          "target_words": 84
+        },
+        {
+          "ref": "f",
+          "objective": "Complicate the situation with a new constraint",
+          "original_words": 47,
+          "change": 37,
+          "target_words": 84
+        },
+        {
+          "ref": "g",
+          "objective": "Connect the turning point to earlier clues",
+          "original_words": 48,
+          "change": 36,
+          "target_words": 84
+        },
+        {
+          "ref": "h",
+          "objective": "Resolve the sequence and show what changed",
+          "original_words": 62,
+          "change": 22,
+          "target_words": 84
+        }
+      ],
+      "outcome": "schema_validation",
+      "http_attempts": 1,
+      "logical_operations": 1
+    },
+    "inference_attempts": [
+      {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "deadline_seconds": 75.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null,
+        "operation": "generate",
+        "wire_reasoning": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "reasoning_control": "disable_requested",
+        "request_latency_ms": 18245,
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 2178,
+          "input_tokens": 2178,
+          "completion_tokens": 1413,
+          "output_tokens": 1413,
+          "total_tokens": 3591,
+          "cached_input_tokens": 0,
+          "uncached_input_tokens": 2178,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "non_reasoning_output_tokens": 1413,
+          "cost": 0.001174,
+          "estimated_cost": 0.0011745,
+          "estimated_cost_rates_usd_per_million": {
+            "input": 0.15,
+            "output": 0.6,
+            "cached_input": null,
+            "cache_write": null
+          },
+          "cost_currency": "USD",
+          "reported_total_tokens": 3591
+        },
+        "actual_model": "deepseek-v4.1-flash",
+        "finish_reason": "stop",
+        "response_content_present": true,
+        "response_json_decoded": true,
+        "time_to_complete_ms": 18357,
+        "segment": "length_repair",
+        "method": "POST",
+        "outcome": "returned",
+        "attempt": 1,
+        "compatibility_retry": false
+      }
+    ],
+    "model": "deepseek-v4.1-flash",
+    "usage": {
+      "prompt_tokens": 2178,
+      "input_tokens": 2178,
+      "completion_tokens": 1413,
+      "output_tokens": 1413,
+      "total_tokens": 3591,
+      "cached_input_tokens": 0,
+      "uncached_input_tokens": 2178,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "non_reasoning_output_tokens": 1413,
+      "cost": 0.001174,
+      "estimated_cost": 0.0011745,
+      "estimated_cost_rates_usd_per_million": {
+        "input": 0.15,
+        "output": 0.6,
+        "cached_input": null,
+        "cache_write": null
+      },
+      "cost_currency": "USD",
+      "reported_total_tokens": 3591
+    },
+    "outcome": "schema_validation",
+    "schema_errors": [
+      {
+        "path": [
+          "replacements",
+          0
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          1
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          2
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          3
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          4
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          5
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          6
+        ],
+        "type": "extra_forbidden"
+      },
+      {
+        "path": [
+          "replacements",
+          7
+        ],
+        "type": "extra_forbidden"
+      }
+    ],
+    "validation_failure": "schema_validation",
+    "configuration_version": 1,
+    "provider": "gapgpt",
+    "adapter": "deepseek",
+    "transport": "chat_completions",
+    "requested_model": "deepseek-v4.1-flash",
+    "model_alias_for": null,
+    "output_mode": "json_object",
+    "max_completion_tokens": 3000,
+    "timeout_seconds": 65.0,
+    "deadline_seconds": 75.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "thinking": false,
+    "reasoning_effort": null,
+    "thinking_budget": null,
+    "request_attempted": true,
+    "http_attempts": 1,
+    "wire_reasoning": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "reasoning_control": "disable_requested",
+    "request_latency_ms": 18245,
+    "http_status": 200,
+    "actual_model": "deepseek-v4.1-flash",
+    "finish_reason": "stop",
+    "response_content_present": true,
+    "response_json_decoded": true,
+    "time_to_complete_ms": 18357,
+    "latency_ms": 31940
+  },
+  "artifact": "events/000020-20261229-145738+0330-length_repair-operation-finished.json"
+}

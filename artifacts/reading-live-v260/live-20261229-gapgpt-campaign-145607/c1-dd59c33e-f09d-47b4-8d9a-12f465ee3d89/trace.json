@@ -1,0 +1,1822 @@
+{
+  "session_id": "dd59c33e-f09d-47b4-8d9a-12f465ee3d89",
+  "campaign_id": "95496c2e-a04b-435c-9636-36dd74461617",
+  "started": {
+    "timestamp_utc": "2026-12-29T11:26:53.874287Z",
+    "timestamp_local": "2026-12-29T14:56:53.874287+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 14:56:53 +0330",
+    "filename": "20261229-145653+0330"
+  },
+  "format": 2,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-29T11:26:53.876735+00:00",
+  "blueprint": "C1",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "C1": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "d1af732ad7360dc95618c767e39ac886f7573ea3aeff5a463ca2548283337e7f",
+      "versions/2.6.0/refine.md": "ea8a0d72a153c0d214127541d5c40c48867562443c0af49d31787c0e5d598ca4",
+      "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 2,
+                "B1": 2,
+                "B2": 1,
+                "C1": 1,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 800,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+          "review": "dc69b870b08938d5b8a54c284472eceb1556d0d779731d13f62aea542aa89f55",
+          "refine": "50457f9a38e0abe59e030e91d7f735d9f9267a5392709bcf215cfbdf5f369fe1"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 1,
+                "B1": 1,
+                "B2": 2,
+                "C1": 2,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 800,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+          "review": "7d8637ab29a73a8b84593639e29f4ae89650957d4119898fcdabe25bfd184464",
+          "refine": "94e7aade59a4ae5107f6c4f43b5dd7c03b59a167c2faac3e4b12ef92d0d78966"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_candidate_attempts": 3,
+    "reading_transport_retries": 2,
+    "reading_question_refinements": 2,
+    "reading_independent_review_attempts": 3,
+    "reading_opportunity_discovery_max_completion_tokens": 10500,
+    "reading_opportunity_review_max_completion_tokens": 10500,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "passage_plans": [
+    {
+      "genre": "literary_sketch",
+      "topic": "collective memory"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English literary_sketch about collective memory. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. Write 600\u2013800 prose words excluding the title. Aim for 675 words. Use the per-paragraph advisory_words budgets in passage_plan, adapting the objectives to your situation. Before returning, estimate each paragraph's count and sum the prose words. Develop the text further if the total is below the minimum, or tighten it if it exceeds the maximum. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text. Build natural material for the required competency groups and item difficulty ranges in assessment_contract. Use short distinct facts in A or B and develop several genuinely different concepts across the passage. Where synthesis is required, distribute complementary evidence across paragraphs. Make author and attributed viewpoints distinguishable. Do not write questions or keys.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":1,\"B1\":1,\"B2\":2,\"C1\":2,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R05\"],[\"R07\"],[\"R08\"],[\"R09\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\",\"MATCHING_FEATURES\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"MULTIPLE_CHOICE\",\"VOCABULARY_IN_CONTEXT\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4,\"MATCHING_FEATURES\":4,\"VOCABULARY_IN_CONTEXT\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"passage_plan\":{\"level\":\"C1\",\"target_words\":675,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Explain the relevant background\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Explain how the central process works\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Make that explanation concrete with an example\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Compare another case or perspective\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Explain a constraint, exception or complication\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect earlier details to an implication\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Explain the wider significance using the details already developed\",\"advisory_words\":84}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":1,\"B1\":1,\"B2\":2,\"C1\":2,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R05\"],[\"R07\"],[\"R08\"],[\"R09\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\",\"MATCHING_FEATURES\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"MULTIPLE_CHOICE\",\"VOCABULARY_IN_CONTEXT\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4,\"MATCHING_FEATURES\":4,\"VOCABULARY_IN_CONTEXT\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}}},\"segment\":\"passage\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192710-b3493c1c-b3da-4cf3-abb3-55687782dfb4\",\"object\":\"chat.completion\",\"created\":1798543640,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passages\\\":{\\\"passage-a\\\":{\\\"slot\\\":\\\"passage-a\\\",\\\"title\\\":\\\"The Weight of What We Carry\\\",\\\"paragraphs\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"Every year the town holds a memorial walk. People gather at the old bridge and walk to the hill. Last spring, an elderly woman named Marta placed a white stone on the wall. She had carried it from her village. She said nothing, but others watched her hands.\\\"},{\\\"ref\\\":\\\"b\\\",\\\"text\\\":\\\"Marta is not unusual. Across many places, ordinary people keep objects from events they did not experience directly. A stone, a spoon, a photograph without a name. These are not official records. They are small, personal signs that something important happened, even far away. Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there.\\\"},{\\\"ref\\\":\\\"c\\\",\\\"text\\\":\\\"The process works through repetition and place. A ritual returns each year at the same spot. A story gets told until it no longer needs a full telling. Children learn it before they learn why it matters. In this way memory moves from one person to another, not as data but as a habit of attention. It is sustained less by accuracy than by the willingness to gather.\\\"},{\\\"ref\\\":\\\"d\\\",\\\"text\\\":\\\"Consider a school that keeps a cracked bell in its hallway. The bell came from an earlier building destroyed by fire. No one alive heard it ring. Yet each morning a student touches it once before class. The gesture is not a fact about the fire. It is a small promise that the fire will not be forgotten. The bell stands in for experience, and the touching makes the meaning real again.\\\"},{\\\"ref\\\":\\\"e\\\",\\\"text\\\":\\\"Some argue that such gestures are fragile and easily manipulated. They point out that what a group remembers is often what it chooses to display. Others respond that choice is not the same as invention. A family may keep a photograph for reasons that fade, but the photograph still records a real face. The question is not whether memory is selective, but whether selection has a purpose beyond comfort. If the purpose is only to feel good, the memory may become decoration. If the purpose is to warn, it may keep working.\\\"},{\\\"ref\\\":\\\"f\\\",\\\"text\\\":\\\"There is a limit, however, to what anyone can transmit. A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather. The words travel; the fear does not. This does not make the memory false. It makes it partial. Much of collective memory is partial by necessity. The gap is not a failure. It is the space where the next person must decide what to do with the inherited sign.\\\"},{\\\"ref\\\":\\\"g\\\",\\\"text\\\":\\\"Marta's stone, then, is not a statement about the past. It is an invitation to look at the wall. The wall holds many stones from many hands. Some were placed in grief, some in curiosity, some because a friend asked. The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route. That shift is not a loss of memory. It is memory continuing to live.\\\"},{\\\"ref\\\":\\\"h\\\",\\\"text\\\":\\\"Perhaps this is why collective memory resists easy summary. It is not a record kept in one place. It is a practice kept in many places at once, by people who agree to carry what they cannot fully know. The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible. The stone on the wall is small. Its weight is not in the stone. It is in the hand that agrees to place it there.\\\"}]}}}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2202,\"completion_tokens\":751,\"total_tokens\":2953,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.00078},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 13510
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied literary_sketch. The passage has 581 words. Aim for 610 after assembly (600\u2013800 required). The exact shortfall is 19 words. Expand by at least that amount to enter the range, and aim for a net change of 29 words. For each listed ref, write a complete paragraph of about target_words prose words. Count each replacement before returning. All unlisted paragraphs stay in place and their total is included in unchanged_words. Use the prior attempt's measured result if supplied. Follow each paragraph's development objective. Preserve the argument, meaning, structure, important evidence, voice and transitions. Keep existing sentences where possible and make the change naturally in place. Maintain the assigned level and required competency coverage. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. For compression, combine redundant explanations and preserve details needed for the reading operations in assessment_contract. Develop existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DraftParagraph\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"enum\":[\"a\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"replacements\":{\"items\":{\"$ref\":\"#/$defs/DraftParagraph\"},\"maxItems\":1,\"minItems\":1,\"type\":\"array\"}},\"required\":[\"replacements\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":1,\"B1\":1,\"B2\":2,\"C1\":2,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R05\"],[\"R07\"],[\"R08\"],[\"R09\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\",\"MATCHING_FEATURES\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"MULTIPLE_CHOICE\",\"VOCABULARY_IN_CONTEXT\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4,\"MATCHING_FEATURES\":4,\"VOCABULARY_IN_CONTEXT\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Weight of What We Carry\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"Every year the town holds a memorial walk. People gather at the old bridge and walk to the hill. Last spring, an elderly woman named Marta placed a white stone on the wall. She had carried it from her village. She said nothing, but others watched her hands.\"},{\"ref\":\"b\",\"text\":\"Marta is not unusual. Across many places, ordinary people keep objects from events they did not experience directly. A stone, a spoon, a photograph without a name. These are not official records. They are small, personal signs that something important happened, even far away. Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there.\"},{\"ref\":\"c\",\"text\":\"The process works through repetition and place. A ritual returns each year at the same spot. A story gets told until it no longer needs a full telling. Children learn it before they learn why it matters. In this way memory moves from one person to another, not as data but as a habit of attention. It is sustained less by accuracy than by the willingness to gather.\"},{\"ref\":\"d\",\"text\":\"Consider a school that keeps a cracked bell in its hallway. The bell came from an earlier building destroyed by fire. No one alive heard it ring. Yet each morning a student touches it once before class. The gesture is not a fact about the fire. It is a small promise that the fire will not be forgotten. The bell stands in for experience, and the touching makes the meaning real again.\"},{\"ref\":\"e\",\"text\":\"Some argue that such gestures are fragile and easily manipulated. They point out that what a group remembers is often what it chooses to display. Others respond that choice is not the same as invention. A family may keep a photograph for reasons that fade, but the photograph still records a real face. The question is not whether memory is selective, but whether selection has a purpose beyond comfort. If the purpose is only to feel good, the memory may become decoration. If the purpose is to warn, it may keep working.\"},{\"ref\":\"f\",\"text\":\"There is a limit, however, to what anyone can transmit. A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather. The words travel; the fear does not. This does not make the memory false. It makes it partial. Much of collective memory is partial by necessity. The gap is not a failure. It is the space where the next person must decide what to do with the inherited sign.\"},{\"ref\":\"g\",\"text\":\"Marta's stone, then, is not a statement about the past. It is an invitation to look at the wall. The wall holds many stones from many hands. Some were placed in grief, some in curiosity, some because a friend asked. The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route. That shift is not a loss of memory. It is memory continuing to live.\"},{\"ref\":\"h\",\"text\":\"Perhaps this is why collective memory resists easy summary. It is not a record kept in one place. It is a practice kept in many places at once, by people who agree to carry what they cannot fully know. The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible. The stone on the wall is small. Its weight is not in the stone. It is in the hand that agrees to place it there.\"}]}],\"passage_repair\":{\"original_words\":581,\"target_words\":610,\"target_change\":29,\"minimum_change\":19,\"unchanged_words\":533,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Introduce the subject through a specific situation\",\"original_words\":48,\"change\":29,\"target_words\":77}]},\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_length\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":\"581\",\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013800 prose words; aim for 675\",\"required_correction\":\"600\u2013800 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}]}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192742-14d66c8a-1369-4abb-b5f2-9e3b12628890\",\"object\":\"chat.completion\",\"created\":1798543665,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"Every year the town holds a memorial walk. People gather at the old bridge and walk slowly to the hill. Last spring, an elderly woman named Marta placed a smooth white stone on the low wall beside the path. She had carried it all the way from her village near the northern border. She said nothing at first, but a small group of neighbors watched her hands closely as she set the stone down and stepped back. Later, one of them saw the date painted faintly in red on the underside. No one asked her what it meant, yet everyone understood that the gesture was deliberate and private, and that the wall already held many similar stones from earlier years, each marking a loss that the town had agreed to keep close without fully explaining. After a few minutes of silence, Marta turned away from the wall and rejoined the walkers, and the line of people continued up the winding road toward the hill as if nothing unusual had occurred.\\\"}]}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2222,\"completion_tokens\":202,\"total_tokens\":2424,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.000454},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 6866
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 10500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Discover passage-wide question opportunities from the complete frozen passage. Aim for 18\u201324 genuine candidates with alternatives for each difficulty and required competency. Return fewer when warranted. Find distinct concepts and necessary reading operations. Passage level and item difficulty are separate. A1 uses distinct opening facts. R01, R07 and judgment tasks need complete context. R09 must require contributions from separate paragraphs. For each proposal give a neutral probe or statement that can be solved independently, canonical concept_key (reuse it for the same concept), evidence and context sentence IDs, answer, and feasibility and ambiguity findings. Give plausible misconceptions, what attracts learners and precise elimination evidence. Use difficulty-appropriate partial truth, attribution, scope, consequence, context or other supported errors. Avoid unrelated alternatives and answer clues. For reference, select the target and all competing antecedents together. Select sentence IDs and zero-based, end-exclusive character offsets relative to sentence text. Use span and null text for reference options. The backend extracts exact text. Provide exact answer spans for extractive formats. For grouped formats propose entire groups of 2\u20134 distinct items with the same task_id, same families and shared option bank when matching. The correct options must be distinct for non-reusable banks. For matching information the bank contains all paragraph refs. Give alternatives as separate opportunities when their probe or options need to differ. Echo passage_version.\nUse the assigned A1\u2013C2 difficulty of each question. Passage band metadata identifies the bank blueprint. It does not set the difficulty of any question.\n\n- A1 locates one explicit everyday fact from a short sentence in the opening two paragraphs.\n- A2 resolves basic paraphrase, vocabulary or a nearby reference in straightforward connected prose.\n- B1 identifies the main idea or follows a local inference from clearly connected clues.\n- B2 relates a claim to its support, or identifies how a paragraph contributes to an explanation.\n- C1 distinguishes nuanced stance or interprets a partly implicit connection with competing readings.\n- C2 distinguishes a fine shade of meaning or an implicit rhetorical function, or integrates separated qualifications whose relationship changes the interpretation.\n\nKeep prompts concise. The reading operation and its evidence determine difficulty. Preserve each assigned difficulty through repair. Blind review checks the operation against its assigned band. Flag items that can be solved by keyword lookup when the task calls for interpretation. Keep labels out of learner-facing text.\nA1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DistractorPlan\":{\"additionalProperties\":false,\"properties\":{\"text\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"strategy\":{\"enum\":[\"partial_truth\",\"incorrect_attribution\",\"reversed_causality\",\"scope_distortion\",\"contextual_misinterpretation\",\"unsupported_inference\",\"incorrect_reference\",\"nearby_detail\",\"confused_sequence\",\"semantic_neighbour\"],\"type\":\"string\"},\"plausible_misreading\":{\"type\":\"string\"},\"elimination\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"text\",\"span\",\"strategy\",\"plausible_misreading\",\"elimination\",\"evidence_sentence_ids\"],\"type\":\"object\"},\"Opportunity\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"families\":{\"items\":{\"enum\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_HEADINGS\",\"SENTENCE_COMPLETION\",\"SHORT_ANSWER\",\"REFERENCE_IDENTIFICATION\",\"VOCABULARY_IN_CONTEXT\",\"YES_NO_NOT_GIVEN\",\"MATCHING_INFORMATION\",\"MATCHING_FEATURES\",\"MATCHING_SENTENCE_ENDINGS\",\"SUMMARY_COMPLETION\",\"NOTE_COMPLETION\",\"TABLE_COMPLETION\",\"FLOWCHART_COMPLETION\"],\"type\":\"string\"},\"type\":\"array\"},\"competency\":{\"enum\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\"],\"type\":\"string\"},\"difficulty\":{\"enum\":[\"A1\",\"A2\",\"B1\",\"B2\",\"C1\",\"C2\"],\"type\":\"string\"},\"concept_key\":{\"type\":\"string\"},\"concept\":{\"type\":\"string\"},\"reasoning\":{\"type\":\"string\"},\"probe\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context\":{\"enum\":[\"local\",\"cross_paragraph\",\"complete\"],\"type\":\"string\"},\"answer\":{\"type\":\"string\"},\"answer_span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"distractors\":{\"items\":{\"$ref\":\"#/$defs/DistractorPlan\"},\"type\":\"array\"},\"reference\":{\"anyOf\":[{\"$ref\":\"#/$defs/ReferencePlan\"},{\"type\":\"null\"}]},\"task_id\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"feasibility\":{\"type\":\"string\"},\"ambiguity\":{\"type\":\"string\"}},\"required\":[\"id\",\"families\",\"competency\",\"difficulty\",\"concept_key\",\"concept\",\"reasoning\",\"probe\",\"evidence_sentence_ids\",\"context_sentence_ids\",\"context\",\"answer\",\"answer_span\",\"distractors\",\"reference\",\"task_id\",\"feasibility\",\"ambiguity\"],\"type\":\"object\"},\"ReferencePlan\":{\"additionalProperties\":false,\"properties\":{\"kind\":{\"enum\":[\"pronoun\",\"nominal\"],\"type\":\"string\"},\"target\":{\"$ref\":\"#/$defs/SpanSelection\"},\"antecedent\":{\"$ref\":\"#/$defs/SpanSelection\"}},\"required\":[\"kind\",\"target\",\"antecedent\"],\"type\":\"object\"},\"SpanSelection\":{\"additionalProperties\":false,\"properties\":{\"sentence_id\":{\"type\":\"string\"},\"start\":{\"type\":\"integer\"},\"end\":{\"type\":\"integer\"}},\"required\":[\"sentence_id\",\"start\",\"end\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"passage_version\":{\"type\":\"string\"},\"opportunities\":{\"items\":{\"$ref\":\"#/$defs/Opportunity\"},\"type\":\"array\"}},\"required\":[\"passage_version\",\"opportunities\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"passage_version\":\"e354d248016433122994df6773c1d1f1732bf17a3f57cd667fa369b97efaa10a\",\"title\":\"The Weight of What We Carry\",\"sentence_index_version\":\"sentence-index-1\",\"sentence_index\":[{\"id\":\"a1\",\"paragraph\":\"a\",\"text\":\"Every year the town holds a memorial walk.\"},{\"id\":\"a2\",\"paragraph\":\"a\",\"text\":\"People gather at the old bridge and walk slowly to the hill.\"},{\"id\":\"a3\",\"paragraph\":\"a\",\"text\":\"Last spring, an elderly woman named Marta placed a smooth white stone on the low wall beside the path.\"},{\"id\":\"a4\",\"paragraph\":\"a\",\"text\":\"She had carried it all the way from her village near the northern border.\"},{\"id\":\"a5\",\"paragraph\":\"a\",\"text\":\"She said nothing at first, but a small group of neighbors watched her hands closely as she set the stone down and stepped back.\"},{\"id\":\"a6\",\"paragraph\":\"a\",\"text\":\"Later, one of them saw the date painted faintly in red on the underside.\"},{\"id\":\"a7\",\"paragraph\":\"a\",\"text\":\"No one asked her what it meant, yet everyone understood that the gesture was deliberate and private, and that the wall already held many similar stones from earlier years, each marking a loss that the town had agreed to keep close without fully explaining.\"},{\"id\":\"a8\",\"paragraph\":\"a\",\"text\":\"After a few minutes of silence, Marta turned away from the wall and rejoined the walkers, and the line of people continued up the winding road toward the hill as if nothing unusual had occurred.\"},{\"id\":\"b1\",\"paragraph\":\"b\",\"text\":\"Marta is not unusual.\"},{\"id\":\"b2\",\"paragraph\":\"b\",\"text\":\"Across many places, ordinary people keep objects from events they did not experience directly.\"},{\"id\":\"b3\",\"paragraph\":\"b\",\"text\":\"A stone, a spoon, a photograph without a name.\"},{\"id\":\"b4\",\"paragraph\":\"b\",\"text\":\"These are not official records.\"},{\"id\":\"b5\",\"paragraph\":\"b\",\"text\":\"They are small, personal signs that something important happened, even far away.\"},{\"id\":\"b6\",\"paragraph\":\"b\",\"text\":\"Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there.\"},{\"id\":\"c1\",\"paragraph\":\"c\",\"text\":\"The process works through repetition and place.\"},{\"id\":\"c2\",\"paragraph\":\"c\",\"text\":\"A ritual returns each year at the same spot.\"},{\"id\":\"c3\",\"paragraph\":\"c\",\"text\":\"A story gets told until it no longer needs a full telling.\"},{\"id\":\"c4\",\"paragraph\":\"c\",\"text\":\"Children learn it before they learn why it matters.\"},{\"id\":\"c5\",\"paragraph\":\"c\",\"text\":\"In this way memory moves from one person to another, not as data but as a habit of attention.\"},{\"id\":\"c6\",\"paragraph\":\"c\",\"text\":\"It is sustained less by accuracy than by the willingness to gather.\"},{\"id\":\"d1\",\"paragraph\":\"d\",\"text\":\"Consider a school that keeps a cracked bell in its hallway.\"},{\"id\":\"d2\",\"paragraph\":\"d\",\"text\":\"The bell came from an earlier building destroyed by fire.\"},{\"id\":\"d3\",\"paragraph\":\"d\",\"text\":\"No one alive heard it ring.\"},{\"id\":\"d4\",\"paragraph\":\"d\",\"text\":\"Yet each morning a student touches it once before class.\"},{\"id\":\"d5\",\"paragraph\":\"d\",\"text\":\"The gesture is not a fact about the fire.\"},{\"id\":\"d6\",\"paragraph\":\"d\",\"text\":\"It is a small promise that the fire will not be forgotten.\"},{\"id\":\"d7\",\"paragraph\":\"d\",\"text\":\"The bell stands in for experience, and the touching makes the meaning real again.\"},{\"id\":\"e1\",\"paragraph\":\"e\",\"text\":\"Some argue that such gestures are fragile and easily manipulated.\"},{\"id\":\"e2\",\"paragraph\":\"e\",\"text\":\"They point out that what a group remembers is often what it chooses to display.\"},{\"id\":\"e3\",\"paragraph\":\"e\",\"text\":\"Others respond that choice is not the same as invention.\"},{\"id\":\"e4\",\"paragraph\":\"e\",\"text\":\"A family may keep a photograph for reasons that fade, but the photograph still records a real face.\"},{\"id\":\"e5\",\"paragraph\":\"e\",\"text\":\"The question is not whether memory is selective, but whether selection has a purpose beyond comfort.\"},{\"id\":\"e6\",\"paragraph\":\"e\",\"text\":\"If the purpose is only to feel good, the memory may become decoration.\"},{\"id\":\"e7\",\"paragraph\":\"e\",\"text\":\"If the purpose is to warn, it may keep working.\"},{\"id\":\"f1\",\"paragraph\":\"f\",\"text\":\"There is a limit, however, to what anyone can transmit.\"},{\"id\":\"f2\",\"paragraph\":\"f\",\"text\":\"A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather.\"},{\"id\":\"f3\",\"paragraph\":\"f\",\"text\":\"The words travel; the fear does not.\"},{\"id\":\"f4\",\"paragraph\":\"f\",\"text\":\"This does not make the memory false.\"},{\"id\":\"f5\",\"paragraph\":\"f\",\"text\":\"It makes it partial.\"},{\"id\":\"f6\",\"paragraph\":\"f\",\"text\":\"Much of collective memory is partial by necessity.\"},{\"id\":\"f7\",\"paragraph\":\"f\",\"text\":\"The gap is not a failure.\"},{\"id\":\"f8\",\"paragraph\":\"f\",\"text\":\"It is the space where the next person must decide what to do with the inherited sign.\"},{\"id\":\"g1\",\"paragraph\":\"g\",\"text\":\"Marta's stone, then, is not a statement about the past.\"},{\"id\":\"g2\",\"paragraph\":\"g\",\"text\":\"It is an invitation to look at the wall.\"},{\"id\":\"g3\",\"paragraph\":\"g\",\"text\":\"The wall holds many stones from many hands.\"},{\"id\":\"g4\",\"paragraph\":\"g\",\"text\":\"Some were placed in grief, some in curiosity, some because a friend asked.\"},{\"id\":\"g5\",\"paragraph\":\"g\",\"text\":\"The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route.\"},{\"id\":\"g6\",\"paragraph\":\"g\",\"text\":\"That shift is not a loss of memory.\"},{\"id\":\"g7\",\"paragraph\":\"g\",\"text\":\"It is memory continuing to live.\"},{\"id\":\"h1\",\"paragraph\":\"h\",\"text\":\"Perhaps this is why collective memory resists easy summary.\"},{\"id\":\"h2\",\"paragraph\":\"h\",\"text\":\"It is not a record kept in one place.\"},{\"id\":\"h3\",\"paragraph\":\"h\",\"text\":\"It is a practice kept in many places at once, by people who agree to carry what they cannot fully know.\"},{\"id\":\"h4\",\"paragraph\":\"h\",\"text\":\"The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible.\"},{\"id\":\"h5\",\"paragraph\":\"h\",\"text\":\"The stone on the wall is small.\"},{\"id\":\"h6\",\"paragraph\":\"h\",\"text\":\"Its weight is not in the stone.\"},{\"id\":\"h7\",\"paragraph\":\"h\",\"text\":\"It is in the hand that agrees to place it there.\"}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":1,\"B1\":1,\"B2\":2,\"C1\":2,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R05\"],[\"R07\"],[\"R08\"],[\"R09\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\",\"MATCHING_FEATURES\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"MULTIPLE_CHOICE\",\"VOCABULARY_IN_CONTEXT\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4,\"MATCHING_FEATURES\":4,\"VOCABULARY_IN_CONTEXT\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"question_feasibility\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 10500,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192813-18ea7fb1-3cfe-4c5b-aa5a-9593b5c6d8ce\",\"object\":\"chat.completion\",\"created\":1798543747,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"passage_version\\\": \\\"e354d248016433122994df6773c1d1f1732bf17a3f57cd667fa369b97efaa10a\\\",\\n  \\\"opportunities\\\": [\\n    {\\n  \\\"id\\\": \\\"opp-001\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R04\\\",\\n  \\\"difficulty\\\": \\\"B1\\\",\\n  \\\"concept_key\\\": \\\"collective_memory_definition\\\",\\n  \\\"concept\\\": \\\"Definition of collective memory as shared sense of a past belonging to a group\\\",\\n  \\\"reasoning\\\": \\\"Requires matching a plain definition in b6 to an everyday example, inferring that Marta's stone is an instance without explicit statement.\\\",\\n  \\\"probe\\\": \\\"What is collective memory, according to the passage?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b6\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"b1\\\", \\\"b2\\\", \\\"b6\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"the shared sense that a past belongs to a group, whether or not each member was there\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"b6\\\", \\\"start\\\": 26, \\\"end\\\": 112},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"a formal archive kept by historians\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"semantic_neighbour\\\",\\n  \\\"plausible_misreading\\\": \\\"Confuses collective memory with official records because historians are mentioned.\\\",\\n  \\\"elimination\\\": \\\"b4 says 'These are not official records.' and b6 defines it as a shared sense, not an archive.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b4\\\", \\\"b6\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"the sum of all individual memories added together\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes collective memory is just aggregate personal memory, missing the group belonging aspect.\\\",\\n  \\\"elimination\\\": \\\"b6 stresses a shared sense that a past belongs to a group, not an aggregation.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b6\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"a story that everyone tells in the same way\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Equates collective memory with uniform telling, but c3 says a story gets told until it no longer needs a full telling.\\\",\\n  \\\"elimination\\\": \\\"c3 indicates variation and abbreviation, not identical telling.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c3\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Direct definition in b6; answer can be extracted or paraphrased.\\\",\\n  \\\"ambiguity\\\": \\\"None serious; b6 is explicit.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-002\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R04\\\",\\n  \\\"difficulty\\\": \\\"B1\\\",\\n  \\\"concept_key\\\": \\\"collective_memory_basis\\\",\\n  \\\"concept\\\": \\\"Collective memory is sustained by willingness to gather rather than accuracy\\\",\\n  \\\"reasoning\\\": \\\"Infer the relative importance of gathering over factual precision from c6 within the explanation of repetition and place.\\\",\\n  \\\"probe\\\": \\\"According to paragraph c, what sustains collective memory?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c6\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"c1\\\", \\\"c2\\\", \\\"c6\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"the willingness to gather\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"c6\\\", \\\"start\\\": 45, \\\"end\\\": 69},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"strict factual accuracy\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes accuracy is the main support, but c6 says 'less by accuracy'.\\\",\\n  \\\"elimination\\\": \\\"c6 explicitly contrasts accuracy with willingness to gather.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c6\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"official records and documents\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"semantic_neighbour\\\",\\n  \\\"plausible_misreading\\\": \\\"Links to 'Historians' in b6, but paragraph c is about ritual and story.\\\",\\n  \\\"elimination\\\": \\\"c1-c6 describe repetition, place, story, children learning, not documents.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c1\\\", \\\"c2\\\", \\\"c3\\\", \\\"c4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"individual memory carried alone\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Misses the group dimension; c5 says memory moves from one person to another.\\\",\\n  \\\"elimination\\\": \\\"c5 and c6 emphasize shared practice, not solitary recall.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c5\\\", \\\"c6\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"c6 directly states the contrast; B1 inference from local paragraph.\\\",\\n  \\\"ambiguity\\\": \\\"Low; 'less by accuracy than by willingness to gather' is clear.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-003\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R04\\\",\\n  \\\"difficulty\\\": \\\"B2\\\",\\n  \\\"concept_key\\\": \\\"bell_function\\\",\\n  \\\"concept\\\": \\\"The bell and touching gesture function as a promise not to forget, not as a factual record\\\",\\n  \\\"reasoning\\\": \\\"Relate the example of the bell to its stated function, distinguishing factual record from symbolic promise.\\\",\\n  \\\"probe\\\": \\\"What is the purpose of touching the cracked bell each morning?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d5\\\", \\\"d6\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"d1\\\", \\\"d2\\\", \\\"d3\\\", \\\"d4\\\", \\\"d5\\\", \\\"d6\\\", \\\"d7\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"a small promise that the fire will not be forgotten\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"d6\\\", \\\"start\\\": 7, \\\"end\\\": 58},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"to record the exact facts of the fire\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Treats the gesture as a factual record, but d5 says it is not a fact about the fire.\\\",\\n  \\\"elimination\\\": \\\"d5 explicitly denies it is a fact about the fire.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"to remember the sound of the bell\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Picks up on 'bell' and 'ring' in d3, but d3 says no one alive heard it ring.\\\",\\n  \\\"elimination\\\": \\\"d3 states no one alive heard it ring, so sound is not the point.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d3\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"to honor the earlier building's architecture\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes the bell's value is architectural, but d6 focuses on not forgetting the fire.\\\",\\n  \\\"elimination\\\": \\\"No architectural benefit is mentioned; d6 gives the promise as purpose.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d6\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"d5 and d6 provide direct support.\\\",\\n  \\\"ambiguity\\\": \\\"None; d5 and d6 are explicit.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-004\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R08\\\",\\n  \\\"difficulty\\\": \\\"B2\\\",\\n  \\\"concept_key\\\": \\\"memory_selectivity_debate\\\",\\n  \\\"concept\\\": \\\"The relationship between claims that memory is selective/manipulated and the response that choice is not invention\\\",\\n  \\\"reasoning\\\": \\\"Identify the argumentative structure: e1-e2 present a criticism, e3-e5 a response, requiring integration of claim and counter-claim.\\\",\\n  \\\"probe\\\": \\\"What is the function of the photograph example in paragraph e?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e3\\\", \\\"e4\\\", \\\"e5\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"e1\\\", \\\"e2\\\", \\\"e3\\\", \\\"e4\\\", \\\"e5\\\", \\\"e6\\\", \\\"e7\\\"],\\n  \\\"context\\\": \\\"cross_paragraph\\\",\\n  \\\"answer\\\": \\\"It illustrates that selection is not invention, because the photograph still records a real face.\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"e4\\\", \\\"start\\\": 0, \\\"end\\\": 94},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"It proves that memory is always accurate.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Overstates the claim; e4 only says the photograph records a real face, not full accuracy.\\\",\\n  \\\"elimination\\\": \\\"e4 limits to a real face; e6 and e7 show purposes can vary.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e4\\\", \\\"e5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"It shows that families manipulate memory for comfort.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"incorrect_attribution\\\",\\n  \\\"plausible_misreading\\\": \\\"Attributes manipulation to the family example, but e4 is used by the 'Others respond' side to defend choice.\\\",\\n  \\\"elimination\\\": \\\"e3 signals a response to the manipulation claim; e4 supports that choice is not invention.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e3\\\", \\\"e4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"It introduces a new argument about official records.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Sees 'photograph' and links to records, but paragraph e is about selection vs. invention.\\\",\\n  \\\"elimination\\\": \\\"b4 discusses records, but e4 is about a private family photograph.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e4\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"The argumentative move is clear from e3 'Others respond' and e4.\\\",\\n  \\\"ambiguity\\\": \\\"Low; 'choice is not the same as invention' anchors the function.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-005\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R08\\\",\\n  \\\"difficulty\\\": \\\"B2\\\",\\n  \\\"concept_key\\\": \\\"purpose_of_selection\\\",\\n  \\\"concept\\\": \\\"The criterion for evaluating memory is whether selection has a purpose beyond comfort\\\",\\n  \\\"reasoning\\\": \\\"Relate e5's question to e6-e7's distinction between decoration and warning, requiring claim-reason mapping.\\\",\\n  \\\"probe\\\": \\\"According to paragraph e, when may a memory 'keep working'?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e5\\\", \\\"e6\\\", \\\"e7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"e5\\\", \\\"e6\\\", \\\"e7\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"when its purpose is to warn\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"e7\\\", \\\"start\\\": 23, \\\"end\\\": 42},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"when its purpose is only to feel good\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Confuses the condition; e6 says if only to feel good it may become decoration.\\\",\\n  \\\"elimination\\\": \\\"e6 gives the negative case; e7 gives the positive.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e6\\\", \\\"e7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"when it is free of any purpose\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Ignores e5's requirement of a purpose beyond comfort.\\\",\\n  \\\"elimination\\\": \\\"e5 asks whether selection has a purpose beyond comfort; e7 specifies a warning purpose.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e5\\\", \\\"e7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"when everyone remembers the same facts\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Borrows h4's criterion, but paragraph e is about purpose, not uniform facts.\\\",\\n  \\\"elimination\\\": \\\"h4 is a later paragraph; e7 ties working to warning purpose.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h4\\\", \\\"e7\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"e6 and e7 directly state the two cases.\\\",\\n  \\\"ambiguity\\\": \\\"None; e7 explicitly says 'If the purpose is to warn, it may keep working.'\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-006\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R04\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"transmission_limit\\\",\\n  \\\"concept\\\": \\\"What can be transmitted is partial and the gap is not a failure but space for decision\\\",\\n  \\\"reasoning\\\": \\\"Interpret f2-f8 to draw the nuanced implication that partial memory is productive, not defective.\\\",\\n  \\\"probe\\\": \\\"What does the passage suggest about the gap between a grandparent's account and a grandchild's feeling?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f2\\\", \\\"f3\\\", \\\"f4\\\", \\\"f5\\\", \\\"f6\\\", \\\"f7\\\", \\\"f8\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"f1\\\", \\\"f2\\\", \\\"f3\\\", \\\"f4\\\", \\\"f5\\\", \\\"f6\\\", \\\"f7\\\", \\\"f8\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"It is not a failure but the space where the next person must decide what to do with the inherited sign.\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"f8\\\", \\\"start\\\": 0, \\\"end\\\": 93},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"It means the memory is false and should be discarded.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Takes 'partial' as 'false', but f4 says it does not make the memory false.\\\",\\n  \\\"elimination\\\": \\\"f4 explicitly denies falsity; f5 says partial.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f4\\\", \\\"f5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"It is a failure of communication that should be corrected.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes gaps are failures, but f7 says 'The gap is not a failure.'\\\",\\n  \\\"elimination\\\": \\\"f7 rejects the failure reading; f8 recasts it as space for decision.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f7\\\", \\\"f8\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"It proves that grandchildren cannot learn from grandparents.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Overgeneralizes from 'different weather' to inability to learn.\\\",\\n  \\\"elimination\\\": \\\"f2 and f3 show words travel; only fear does not. Learning is not denied.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f2\\\", \\\"f3\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"f4-f8 provide explicit statements about partiality and gap.\\\",\\n  \\\"ambiguity\\\": \\\"Low; f7 and f8 clarify the stance.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-007\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R07\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"marta_stone_invitation\\\",\\n  \\\"concept\\\": \\\"Marta's stone is an invitation to look at the wall, not a statement about the past\\\",\\n  \\\"reasoning\\\": \\\"Infer communicative intent from g1-g2 and the surrounding description of varied stones.\\\",\\n  \\\"probe\\\": \\\"What does the passage say Marta's stone is?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g1\\\", \\\"g2\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"g1\\\", \\\"g2\\\", \\\"g3\\\", \\\"g4\\\", \\\"g5\\\"],\\n  \\\"context\\\": \\\"cross_paragraph\\\",\\n  \\\"answer\\\": \\\"an invitation to look at the wall\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"g2\\\", \\\"start\\\": 7, \\\"end\\\": 40},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"a statement about the past\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Ignores the negation in g1.\\\",\\n  \\\"elimination\\\": \\\"g1 explicitly says it is not a statement about the past.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g1\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"a record of Marta's village history\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Links to a4 about village, but g2 defines it as invitation.\\\",\\n  \\\"elimination\\\": \\\"The village origin is biographical; g1-g2 give the symbolic function.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"a4\\\", \\\"g2\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"a demand for others to explain their losses\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Reads 'invitation' as pressure, but a7 says no one asked and the gesture was private.\\\",\\n  \\\"elimination\\\": \\\"a7 and g4 show varied, optional participation, not demand.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"a7\\\", \\\"g4\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"g1 and g2 directly state the interpretation.\\\",\\n  \\\"ambiguity\\\": \\\"None; g1-g2 are explicit.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-008\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R09\\\",\\n  \\\"difficulty\\\": \\\"C2\\\",\\n  \\\"concept_key\\\": \\\"collective_memory_practice_vs_record\\\",\\n  \\\"concept\\\": \\\"Collective memory resists summary because it is a practice kept in many places, not a record, and succeeds when enough people keep the sign visible\\\",\\n  \\\"reasoning\\\": \\\"Integrate b6 definition, c5 habit of attention, f8 partiality as space, and h1-h4 practice/visibility. The relationship changes interpretation: memory is not a fact set but an ongoing practice dependent on participation.\\\",\\n  \\\"probe\\\": \\\"Why does collective memory resist easy summary, according to the passage as a whole?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\", \\\"c5\\\", \\\"f8\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"b6\\\", \\\"c5\\\", \\\"f8\\\", \\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\"],\\n  \\\"context\\\": \\\"complete\\\",\\n  \\\"answer\\\": \\\"Because it is not a record kept in one place but a practice kept in many places, and it succeeds not when everyone remembers the same facts but when enough people keep the sign visible.\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"h3\\\", \\\"start\\\": 0, \\\"end\\\": 108},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"Because it is kept in a single official archive that is hard to access.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Contradicts h2 'not a record kept in one place'.\\\",\\n  \\\"elimination\\\": \\\"h2 directly denies single place; h3 says many places.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h2\\\", \\\"h3\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Because it depends on exact factual recall by all members.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Confuses with h4, which says success is not about same facts.\\\",\\n  \\\"elimination\\\": \\\"h4 explicitly rejects uniform factual recall as the criterion.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Because it is too emotionally painful to summarize.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Reads 'weight' and 'grief' as the obstacle, but h3 gives practice-in-many-places as reason.\\\",\\n  \\\"elimination\\\": \\\"No sentence says pain prevents summary; h1-h3 locate difficulty in its distributed, practical nature.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h1\\\", \\\"h2\\\", \\\"h3\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Multiple separated parts (b6, c5, f8, h1-h4) converge; C2 requires integration.\\\",\\n  \\\"ambiguity\\\": \\\"Moderate: several paragraphs contribute, but h2-h4 and h1 provide the core summary. Distractors use partial truths from adjacent ideas.\\\",\\n  \\\"note\\\": \\\"Ensure answer combines practice-in-many-places and visibility criteria from separate paragraphs to meet R09.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-009\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R03\\\",\\n  \\\"difficulty\\\": \\\"A2\\\",\\n  \\\"concept_key\\\": \\\"screen_gap\\\",\\n  \\\"concept\\\": \\\"screen gap\\\",\\n  \\\"reasoning\\\": \\\"Placeholder removed.\\\",\\n  \\\"probe\\\": \\\"Placeholder removed.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"a7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"a7\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"Placeholder removed.\\\",\\n  \\\"answer_span\\\": null,\\n  \\\"distractors\\\": [],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Placeholder removed.\\\",\\n  \\\"ambiguity\\\": \\\"Placeholder removed.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-010\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R05\\\",\\n  \\\"difficulty\\\": \\\"B2\\\",\\n  \\\"concept_key\\\": \\\"paragraph_function_d\\\",\\n  \\\"concept\\\": \\\"Paragraph d provides a concrete example of a sign standing in for experience\\\",\\n  \\\"reasoning\\\": \\\"Identify the function of the school bell example within the passage's explanation of collective memory.\\\",\\n  \\\"probe\\\": \\\"What is the main purpose of paragraph d?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d1\\\", \\\"d2\\\", \\\"d3\\\", \\\"d4\\\", \\\"d5\\\", \\\"d6\\\", \\\"d7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"c1\\\", \\\"c2\\\", \\\"c3\\\", \\\"c4\\\", \\\"c5\\\", \\\"c6\\\", \\\"d1\\\", \\\"d2\\\", \\\"d3\\\", \\\"d4\\\", \\\"d5\\\", \\\"d6\\\", \\\"d7\\\"],\\n  \\\"context\\\": \\\"cross_paragraph\\\",\\n  \\\"answer\\\": \\\"To illustrate how an object can stand in for experience and be made real through ritual gesture\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"d7\\\", \\\"start\\\": 0, \\\"end\\\": 84},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"To argue that schools should preserve old buildings\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Reads a policy recommendation from 'came from an earlier building destroyed by fire'.\\\",\\n  \\\"elimination\\\": \\\"d1-d7 are illustrative; no recommendation about school policy is made.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d1\\\", \\\"d2\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"To show that bells are more important than photographs\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Compares two objects mentioned in different paragraphs.\\\",\\n  \\\"elimination\\\": \\\"No comparison of importance is made; b3 and d1 are both examples.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b3\\\", \\\"d1\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"To prove that collective memory requires official records\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Links to 'official records' from b4, but paragraph d is about a non-official sign.\\\",\\n  \\\"elimination\\\": \\\"b4 says 'These are not official records'; d7 says the bell 'stands in for experience'.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b4\\\", \\\"d7\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Paragraph function is signaled by 'Consider' and the concluding d7.\\\",\\n  \\\"ambiguity\\\": \\\"Low; d7 gives the paragraph's summary claim.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-011\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R01\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"main_message_collective_memory\\\",\\n  \\\"concept\\\": \\\"Collective memory is a living, participatory practice rather than a fixed record\\\",\\n  \\\"reasoning\\\": \\\"Requires synthesizing the definition, examples, debate, limits, and conclusion into a single main message.\\\",\\n  \\\"probe\\\": \\\"Which statement best summarizes the passage's main message?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\", \\\"g6\\\", \\\"g7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"b6\\\", \\\"c5\\\", \\\"c6\\\", \\\"g1\\\", \\\"g2\\\", \\\"g5\\\", \\\"g6\\\", \\\"g7\\\", \\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\"],\\n  \\\"context\\\": \\\"complete\\\",\\n  \\\"answer\\\": \\\"Collective memory endures as a shared, changing practice of keeping signs visible, not as a fixed factual record.\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"h3\\\", \\\"start\\\": 3, \\\"end\\\": 108},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"Collective memory should be replaced by official history.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Takes the discussion of limits as a critique, but the passage defends collective memory.\\\",\\n  \\\"elimination\\\": \\\"h4 and g7 affirm its continuation; e3-e4 defend it against manipulation claims.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e3\\\", \\\"e4\\\", \\\"g7\\\", \\\"h4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Only eyewitnesses can truly carry memory.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes direct experience is necessary, but b2 and d3-d4 show otherwise.\\\",\\n  \\\"elimination\\\": \\\"b2 says ordinary people keep objects from events they did not experience; d3-d4 confirm.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b2\\\", \\\"d3\\\", \\\"d4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Memorials are valuable mainly because they preserve exact facts.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Focuses on accuracy, but c6 says memory is sustained less by accuracy.\\\",\\n  \\\"elimination\\\": \\\"c6 and h4 reject exactness as the measure.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c6\\\", \\\"h4\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"The conclusion h1-h4 and g6-g7 provide the summary.\\\",\\n  \\\"ambiguity\\\": \\\"Low; the main message is stated in various ways.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-012\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R07\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"author_stance_partiality\\\",\\n  \\\"concept\\\": \\\"The author views partiality as inherent and not a failure, implying a positive stance toward imperfect transmission\\\",\\n  \\\"reasoning\\\": \\\"Infer the author's attitude from f4-f8 and h3-h4, distinguishing acceptance from criticism.\\\",\\n  \\\"probe\\\": \\\"What is the author's attitude toward the partial nature of collective memory?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f4\\\", \\\"f5\\\", \\\"f6\\\", \\\"f7\\\", \\\"f8\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"f1\\\", \\\"f2\\\", \\\"f3\\\", \\\"f4\\\", \\\"f5\\\", \\\"f6\\\", \\\"f7\\\", \\\"f8\\\", \\\"h3\\\", \\\"h4\\\"],\\n  \\\"context\\\": \\\"cross_paragraph\\\",\\n  \\\"answer\\\": \\\"Accepting it as necessary and productive rather than a defect\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"f7\\\", \\\"start\\\": 0, \\\"end\\\": 23},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"Critical, because partial memory should be corrected\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Reads 'limit' as a flaw, but f7 says the gap is not a failure.\\\",\\n  \\\"elimination\\\": \\\"f7 and f8 recast partiality as space for decision.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f7\\\", \\\"f8\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Neutral, with no evaluative stance\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Misses the positive reframing in f8 and h4.\\\",\\n  \\\"elimination\\\": \\\"f8 calls it 'the space where the next person must decide' and h4 presents success criteria, showing evaluation.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f8\\\", \\\"h4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"Anxious that collective memory is disappearing\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Projects concern from 'fragile' in e1, but the author's own voice is in f and h.\\\",\\n  \\\"elimination\\\": \\\"e1 is others' argument; f7-f8 and h4 are affirming.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e1\\\", \\\"f7\\\", \\\"f8\\\", \\\"h4\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"The stance is conveyed through f7-f8 and h3-h4.\\\",\\n  \\\"ambiguity\\\": \\\"Moderate; requires distinguishing author's voice from reported views in e.\\\",\\n  \\\"note\\\": \\\"C1 stance inference with competing readings from e vs f/h.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-013\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R04\\\",\\n  \\\"difficulty\\\": \\\"C2\\\",\\n  \\\"concept_key\\\": \\\"weight_metaphor\\\",\\n  \\\"concept\\\": \\\"The weight of the stone is in the hand that places it, meaning responsibility and participation, not physical mass\\\",\\n  \\\"reasoning\\\": \\\"Interpret the final metaphor h5-h7 in light of the whole passage's emphasis on practice and participation, requiring integration of the closing image with earlier themes.\\\",\\n  \\\"probe\\\": \\\"What does the passage suggest is the 'weight' of the stone?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h5\\\", \\\"h6\\\", \\\"h7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\", \\\"h5\\\", \\\"h6\\\", \\\"h7\\\", \\\"g1\\\", \\\"g2\\\", \\\"g3\\\", \\\"g4\\\"],\\n  \\\"context\\\": \\\"complete\\\",\\n  \\\"answer\\\": \\\"the commitment or responsibility of the person who chooses to place it\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"h7\\\", \\\"start\\\": 0, \\\"end\\\": 43},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"the physical heaviness of the stone\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Takes 'weight' literally, but h6 says 'Its weight is not in the stone.'\\\",\\n  \\\"elimination\\\": \\\"h6 explicitly denies physical location of weight.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"h6\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"the number of stones on the wall\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Focuses on g3, but h7 locates weight in the hand.\\\",\\n  \\\"elimination\\\": \\\"h7 says 'It is in the hand that agrees to place it there.'\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g3\\\", \\\"h7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"the age of the bridge and hill\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Links to 'remain the same' in g5, but weight is about human action.\\\",\\n  \\\"elimination\\\": \\\"h7 ties weight to the hand, not landscape age.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g5\\\", \\\"h7\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"h6-h7 directly guide the metaphor.\\\",\\n  \\\"ambiguity\\\": \\\"Low; h6 and h7 are explicit.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-014\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R06\\\",\\n  \\\"difficulty\\\": \\\"B1\\\",\\n  \\\"concept_key\\\": \\\"pronoun_it_d7\\\",\\n  \\\"concept\\\": \\\"Pronoun 'It' in d7 refers to the gesture of touching the bell\\\",\\n  \\\"reasoning\\\": \\\"Resolve pronoun reference across d4-d7 within the same example.\\\",\\n  \\\"probe\\\": \\\"In sentence d7, what does 'It' refer to?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d4\\\", \\\"d5\\\", \\\"d6\\\", \\\"d7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"d4\\\", \\\"d5\\\", \\\"d6\\\", \\\"d7\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"The gesture of touching the bell\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"d4\\\", \\\"start\\\": 0, \\\"end\\\": 44},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"The bell\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Nearest noun is 'bell', but d5 and d6 describe the gesture as the promise.\\\",\\n  \\\"elimination\\\": \\\"d5 'The gesture is not a fact' and d6 'It is a small promise' both refer to the gesture, so d7 'It' continues that.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d5\\\", \\\"d6\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The fire\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"semantic_neighbour\\\",\\n  \\\"plausible_misreading\\\": \\\"Fire is mentioned in d2 and d6, but d7 is about the touching making meaning real.\\\",\\n  \\\"elimination\\\": \\\"d7 says 'the touching makes the meaning real again', indicating the gesture is the subject.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The morning class\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Class is mentioned in d4, but is not the antecedent for the promise.\\\",\\n  \\\"elimination\\\": \\\"d6's 'small promise' is the immediate antecedent; d7 restates it as 'the touching'.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"d4\\\", \\\"d6\\\"]\\n}\\n  ],\\n  \\\"reference\\\": {\\\"kind\\\": \\\"pronoun\\\", \\\"target\\\": {\\\"sentence_id\\\": \\\"d7\\\", \\\"start\\\": 0, \\\"end\\\": 2}, \\\"antecedent\\\": {\\\"sentence_id\\\": \\\"d4\\\", \\\"start\\\": 0, \\\"end\\\": 44}},\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Local reference resolution within d4-d7.\\\",\\n  \\\"ambiguity\\\": \\\"Low; d5-d6 clarify the referent.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-015\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R06\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"pronoun_it_f8\\\",\\n  \\\"concept\\\": \\\"Pronoun 'It' in f8 refers to the gap in collective memory\\\",\\n  \\\"reasoning\\\": \\\"Resolve pronoun across f6-f8 where 'the gap' is introduced and 'It' continues.\\\",\\n  \\\"probe\\\": \\\"In sentence f8, what does 'It' refer to?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f6\\\", \\\"f7\\\", \\\"f8\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"f6\\\", \\\"f7\\\", \\\"f8\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"The gap\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"f7\\\", \\\"start\\\": 4, \\\"end\\\": 7},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"The memory\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"nearby_detail\\\",\\n  \\\"plausible_misreading\\\": \\\"Memory is prominent in f6, but f7 specifies 'The gap'.\\\",\\n  \\\"elimination\\\": \\\"f7 'The gap is not a failure' provides the immediate antecedent.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f6\\\", \\\"f7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The failure\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Takes 'failure' as antecedent, but f7 negates it.\\\",\\n  \\\"elimination\\\": \\\"f7 says the gap is not a failure, so 'It' cannot refer to failure.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f7\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The inherited sign\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"semantic_neighbour\\\",\\n  \\\"plausible_misreading\\\": \\\"Appears at the end of f8, but 'It' is at the start referring back to gap.\\\",\\n  \\\"elimination\\\": \\\"Word order: 'It is the space... to do with the inherited sign'; 'It' refers to gap.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"f8\\\"]\\n}\\n  ],\\n  \\\"reference\\\": {\\\"kind\\\": \\\"pronoun\\\", \\\"target\\\": {\\\"sentence_id\\\": \\\"f8\\\", \\\"start\\\": 0, \\\"end\\\": 2}, \\\"antecedent\\\": {\\\"sentence_id\\\": \\\"f7\\\", \\\"start\\\": 4, \\\"end\\\": 7}},\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Local reference within f6-f8.\\\",\\n  \\\"ambiguity\\\": \\\"Low; f7 provides clear antecedent.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-016\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R09\\\",\\n  \\\"difficulty\\\": \\\"C2\\\",\\n  \\\"concept_key\\\": \\\"ritual_repetition_and_change\\\",\\n  \\\"concept\\\": \\\"The same route and place gain shifting meaning each year because different people participate, and this shift is memory continuing to live\\\",\\n  \\\"reasoning\\\": \\\"Integrate c1-c6 on repetition/place with g5-g7 on shifting meaning to interpret why ritual repetition does not fix memory. Requires combining separated parts: paragraph c mechanism and paragraph g consequence.\\\",\\n  \\\"probe\\\": \\\"How does the passage explain the relationship between the unchanging route and the changing meaning of the walk?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c1\\\", \\\"c2\\\", \\\"c5\\\", \\\"c6\\\", \\\"g5\\\", \\\"g6\\\", \\\"g7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"c1\\\", \\\"c2\\\", \\\"c3\\\", \\\"c4\\\", \\\"c5\\\", \\\"c6\\\", \\\"g3\\\", \\\"g4\\\", \\\"g5\\\", \\\"g6\\\", \\\"g7\\\"],\\n  \\\"context\\\": \\\"complete\\\",\\n  \\\"answer\\\": \\\"The ritual repeats in place, but because different people join each year and carry it as a habit of attention, the meaning shifts and memory continues to live.\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"g5\\\", \\\"start\\\": 0, \\\"end\\\": 115},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"The route stays the same, so the meaning must also stay the same.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Assumes fixed place yields fixed meaning, but g5 says meaning shifts.\\\",\\n  \\\"elimination\\\": \\\"g5 explicitly says 'the meaning shifts each year'.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The meaning changes because the bridge and hill are rebuilt each year.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Invents physical change, but g5 says 'remain the same'.\\\",\\n  \\\"elimination\\\": \\\"g5 states the bridge and hill remain the same.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"The shift in meaning is a loss of memory that should be prevented.\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Treats change as loss, but g6 says it is not a loss.\\\",\\n  \\\"elimination\\\": \\\"g6-g7 explicitly call it memory continuing to live.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g6\\\", \\\"g7\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Combines c1-c6 and g5-g7; answer requires integrating both.\\\",\\n  \\\"ambiguity\\\": \\\"Moderate; the link is implicit but supported by c6 'habit of attention' and g5 'different people walk the same route'.\\\",\\n  \\\"note\\\": \\\"R09 requires contributions from separate paragraphs c and g.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-017\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R05\\\",\\n  \\\"difficulty\\\": \\\"C1\\\",\\n  \\\"concept_key\\\": \\\"debate_structure_e\\\",\\n  \\\"concept\\\": \\\"Paragraph e follows a claim-counterclaim structure: criticism that memory is manipulated, then response that choice is not invention, then a criterion for purpose\\\",\\n  \\\"reasoning\\\": \\\"Identify discourse function and order within e1-e7, distinguishing diagnostic question from the two purposes.\\\",\\n  \\\"probe\\\": \\\"Which best describes the structure of paragraph e?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e1\\\", \\\"e3\\\", \\\"e5\\\", \\\"e6\\\", \\\"e7\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"e1\\\", \\\"e2\\\", \\\"e3\\\", \\\"e4\\\", \\\"e5\\\", \\\"e6\\\", \\\"e7\\\"],\\n  \\\"context\\\": \\\"local\\\",\\n  \\\"answer\\\": \\\"A criticism, a response, then a criterion and two possible purposes\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"e5\\\", \\\"start\\\": 0, \\\"end\\\": 88},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"A single argument with no counterpoint\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Misses 'Others respond' in e3.\\\",\\n  \\\"elimination\\\": \\\"e3 signals a counterpoint, creating a two-sided exchange.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e3\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"A chronological narrative of events\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"contextual_misinterpretation\\\",\\n  \\\"plausible_misreading\\\": \\\"Reads the examples as story, but e1 and e3 are argumentative markers.\\\",\\n  \\\"elimination\\\": \\\"'Some argue' and 'Others respond' are argumentative, not chronological.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e1\\\", \\\"e3\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"A definition followed by examples\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"semantic_neighbour\\\",\\n  \\\"plausible_misreading\\\": \\\"Similar to b6 definition, but e is a debate with a criterion.\\\",\\n  \\\"elimination\\\": \\\"e5 introduces a question/criterion, not a definition.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"e5\\\", \\\"b6\\\"]\\n}\\n  ],\\n  \\\"reference\\\": null,\\n  \\\"task_id\\\": null,\\n  \\\"feasibility\\\": \\\"Markers 'Some argue' / 'Others respond' and e5-e7 clarify.\\\",\\n  \\\"ambiguity\\\": \\\"Low; structure is explicitly signaled.\\\"\\n},\\n{\\n  \\\"id\\\": \\\"opp-018\\\",\\n  \\\"families\\\": [\\\"MULTIPLE_CHOICE\\\"],\\n  \\\"competency\\\": \\\"R07\\\",\\n  \\\"difficulty\\\": \\\"C2\\\",\\n  \\\"concept_key\\\": \\\"author_communicative_intent\\\",\\n  \\\"concept\\\": \\\"The passage aims to explain and defend collective memory as an ongoing practice, not to prescribe policy or prove a single fact\\\",\\n  \\\"reasoning\\\": \\\"Infer overall communicative intent from the descriptive and affirming tone, examples, and conclusion, while distinguishing from argumentative or prescriptive purposes.\\\",\\n  \\\"probe\\\": \\\"What is the author's main communicative intent in this passage?\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"b6\\\", \\\"c5\\\", \\\"g7\\\", \\\"h1\\\", \\\"h3\\\", \\\"h4\\\"],\\n  \\\"context_sentence_ids\\\": [\\\"b6\\\", \\\"c5\\\", \\\"c6\\\", \\\"g7\\\", \\\"h1\\\", \\\"h2\\\", \\\"h3\\\", \\\"h4\\\"],\\n  \\\"context\\\": \\\"complete\\\",\\n  \\\"answer\\\": \\\"To explain how collective memory works and affirm its value as a living practice\\\",\\n  \\\"answer_span\\\": {\\\"sentence_id\\\": \\\"h3\\\", \\\"start\\\": 0, \\\"end\\\": 108},\\n  \\\"distractors\\\": [\\n    {\\n  \\\"text\\\": \\\"To persuade readers to build more memorials\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"unsupported_inference\\\",\\n  \\\"plausible_misreading\\\": \\\"Infers a practical recommendation from the memorial examples.\\\",\\n  \\\"elimination\\\": \\\"No sentence recommends building memorials; the focus is on existing practices.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"g3\\\", \\\"h4\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"To prove that collective memory is always accurate\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"scope_distortion\\\",\\n  \\\"plausible_misreading\\\": \\\"Confuses affirmation with a claim of accuracy, but c6 and f5 say it is partial.\\\",\\n  \\\"elimination\\\": \\\"c6 'less by accuracy' and f5 'It makes it partial' deny accuracy as the point.\\\",\\n  \\\"evidence_sentence_ids\\\": [\\\"c6\\\", \\\"f5\\\"]\\n},\\n{\\n  \\\"text\\\": \\\"To criticize those who keep personal objects\\\",\\n  \\\"span\\\": null,\\n  \\\"strategy\\\": \\\"reversed_causality\\\",\\n  \\\"plausible_misreading\\\": \\\"Sees discussion of fragility as criticism, but e1 is others' view and the overall\"},\"finish_reason\":\"length\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":3785,\"completion_tokens\":10500,\"total_tokens\":14285,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.006868},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 57770
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 10500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Discover passage-wide question opportunities from the complete frozen passage. Aim for 18\u201324 genuine candidates with alternatives for each difficulty and required competency. Return fewer when warranted. Find distinct concepts and necessary reading operations. Passage level and item difficulty are separate. A1 uses distinct opening facts. R01, R07 and judgment tasks need complete context. R09 must require contributions from separate paragraphs. For each proposal give a neutral probe or statement that can be solved independently, canonical concept_key (reuse it for the same concept), evidence and context sentence IDs, answer, and feasibility and ambiguity findings. Give plausible misconceptions, what attracts learners and precise elimination evidence. Use difficulty-appropriate partial truth, attribution, scope, consequence, context or other supported errors. Avoid unrelated alternatives and answer clues. For reference, select the target and all competing antecedents together. Select sentence IDs and zero-based, end-exclusive character offsets relative to sentence text. Use span and null text for reference options. The backend extracts exact text. Provide exact answer spans for extractive formats. For grouped formats propose entire groups of 2\u20134 distinct items with the same task_id, same families and shared option bank when matching. The correct options must be distinct for non-reusable banks. For matching information the bank contains all paragraph refs. Give alternatives as separate opportunities when their probe or options need to differ. Echo passage_version.\nUse the assigned A1\u2013C2 difficulty of each question. Passage band metadata identifies the bank blueprint. It does not set the difficulty of any question.\n\n- A1 locates one explicit everyday fact from a short sentence in the opening two paragraphs.\n- A2 resolves basic paraphrase, vocabulary or a nearby reference in straightforward connected prose.\n- B1 identifies the main idea or follows a local inference from clearly connected clues.\n- B2 relates a claim to its support, or identifies how a paragraph contributes to an explanation.\n- C1 distinguishes nuanced stance or interprets a partly implicit connection with competing readings.\n- C2 distinguishes a fine shade of meaning or an implicit rhetorical function, or integrates separated qualifications whose relationship changes the interpretation.\n\nKeep prompts concise. The reading operation and its evidence determine difficulty. Preserve each assigned difficulty through repair. Blind review checks the operation against its assigned band. Flag items that can be solved by keyword lookup when the task calls for interpretation. Keep labels out of learner-facing text.\nA1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DistractorPlan\":{\"additionalProperties\":false,\"properties\":{\"text\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"strategy\":{\"enum\":[\"partial_truth\",\"incorrect_attribution\",\"reversed_causality\",\"scope_distortion\",\"contextual_misinterpretation\",\"unsupported_inference\",\"incorrect_reference\",\"nearby_detail\",\"confused_sequence\",\"semantic_neighbour\"],\"type\":\"string\"},\"plausible_misreading\":{\"type\":\"string\"},\"elimination\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"text\",\"span\",\"strategy\",\"plausible_misreading\",\"elimination\",\"evidence_sentence_ids\"],\"type\":\"object\"},\"Opportunity\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"families\":{\"items\":{\"enum\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_HEADINGS\",\"SENTENCE_COMPLETION\",\"SHORT_ANSWER\",\"REFERENCE_IDENTIFICATION\",\"VOCABULARY_IN_CONTEXT\",\"YES_NO_NOT_GIVEN\",\"MATCHING_INFORMATION\",\"MATCHING_FEATURES\",\"MATCHING_SENTENCE_ENDINGS\",\"SUMMARY_COMPLETION\",\"NOTE_COMPLETION\",\"TABLE_COMPLETION\",\"FLOWCHART_COMPLETION\"],\"type\":\"string\"},\"type\":\"array\"},\"competency\":{\"enum\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\"],\"type\":\"string\"},\"difficulty\":{\"enum\":[\"A1\",\"A2\",\"B1\",\"B2\",\"C1\",\"C2\"],\"type\":\"string\"},\"concept_key\":{\"type\":\"string\"},\"concept\":{\"type\":\"string\"},\"reasoning\":{\"type\":\"string\"},\"probe\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context\":{\"enum\":[\"local\",\"cross_paragraph\",\"complete\"],\"type\":\"string\"},\"answer\":{\"type\":\"string\"},\"answer_span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"distractors\":{\"items\":{\"$ref\":\"#/$defs/DistractorPlan\"},\"type\":\"array\"},\"reference\":{\"anyOf\":[{\"$ref\":\"#/$defs/ReferencePlan\"},{\"type\":\"null\"}]},\"task_id\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"feasibility\":{\"type\":\"string\"},\"ambiguity\":{\"type\":\"string\"}},\"required\":[\"id\",\"families\",\"competency\",\"difficulty\",\"concept_key\",\"concept\",\"reasoning\",\"probe\",\"evidence_sentence_ids\",\"context_sentence_ids\",\"context\",\"answer\",\"answer_span\",\"distractors\",\"reference\",\"task_id\",\"feasibility\",\"ambiguity\"],\"type\":\"object\"},\"ReferencePlan\":{\"additionalProperties\":false,\"properties\":{\"kind\":{\"enum\":[\"pronoun\",\"nominal\"],\"type\":\"string\"},\"target\":{\"$ref\":\"#/$defs/SpanSelection\"},\"antecedent\":{\"$ref\":\"#/$defs/SpanSelection\"}},\"required\":[\"kind\",\"target\",\"antecedent\"],\"type\":\"object\"},\"SpanSelection\":{\"additionalProperties\":false,\"properties\":{\"sentence_id\":{\"type\":\"string\"},\"start\":{\"type\":\"integer\"},\"end\":{\"type\":\"integer\"}},\"required\":[\"sentence_id\",\"start\",\"end\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"passage_version\":{\"type\":\"string\"},\"opportunities\":{\"items\":{\"$ref\":\"#/$defs/Opportunity\"},\"type\":\"array\"}},\"required\":[\"passage_version\",\"opportunities\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"C1\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"C1\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"passage_version\":\"e354d248016433122994df6773c1d1f1732bf17a3f57cd667fa369b97efaa10a\",\"title\":\"The Weight of What We Carry\",\"sentence_index_version\":\"sentence-index-1\",\"sentence_index\":[{\"id\":\"a1\",\"paragraph\":\"a\",\"text\":\"Every year the town holds a memorial walk.\"},{\"id\":\"a2\",\"paragraph\":\"a\",\"text\":\"People gather at the old bridge and walk slowly to the hill.\"},{\"id\":\"a3\",\"paragraph\":\"a\",\"text\":\"Last spring, an elderly woman named Marta placed a smooth white stone on the low wall beside the path.\"},{\"id\":\"a4\",\"paragraph\":\"a\",\"text\":\"She had carried it all the way from her village near the northern border.\"},{\"id\":\"a5\",\"paragraph\":\"a\",\"text\":\"She said nothing at first, but a small group of neighbors watched her hands closely as she set the stone down and stepped back.\"},{\"id\":\"a6\",\"paragraph\":\"a\",\"text\":\"Later, one of them saw the date painted faintly in red on the underside.\"},{\"id\":\"a7\",\"paragraph\":\"a\",\"text\":\"No one asked her what it meant, yet everyone understood that the gesture was deliberate and private, and that the wall already held many similar stones from earlier years, each marking a loss that the town had agreed to keep close without fully explaining.\"},{\"id\":\"a8\",\"paragraph\":\"a\",\"text\":\"After a few minutes of silence, Marta turned away from the wall and rejoined the walkers, and the line of people continued up the winding road toward the hill as if nothing unusual had occurred.\"},{\"id\":\"b1\",\"paragraph\":\"b\",\"text\":\"Marta is not unusual.\"},{\"id\":\"b2\",\"paragraph\":\"b\",\"text\":\"Across many places, ordinary people keep objects from events they did not experience directly.\"},{\"id\":\"b3\",\"paragraph\":\"b\",\"text\":\"A stone, a spoon, a photograph without a name.\"},{\"id\":\"b4\",\"paragraph\":\"b\",\"text\":\"These are not official records.\"},{\"id\":\"b5\",\"paragraph\":\"b\",\"text\":\"They are small, personal signs that something important happened, even far away.\"},{\"id\":\"b6\",\"paragraph\":\"b\",\"text\":\"Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there.\"},{\"id\":\"c1\",\"paragraph\":\"c\",\"text\":\"The process works through repetition and place.\"},{\"id\":\"c2\",\"paragraph\":\"c\",\"text\":\"A ritual returns each year at the same spot.\"},{\"id\":\"c3\",\"paragraph\":\"c\",\"text\":\"A story gets told until it no longer needs a full telling.\"},{\"id\":\"c4\",\"paragraph\":\"c\",\"text\":\"Children learn it before they learn why it matters.\"},{\"id\":\"c5\",\"paragraph\":\"c\",\"text\":\"In this way memory moves from one person to another, not as data but as a habit of attention.\"},{\"id\":\"c6\",\"paragraph\":\"c\",\"text\":\"It is sustained less by accuracy than by the willingness to gather.\"},{\"id\":\"d1\",\"paragraph\":\"d\",\"text\":\"Consider a school that keeps a cracked bell in its hallway.\"},{\"id\":\"d2\",\"paragraph\":\"d\",\"text\":\"The bell came from an earlier building destroyed by fire.\"},{\"id\":\"d3\",\"paragraph\":\"d\",\"text\":\"No one alive heard it ring.\"},{\"id\":\"d4\",\"paragraph\":\"d\",\"text\":\"Yet each morning a student touches it once before class.\"},{\"id\":\"d5\",\"paragraph\":\"d\",\"text\":\"The gesture is not a fact about the fire.\"},{\"id\":\"d6\",\"paragraph\":\"d\",\"text\":\"It is a small promise that the fire will not be forgotten.\"},{\"id\":\"d7\",\"paragraph\":\"d\",\"text\":\"The bell stands in for experience, and the touching makes the meaning real again.\"},{\"id\":\"e1\",\"paragraph\":\"e\",\"text\":\"Some argue that such gestures are fragile and easily manipulated.\"},{\"id\":\"e2\",\"paragraph\":\"e\",\"text\":\"They point out that what a group remembers is often what it chooses to display.\"},{\"id\":\"e3\",\"paragraph\":\"e\",\"text\":\"Others respond that choice is not the same as invention.\"},{\"id\":\"e4\",\"paragraph\":\"e\",\"text\":\"A family may keep a photograph for reasons that fade, but the photograph still records a real face.\"},{\"id\":\"e5\",\"paragraph\":\"e\",\"text\":\"The question is not whether memory is selective, but whether selection has a purpose beyond comfort.\"},{\"id\":\"e6\",\"paragraph\":\"e\",\"text\":\"If the purpose is only to feel good, the memory may become decoration.\"},{\"id\":\"e7\",\"paragraph\":\"e\",\"text\":\"If the purpose is to warn, it may keep working.\"},{\"id\":\"f1\",\"paragraph\":\"f\",\"text\":\"There is a limit, however, to what anyone can transmit.\"},{\"id\":\"f2\",\"paragraph\":\"f\",\"text\":\"A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather.\"},{\"id\":\"f3\",\"paragraph\":\"f\",\"text\":\"The words travel; the fear does not.\"},{\"id\":\"f4\",\"paragraph\":\"f\",\"text\":\"This does not make the memory false.\"},{\"id\":\"f5\",\"paragraph\":\"f\",\"text\":\"It makes it partial.\"},{\"id\":\"f6\",\"paragraph\":\"f\",\"text\":\"Much of collective memory is partial by necessity.\"},{\"id\":\"f7\",\"paragraph\":\"f\",\"text\":\"The gap is not a failure.\"},{\"id\":\"f8\",\"paragraph\":\"f\",\"text\":\"It is the space where the next person must decide what to do with the inherited sign.\"},{\"id\":\"g1\",\"paragraph\":\"g\",\"text\":\"Marta's stone, then, is not a statement about the past.\"},{\"id\":\"g2\",\"paragraph\":\"g\",\"text\":\"It is an invitation to look at the wall.\"},{\"id\":\"g3\",\"paragraph\":\"g\",\"text\":\"The wall holds many stones from many hands.\"},{\"id\":\"g4\",\"paragraph\":\"g\",\"text\":\"Some were placed in grief, some in curiosity, some because a friend asked.\"},{\"id\":\"g5\",\"paragraph\":\"g\",\"text\":\"The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route.\"},{\"id\":\"g6\",\"paragraph\":\"g\",\"text\":\"That shift is not a loss of memory.\"},{\"id\":\"g7\",\"paragraph\":\"g\",\"text\":\"It is memory continuing to live.\"},{\"id\":\"h1\",\"paragraph\":\"h\",\"text\":\"Perhaps this is why collective memory resists easy summary.\"},{\"id\":\"h2\",\"paragraph\":\"h\",\"text\":\"It is not a record kept in one place.\"},{\"id\":\"h3\",\"paragraph\":\"h\",\"text\":\"It is a practice kept in many places at once, by people who agree to carry what they cannot fully know.\"},{\"id\":\"h4\",\"paragraph\":\"h\",\"text\":\"The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible.\"},{\"id\":\"h5\",\"paragraph\":\"h\",\"text\":\"The stone on the wall is small.\"},{\"id\":\"h6\",\"paragraph\":\"h\",\"text\":\"Its weight is not in the stone.\"},{\"id\":\"h7\",\"paragraph\":\"h\",\"text\":\"It is in the hand that agrees to place it there.\"}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":1,\"B1\":1,\"B2\":2,\"C1\":2,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R05\"],[\"R07\"],[\"R08\"],[\"R09\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_FEATURES\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\",\"MATCHING_FEATURES\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"MULTIPLE_CHOICE\",\"VOCABULARY_IN_CONTEXT\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4,\"MATCHING_FEATURES\":4,\"VOCABULARY_IN_CONTEXT\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"question_feasibility\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 10500,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": "timeout",
+      "status": null,
+      "response": null,
+      "parameter": null,
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 65434
+      }
+    }
+  ],
+  "candidate_ids": [
+    "d1bc0db9-5c79-4d27-82b0-907d1fc45ac3"
+  ],
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 4,
+      "request_budget_used": 4,
+      "call_counts": {
+        "passage": 1,
+        "length_repair": 1,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 4,
+        "input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00810315,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "requests_attempted": 4,
+        "responses_received": 3,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "validation_failures": 1,
+        "reported_total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "length_repair_draft": "passed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "timeout",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "timeout",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 1,
+      "retry_counters": {
+        "candidate_attempts": 1,
+        "candidate_retries": 0,
+        "passage_draft_repairs": 0,
+        "passage_length_repairs": 1,
+        "passage_opportunity_repairs": 0,
+        "opportunity_retries": 1,
+        "transport_retries": 0,
+        "provider_response_retries": 0,
+        "wire_compatibility_retries": 0,
+        "question_generation_repairs": 0,
+        "question_refinements": 0,
+        "independent_review_repairs": 0
+      },
+      "logical_operations_started": 4,
+      "logical_operations_completed": 4,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 4,
+        "requests_attempted": 4,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00810315,
+          "observations": 3
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 1,
+        "passage": 1,
+        "question_feasibility": 2
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": "deepseek-v4.1-flash",
+          "upstream_provider": null,
+          "http_attempts": 3
+        },
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 2,
+        "timeout": 1,
+        "truncated_json": 1
+      },
+      "observed_content_responses": 3,
+      "decoded_json_responses": 2,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "timeout"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "d1bc0db9-5c79-4d27-82b0-907d1fc45ac3",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.00078,
+              "input_tokens": 2202,
+              "total_tokens": 2953,
+              "cost_currency": "USD",
+              "output_tokens": 751,
+              "prompt_tokens": 2202,
+              "estimated_cost": 0.0007809,
+              "reasoning_tokens": 0,
+              "completion_tokens": 751,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2953,
+              "uncached_input_tokens": 2202,
+              "non_reasoning_output_tokens": 751,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013800 prose words; aim for 675",
+                "observed": "581",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013800 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 5836,
+            "latency_ms": 24231,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "failure_code": "passage_length",
+            "packet_chars": 5836,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 581,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              48,
+              67,
+              68,
+              72,
+              92,
+              77,
+              75,
+              82
+            ],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.00078,
+                  "input_tokens": 2202,
+                  "total_tokens": 2953,
+                  "cost_currency": "USD",
+                  "output_tokens": 751,
+                  "prompt_tokens": 2202,
+                  "estimated_cost": 0.0007809,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 751,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2953,
+                  "uncached_input_tokens": 2202,
+                  "non_reasoning_output_tokens": 751,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 13510,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 13616,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 13510,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 13616,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.000454,
+              "input_tokens": 2222,
+              "total_tokens": 2424,
+              "cost_currency": "USD",
+              "output_tokens": 202,
+              "prompt_tokens": 2222,
+              "estimated_cost": 0.0004545,
+              "reasoning_tokens": 0,
+              "completion_tokens": 202,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2424,
+              "uncached_input_tokens": 2222,
+              "non_reasoning_output_tokens": 202,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 7081,
+            "latency_ms": 25333,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "packet_chars": 7081,
+            "schema_valid": true,
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "accepted",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 29,
+                  "objective": "Introduce the subject through a specific situation",
+                  "target_words": 77,
+                  "original_words": 48
+                }
+              ],
+              "target_words": 610,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a"
+              ],
+              "target_change": 29,
+              "minimum_change": 19,
+              "original_words": 581,
+              "repaired_words": 703,
+              "unchanged_words": 533,
+              "logical_operations": 1
+            },
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.000454,
+                  "input_tokens": 2222,
+                  "total_tokens": 2424,
+                  "cost_currency": "USD",
+                  "output_tokens": 202,
+                  "prompt_tokens": 2222,
+                  "estimated_cost": 0.0004545,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 202,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2424,
+                  "uncached_input_tokens": 2222,
+                  "non_reasoning_output_tokens": 202,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 6866,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 6979,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 6866,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 6979,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.006868,
+              "input_tokens": 3785,
+              "total_tokens": 14285,
+              "cost_currency": "USD",
+              "output_tokens": 10500,
+              "prompt_tokens": 3785,
+              "estimated_cost": 0.00686775,
+              "reasoning_tokens": 0,
+              "completion_tokens": 10500,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 14285,
+              "uncached_input_tokens": 3785,
+              "non_reasoning_output_tokens": 10500,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "truncated_json",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "truncated_json",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "truncated_json",
+            "segment": "question_feasibility",
+            "sources": [],
+            "category": "execution",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 12890,
+            "latency_ms": 81691,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 2,
+            "solve_count": 0,
+            "source_hash": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "failure_code": "truncated_json",
+            "packet_chars": 12890,
+            "failure_stage": "provider_transport",
+            "finish_reason": "length",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+            "normalizations": [],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.006868,
+                  "input_tokens": 3785,
+                  "total_tokens": 14285,
+                  "cost_currency": "USD",
+                  "output_tokens": 10500,
+                  "prompt_tokens": 3785,
+                  "estimated_cost": 0.00686775,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 10500,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 14285,
+                  "uncached_input_tokens": 3785,
+                  "non_reasoning_output_tokens": 10500,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "truncated_json",
+                "segment": "question_feasibility",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "length",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 57770,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 57898,
+                "configuration_version": 1,
+                "max_completion_tokens": 10500,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 57770,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 57898,
+            "configuration_version": 1,
+            "max_completion_tokens": 10500,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "timeout",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "timeout",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "timeout",
+            "segment": "question_feasibility",
+            "sources": [],
+            "category": "execution",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 12928,
+            "latency_ms": 82212,
+            "retry_kind": "opportunity_retries",
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "json_object",
+            "retry_count": 3,
+            "solve_count": 0,
+            "source_hash": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+            "temperature": null,
+            "failure_code": "timeout",
+            "packet_chars": 12928,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+            "normalizations": [],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "timeout",
+                "segment": "question_feasibility",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "output_mode": "json_object",
+                "temperature": null,
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 65434,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 65491,
+                "configuration_version": 1,
+                "max_completion_tokens": 10500
+              }
+            ],
+            "request_latency_ms": 65434,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 65491,
+            "configuration_version": 1,
+            "max_completion_tokens": 10500,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "provider_transport": "failed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "passed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-29T11:41:55.667861+00:00",
+          "recovery_attempts": 3,
+          "candidate_attempts": 3,
+          "independent_review_attempts": 3,
+          "question_attempts_per_stage": 2,
+          "length_repairs_per_candidate": 2,
+          "transport_retries_per_operation": 2,
+          "question_refinements_per_candidate": 2
+        },
+        "defects": [
+          {
+            "code": "timeout",
+            "path": [
+              "module"
+            ],
+            "stage": "provider_transport",
+            "entity": "module",
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "timeout",
+            "severity": null,
+            "recoverability": "retry_operation",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261229T145655+0330-0a5a5323273e41bea32040611e44e10c",
+        "session_id": "dd59c33e-f09d-47b4-8d9a-12f465ee3d89",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1,
+          "question_feasibility": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 4,
+          "input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00810315,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 4,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          }
+        },
+        "attempt_log_id": "6c8bdd52-e41e-4ad0-9a1c-fb08c9d78110",
+        "last_rejection": "timeout",
+        "retry_counters": {
+          "candidate_retries": 0,
+          "transport_retries": 0,
+          "candidate_attempts": 1,
+          "opportunity_retries": 1,
+          "question_refinements": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 1,
+          "provider_response_retries": 0,
+          "independent_review_repairs": 0,
+          "wire_compatibility_retries": 0,
+          "passage_opportunity_repairs": 0,
+          "question_generation_repairs": 0
+        },
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "frozen_passages": [
+          {
+            "slot": "passage-a",
+            "title": "The Weight of What We Carry",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "Every year the town holds a memorial walk. People gather at the old bridge and walk slowly to the hill. Last spring, an elderly woman named Marta placed a smooth white stone on the low wall beside the path. She had carried it all the way from her village near the northern border. She said nothing at first, but a small group of neighbors watched her hands closely as she set the stone down and stepped back. Later, one of them saw the date painted faintly in red on the underside. No one asked her what it meant, yet everyone understood that the gesture was deliberate and private, and that the wall already held many similar stones from earlier years, each marking a loss that the town had agreed to keep close without fully explaining. After a few minutes of silence, Marta turned away from the wall and rejoined the walkers, and the line of people continued up the winding road toward the hill as if nothing unusual had occurred."
+              },
+              {
+                "ref": "b",
+                "text": "Marta is not unusual. Across many places, ordinary people keep objects from events they did not experience directly. A stone, a spoon, a photograph without a name. These are not official records. They are small, personal signs that something important happened, even far away. Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there."
+              },
+              {
+                "ref": "c",
+                "text": "The process works through repetition and place. A ritual returns each year at the same spot. A story gets told until it no longer needs a full telling. Children learn it before they learn why it matters. In this way memory moves from one person to another, not as data but as a habit of attention. It is sustained less by accuracy than by the willingness to gather."
+              },
+              {
+                "ref": "d",
+                "text": "Consider a school that keeps a cracked bell in its hallway. The bell came from an earlier building destroyed by fire. No one alive heard it ring. Yet each morning a student touches it once before class. The gesture is not a fact about the fire. It is a small promise that the fire will not be forgotten. The bell stands in for experience, and the touching makes the meaning real again."
+              },
+              {
+                "ref": "e",
+                "text": "Some argue that such gestures are fragile and easily manipulated. They point out that what a group remembers is often what it chooses to display. Others respond that choice is not the same as invention. A family may keep a photograph for reasons that fade, but the photograph still records a real face. The question is not whether memory is selective, but whether selection has a purpose beyond comfort. If the purpose is only to feel good, the memory may become decoration. If the purpose is to warn, it may keep working."
+              },
+              {
+                "ref": "f",
+                "text": "There is a limit, however, to what anyone can transmit. A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather. The words travel; the fear does not. This does not make the memory false. It makes it partial. Much of collective memory is partial by necessity. The gap is not a failure. It is the space where the next person must decide what to do with the inherited sign."
+              },
+              {
+                "ref": "g",
+                "text": "Marta's stone, then, is not a statement about the past. It is an invitation to look at the wall. The wall holds many stones from many hands. Some were placed in grief, some in curiosity, some because a friend asked. The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route. That shift is not a loss of memory. It is memory continuing to live."
+              },
+              {
+                "ref": "h",
+                "text": "Perhaps this is why collective memory resists easy summary. It is not a record kept in one place. It is a practice kept in many places at once, by people who agree to carry what they cannot fully know. The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible. The stone on the wall is small. Its weight is not in the stone. It is in the hand that agrees to place it there."
+              }
+            ]
+          }
+        ],
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "deepseek-v4.1-flash",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0.00078,
+              "input_tokens": 2202,
+              "total_tokens": 2953,
+              "cost_currency": "USD",
+              "output_tokens": 751,
+              "prompt_tokens": 2202,
+              "estimated_cost": 0.0007809,
+              "reasoning_tokens": 0,
+              "completion_tokens": 751,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2953,
+              "uncached_input_tokens": 2202,
+              "non_reasoning_output_tokens": 751,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 24231
+          },
+          {
+            "code": "truncated_json",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": {
+              "cost": 0.006868,
+              "input_tokens": 3785,
+              "total_tokens": 14285,
+              "cost_currency": "USD",
+              "output_tokens": 10500,
+              "prompt_tokens": 3785,
+              "estimated_cost": 0.00686775,
+              "reasoning_tokens": 0,
+              "completion_tokens": 10500,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 14285,
+              "uncached_input_tokens": 3785,
+              "non_reasoning_output_tokens": 10500,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 81691
+          },
+          {
+            "code": "timeout",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 2,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 82212
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "C1",
+            "genre": "literary_sketch",
+            "title": null,
+            "topic": "collective memory",
+            "stages": {
+              "passage_draft": "passed",
+              "provider_transport": "failed",
+              "length_repair_draft": "passed",
+              "passage_length_check": "passed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "timeout",
+                "path": [
+                  "module"
+                ],
+                "scope": "module",
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "timeout",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 800,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 0,
+            "question_slots": [],
+            "paragraph_count": 0
+          }
+        ],
+        "candidate_attempt": 1,
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "rejection_reasons": [
+          "timeout"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 1,
+          "length_repair": 1,
+          "question_feasibility": 2
+        },
+        "content_operations": 4,
+        "refinement_attempt": 0,
+        "refinement_history": [],
+        "request_budget_used": 4,
+        "stage_configuration": {
+          "refine": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+            "provider": "gapgpt"
+          },
+          "review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+            "provider": "gapgpt"
+          },
+          "passage": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "questions": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+            "provider": "gapgpt"
+          },
+          "length_repair": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "opportunity_review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "6b6b377a766a4f40c0319c295da77997de603a96cccf4bff1e57be2f47f2453c",
+            "provider": "gapgpt"
+          },
+          "question_feasibility": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "b5319cfd43d8754bcceb7cbf2c3c57167b04040ef9c0353cdd61a8ce2cd4d734",
+            "provider": "gapgpt"
+          }
+        },
+        "trace_time_to_complete_ms": 214800
+      },
+      "candidate": null,
+      "blind_review": null,
+      "public_module": null,
+      "frozen_keys": null
+    }
+  ],
+  "completed": {
+    "timestamp_utc": "2026-12-29T11:30:30.732852Z",
+    "timestamp_local": "2026-12-29T15:00:30.732852+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 15:00:30 +0330",
+    "filename": "20261229-150030+0330"
+  }
+}

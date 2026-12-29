@@ -1,0 +1,465 @@
+{
+  "sequence": 22,
+  "timestamp_utc": "2026-12-29T11:27:38.750022Z",
+  "timestamp_local": "2026-12-29T14:57:38.750022+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:38 +0330",
+  "filename": "20261229-145738+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "f60f8de3-60bd-4987-abd6-761767de6453",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "f60f8de3-60bd-4987-abd6-761767de6453",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "B2",
+          "genre": "reflective_narrative",
+          "topic": "community decisions",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 800,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            88
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 2,
+          "B1": 2,
+          "B2": 1,
+          "C1": 1,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "VOCABULARY_IN_CONTEXT": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Bench on Maple Street",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "The village of Marlow had one bench on Maple Street. It faced the bus stop. For years, it was just a bench, but after the library closed, people began to gather there to talk."
+            },
+            {
+              "ref": "b",
+              "text": "In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.'"
+            },
+            {
+              "ref": "c",
+              "text": "A meeting was held in the school hall. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed."
+            },
+            {
+              "ref": "d",
+              "text": "After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench."
+            },
+            {
+              "ref": "e",
+              "text": "The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses."
+            },
+            {
+              "ref": "f",
+              "text": "Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected. This changed the situation. The council could no longer simply move the shelter."
+            },
+            {
+              "ref": "g",
+              "text": "At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. The council accepted the plan."
+            },
+            {
+              "ref": "h",
+              "text": "The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 376,
+        "target_words": 675,
+        "target_change": 299,
+        "minimum_change": 224,
+        "unchanged_words": 0,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Establish the setting, viewpoint and stakes",
+            "original_words": 34,
+            "change": 51,
+            "target_words": 85
+          },
+          {
+            "ref": "b",
+            "objective": "Show the initial situation through a concrete detail",
+            "original_words": 33,
+            "change": 52,
+            "target_words": 85
+          },
+          {
+            "ref": "c",
+            "objective": "Develop an event and its cause",
+            "original_words": 54,
+            "change": 31,
+            "target_words": 85
+          },
+          {
+            "ref": "d",
+            "objective": "Show a character's choice through action",
+            "original_words": 37,
+            "change": 47,
+            "target_words": 84
+          },
+          {
+            "ref": "e",
+            "objective": "Develop the consequences of that choice",
+            "original_words": 61,
+            "change": 23,
+            "target_words": 84
+          },
+          {
+            "ref": "f",
+            "objective": "Complicate the situation with a new constraint",
+            "original_words": 47,
+            "change": 37,
+            "target_words": 84
+          },
+          {
+            "ref": "g",
+            "objective": "Connect the turning point to earlier clues",
+            "original_words": 48,
+            "change": 36,
+            "target_words": 84
+          },
+          {
+            "ref": "h",
+            "objective": "Resolve the sequence and show what changed",
+            "original_words": 62,
+            "change": 22,
+            "target_words": 84
+          }
+        ],
+        "last_attempt": {
+          "failure": "schema_validation"
+        }
+      },
+      "defects": [
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            0
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            1
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            2
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            3
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            4
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            5
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            6
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        },
+        {
+          "stage": "draft_schema",
+          "code": "schema_validation",
+          "entity": "module",
+          "path": [
+            "replacements",
+            7
+          ],
+          "observed": "extra_forbidden",
+          "category": "contract",
+          "severity": null,
+          "expected": "Conform to the supplied contract and blueprint.",
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "retry_response"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000022-20261229-145738+0330-length_repair-operation-started.json"
+}

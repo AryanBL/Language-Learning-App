@@ -1,0 +1,182 @@
+{
+  "sequence": 3,
+  "timestamp_utc": "2026-12-29T11:28:10.366959Z",
+  "timestamp_local": "2026-12-29T14:58:10.366959+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:58:10 +0330",
+  "filename": "20261229-145810+0330",
+  "stage": "passage",
+  "event": "passage-blueprint",
+  "status": null,
+  "code": null,
+  "section": null,
+  "data": {
+    "slot": "passage-a",
+    "level": "B2",
+    "target_words": 675,
+    "paragraphs": [
+      {
+        "ref": "a",
+        "objective": "Establish the setting, viewpoint and stakes",
+        "advisory_words": 85
+      },
+      {
+        "ref": "b",
+        "objective": "Show the initial situation through a concrete detail",
+        "advisory_words": 85
+      },
+      {
+        "ref": "c",
+        "objective": "Develop an event and its cause",
+        "advisory_words": 85
+      },
+      {
+        "ref": "d",
+        "objective": "Show a character's choice through action",
+        "advisory_words": 84
+      },
+      {
+        "ref": "e",
+        "objective": "Develop the consequences of that choice",
+        "advisory_words": 84
+      },
+      {
+        "ref": "f",
+        "objective": "Complicate the situation with a new constraint",
+        "advisory_words": 84
+      },
+      {
+        "ref": "g",
+        "objective": "Connect the turning point to earlier clues",
+        "advisory_words": 84
+      },
+      {
+        "ref": "h",
+        "objective": "Resolve the sequence and show what changed",
+        "advisory_words": 84
+      }
+    ],
+    "assessment_contract": {
+      "scoring_units": 10,
+      "difficulty_quota": {
+        "A1": 2,
+        "A2": 2,
+        "B1": 2,
+        "B2": 1,
+        "C1": 1,
+        "C2": 2
+      },
+      "selected_units": {
+        "min": 5,
+        "max": 9
+      },
+      "required_competency_groups": [
+        [
+          "R04"
+        ],
+        [
+          "R07"
+        ],
+        [
+          "R08"
+        ],
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R05",
+          "R06"
+        ]
+      ],
+      "competencies": {
+        "R02": {
+          "operation": "Locate or paraphrase information expressly stated in the passage.",
+          "families": [
+            "SHORT_ANSWER",
+            "SENTENCE_COMPLETION",
+            "MULTIPLE_CHOICE",
+            "TRUE_FALSE_NOT_GIVEN"
+          ]
+        },
+        "R03": {
+          "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+          "families": [
+            "VOCABULARY_IN_CONTEXT",
+            "MULTIPLE_CHOICE"
+          ]
+        },
+        "R06": {
+          "operation": "Resolve a referring expression or interpret a cohesive link.",
+          "families": [
+            "REFERENCE_IDENTIFICATION",
+            "MATCHING_SENTENCE_ENDINGS"
+          ]
+        },
+        "R01": {
+          "operation": "Identify the main message or summarize the text as a whole.",
+          "families": [
+            "MULTIPLE_CHOICE"
+          ]
+        },
+        "R04": {
+          "operation": "Derive a warranted implication from textual clues.",
+          "families": [
+            "MULTIPLE_CHOICE",
+            "MATCHING_SENTENCE_ENDINGS"
+          ]
+        },
+        "R08": {
+          "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+          "families": [
+            "MULTIPLE_CHOICE",
+            "TRUE_FALSE_NOT_GIVEN",
+            "YES_NO_NOT_GIVEN",
+            "MATCHING_SENTENCE_ENDINGS"
+          ]
+        },
+        "R07": {
+          "operation": "Identify the author's position or communicative intent from textual evidence.",
+          "families": [
+            "MULTIPLE_CHOICE",
+            "TRUE_FALSE_NOT_GIVEN",
+            "YES_NO_NOT_GIVEN"
+          ]
+        },
+        "R09": {
+          "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+          "families": [
+            "MULTIPLE_CHOICE"
+          ]
+        },
+        "R05": {
+          "operation": "Identify the function, order, or relationship of parts of the discourse.",
+          "families": [
+            "MULTIPLE_CHOICE",
+            "MATCHING_SENTENCE_ENDINGS"
+          ]
+        }
+      },
+      "family_caps": {
+        "SHORT_ANSWER": 4,
+        "SENTENCE_COMPLETION": 4,
+        "VOCABULARY_IN_CONTEXT": 4,
+        "REFERENCE_IDENTIFICATION": 4,
+        "MULTIPLE_CHOICE": 3,
+        "TRUE_FALSE_NOT_GIVEN": 4,
+        "YES_NO_NOT_GIVEN": 4,
+        "MATCHING_SENTENCE_ENDINGS": 4
+      },
+      "minimum_families": 3,
+      "extractive_units": {
+        "min": 1,
+        "max": 3
+      },
+      "extractive_word_limits": {
+        "SHORT_ANSWER": 4,
+        "SENTENCE_COMPLETION": 4
+      }
+    }
+  },
+  "artifact": "events/000003-20261229-145810+0330-passage-passage-blueprint.json"
+}

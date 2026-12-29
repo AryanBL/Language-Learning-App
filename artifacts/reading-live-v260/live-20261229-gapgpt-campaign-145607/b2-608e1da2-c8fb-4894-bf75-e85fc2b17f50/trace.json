@@ -1,0 +1,3006 @@
+{
+  "session_id": "608e1da2-c8fb-4894-bf75-e85fc2b17f50",
+  "campaign_id": "95496c2e-a04b-435c-9636-36dd74461617",
+  "started": {
+    "timestamp_utc": "2026-12-29T11:26:53.874002Z",
+    "timestamp_local": "2026-12-29T14:56:53.874002+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 14:56:53 +0330",
+    "filename": "20261229-145653+0330"
+  },
+  "format": 2,
+  "finished": true,
+  "entry_point": "generate",
+  "recorded_at": "2026-12-29T11:26:53.877937+00:00",
+  "blueprint": "B2",
+  "snapshot": {
+    "timing_policy": "reading-timing-4",
+    "rubric_version": "reading-module-1",
+    "skill_version": "2.6.0",
+    "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+    "blueprint_version": "2.6.0",
+    "blueprint_hashes": {
+      "B2": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "C1": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9"
+    },
+    "competency_version": "1.0.0",
+    "competency_hash": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+    "output_contract_version": "2.6.0",
+    "routing_policy": "reading-routing-6",
+    "scoring_policy": "reading-objective-6",
+    "snapshot_version": 5,
+    "language": "en",
+    "source_manifest": {
+      "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+      "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+      "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+      "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+      "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826",
+      "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+      "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+      "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+      "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+      "versions/2.6.0/review.md": "d1af732ad7360dc95618c767e39ac886f7573ea3aeff5a463ca2548283337e7f",
+      "versions/2.6.0/refine.md": "ea8a0d72a153c0d214127541d5c40c48867562443c0af49d31787c0e5d598ca4",
+      "blueprints/C1.yaml": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9"
+    },
+    "blueprints": {
+      "B2": {
+        "definition": {
+          "id": "B2",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "B2",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 2,
+                "B1": 2,
+                "B2": 1,
+                "C1": 1,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "B2",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 800,
+                "target": 675
+              },
+              "genre_purposes": {
+                "opinion_article": "information_and_argument",
+                "feature_article": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "reflective_narrative": "leisure"
+              },
+              "allowed_topics": [
+                "public services",
+                "technology in daily life",
+                "community decisions"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R03",
+                "R06",
+                "R01",
+                "R04",
+                "R08",
+                "R07",
+                "R09",
+                "R05"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "VOCABULARY_IN_CONTEXT": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+          "review": "dc69b870b08938d5b8a54c284472eceb1556d0d779731d13f62aea542aa89f55",
+          "refine": "50457f9a38e0abe59e030e91d7f735d9f9267a5392709bcf215cfbdf5f369fe1"
+        }
+      },
+      "C1": {
+        "definition": {
+          "id": "C1",
+          "version": "2.6.0",
+          "competency_version": "1.0.0",
+          "intended_use": "full module",
+          "target_band": "C1",
+          "passage_count": 1,
+          "scoring_unit_count": 10,
+          "require_independent_passages": true,
+          "passage_specs": [
+            {
+              "difficulty_quota": {
+                "A1": 2,
+                "A2": 1,
+                "B1": 1,
+                "B2": 2,
+                "C1": 2,
+                "C2": 2
+              },
+              "paragraphs": {
+                "min": 7,
+                "max": 9
+              },
+              "band": "C1",
+              "count": 1,
+              "scoring_units_per_passage": 10,
+              "words": {
+                "min": 600,
+                "max": 800,
+                "target": 675
+              },
+              "genre_purposes": {
+                "analytical_essay": "information_and_argument",
+                "criticism": "information_and_argument",
+                "formal_correspondence": "correspondence",
+                "literary_sketch": "leisure"
+              },
+              "allowed_topics": [
+                "public communication",
+                "collective memory",
+                "work and social change"
+              ],
+              "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands.",
+              "allowed_competencies": [
+                "R02",
+                "R06",
+                "R01",
+                "R08",
+                "R05",
+                "R07",
+                "R04",
+                "R09",
+                "R03"
+              ],
+              "family_max_units_per_passage": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4,
+                "REFERENCE_IDENTIFICATION": 4,
+                "MULTIPLE_CHOICE": 4,
+                "TRUE_FALSE_NOT_GIVEN": 4,
+                "YES_NO_NOT_GIVEN": 4,
+                "MATCHING_SENTENCE_ENDINGS": 4,
+                "MATCHING_FEATURES": 4,
+                "VOCABULARY_IN_CONTEXT": 4
+              },
+              "extractive_units_per_passage": {
+                "min": 0,
+                "max": 3
+              },
+              "extractive_max_words": {
+                "SHORT_ANSWER": 4,
+                "SENTENCE_COMPLETION": 4
+              }
+            }
+          ],
+          "module_competency_groups": [
+            [
+              "R04"
+            ],
+            [
+              "R05"
+            ],
+            [
+              "R07"
+            ],
+            [
+              "R08"
+            ],
+            [
+              "R09"
+            ]
+          ],
+          "band_requirements": [],
+          "min_distinct_families": 3,
+          "max_multiple_choice_units": 3,
+          "selected_units": {
+            "min": 5,
+            "max": 9
+          },
+          "extractive_units": {
+            "min": 1,
+            "max": 5
+          },
+          "evidence_minimum": {
+            "anchored_spans_per_answer": 1,
+            "separated_spans_for_R09": 2,
+            "not_given_scope": "all_paragraphs"
+          },
+          "allow_surrounding_punctuation_normalization": false
+        },
+        "source_hashes": {
+          "generate": "2908722b0d9fab3cab7597e077d5b739add2edf2df078a7236fe7072865a4d01",
+          "review": "7d8637ab29a73a8b84593639e29f4ae89650957d4119898fcdabe25bfd184464",
+          "refine": "94e7aade59a4ae5107f6c4f43b5dd7c03b59a167c2faac3e4b12ef92d0d78966"
+        }
+      }
+    }
+  },
+  "budgets": {
+    "reading_max_calls_per_module": 10,
+    "reading_max_http_attempts": null,
+    "reading_module_deadline_seconds": 900.0,
+    "reading_passage_attempts": 2,
+    "reading_question_attempts": 2,
+    "reading_length_repairs": 2,
+    "reading_recovery_max_attempts": 3,
+    "reading_similarity_enabled": false,
+    "reading_candidate_attempts": 3,
+    "reading_transport_retries": 2,
+    "reading_question_refinements": 2,
+    "reading_independent_review_attempts": 3,
+    "reading_opportunity_discovery_max_completion_tokens": 10500,
+    "reading_opportunity_review_max_completion_tokens": 10500,
+    "reading_free_spacing_seconds": 15.0,
+    "reading_custom_spacing_seconds": 0.0,
+    "reading_custom_retry_base_seconds": 2.0,
+    "reading_provider_failure_threshold": 2,
+    "reading_provider_cooldown_seconds": 60,
+    "reading_provider_configuration_cooldown_seconds": 900
+  },
+  "passage_plans": [
+    {
+      "genre": "reflective_narrative",
+      "topic": "community decisions"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English reflective_narrative about community decisions. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. Write 600\u2013800 prose words excluding the title. Aim for 675 words. Use the per-paragraph advisory_words budgets in passage_plan, adapting the objectives to your situation. Before returning, estimate each paragraph's count and sum the prose words. Develop the text further if the total is below the minimum, or tighten it if it exceeds the maximum. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text. Build natural material for the required competency groups and item difficulty ranges in assessment_contract. Use short distinct facts in A or B and develop several genuinely different concepts across the passage. Where synthesis is required, distribute complementary evidence across paragraphs. Make author and attributed viewpoints distinguishable. Do not write questions or keys.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"passage_plan\":{\"level\":\"B2\",\"target_words\":675,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Establish the setting, viewpoint and stakes\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Show the initial situation through a concrete detail\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Develop an event and its cause\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Show a character's choice through action\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Develop the consequences of that choice\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Complicate the situation with a new constraint\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect the turning point to earlier clues\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Resolve the sequence and show what changed\",\"advisory_words\":84}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}}},\"segment\":\"passage\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192658-690dd87a-56cc-4dfb-9f42-070cc05c181d\",\"object\":\"chat.completion\",\"created\":1798543626,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"passages\\\": {\\n    \\\"passage-a\\\": {\\n\\\"slot\\\": \\\"passage-a\\\",\\n\\\"title\\\": \\\"The Bench on Maple Street\\\",\\n\\\"paragraphs\\\": [\\n{\\\"ref\\\": \\\"a\\\", \\\"text\\\": \\\"The village of Marlow had one bench on Maple Street. It faced the bus stop. For years, it was just a bench, but after the library closed, people began to gather there to talk.\\\"},\\n{\\\"ref\\\": \\\"b\\\", \\\"text\\\": \\\"In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.'\\\"},\\n{\\\"ref\\\": \\\"c\\\", \\\"text\\\": \\\"A meeting was held in the school hall. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed.\\\"},\\n{\\\"ref\\\": \\\"d\\\", \\\"text\\\": \\\"After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench.\\\"},\\n{\\\"ref\\\": \\\"e\\\", \\\"text\\\": \\\"The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses.\\\"},\\n{\\\"ref\\\": \\\"f\\\", \\\"text\\\": \\\"Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected. This changed the situation. The council could no longer simply move the shelter.\\\"},\\n{\\\"ref\\\": \\\"g\\\", \\\"text\\\": \\\"At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. The council accepted the plan.\\\"},\\n{\\\"ref\\\": \\\"h\\\", \\\"text\\\": \\\"The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson.\\\"}\\n]\\n    }\\n  }\\n}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2154,\"completion_tokens\":571,\"total_tokens\":2725,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.000666},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 11279
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied reflective_narrative. The passage has 376 words. Aim for 675 after assembly (600\u2013800 required). The exact shortfall is 224 words. Expand by at least that amount to enter the range, and aim for a net change of 299 words. For each listed ref, write a complete paragraph of about target_words prose words. Count each replacement before returning. All unlisted paragraphs stay in place and their total is included in unchanged_words. Use the prior attempt's measured result if supplied. Follow each paragraph's development objective. Preserve the argument, meaning, structure, important evidence, voice and transitions. Keep existing sentences where possible and make the change naturally in place. Maintain the assigned level and required competency coverage. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. For compression, combine redundant explanations and preserve details needed for the reading operations in assessment_contract. Develop existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DraftParagraph\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"replacements\":{\"items\":{\"$ref\":\"#/$defs/DraftParagraph\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"required\":[\"replacements\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Bench on Maple Street\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"The village of Marlow had one bench on Maple Street. It faced the bus stop. For years, it was just a bench, but after the library closed, people began to gather there to talk.\"},{\"ref\":\"b\",\"text\":\"In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.'\"},{\"ref\":\"c\",\"text\":\"A meeting was held in the school hall. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed.\"},{\"ref\":\"d\",\"text\":\"After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench.\"},{\"ref\":\"e\",\"text\":\"The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses.\"},{\"ref\":\"f\",\"text\":\"Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected. This changed the situation. The council could no longer simply move the shelter.\"},{\"ref\":\"g\",\"text\":\"At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. The council accepted the plan.\"},{\"ref\":\"h\",\"text\":\"The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson.\"}]}],\"passage_repair\":{\"original_words\":376,\"target_words\":675,\"target_change\":299,\"minimum_change\":224,\"unchanged_words\":0,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Establish the setting, viewpoint and stakes\",\"original_words\":34,\"change\":51,\"target_words\":85},{\"ref\":\"b\",\"objective\":\"Show the initial situation through a concrete detail\",\"original_words\":33,\"change\":52,\"target_words\":85},{\"ref\":\"c\",\"objective\":\"Develop an event and its cause\",\"original_words\":54,\"change\":31,\"target_words\":85},{\"ref\":\"d\",\"objective\":\"Show a character's choice through action\",\"original_words\":37,\"change\":47,\"target_words\":84},{\"ref\":\"e\",\"objective\":\"Develop the consequences of that choice\",\"original_words\":61,\"change\":23,\"target_words\":84},{\"ref\":\"f\",\"objective\":\"Complicate the situation with a new constraint\",\"original_words\":47,\"change\":37,\"target_words\":84},{\"ref\":\"g\",\"objective\":\"Connect the turning point to earlier clues\",\"original_words\":48,\"change\":36,\"target_words\":84},{\"ref\":\"h\",\"objective\":\"Resolve the sequence and show what changed\",\"original_words\":62,\"change\":22,\"target_words\":84}]},\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_length\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":\"376\",\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013800 prose words; aim for 675\",\"required_correction\":\"600\u2013800 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}]}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192722-9aa3c7a0-c329-488f-a681-90b46d797589\",\"object\":\"chat.completion\",\"created\":1798543658,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"The village of Marlow had one bench on Maple Street, and it faced the bus stop directly. It was made of dark wood and had three slats. For years, it was just a bench, a place to sit while waiting for the number 14 bus. But after the library closed in 2019, people began to gather there to talk. The library had been the only indoor public space in the village. When it shut, residents lost their reading room, their noticeboard and their warm corner. The bench became the next best thing. Retired people met there on weekday mornings. Parents stopped there after the school run. Even teenagers used it after football practice. It was not designed for conversation, but it slowly became a meeting point. The bench was ordinary, yet it held the village's daily life. That is why the plan to remove it caused such strong feelings.\\\",\\\"dev_objective\\\":\\\"Establish the setting, viewpoint and stakes\\\"},{\\\"ref\\\":\\\"b\\\",\\\"text\\\":\\\"In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. The shelter would be modern, with glass walls and a metal frame. The council argued that the bench sat exactly where the shelter needed to go. Residents disagreed. Mr. Patel, who ran the corner shop opposite the bus stop, called it 'the town's living room.' He said customers came in just to ask about the bench. Mrs. Chen, a retired teacher, said the bench was the only place where older people could rest while waiting. The council's plan was clear and practical. The residents' view was personal and social. Neither side was simply wrong, and the argument was not only about a seat. It was about what the street was for.\\\",\\\"dev_objective\\\":\\\"Show the initial situation through a concrete detail\\\"},{\\\"ref\\\":\\\"c\\\",\\\"text\\\":\\\"A meeting was held in the school hall on a Thursday evening. About forty people attended, which was large for Marlow. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. One leg was loose, and the wood had rotten patches. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. A few other residents nodded. The council said the design was fixed and that moving it would cost extra. The chairperson added that the council had limited funds. This was a reasonable point, but it did not answer Mrs. Chen's question. The meeting ended without agreement. People left with the same positions they had held at the start.\\\",\\\"dev_objective\\\":\\\"Develop an event and its cause\\\"},{\\\"ref\\\":\\\"d\\\",\\\"text\\\":\\\"After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. That was nearly a fifth of the village's adult population. They stood outside the shop with a clipboard every morning. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench. In the photo, an elderly man sat alone, looking towards the bus stop. The article did not take sides, but the photo made the issue human. The petition was not just a list of names. It was evidence that many people cared. In a small village, that kind of evidence is hard to ignore. The council began to feel public pressure, though it did not say so openly.\\\",\\\"dev_objective\\\":\\\"Show a character's choice through action\\\"},{\\\"ref\\\":\\\"e\\\",\\\"text\\\":\\\"The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses. One woman said she could not stand for ten minutes. Another said the bench was the only place she met neighbours. The council listened but did not commit to anything. It was a careful response, and some residents saw it as an empty one. Still, the discussion had widened. The issue was no longer just about one bench. It was about who the street was designed to serve.\\\",\\\"dev_objective\\\":\\\"Develop the consequences of that choice\\\"},{\\\"ref\\\":\\\"f\\\",\\\"text\\\":\\\"Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected by a local conservation order. This changed the situation. The council could no longer simply move the shelter. Engineers said the base would need to be at least one metre deep. The oak's roots spread wider than the planned shelter. If the roots were cut, the tree could die within a few years. The tree had stood on Maple Street for over a hundred years. No one had mentioned it before. Now it became the strongest reason to pause. The council's practical plan had run into a practical obstacle, and the obstacle was one that many residents also cared about.\\\",\\\"dev_objective\\\":\\\"Complicate the situation with a new constraint\\\"},{\\\"ref\\\":\\\"g\\\",\\\"text\\\":\\\"At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. It would rest on shallow posts, not on a deep base. The roots would be protected, and the shelter would still keep passengers dry. The plan was more expensive than the original design, but less than moving the tree. The council accepted it after a short discussion. Mrs. Chen's proposal worked because it answered both problems at once. It kept the bench and protected the tree. It also gave the council a way to respond to the petition without losing face. The turning point came from a resident, not from the council.\\\",\\\"dev_objective\\\":\\\"Connect the turning point to earlier clues\\\"},{\\\"ref\\\":\\\"h\\\",\\\"text\\\":\\\"The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson. It is also still a bench. Older residents sit there in the morning. Children wait there after school. The shelter keeps them dry when it rains. The oak tree is still standing. The compromise did not satisfy everyone, and some residents still think the shelter is too far from the stop. But the village kept what mattered. The lesson was not that the council was wrong or that the residents were right. It was that a plan can change when enough people ask.\\\",\\\"dev_objective\\\":\\\"Resolve the sequence and show what changed\\\"}]}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2178,\"completion_tokens\":1413,\"total_tokens\":3591,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.001174},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 18245
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nExpand only the listed paragraph refs in the supplied reflective_narrative. The passage has 376 words. Aim for 675 after assembly (600\u2013800 required). The exact shortfall is 224 words. Expand by at least that amount to enter the range, and aim for a net change of 299 words. For each listed ref, write a complete paragraph of about target_words prose words. Count each replacement before returning. All unlisted paragraphs stay in place and their total is included in unchanged_words. Use the prior attempt's measured result if supplied. Follow each paragraph's development objective. Preserve the argument, meaning, structure, important evidence, voice and transitions. Keep existing sentences where possible and make the change naturally in place. Maintain the assigned level and required competency coverage. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. For compression, combine redundant explanations and preserve details needed for the reading operations in assessment_contract. Develop existing ideas with concrete context, examples or consequences. Avoid filler and invented claims. Return only replacements, each with ref and complete replacement text.\nCorrect the JSON shape errors reported in defects. Return all fields required by the response schema and omit fields it does not define.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DraftParagraph\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"replacements\":{\"items\":{\"$ref\":\"#/$defs/DraftParagraph\"},\"maxItems\":8,\"minItems\":8,\"type\":\"array\"}},\"required\":[\"replacements\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"length_repair\",\"previous_passages\":[{\"slot\":\"passage-a\",\"title\":\"The Bench on Maple Street\",\"paragraphs\":[{\"ref\":\"a\",\"text\":\"The village of Marlow had one bench on Maple Street. It faced the bus stop. For years, it was just a bench, but after the library closed, people began to gather there to talk.\"},{\"ref\":\"b\",\"text\":\"In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.'\"},{\"ref\":\"c\",\"text\":\"A meeting was held in the school hall. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed.\"},{\"ref\":\"d\",\"text\":\"After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench.\"},{\"ref\":\"e\",\"text\":\"The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses.\"},{\"ref\":\"f\",\"text\":\"Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected. This changed the situation. The council could no longer simply move the shelter.\"},{\"ref\":\"g\",\"text\":\"At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. The council accepted the plan.\"},{\"ref\":\"h\",\"text\":\"The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson.\"}]}],\"passage_repair\":{\"original_words\":376,\"target_words\":675,\"target_change\":299,\"minimum_change\":224,\"unchanged_words\":0,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Establish the setting, viewpoint and stakes\",\"original_words\":34,\"change\":51,\"target_words\":85},{\"ref\":\"b\",\"objective\":\"Show the initial situation through a concrete detail\",\"original_words\":33,\"change\":52,\"target_words\":85},{\"ref\":\"c\",\"objective\":\"Develop an event and its cause\",\"original_words\":54,\"change\":31,\"target_words\":85},{\"ref\":\"d\",\"objective\":\"Show a character's choice through action\",\"original_words\":37,\"change\":47,\"target_words\":84},{\"ref\":\"e\",\"objective\":\"Develop the consequences of that choice\",\"original_words\":61,\"change\":23,\"target_words\":84},{\"ref\":\"f\",\"objective\":\"Complicate the situation with a new constraint\",\"original_words\":47,\"change\":37,\"target_words\":84},{\"ref\":\"g\",\"objective\":\"Connect the turning point to earlier clues\",\"original_words\":48,\"change\":36,\"target_words\":84},{\"ref\":\"h\",\"objective\":\"Resolve the sequence and show what changed\",\"original_words\":62,\"change\":22,\"target_words\":84}],\"last_attempt\":{\"failure\":\"schema_validation\"}},\"defects\":[{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",0],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",1],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",2],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",3],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",4],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",5],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",6],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"},{\"stage\":\"draft_schema\",\"code\":\"schema_validation\",\"entity\":\"module\",\"path\":[\"replacements\",7],\"observed\":\"extra_forbidden\",\"category\":\"contract\",\"severity\":null,\"expected\":\"Conform to the supplied contract and blueprint.\",\"required_correction\":\"Conform to the supplied contract and blueprint.\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"retry_response\"}]}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192748-a022449e-e13e-4598-84ce-d95bb3931b3e\",\"object\":\"chat.completion\",\"created\":1798543690,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"The village of Marlow had one bench on Maple Street. It faced the bus stop. For years, it was just a bench, but after the library closed, people began to gather there to talk. The bench stood exactly opposite the bus stop, and it faced the road where the morning bus arrived. For years, it was just a bench, nothing more than three wooden slats and a metal frame, but after the library closed, people began to gather there to talk. The library had been the last indoor public space on Maple Street, so when its doors shut, residents who wanted company moved outside. Elderly people came first, then parents with small children, then teenagers after school. By winter, the bench had become a daily meeting point. People shared news, complained about the buses, and watched the street together. Nobody organised this. It happened naturally, because the bench was the only place on Maple Street where you could sit without buying anything. That made it special. It was public in the simplest sense, open to anyone who needed a rest.\\\"},{\\\"ref\\\":\\\"b\\\",\\\"text\\\":\\\"In April, the council announced plans to remove the bench. They said it blocked the new bus shelter. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.' In April, the council announced plans to remove the bench. They said it blocked the new bus shelter, which they wanted to build before the rainy season. Residents disagreed. Mr. Patel, who ran the corner shop, called it 'the town's living room.' He said customers talked on the bench about jobs, health, and local gossip. Mrs. Chen, a retired teacher, pointed out that the bench was used every day by people waiting for buses. She said removing it would punish those with the least money, because they relied on buses more than anyone else. The council replied that the shelter was a modern improvement. They argued that a new shelter would protect passengers from rain and wind. Some residents accepted this. Others asked why the village could not have both the shelter and the bench. The council said the space was too small. This answer did not convince everyone. The argument was not really about rain. It was about whose needs counted.\\\"},{\\\"ref\\\":\\\"c\\\",\\\"text\\\":\\\"A meeting was held in the school hall. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed. A meeting was held in the school hall, and almost fifty residents came. The council explained that the shelter would protect passengers from rain. They added that the bench was old and could be dangerous, because one leg had rotted and the wood had splintered. Mrs. Chen, a retired teacher, asked why the shelter could not be placed a few metres away. The council said the design was fixed and could not be changed without new surveys. A young father asked whether the council had consulted elderly residents. The council admitted they had not. This admission changed the mood in the room. People began to speak not only about the bench but about the absence of public seating across Marlow. One woman said she had to stand at the bus stop for twenty minutes after her knee operation. Another man said the bench was the only place where retired people could meet without paying for coffee. The council listened, but repeated that the design was fixed. No decision was made that evening, yet the meeting made the issue public.\\\"},{\\\"ref\\\":\\\"d\\\",\\\"text\\\":\\\"After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week. They also wrote to the local newspaper. The paper printed a short article with a photo of the bench. After the meeting, Mr. Patel and Mrs. Chen organised a petition. They collected ninety signatures in one week, not only from bench users but also from people who never sat there. They also wrote to the local newspaper, describing the bench as a place where isolated residents found company. The paper printed a short article with a photo of the bench. The photo showed three elderly women sitting together, each holding a shopping bag. The article did not take sides openly, but it quoted Mr. Patel calling the bench 'the town's living room.' It also quoted a council officer saying the shelter was long overdue. This balance made the issue visible without making it simple. Readers wrote letters to the paper. Some supported the bench, saying the village needed free places to rest. Others supported the shelter, saying passengers needed protection from the weather. A few asked why the council could not provide both. The petition was not a final answer. It was a way to force the council to explain its decision in public.\\\"},{\\\"ref\\\":\\\"e\\\",\\\"text\\\":\\\"The council agreed to reconsider. They invited residents to suggest alternatives. Some people wanted to keep the bench and move the shelter. Others said the bench was not important. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses. The council agreed to reconsider. They invited residents to suggest alternatives, and they set a two-week deadline for ideas. Some people wanted to keep the bench and move the shelter. Others said the bench was not important, because they drove everywhere and never waited for buses. A few argued that the real problem was the lack of public seating in the whole village. This view gained support because many elderly residents used the bench while waiting for buses, and some had no other place to rest between the shop and the surgery. The debate began to shift. It was no longer only about one bench. It was about whether public space should be provided at all. The council said it had no budget for extra seating. Residents replied that the bench already existed and cost nothing to keep. This was a strong point. The council could not easily dismiss something that already worked. Yet the council also had a duty to improve bus services. Both sides could claim to be reasonable.\\\"},{\\\"ref\\\":\\\"f\\\",\\\"text\\\":\\\"Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected. This changed the situation. The council could no longer simply move the shelter. Then the council discovered that the bus shelter would cost more than expected. The new design required a concrete base, which would damage the roots of a nearby oak tree. The tree was protected by a preservation order, so no digging could take place within its root area. This changed the situation. The council could no longer simply move the shelter to the bench's position, because the tree stood exactly there. The council's original plan had depended on removing the bench to create space. Now that space was unavailable for the shelter. Engineers said the base could be made of wood instead, but that would cost extra and take longer. The council faced a real constraint, not a political one. Residents noticed this change. Some felt the council had been careless from the start. Others felt the tree had saved the bench by accident. Mr. Patel said the village had been lucky. Mrs. Chen said luck was not a plan. Both comments pointed to the same problem: the council had designed the shelter before checking the site.\\\"},{\\\"ref\\\":\\\"g\\\",\\\"text\\\":\\\"At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe. The council accepted the plan. At the next meeting, Mrs. Chen proposed a compromise. The bench would stay, and the shelter would be built ten metres away, under the tree but without concrete. The council asked an engineer to check. He said a wooden platform would be safe, because it would spread weight without cutting roots. He also said the bench could be repaired with new slats for a small sum. The council accepted the plan. This decision connected several earlier clues. The tree's protection had made the original design impossible. The bench's daily use had made its removal unpopular. The petition had made the issue public. The compromise did not give everyone everything. The shelter would be smaller than planned, and the bench would remain old but repaired. Still, it allowed both needs to be met in one place. Mrs. Chen said the answer had been obvious from the start. The council said the engineer's report made it safe. Mr. Patel said the residents had made it necessary.\\\"},{\\\"ref\\\":\\\"h\\\",\\\"text\\\":\\\"The bench remains, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened. Mr. Patel said they only listened after the petition. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson. The bench remains, repaired with new slats, and the new shelter stands nearby. But the debate left a question: who decides what a community needs? The council said they listened to residents and adjusted the plan. Mr. Patel said they only listened after the petition and the newspaper article. Both are partly right, because the council changed its plan, but only when residents made their voices heard. The bench is now a symbol of that lesson. It is also a practical place, used every morning by people waiting for buses. The shelter protects them from rain, and the bench gives them a place to sit. The compromise worked because neither side could ignore the other. The council had legal power, but residents had local knowledge. The tree had protection, but the bench had daily users. In the end, the village kept both, and the argument became a story about how public decisions are made.\\\"}]}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2963,\"completion_tokens\":2032,\"total_tokens\":4995,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.001664},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 24091
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write a natural reading-assessment passage. A1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\nWrite an English reflective_narrative about community decisions. The reading purpose is leisure. Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands. Write 600\u2013800 prose words excluding the title. Aim for 675 words. Use the per-paragraph advisory_words budgets in passage_plan, adapting the objectives to your situation. Before returning, estimate each paragraph's count and sum the prose words. Develop the text further if the total is below the minimum, or tighten it if it exceeds the maximum. The allowed paragraph count is 7\u20139. Develop complete prose, including explanations, examples, qualifications or consequences that advance the passage. Avoid summaries, outlines, lists, filler, invented statistics and citations. Use a fresh title. Return only passages with slot, title and paragraphs. Each paragraph has consecutive ref and text. Build natural material for the required competency groups and item difficulty ranges in assessment_contract. Use short distinct facts in A or B and develop several genuinely different concepts across the passage. Where synthesis is required, distribute complementary evidence across paragraphs. Make author and attributed viewpoints distinguishable. Do not write questions or keys.\nReturn passages as an object keyed by passage slot.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"additionalProperties\":false,\"properties\":{\"passages\":{\"type\":\"object\",\"properties\":{\"passage-a\":{\"additionalProperties\":false,\"properties\":{\"slot\":{\"type\":\"string\",\"enum\":[\"passage-a\"]},\"title\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"},\"paragraphs\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"ref\":{\"type\":\"string\",\"enum\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]},\"text\":{\"maxLength\":6000,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ref\",\"text\"],\"type\":\"object\"},\"type\":\"array\",\"minItems\":7,\"maxItems\":9}},\"required\":[\"slot\",\"title\",\"paragraphs\"],\"type\":\"object\"}},\"required\":[\"passage-a\"],\"additionalProperties\":false}},\"required\":[\"passages\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"slots\":[{\"slot\":\"passage-a\"}],\"previous_content\":[],\"defects\":[{\"stage\":\"passage_length_check\",\"code\":\"passage_repair_no_progress\",\"entity\":\"passage-a\",\"path\":[\"passages\",0,\"paragraphs\"],\"observed\":{\"paragraph_words\":[180,195,233,212,232,224,212,216],\"passage_words\":1704,\"distance_to_range\":904,\"improved\":false},\"category\":\"structural\",\"severity\":null,\"expected\":\"600\u2013800 prose words; aim for 675\",\"required_correction\":\"600\u2013800 prose words; aim for 675\",\"immutable_fields\":[\"allocation\"],\"available_identifiers\":[],\"passage_context\":{\"paragraphs\":[],\"sentence_ids\":[]},\"recoverability\":\"repair_component\"}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"passage_plan\":{\"level\":\"B2\",\"target_words\":675,\"paragraphs\":[{\"ref\":\"a\",\"objective\":\"Establish the setting, viewpoint and stakes\",\"advisory_words\":85},{\"ref\":\"b\",\"objective\":\"Show the initial situation through a concrete detail\",\"advisory_words\":85},{\"ref\":\"c\",\"objective\":\"Develop an event and its cause\",\"advisory_words\":85},{\"ref\":\"d\",\"objective\":\"Show a character's choice through action\",\"advisory_words\":84},{\"ref\":\"e\",\"objective\":\"Develop the consequences of that choice\",\"advisory_words\":84},{\"ref\":\"f\",\"objective\":\"Complicate the situation with a new constraint\",\"advisory_words\":84},{\"ref\":\"g\",\"objective\":\"Connect the turning point to earlier clues\",\"advisory_words\":84},{\"ref\":\"h\",\"objective\":\"Resolve the sequence and show what changed\",\"advisory_words\":84}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}}},\"segment\":\"passage\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 3000,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": null,
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-20261229192910-6199b0bb-30fa-48e7-8eab-388a79b092a6\",\"object\":\"chat.completion\",\"created\":1798543765,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"passages\\\":{\\\"passage-a\\\":{\\\"slot\\\":\\\"passage-a\\\",\\\"title\\\":\\\"The Long Wait at the Village Hall\\\",\\\"paragraphs\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"The village hall has a green door. On Tuesday nights, the community council meets there at seven. Last week, the meeting was about the old playground. The playground sits behind the hall, next to the car park. It has two broken swings and a slide that nobody uses. Maya went to the meeting because her son, Leo, is six. He wants a safe place to play. Maya thought the meeting would last one hour. It lasted three.\\\"},{\\\"ref\\\":\\\"b\\\",\\\"text\\\":\\\"About thirty people came. Most were parents. Some were older residents who remembered when the playground was new. The council chair, Mr. Bates, opened the meeting with a short speech. He said the council had received a small grant for repairs, but not enough to replace everything. He held up a printed sheet with three options: repair the swings, build a small climbing frame, or remove the equipment and plant a garden. Maya looked at the sheet. The numbers were clear, but the choices felt strange to her. A garden was not a playground.\\\"},{\\\"ref\\\":\\\"c\\\",\\\"text\\\":\\\"The first speaker was a woman named Anika. She said the swings were dangerous and should go. Her evidence was simple: her daughter had fallen there in spring and cut her knee. Anika did not blame anyone, but she wanted the council to act. Several parents nodded. Then an older man, Mr. Doyle, spoke. He said the playground had been a gift from a factory that closed long ago. The factory workers had paid for it themselves. To remove it, he argued, would be to forget them. The room went quiet. Maya noticed that both speakers cared about the same place, but they saw different things in it.\\\"},{\\\"ref\\\":\\\"d\\\",\\\"text\\\":\\\"Mr. Bates asked for a vote. He suggested repairing the swings first and deciding the rest later. That seemed reasonable to many people, including Maya. But Anika stood up again. She said a repair would take months, and in that time children would still play there. She asked the council to close the playground now. A man near the window said closing it would punish the children for adult delays. His voice was calm but firm. Maya felt the room split, not into angry sides, but into people holding different pictures of safety and memory.\\\"},{\\\"ref\\\":\\\"e\\\",\\\"text\\\":\\\"In the end, the council did not vote. Mr. Bates said they needed more information about costs and inspection rules. He promised to ask a surveyor to visit. The meeting ended at ten. Outside, the night was cold. Maya walked home with Leo's hand in hers. She was tired, but not discouraged. On the way, she passed the playground in the dark. The broken swings hung still. She thought about Anika's daughter and Mr. Doyle's factory. Neither story was false. Each explained why someone wanted a different future for this small patch of ground.\\\"},{\\\"ref\\\":\\\"f\\\",\\\"text\\\":\\\"The next morning, Maya met her neighbor, Ruth, at the bus stop. Ruth had not gone to the meeting. She listened while Maya described it. Ruth said she would have voted to repair the swings, because a playground is better than a garden for children. But she also said she understood Mr. Doyle. Her own father had worked at the factory. Maya realized the meeting had not failed. It had made the history of the place visible. Until then, she had seen only broken equipment. Now she saw promises, losses, and a council trying to weigh them with a small budget.\\\"},{\\\"ref\\\":\\\"g\\\",\\\"text\\\":\\\"Two days later, a notice appeared on the green door. It said the surveyor would come on Friday and that residents could submit written comments until the end of the month. Maya wrote a short letter. She asked for the swings to be repaired and for a bench to be placed near the slide, so older people could sit and watch. She mentioned Leo, but she also mentioned Mr. Doyle. She said the playground should serve both the children who used it and the memory of those who built it. It was not a perfect solution. It was a way to hold two needs at once.\\\"},{\\\"ref\\\":\\\"h\\\",\\\"text\\\":\\\"The surveyor came and left. The council posted a new plan: repair the swings, keep the slide, and add two benches and a small garden along the fence. The garden would not replace the playground. It would sit beside it. At the next meeting, Mr. Bates read the plan aloud. Anika asked about the inspection date. Mr. Doyle asked whether the benches would face the old factory site. Both questions were answered. The vote passed, but not quickly. Maya walked home again, this time in warmer air. Leo asked if the swings would be fixed soon. She said yes, but not tomorrow. He accepted that, the way children accept time when adults explain it honestly.\\\"}]}}}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2314,\"completion_tokens\":1021,\"total_tokens\":3335,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.00096},\"service_tier\":\"default\"}",
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 16642
+      }
+    },
+    {
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 10500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Discover passage-wide question opportunities from the complete frozen passage. Aim for 18\u201324 genuine candidates with alternatives for each difficulty and required competency. Return fewer when warranted. Find distinct concepts and necessary reading operations. Passage level and item difficulty are separate. A1 uses distinct opening facts. R01, R07 and judgment tasks need complete context. R09 must require contributions from separate paragraphs. For each proposal give a neutral probe or statement that can be solved independently, canonical concept_key (reuse it for the same concept), evidence and context sentence IDs, answer, and feasibility and ambiguity findings. Give plausible misconceptions, what attracts learners and precise elimination evidence. Use difficulty-appropriate partial truth, attribution, scope, consequence, context or other supported errors. Avoid unrelated alternatives and answer clues. For reference, select the target and all competing antecedents together. Select sentence IDs and zero-based, end-exclusive character offsets relative to sentence text. Use span and null text for reference options. The backend extracts exact text. Provide exact answer spans for extractive formats. For grouped formats propose entire groups of 2\u20134 distinct items with the same task_id, same families and shared option bank when matching. The correct options must be distinct for non-reusable banks. For matching information the bank contains all paragraph refs. Give alternatives as separate opportunities when their probe or options need to differ. Echo passage_version.\nUse the assigned A1\u2013C2 difficulty of each question. Passage band metadata identifies the bank blueprint. It does not set the difficulty of any question.\n\n- A1 locates one explicit everyday fact from a short sentence in the opening two paragraphs.\n- A2 resolves basic paraphrase, vocabulary or a nearby reference in straightforward connected prose.\n- B1 identifies the main idea or follows a local inference from clearly connected clues.\n- B2 relates a claim to its support, or identifies how a paragraph contributes to an explanation.\n- C1 distinguishes nuanced stance or interprets a partly implicit connection with competing readings.\n- C2 distinguishes a fine shade of meaning or an implicit rhetorical function, or integrates separated qualifications whose relationship changes the interpretation.\n\nKeep prompts concise. The reading operation and its evidence determine difficulty. Preserve each assigned difficulty through repair. Blind review checks the operation against its assigned band. Flag items that can be solved by keyword lookup when the task calls for interpretation. Keep labels out of learner-facing text.\nA1: Familiar everyday messages and notices. Frequent concrete words, short simple clauses. Recognize explicit names, actions, times and purpose.\nA2: Simple connected personal or practical texts. Clear chronology and reasons. Find predictable details through basic paraphrase and nearby references.\nB1: Developed everyday narratives or explanations. Varied clauses and transparent links. Follow events, main ideas and a local inference supported by clues.\nB2: Accessible articles or discussions with competing positions, qualification and moderately dense explanation. Relate claims to examples and infer implications.\nC1: Extended complex prose with embedded clauses, nuanced register and partly implicit links. Interpret stance and weigh evidence from separated parts.\nC2: Precise, stylistically varied discourse with layered perspectives or implicit assumptions. Distinguish fine shades of meaning, rhetorical function and limits of an argument.\n\nReturn only one JSON object conforming to this JSON Schema. Do not wrap it in Markdown.\n{\"$defs\":{\"DistractorPlan\":{\"additionalProperties\":false,\"properties\":{\"text\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"strategy\":{\"enum\":[\"partial_truth\",\"incorrect_attribution\",\"reversed_causality\",\"scope_distortion\",\"contextual_misinterpretation\",\"unsupported_inference\",\"incorrect_reference\",\"nearby_detail\",\"confused_sequence\",\"semantic_neighbour\"],\"type\":\"string\"},\"plausible_misreading\":{\"type\":\"string\"},\"elimination\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"text\",\"span\",\"strategy\",\"plausible_misreading\",\"elimination\",\"evidence_sentence_ids\"],\"type\":\"object\"},\"Opportunity\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"families\":{\"items\":{\"enum\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"MATCHING_HEADINGS\",\"SENTENCE_COMPLETION\",\"SHORT_ANSWER\",\"REFERENCE_IDENTIFICATION\",\"VOCABULARY_IN_CONTEXT\",\"YES_NO_NOT_GIVEN\",\"MATCHING_INFORMATION\",\"MATCHING_FEATURES\",\"MATCHING_SENTENCE_ENDINGS\",\"SUMMARY_COMPLETION\",\"NOTE_COMPLETION\",\"TABLE_COMPLETION\",\"FLOWCHART_COMPLETION\"],\"type\":\"string\"},\"type\":\"array\"},\"competency\":{\"enum\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\"],\"type\":\"string\"},\"difficulty\":{\"enum\":[\"A1\",\"A2\",\"B1\",\"B2\",\"C1\",\"C2\"],\"type\":\"string\"},\"concept_key\":{\"type\":\"string\"},\"concept\":{\"type\":\"string\"},\"reasoning\":{\"type\":\"string\"},\"probe\":{\"type\":\"string\"},\"evidence_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context_sentence_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"context\":{\"enum\":[\"local\",\"cross_paragraph\",\"complete\"],\"type\":\"string\"},\"answer\":{\"type\":\"string\"},\"answer_span\":{\"anyOf\":[{\"$ref\":\"#/$defs/SpanSelection\"},{\"type\":\"null\"}]},\"distractors\":{\"items\":{\"$ref\":\"#/$defs/DistractorPlan\"},\"type\":\"array\"},\"reference\":{\"anyOf\":[{\"$ref\":\"#/$defs/ReferencePlan\"},{\"type\":\"null\"}]},\"task_id\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"feasibility\":{\"type\":\"string\"},\"ambiguity\":{\"type\":\"string\"}},\"required\":[\"id\",\"families\",\"competency\",\"difficulty\",\"concept_key\",\"concept\",\"reasoning\",\"probe\",\"evidence_sentence_ids\",\"context_sentence_ids\",\"context\",\"answer\",\"answer_span\",\"distractors\",\"reference\",\"task_id\",\"feasibility\",\"ambiguity\"],\"type\":\"object\"},\"ReferencePlan\":{\"additionalProperties\":false,\"properties\":{\"kind\":{\"enum\":[\"pronoun\",\"nominal\"],\"type\":\"string\"},\"target\":{\"$ref\":\"#/$defs/SpanSelection\"},\"antecedent\":{\"$ref\":\"#/$defs/SpanSelection\"}},\"required\":[\"kind\",\"target\",\"antecedent\"],\"type\":\"object\"},\"SpanSelection\":{\"additionalProperties\":false,\"properties\":{\"sentence_id\":{\"type\":\"string\"},\"start\":{\"type\":\"integer\"},\"end\":{\"type\":\"integer\"}},\"required\":[\"sentence_id\",\"start\",\"end\"],\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"passage_version\":{\"type\":\"string\"},\"opportunities\":{\"items\":{\"$ref\":\"#/$defs/Opportunity\"},\"type\":\"array\"}},\"required\":[\"passage_version\",\"opportunities\"],\"type\":\"object\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"operation\":\"generate\",\"language\":\"en\",\"target_band\":\"B2\",\"skill_version\":\"2.6.0\",\"blueprint_id\":\"B2\",\"blueprint_version\":\"2.6.0\",\"draft_version\":\"2.6.0\",\"passage_version\":\"3388775f01f7a018cd1f81091e25ea7b5f9dbe6d190cf3a0295c73a282d2af77\",\"title\":\"The Long Wait at the Village Hall\",\"sentence_index_version\":\"sentence-index-1\",\"sentence_index\":[{\"id\":\"a1\",\"paragraph\":\"a\",\"text\":\"The village hall has a green door.\"},{\"id\":\"a2\",\"paragraph\":\"a\",\"text\":\"On Tuesday nights, the community council meets there at seven.\"},{\"id\":\"a3\",\"paragraph\":\"a\",\"text\":\"Last week, the meeting was about the old playground.\"},{\"id\":\"a4\",\"paragraph\":\"a\",\"text\":\"The playground sits behind the hall, next to the car park.\"},{\"id\":\"a5\",\"paragraph\":\"a\",\"text\":\"It has two broken swings and a slide that nobody uses.\"},{\"id\":\"a6\",\"paragraph\":\"a\",\"text\":\"Maya went to the meeting because her son, Leo, is six.\"},{\"id\":\"a7\",\"paragraph\":\"a\",\"text\":\"He wants a safe place to play.\"},{\"id\":\"a8\",\"paragraph\":\"a\",\"text\":\"Maya thought the meeting would last one hour.\"},{\"id\":\"a9\",\"paragraph\":\"a\",\"text\":\"It lasted three.\"},{\"id\":\"b1\",\"paragraph\":\"b\",\"text\":\"About thirty people came.\"},{\"id\":\"b2\",\"paragraph\":\"b\",\"text\":\"Most were parents.\"},{\"id\":\"b3\",\"paragraph\":\"b\",\"text\":\"Some were older residents who remembered when the playground was new.\"},{\"id\":\"b4\",\"paragraph\":\"b\",\"text\":\"The council chair, Mr. Bates, opened the meeting with a short speech.\"},{\"id\":\"b5\",\"paragraph\":\"b\",\"text\":\"He said the council had received a small grant for repairs, but not enough to replace everything.\"},{\"id\":\"b6\",\"paragraph\":\"b\",\"text\":\"He held up a printed sheet with three options: repair the swings, build a small climbing frame, or remove the equipment and plant a garden.\"},{\"id\":\"b7\",\"paragraph\":\"b\",\"text\":\"Maya looked at the sheet.\"},{\"id\":\"b8\",\"paragraph\":\"b\",\"text\":\"The numbers were clear, but the choices felt strange to her.\"},{\"id\":\"b9\",\"paragraph\":\"b\",\"text\":\"A garden was not a playground.\"},{\"id\":\"c1\",\"paragraph\":\"c\",\"text\":\"The first speaker was a woman named Anika.\"},{\"id\":\"c2\",\"paragraph\":\"c\",\"text\":\"She said the swings were dangerous and should go.\"},{\"id\":\"c3\",\"paragraph\":\"c\",\"text\":\"Her evidence was simple: her daughter had fallen there in spring and cut her knee.\"},{\"id\":\"c4\",\"paragraph\":\"c\",\"text\":\"Anika did not blame anyone, but she wanted the council to act.\"},{\"id\":\"c5\",\"paragraph\":\"c\",\"text\":\"Several parents nodded.\"},{\"id\":\"c6\",\"paragraph\":\"c\",\"text\":\"Then an older man, Mr. Doyle, spoke.\"},{\"id\":\"c7\",\"paragraph\":\"c\",\"text\":\"He said the playground had been a gift from a factory that closed long ago.\"},{\"id\":\"c8\",\"paragraph\":\"c\",\"text\":\"The factory workers had paid for it themselves.\"},{\"id\":\"c9\",\"paragraph\":\"c\",\"text\":\"To remove it, he argued, would be to forget them.\"},{\"id\":\"c10\",\"paragraph\":\"c\",\"text\":\"The room went quiet.\"},{\"id\":\"c11\",\"paragraph\":\"c\",\"text\":\"Maya noticed that both speakers cared about the same place, but they saw different things in it.\"},{\"id\":\"d1\",\"paragraph\":\"d\",\"text\":\"Mr. Bates asked for a vote.\"},{\"id\":\"d2\",\"paragraph\":\"d\",\"text\":\"He suggested repairing the swings first and deciding the rest later.\"},{\"id\":\"d3\",\"paragraph\":\"d\",\"text\":\"That seemed reasonable to many people, including Maya.\"},{\"id\":\"d4\",\"paragraph\":\"d\",\"text\":\"But Anika stood up again.\"},{\"id\":\"d5\",\"paragraph\":\"d\",\"text\":\"She said a repair would take months, and in that time children would still play there.\"},{\"id\":\"d6\",\"paragraph\":\"d\",\"text\":\"She asked the council to close the playground now.\"},{\"id\":\"d7\",\"paragraph\":\"d\",\"text\":\"A man near the window said closing it would punish the children for adult delays.\"},{\"id\":\"d8\",\"paragraph\":\"d\",\"text\":\"His voice was calm but firm.\"},{\"id\":\"d9\",\"paragraph\":\"d\",\"text\":\"Maya felt the room split, not into angry sides, but into people holding different pictures of safety and memory.\"},{\"id\":\"e1\",\"paragraph\":\"e\",\"text\":\"In the end, the council did not vote.\"},{\"id\":\"e2\",\"paragraph\":\"e\",\"text\":\"Mr. Bates said they needed more information about costs and inspection rules.\"},{\"id\":\"e3\",\"paragraph\":\"e\",\"text\":\"He promised to ask a surveyor to visit.\"},{\"id\":\"e4\",\"paragraph\":\"e\",\"text\":\"The meeting ended at ten.\"},{\"id\":\"e5\",\"paragraph\":\"e\",\"text\":\"Outside, the night was cold.\"},{\"id\":\"e6\",\"paragraph\":\"e\",\"text\":\"Maya walked home with Leo's hand in hers.\"},{\"id\":\"e7\",\"paragraph\":\"e\",\"text\":\"She was tired, but not discouraged.\"},{\"id\":\"e8\",\"paragraph\":\"e\",\"text\":\"On the way, she passed the playground in the dark.\"},{\"id\":\"e9\",\"paragraph\":\"e\",\"text\":\"The broken swings hung still.\"},{\"id\":\"e10\",\"paragraph\":\"e\",\"text\":\"She thought about Anika's daughter and Mr. Doyle's factory.\"},{\"id\":\"e11\",\"paragraph\":\"e\",\"text\":\"Neither story was false.\"},{\"id\":\"e12\",\"paragraph\":\"e\",\"text\":\"Each explained why someone wanted a different future for this small patch of ground.\"},{\"id\":\"f1\",\"paragraph\":\"f\",\"text\":\"The next morning, Maya met her neighbor, Ruth, at the bus stop.\"},{\"id\":\"f2\",\"paragraph\":\"f\",\"text\":\"Ruth had not gone to the meeting.\"},{\"id\":\"f3\",\"paragraph\":\"f\",\"text\":\"She listened while Maya described it.\"},{\"id\":\"f4\",\"paragraph\":\"f\",\"text\":\"Ruth said she would have voted to repair the swings, because a playground is better than a garden for children.\"},{\"id\":\"f5\",\"paragraph\":\"f\",\"text\":\"But she also said she understood Mr. Doyle.\"},{\"id\":\"f6\",\"paragraph\":\"f\",\"text\":\"Her own father had worked at the factory.\"},{\"id\":\"f7\",\"paragraph\":\"f\",\"text\":\"Maya realized the meeting had not failed.\"},{\"id\":\"f8\",\"paragraph\":\"f\",\"text\":\"It had made the history of the place visible.\"},{\"id\":\"f9\",\"paragraph\":\"f\",\"text\":\"Until then, she had seen only broken equipment.\"},{\"id\":\"f10\",\"paragraph\":\"f\",\"text\":\"Now she saw promises, losses, and a council trying to weigh them with a small budget.\"},{\"id\":\"g1\",\"paragraph\":\"g\",\"text\":\"Two days later, a notice appeared on the green door.\"},{\"id\":\"g2\",\"paragraph\":\"g\",\"text\":\"It said the surveyor would come on Friday and that residents could submit written comments until the end of the month.\"},{\"id\":\"g3\",\"paragraph\":\"g\",\"text\":\"Maya wrote a short letter.\"},{\"id\":\"g4\",\"paragraph\":\"g\",\"text\":\"She asked for the swings to be repaired and for a bench to be placed near the slide, so older people could sit and watch.\"},{\"id\":\"g5\",\"paragraph\":\"g\",\"text\":\"She mentioned Leo, but she also mentioned Mr. Doyle.\"},{\"id\":\"g6\",\"paragraph\":\"g\",\"text\":\"She said the playground should serve both the children who used it and the memory of those who built it.\"},{\"id\":\"g7\",\"paragraph\":\"g\",\"text\":\"It was not a perfect solution.\"},{\"id\":\"g8\",\"paragraph\":\"g\",\"text\":\"It was a way to hold two needs at once.\"},{\"id\":\"h1\",\"paragraph\":\"h\",\"text\":\"The surveyor came and left.\"},{\"id\":\"h2\",\"paragraph\":\"h\",\"text\":\"The council posted a new plan: repair the swings, keep the slide, and add two benches and a small garden along the fence.\"},{\"id\":\"h3\",\"paragraph\":\"h\",\"text\":\"The garden would not replace the playground.\"},{\"id\":\"h4\",\"paragraph\":\"h\",\"text\":\"It would sit beside it.\"},{\"id\":\"h5\",\"paragraph\":\"h\",\"text\":\"At the next meeting, Mr. Bates read the plan aloud.\"},{\"id\":\"h6\",\"paragraph\":\"h\",\"text\":\"Anika asked about the inspection date.\"},{\"id\":\"h7\",\"paragraph\":\"h\",\"text\":\"Mr. Doyle asked whether the benches would face the old factory site.\"},{\"id\":\"h8\",\"paragraph\":\"h\",\"text\":\"Both questions were answered.\"},{\"id\":\"h9\",\"paragraph\":\"h\",\"text\":\"The vote passed, but not quickly.\"},{\"id\":\"h10\",\"paragraph\":\"h\",\"text\":\"Maya walked home again, this time in warmer air.\"},{\"id\":\"h11\",\"paragraph\":\"h\",\"text\":\"Leo asked if the swings would be fixed soon.\"},{\"id\":\"h12\",\"paragraph\":\"h\",\"text\":\"She said yes, but not tomorrow.\"},{\"id\":\"h13\",\"paragraph\":\"h\",\"text\":\"He accepted that, the way children accept time when adults explain it honestly.\"}],\"assessment_contract\":{\"scoring_units\":10,\"difficulty_quota\":{\"A1\":2,\"A2\":2,\"B1\":2,\"B2\":1,\"C1\":1,\"C2\":2},\"selected_units\":{\"min\":5,\"max\":9},\"required_competency_groups\":[[\"R04\"],[\"R07\"],[\"R08\"],[\"R01\",\"R02\",\"R03\",\"R05\",\"R06\"]],\"competencies\":{\"R02\":{\"operation\":\"Locate or paraphrase information expressly stated in the passage.\",\"families\":[\"SHORT_ANSWER\",\"SENTENCE_COMPLETION\",\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\"]},\"R03\":{\"operation\":\"Use surrounding language to determine the intended sense of a word or phrase.\",\"families\":[\"VOCABULARY_IN_CONTEXT\",\"MULTIPLE_CHOICE\"]},\"R06\":{\"operation\":\"Resolve a referring expression or interpret a cohesive link.\",\"families\":[\"REFERENCE_IDENTIFICATION\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R01\":{\"operation\":\"Identify the main message or summarize the text as a whole.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R04\":{\"operation\":\"Derive a warranted implication from textual clues.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R08\":{\"operation\":\"Explain the relationship between a claim, reason, and evidence using the text.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\",\"MATCHING_SENTENCE_ENDINGS\"]},\"R07\":{\"operation\":\"Identify the author's position or communicative intent from textual evidence.\",\"families\":[\"MULTIPLE_CHOICE\",\"TRUE_FALSE_NOT_GIVEN\",\"YES_NO_NOT_GIVEN\"]},\"R09\":{\"operation\":\"Integrate information from separated parts of the same passage into a single supported interpretation.\",\"families\":[\"MULTIPLE_CHOICE\"]},\"R05\":{\"operation\":\"Identify the function, order, or relationship of parts of the discourse.\",\"families\":[\"MULTIPLE_CHOICE\",\"MATCHING_SENTENCE_ENDINGS\"]}},\"family_caps\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4,\"VOCABULARY_IN_CONTEXT\":4,\"REFERENCE_IDENTIFICATION\":4,\"MULTIPLE_CHOICE\":3,\"TRUE_FALSE_NOT_GIVEN\":4,\"YES_NO_NOT_GIVEN\":4,\"MATCHING_SENTENCE_ENDINGS\":4},\"minimum_families\":3,\"extractive_units\":{\"min\":1,\"max\":3},\"extractive_word_limits\":{\"SHORT_ANSWER\":4,\"SENTENCE_COMPLETION\":4}},\"segment\":\"question_feasibility\"}"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "route": {
+        "configuration_version": 1,
+        "provider": "gapgpt",
+        "adapter": "deepseek",
+        "transport": "chat_completions",
+        "requested_model": "deepseek-v4.1-flash",
+        "model_alias_for": null,
+        "output_mode": "json_object",
+        "max_completion_tokens": 10500,
+        "timeout_seconds": 65.0,
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "thinking": false,
+        "reasoning_effort": null,
+        "thinking_budget": null
+      },
+      "error": "timeout",
+      "status": null,
+      "response": null,
+      "parameter": null,
+      "metadata": {
+        "request_attempted": true,
+        "http_attempts": 1,
+        "request_latency_ms": 5023
+      }
+    }
+  ],
+  "candidate_ids": [
+    "f60f8de3-60bd-4987-abd6-761767de6453",
+    "bf565c0c-bcd6-458a-bfea-198d91f58874"
+  ],
+  "summary": {
+    "outcome": "provider_failure",
+    "partial": false,
+    "response_decoded": false,
+    "schema_valid": false,
+    "slot_plan_valid": false,
+    "allocation_valid": false,
+    "passage_valid": true,
+    "questions_projected": false,
+    "evidence_validated": false,
+    "independent_review_passed": false,
+    "approval_prerequisites_satisfied": false,
+    "bank_approval_completed": false,
+    "provider_failure": true,
+    "resource_accounting": {
+      "content_operations": 5,
+      "request_budget_used": 5,
+      "call_counts": {
+        "passage": 2,
+        "length_repair": 2,
+        "question_feasibility": 2
+      },
+      "trace_usage": {
+        "operations": 6,
+        "input_tokens": {
+          "sum": 9609,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 14646,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 5037,
+          "observations": 4
+        },
+        "estimated_cost": {
+          "sum": 0.00446355,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "validation_failures": 3,
+        "reported_total_tokens": {
+          "sum": 14646,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 9609,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 5037,
+          "observations": 4
+        }
+      }
+    },
+    "stages": {
+      "passage_draft": "passed",
+      "provider_transport": "failed",
+      "passage_length_check": "passed"
+    },
+    "defects": [
+      {
+        "code": "circuit_open",
+        "path": [
+          "module"
+        ],
+        "stage": "provider_transport",
+        "entity": "module",
+        "category": "execution",
+        "expected": "Conform to the supplied contract and blueprint.",
+        "observed": "circuit_open",
+        "severity": null,
+        "recoverability": "retry_operation",
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "immutable_fields": [
+          "allocation"
+        ],
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "available_identifiers": []
+      }
+    ],
+    "first_failing_stage": "provider_transport",
+    "recovery": null,
+    "operation_ledger": {
+      "candidate_attempts": 2,
+      "retry_counters": {
+        "candidate_attempts": 2,
+        "candidate_retries": 1,
+        "passage_draft_repairs": 0,
+        "passage_length_repairs": 2,
+        "passage_opportunity_repairs": 0,
+        "opportunity_retries": 0,
+        "transport_retries": 1,
+        "provider_response_retries": 0,
+        "wire_compatibility_retries": 0,
+        "question_generation_repairs": 0,
+        "question_refinements": 0,
+        "independent_review_repairs": 0
+      },
+      "logical_operations_started": 6,
+      "logical_operations_completed": 6,
+      "operations_without_attempt_records": 0,
+      "approved_candidates": 0,
+      "preflight_requests": null,
+      "resources": {
+        "operations": 6,
+        "requests_attempted": 5,
+        "responses_received": 4,
+        "validation_failures": 3,
+        "input_tokens": {
+          "sum": 9609,
+          "observations": 4
+        },
+        "output_tokens": {
+          "sum": 5037,
+          "observations": 4
+        },
+        "total_tokens": {
+          "sum": 14646,
+          "observations": 4
+        },
+        "reported_total_tokens": {
+          "sum": 14646,
+          "observations": 4
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "uncached_input_tokens": {
+          "sum": 9609,
+          "observations": 4
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 4
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 5037,
+          "observations": 4
+        },
+        "estimated_cost": {
+          "sum": 0.00446355,
+          "observations": 4
+        }
+      },
+      "http_attempts_by_stage": {
+        "length_repair": 2,
+        "passage": 2,
+        "question_feasibility": 1
+      },
+      "http_attempts_by_route": [
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": "deepseek-v4.1-flash",
+          "upstream_provider": null,
+          "http_attempts": 4
+        },
+        {
+          "provider": "gapgpt",
+          "requested_model": "deepseek-v4.1-flash",
+          "actual_model": null,
+          "upstream_provider": null,
+          "http_attempts": 1
+        }
+      ],
+      "http_attempt_outcomes": {
+        "returned": 4,
+        "timeout": 1
+      },
+      "observed_content_responses": 4,
+      "decoded_json_responses": 4,
+      "structurally_valid_responses": 1,
+      "locally_valid_candidates": 0
+    },
+    "reasons": [
+      "passage_repair_no_progress",
+      "circuit_open"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "f60f8de3-60bd-4987-abd6-761767de6453",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.000666,
+              "input_tokens": 2154,
+              "total_tokens": 2725,
+              "cost_currency": "USD",
+              "output_tokens": 571,
+              "prompt_tokens": 2154,
+              "estimated_cost": 0.0006657,
+              "reasoning_tokens": 0,
+              "completion_tokens": 571,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2725,
+              "uncached_input_tokens": 2154,
+              "non_reasoning_output_tokens": 571,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "passage_length",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013800 prose words; aim for 675",
+                "observed": "376",
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013800 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "category": "structural",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 5688,
+            "latency_ms": 11497,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 0,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "failure_code": "passage_length",
+            "packet_chars": 5688,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 376,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              34,
+              33,
+              54,
+              37,
+              61,
+              47,
+              48,
+              62
+            ],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.000666,
+                  "input_tokens": 2154,
+                  "total_tokens": 2725,
+                  "cost_currency": "USD",
+                  "output_tokens": 571,
+                  "prompt_tokens": 2154,
+                  "estimated_cost": 0.0006657,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 571,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 2725,
+                  "uncached_input_tokens": 2154,
+                  "non_reasoning_output_tokens": 571,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 11279,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 11382,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 11279,
+            "schema_error_paths": [],
+            "validation_failure": "passage_length",
+            "time_to_complete_ms": 11382,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.001174,
+              "input_tokens": 2178,
+              "total_tokens": 3591,
+              "cost_currency": "USD",
+              "output_tokens": 1413,
+              "prompt_tokens": 2178,
+              "estimated_cost": 0.0011745,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1413,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3591,
+              "uncached_input_tokens": 2178,
+              "non_reasoning_output_tokens": 1413,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  0
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  1
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  2
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  3
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  4
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  5
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  6
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              },
+              {
+                "code": "schema_validation",
+                "path": [
+                  "replacements",
+                  7
+                ],
+                "stage": "draft_schema",
+                "entity": "module",
+                "category": "contract",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "extra_forbidden",
+                "severity": null,
+                "recoverability": "retry_response",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "schema_validation",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "contract",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 6870,
+            "latency_ms": 31940,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 1,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "failure_code": "schema_validation",
+            "packet_chars": 6870,
+            "failure_stage": "draft_schema",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "schema_errors": [
+              {
+                "path": [
+                  "replacements",
+                  0
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  1
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  2
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  3
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  4
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  5
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  6
+                ],
+                "type": "extra_forbidden"
+              },
+              {
+                "path": [
+                  "replacements",
+                  7
+                ],
+                "type": "extra_forbidden"
+              }
+            ],
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "schema_validation",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 51,
+                  "objective": "Establish the setting, viewpoint and stakes",
+                  "target_words": 85,
+                  "original_words": 34
+                },
+                {
+                  "ref": "b",
+                  "change": 52,
+                  "objective": "Show the initial situation through a concrete detail",
+                  "target_words": 85,
+                  "original_words": 33
+                },
+                {
+                  "ref": "c",
+                  "change": 31,
+                  "objective": "Develop an event and its cause",
+                  "target_words": 85,
+                  "original_words": 54
+                },
+                {
+                  "ref": "d",
+                  "change": 47,
+                  "objective": "Show a character's choice through action",
+                  "target_words": 84,
+                  "original_words": 37
+                },
+                {
+                  "ref": "e",
+                  "change": 23,
+                  "objective": "Develop the consequences of that choice",
+                  "target_words": 84,
+                  "original_words": 61
+                },
+                {
+                  "ref": "f",
+                  "change": 37,
+                  "objective": "Complicate the situation with a new constraint",
+                  "target_words": 84,
+                  "original_words": 47
+                },
+                {
+                  "ref": "g",
+                  "change": 36,
+                  "objective": "Connect the turning point to earlier clues",
+                  "target_words": 84,
+                  "original_words": 48
+                },
+                {
+                  "ref": "h",
+                  "change": 22,
+                  "objective": "Resolve the sequence and show what changed",
+                  "target_words": 84,
+                  "original_words": 62
+                }
+              ],
+              "target_words": 675,
+              "http_attempts": 1,
+              "target_change": 299,
+              "minimum_change": 224,
+              "original_words": 376,
+              "unchanged_words": 0,
+              "logical_operations": 1
+            },
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.001174,
+                  "input_tokens": 2178,
+                  "total_tokens": 3591,
+                  "cost_currency": "USD",
+                  "output_tokens": 1413,
+                  "prompt_tokens": 2178,
+                  "estimated_cost": 0.0011745,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1413,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 3591,
+                  "uncached_input_tokens": 2178,
+                  "non_reasoning_output_tokens": 1413,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 18245,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 18357,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 18245,
+            "schema_error_paths": [
+              [
+                "replacements",
+                0
+              ],
+              [
+                "replacements",
+                1
+              ],
+              [
+                "replacements",
+                2
+              ],
+              [
+                "replacements",
+                3
+              ],
+              [
+                "replacements",
+                4
+              ],
+              [
+                "replacements",
+                5
+              ],
+              [
+                "replacements",
+                6
+              ],
+              [
+                "replacements",
+                7
+              ]
+            ],
+            "validation_failure": "schema_validation",
+            "time_to_complete_ms": 18357,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.001664,
+              "input_tokens": 2963,
+              "total_tokens": 4995,
+              "cost_currency": "USD",
+              "output_tokens": 2032,
+              "prompt_tokens": 2963,
+              "estimated_cost": 0.00166365,
+              "reasoning_tokens": 0,
+              "completion_tokens": 2032,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 4995,
+              "uncached_input_tokens": 2963,
+              "non_reasoning_output_tokens": 2032,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "passage_repair_no_progress",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013800 prose words; aim for 675",
+                "observed": {
+                  "improved": false,
+                  "passage_words": 1704,
+                  "paragraph_words": [
+                    180,
+                    195,
+                    233,
+                    212,
+                    232,
+                    224,
+                    212,
+                    216
+                  ],
+                  "distance_to_range": 904
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013800 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "returned",
+            "segment": "length_repair",
+            "sources": [],
+            "category": "structural",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 10255,
+            "latency_ms": 31269,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 2,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "failure_code": "passage_repair_no_progress",
+            "packet_chars": 10255,
+            "schema_valid": true,
+            "failure_stage": "passage_length_check",
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "normalizations": [],
+            "passage_repair": {
+              "outcome": "passage_length",
+              "paragraphs": [
+                {
+                  "ref": "a",
+                  "change": 51,
+                  "objective": "Establish the setting, viewpoint and stakes",
+                  "target_words": 85,
+                  "original_words": 34
+                },
+                {
+                  "ref": "b",
+                  "change": 52,
+                  "objective": "Show the initial situation through a concrete detail",
+                  "target_words": 85,
+                  "original_words": 33
+                },
+                {
+                  "ref": "c",
+                  "change": 31,
+                  "objective": "Develop an event and its cause",
+                  "target_words": 85,
+                  "original_words": 54
+                },
+                {
+                  "ref": "d",
+                  "change": 47,
+                  "objective": "Show a character's choice through action",
+                  "target_words": 84,
+                  "original_words": 37
+                },
+                {
+                  "ref": "e",
+                  "change": 23,
+                  "objective": "Develop the consequences of that choice",
+                  "target_words": 84,
+                  "original_words": 61
+                },
+                {
+                  "ref": "f",
+                  "change": 37,
+                  "objective": "Complicate the situation with a new constraint",
+                  "target_words": 84,
+                  "original_words": 47
+                },
+                {
+                  "ref": "g",
+                  "change": 36,
+                  "objective": "Connect the turning point to earlier clues",
+                  "target_words": 84,
+                  "original_words": 48
+                },
+                {
+                  "ref": "h",
+                  "change": 22,
+                  "objective": "Resolve the sequence and show what changed",
+                  "target_words": 84,
+                  "original_words": 62
+                }
+              ],
+              "last_attempt": {
+                "failure": "schema_validation"
+              },
+              "target_words": 675,
+              "http_attempts": 1,
+              "returned_refs": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ],
+              "target_change": 299,
+              "minimum_change": 224,
+              "original_words": 376,
+              "repaired_words": 1704,
+              "unchanged_words": 0,
+              "logical_operations": 1
+            },
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.001664,
+                  "input_tokens": 2963,
+                  "total_tokens": 4995,
+                  "cost_currency": "USD",
+                  "output_tokens": 2032,
+                  "prompt_tokens": 2963,
+                  "estimated_cost": 0.00166365,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 2032,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 4995,
+                  "uncached_input_tokens": 2963,
+                  "non_reasoning_output_tokens": 2032,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "length_repair",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 24091,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 24214,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 24091,
+            "schema_error_paths": [],
+            "validation_failure": "passage_repair_no_progress",
+            "time_to_complete_ms": 24214,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "length_repair_draft": "passed",
+          "passage_length_check": "failed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-29T11:41:54.869098+00:00",
+          "recovery_attempts": 3,
+          "candidate_attempts": 3,
+          "independent_review_attempts": 3,
+          "question_attempts_per_stage": 2,
+          "length_repairs_per_candidate": 2,
+          "transport_retries_per_operation": 2,
+          "question_refinements_per_candidate": 2
+        },
+        "defects": [
+          {
+            "code": "passage_repair_no_progress",
+            "path": [
+              "passages",
+              0,
+              "paragraphs"
+            ],
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "category": "structural",
+            "expected": "600\u2013800 prose words; aim for 675",
+            "observed": {
+              "improved": false,
+              "passage_words": 1704,
+              "paragraph_words": [
+                180,
+                195,
+                233,
+                212,
+                232,
+                224,
+                212,
+                216
+              ],
+              "distance_to_range": 904
+            },
+            "severity": null,
+            "recoverability": "repair_component",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "600\u2013800 prose words; aim for 675",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261229T145654+0330-6170ea7d4af94186a3d83401f3138c9c",
+        "session_id": "608e1da2-c8fb-4894-bf75-e85fc2b17f50",
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "retry_count": 0,
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 7295,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 11311,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 4016,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00350385,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 11311,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 7295,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4016,
+            "observations": 3
+          }
+        },
+        "attempt_log_id": "78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+        "last_rejection": "passage_repair_no_progress",
+        "retry_counters": {
+          "candidate_retries": 0,
+          "transport_retries": 0,
+          "candidate_attempts": 1,
+          "opportunity_retries": 0,
+          "question_refinements": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 2,
+          "provider_response_retries": 0,
+          "independent_review_repairs": 0,
+          "wire_compatibility_retries": 0,
+          "passage_opportunity_repairs": 0,
+          "question_generation_repairs": 0
+        },
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "deepseek-v4.1-flash",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0.000666,
+              "input_tokens": 2154,
+              "total_tokens": 2725,
+              "cost_currency": "USD",
+              "output_tokens": 571,
+              "prompt_tokens": 2154,
+              "estimated_cost": 0.0006657,
+              "reasoning_tokens": 0,
+              "completion_tokens": 571,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2725,
+              "uncached_input_tokens": 2154,
+              "non_reasoning_output_tokens": 571,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 11497
+          },
+          {
+            "code": "schema_validation",
+            "model": "deepseek-v4.1-flash",
+            "stage": "draft_schema",
+            "entity": null,
+            "tokens": {
+              "cost": 0.001174,
+              "input_tokens": 2178,
+              "total_tokens": 3591,
+              "cost_currency": "USD",
+              "output_tokens": 1413,
+              "prompt_tokens": 2178,
+              "estimated_cost": 0.0011745,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1413,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3591,
+              "uncached_input_tokens": 2178,
+              "non_reasoning_output_tokens": 1413,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 31940
+          },
+          {
+            "code": "passage_repair_no_progress",
+            "model": "deepseek-v4.1-flash",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0.001664,
+              "input_tokens": 2963,
+              "total_tokens": 4995,
+              "cost_currency": "USD",
+              "output_tokens": 2032,
+              "prompt_tokens": 2963,
+              "estimated_cost": 0.00166365,
+              "reasoning_tokens": 0,
+              "completion_tokens": 2032,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 4995,
+              "uncached_input_tokens": 2963,
+              "non_reasoning_output_tokens": 2032,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 31269
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "reflective_narrative",
+            "title": null,
+            "topic": "community decisions",
+            "stages": {
+              "passage_draft": "passed",
+              "length_repair_draft": "passed",
+              "passage_length_check": "failed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "passage_repair_no_progress",
+                "path": [
+                  "passages",
+                  0,
+                  "paragraphs"
+                ],
+                "scope": "passage",
+                "stage": "passage_length_check",
+                "entity": "passage-a",
+                "category": "structural",
+                "expected": "600\u2013800 prose words; aim for 675",
+                "observed": {
+                  "improved": false,
+                  "passage_words": 1704,
+                  "paragraph_words": [
+                    180,
+                    195,
+                    233,
+                    212,
+                    232,
+                    224,
+                    212,
+                    216
+                  ],
+                  "distance_to_range": 904
+                },
+                "severity": null,
+                "recoverability": "repair_component",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "600\u2013800 prose words; aim for 675",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 800,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 0,
+            "question_slots": [],
+            "paragraph_count": 0
+          }
+        ],
+        "candidate_attempt": 1,
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "passage_repair_no_progress"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 1,
+          "length_repair": 2
+        },
+        "content_operations": 3,
+        "refinement_attempt": 0,
+        "refinement_history": [],
+        "request_budget_used": 3,
+        "stage_configuration": {
+          "refine": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+            "provider": "gapgpt"
+          },
+          "review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+            "provider": "gapgpt"
+          },
+          "passage": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "questions": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+            "provider": "gapgpt"
+          },
+          "length_repair": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "opportunity_review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "6b6b377a766a4f40c0319c295da77997de603a96cccf4bff1e57be2f47f2453c",
+            "provider": "gapgpt"
+          },
+          "question_feasibility": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "b5319cfd43d8754bcceb7cbf2c3c57167b04040ef9c0353cdd61a8ce2cd4d734",
+            "provider": "gapgpt"
+          }
+        },
+        "trace_time_to_complete_ms": 75350
+      },
+      "candidate": null,
+      "blind_review": null,
+      "public_module": null,
+      "frozen_keys": null
+    },
+    {
+      "id": "bf565c0c-bcd6-458a-bfea-198d91f58874",
+      "skill_version": "2.6.0",
+      "blueprint_version": "2.6.0",
+      "status": "rejected",
+      "provenance": {
+        "calls": [
+          {
+            "model": "deepseek-v4.1-flash",
+            "top_k": null,
+            "top_p": null,
+            "usage": {
+              "cost": 0.00096,
+              "input_tokens": 2314,
+              "total_tokens": 3335,
+              "cost_currency": "USD",
+              "output_tokens": 1021,
+              "prompt_tokens": 2314,
+              "estimated_cost": 0.0009597000000000001,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1021,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3335,
+              "uncached_input_tokens": 2314,
+              "non_reasoning_output_tokens": 1021,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 2,
+            "outcome": "returned",
+            "segment": "passage",
+            "sources": [],
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 6302,
+            "latency_ms": 74366,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "http_status": 200,
+            "output_mode": "json_object",
+            "retry_count": 3,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "actual_model": "deepseek-v4.1-flash",
+            "packet_chars": 6302,
+            "schema_valid": true,
+            "finish_reason": "stop",
+            "http_attempts": 1,
+            "passage_words": 790,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "normalizations": [
+              "unpack_passages"
+            ],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [
+              77,
+              94,
+              108,
+              95,
+              94,
+              101,
+              106,
+              115
+            ],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "usage": {
+                  "cost": 0.00096,
+                  "input_tokens": 2314,
+                  "total_tokens": 3335,
+                  "cost_currency": "USD",
+                  "output_tokens": 1021,
+                  "prompt_tokens": 2314,
+                  "estimated_cost": 0.0009597000000000001,
+                  "reasoning_tokens": 0,
+                  "completion_tokens": 1021,
+                  "cache_write_tokens": 0,
+                  "cached_input_tokens": 0,
+                  "reported_total_tokens": 3335,
+                  "uncached_input_tokens": 2314,
+                  "non_reasoning_output_tokens": 1021,
+                  "estimated_cost_rates_usd_per_million": {
+                    "input": 0.15,
+                    "output": 0.6,
+                    "cache_write": null,
+                    "cached_input": null
+                  }
+                },
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "returned",
+                "segment": "passage",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "http_status": 200,
+                "output_mode": "json_object",
+                "temperature": null,
+                "actual_model": "deepseek-v4.1-flash",
+                "finish_reason": "stop",
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 16642,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 16749,
+                "configuration_version": 1,
+                "max_completion_tokens": 3000,
+                "response_json_decoded": true,
+                "response_content_present": true
+              }
+            ],
+            "request_latency_ms": 16642,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 16749,
+            "configuration_version": 1,
+            "max_completion_tokens": 3000,
+            "response_json_decoded": true,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1,
+            "response_content_present": true
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 1,
+            "defects": [
+              {
+                "code": "timeout",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "timeout",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "timeout",
+            "segment": "question_feasibility",
+            "sources": [],
+            "category": "execution",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 14929,
+            "latency_ms": 77498,
+            "retry_kind": null,
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "json_object",
+            "retry_count": 4,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "failure_code": "timeout",
+            "packet_chars": 14929,
+            "failure_stage": "provider_transport",
+            "http_attempts": 1,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "normalizations": [],
+            "wire_reasoning": {
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "reasoning_control": "disable_requested",
+            "request_attempted": true,
+            "competency_version": "1.0.0",
+            "inference_attempts": [
+              {
+                "top_k": null,
+                "top_p": null,
+                "method": "POST",
+                "adapter": "deepseek",
+                "attempt": 1,
+                "outcome": "timeout",
+                "segment": "question_feasibility",
+                "provider": "gapgpt",
+                "thinking": false,
+                "operation": "generate",
+                "transport": "chat_completions",
+                "output_mode": "json_object",
+                "temperature": null,
+                "wire_reasoning": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                },
+                "model_alias_for": null,
+                "requested_model": "deepseek-v4.1-flash",
+                "thinking_budget": null,
+                "timeout_seconds": 65.0,
+                "deadline_seconds": 75.0,
+                "presence_penalty": null,
+                "reasoning_effort": null,
+                "frequency_penalty": null,
+                "reasoning_control": "disable_requested",
+                "request_latency_ms": 5023,
+                "compatibility_retry": false,
+                "time_to_complete_ms": 10068,
+                "configuration_version": 1,
+                "max_completion_tokens": 10500
+              }
+            ],
+            "request_latency_ms": 5023,
+            "schema_error_paths": [],
+            "time_to_complete_ms": 10068,
+            "configuration_version": 1,
+            "max_completion_tokens": 10500,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          },
+          {
+            "top_k": null,
+            "top_p": null,
+            "scoped": false,
+            "adapter": "deepseek",
+            "attempt": 2,
+            "defects": [
+              {
+                "code": "circuit_open",
+                "path": [
+                  "module"
+                ],
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "circuit_open",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "outcome": "circuit_open",
+            "segment": "question_feasibility",
+            "sources": [],
+            "category": "execution",
+            "provider": "gapgpt",
+            "thinking": false,
+            "operation": "generate",
+            "transport": "chat_completions",
+            "full_chars": 14965,
+            "latency_ms": 5,
+            "retry_kind": "transport_retries",
+            "skill_hash": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+            "contract_id": "reading-module-candidate",
+            "output_mode": "json_object",
+            "retry_after": 57.643427,
+            "retry_count": 5,
+            "solve_count": 0,
+            "source_hash": "e6debffedc51c5e5ebd16c5bfacf7e80172345ba1fb22253920912819e97ea6d",
+            "temperature": null,
+            "failure_code": "circuit_open",
+            "packet_chars": 14965,
+            "failure_stage": "provider_transport",
+            "http_attempts": 0,
+            "passage_words": null,
+            "skill_version": "2.6.0",
+            "blueprint_hash": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+            "circuit_reason": "timeout",
+            "normalizations": [],
+            "model_alias_for": null,
+            "paragraph_words": [],
+            "requested_model": "deepseek-v4.1-flash",
+            "source_manifest": {
+              "VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "blueprints/B2.yaml": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+              "versions/2.6.0/VERSION": "6693435eadb673dda297a0652d241e293e361200bc40db949cf2501d18dd01ee",
+              "versions/2.6.0/SKILL.md": "c855ec5ff37e4a0171c7d8cbaa4155e815e0f122f501e68478ad1ce1ce546647",
+              "versions/2.6.0/generate.md": "1f6c29f99a169cc0060c565c1c6b97c3aeb547d705b98d8e9ed0a53d403e64fb",
+              "versions/2.6.0/levels.yaml": "26c375f86c6c54aa3e54c84c8321958cba1041ecc1b5e1b457517a832323a483",
+              "references/competencies.yaml": "3b773a853b459173d7542231a6da0bec57d3bec4e01b14f6089a29b5a46439e1",
+              "versions/2.6.0/difficulty.md": "0f917c79c9555ef23b18081290224c79ebc45d4746d3feb13297a5139e32006e",
+              "versions/2.6.0/families.yaml": "1b7dfc7c98727004d61089bf60ea3f92730ee87d2521069a7e166176b4a75262",
+              "references/english-guidelines.md": "b942c6ce6eb1c8daa9b7a39a511b345797aad25bd8d7571d15db7b2a1c8bc826"
+            },
+            "thinking_budget": null,
+            "timeout_seconds": 65.0,
+            "transport_retry": 0,
+            "contract_version": "2.6.0",
+            "deadline_seconds": 75.0,
+            "presence_penalty": null,
+            "reasoning_effort": null,
+            "supplement_chars": 2,
+            "blueprint_version": "2.6.0",
+            "circuit_operation": "question_feasibility",
+            "draft_contract_id": "reading-generate-draft",
+            "frequency_penalty": null,
+            "request_attempted": false,
+            "competency_version": "1.0.0",
+            "schema_error_paths": [],
+            "circuit_actual_model": null,
+            "consecutive_failures": 2,
+            "configuration_version": 1,
+            "max_completion_tokens": 10500,
+            "draft_contract_version": "2.6.0",
+            "http_attempts_reserved": 1
+          }
+        ],
+        "stages": {
+          "passage_draft": "passed",
+          "provider_transport": "failed",
+          "passage_length_check": "passed"
+        },
+        "budgets": {
+          "http": 10,
+          "operations": 10,
+          "deadline_at": "2026-12-29T11:41:54.869098+00:00",
+          "recovery_attempts": 3,
+          "candidate_attempts": 3,
+          "independent_review_attempts": 3,
+          "question_attempts_per_stage": 2,
+          "length_repairs_per_candidate": 2,
+          "transport_retries_per_operation": 2,
+          "question_refinements_per_candidate": 2
+        },
+        "defects": [
+          {
+            "code": "circuit_open",
+            "path": [
+              "module"
+            ],
+            "stage": "provider_transport",
+            "entity": "module",
+            "category": "execution",
+            "expected": "Conform to the supplied contract and blueprint.",
+            "observed": "circuit_open",
+            "severity": null,
+            "recoverability": "retry_operation",
+            "passage_context": {
+              "paragraphs": [],
+              "sentence_ids": []
+            },
+            "immutable_fields": [
+              "allocation"
+            ],
+            "required_correction": "Conform to the supplied contract and blueprint.",
+            "available_identifiers": []
+          }
+        ],
+        "fixture": false,
+        "outcome": "rejected",
+        "trace_id": "20261229T145654+0330-6170ea7d4af94186a3d83401f3138c9c",
+        "session_id": "608e1da2-c8fb-4894-bf75-e85fc2b17f50",
+        "call_counts": {
+          "passage": 1,
+          "question_feasibility": 2
+        },
+        "retry_count": 1,
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.00446355,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "requests_attempted": 5,
+          "responses_received": 4,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          }
+        },
+        "attempt_log_id": "8d926f54-de54-438c-9961-ce265e8dc6ad",
+        "last_rejection": "circuit_open",
+        "retry_counters": {
+          "candidate_retries": 1,
+          "transport_retries": 1,
+          "candidate_attempts": 2,
+          "opportunity_retries": 0,
+          "question_refinements": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 2,
+          "provider_response_retries": 0,
+          "independent_review_repairs": 0,
+          "wire_compatibility_retries": 0,
+          "passage_opportunity_repairs": 0,
+          "question_generation_repairs": 0
+        },
+        "routing_policy": "reading-routing-6",
+        "scoring_policy": "reading-objective-6",
+        "frozen_passages": [
+          {
+            "slot": "passage-a",
+            "title": "The Long Wait at the Village Hall",
+            "paragraphs": [
+              {
+                "ref": "a",
+                "text": "The village hall has a green door. On Tuesday nights, the community council meets there at seven. Last week, the meeting was about the old playground. The playground sits behind the hall, next to the car park. It has two broken swings and a slide that nobody uses. Maya went to the meeting because her son, Leo, is six. He wants a safe place to play. Maya thought the meeting would last one hour. It lasted three."
+              },
+              {
+                "ref": "b",
+                "text": "About thirty people came. Most were parents. Some were older residents who remembered when the playground was new. The council chair, Mr. Bates, opened the meeting with a short speech. He said the council had received a small grant for repairs, but not enough to replace everything. He held up a printed sheet with three options: repair the swings, build a small climbing frame, or remove the equipment and plant a garden. Maya looked at the sheet. The numbers were clear, but the choices felt strange to her. A garden was not a playground."
+              },
+              {
+                "ref": "c",
+                "text": "The first speaker was a woman named Anika. She said the swings were dangerous and should go. Her evidence was simple: her daughter had fallen there in spring and cut her knee. Anika did not blame anyone, but she wanted the council to act. Several parents nodded. Then an older man, Mr. Doyle, spoke. He said the playground had been a gift from a factory that closed long ago. The factory workers had paid for it themselves. To remove it, he argued, would be to forget them. The room went quiet. Maya noticed that both speakers cared about the same place, but they saw different things in it."
+              },
+              {
+                "ref": "d",
+                "text": "Mr. Bates asked for a vote. He suggested repairing the swings first and deciding the rest later. That seemed reasonable to many people, including Maya. But Anika stood up again. She said a repair would take months, and in that time children would still play there. She asked the council to close the playground now. A man near the window said closing it would punish the children for adult delays. His voice was calm but firm. Maya felt the room split, not into angry sides, but into people holding different pictures of safety and memory."
+              },
+              {
+                "ref": "e",
+                "text": "In the end, the council did not vote. Mr. Bates said they needed more information about costs and inspection rules. He promised to ask a surveyor to visit. The meeting ended at ten. Outside, the night was cold. Maya walked home with Leo's hand in hers. She was tired, but not discouraged. On the way, she passed the playground in the dark. The broken swings hung still. She thought about Anika's daughter and Mr. Doyle's factory. Neither story was false. Each explained why someone wanted a different future for this small patch of ground."
+              },
+              {
+                "ref": "f",
+                "text": "The next morning, Maya met her neighbor, Ruth, at the bus stop. Ruth had not gone to the meeting. She listened while Maya described it. Ruth said she would have voted to repair the swings, because a playground is better than a garden for children. But she also said she understood Mr. Doyle. Her own father had worked at the factory. Maya realized the meeting had not failed. It had made the history of the place visible. Until then, she had seen only broken equipment. Now she saw promises, losses, and a council trying to weigh them with a small budget."
+              },
+              {
+                "ref": "g",
+                "text": "Two days later, a notice appeared on the green door. It said the surveyor would come on Friday and that residents could submit written comments until the end of the month. Maya wrote a short letter. She asked for the swings to be repaired and for a bench to be placed near the slide, so older people could sit and watch. She mentioned Leo, but she also mentioned Mr. Doyle. She said the playground should serve both the children who used it and the memory of those who built it. It was not a perfect solution. It was a way to hold two needs at once."
+              },
+              {
+                "ref": "h",
+                "text": "The surveyor came and left. The council posted a new plan: repair the swings, keep the slide, and add two benches and a small garden along the fence. The garden would not replace the playground. It would sit beside it. At the next meeting, Mr. Bates read the plan aloud. Anika asked about the inspection date. Mr. Doyle asked whether the benches would face the old factory site. Both questions were answered. The vote passed, but not quickly. Maya walked home again, this time in warmer air. Leo asked if the swings would be fixed soon. She said yes, but not tomorrow. He accepted that, the way children accept time when adults explain it honestly."
+              }
+            ]
+          }
+        ],
+        "recovery_events": [
+          {
+            "code": "passage_length",
+            "model": "deepseek-v4.1-flash",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0.000666,
+              "input_tokens": 2154,
+              "total_tokens": 2725,
+              "cost_currency": "USD",
+              "output_tokens": 571,
+              "prompt_tokens": 2154,
+              "estimated_cost": 0.0006657,
+              "reasoning_tokens": 0,
+              "completion_tokens": 571,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 2725,
+              "uncached_input_tokens": 2154,
+              "non_reasoning_output_tokens": 571,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 11497
+          },
+          {
+            "code": "schema_validation",
+            "model": "deepseek-v4.1-flash",
+            "stage": "draft_schema",
+            "entity": null,
+            "tokens": {
+              "cost": 0.001174,
+              "input_tokens": 2178,
+              "total_tokens": 3591,
+              "cost_currency": "USD",
+              "output_tokens": 1413,
+              "prompt_tokens": 2178,
+              "estimated_cost": 0.0011745,
+              "reasoning_tokens": 0,
+              "completion_tokens": 1413,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 3591,
+              "uncached_input_tokens": 2178,
+              "non_reasoning_output_tokens": 1413,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 1,
+            "category": "contract",
+            "recovery": "normalize_or_retry_contract",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 31940
+          },
+          {
+            "code": "passage_repair_no_progress",
+            "model": "deepseek-v4.1-flash",
+            "stage": "passage_length_check",
+            "entity": "passage-a",
+            "tokens": {
+              "cost": 0.001664,
+              "input_tokens": 2963,
+              "total_tokens": 4995,
+              "cost_currency": "USD",
+              "output_tokens": 2032,
+              "prompt_tokens": 2963,
+              "estimated_cost": 0.00166365,
+              "reasoning_tokens": 0,
+              "completion_tokens": 2032,
+              "cache_write_tokens": 0,
+              "cached_input_tokens": 0,
+              "reported_total_tokens": 4995,
+              "uncached_input_tokens": 2963,
+              "non_reasoning_output_tokens": 2032,
+              "estimated_cost_rates_usd_per_million": {
+                "input": 0.15,
+                "output": 0.6,
+                "cache_write": null,
+                "cached_input": null
+              }
+            },
+            "attempt": 2,
+            "category": "structural",
+            "recovery": "repair_component",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 31269
+          },
+          {
+            "code": "timeout",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 1,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": false,
+            "operation": "generate",
+            "latency_ms": 77498
+          },
+          {
+            "code": "circuit_open",
+            "model": null,
+            "stage": "provider_transport",
+            "entity": null,
+            "tokens": null,
+            "attempt": 2,
+            "category": "execution",
+            "recovery": "retry_operation",
+            "severity": null,
+            "terminal": true,
+            "operation": "generate",
+            "latency_ms": 5
+          }
+        ],
+        "passage_verdicts": [
+          {
+            "band": "B2",
+            "genre": "reflective_narrative",
+            "title": null,
+            "topic": "community decisions",
+            "stages": {
+              "passage_draft": "passed",
+              "provider_transport": "failed",
+              "passage_length_check": "passed"
+            },
+            "outcome": "rejected",
+            "reasons": [
+              {
+                "code": "circuit_open",
+                "path": [
+                  "module"
+                ],
+                "scope": "module",
+                "stage": "provider_transport",
+                "entity": "module",
+                "category": "execution",
+                "expected": "Conform to the supplied contract and blueprint.",
+                "observed": "circuit_open",
+                "severity": null,
+                "recoverability": "retry_operation",
+                "passage_context": {
+                  "paragraphs": [],
+                  "sentence_ids": []
+                },
+                "immutable_fields": [
+                  "allocation"
+                ],
+                "required_correction": "Conform to the supplied contract and blueprint.",
+                "available_identifiers": []
+              }
+            ],
+            "warnings": [],
+            "passage_id": null,
+            "word_count": null,
+            "word_range": {
+              "max": 800,
+              "min": 600,
+              "target": 675
+            },
+            "passage_slot": "passage-a",
+            "module_outcome": "rejected",
+            "question_count": 0,
+            "question_slots": [],
+            "paragraph_count": 0
+          }
+        ],
+        "candidate_attempt": 2,
+        "competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R01",
+            "R02",
+            "R03",
+            "R05",
+            "R06"
+          ]
+        ],
+        "rejection_reasons": [
+          "passage_repair_no_progress",
+          "circuit_open"
+        ],
+        "semantic_required": false,
+        "trace_call_counts": {
+          "passage": 2,
+          "length_repair": 2,
+          "question_feasibility": 2
+        },
+        "content_operations": 5,
+        "refinement_attempt": 0,
+        "refinement_history": [],
+        "request_budget_used": 5,
+        "stage_configuration": {
+          "refine": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "ca16e5d3f6ae3882eddd52f28a1e2d1f4e166869b6c14288abb3231dff73d5e6",
+            "provider": "gapgpt"
+          },
+          "review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "f6d38041161bce467ad5f47eb6c07b6eb9a2a5eb09a93d7e2922c80b9f237c36",
+            "provider": "gapgpt"
+          },
+          "passage": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "questions": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "7997197dd274bc0c442c491effaf63e550327114b999d95e8806436da580cf16",
+            "provider": "gapgpt"
+          },
+          "length_repair": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "e45e037733b4322d091dc5be4ef7b56d0b75599c4a7252b6af5db7ed7912203b",
+            "provider": "gapgpt"
+          },
+          "opportunity_review": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "6b6b377a766a4f40c0319c295da77997de603a96cccf4bff1e57be2f47f2453c",
+            "provider": "gapgpt"
+          },
+          "question_feasibility": {
+            "model": "deepseek-v4.1-flash",
+            "digest": "b5319cfd43d8754bcceb7cbf2c3c57167b04040ef9c0353cdd61a8ce2cd4d734",
+            "provider": "gapgpt"
+          }
+        },
+        "trace_time_to_complete_ms": 230044
+      },
+      "candidate": null,
+      "blind_review": null,
+      "public_module": null,
+      "frozen_keys": null
+    }
+  ],
+  "completed": {
+    "timestamp_utc": "2026-12-29T11:30:45.254036Z",
+    "timestamp_local": "2026-12-29T15:00:45.254036+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 15:00:45 +0330",
+    "filename": "20261229-150045+0330"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "sequence": 21,
+  "timestamp_utc": "2026-12-29T11:27:38.675740Z",
+  "timestamp_local": "2026-12-29T14:57:38.675740+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:38 +0330",
+  "filename": "20261229-145738+0330",
+  "stage": "draft_schema",
+  "event": "validation-rejected",
+  "status": "rejected",
+  "code": "schema_validation",
+  "section": "Rejection reasons",
+  "data": {
+    "defects": [
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          0
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          1
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          2
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          3
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          4
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          5
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          6
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      },
+      {
+        "stage": "draft_schema",
+        "code": "schema_validation",
+        "entity": "module",
+        "path": [
+          "replacements",
+          7
+        ],
+        "observed": "extra_forbidden",
+        "category": "contract",
+        "severity": null,
+        "expected": "Conform to the supplied contract and blueprint.",
+        "required_correction": "Conform to the supplied contract and blueprint.",
+        "immutable_fields": [
+          "allocation"
+        ],
+        "available_identifiers": [],
+        "passage_context": {
+          "paragraphs": [],
+          "sentence_ids": []
+        },
+        "recoverability": "retry_response"
+      }
+    ],
+    "retrying_stage": true,
+    "recovery": "normalize_or_retry_contract"
+  },
+  "artifact": "events/000021-20261229-145738+0330-draft_schema-validation-rejected.json"
+}

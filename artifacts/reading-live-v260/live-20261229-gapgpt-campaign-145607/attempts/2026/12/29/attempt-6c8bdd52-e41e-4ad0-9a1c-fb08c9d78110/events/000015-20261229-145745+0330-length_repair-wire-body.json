@@ -1,0 +1,20 @@
+{
+  "sequence": 15,
+  "timestamp_utc": "2026-12-29T11:27:45.481239Z",
+  "timestamp_local": "2026-12-29T14:57:45.481239+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:45 +0330",
+  "filename": "20261229-145745+0330",
+  "stage": "length_repair",
+  "event": "wire-body",
+  "status": null,
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "status": 200,
+    "complete": true,
+    "body": "{\"id\":\"chatcmpl-20261229192742-14d66c8a-1369-4abb-b5f2-9e3b12628890\",\"object\":\"chat.completion\",\"created\":1798543665,\"model\":\"deepseek-v4.1-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"replacements\\\":[{\\\"ref\\\":\\\"a\\\",\\\"text\\\":\\\"Every year the town holds a memorial walk. People gather at the old bridge and walk slowly to the hill. Last spring, an elderly woman named Marta placed a smooth white stone on the low wall beside the path. She had carried it all the way from her village near the northern border. She said nothing at first, but a small group of neighbors watched her hands closely as she set the stone down and stepped back. Later, one of them saw the date painted faintly in red on the underside. No one asked her what it meant, yet everyone understood that the gesture was deliberate and private, and that the wall already held many similar stones from earlier years, each marking a loss that the town had agreed to keep close without fully explaining. After a few minutes of silence, Marta turned away from the wall and rejoined the walkers, and the line of people continued up the winding road toward the hill as if nothing unusual had occurred.\\\"}]}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2222,\"completion_tokens\":202,\"total_tokens\":2424,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0,\"audio_tokens\":0,\"text_tokens\":0},\"cost\":0.000454},\"service_tier\":\"default\"}"
+  },
+  "artifact": "events/000015-20261229-145745+0330-length_repair-wire-body.json"
+}

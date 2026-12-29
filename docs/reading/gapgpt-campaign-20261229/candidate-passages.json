@@ -1,0 +1,38 @@
+{
+  "campaign": "live-20261229-gapgpt-campaign-145607",
+  "campaign_id": "95496c2e-a04b-435c-9636-36dd74461617",
+  "candidates": [
+    {
+      "level": "B2",
+      "attempt_id": "78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+      "title": "The Bench on Maple Street",
+      "word_history": [
+        376,
+        1704
+      ],
+      "final_rejection_reason": "passage_repair_no_progress",
+      "notes": "Initial 376 words rejected (passage_length); length repair returned 1,704 words with schema_validation / passage_repair_no_progress."
+    },
+    {
+      "level": "B2",
+      "attempt_id": "8d926f54-de54-438c-9961-ce265e8dc6ad",
+      "title": "The Long Wait at the Village Hall",
+      "word_history": [
+        790
+      ],
+      "final_rejection_reason": "circuit_open",
+      "notes": "790 words passed passage length; question_feasibility timed out, retry rejected with circuit_open."
+    },
+    {
+      "level": "C1",
+      "attempt_id": "6c8bdd52-e41e-4ad0-9a1c-fb08c9d78110",
+      "title": "The Weight of What We Carry",
+      "word_history": [
+        581,
+        703
+      ],
+      "final_rejection_reason": "timeout",
+      "notes": "581 words rejected (passage_length); repaired to 703 words which passed; question_feasibility truncated_json then timeout on retry."
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "campaign_id": "95496c2e-a04b-435c-9636-36dd74461617",
+  "status": "failed",
+  "started": {
+    "timestamp_utc": "2026-12-29T11:26:53.254430Z",
+    "timestamp_local": "2026-12-29T14:56:53.254430+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 14:56:53 +0330",
+    "filename": "20261229-145653+0330"
+  },
+  "completed": {
+    "timestamp_utc": "2026-12-29T11:30:45.466333Z",
+    "timestamp_local": "2026-12-29T15:00:45.466333+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-29 15:00:45 +0330",
+    "filename": "20261229-150045+0330"
+  },
+  "approved_sessions": 0,
+  "bank_approval_completed": false,
+  "sessions": {
+    "B2": {
+      "session_id": "608e1da2-c8fb-4894-bf75-e85fc2b17f50",
+      "level": "B2",
+      "started": {
+        "timestamp_utc": "2026-12-29T11:26:53.874002Z",
+        "timestamp_local": "2026-12-29T14:56:53.874002+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 14:56:53 +0330",
+        "filename": "20261229-145653+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-29T11:30:45.254036Z",
+        "timestamp_local": "2026-12-29T15:00:45.254036+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 15:00:45 +0330",
+        "filename": "20261229-150045+0330"
+      },
+      "trace": "b2-608e1da2-c8fb-4894-bf75-e85fc2b17f50/trace.json",
+      "outcome": "provider_failure",
+      "partial": false,
+      "response_decoded": false,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "resource_accounting": {
+        "content_operations": 5,
+        "request_budget_used": 5,
+        "call_counts": {
+          "passage": 2,
+          "length_repair": 2,
+          "question_feasibility": 2
+        },
+        "trace_usage": {
+          "operations": 6,
+          "input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.00446355,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "requests_attempted": 5,
+          "responses_received": 4,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "validation_failures": 3,
+          "reported_total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "passage_length_check": "passed"
+      },
+      "defects": [
+        {
+          "code": "circuit_open",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "circuit_open",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "provider_transport",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 2,
+        "retry_counters": {
+          "candidate_attempts": 2,
+          "candidate_retries": 1,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 2,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 0,
+          "transport_retries": 1,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 6,
+        "logical_operations_completed": 6,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 6,
+          "requests_attempted": 5,
+          "responses_received": 4,
+          "validation_failures": 3,
+          "input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          },
+          "total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "reported_total_tokens": {
+            "sum": 14646,
+            "observations": 4
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "uncached_input_tokens": {
+            "sum": 9609,
+            "observations": 4
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 4
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5037,
+            "observations": 4
+          },
+          "estimated_cost": {
+            "sum": 0.00446355,
+            "observations": 4
+          }
+        },
+        "http_attempts_by_stage": {
+          "length_repair": 2,
+          "passage": 2,
+          "question_feasibility": 1
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 4
+          },
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": null,
+            "upstream_provider": null,
+            "http_attempts": 1
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 4,
+          "timeout": 1
+        },
+        "observed_content_responses": 4,
+        "decoded_json_responses": 4,
+        "structurally_valid_responses": 1,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "passage_repair_no_progress",
+        "circuit_open"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "f60f8de3-60bd-4987-abd6-761767de6453",
+          "status": "rejected",
+          "attempt_id": "78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 376,
+          "final_words": 1704,
+          "stages": {
+            "passage_draft": "passed",
+            "length_repair_draft": "passed",
+            "passage_length_check": "failed"
+          },
+          "defects": [
+            {
+              "code": "passage_repair_no_progress",
+              "path": [
+                "passages",
+                0,
+                "paragraphs"
+              ],
+              "stage": "passage_length_check",
+              "entity": "passage-a",
+              "category": "structural",
+              "expected": "600\u2013800 prose words; aim for 675",
+              "observed": {
+                "improved": false,
+                "passage_words": 1704,
+                "paragraph_words": [
+                  180,
+                  195,
+                  233,
+                  212,
+                  232,
+                  224,
+                  212,
+                  216
+                ],
+                "distance_to_range": 904
+              },
+              "severity": null,
+              "recoverability": "repair_component",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "600\u2013800 prose words; aim for 675",
+              "available_identifiers": []
+            }
+          ]
+        },
+        {
+          "candidate_id": "bf565c0c-bcd6-458a-bfea-198d91f58874",
+          "status": "rejected",
+          "attempt_id": "8d926f54-de54-438c-9961-ce265e8dc6ad",
+          "candidate_attempt": 2,
+          "refinement_attempt": 0,
+          "initial_words": 790,
+          "final_words": 790,
+          "stages": {
+            "passage_draft": "passed",
+            "provider_transport": "failed",
+            "passage_length_check": "passed"
+          },
+          "defects": [
+            {
+              "code": "circuit_open",
+              "path": [
+                "module"
+              ],
+              "stage": "provider_transport",
+              "entity": "module",
+              "category": "execution",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "circuit_open",
+              "severity": null,
+              "recoverability": "retry_operation",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Conform to the supplied contract and blueprint.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "session_id": "dd59c33e-f09d-47b4-8d9a-12f465ee3d89",
+      "level": "C1",
+      "started": {
+        "timestamp_utc": "2026-12-29T11:26:53.874287Z",
+        "timestamp_local": "2026-12-29T14:56:53.874287+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 14:56:53 +0330",
+        "filename": "20261229-145653+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-29T11:30:30.732852Z",
+        "timestamp_local": "2026-12-29T15:00:30.732852+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-29 15:00:30 +0330",
+        "filename": "20261229-150030+0330"
+      },
+      "trace": "c1-dd59c33e-f09d-47b4-8d9a-12f465ee3d89/trace.json",
+      "outcome": "provider_failure",
+      "partial": false,
+      "response_decoded": false,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": true,
+      "resource_accounting": {
+        "content_operations": 4,
+        "request_budget_used": 4,
+        "call_counts": {
+          "passage": 1,
+          "length_repair": 1,
+          "question_feasibility": 2
+        },
+        "trace_usage": {
+          "operations": 4,
+          "input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00810315,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 4,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "provider_transport": "failed",
+        "length_repair_draft": "passed",
+        "passage_length_check": "passed"
+      },
+      "defects": [
+        {
+          "code": "timeout",
+          "path": [
+            "module"
+          ],
+          "stage": "provider_transport",
+          "entity": "module",
+          "category": "execution",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "timeout",
+          "severity": null,
+          "recoverability": "retry_operation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "provider_transport",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 1,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 4,
+        "logical_operations_completed": 4,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 4,
+          "requests_attempted": 4,
+          "responses_received": 3,
+          "validation_failures": 1,
+          "input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "reported_total_tokens": {
+            "sum": 19662,
+            "observations": 3
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 8209,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 11453,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00810315,
+            "observations": 3
+          }
+        },
+        "http_attempts_by_stage": {
+          "length_repair": 1,
+          "passage": 1,
+          "question_feasibility": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 3
+          },
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": null,
+            "upstream_provider": null,
+            "http_attempts": 1
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 2,
+          "timeout": 1,
+          "truncated_json": 1
+        },
+        "observed_content_responses": 3,
+        "decoded_json_responses": 2,
+        "structurally_valid_responses": 1,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "timeout"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "d1bc0db9-5c79-4d27-82b0-907d1fc45ac3",
+          "status": "rejected",
+          "attempt_id": "6c8bdd52-e41e-4ad0-9a1c-fb08c9d78110",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 581,
+          "final_words": 703,
+          "stages": {
+            "passage_draft": "passed",
+            "provider_transport": "failed",
+            "length_repair_draft": "passed",
+            "passage_length_check": "passed"
+          },
+          "defects": [
+            {
+              "code": "timeout",
+              "path": [
+                "module"
+              ],
+              "stage": "provider_transport",
+              "entity": "module",
+              "category": "execution",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "timeout",
+              "severity": null,
+              "recoverability": "retry_operation",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Conform to the supplied contract and blueprint.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

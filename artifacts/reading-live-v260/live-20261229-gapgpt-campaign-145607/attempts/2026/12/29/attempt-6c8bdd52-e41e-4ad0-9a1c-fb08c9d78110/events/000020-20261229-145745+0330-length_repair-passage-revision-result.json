@@ -1,0 +1,38 @@
+{
+  "sequence": 20,
+  "timestamp_utc": "2026-12-29T11:27:45.652916Z",
+  "timestamp_local": "2026-12-29T14:57:45.652916+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:45 +0330",
+  "filename": "20261229-145745+0330",
+  "stage": "length_repair",
+  "event": "passage-revision-result",
+  "status": null,
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "original_words": 581,
+    "target_words": 610,
+    "target_change": 29,
+    "minimum_change": 19,
+    "unchanged_words": 533,
+    "paragraphs": [
+      {
+        "ref": "a",
+        "objective": "Introduce the subject through a specific situation",
+        "original_words": 48,
+        "change": 29,
+        "target_words": 77
+      }
+    ],
+    "returned_refs": [
+      "a"
+    ],
+    "repaired_words": 703,
+    "outcome": "accepted",
+    "http_attempts": 1,
+    "logical_operations": 1
+  },
+  "artifact": "events/000020-20261229-145745+0330-length_repair-passage-revision-result.json"
+}

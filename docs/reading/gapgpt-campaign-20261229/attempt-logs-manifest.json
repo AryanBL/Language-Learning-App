@@ -1,0 +1,290 @@
+{
+  "campaign": "live-20261229-gapgpt-campaign-145607",
+  "campaign_id": "95496c2e-a04b-435c-9636-36dd74461617",
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "artifact": "attempts/2026/12/29/attempt-6c8bdd52-e41e-4ad0-9a1c-fb08c9d78110",
+      "attempt_id": "6c8bdd52-e41e-4ad0-9a1c-fb08c9d78110",
+      "cefr_level": "C1",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created": {
+        "timestamp_local": "2026-12-29T14:56:55.080751+03:30",
+        "timestamp_utc": "2026-12-29T11:26:55.080751Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-29T15:00:30.480706+03:30",
+        "timestamp_utc": "2026-12-29T11:30:30.480706Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "final_status": "rejected",
+      "final_rejection_reason": "timeout",
+      "last_completed_stage": "passage",
+      "operation_count": 4,
+      "recovery_count": 0,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "question_feasibility": "timeout",
+        "provider_transport": "rejected",
+        "approval": "rejected"
+      },
+      "rejections": [
+        {
+          "artifact": "events/000013-20261229-145720+0330-passage_length_check-validation-rejected.json",
+          "stage": "passage_length_check",
+          "code": "passage_length"
+        },
+        {
+          "artifact": "events/000028-20261229-145907+0330-provider_transport-validation-rejected.json",
+          "stage": "provider_transport",
+          "code": "truncated_json"
+        },
+        {
+          "artifact": "events/000032-20261229-150030+0330-provider_transport-validation-rejected.json",
+          "stage": "provider_transport",
+          "code": "timeout"
+        }
+      ],
+      "usage": {
+        "operations": 4,
+        "requests_attempted": 4,
+        "responses_received": 3,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 19662,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 8209,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 11453,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00810315,
+          "observations": 3
+        }
+      }
+    },
+    {
+      "artifact": "attempts/2026/12/29/attempt-78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+      "attempt_id": "78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+      "cefr_level": "B2",
+      "parent_attempt_id": null,
+      "retry_number": 0,
+      "created": {
+        "timestamp_local": "2026-12-29T14:56:54.560239+03:30",
+        "timestamp_utc": "2026-12-29T11:26:54.560239Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-29T14:58:10.257796+03:30",
+        "timestamp_utc": "2026-12-29T11:28:10.257796Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "final_status": "rejected",
+      "final_rejection_reason": "passage_repair_no_progress",
+      "last_completed_stage": "length_repair",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "failed",
+        "passage_length_check": "rejected",
+        "length_repair": "returned",
+        "draft_schema": "rejected",
+        "approval": "rejected"
+      },
+      "rejections": [
+        {
+          "artifact": "events/000013-20261229-145706+0330-passage_length_check-validation-rejected.json",
+          "stage": "passage_length_check",
+          "code": "passage_length"
+        },
+        {
+          "artifact": "events/000021-20261229-145738+0330-draft_schema-validation-rejected.json",
+          "stage": "draft_schema",
+          "code": "schema_validation"
+        },
+        {
+          "artifact": "events/000031-20261229-145810+0330-passage_length_check-validation-rejected.json",
+          "stage": "passage_length_check",
+          "code": "passage_repair_no_progress"
+        }
+      ],
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 3,
+        "responses_received": 3,
+        "validation_failures": 1,
+        "input_tokens": {
+          "sum": 7295,
+          "observations": 3
+        },
+        "output_tokens": {
+          "sum": 4016,
+          "observations": 3
+        },
+        "total_tokens": {
+          "sum": 11311,
+          "observations": 3
+        },
+        "reported_total_tokens": {
+          "sum": 11311,
+          "observations": 3
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "uncached_input_tokens": {
+          "sum": 7295,
+          "observations": 3
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 3
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 4016,
+          "observations": 3
+        },
+        "estimated_cost": {
+          "sum": 0.00350385,
+          "observations": 3
+        }
+      }
+    },
+    {
+      "artifact": "attempts/2026/12/29/attempt-8d926f54-de54-438c-9961-ce265e8dc6ad",
+      "attempt_id": "8d926f54-de54-438c-9961-ce265e8dc6ad",
+      "cefr_level": "B2",
+      "parent_attempt_id": "78f3a80c-befa-4abb-a9d2-b825a57d2baf",
+      "retry_number": 1,
+      "created": {
+        "timestamp_local": "2026-12-29T14:58:10.282525+03:30",
+        "timestamp_utc": "2026-12-29T11:28:10.282525Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "completed": {
+        "timestamp_local": "2026-12-29T15:00:44.954958+03:30",
+        "timestamp_utc": "2026-12-29T11:30:44.954958Z",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran"
+      },
+      "final_status": "rejected",
+      "final_rejection_reason": "circuit_open",
+      "last_completed_stage": "passage",
+      "operation_count": 3,
+      "recovery_count": 0,
+      "stage_statuses": {
+        "attempt": "rejected",
+        "configuration": "passed",
+        "passage": "passed",
+        "question_feasibility": "circuit_open",
+        "provider_transport": "rejected",
+        "approval": "rejected"
+      },
+      "rejections": [
+        {
+          "artifact": "events/000015-20261229-150042+0330-provider_transport-validation-rejected.json",
+          "stage": "provider_transport",
+          "code": "timeout"
+        },
+        {
+          "artifact": "events/000018-20261229-150044+0330-provider_transport-validation-rejected.json",
+          "stage": "provider_transport",
+          "code": "circuit_open"
+        }
+      ],
+      "usage": {
+        "operations": 3,
+        "requests_attempted": 2,
+        "responses_received": 1,
+        "validation_failures": 0,
+        "input_tokens": {
+          "sum": 2314,
+          "observations": 1
+        },
+        "output_tokens": {
+          "sum": 1021,
+          "observations": 1
+        },
+        "total_tokens": {
+          "sum": 3335,
+          "observations": 1
+        },
+        "reported_total_tokens": {
+          "sum": 3335,
+          "observations": 1
+        },
+        "cached_input_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "uncached_input_tokens": {
+          "sum": 2314,
+          "observations": 1
+        },
+        "cache_write_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "reasoning_tokens": {
+          "sum": 0,
+          "observations": 1
+        },
+        "non_reasoning_output_tokens": {
+          "sum": 1021,
+          "observations": 1
+        },
+        "estimated_cost": {
+          "sum": 0.0009597000000000001,
+          "observations": 1
+        }
+      }
+    }
+  ]
+}

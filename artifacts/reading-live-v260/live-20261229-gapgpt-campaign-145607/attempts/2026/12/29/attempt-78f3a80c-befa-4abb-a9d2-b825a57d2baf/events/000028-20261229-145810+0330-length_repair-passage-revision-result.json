@@ -1,0 +1,97 @@
+{
+  "sequence": 28,
+  "timestamp_utc": "2026-12-29T11:28:10.003849Z",
+  "timestamp_local": "2026-12-29T14:58:10.003849+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:58:10 +0330",
+  "filename": "20261229-145810+0330",
+  "stage": "length_repair",
+  "event": "passage-revision-result",
+  "status": null,
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "original_words": 376,
+    "target_words": 675,
+    "target_change": 299,
+    "minimum_change": 224,
+    "unchanged_words": 0,
+    "paragraphs": [
+      {
+        "ref": "a",
+        "objective": "Establish the setting, viewpoint and stakes",
+        "original_words": 34,
+        "change": 51,
+        "target_words": 85
+      },
+      {
+        "ref": "b",
+        "objective": "Show the initial situation through a concrete detail",
+        "original_words": 33,
+        "change": 52,
+        "target_words": 85
+      },
+      {
+        "ref": "c",
+        "objective": "Develop an event and its cause",
+        "original_words": 54,
+        "change": 31,
+        "target_words": 85
+      },
+      {
+        "ref": "d",
+        "objective": "Show a character's choice through action",
+        "original_words": 37,
+        "change": 47,
+        "target_words": 84
+      },
+      {
+        "ref": "e",
+        "objective": "Develop the consequences of that choice",
+        "original_words": 61,
+        "change": 23,
+        "target_words": 84
+      },
+      {
+        "ref": "f",
+        "objective": "Complicate the situation with a new constraint",
+        "original_words": 47,
+        "change": 37,
+        "target_words": 84
+      },
+      {
+        "ref": "g",
+        "objective": "Connect the turning point to earlier clues",
+        "original_words": 48,
+        "change": 36,
+        "target_words": 84
+      },
+      {
+        "ref": "h",
+        "objective": "Resolve the sequence and show what changed",
+        "original_words": 62,
+        "change": 22,
+        "target_words": 84
+      }
+    ],
+    "last_attempt": {
+      "failure": "schema_validation"
+    },
+    "returned_refs": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "repaired_words": 1704,
+    "outcome": "passage_length",
+    "http_attempts": 1,
+    "logical_operations": 1
+  },
+  "artifact": "events/000028-20261229-145810+0330-length_repair-passage-revision-result.json"
+}

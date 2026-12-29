@@ -1,0 +1,256 @@
+{
+  "sequence": 14,
+  "timestamp_utc": "2026-12-29T11:27:20.335438Z",
+  "timestamp_local": "2026-12-29T14:57:20.335438+03:30",
+  "utc_offset": "+0330",
+  "timezone": "Asia/Tehran",
+  "display": "2026-12-29 14:57:20 +0330",
+  "filename": "20261229-145720+0330",
+  "stage": "length_repair",
+  "event": "operation-started",
+  "status": "running",
+  "code": null,
+  "section": "Passage revisions",
+  "data": {
+    "module_id": "d1bc0db9-5c79-4d27-82b0-907d1fc45ac3",
+    "operation": "generate",
+    "request": {
+      "_candidate_id": "d1bc0db9-5c79-4d27-82b0-907d1fc45ac3",
+      "slots": [
+        {
+          "slot": "passage-a",
+          "band": "C1",
+          "genre": "literary_sketch",
+          "topic": "collective memory",
+          "purpose": "leisure",
+          "words": {
+            "min": 600,
+            "max": 800,
+            "target": 675
+          },
+          "questions": [],
+          "word_budget": [
+            67,
+            88
+          ],
+          "groups": [],
+          "paragraphs": {
+            "min": 7,
+            "max": 9
+          },
+          "complexity": "Open with short everyday sentences and two prominent concrete facts. Develop increasingly nuanced claims, qualifications and perspectives so the text also supports the C1 and C2 reading demands."
+        }
+      ],
+      "skill_version": "2.6.0",
+      "previous_content": [],
+      "assessment_contract": {
+        "scoring_units": 10,
+        "difficulty_quota": {
+          "A1": 2,
+          "A2": 1,
+          "B1": 1,
+          "B2": 2,
+          "C1": 2,
+          "C2": 2
+        },
+        "selected_units": {
+          "min": 5,
+          "max": 9
+        },
+        "required_competency_groups": [
+          [
+            "R04"
+          ],
+          [
+            "R05"
+          ],
+          [
+            "R07"
+          ],
+          [
+            "R08"
+          ],
+          [
+            "R09"
+          ]
+        ],
+        "competencies": {
+          "R02": {
+            "operation": "Locate or paraphrase information expressly stated in the passage.",
+            "families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R06": {
+            "operation": "Resolve a referring expression or interpret a cohesive link.",
+            "families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R01": {
+            "operation": "Identify the main message or summarize the text as a whole.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R08": {
+            "operation": "Explain the relationship between a claim, reason, and evidence using the text.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R05": {
+            "operation": "Identify the function, order, or relationship of parts of the discourse.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          "R07": {
+            "operation": "Identify the author's position or communicative intent from textual evidence.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R04": {
+            "operation": "Derive a warranted implication from textual clues.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS",
+              "MATCHING_FEATURES"
+            ]
+          },
+          "R09": {
+            "operation": "Integrate information from separated parts of the same passage into a single supported interpretation.",
+            "families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          "R03": {
+            "operation": "Use surrounding language to determine the intended sense of a word or phrase.",
+            "families": [
+              "MULTIPLE_CHOICE",
+              "VOCABULARY_IN_CONTEXT"
+            ]
+          }
+        },
+        "family_caps": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4,
+          "REFERENCE_IDENTIFICATION": 4,
+          "MULTIPLE_CHOICE": 3,
+          "TRUE_FALSE_NOT_GIVEN": 4,
+          "YES_NO_NOT_GIVEN": 4,
+          "MATCHING_SENTENCE_ENDINGS": 4,
+          "MATCHING_FEATURES": 4,
+          "VOCABULARY_IN_CONTEXT": 4
+        },
+        "minimum_families": 3,
+        "extractive_units": {
+          "min": 1,
+          "max": 3
+        },
+        "extractive_word_limits": {
+          "SHORT_ANSWER": 4,
+          "SENTENCE_COMPLETION": 4
+        }
+      },
+      "segment": "length_repair",
+      "_http_reserve": 4,
+      "previous_passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Weight of What We Carry",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Every year the town holds a memorial walk. People gather at the old bridge and walk to the hill. Last spring, an elderly woman named Marta placed a white stone on the wall. She had carried it from her village. She said nothing, but others watched her hands."
+            },
+            {
+              "ref": "b",
+              "text": "Marta is not unusual. Across many places, ordinary people keep objects from events they did not experience directly. A stone, a spoon, a photograph without a name. These are not official records. They are small, personal signs that something important happened, even far away. Historians sometimes call this collective memory: the shared sense that a past belongs to a group, whether or not each member was there."
+            },
+            {
+              "ref": "c",
+              "text": "The process works through repetition and place. A ritual returns each year at the same spot. A story gets told until it no longer needs a full telling. Children learn it before they learn why it matters. In this way memory moves from one person to another, not as data but as a habit of attention. It is sustained less by accuracy than by the willingness to gather."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a school that keeps a cracked bell in its hallway. The bell came from an earlier building destroyed by fire. No one alive heard it ring. Yet each morning a student touches it once before class. The gesture is not a fact about the fire. It is a small promise that the fire will not be forgotten. The bell stands in for experience, and the touching makes the meaning real again."
+            },
+            {
+              "ref": "e",
+              "text": "Some argue that such gestures are fragile and easily manipulated. They point out that what a group remembers is often what it chooses to display. Others respond that choice is not the same as invention. A family may keep a photograph for reasons that fade, but the photograph still records a real face. The question is not whether memory is selective, but whether selection has a purpose beyond comfort. If the purpose is only to feel good, the memory may become decoration. If the purpose is to warn, it may keep working."
+            },
+            {
+              "ref": "f",
+              "text": "There is a limit, however, to what anyone can transmit. A grandparent may describe a river crossing in careful detail, yet the grandchild will feel a different weather. The words travel; the fear does not. This does not make the memory false. It makes it partial. Much of collective memory is partial by necessity. The gap is not a failure. It is the space where the next person must decide what to do with the inherited sign."
+            },
+            {
+              "ref": "g",
+              "text": "Marta's stone, then, is not a statement about the past. It is an invitation to look at the wall. The wall holds many stones from many hands. Some were placed in grief, some in curiosity, some because a friend asked. The bridge and the hill remain the same, but the meaning shifts each year as different people walk the same route. That shift is not a loss of memory. It is memory continuing to live."
+            },
+            {
+              "ref": "h",
+              "text": "Perhaps this is why collective memory resists easy summary. It is not a record kept in one place. It is a practice kept in many places at once, by people who agree to carry what they cannot fully know. The practice succeeds not when everyone remembers the same facts, but when enough people keep the sign visible. The stone on the wall is small. Its weight is not in the stone. It is in the hand that agrees to place it there."
+            }
+          ]
+        }
+      ],
+      "passage_repair": {
+        "original_words": 581,
+        "target_words": 610,
+        "target_change": 29,
+        "minimum_change": 19,
+        "unchanged_words": 533,
+        "paragraphs": [
+          {
+            "ref": "a",
+            "objective": "Introduce the subject through a specific situation",
+            "original_words": 48,
+            "change": 29,
+            "target_words": 77
+          }
+        ]
+      },
+      "defects": [
+        {
+          "stage": "passage_length_check",
+          "code": "passage_length",
+          "entity": "passage-a",
+          "path": [
+            "passages",
+            0,
+            "paragraphs"
+          ],
+          "observed": "581",
+          "category": "structural",
+          "severity": null,
+          "expected": "600–800 prose words; aim for 675",
+          "required_correction": "600–800 prose words; aim for 675",
+          "immutable_fields": [
+            "allocation"
+          ],
+          "available_identifiers": [],
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "recoverability": "repair_component"
+        }
+      ]
+    }
+  },
+  "artifact": "events/000014-20261229-145720+0330-length_repair-operation-started.json"
+}
