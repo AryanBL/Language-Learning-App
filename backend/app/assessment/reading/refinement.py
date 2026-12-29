@@ -141,6 +141,16 @@ def repair_feedback(defects, previous, slots, scope, assembly, index, *, namespa
             editable_fields=fields,
             repair_scope=sorted(scope),
         )
+        if path[:1] == ["options"] and len(path) == 2:
+            record["option_id"] = path[1]
+            record["rejected_content"] = next(
+                (row["text"] for row in question.get("options", ()) if row["ref"] == path[1]),
+                None,
+            )
+        elif path == ["prompt"]:
+            record["rejected_content"] = question["prompt"]
+        if "rejected_content" not in record:
+            record["rejected_content"] = question
         record["immutable_fields"] += [
             "passage_version", "competency", "difficulty", "unaffected_keys", "unaffected_evidence",
         ]

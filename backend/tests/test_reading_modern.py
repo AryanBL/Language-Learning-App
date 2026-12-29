@@ -4,8 +4,8 @@ from copy import deepcopy
 import pytest
 from psycopg.types.json import Jsonb
 
-from app.assessment.reading import bank, configuration, diagnostic
-from app.assessment.reading.fixtures import ReadingFixture
+from app.assessment.reading import bank, configuration, diagnostic, preflight
+from app.assessment.reading.fixtures import ReadingFixture, fixture_allocations
 from app.assessment.reading.text import ReadingError
 from app.config import get_settings
 
@@ -75,14 +75,16 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
                 {"passages"} if segment == "passage" else {"replacements"}
             )
             assert "natural reading-assessment passage" in body["messages"][0]["content"]
-            # The compact transport packet omits authoring slots. Supply the exact slots
-            # from the allocation captured by the diagnostic before its first exchange.
+            # The compact transport packet keeps passage metadata in the trace.
             snapshot = configuration.AssessmentConfig.model_validate(trace["snapshot"])
             ctx = bank.load_blueprint_contexts("en", "B2", snapshot.blueprint_version,
                                                skill_version=snapshot.skill_version)["generate"]
-            plans = [bank.Allocation.model_validate(row) for row in trace["allocations"][0]]
-            packet["slots"] = bank.slot_table(ctx, plans)
+            metadata = bank.PassagePlan.model_validate(trace["passage_plans"][0])
+            packet["slots"] = bank.slot_table(ctx, [metadata])
         if segment == "questions":
+            packet["frozen_passages"] = [
+                {k: v for k, v in fixture.source["passages"][0].items() if k != "groups"}
+            ]
             frozen_paragraphs = packet["frozen_passages"][0]["paragraphs"]
             count = packet["slots"][0]["paragraphs"]
             assert count["min"] <= len(frozen_paragraphs) <= count["max"]
@@ -95,7 +97,11 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             value = {"questions": {original["slot"]: original}}
         else:
             value = fixture.complete(operation, packet | {"_candidate_id": "wire-replay-offline"})
+        if segment == preflight.REVIEW:
+            private = {"question_blueprints", "private_answers", "approved_references"}
+            assert not private & packet.keys()
         if segment == "passage":
+            value = deepcopy(value)
             for paragraph in value["passages"][0]["paragraphs"]:
                 paragraph["text"] = "Too short."
         if segment == "questions" and mode not in {"pending", "recover"}:
@@ -138,7 +144,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         "format": diagnostic.TRACE_FORMAT, "finished": False, "entry_point": "generate",
         "blueprint": "B2", "snapshot": configuration.current_config("en").model_dump(mode="json"),
         "budgets": {key: getattr(settings, key) for key in diagnostic.BUDGET_FIELDS},
-        "allocations": [], "exchanges": [], "candidate_ids": [],
+        "passage_plans": [], "exchanges": [], "candidate_ids": [],
     }
     with diagnostic.disposable_bank(database) as db:
         recorded = diagnostic.run(db, trace, replay=False)
@@ -149,7 +155,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
     else:
         assert recorded["bank_approval_completed"], recorded
         assert seen == [
-            "passage", "length_repair", "question_feasibility", "reference_review",
+            "passage", "length_repair", "question_feasibility", "opportunity_review",
             "questions", "refine", "review",
         ]
     if mode == "recover":
@@ -169,7 +175,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         fail_once_in_recovery = True
         trace = trace | {
             "entry_point": "resume_review", "exchanges": [], "candidate_ids": [],
-            "allocations": [], "finished": False,
+            "passage_plans": [], "finished": False,
         }
         with diagnostic.disposable_bank(database) as db:
             recorded = diagnostic.run(db, trace, replay=False)
@@ -220,7 +226,7 @@ def test_historical_shapes_cannot_pass_modern_segment_validation():
         (Path(__file__).parent / "fixtures" / "reading_curl_slot_failures.json").read_text()
     )
     ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
-    slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
+    slots = bank.slot_table(ctx, fixture_allocations(ctx.blueprint))
     raw = deepcopy(fixture["responses"]["intellect_4"]["draft"])
     # The historical reply used invalid paragraph refs. Modern validation rejects the
     # association even if the body is shortened to a single passage.

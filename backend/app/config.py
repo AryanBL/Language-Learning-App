@@ -148,6 +148,8 @@ class Settings(BaseSettings):
     reading_questions_model: str = ""
     reading_passage_max_completion_tokens: PositiveInt = 2500
     reading_questions_max_completion_tokens: PositiveInt = 5000
+    reading_opportunity_discovery_max_completion_tokens: PositiveInt = 10500
+    reading_opportunity_review_max_completion_tokens: PositiveInt = 10500
     reading_waiting_only: bool = True
     reading_stock_per_band: int = Field(default=3, ge=0, le=50)
     reading_custom_spacing_seconds: float | None = Field(default=None, ge=0, le=120)

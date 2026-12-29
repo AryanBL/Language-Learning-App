@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.assessment.reading import bank, preflight, reviewer_benchmark, scope
+from app.assessment.reading.fixtures import fixture_allocations
 from app.assessment.reading.sentences import FrozenPassageIndex
 from app.config import get_settings
 
@@ -47,7 +48,7 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     fixture = Path(__file__).parent / "fixtures" / "reading_corrected_c1_passage_replay.json"
     replay = json.loads(fixture.read_text())
     ctx = bank.load_blueprint_contexts("en", "C1", "2.6.0", skill_version="2.6.0")["generate"]
-    slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
+    slots = bank.slot_table(ctx, fixture_allocations(ctx.blueprint))
     data = {"slots": slots}
     original = scope.PassageResponse.model_validate(
         bank._unpack_generation_slots(replay["initial"], slots, passage_only=True, records=[]),
@@ -69,43 +70,24 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     assert repairs == [247, 532]
     assert bank._passage_metrics(frozen.model_dump()["passages"])["passage_words"] == 623
     index = FrozenPassageIndex.freeze(frozen.passages[0].model_dump())
-    raw, requirements = replay["feasibility"], replay["slot_requirements"]
+    raw = replay["feasibility"]
     assert raw["passage_version"] == index.version
-    with pytest.raises(bank.DraftFailure, match="schema_validation") as caught:
-        bank._unpack_feasibility(raw, requirements, [])
-    assert caught.value.defects[0].observed == {"unexpected": ["q-a-6-ref"], "repeated": []}
+    # The historical fixed-slot artifact cannot be reinstalled in the current pipeline.
+    from pydantic import ValidationError
 
-    # Replay the same per-slot content under the corrected wire shape. An independent
-    # reference review would still be required before this passage could reach questions.
-    keyed = {**raw, "coherence_issue": None, "slots": {
-        row["slot"]: {k: v for k, v in row.items() if k != "slot"}
-        for row in raw["slots"] if row["slot"] != "q-a-6-ref"
-    }}
-    # Add the required annotations to the archived proposal for the current contract.
-    proposal, = keyed["reference_candidates"]
+    with pytest.raises(ValidationError):
+        preflight.FeasibilityResponse.model_validate(raw)
+    proposal, = raw["reference_candidates"]
     target = proposal["target"]
-    target.update(start=index.sentences[target["sentence_id"]].start,
-                  end=index.sentences[target["sentence_id"]].start + len(target["text"]))
-    proposal["distractors"] = [{
-        "text": text,
-        "initial_plausibility": "A competing phrase from the discussion.",
-        "shared_features": "A singular phrase.",
-        "elimination": "The context assigns it a different role.",
-        "evidence_sentence_ids": ["d2"],
-    } for text in proposal["distractors"]]
-    response = preflight.FeasibilityResponse.model_validate(
-        bank._unpack_feasibility(keyed, requirements, []),
+    # Reproduce the recorded clipped target. The cited sentence starts with a
+    # longer nominal expression, so the proposed words do not match the slice.
+    sentence = index.sentences[target["sentence_id"]]
+    position = preflight.SpanSelection(
+        sentence_id=sentence.id, start=0, end=len(target["text"]),
     )
-    preflight.validate_feasibility(response, index, requirements)
-    _, rejected = preflight.eligible_references(response, index, requirements)
-    assert [row.code for row in rejected["ref-a"]] == ["invalid_candidate_id_or_slot"]
-    candidate = response.reference_candidates[0].model_copy(update={"slot": "q-a-6"})
-    assert preflight.reference_issue(candidate, index) == "invalid_target_location"
-    candidate.target.text = "Their shared certainty"
-    assert preflight.reference_issue(candidate, index) == "invalid_reference_type"
-    keyed["slots"]["q-a-6-ref"] = keyed["slots"]["q-a-6"]
-    with pytest.raises(bank.DraftFailure, match="schema_validation"):
-        bank._unpack_feasibility(keyed, requirements, [])
+    assert preflight.resolve_span(index, position).text != target["text"]
+    target.update(start=sentence.start, end=sentence.start + len(target["text"]))
+    assert preflight.target_location(index, preflight.ReferenceTarget(**target)) is None
     separate = scope.PassageResponse.model_validate(bank._unpack_generation_slots(
         replay["next_candidate"], slots, passage_only=True, records=[],
     ))
@@ -116,7 +98,7 @@ def test_recorded_b2_repair_keeps_all_returned_words_and_still_misses_hard_floor
     fixture = Path(__file__).parent / "fixtures" / "reading_corrected_b2_passage_replay.json"
     replay = json.loads(fixture.read_text())
     ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
-    slots = bank.slot_table(ctx, bank.select_allocations(ctx.blueprint))
+    slots = bank.slot_table(ctx, fixture_allocations(ctx.blueprint))
     plan = slots[0]
     original = scope.PassageResponse.model_validate(
         bank._unpack_generation_slots(replay["initial"], slots, passage_only=True, records=[]),

@@ -33,67 +33,53 @@ class RepairScenario(Content):
         if self.mode == "reference":
             self.reference_fixture(stage, data, response)
         if self.mode == "reference_option":
-            self.reference_option_fixture(stage, response)
+            self.reference_option_fixture(stage, data, response)
         if stage == "review":
             self.check_or_reject(data["public"], response)
         if stage == "refine":
             self.repair(data, response)
         return response, model, usage
 
-    def reference_option_fixture(self, stage, response):
+    def _add_reference_alternative(self, data, response, *, same_relationship):
+        def span(phrase):
+            sentence = next(s for s in data["sentence_index"] if phrase in s["text"])
+            start = sentence["text"].index(phrase)
+            return {"sentence_id": sentence["id"], "start": start, "end": start + len(phrase)}
+
+        source = next(q for q in response["opportunities"] if q["reference"])
+        candidate = deepcopy(source)
+        candidate["id"] = "ref-journal" if same_relationship else "ref-inspector"
+        candidate["concept"] += " with a more precise comparison."
+        if same_relationship:
+            candidate["distractors"][0]["span"] = span("A journal")
+            candidate["distractors"][0]["evidence_sentence_ids"] = [
+                span("A journal")["sentence_id"],
+            ]
+            candidate["context_sentence_ids"].append(span("A journal")["sentence_id"])
+        else:
+            target, antecedent = span("This scanner"), span("A scanner")
+            candidate["reference"] = {"kind": "nominal", "target": target, "antecedent": antecedent}
+            candidate["answer"] = "A scanner"
+            candidate["evidence_sentence_ids"] = [target["sentence_id"], antecedent["sentence_id"]]
+            candidate["context_sentence_ids"].extend(candidate["evidence_sentence_ids"])
+        candidate["context_sentence_ids"] = list(dict.fromkeys(candidate["context_sentence_ids"]))
+        response["opportunities"].append(candidate)
+        opportunity = preflight.Opportunity.model_validate(candidate)
+        self.fixture.opportunities[opportunity.id] = opportunity
+
+    def reference_option_fixture(self, stage, data, response):
         if stage == "passage":
             response["passages"][0]["paragraphs"][1]["text"] += " A journal stayed closed."
         elif stage == preflight.PLANNING:
-            original = response["reference_candidates"][0]
-            first, *unaffected = original["distractors"]
-            response["reference_candidates"].append({
-                **original, "id": "ref-journal",
-                "distractors": [{**first, "text": "A journal"}, *unaffected],
-            })
+            self._add_reference_alternative(data, response, same_relationship=True)
 
     def reference_fixture(self, stage, data, response):
         if stage == "passage":
             response["passages"][0]["paragraphs"][1]["text"] += (
-                ". An inspector visited the archive. She checked the seals."
+                ". A scanner stood on the desk. This scanner recorded the seals."
             )
         elif stage == preflight.PLANNING:
-            original = response["reference_candidates"][0]
-            where = {
-                text: next(row for row in data["sentence_index"] if text in row["text"])
-                for text in ("An inspector visited", "She checked")
-            }
-            response["reference_candidates"].append({
-                **original, "id": "ref-inspector",
-                "target": {
-                    "paragraph": "b", "sentence_id": where["She checked"]["id"], "text": "She",
-                    "start": where["She checked"]["start"],
-                    "end": where["She checked"]["start"] + 3,
-                },
-                "antecedent": {
-                    "paragraph": "b", "sentence_id": where["An inspector visited"]["id"],
-                    "text": "An inspector",
-                },
-                "context_sentence_ids": [row["id"] for row in where.values()],
-            })
-        elif stage == preflight.REVIEW:
-            candidate = next(row for row in data["reference_candidates"]
-                             if row["id"] == "ref-inspector")
-            verdict = next(row for row in response["verdicts"] if row["id"] == candidate["id"])
-            antecedent_sentence = next(
-                row["id"] for row in data["sentence_index"]
-                if row["paragraph"] == "b" and row["end"] < candidate["target"]["start"]
-                and row["end"] == candidate["target"]["start"] - 1
-            )
-            verdict["resolved_antecedent"] = {
-                "paragraph": "b", "sentence_id": antecedent_sentence, "text": "An inspector",
-            }
-            correct = next(option["option_id"] for option in candidate["options"]
-                           if option["text"] == "An inspector")
-            evaluations = verdict["distractors"]
-            verdict["distractors"] = [
-                {**evaluations[0], "option_id": option["option_id"]}
-                for option in candidate["options"] if option["option_id"] != correct
-            ]
+            self._add_reference_alternative(data, response, same_relationship=False)
 
     def check_or_reject(self, public, response):
         if self.reviews:
@@ -211,17 +197,15 @@ class RepairScenario(Content):
 @pytest.mark.parametrize(("band", "mode", "action"), [
     ("B2", "distractor", "replace_distractor"),
     ("C1", "evidence", "correct_evidence"),
-    ("B2", "reference", "reconstruct_reference"),
+    ("B2", "reference", "replace_opportunity"),
     ("B2", "reference_option", "replace_distractor"),
     ("C1", "synthesis", "reconstruct_synthesis"),
     ("B2", "dependencies", "rewrite_prompt"),
 ])
 def test_targeted_repair_uses_frozen_source_and_fresh_full_review(local_bank, band, mode, action):
-    ctx = bank.load_blueprint_contexts("en", band, "2.6.0")["generate"]
     scenario = RepairScenario(mode)
     result = bank.generate(
         local_bank, "en", band, scenario, fixture=True,
-        allocations=bank.select_allocations(ctx.blueprint),
     )
     assert result.module_id, result.reasons
     expected = [*preflight.STAGES, "questions", "review", "refine", "review"]
@@ -277,11 +261,9 @@ def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
     if mode == "budget":
         monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
         bank.get_settings.cache_clear()
-    ctx = bank.load_blueprint_contexts("en", band, "2.6.0")["generate"]
     scenario = RepairScenario(mode)
     result = bank.generate(
         local_bank, "en", band, scenario, fixture=True,
-        allocations=bank.select_allocations(ctx.blueprint),
     )
     expected_rejection = "refinement_scope" if mode == "distractor_drift" else "review_clarity"
     assert result.module_id is None and result.reasons[-1] == expected_rejection
@@ -298,3 +280,34 @@ def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
         assert all(row["immutable_change"] for row in row["provenance"]["refinement_history"])
     if mode == "budget":
         assert row["provenance"]["refinement_exhausted"]["scope"] == [scenario.target]
+
+
+@pytest.mark.parametrize("mode", ["reference", "reference_option"])
+def test_reference_replacements_use_the_approved_pool_with_fresh_review(mode):
+    from test_reading_reviewer_refinement import RecordingBank
+
+    scenario, store = RepairScenario(mode), RecordingBank()
+    result = bank.generate(store, "en", "B2", scenario, fixture=True)
+    assert result.module_id, result.reasons
+    assert scenario.calls == [
+        "passage", *preflight.STAGES, "questions", "review", "refine", "review",
+    ]
+    repair, = scenario.repairs
+    defect = repair["defects"][0]
+    assert defect["replacement_opportunity_id"] == (
+        "ref-inspector" if mode == "reference" else "ref-journal"
+    )
+    before, after = scenario.reviews
+    assert before["passages"] == after["passages"]
+    old, new = (
+        next(q for q in packet["questions"] if q["slot"] == scenario.target)
+        for packet in scenario.reviews
+    )
+    if mode == "reference_option":
+        assert defect["repair_action"] == "replace_distractor"
+        assert old["expression"] == new["expression"]
+        assert [o for o in old["options"] if o["ref"] != "b"] == [
+            o for o in new["options"] if o["ref"] != "b"
+        ]
+    else:
+        assert old["expression"] != new["expression"]

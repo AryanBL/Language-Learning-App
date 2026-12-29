@@ -4,8 +4,15 @@ from html import unescape
 from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
-from test_reading_preflight import approve, distractor, locate, rejection_codes, verdict
+from test_reading_preflight import (
+    approve,
+    distractor,
+    locate,
+    opportunity,
+    opportunity_verdict,
+    rejection_codes,
+    verdict,
+)
 
 from app.assessment.reading import bank, diagnostic, preflight
 from app.assessment.reading.draft_contracts import DraftReference
@@ -14,6 +21,15 @@ from app.assessment.reading.sentences import FrozenPassageIndex
 CASES = json.loads(
     (Path(__file__).parent / "fixtures" / "reading_gapgpt_c1_references.json").read_text(),
 )
+
+
+def highlighted_passage(index, candidate):
+    target = candidate.target
+    return [
+        {"ref": ref, "text": preflight.highlight(text, target.start, target.end)
+         if ref == target.paragraph else preflight.escape(text, quote=False)}
+        for ref, text in index.paragraphs.items()
+    ]
 
 
 def campaign_candidate(case, index, number=0, occurrence=None):
@@ -106,11 +122,12 @@ def test_exact_highlight_with_repeated_unicode_and_punctuation(count):
     case = CASES["remember"]
     matches = preflight._occurrences(index.sentences["a2"].text, "it")
     assert len(matches) == count
-    coordinates = preflight.pronoun_coordinates(index)
-    assert len([row for row in coordinates["a2"] if row[2] == "it"]) == count
     for number, match in enumerate(matches, 1):
         start = index.sentences["a2"].start + match.start()
-        assert [start, start + 2, "it"] in coordinates["a2"]
+        span = preflight.resolve_span(index, preflight.SpanSelection(
+            sentence_id="a2", start=match.start(), end=match.end(),
+        ))
+        assert (span.start, span.end, span.text) == (start, start + 2, "it")
         candidate = campaign_candidate(case, index)
         candidate.target = preflight.ReferenceTarget(
             paragraph="a",
@@ -119,7 +136,7 @@ def test_exact_highlight_with_repeated_unicode_and_punctuation(count):
             start=start,
             end=start + 2,
         )
-        rendered = preflight.highlighted_passage(index, candidate)
+        rendered = highlighted_passage(index, candidate)
         assert rendered[0]["text"].count("<u>it</u>") == 1
         assert rendered[0]["text"].index("<u>it</u>") == start
         assert f"occurrence {number} of “it”" in preflight.reference_prompt(index, candidate)
@@ -159,53 +176,21 @@ def test_remember_preserves_the_line_and_rejects_answer_in_distractor_array():
     (raw,) = case["review"]["verdicts"]
     assert raw["resolved_antecedent"]["text"] == "The line"
     assert len(raw["distractors"]) == 4
-    with pytest.raises(ValidationError):
-        preflight.ReferenceReviewResponse.model_validate(case["review"])
     review = campaign_verdict(candidate, raw)
-    correct_id = next(
-        key
-        for key, text in preflight.review_options(candidate).items()
-        if text == candidate.antecedent.text
+    proposal = opportunity(index, candidate)
+    row = opportunity_verdict(index, proposal, candidate, review)
+    response = preflight.OpportunityReviewResponse(
+        passage_version=index.version, verdicts=[row], conflicts=[], passage_repairs=[],
     )
-    polluted = review.model_copy(
-        update={
-            "distractors": [
-                review.distractors[0].model_copy(update={"option_id": correct_id}),
-                *review.distractors[1:],
-            ]
-        }
-    )
-    assert rejection_codes(approve(index, [candidate], polluted)[1]) == {
-        candidate.id: {"reference_review_structure"},
-    }
-    redundant = review.model_dump()
-    redundant["distractors"].append(polluted.distractors[0].model_dump())
-    records = []
-    packet = preflight.review_candidates(index, [candidate], {candidate.slot: "C1"})
-    canonical = preflight.exclude_extra_resolved_option(
-        {"passage_version": index.version, "verdicts": [redundant]},
-        packet,
-        records,
-    )
-    parsed = preflight.ReferenceReviewResponse.model_validate(canonical)
-    assert parsed.verdicts == [review]
-    assert len(redundant["distractors"]) == 4
-    assert records == [
-        {
-            "rule": "exclude_extra_resolved_reference_option",
-            "candidate_id": candidate.id,
-            "option_id": correct_id,
-        }
-    ]
-    approved, rejected = approve(index, [candidate], review)
+    row.options.append(row.options[0])
+    _, rejected = preflight.approve_opportunities(response, index, {proposal.id: proposal})
+    assert "opportunity_option_coverage" in rejection_codes(rejected)[proposal.id]
+    row.options.pop()
+    approved, rejected = preflight.approve_opportunities(response, index, {proposal.id: proposal})
     assert not approved
     assert review.resolved_antecedent == candidate.antecedent
-    assert {defect.path for defect in rejected[candidate.id]} == {
-        ("distractors", "B"),
-        ("distractors", "C"),
-        ("distractors", "D"),
-    }
-    assert "semantic_distractor_mismatch" in rejection_codes(rejected)[candidate.id]
+    assert "incompatible_antecedent" in rejection_codes(rejected)[proposal.id]
+    assert len({defect.path[-1] for defect in rejected[proposal.id]}) == 3
 
 
 def test_streets_replays_location_errors_and_museum_ownership():
@@ -234,11 +219,11 @@ def test_streets_replays_location_errors_and_museum_ownership():
         sentence.start + m.start() for m in preflight._occurrences(sentence.text, "it")
     ]
     assert "power preserved <u>it</u> but because families kept it" in next(
-        p["text"] for p in preflight.highlighted_passage(index, memory) if p["ref"] == "d"
+        p["text"] for p in highlighted_passage(index, memory) if p["ref"] == "d"
     )
     second_memory = campaign_candidate(case, index, 2, occurrence=second)
     assert "power preserved it but because families kept <u>it</u>" in next(
-        p["text"] for p in preflight.highlighted_passage(index, second_memory) if p["ref"] == "d"
+        p["text"] for p in highlighted_passage(index, second_memory) if p["ref"] == "d"
     )
     assert preflight.target_location(index, memory.target) == (first, first + 2)
     (raw,) = case["review"]["verdicts"]
@@ -246,10 +231,9 @@ def test_streets_replays_location_errors_and_museum_ownership():
     assert review.resolved_antecedent.text == "the little museum"
     approved, rejected = approve(index, [museum], review)
     assert not approved
-    assert {row.path for row in rejected[museum.id]} == {
-        ("distractors", "B"),
-        ("distractors", "C"),
-        ("distractors", "D"),
+    assert {row.path[-1] for row in rejected[museum.id]} == {
+        id_ for id_, text in preflight.candidate_options(opportunity(index, museum), index).items()
+        if text != museum.antecedent.text
     }
     assert all(
         row.grammatically_compatible and not row.semantically_compatible
@@ -266,11 +250,8 @@ def test_streets_replays_location_errors_and_museum_ownership():
         }
     )
     assert preflight.reference_issue(corrected, index) is None
-    assert rejection_codes(
-        approve(index, [corrected], verdict(corrected, decision="ambiguous"))[1]
-    ) == {
-        corrected.id: {"multiple_defensible_antecedents"},
-    }
+    rejected = approve(index, [corrected], verdict(corrected, decision="ambiguous"))[1]
+    assert "multiple_defensible_antecedents" in rejection_codes(rejected)[corrected.id]
 
 
 def test_same_sentence_candidates_keep_their_own_ids_and_frozen_occurrences():
@@ -324,259 +305,37 @@ def test_same_sentence_candidates_keep_their_own_ids_and_frozen_occurrences():
     )
     stale = FrozenPassageIndex.freeze({**case["passage"], "title": "A later version"})
     assert preflight.approved_reference_issue(selected, stale, "C1") == "passage_version_mismatch"
-    response = preflight.ReferenceReviewResponse(
+    proposal = opportunity(index, first)
+    response = preflight.OpportunityReviewResponse(
         passage_version=index.version,
-        verdicts=[verdict(first)],
+        verdicts=[opportunity_verdict(index, proposal, first, verdict(first))],
+        conflicts=[], passage_repairs=[],
     )
     with pytest.raises(bank.DraftFailure, match="passage_version_mismatch"):
-        preflight.approve_references(response, stale, [first], {first.slot: "C1"})
+        preflight.approve_opportunities(response, stale, {proposal.id: proposal})
 
 
 @pytest.mark.parametrize(("level", "expected"), [("A2", True), ("C1", False)])
 def test_clear_elimination_is_acceptable_at_a2_when_it_would_be_too_easy_at_c1(level, expected):
     case = CASES["remember"]
     index = FrozenPassageIndex.freeze(case["passage"])
-    candidate = campaign_candidate(case, index).model_copy(
-        update={"distractors": competing_symbols()}
+    candidate = campaign_candidate(case, index)
+    candidate.distractors = competing_symbols()
+    proposal = opportunity(index, candidate, level)
+    row = opportunity_verdict(index, proposal, candidate, verdict(candidate))
+    row.options[0].difficulty_appropriate = expected
+    for option in row.options:
+        if not option.defensible:
+            option.difficulty_appropriate = expected
+    approved, rejected = preflight.approve_opportunities(
+        preflight.OpportunityReviewResponse(
+            passage_version=index.version, verdicts=[row], conflicts=[], passage_repairs=[],
+        ),
+        index, {proposal.id: proposal},
     )
-    requirement = {
-        "slot": candidate.slot,
-        "family": "REFERENCE_IDENTIFICATION",
-        "competency": "R06",
-        "difficulty": level,
-    }
-    (plan,) = preflight.slot_requirements({"questions": [requirement]}, {})
-    assert ("clear contextual elimination" if expected else "discourse-level") in plan[
-        "distractor_expectation"
-    ]
-    (packet,) = preflight.review_candidates(index, [candidate], {candidate.slot: level})
-    assert packet["difficulty"] == level
-    assert packet["distractor_expectation"] == plan["distractor_expectation"]
-    row = verdict(candidate)
-    row.distractors[0].difficulty_appropriate = expected
-    references, rejected = approve(index, [candidate], row, difficulty=level)
-    assert bool(references) == expected
+    assert bool(approved) == expected
     if not expected:
-        assert rejection_codes(rejected) == {candidate.id: {"distractor_difficulty_mismatch"}}
-
-
-@pytest.mark.parametrize(
-    ("field", "code"),
-    [
-        ("grammatically_compatible", "grammatical_distractor_mismatch"),
-        ("semantically_compatible", "semantic_distractor_mismatch"),
-        ("contextually_plausible", "implausible_distractor"),
-        ("ruled_out", "unruled_out_distractor"),
-    ],
-)
-def test_review_defects_identify_only_the_affected_alternative(field, code):
-    case = CASES["remember"]
-    index = FrozenPassageIndex.freeze(case["passage"])
-    candidate = campaign_candidate(case, index).model_copy(
-        update={"distractors": competing_symbols()}
-    )
-    row = verdict(candidate)
-    option_id = row.distractors[0].option_id
-    target_text = preflight.review_options(candidate)[option_id]
-    position = next(i for i, d in enumerate(candidate.distractors) if d.text == target_text)
-    setattr(row.distractors[0], field, False)
-    references, rejected = approve(index, [candidate], row)
-    assert not references
-    (defect,) = rejected[candidate.id]
-    assert defect.code == code
-    assert defect.path == ("distractors", "BCD"[position])
-    row.distractors[0].evidence_sentence_ids = ["retired-sentence"]
-    assert (
-        "missing_distractor_support"
-        in rejection_codes(
-            approve(index, [candidate], row)[1],
-        )[candidate.id]
-    )
-
-
-@pytest.mark.parametrize(
-    "mode", ("all", "single", "changed_target", "failed_review", "exhausted", "no_room")
-)
-def test_gapgpt_reference_repair_uses_existing_stages_and_fresh_review(mode):
-    case = CASES["remember"]
-    index = FrozenPassageIndex.freeze(case["passage"])
-    original = campaign_candidate(case, index)
-    good = competing_symbols()
-    archived_review = campaign_verdict(original, case["review"]["verdicts"][0])
-    if mode == "single":
-        original.distractors[1:] = good[1:]
-    requirement = {
-        "slot": original.slot,
-        "family": "REFERENCE_IDENTIFICATION",
-        "competency": "R06",
-        "difficulty": "C1",
-    }
-    requirements = preflight.slot_requirements({"questions": [requirement]}, {})
-    planned = {
-        "passage_version": index.version,
-        "slots": [item for item in case["planning"]["slots"] if item["slot"] == original.slot],
-        "reference_candidates": [original.model_dump()],
-        "coherence_issue": None,
-    }
-    submitted = original
-    plan_seen = []
-    calls = []
-    remaining = dict.fromkeys(preflight.STAGES, 2)
-    if mode == "exhausted":
-        remaining[preflight.PLANNING] = 1
-
-    def request(schema, stage, data, attempts, reserve):
-        nonlocal submitted
-        assert attempts > 0
-        remaining[stage] -= 1
-        calls.append(schema)
-        if schema is preflight.FeasibilityResponse:
-            return schema.model_validate(planned)
-        if schema is preflight.ReferenceRepairResponse:
-            (plan,) = data["reference_repairs"]
-            plan_seen.append(plan)
-            ids = {row["path"][1] for row in plan["defects"]}
-            assert ids == ({"B"} if mode == "single" else set("BCD"))
-            assert data["frozen_passages"] == [case["passage"]]
-            patch = schema(
-                passage_version=index.version,
-                repairs=[
-                    preflight.ReferencePatch(
-                        id=original.id,
-                        target=original.target if mode == "changed_target" else None,
-                        antecedent=None,
-                        context_sentence_ids=None,
-                        distractors=[
-                            preflight.DistractorReplacement(option_id=key, distractor=item)
-                            for key, item in zip("BCD", good, strict=True)
-                            if key in ids
-                        ],
-                    )
-                ],
-            )
-            if mode != "changed_target":
-                (submitted,) = preflight.apply_reference_repairs(
-                    patch,
-                    index,
-                    {original.id: original},
-                    {original.id: plan},
-                )
-            return patch
-        (tested,) = data["reference_candidates"]
-        assert data["passage_version"] == index.version
-        assert tested["target"] == original.target.model_dump()
-        assert "antecedent" not in tested and "distractors" not in tested
-        assert "<u>It</u> supported the reason" in next(
-            row["text"] for row in tested["passage"]["paragraphs"] if row["ref"] == "d"
-        )
-        first = calls.count(schema) == 1
-        review = verdict(submitted)
-        if first and mode != "single":
-            review = archived_review
-        if first and mode == "single" or not first and mode == "failed_review":
-            fault = next(
-                item
-                for item in review.distractors
-                if preflight.review_options(submitted)[item.option_id]
-                == submitted.distractors[0].text
-            )
-            fault.semantically_compatible = False
-        return schema(passage_version=index.version, verdicts=[review])
-
-    failures = []
-    data = {"frozen_passages": [case["passage"]], **index.packet()}
-    if mode in {"all", "single"}:
-        prepared = bank._prepare_passage(
-            request,
-            data,
-            index,
-            requirements,
-            remaining,
-            lambda _: True,
-            lambda failure, **_: failures.append(failure),
-        )
-        (item,) = prepared.references
-        assert item.candidate.id == original.id and item.candidate.slot == original.slot
-        assert (
-            item.candidate.target == original.target
-            and item.candidate.antecedent == original.antecedent
-        )
-        assert item.candidate.distractors == good
-        assert item.difficulty == "C1" and prepared.index.matches(case["passage"])
-        assert calls[-1] is preflight.ReferenceReviewResponse
-        assert not failures
-    else:
-        with pytest.raises(bank.DraftFailure, match="infeasible_question_slot"):
-            bank._prepare_passage(
-                request,
-                data,
-                index,
-                requirements,
-                remaining,
-                lambda _: mode != "no_room",
-                lambda failure, **_: failures.append(failure),
-            )
-        if mode == "changed_target":
-            assert [str(error) for error in failures] == ["refinement_scope"]
-        if mode in {"exhausted", "no_room"}:
-            assert calls == [preflight.FeasibilityResponse, preflight.ReferenceReviewResponse]
-            assert not plan_seen
-    assert calls.count(preflight.ReferenceRepairResponse) <= 1
-
-
-def test_repaired_locations_can_change_only_the_declared_metadata():
-    case = CASES["streets"]
-    index = FrozenPassageIndex.freeze(case["passage"])
-    threshold = campaign_candidate(case, index)
-    memory = campaign_candidate(case, index, 2)
-    memory.target = memory.target.model_copy(update={"start": 0, "end": 0})
-    candidates = [threshold, memory]
-    defects = {
-        candidate.id: preflight.reference_defects(candidate, index) for candidate in candidates
-    }
-    plan = preflight.repair_plan(candidates, defects, [], {threshold.slot: "C1"})
-    second = index.paragraphs["d"].index("it in drawers")
-    patch = preflight.ReferenceRepairResponse.model_validate(
-        {
-            "passage_version": index.version,
-            "repairs": [
-                {
-                    "id": threshold.id,
-                    "target": None,
-                    "antecedent": threshold.antecedent.model_dump() | {"text": "The threshold"},
-                    "context_sentence_ids": None,
-                    "distractors": [],
-                },
-                {
-                    "id": memory.id,
-                    "target": memory.target.model_dump() | {"start": second, "end": second + 2},
-                    "antecedent": None,
-                    "context_sentence_ids": None,
-                    "distractors": [
-                        {"option_id": "D", "distractor": distractor("the record", "f3")},
-                    ],
-                },
-            ],
-        }
-    )
-    fixed_threshold, fixed_memory = preflight.apply_reference_repairs(
-        patch,
-        index,
-        {candidate.id: candidate for candidate in candidates},
-        plan,
-    )
-    assert preflight.reference_issue(fixed_threshold, index) is None
-    assert preflight.reference_issue(fixed_memory, index) is None
-    assert fixed_memory.target.start == second
-    assert fixed_memory.antecedent == memory.antecedent
-    assert fixed_memory.distractors[:2] == memory.distractors[:2]
-    with pytest.raises(bank.DraftFailure, match="passage_version_mismatch"):
-        preflight.apply_reference_repairs(
-            patch.model_copy(update={"passage_version": "stale"}),
-            index,
-            {candidate.id: candidate for candidate in candidates},
-            plan,
-        )
+        assert {d.code for d in rejected[proposal.id]} == {"distractor_difficulty_mismatch"}
 
 
 def test_diagnostic_reports_blocking_stage_and_trace_wide_counts():

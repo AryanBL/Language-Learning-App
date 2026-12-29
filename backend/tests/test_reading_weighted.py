@@ -9,9 +9,9 @@ from app.assessment.contracts import BANDS
 from app.assessment.reading import inventory, policy_v6
 from app.assessment.reading.assembly import assemble, slot_table
 from app.assessment.reading.compatibility import compatible_pair
-from app.assessment.reading.fixtures import timed_draft
+from app.assessment.reading.fixtures import fixture_allocations, timed_draft
 from app.assessment.reading.profiles import MODERN
-from app.assessment.reading.skill import load_reading_skill, select_allocations
+from app.assessment.reading.skill import load_reading_skill
 from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_public
 
@@ -48,12 +48,10 @@ def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
         "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
     for _ in range(100):
-        allocations = select_allocations(ctx.blueprint, randomize=True)
+        allocations = fixture_allocations(ctx.blueprint, randomize=True)
         for allocation in allocations:
             assert (
-                Counter(
-                    ctx.blueprint.specs[0].difficulty_bands[c] for c in allocation.competencies
-                )
+                Counter(allocation.difficulties)
                 == policy_v6.QUOTAS[blueprint]
             )
 
@@ -63,7 +61,7 @@ def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
     ctx = load_reading_skill(
         "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
-    allocations = select_allocations(ctx.blueprint)
+    allocations = fixture_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
     draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))
@@ -81,7 +79,7 @@ def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
 
 def test_duplicate_prompt_identifies_the_repeated_unit():
     ctx = load_reading_skill("generate", "en", "B2", "2.6.0", skill_version=MODERN.skill_version)
-    allocations = select_allocations(ctx.blueprint)
+    allocations = fixture_allocations(ctx.blueprint)
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
     draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))

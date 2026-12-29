@@ -161,6 +161,8 @@ def timed_draft(data):
         paragraphs = []
         for j, ref in enumerate(refs):
             words = [fragment(i) for i, position in enumerate(positions) if position == j]
+            if j == 0:
+                words.append(f"{prefix}-alternate")
             verb = "hold markers" if advanced else "lists"
             text = f"{antecedent} {verb} " + ", ".join(words or [fragment(j)]) + "."
             if j == 1:
@@ -188,7 +190,8 @@ def timed_draft(data):
             if g["family"] == "MATCHING_INFORMATION":
                 options = [dict(ref=r, text=r.upper()) for r in refs]
             elif g["family"] in MATCHING:
-                options = [dict(ref=r, text=f"Option {r}") for r in "abcd"]
+                label = g["family"].split("_")[-1].title()
+                options = [dict(ref=r, text=f"{label} option {r}") for r in "abcd"]
             groups.append(
                 dict(
                     ref=g["ref"],
@@ -247,7 +250,7 @@ def timed_draft(data):
                     item.update(paragraph=ref)
             else:
                 item.update(
-                    options=[dict(ref=r, text=f"Option {r}") for r in "abcd"],
+                    options=[dict(ref=r, text=f"Detail {i + 1} choice {r}") for r in "abcd"],
                     answer="a",
                     evidence=evidence,
                 )
@@ -257,119 +260,238 @@ def timed_draft(data):
     )
 
 
+def fixture_allocations(blueprint, *, metadata=None, randomize=False):
+    """Known scoring layouts used to exercise the synthetic provider and benchmark."""
+    from .allocation import passage_plan
+    from .skill import Allocation
+
+    plan = metadata or passage_plan(blueprint, randomize=randomize)
+    rows = (
+        ("SHORT_ANSWER", "R02", "A1", None),
+        ("SHORT_ANSWER", "R02", "A1", None),
+        ("VOCABULARY_IN_CONTEXT", "R03", "A2", None),
+        ("REFERENCE_IDENTIFICATION", "R06", "A2", None),
+        ("MULTIPLE_CHOICE", "R01", "B1", None),
+        ("MATCHING_SENTENCE_ENDINGS", "R04", "B1", "endings"),
+        ("MATCHING_SENTENCE_ENDINGS", "R08", "B2", "endings"),
+        ("MATCHING_SENTENCE_ENDINGS", "R05", "C2", "endings"),
+        ("MULTIPLE_CHOICE", "R07", "C1", None),
+        ("MULTIPLE_CHOICE", "R09", "C2", None),
+    ) if blueprint.id == "B2" else (
+        ("SHORT_ANSWER", "R02", "A1", None),
+        ("SHORT_ANSWER", "R02", "A1", None),
+        ("REFERENCE_IDENTIFICATION", "R06", "A2", None),
+        ("MULTIPLE_CHOICE", "R01", "B1", None),
+        ("MATCHING_SENTENCE_ENDINGS", "R08", "B2", "endings"),
+        ("MATCHING_SENTENCE_ENDINGS", "R05", "B2", "endings"),
+        ("MATCHING_FEATURES", "R07", "C1", "features"),
+        ("MATCHING_FEATURES", "R04", "C1", "features"),
+        ("MULTIPLE_CHOICE", "R09", "C2", None),
+        ("VOCABULARY_IN_CONTEXT", "R03", "C2", None),
+    )
+    families, competencies, difficulties, tasks = zip(*rows, strict=True)
+    return [Allocation(
+        **plan.model_dump(), families=list(families), competencies=list(competencies),
+        difficulties=list(difficulties), task_ids=list(tasks),
+        opportunity_ids=[f"o-{i:02}" for i in range(1, 11)],
+    )]
+
+
 class ReadingFixture:
-    """Pair a deterministic synthetic draft with its synthetic test review."""
+    """Synthetic responses for offline tests and development fixture mode."""
 
     def __init__(self) -> None:
         self.draft: Any = None
+        self.source: Any = None
+        self.plan: Any = None
+        self.opportunities: dict = {}
+        self.templates: dict = {}
+
+    def _plan(self, data):
+        from .assembly import slot_table
+        from .skill import PassagePlan, load_reading_skill
+
+        plan = data["slots"][0]
+        ctx = load_reading_skill("generate", "en", plan["band"], "2.6.0")
+        metadata = PassagePlan(genre=plan["genre"], topic=plan["topic"])
+        self.plan, = slot_table(ctx, fixture_allocations(ctx.blueprint, metadata=metadata))
+        self.source = timed_draft({**data, "slots": [self.plan]}).model_dump()
+
+    def _discover(self, data):
+        from . import preflight
+        from .contracts import EXTRACTIVE
+
+        sentences = data["sentence_index"]
+        groups = {g["ref"]: g for g in self.source["passages"][0]["groups"]}
+
+        def locate(paragraph, text):
+            sentence = next(
+                s for s in sentences if s["paragraph"] == paragraph and text in s["text"]
+            )
+            start = sentence["text"].index(text)
+            return {"sentence_id": sentence["id"], "start": start, "end": start + len(text)}
+
+        rows = []
+        self.templates = {}
+        for plan, draft in zip(self.plan["questions"], self.source["questions"], strict=True):
+            family, competency = draft["family"], plan["competency"]
+            proposal_id = plan["opportunity_id"]
+            self.templates[proposal_id] = draft
+            group = groups.get(plan.get("group"))
+            options = draft.get("options", group["options"] if group else [])
+            answer = draft["answer"]
+            ids, support, distinctive = [], None, None
+            if family == "REFERENCE_IDENTIFICATION":
+                expression = locate("b", draft["expression"]["text"])
+                referent = locate("b", draft["referent"]["text"])
+                ids = [expression["sentence_id"], referent["sentence_id"]]
+                distinctive = dict(kind="pronoun", target=expression, antecedent=referent)
+            else:
+                ids = list(dict.fromkeys(locate(a["paragraph"], a["text"])["sentence_id"]
+                                         for a in draft["evidence"]["anchors"]))
+            if family in EXTRACTIVE:
+                answer = answer[0]
+                support = locate(draft["evidence"]["anchors"][0]["paragraph"], answer)
+            evidence_ids = list(ids)
+            distractors = []
+            for option in options:
+                if option["ref"] == draft["answer"]:
+                    answer = option["text"]
+                    continue
+                span = locate("b", option["text"]) if distinctive else None
+                if span:
+                    ids.append(span["sentence_id"])
+                distractors.append(dict(
+                    text=None if span else option["text"], span=span,
+                    strategy="incorrect_reference" if span else "nearby_detail",
+                    plausible_misreading="A competing detail in the fixture.",
+                    elimination="The cited sentence identifies the correct detail.",
+                    evidence_sentence_ids=[span["sentence_id"]] if span else ids[:1],
+                ))
+            ids = list(dict.fromkeys(ids))
+            rows.append(dict(
+                id=proposal_id, families=[family], competency=competency,
+                difficulty=plan["difficulty"],
+                concept_key=f"concept-{proposal_id}", concept=f"Fixture concept for {proposal_id}",
+                reasoning=f"Fixture reading operation for {proposal_id}", probe=draft["prompt"],
+                evidence_sentence_ids=evidence_ids, context_sentence_ids=ids,
+                context="complete" if competency in {"R01", "R07", "R09"} else "local",
+                answer=answer, answer_span=support, distractors=distractors, reference=distinctive,
+                task_id=plan.get("group"), feasibility="Fixture evidence is available.",
+                ambiguity="Fixture answer is unique.",
+            ))
+        from copy import deepcopy
+        alternative = deepcopy(rows[0])
+        alternate_answer = self.source["passages"][0]["title"] + "-alternate"
+        # An alternative in the opening text is independent of the two scored details.
+        span = locate("a", alternate_answer)
+        alternative.update(
+            id="o-11", concept_key="alternate-extract", concept="Alternate opening detail",
+            probe="Which auxiliary record is listed?", answer=alternate_answer, answer_span=span,
+            families=["SHORT_ANSWER", "SENTENCE_COMPLETION"],
+            evidence_sentence_ids=[span["sentence_id"]], context_sentence_ids=[span["sentence_id"]],
+        )
+        self.templates["o-11"] = {
+            **self.templates["o-01"], "answer": [alternate_answer],
+            "evidence": {"kind": "text", "anchors": [{"paragraph": "a", "text": alternate_answer}]},
+            "prompt": alternative["probe"],
+        }
+        rows.append(alternative)
+        self.opportunities = {row["id"]: preflight.Opportunity.model_validate(row) for row in rows}
+        return {"passage_version": data["passage_version"], "opportunities": rows}
+
+    def _review_opportunities(self, data):
+        verdicts = []
+        for row in data["opportunities"]:
+            proposal = self.opportunities[row["id"]]
+            answer = next((o["id"] for o in row["options"] if o["text"] == proposal.answer),
+                          proposal.answer)
+            verdicts.append(dict(
+                id=proposal.id, eligible_families=proposal.families, answer=answer,
+                evidence_sentence_ids=proposal.evidence_sentence_ids, alternatives=[],
+                supported=True,
+                reasoning_necessary=True, competency_met=True,
+                estimated_difficulty=proposal.difficulty,
+                quality="adequate" if proposal.id == "o-11" else "strong",
+                options=[dict(
+                    option_id=o["id"], plausible=True, ruled_out=o["id"] != answer,
+                    defensible=o["id"] == answer, difficulty_appropriate=True,
+                    grammatical=True, semantic=True, reason="Fixture option evaluation.",
+                    evidence_sentence_ids=proposal.evidence_sentence_ids,
+                ) for o in row["options"]],
+                explanation="Fixture opportunity evaluation.",
+            ))
+        return {"passage_version": data["passage_version"], "verdicts": verdicts,
+                "conflicts": [], "passage_repairs": [], "passage_issue": None}
 
     def complete(self, operation, data):
+        from . import preflight
+        from .authoring import Generation
+        from .contracts import MATCHING
+        from .text import normal
+
+        segment = data.get("segment")
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
-            review = blind_draft(self.draft, public=data["public"])
-            return review
+            return blind_draft(self.draft, public=data["public"])
         if operation == "refine":
-            return {"questions": {
-                question["slot"]: question for question in data["previous_draft"]["questions"]
-                if question["slot"] in data["repair_scope"]
-            }}
-        from . import preflight
-
-        if data.get("segment") == preflight.PLANNING:
-            if data.get("reference_repairs"):
-                return {"passage_version": data["passage_version"], "repairs": []}
-            draft = timed_draft(data)
-            sentences = data["sentence_index"]
-            rows, candidates = [], []
-            items = draft.model_dump()["questions"]
-            for slot, item in zip(data["slot_requirements"], items, strict=True):
-                if item["family"] == "REFERENCE_IDENTIFICATION":
-                    ids = [s["id"] for s in sentences if s["paragraph"] == "b"][:3]
-                    sentence = next(s for s in sentences if s["id"] == ids[1])
-                    text = item["expression"]["text"]
-                    start = sentence["start"] + max(0, sentence["text"].find(text))
-                    candidates.append({
-                        "id": item["candidate_id"], "slot": item["slot"],
-                        "reference_type": "pronoun",
-                        "target": {
-                            **item["expression"], "sentence_id": ids[1],
-                            "start": start, "end": start + len(text),
-                        },
-                        "antecedent": {**item["referent"], "sentence_id": ids[0]},
-                        "context_sentence_ids": ids,
-                        "grammatical_explanation": "The pronoun resumes the preceding subject.",
-                        "distractors": [{
-                            "text": o["text"],
-                            "initial_plausibility": "A competing object in the same scene.",
-                            "shared_features": "Agreement and a role in the same scene.",
-                            "elimination": "The last sentence gives this object a different state.",
-                            "evidence_sentence_ids": ids[2:],
-                        } for o in item["options"] if o["ref"] != item["answer"]],
-                    })
-                else:
-                    evidence = item.get("judgment", item)["evidence"]
-                    ids = [
-                        next(sentence["id"] for sentence in sentences
-                             if sentence["paragraph"] == anchor["paragraph"]
-                             and anchor["text"] in sentence["text"])
-                        for anchor in evidence["anchors"]
-                    ]
-                rows.append({
-                    "slot": slot["slot"], "feasible": True, "evidence_sentence_ids": ids,
-                    "rationale": "Synthetic fixture has evidence for the assigned operation.",
-                })
-            return {
-                "passage_version": data["passage_version"], "slots": rows,
-                "reference_candidates": candidates, "coherence_issue": None,
-            }
-        if data.get("segment") == preflight.REVIEW:
-            antecedent = "The anchors" if data["slots"][0]["band"] == "C1" else "The register"
-            sentence_id = next(s["id"] for s in data["sentence_index"] if s["paragraph"] == "b")
-            return {
-                "passage_version": data["passage_version"],
-                "verdicts": [{
-                    "id": item["id"], "verdict": "unique",
-                    "resolved_antecedent": {
-                        "paragraph": "b", "sentence_id": sentence_id, "text": antecedent,
-                    },
-                    "explanation": "The pronoun resumes the preceding subject.",
-                    "distractors": [{
-                        "option_id": option["option_id"], "grammatically_compatible": True,
-                        "semantically_compatible": True, "contextually_plausible": True,
-                        "ruled_out": True, "difficulty_appropriate": True,
-                        "explanation": "The next sentence gives this object a different state.",
-                        "evidence_sentence_ids": [sentence_id, item["target"]["sentence_id"]],
-                    } for option in item["options"] if option["text"] != antecedent][:3],
-                } for item in data["reference_candidates"]],
-            }
-        self.draft = timed_draft(data)
-        value = self.draft.model_dump()
-        segment = data.get("segment")
-        if segment == "length_repair" and "passage_repair" in data:
+            previous = data["previous_draft"]
+            result = {}
+            planned = {q["slot"]: q for q in data.get("question_blueprints", ())}
+            for question in previous["questions"]:
+                ref = question["slot"]
+                if ref not in data["repair_scope"]:
+                    continue
+                selected = planned.get(ref)
+                if selected:
+                    correct = selected["correct_answer"]
+                    authored = question.get("answer")
+                    if isinstance(authored, list) and normal(authored[0]) != normal(correct):
+                        question = {
+                            **self.templates[selected["opportunity_id"]], "slot": ref,
+                            "family": selected["family"],
+                        }
+                        if selected["family"] == "SENTENCE_COMPLETION":
+                            question["prompt"] += " ___"
+                result[ref] = question
+            return {"questions": result}
+        if segment == preflight.PLANNING:
+            return self._discover(data)
+        if segment == preflight.REVIEW:
+            return self._review_opportunities(data)
+        if segment == "passage":
+            self._plan(data)
+            return {"passages": [
+                {key: value for key, value in passage.items() if key != "groups"}
+                for passage in self.source["passages"]
+            ]}
+        if segment == "length_repair":
             refs = {row["ref"] for row in data["passage_repair"]["paragraphs"]}
             return {"replacements": [
-                para for para in value["passages"][0]["paragraphs"] if para["ref"] in refs
+                para for para in self.source["passages"][0]["paragraphs"] if para["ref"] in refs
             ]}
-        if segment in ("passage", "length_repair"):
-            return {
-                "passages": [
-                    {key: passage[key] for key in ("slot", "title", "paragraphs")}
-                    for passage in value["passages"]
-                ]
-            }
         if segment == "questions":
-            from .authoring import Generation
-
-            value["passages"] = [
-                {**passage, "groups": authored["groups"]}
-                for passage, authored in zip(
-                    data["frozen_passages"], value["passages"], strict=True
-                )
-            ]
-            self.draft = Generation.model_validate(value)
-            value["passages"] = [
-                {key: passage[key] for key in ("slot", "groups")}
-                for passage in value["passages"]
-            ]
-        return value
+            selected, = data["slots"]
+            source_groups = {g["ref"]: g for g in self.source["passages"][0]["groups"]}
+            groups = {}
+            questions = []
+            for plan in selected["questions"]:
+                template = self.templates[plan["opportunity_id"]]
+                row = {**template, "slot": plan["slot"], "family": plan["family"]}
+                if row["family"] in MATCHING:
+                    groups[plan["group"]] = {**source_groups[row["group"]], "ref": plan["group"]}
+                    row["group"] = plan["group"]
+                if row["family"] == "REFERENCE_IDENTIFICATION":
+                    row["candidate_id"] = plan["opportunity_id"]
+                if row["family"] == "SENTENCE_COMPLETION":
+                    row["prompt"] += " ___"
+                questions.append(row)
+            self.draft = Generation.model_validate({
+                "passages": [{**data["frozen_passages"][0], "groups": list(groups.values())}],
+                "questions": questions, "rationale": "Offline fixture",
+            })
+            return {"passages": [{"slot": selected["slot"], "groups": list(groups.values())}],
+                    "questions": questions, "rationale": "Offline fixture"}
+        self.draft = timed_draft(data)
+        return self.draft.model_dump()

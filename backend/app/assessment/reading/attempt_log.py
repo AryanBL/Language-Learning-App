@@ -257,7 +257,7 @@ class AttemptLog:
             (
                 row["data"]["stage_configuration"]
                 for row in events
-                if row["event"] == "allocation-resolved"
+                if row["event"] == "assessment-contract"
             ),
             {"provider": "Unavailable"},
         )
@@ -411,7 +411,7 @@ def section_for(stage):
         "passage": "Passage generation",
         "length_repair": "Passage revisions",
         "question_feasibility": "Question generation",
-        "reference_review": "Question generation",
+        "opportunity_review": "Question generation",
         "questions": "Question generation",
         "review": "Reviews",
         "refine": "Refinement",

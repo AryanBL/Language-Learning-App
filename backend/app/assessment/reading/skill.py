@@ -58,12 +58,8 @@ class Words(Bounds):
 
 
 class PassageSpec(Contract):
-    difficulty_quota: list[Positive] = Field(default_factory=list, exclude_if=lambda v: not v)
-    difficulty_bands: dict[Competency, Band] = Field(
-        default_factory=dict, exclude_if=lambda v: not v
-    )
-    paragraphs: Bounds | None = Field(default=None, exclude_if=lambda v: v is None)
-    blocks: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+    difficulty_quota: dict[Band, Positive]
+    paragraphs: Bounds
     band: Band
     count: Literal[1, 2]
     scoring_units_per_passage: Positive
@@ -187,11 +183,17 @@ def family_counts(families, spec: PassageSpec):
     ) and spec.extractive_units_per_passage.includes(sum(counts[family] for family in EXTRACTIVE))
 
 
-class Allocation(Contract):
+class PassagePlan(Contract):
     genre: str
     topic: str
+
+
+class Allocation(PassagePlan):
     families: list[Family]
     competencies: list[Competency]
+    difficulties: list[Band]
+    opportunity_ids: list[str]
+    task_ids: list[str | None]
 
 
 COMPATIBLE: dict[str, tuple[Competency, ...]] = {
@@ -204,20 +206,13 @@ COMPATIBLE: dict[str, tuple[Competency, ...]] = {
     "NOTE_COMPLETION": ("R02", "R05"),
     "TABLE_COMPLETION": ("R02", "R05"),
     "FLOWCHART_COMPLETION": ("R02", "R05", "R08"),
-    "MULTIPLE_CHOICE": ("R01", "R03", "R04", "R07", "R08", "R09"),
+    "MULTIPLE_CHOICE": ("R01", "R02", "R03", "R04", "R05", "R07", "R08", "R09"),
     "TRUE_FALSE_NOT_GIVEN": ("R02", "R07", "R08"),
     "REFERENCE_IDENTIFICATION": ("R06",),
     "MATCHING_HEADINGS": ("R05",),
     "SHORT_ANSWER": ("R02",),
     "SENTENCE_COMPLETION": ("R02",),
 }
-
-
-@traced
-def select_allocations(blueprint: Blueprint, *, randomize=False) -> list[Allocation]:
-    from .allocation import allocate
-
-    return allocate(blueprint, randomize)
 
 
 class SkillSources:
@@ -281,13 +276,20 @@ def load_reading_skill(
         == policy_v6.UNITS_PER_PASSAGE,
         "invalid_blueprint",
     )
-    allocation = select_allocations(bp)[0]
     spec = bp.specs[0]
     require(
-        spec.difficulty_bands.keys() == set(allocation.competencies)
-        and Counter(spec.difficulty_bands[c] for c in allocation.competencies)
-        == policy_v6.QUOTAS[blueprint_id],
-        "difficulty_mix",
+        spec.difficulty_quota == policy_v6.QUOTAS[blueprint_id]
+        and sum(spec.difficulty_quota.values()) == spec.scoring_units_per_passage
+        and (spec.words.min, spec.words.max) == (600, 750)
+        and spec.words.includes(spec.words.target)
+        and (spec.paragraphs.min, spec.paragraphs.max) == (7, 9)
+        and (spec.family_max_units_per_passage.keys() & EXTRACTIVE)
+        == spec.extractive_max_words.keys()
+        and {c for group in bp.module_competency_groups for c in group}
+        <= set(spec.allowed_competencies)
+        and all(any(c in COMPATIBLE[f] for f in spec.family_max_units_per_passage)
+                for c in spec.allowed_competencies),
+        "invalid_blueprint",
     )
     paths = (
         PREFIX + "SKILL.md", OPERATIONS[operation],

@@ -4,7 +4,7 @@ from itertools import product
 from random import Random
 
 from . import prefetch, stages
-from .allocation import allocate
+from .allocation import passage_plan
 from .compatibility import distinct_metadata, find_pair
 from .profiles import MODERN
 from .skill import load_reading_skill
@@ -50,14 +50,14 @@ def pair_jobs(language, rows, seed, skill_version=MODERN.skill_version):
             passage = counterpart["public_module"]["passages"][0]
             excluded = [(passage["genre"], passage["topic"])]
             try:
-                allocations = allocate(
-                    blueprint(language, band, skill_version), True, exclude=excluded
+                metadata = passage_plan(
+                    blueprint(language, band, skill_version), randomize=True, exclude=excluded
                 )
             except ReadingError as exc:
                 if str(exc) != "pair_allocation":
                     raise
                 continue
-            return {band: dict(allocations=allocations, counterpart=counterpart)}
+            return {band: dict(passage_metadata=metadata, counterpart=counterpart)}
     # Both processes see the same passage metadata even if they poll independently.
     blueprints = {band: blueprint(language, band, skill_version) for band in BASE}
     specs = [blueprints[band].specs[0] for band in BASE]
@@ -70,6 +70,6 @@ def pair_jobs(language, rows, seed, skill_version=MODERN.skill_version):
         raise ReadingError("pair_allocation")
     metadata = Random(seed).choice(options)
     return {
-        band: dict(allocations=allocate(blueprints[band], True, metadata=text))
+        band: dict(passage_metadata=passage_plan(blueprints[band], metadata=text))
         for band, text in zip(BASE, metadata, strict=True)
     }

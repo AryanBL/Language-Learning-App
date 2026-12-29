@@ -145,6 +145,7 @@ class RecordingBank:
             result = deepcopy(self.rows[params[0]])
         elif "SET status='accepted'" in query:
             self.accepted.append(params[0].obj)
+            self.rows[params[-1]]["provenance"] = deepcopy(params[-2].obj)
         return SimpleNamespace(rowcount=1, fetchone=lambda: result, fetchall=list)
 
 
@@ -158,6 +159,10 @@ def test_scoped_repair_runs_the_normal_lifecycle(outcome):
 
         def complete(self, schema, operation, data, system):
             response, model, usage = super().complete(schema, operation, data, system)
+            if data.get("segment") == bank.preflight.PLANNING and outcome == "unchanged":
+                response["opportunities"] = [
+                    q for q in response["opportunities"] if q["id"] != "o-11"
+                ]
             if operation == "review":
                 if outcome == "recovered" and not self.deferred:
                     self.deferred = True
@@ -198,7 +203,9 @@ def test_scoped_repair_runs_the_normal_lifecycle(outcome):
     store, content = RecordingBank(), RepairContent()
     ctx, allocations, _, _ = reviewer_benchmark._source()
     result = bank.generate(
-        store, "en", ctx.blueprint_id, content, fixture=True, allocations=allocations,
+        store, "en", ctx.blueprint_id, content, fixture=True, passage_metadata=bank.PassagePlan(
+            genre=allocations[0].genre, topic=allocations[0].topic,
+        ),
     )
     if outcome == "recovered":
         assert result.reasons[-1] == "review_pending"

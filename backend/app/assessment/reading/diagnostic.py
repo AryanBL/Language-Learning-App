@@ -26,14 +26,17 @@ from app.config import get_settings
 from app.migrate import migrate
 
 from . import attempt_log, bank, configuration, ledger, policy_v6
+from .allocation import passage_plan
 from .profiles import MODERN
-from .skill import Allocation, select_allocations
+from .skill import PassagePlan
 
-TRACE_FORMAT = 1
+TRACE_FORMAT = 2
 BUDGET_FIELDS = (
     "reading_max_calls_per_module", "reading_max_http_attempts",
     "reading_module_deadline_seconds", "reading_passage_attempts", "reading_question_attempts",
     "reading_length_repairs", "reading_recovery_max_attempts", "reading_similarity_enabled",
+    "reading_opportunity_discovery_max_completion_tokens",
+    "reading_opportunity_review_max_completion_tokens",
     "reading_free_spacing_seconds", "reading_custom_spacing_seconds",
     "reading_custom_retry_base_seconds", "reading_provider_failure_threshold",
     "reading_provider_cooldown_seconds", "reading_provider_configuration_cooldown_seconds",
@@ -57,20 +60,20 @@ class WireTrace:
         self.replay = replay
         self.save = save
         self.exchanges = iter(trace["exchanges"])
-        self.allocations = iter(trace["allocations"])
+        self.passage_plans = iter(trace["passage_plans"])
         self.candidate_ids = iter(trace["candidate_ids"])
         self.used = 0
 
-    def allocate(self, blueprint):
+    def choose_passage(self, blueprint):
         if self.replay:
-            allocations = next(self.allocations, None)
-            if allocations is None:
-                raise Unreplayable("Missing allocation for the next candidate")
-            return [Allocation.model_validate(row) for row in allocations]
-        allocations = select_allocations(blueprint, randomize=True)
-        self.trace["allocations"].append([row.model_dump(mode="json") for row in allocations])
+            metadata = next(self.passage_plans, None)
+            if metadata is None:
+                raise Unreplayable("Missing passage metadata")
+            return PassagePlan.model_validate(metadata)
+        metadata = passage_plan(blueprint, randomize=True)
+        self.trace["passage_plans"].append(metadata.model_dump(mode="json"))
         self.save()
-        return allocations
+        return metadata
 
     def candidate_id(self):
         if self.replay:
@@ -139,7 +142,7 @@ def load_trace(directory):
             or trace["blueprint"] not in policy_v6.BLUEPRINTS
             or not isinstance(trace["finished"], bool)
             or not isinstance(trace["candidate_ids"], list)
-            or not isinstance(trace["allocations"], list)
+            or not isinstance(trace["passage_plans"], list)
             or not isinstance(trace["exchanges"], list)
             or trace["entry_point"] not in {"generate", "resume_review"}
             or set(trace["budgets"]) != set(BUDGET_FIELDS)
@@ -153,9 +156,8 @@ def load_trace(directory):
             raise Unreplayable("Pending checkpoint does not match the recorded configuration")
         for candidate_id in trace["candidate_ids"]:
             UUID(candidate_id)
-        for allocation in trace["allocations"]:
-            for row in allocation:
-                Allocation.model_validate(row)
+        for metadata in trace["passage_plans"]:
+            PassagePlan.model_validate(metadata)
         for exchange in trace["exchanges"]:
             if (
                 not isinstance(exchange["request"], dict)
@@ -300,7 +302,7 @@ def run(db, trace, *, replay, save=lambda: None):
         else:
             result = bank.generate(
                 db, "en", trace["blueprint"], content, snapshot=Jsonb(trace["snapshot"]),
-                allocate_slots=wire.allocate, candidate_id_factory=wire.candidate_id,
+                choose_passage=wire.choose_passage, candidate_id_factory=wire.candidate_id,
             )
     except PartialReplay:
         partial = True
@@ -362,7 +364,7 @@ def main():
                 "blueprint": args.blueprint,
                 "snapshot": configuration.current_config("en").model_dump(mode="json"),
                 "budgets": {key: getattr(settings, key) for key in BUDGET_FIELDS},
-                "allocations": [], "exchanges": [], "candidate_ids": [],
+                "passage_plans": [], "exchanges": [], "candidate_ids": [],
             }
             if args.recover_from:
                 prior = load_trace(args.recover_from)

@@ -48,8 +48,6 @@ from app.assessment.reading.text import (
 )
 from app.footprints import traced
 
-from . import policy_v6
-
 LEAKAGE = re.compile(
     r"(?im)(?:^|[\[{])\s*[\"']?(?:answer_key|accepted_variants|reviewer_answers|"
     r"private_answers|correct_answer|generation_rationale)[\"']?\s*[:=]"
@@ -361,8 +359,7 @@ def validate_public(
             require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
             if is_weighted(ctx.skill_version):
                 require(
-                    all(u.difficulty == spec.difficulty_bands.get(u.competency) for u in units)
-                    and Counter(u.difficulty for u in units) == policy_v6.QUOTAS[bp.id],
+                    Counter(u.difficulty for u in units) == spec.difficulty_quota,
                     "difficulty_mix",
                 )
             if spec.paragraphs:
@@ -386,8 +383,10 @@ def validate_public(
                 require(
                     passage.genre == allocation.genre
                     and passage.topic == allocation.topic
-                    and Counter(families) == Counter(allocation.families)
-                    and Counter(competencies) == Counter(allocation.competencies),
+                    and [(u.family, u.competency, u.difficulty) for u in units] == list(zip(
+                        allocation.families, allocation.competencies, allocation.difficulties,
+                        strict=True,
+                    )),
                     "allocation",
                 )
             for unit in units:
@@ -400,8 +399,7 @@ def validate_public(
                         ),
                         "placeholder_prompt",
                     )
-                    if allocations:
-                        require(unit.competency in COMPATIBLE[unit.family], "incompatible_task")
+                    require(unit.competency in COMPATIBLE[unit.family], "incompatible_task")
                 require(
                     unit.target_band == spec.band and bool(unit.prompt.strip()), "invalid_prompt"
                 )

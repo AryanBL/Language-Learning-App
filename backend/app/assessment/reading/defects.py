@@ -107,7 +107,7 @@ GUIDANCE = {
     "multiple_defensible_antecedents": "Reconstruct the question around a unique relation.",
     "distractor_difficulty_mismatch": "Match the allocated CEFR level and retain a unique answer.",
     "reference_context": "Use a validated occurrence and its supporting frozen context.",
-    "infeasible_question_slot": "Develop passage support for the allocated reading operation.",
+    "no_feasible_allocation": "Develop supported opportunities meeting the assessment contract.",
     "whole_passage_evidence": "Cite different paragraphs for the overall interpretation.",
     "placeholder_option": "Replace each placeholder with a plausible unused matching option.",
     "paragraph_evidence_mismatch": (

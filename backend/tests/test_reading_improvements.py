@@ -955,9 +955,9 @@ class RecoveryFixture:
         return self.fixture.complete(operation, data), "fixture", {"total_tokens": 1}
 
 
-def _pending(db, *, allocations=None):
+def _pending(db, *, metadata=None):
     provider = RecoveryFixture()
-    result = bank.generate(db, "en", "B2", provider, fixture=True, allocations=allocations)
+    result = bank.generate(db, "en", "B2", provider, fixture=True, passage_metadata=metadata)
     assert "review_pending" in result.reasons
     pending = _reading_rows(db)[-1]
     assert pending["provenance"]["outcome"] == "review_pending"
@@ -981,15 +981,13 @@ def test_resume_review_matches_original_and_uses_real_approval(recovery_database
         _, original_input, original_system = next(
             call for call in provider.calls if call[0] == "review"
         )
-        allocations = [
-            bank.Allocation.model_validate(allocation)
-            for allocation in pending["provenance"]["review_input"]["allocations"]
-        ]
+        selection, = pending["provenance"]["review_input"]["allocations"]
+        metadata = bank.PassagePlan(genre=selection["genre"], topic=selection["topic"])
         normal_provider = RecoveryFixture()
         normal_provider.pending = False
         with db.transaction(force_rollback=True):
             normal_result = bank.generate(
-                db, "en", "B2", normal_provider, fixture=True, allocations=allocations,
+                db, "en", "B2", normal_provider, fixture=True, passage_metadata=metadata,
             )
             assert not normal_result.reasons
             normal = _reading_rows(db)[-1]
@@ -998,7 +996,7 @@ def test_resume_review_matches_original_and_uses_real_approval(recovery_database
         def no_reallocation(*args, **kwargs):
             pytest.fail("Recovery attempted to allocate new questions")
 
-        monkeypatch.setattr(bank, "select_allocations", no_reallocation)
+        monkeypatch.setattr(bank, "select_opportunities", no_reallocation)
         result = bank.resume_review(db, pending["id"], provider)
         assert not result.reasons
         _, recovered_input, recovered_system = provider.calls[-1]
@@ -1088,11 +1086,9 @@ def test_concurrent_recovery_claim_atomic(recovery_database):
 def test_resume_review_rejects_duplicate_with_shared_checks(recovery_database):
     with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
         pending, provider = _pending(db)
-        allocations = [
-            bank.Allocation.model_validate(allocation)
-            for allocation in pending["provenance"]["review_input"]["allocations"]
-        ]
-        other, other_provider = _pending(db, allocations=allocations)
+        selection, = pending["provenance"]["review_input"]["allocations"]
+        metadata = bank.PassagePlan(genre=selection["genre"], topic=selection["topic"])
+        other, other_provider = _pending(db, metadata=metadata)
         assert not bank.resume_review(db, pending["id"], provider).reasons
         assert bank.resume_review(db, other["id"], other_provider).reasons
         assert [row["status"] for row in _reading_rows(db)] == ["accepted", "rejected"]

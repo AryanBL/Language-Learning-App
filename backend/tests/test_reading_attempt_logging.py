@@ -80,7 +80,7 @@ def test_c1_attempt_report_contains_all_stages(local_bank):
     assert "author_answers" in report
     assert "canonical-review" in report
     assert content.calls == [
-        "passage", "question_feasibility", "reference_review", "questions", "review",
+        "passage", "question_feasibility", "opportunity_review", "questions", "review",
     ]
 
 
@@ -175,7 +175,7 @@ def test_retry_and_resume_preserve_original_review_artifacts(local_bank, databas
     assert (path / "timeline.md").read_bytes().startswith(old_timeline)
     assert all(event.read_bytes() == value for event, value in original.items())
     assert content.calls == [
-        "passage", "question_feasibility", "reference_review", "questions", "review",
+        "passage", "question_feasibility", "opportunity_review", "questions", "review",
     ]
 
 
@@ -368,7 +368,7 @@ def test_full_review_runs_again_after_scoped_revision(local_bank):
     result = bank.generate(local_bank, "en", "B2", content, fixture=True)
     assert result.module_id, result.reasons
     assert content.calls == [
-        "passage", "question_feasibility", "reference_review", "questions",
+        "passage", "question_feasibility", "opportunity_review", "questions",
         "review", "refine", "review",
     ]
     ((path, metadata),) = read_journal(root())

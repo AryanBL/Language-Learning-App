@@ -12,4 +12,8 @@ TABLE_COMPLETION: Compare attributes using 2–4 headers. Each prompt is one row
 FLOWCHART_COMPLETION: Reconstruct an actual sequence or causal process using consecutive steps.
 SHORT_ANSWER: Request one specific fact with a unique complete extract.
 VOCABULARY_IN_CONTEXT: Quote a word and identify its paragraph. Four grammatical alternatives a–d should distinguish contextual senses.
-REFERENCE_IDENTIFICATION: "While writing the passage, name a concrete person or object, then refer back to it with a third-person pronoun unique in that paragraph. Count occurrences in that paragraph: the pronoun must appear exactly once, counting uppercase and lowercase together. If it repeats or the passage uses I/we/you, revise the passage so exactly one third-person pronoun remains. Copy that pronoun alone as expression. The referent must be at most four words, copied verbatim from the passage, and identical to the correct option's text. Other options are different short noun phrases. Never use implied readers, speakers, you or your. Include credible competing referents."
+REFERENCE_IDENTIFICATION: >-
+  Resolve the exact marked pronoun or nominal expression, including a specified repeated
+  occurrence. The passage supports one antecedent of at most four words and three credible
+  competing antecedent spans. Evaluate grammatical agreement, semantic compatibility,
+  contextual plausibility and elimination evidence at the intended item difficulty.

@@ -4,13 +4,13 @@ Reading v2.6.0 serves a single timed assessment with a B2 passage and a C1 passa
 
 ## Bank execution
 
-The foreground worker rechecks demand while holding a PostgreSQL band lock. A new generation attempt creates a private journal and resolves v2.6.0 stage configuration and a pinned blueprint. The block allocator chooses feasible question families, ties each slot to its competency and difficulty, and validates family, extraction, selection and coverage constraints before authoring begins. B2 and C1 use the expanded definitions in the skill's `blueprints/` directory.
+The foreground worker rechecks demand while holding a PostgreSQL band lock. A new generation attempt creates a private journal and pins its blueprint. The worker authors, measures, validates and freezes the passage before discovering question opportunities across the text. An independent pass solves those probes and evaluates their feasibility. The backend selects a legal combination of approved opportunities and sends the selected question blueprints to the author.
 
-The authoring stages generate, measure and if necessary repair a passage. The worker freezes the validated passage and its sentence index before asking for the allocated questions. It stores raw responses before decoding and typed responses before proceeding. The backend assembles stable IDs and validates the passage, allocation, keys and evidence before blind review.
+The final blind reviewer receives the complete passage, the question wording, options and response rules. It independently solves all ten items, anchors evidence and reports severity-classified findings. Approval checks answer agreement, candidate validity and reviewer findings, then runs the duplicate and database compatibility gates.
 
-The reviewer gets the complete passage, the indexed sentences, all public questions, options and the competency definitions. It solves every slot first and then evaluates the assessment. The same response carries independently anchored answers and severity-classified findings. Finding targets and evidence references must resolve against the public packet. Minor findings appear as advisory feedback.
+A defect can trigger a scoped field edit or selection of another approved opportunity. The backend preserves unaffected questions and re-reviews the full module after each semantic edit. A passage repair requires fresh discovery and qualification against the revised text.
 
-A question-level defect may trigger a scoped patch. The backend computes scope from the affected slots and their matching-bank dependencies. Patches contain only the requested question slots. A new candidate is needed when the passage contains the defect. Each revision of a frozen candidate goes through full blind review and the same approval function as the first version. Approval rechecks the allocation, candidate and reviewer verdict, then runs the duplicate and database compatibility gates.
+See the [passage-driven generation report](passage-driven-generation.md) for the blueprint contract, example authoring and repair instructions, and inference operation counts.
 
 ## Evidence
 

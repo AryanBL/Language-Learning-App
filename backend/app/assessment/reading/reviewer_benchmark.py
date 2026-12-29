@@ -13,7 +13,7 @@ from .authoring import IndependentSolve
 from .decisions import REJECTING_SEVERITIES
 from .defects import DraftFailure, FailureCategory, categorize
 from .evidence import span_location
-from .skill import select_allocations
+from .fixtures import fixture_allocations
 from .text import ReadingError, matches
 
 
@@ -132,7 +132,7 @@ def _article():
 
 def _source(*, campaign=False):
     ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
-    allocations = select_allocations(ctx.blueprint)
+    allocations = fixture_allocations(ctx.blueprint)
     slots = bank.slot_table(ctx, allocations)
     title, paragraphs = _article()
 

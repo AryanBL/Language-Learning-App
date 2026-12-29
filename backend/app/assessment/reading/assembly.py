@@ -33,6 +33,7 @@ from app.assessment.reading.evidence import (
 from app.assessment.reading.sentences import Sentence, sentence_index
 from app.assessment.reading.skill import (
     Allocation,
+    PassagePlan,
     ReadingSkillContext,
 )
 from app.assessment.reading.text import ReadingError, normalization, word_count
@@ -60,7 +61,9 @@ def same_referent(first: str, second: str) -> bool:
     return normalize(first) == normalize(second)
 
 
-def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[dict]:
+def slot_table(
+    ctx: ReadingSkillContext, allocations: list[Allocation] | list[PassagePlan],
+) -> list[dict]:
     slots: list[dict] = [
         {
             "slot": f"passage-{letter}",
@@ -70,11 +73,15 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
             "purpose": spec.genre_purposes[allocation.genre],
             "words": spec.words.model_dump(),
             "questions": [
-                {"slot": f"q-{letter}-{index}", "family": family, "competency": competency}
-                for index, (family, competency) in enumerate(
-                    zip(allocation.families, allocation.competencies, strict=True), 1
+                {
+                    "slot": f"q-{letter}-{index}", "family": family, "competency": competency,
+                    "difficulty": difficulty, "task": task, "opportunity_id": opportunity_id,
+                }
+                for index, (family, competency, difficulty, task, opportunity_id) in enumerate(
+                    zip(allocation.families, allocation.competencies, allocation.difficulties,
+                        allocation.task_ids, allocation.opportunity_ids, strict=True), 1
                 )
-            ],
+            ] if isinstance(allocation, Allocation) else [],
         }
         for letter, spec, allocation in zip(
             "ab"[: len(allocations)], ctx.blueprint.specs, allocations, strict=True
@@ -86,8 +93,6 @@ def slot_table(ctx: ReadingSkillContext, allocations: list[Allocation]) -> list[
         slot["word_budget"] = [
             (slot["words"]["min"] + count - 1) // count, slot["words"]["max"] // count,
         ]
-        for question in slot["questions"]:
-            question["difficulty"] = spec.difficulty_bands[question["competency"]]
     return expand_slots(slots, ctx.blueprint)
 
 

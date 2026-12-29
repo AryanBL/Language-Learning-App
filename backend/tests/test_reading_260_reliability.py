@@ -750,7 +750,10 @@ def test_review_wire_modes_send_matching_schema_and_blind_full_context(mode):
         assert set(quality["required"]) == set(raw["quality"])
         assert len(quality["required"]) == 8
         finding = schema["$defs"]["Finding"]["properties"]
-        targets = {q["slot"] for q in packet["public"]["questions"]} | {"passage-a", "g-e"}
+        targets = {q["slot"] for q in packet["public"]["questions"]} | {
+            target for p in packet["public"]["passages"]
+            for target in [p["slot"], *(group["ref"] for group in p["groups"])]
+        }
         assert set(finding["affected"]["items"]["enum"]) == targets
         passage = packet["public"]["passages"][0]
         assert set(finding["evidence"]["items"]["enum"]) == (
