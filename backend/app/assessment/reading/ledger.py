@@ -6,6 +6,47 @@ from typing import Any
 from app.assessment.text_ai.usage import summarize
 
 
+def retry_counters(calls, candidate_attempts):
+    kinds = Counter(call.get("retry_kind") for call in calls)
+    segments = Counter(call.get("segment") for call in calls if not call.get("transport_retry"))
+    length_repairs = [
+        call["passage_repair"] for call in calls
+        if call.get("passage_repair") and not call.get("transport_retry")
+    ]
+    return {
+        "candidate_attempts": candidate_attempts,
+        "candidate_retries": max(0, candidate_attempts - 1),
+        "passage_draft_repairs": kinds["passage_draft_repairs"],
+        "passage_length_repairs": sum(p.get("mode") != "opportunity" for p in length_repairs),
+        "passage_opportunity_repairs": sum(p.get("mode") == "opportunity" for p in length_repairs),
+        "opportunity_retries": kinds["opportunity_retries"],
+        "transport_retries": kinds["transport_retries"],
+        "provider_response_retries": kinds["provider_response_retries"],
+        "wire_compatibility_retries": sum(
+            attempt.get("compatibility_retry", False)
+            for call in calls for attempt in call.get("inference_attempts") or ()
+        ),
+        "question_generation_repairs": kinds["question_generation_repairs"],
+        "question_refinements": segments["refine"],
+        "independent_review_repairs": kinds["independent_review_repairs"],
+    }
+
+
+def passage_word_counts(calls):
+    measurements = []
+    for call in calls:
+        if call.get("segment") == "passage":
+            count = call.get("passage_words")
+        else:
+            count = call.get("passage_repair", {}).get("repaired_words")
+        if count is not None:
+            measurements.append(count)
+    return {
+        "initial_words": measurements[0] if measurements else None,
+        "final_words": measurements[-1] if measurements else None,
+    }
+
+
 def campaign(rows: list[dict]) -> dict[str, Any]:
     calls = [call for row in rows for call in (row.get("provenance") or {}).get("calls", ())]
     by_stage: Counter[str] = Counter()
@@ -31,8 +72,12 @@ def campaign(rows: list[dict]) -> dict[str, Any]:
                 )
             ] += 1
             outcomes[entry.get("outcome", "unknown")] += 1
+    # Scoped refinements get their own module row and retain the original attempt journal.
+    journals = [(row.get("provenance") or {}).get("attempt_log_id") for row in rows]
+    candidate_attempts = len({journal for journal in journals if journal}) + journals.count(None)
     return {
-        "candidate_attempts": len(rows),
+        "candidate_attempts": candidate_attempts,
+        "retry_counters": retry_counters(calls, candidate_attempts),
         "logical_operations_started": len(calls),
         "logical_operations_completed": sum(
             bool(call.get("outcome") and call["outcome"] != "interrupted") for call in calls

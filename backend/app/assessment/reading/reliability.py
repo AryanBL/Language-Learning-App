@@ -59,8 +59,10 @@ def check_availability(db, config, deadline, *, threshold):
     _blocked(_route_state(db, route_identity(config)), deadline, threshold)
 
 
-def acquire(db, route, spacing, deadline, *, threshold=2, probe_cooldown=60):
+def acquire(db, route, spacing, deadline, *, threshold=2, probe_cooldown=60, wait=sleep):
     while True:
+        if monotonic() >= deadline:
+            raise ProviderError("module_deadline")
         row = db.execute(
             """INSERT INTO reading_provider_cooldowns AS c(route,available_at)
                VALUES (%s,clock_timestamp()+%s*interval '1 second')
@@ -76,7 +78,7 @@ def acquire(db, route, spacing, deadline, *, threshold=2, probe_cooldown=60):
         _blocked(state, deadline, threshold)
         if state and state["delay"] > 0:
             with llm_log.phase("provider_cooldown", seconds=float(state["delay"])):
-                sleep(float(state["delay"]))
+                wait(float(state["delay"]))
 
 
 def report(
@@ -121,16 +123,23 @@ def route_identity(config):
 
 
 @contextmanager
-def route_claim(db, config):
+def route_claim(db, config, *, deadline=None, wait=sleep):
     """Serialize a requested model's calls across workers, including half-open probes."""
     route = route_identity(config)
-    locked = db.execute(
-        """SELECT pg_try_advisory_lock(14270826,
-           hashtext(current_schema() || ':' || %s)) AS locked""",
-        (route,),
-    ).fetchone()["locked"]
-    if not locked:
-        raise ProviderError("route_busy", metadata={"retry_after": 15})
+    while True:
+        if deadline is not None:
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise ProviderError("module_deadline")
+        if db.execute(
+            """SELECT pg_try_advisory_lock(14270826,
+               hashtext(current_schema() || ':' || %s)) AS locked""",
+            (route,),
+        ).fetchone()["locked"]:
+            break
+        if deadline is None:
+            raise ProviderError("route_busy", metadata={"retry_after": 15})
+        wait(min(0.1, remaining))
     try:
         yield route
     finally:

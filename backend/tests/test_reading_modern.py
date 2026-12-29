@@ -6,6 +6,7 @@ from psycopg.types.json import Jsonb
 
 from app.assessment.reading import bank, configuration, diagnostic, preflight
 from app.assessment.reading.fixtures import ReadingFixture, fixture_allocations
+from app.assessment.reading.sentences import FrozenPassageIndex
 from app.assessment.reading.text import ReadingError
 from app.config import get_settings
 
@@ -214,8 +215,18 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
         ]
         packet = next(p for p in packets if p.get("segment") == "question_feasibility")
         passage, = row["public_module"]["passages"]
-        assert [p["text"] for p in packet["frozen_passages"][0]["paragraphs"]] == [
+        frozen, = next(
+            candidate["provenance"]["frozen_passages"] for candidate in trace["candidates"]
+            if "frozen_passages" in candidate["provenance"]
+        )
+        assert [p["text"] for p in frozen["paragraphs"]] == [
             p["text"] for p in passage["paragraphs"]
+        ]
+        index = FrozenPassageIndex.freeze(frozen)
+        assert packet["passage_version"] == index.version
+        assert packet["sentence_index"] == [
+            {"id": sentence.id, "paragraph": sentence.paragraph, "text": sentence.text}
+            for sentence in index.sentences.values()
         ]
 
 

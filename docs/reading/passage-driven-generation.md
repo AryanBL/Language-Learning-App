@@ -1,6 +1,6 @@
 # Passage-driven generation in Reading v2.6.0
 
-A B2 or C1 bank module contains one original passage of 600–750 words, 7–9 paragraphs, and ten scoring units. The complete assessment pairs one module at each passage level. Item difficulty is assigned separately from passage level and competency. The scoring weights, placement thresholds, and twenty-unit assessment are unchanged.
+A B2 or C1 bank module contains one original passage of 600–800 prose words, inclusive, 7–9 paragraphs, and ten scoring units. The complete assessment pairs one module at each passage level. Item difficulty is assigned separately from passage level and competency. The scoring weights, placement thresholds, and twenty-unit assessment are unchanged.
 
 ## Architecture and blueprint
 

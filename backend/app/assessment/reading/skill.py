@@ -280,7 +280,7 @@ def load_reading_skill(
     require(
         spec.difficulty_quota == policy_v6.QUOTAS[blueprint_id]
         and sum(spec.difficulty_quota.values()) == spec.scoring_units_per_passage
-        and (spec.words.min, spec.words.max) == (600, 750)
+        and (spec.words.min, spec.words.max) == (600, 800)
         and spec.words.includes(spec.words.target)
         and (spec.paragraphs.min, spec.paragraphs.max) == (7, 9)
         and (spec.family_max_units_per_passage.keys() & EXTRACTIVE)

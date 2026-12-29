@@ -1,12 +1,15 @@
 """Record and replay the production reading lifecycle in a disposable schema."""
 
 import argparse
+import asyncio
 import json
 import os
+from concurrent.futures import CancelledError, ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from threading import Event
 from uuid import UUID, uuid4
 
 import psycopg
@@ -35,6 +38,8 @@ BUDGET_FIELDS = (
     "reading_max_calls_per_module", "reading_max_http_attempts",
     "reading_module_deadline_seconds", "reading_passage_attempts", "reading_question_attempts",
     "reading_length_repairs", "reading_recovery_max_attempts", "reading_similarity_enabled",
+    "reading_candidate_attempts", "reading_transport_retries", "reading_question_refinements",
+    "reading_independent_review_attempts",
     "reading_opportunity_discovery_max_completion_tokens",
     "reading_opportunity_review_max_completion_tokens",
     "reading_free_spacing_seconds", "reading_custom_spacing_seconds",
@@ -55,7 +60,7 @@ class PartialReplay(Exception):
 class WireTrace:
     """Supply recorded responses at the wire boundary, before production decoding."""
 
-    def __init__(self, trace, *, replay, save):
+    def __init__(self, trace, *, replay, save, cancel_event=None):
         self.trace = trace
         self.replay = replay
         self.save = save
@@ -63,6 +68,7 @@ class WireTrace:
         self.passage_plans = iter(trace["passage_plans"])
         self.candidate_ids = iter(trace["candidate_ids"])
         self.used = 0
+        self.cancel_event = cancel_event
 
     def choose_passage(self, blueprint):
         if self.replay:
@@ -105,6 +111,8 @@ class WireTrace:
             metadata.update({key: operation["metadata"][key] for key in WIRE_FIELDS
                              if key in operation["metadata"]})
             metadata["http_status"] = operation["status"]
+            if operation["error"] == "cancelled":
+                raise PartialReplay
             if operation["error"]:
                 raise ProviderError(operation["error"], operation.get("parameter"))
             return operation["status"], operation["response"].encode("utf-8", "surrogateescape")
@@ -114,9 +122,23 @@ class WireTrace:
             "status": None, "response": None,
         }
         try:
-            status, response = await transport._exchange(
-                config, body, metadata, max_bytes, deadline,
-            )
+            request = transport._exchange(config, body, metadata, max_bytes, deadline)
+            if self.cancel_event is None:
+                status, response = await request
+            else:
+                task = asyncio.create_task(request)
+                try:
+                    while not self.cancel_event.is_set():
+                        done, _ = await asyncio.wait((task,), timeout=0.1)
+                        if done:
+                            break
+                    if self.cancel_event.is_set():
+                        raise CancelledError
+                    status, response = task.result()
+                finally:
+                    if not task.done():
+                        task.cancel()
+                    await asyncio.gather(task, return_exceptions=True)
             operation.update(
                 status=status,
                 response=_clean(bytes(response).decode("utf-8", "surrogateescape"), secrets),
@@ -125,6 +147,12 @@ class WireTrace:
         except ProviderError as exc:
             operation.update(error=exc.code, parameter=exc.parameter,
                              status=metadata.get("http_status"))
+            raise
+        except CancelledError:
+            operation["error"] = "cancelled"
+            raise
+        except Exception as exc:
+            operation["error"] = type(exc).__name__
             raise
         finally:
             operation["metadata"] = {key: metadata[key] for key in WIRE_FIELDS if key in metadata}
@@ -178,7 +206,7 @@ def load_trace(directory):
 
 
 @contextmanager
-def disposable_bank(dsn):
+def disposable_schema(dsn):
     connection = conninfo_to_dict(dsn)
     host = connection.get("host", "")
     if (
@@ -193,10 +221,16 @@ def disposable_bank(dsn):
         try:
             isolated = make_conninfo(dsn, options=f"-c search_path={schema}")
             migrate(isolated)
-            with psycopg.connect(isolated, autocommit=True, row_factory=dict_row) as db:
-                yield db
+            yield isolated
         finally:
             base.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(identifier))
+
+
+@contextmanager
+def disposable_bank(dsn):
+    with disposable_schema(dsn) as isolated:
+        with psycopg.connect(isolated, autocommit=True, row_factory=dict_row) as db:
+            yield db
 
 
 def checkpoint(db, row):
@@ -287,10 +321,13 @@ def outcome(row, *, partial=False):
     }
 
 
-def run(db, trace, *, replay, save=lambda: None):
-    wire = WireTrace(trace, replay=replay, save=save)
-    content = bank.ConfiguredContent(exchange=wire.exchange, replay=replay)
+def run(db, trace, *, replay, save=lambda: None, provider_db=None, cancel_event=None):
+    wire = WireTrace(trace, replay=replay, save=save, cancel_event=cancel_event)
+    content = bank.ConfiguredContent(
+        exchange=wire.exchange, replay=replay, provider_db=provider_db, cancel_event=cancel_event,
+    )
     partial = False
+    failure = None
     result = None
     try:
         if trace["entry_point"] == "resume_review":
@@ -303,27 +340,35 @@ def run(db, trace, *, replay, save=lambda: None):
             result = bank.generate(
                 db, "en", trace["blueprint"], content, snapshot=Jsonb(trace["snapshot"]),
                 choose_passage=wire.choose_passage, candidate_id_factory=wire.candidate_id,
+                session_id=trace.get("session_id"),
             )
     except PartialReplay:
         partial = True
+    except CancelledError:
+        if cancel_event is None:
+            raise
+        failure = ("cancelled", "cancelled")
+    except Exception as exc:
+        if cancel_event is None:
+            raise
+        failure = ("session_error", type(exc).__name__)
     if replay and wire.used != len(trace["exchanges"]):
         raise Unreplayable("Recorded exchanges remain after the production lifecycle stopped")
-    row = db.execute(
-        "SELECT * FROM reading_modules ORDER BY generated_at DESC, id DESC LIMIT 1"
-    ).fetchone()
+    rows = db.execute("SELECT * FROM reading_modules ORDER BY generated_at,id").fetchall()
+    row = rows[-1] if rows else None
     summary = outcome(row, partial=partial)
-    summary["operation_ledger"] = ledger.campaign(db.execute(
-        "SELECT status,provenance FROM reading_modules ORDER BY generated_at,id"
-    ).fetchall())
+    summary["operation_ledger"] = ledger.campaign(rows)
     if result:
         summary["reasons"] = list(result.reasons)
+    if failure:
+        summary.update(outcome=failure[0], reasons=[failure[1]])
     if not replay:
-        trace["finished"] = True
+        trace["finished"] = failure is None
         trace["summary"] = summary
-        trace["candidates"] = db.execute(
-            """SELECT id,skill_version,blueprint_version,status,provenance
-               FROM reading_modules ORDER BY generated_at, id"""
-        ).fetchall()
+        trace["candidates"] = [{key: item[key] for key in (
+            "id", "skill_version", "blueprint_version", "status", "provenance",
+            "candidate", "blind_review", "public_module", "frozen_keys",
+        )} for item in rows]
         if row and row["provenance"].get("outcome") == "review_pending":
             trace["pending"] = {key: row[key] for key in (
                 "id", "language", "blueprint_id", "blueprint_version", "skill_version",
@@ -331,6 +376,153 @@ def run(db, trace, *, replay, save=lambda: None):
             )}
         save()
     return summary
+
+
+def new_trace(settings, blueprint):
+    return {
+        "format": TRACE_FORMAT, "finished": False, "entry_point": "generate",
+        "recorded_at": datetime.now(UTC).isoformat(),
+        "blueprint": blueprint,
+        "snapshot": configuration.current_config("en").model_dump(mode="json"),
+        "budgets": {key: getattr(settings, key) for key in BUDGET_FIELDS},
+        "passage_plans": [], "exchanges": [], "candidate_ids": [],
+    }
+
+
+def save_trace(directory, trace, secrets):
+    temporary = directory / ".trace.json.tmp"
+    temporary.write_text(
+        json.dumps(_clean(trace, secrets), default=str, indent=2), encoding="utf-8",
+    )
+    temporary.replace(directory / "trace.json")
+
+
+def run_campaign(dsn, directory, *, cancel_events=None):
+    """Run each level in its own disposable bank and share only provider admission."""
+    settings = get_settings()
+    secrets = credential_secrets(settings)
+    zone = attempt_log.zone_name()
+    campaign_id = str(uuid4())
+    started = attempt_log.stamp(zone)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+    cancel_events = cancel_events or {}
+    controls = {level: cancel_events.get(level, Event()) for level in policy_v6.BLUEPRINTS}
+
+    def session(level, provider_dsn):
+        started = attempt_log.stamp(zone)
+        session_id = str(uuid4())
+        artifacts = directory / f"{level.lower()}-{session_id}"
+        trace = {"session_id": session_id, "campaign_id": campaign_id, "started": started}
+
+        def save():
+            save_trace(artifacts, trace, secrets)
+
+        try:
+            artifacts.mkdir(mode=0o700)
+            trace.update(new_trace(settings, level))
+            save()
+            if controls[level].is_set():
+                raise CancelledError
+            with (
+                disposable_bank(dsn) as db,
+                psycopg.connect(provider_dsn, autocommit=True, row_factory=dict_row) as provider_db,
+            ):
+                summary = run(
+                    db, trace, replay=False, save=save,
+                    provider_db=provider_db, cancel_event=controls[level],
+                )
+        except Exception as exc:
+            summary = outcome(None)
+            if isinstance(exc, CancelledError):
+                summary.update(outcome="cancelled", reasons=["cancelled"])
+            else:
+                summary.update(outcome="session_error", reasons=[type(exc).__name__])
+            summary["operation_ledger"] = ledger.campaign([])
+        trace.update(completed=attempt_log.stamp(zone), summary=summary)
+        try:
+            save()
+        except OSError as exc:
+            summary["artifact_error"] = type(exc).__name__
+        trace_path = artifacts / "trace.json"
+        return {
+            "session_id": session_id, "level": level, "started": started,
+            "completed": trace["completed"],
+            "trace": str(trace_path.relative_to(directory)) if trace_path.is_file() else None,
+            **summary,
+            "attempts": [
+                {
+                    "candidate_id": str(row["id"]), "status": row["status"],
+                    "attempt_id": row["provenance"].get("attempt_log_id"),
+                    "candidate_attempt": row["provenance"].get("candidate_attempt"),
+                    "refinement_attempt": row["provenance"].get("refinement_attempt"),
+                    **ledger.passage_word_counts(row["provenance"].get("calls", [])),
+                    "stages": row["provenance"].get("stages", {}),
+                    "defects": row["provenance"].get("defects", []),
+                }
+                for row in trace.get("candidates", [])
+            ],
+        }
+
+    results = {}
+    with disposable_schema(dsn) as provider_dsn, ThreadPoolExecutor(
+        max_workers=min(len(controls), settings.reading_generation_concurrency),
+        thread_name_prefix="reading-campaign",
+    ) as executor:
+        sessions = {executor.submit(session, level, provider_dsn): level for level in controls}
+        try:
+            for future in as_completed(sessions):
+                results[sessions[future]] = future.result()
+        except KeyboardInterrupt:
+            for control in controls.values():
+                control.set()
+            for future, level in sessions.items():
+                results[level] = future.result()
+
+    approved = sum(result["bank_approval_completed"] for result in results.values())
+    status = {0: "failed", len(controls): "approved"}.get(approved, "partial_success")
+    report = _clean({
+        "campaign_id": campaign_id, "status": status, "started": started,
+        "completed": attempt_log.stamp(zone), "approved_sessions": approved,
+        "bank_approval_completed": status == "approved",
+        "sessions": {level: results[level] for level in controls},
+    }, secrets)
+    (directory / "campaign.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    sections = [
+        "# Reading assessment campaign",
+        f"Campaign {campaign_id} ran from {started['display']} "
+        f"to {report['completed']['display']}. "
+        f"Status **{status}**. Approved {approved} of {len(controls)} sessions.",
+    ]
+    for level, result in report["sessions"].items():
+        sections.extend([
+            f"## {level}",
+            f"Session {result['session_id']} ran from {result['started']['display']} "
+            f"to {result['completed']['display']}. Outcome **{result['outcome']}**.",
+        ])
+        if result["trace"]:
+            sections.append(f"[Session trace]({result['trace']})")
+        for reason in result.get("reasons", []):
+            sections.append(f"Recorded reason `{reason}`.")
+        if result["attempts"]:
+            rows = [
+                "| Candidate ID | Attempt ID | Initial words | Final words | Status |",
+                "| --- | --- | ---: | ---: | --- |",
+            ]
+            for attempt in result["attempts"]:
+                initial = attempt["initial_words"]
+                final = attempt["final_words"]
+                rows.append(
+                    f"| {attempt['candidate_id']} | {attempt['attempt_id']} | "
+                    f"{initial if initial is not None else '—'} | "
+                    f"{final if final is not None else '—'} | {attempt['status']} |",
+                )
+            sections.append("\n".join(rows))
+        counts = result["operation_ledger"]["retry_counters"]
+        sections.append("\n".join(
+            f"- {kind.replace('_', ' ').capitalize()} `{count}`" for kind, count in counts.items()
+        ))
+    (directory / "README.md").write_text("\n\n".join(sections) + "\n", encoding="utf-8")
+    return report
 
 
 def main():
@@ -342,13 +534,17 @@ def main():
     parser.add_argument("--recover-from", type=Path, help="Saved pending checkpoint for a live run")
     parser.add_argument("--database", default=os.environ.get("PROFILE_TEST_DATABASE_URL"),
                         help="Disposable local Unix-socket PostgreSQL DSN")
-    parser.add_argument("--blueprint", choices=policy_v6.BLUEPRINTS, default="B2")
+    levels = parser.add_mutually_exclusive_group()
+    levels.add_argument("--blueprint", choices=policy_v6.BLUEPRINTS)
+    levels.add_argument(
+        "--campaign", action="store_true", help="Run B2 and C1 as independent sessions",
+    )
     args = parser.parse_args()
     settings = get_settings()
     try:
         configuration.require_active_skill(settings.reading_timed_skill)
         if args.replay:
-            if args.artifacts or args.recover_from:
+            if args.artifacts or args.recover_from or args.campaign:
                 parser.error("--replay uses only its recorded lifecycle context")
             trace = load_trace(args.replay)
             if trace["budgets"] != {key: getattr(settings, key) for key in BUDGET_FIELDS}:
@@ -358,14 +554,9 @@ def main():
                 parser.error("Live diagnostic requires RUN_LIVE_AI_TESTS=1")
             if not args.artifacts:
                 parser.error("--live requires a new --artifacts directory")
-            trace = {
-                "format": TRACE_FORMAT, "finished": False, "entry_point": "generate",
-                "recorded_at": datetime.now(UTC).isoformat(),
-                "blueprint": args.blueprint,
-                "snapshot": configuration.current_config("en").model_dump(mode="json"),
-                "budgets": {key: getattr(settings, key) for key in BUDGET_FIELDS},
-                "passage_plans": [], "exchanges": [], "candidate_ids": [],
-            }
+            if args.campaign and args.recover_from:
+                parser.error("--campaign starts fresh sessions for both levels")
+            trace = new_trace(settings, args.blueprint or "B2") if not args.campaign else None
             if args.recover_from:
                 prior = load_trace(args.recover_from)
                 if not prior.get("pending"):
@@ -377,23 +568,21 @@ def main():
         if not args.database:
             parser.error("Specify a disposable local PostgreSQL DSN with --database")
 
-        if args.live:
-            args.artifacts.mkdir(mode=0o700, parents=True, exist_ok=False)
-
-        def save():
+        if args.campaign:
+            report = run_campaign(args.database, args.artifacts)
+        else:
             if args.live:
-                temporary = args.artifacts / ".trace.json.tmp"
-                temporary.write_text(
-                    json.dumps(_clean(trace, credential_secrets(settings)), default=str, indent=2),
-                    encoding="utf-8",
-                )
-                temporary.replace(args.artifacts / "trace.json")
+                args.artifacts.mkdir(mode=0o700, parents=True, exist_ok=False)
 
-        with disposable_bank(args.database) as db:
-            report = run(db, trace, replay=bool(args.replay), save=save)
+            def save():
+                if args.live:
+                    save_trace(args.artifacts, trace, credential_secrets(settings))
+
+            with disposable_bank(args.database) as db:
+                report = run(db, trace, replay=bool(args.replay), save=save)
     except Unreplayable as exc:
         parser.exit(2, f"Unreplayable: {exc}\n")
-    except (KeyError, TypeError, ValueError, psycopg.Error) as exc:
+    except (KeyError, OSError, TypeError, ValueError, psycopg.Error) as exc:
         parser.exit(
             2, f"Diagnostic could not run ({type(exc).__name__}). Check trace and database.\n",
         )

@@ -16,6 +16,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from app.assessment.text_ai.usage import summarize
 
+from . import ledger
+
 SECRETS = re.compile(
     r"authorization|cookie|api[-_ ]?key|access[-_ ]?token|secret|password|credential|headers",
     re.I,
@@ -248,7 +250,9 @@ class AttemptLog:
         statuses = {event["stage"]: event["status"] for event in events if event["status"]}
         rejections = [event for event in events if event["section"] == "Rejection reasons"]
         operations = [event for event in events if event["event"] == "operation-started"]
-        completed = last if last["status"] in {"approved", "rejected", "failed"} else None
+        completed = last if last["status"] in {
+            "approved", "rejected", "failed", "cancelled",
+        } else None
         outcome = (completed["data"] or {}) if completed else {}
         routes = next(
             (row["data"] for row in events if row["event"] == "stage-routes"),
@@ -270,6 +274,8 @@ class AttemptLog:
             "stage_statuses": statuses,
             "operation_count": len(operations),
             "usage": outcome.get("usage"),
+            "passage_word_counts": outcome.get("passage_word_counts"),
+            "retry_counters": outcome.get("retry_counters"),
             "provider_and_model": routes,
             "validation_outcomes": [
                 {"stage": row["stage"], "status": row["status"], "artifact": row["artifact"]}
@@ -363,6 +369,10 @@ class AttemptLog:
                 "chain_operations": info.get("content_operations", "Unknown"),
                 "elapsed_ms": round((completed_at - created_at).total_seconds() * 1000),
                 "usage": usage,
+                "passage_word_counts": ledger.passage_word_counts(calls),
+                "retry_counters": info.get("retry_counters") or ledger.retry_counters(
+                    calls, 1,
+                ),
                 "stages": info.get("stages", {}),
                 "reported_cost": total_cost or "Not available",
             },

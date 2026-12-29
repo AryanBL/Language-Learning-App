@@ -140,9 +140,13 @@ class Settings(BaseSettings):
     reading_worker_language: Literal["en"] = "en"
     reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
+    reading_candidate_attempts: int = Field(default=4, ge=1, le=4)
     reading_passage_attempts: int = Field(default=2, ge=1, le=3)
     reading_question_attempts: int = Field(default=2, ge=1, le=3)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
+    reading_transport_retries: int = Field(default=2, ge=0, le=2)
+    reading_question_refinements: int = Field(default=3, ge=0, le=3)
+    reading_independent_review_attempts: int = Field(default=3, ge=1, le=3)
     reading_passage_model: str = ""
     reading_passage_repair_model: str = ""
     reading_questions_model: str = ""

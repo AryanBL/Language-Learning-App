@@ -323,7 +323,7 @@ def test_generation_batches_complete_passage_and_freezes_the_plan(monkeypatch, l
     extra = ["length_repair", *preflight.STAGES] if mode == "repair" else []
     assert content.calls == ["passage", *preflight.STAGES, *extra, "questions", "review"]
     (candidate,) = store.accepted
-    assert 600 <= candidate["passages"][0]["word_count"] <= 750
+    assert 600 <= candidate["passages"][0]["word_count"] <= 800
     assert len(candidate["scoring_units"]) == 10
     assert candidate["passages"][0]["id"] == identifier(result.module_id, "passage", "passage-a")
     packets = dict(content.packets)

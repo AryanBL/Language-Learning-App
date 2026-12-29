@@ -32,6 +32,14 @@ python scripts/diagnostics.py --attempts --trace ATTEMPT_UUID
 python scripts/diagnostics.py --trace ATTEMPT_UUID --call 1
 ```
 
+## B2 and C1 campaigns
+
+The Reading diagnostic supports `--live --campaign` with the existing live opt-in, an explicit disposable local database, and a new `--artifacts` directory. Each level has its own disposable bank, session UUID, trace, and attempt journals. Up to `READING_GENERATION_CONCURRENCY` sessions can run together. Sessions share the provider route's request admission, cooldown, and rate-limit state within the campaign. Requests to a route with capacity for one call wait for admission within the session's deadline.
+
+The campaign's `README.md` and `campaign.json` report both session outcomes and the total approved. A campaign with one approval has status `partial_success`, and the CLI returns a failing exit status whenever either approval is missing. The private session trace captures lifecycle data and links candidate IDs to their attempt journals. Both reports record local and UTC times.
+
+Candidate retries, targeted passage-length repairs, transport retries, question-generation repairs, scoped question refinements, and independent-review repairs have separate counters. The attempt journal records the computed initial and final prose counts and the result of each repair. Operation, HTTP request, and time budgets still apply across the session.
+
 ## Sanitized example
 
 A synthetic C1 run completes with three logical stages.
@@ -64,8 +72,8 @@ Created 2026-12-27 21:25:15 +0330 (Asia/Tehran). Noted status: rejected.
 
 code                    passage_length
 observed                9
-expected                600–750 prose words; aim for 675
-required_correction     600–750 prose words; aim for 675
+expected                600–800 prose words; aim for 675
+required_correction     600–800 prose words; aim for 675
 
 ## Final result
 

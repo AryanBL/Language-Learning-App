@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter
+from concurrent.futures import CancelledError
 from contextlib import nullcontext
 from copy import deepcopy
 from dataclasses import asdict, dataclass, replace
@@ -20,7 +21,7 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from app.assessment import llm_log
-from app.assessment.reading import configuration, preflight, refinement, reliability
+from app.assessment.reading import configuration, ledger, preflight, refinement, reliability
 from app.assessment.reading import review_contract as reviewed
 from app.assessment.reading.assembly import (
     Assembly,
@@ -112,7 +113,6 @@ TRANSIENT_ERRORS = frozenset(
     {"rate_limit", "timeout", "connection", "dns_failure", "provider_error"}
 )
 IMMEDIATE_RETRIES = TRANSIENT_ERRORS - {"rate_limit"}
-TRANSIENT_RETRIES = 2
 
 def _safe_word_aim(words: dict) -> int:
     return words["target"]
@@ -927,17 +927,20 @@ def _segment_prompt(segment, data):
                 "paragraph replacements with their original refs. Do not write questions."
             )
         action = "Expand" if repair["target_words"] > repair["original_words"] else "Compress"
+        distance = "shortfall" if action == "Expand" else "excess"
         return (
             f"\n{action} only the listed paragraph refs in the supplied {plan['genre']}. "
             f"The passage has {repair['original_words']} words. Aim for "
             f"{repair['target_words']} after assembly ({words['min']}–{words['max']} required). "
-            f"{action} by at least {repair['minimum_change']} words to enter the range, "
+            f"The exact {distance} is {repair['minimum_change']} words. "
+            f"{action} by at least that amount to enter the range, "
             f"and aim for a net change of {abs(repair['target_change'])} words. "
             "For each listed ref, write a complete paragraph of about target_words prose "
             "words. Count each replacement before returning. All unlisted paragraphs stay "
             "in place and their total is included in unchanged_words. Use the prior attempt's "
             "measured result if supplied. Follow each paragraph's development objective. "
-            "Preserve the topic, chronology, viewpoint, facts, attribution and transitions. "
+            "Preserve the argument, meaning, structure, important evidence, voice and transitions. "
+            "Keep existing sentences where possible and make the change naturally in place. "
             "Maintain the assigned level and required competency coverage. "
             f"{plan['complexity']} "
             "For compression, combine redundant explanations and preserve details needed "
@@ -1030,8 +1033,15 @@ def _development_plan(plan, count):
 def _repair_plan(plan, passage, counts):
     paragraphs = passage["paragraphs"]
     rows = _development_plan(plan, len(paragraphs))
-    target = rows["target_words"]
+    words = plan["words"]
     current = counts["passage_words"]
+    shortfall = max(0, words["min"] - current)
+    excess = max(0, current - words["max"])
+    minimum_change = shortfall + excess
+    target = rows["target_words"]
+    if 0 < minimum_change <= 20:
+        # A near miss only needs a small edit and a modest buffer.
+        target = min(target, words["min"] + 10) if shortfall else max(target, words["max"] - 10)
     expand = current < target
     remaining = abs(target - current)
     eligible = []
@@ -1042,9 +1052,12 @@ def _repair_plan(plan, passage, counts):
         capacity = max(0, difference if expand else -difference)
         if capacity:
             eligible.append((capacity, row | {"ref": paragraph["ref"]}, actual))
+    eligible.sort(key=lambda entry: -entry[0])
+    if 0 < minimum_change <= 20 and (expand or eligible[0][2] >= 2 * remaining):
+        eligible = eligible[:1]
     capacity_left = sum(capacity for capacity, _, _ in eligible)
     selected = []
-    for capacity, row, actual in sorted(eligible, key=lambda entry: -entry[0]):
+    for capacity, row, actual in eligible:
         amount = round(remaining * capacity / capacity_left)
         capacity_left -= capacity
         if not amount:
@@ -1061,7 +1074,7 @@ def _repair_plan(plan, passage, counts):
         "original_words": current,
         "target_words": target,
         "target_change": target - current,
-        "minimum_change": max(plan["words"]["min"] - current, current - plan["words"]["max"], 0),
+        "minimum_change": minimum_change,
         "unchanged_words": current - sum(row["original_words"] for row in selected),
         "paragraphs": sorted(selected, key=lambda row: row["ref"]),
     }
@@ -1377,6 +1390,7 @@ def _prepare_passage(request, data, index, blueprint, metadata, remaining, recor
                     {"code": d.code, "path": d.path, "expected": d.expected}
                     for d in exc.defects
                 ]
+                review_data["_retry_kind"] = "opportunity_retries"
             else:
                 break
         rejected.update(review_rejections)
@@ -1452,6 +1466,7 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
 
     def request(schema, segment, data, attempts, reserve):
         data = {**data, "segment": segment, "_http_reserve": reserve}
+        transport_retries = 0
         for attempt in range(attempts):
             if not room(1 + reserve):
                 break
@@ -1474,7 +1489,19 @@ def _author_module(ask, room, record_failure, details, settings, ctx, metadata, 
                     | IMMEDIATE_RETRIES
                     | reliability.OPERATION_RETRIES
                 )
-                if attempt + 1 < attempts and code in retryable and room(1 + reserve):
+                transport_error = code in IMMEDIATE_RETRIES
+                if (
+                    attempt + 1 < attempts and code in retryable and room(1 + reserve)
+                    and (
+                        not transport_error
+                        or transport_retries < settings.reading_transport_retries
+                    )
+                ):
+                    transport_retries += int(transport_error)
+                    data["_retry_kind"] = "transport_retries" if transport_error else {
+                        "passage": "passage_draft_repairs",
+                        "questions": "question_generation_repairs",
+                    }.get(segment, "opportunity_retries")
                     record_failure(exc, terminal=False)
                     continue
                 raise
@@ -1691,7 +1718,7 @@ def _compatible_alternative(config, issue, *, optional_disable):
 class ConfiguredContent:
     max_http_attempts_per_operation = 1
 
-    def __init__(self, *, exchange=None, replay=False) -> None:
+    def __init__(self, *, exchange=None, replay=False, provider_db=None, cancel_event=None) -> None:
         self.settings = get_settings()
         self.exchange = exchange
         self.require_credentials = not (replay and exchange is not None)
@@ -1699,8 +1726,17 @@ class ConfiguredContent:
         self.metadata: dict[str, Any] = {}
         self.deadline: float | None = None
         self.db = None
+        self.provider_db = provider_db
+        self.cancel_event = cancel_event
         self.compatibility_room = None
         self.persist_attempt = None
+
+    def wait(self, seconds=0):
+        if self.cancel_event is None:
+            if seconds:
+                sleep(seconds)
+        elif self.cancel_event.wait(seconds):
+            raise CancelledError
 
     @traced
     def complete(self, schema, operation, data, system):
@@ -1957,7 +1993,8 @@ class ConfiguredContent:
                     ),
                 )
 
-            paced = self.db is not None and self.deadline is not None
+            provider_db = self.provider_db if self.provider_db is not None else self.db
+            paced = provider_db is not None and self.deadline is not None
             spacing = self.settings.reading_free_spacing_seconds if keyed_route else 0
             custom_spacing = self.settings.reading_custom_spacing_seconds
             if keyed_route and custom_spacing is not None:
@@ -1973,17 +2010,25 @@ class ConfiguredContent:
                 ):
                     try:
                         reliability.check_availability(
-                            self.db, questions_route, self.deadline, threshold=threshold,
+                            provider_db, questions_route, self.deadline, threshold=threshold,
                         )
                     except ProviderError as exc:
                         exc.metadata["preflight_stage"] = "questions"
                         raise
-            claim = reliability.route_claim(self.db, config) if paced else nullcontext()
+            claim = nullcontext()
+            if paced:
+                claim = reliability.route_claim(
+                    provider_db, config,
+                    deadline=self.deadline if self.provider_db is not None else None,
+                    wait=self.wait,
+                )
             with claim as route:
+                self.wait()
                 if paced:
                     reservation = reliability.acquire(
-                        self.db, route, spacing, self.deadline, threshold=threshold,
+                        provider_db, route, spacing, self.deadline, threshold=threshold,
                         probe_cooldown=self.settings.reading_provider_cooldown_seconds,
+                        wait=self.wait,
                     )
                 if self.deadline is not None:
                     left = self.deadline - monotonic()
@@ -2019,6 +2064,7 @@ class ConfiguredContent:
                     if segment == "questions" and packet.get("sentence_index"):
                         packet.pop("frozen_passages", None)
                     for index in range(2):
+                        self.wait()
                         if self.deadline is not None:
                             left = self.deadline - monotonic()
                             if left <= 0:
@@ -2082,14 +2128,15 @@ class ConfiguredContent:
                             raise error
                         if paced:
                             reservation = reliability.acquire(
-                                self.db, route, spacing, self.deadline, threshold=threshold,
+                                provider_db, route, spacing, self.deadline, threshold=threshold,
                                 probe_cooldown=self.settings.reading_provider_cooldown_seconds,
+                                wait=self.wait,
                             )
                         transport_config = alternative
                 finally:
                     if paced and (returned or error and error.code in reliability.ROUTE_FAILURES):
                         reliability.report(
-                            self.db, route, spacing, reservation, error,
+                            provider_db, route, spacing, reservation, error,
                             threshold=threshold,
                             cooldown=self.settings.reading_provider_cooldown_seconds,
                             configuration_cooldown=(
@@ -2972,7 +3019,7 @@ def _resume_claimed(db, module_id, content, *, semantic, candidate_id_factory):
         )
         return _resume_candidate(db, module_id, content, row, semantic, candidate_id_factory)
     except BaseException as exc:
-        if not isinstance(exc, OSError):
+        if not isinstance(exc, OSError) and journal.status == "running":
             journal.finish("interrupted")
         raise
     finally:
@@ -3311,7 +3358,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         slots = frozen["slots"]
         if not repair:
             review_warnings: list[str] = []
-            for review_attempt in range(profile.max_review_attempts):
+            for review_attempt in range(settings.reading_independent_review_attempts):
                 if not room(1):
                     return exhausted()
                 try:
@@ -3379,7 +3426,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 if (
                     retry_response
                     and next_feedback != data.get("defects")
-                    and review_attempt + 1 < profile.max_review_attempts
+                    and review_attempt + 1 < settings.reading_independent_review_attempts
                     and room(1)
                 ):
                     provenance.setdefault("recovery_events", []).append({
@@ -3424,7 +3471,8 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             meta["refinement_state"] = "unrepairable"
             return fail("recovery_educational_rejection", FailureCategory.EDUCATIONAL, code)
         if (
-            provenance.get("retry_count", 0) + meta.get("refinements", 0) >= profile.max_refinements
+            provenance.get("refinement_attempt", 0) + meta.get("refinements", 0)
+            >= settings.reading_question_refinements
             or not budget_room(2)
         ):
             meta["refinement_state"] = "budget_exhausted"
@@ -3610,17 +3658,18 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
 
 @traced
 @llm_log.workflow("reading")
-def generate(db, language, blueprint_id, content: ContentProvider, **options):
+def generate(db, language, blueprint_id, content: ContentProvider, *, session_id=None, **options):
     settings = get_settings()
+    session_id = session_id or str(uuid4())
     journal = attempt_log.AttemptLog.create(
         settings.reading_attempt_log_directory, secrets=credential_secrets(settings),
         reading_skill_version=configuration.MODERN.skill_version,
         blueprint_version=configuration.BLUEPRINT_VERSION, cefr_level=blueprint_id,
-        language=language,
+        language=language, session_id=session_id,
     )
     token = attempt_log.CURRENT.set(journal)
     try:
-        result = _generate(db, language, blueprint_id, content, **options)
+        result = _generate(db, language, blueprint_id, content, session_id=session_id, **options)
         journal = attempt_log.current()
         if journal.status == "running":
             journal.finish(
@@ -3631,7 +3680,9 @@ def generate(db, language, blueprint_id, content: ContentProvider, **options):
         journal = attempt_log.current()
         if not isinstance(exc, OSError):
             journal.finish(
-                "interrupted" if not isinstance(exc, Exception) else "failed",
+                "cancelled" if isinstance(exc, CancelledError) else (
+                    "interrupted" if not isinstance(exc, Exception) else "failed"
+                ),
                 reason=str(exc) if isinstance(exc, ReadingError) else type(exc).__name__,
             )
         raise
@@ -3655,8 +3706,9 @@ def _generate(
     snapshot: Jsonb | None = None,
     choose_passage=None,
     candidate_id_factory=uuid4,
+    session_id=None,
 ):
-    llm_log.bind(language=language, blueprint=blueprint_id)
+    llm_log.bind(language=language, blueprint=blueprint_id, session_id=session_id)
     llm_log.event("started")
     settings = get_settings()
     if snapshot is None:
@@ -3727,15 +3779,20 @@ def _generate(
     http_limit = settings.reading_max_http_attempts or settings.reading_max_calls_per_module
     requests = 0
     reservation_size = getattr(content, "max_http_attempts_per_operation", 1)
+    wait = sleep
     if isinstance(content, ConfiguredContent):
         content.db = db
         content.deadline = deadline
+        wait = content.wait
+        wait(0)
 
-    def room(count):
+    def room(count, *, require_time=False):
+        in_time = monotonic() < deadline
+        if require_time and not in_time:
+            raise DraftFailure(Defect("provider_transport", "module_deadline"))
         return (
-            calls + count <= settings.reading_max_calls_per_module
+            in_time and calls + count <= settings.reading_max_calls_per_module
             and requests + count * reservation_size <= http_limit
-            and monotonic() < deadline
         )
 
     stage_configuration = (
@@ -3751,6 +3808,12 @@ def _generate(
     budgets = {
         "operations": settings.reading_max_calls_per_module, "http": http_limit,
         "recovery_attempts": settings.reading_recovery_max_attempts,
+        "candidate_attempts": settings.reading_candidate_attempts,
+        "length_repairs_per_candidate": settings.reading_length_repairs,
+        "transport_retries_per_operation": settings.reading_transport_retries,
+        "question_attempts_per_stage": settings.reading_question_attempts,
+        "question_refinements_per_candidate": settings.reading_question_refinements,
+        "independent_review_attempts": settings.reading_independent_review_attempts,
         "deadline_at": (
             datetime.now(UTC) + timedelta(seconds=settings.reading_module_deadline_seconds)
         ).isoformat(),
@@ -3764,12 +3827,25 @@ def _generate(
     last_rejection = None
     refinement_history: list[dict] = []
     identifier_namespace = None
-    for attempt in range(1 + profile.max_refinements):
+    candidate_attempts = refinements = 0
+    refinement_limit = min(profile.max_refinements, settings.reading_question_refinements)
+    for attempt in range(settings.reading_candidate_attempts * (1 + refinement_limit)):
+        if isinstance(content, ConfiguredContent):
+            wait(0)
         if not room(2 if permitted_scope else GENERATION_OPERATIONS):
             break
         footprint("reading.bank.begin_candidate")
         scope = permitted_scope
         op: Operation = "refine" if scope else "generate"
+        if op == "generate":
+            if candidate_attempts >= settings.reading_candidate_attempts:
+                break
+            candidate_attempts += 1
+            refinements = 0
+        else:
+            if refinements >= refinement_limit:
+                break
+            refinements += 1
         if attempt and not scope:
             prior = attempt_log.current()
             if last_rejection is not None:
@@ -3777,8 +3853,9 @@ def _generate(
                 prior.finish("rejected", reason=reason, provenance=previous_provenance)
             successor_journal = attempt_log.AttemptLog.create(
                 settings.reading_attempt_log_directory, secrets=credential_secrets(settings),
-                parent=prior.id, retry=attempt, reading_skill_version=skill_version,
+                parent=prior.id, retry=candidate_attempts - 1, reading_skill_version=skill_version,
                 blueprint_version=version, cefr_level=blueprint_id, language=language,
+                session_id=session_id,
             )
             prior.close()
             attempt_log.CURRENT.set(successor_journal)
@@ -3788,6 +3865,7 @@ def _generate(
             identifier_namespace = module_id
             refinement_history = []
             allocations, slots = [], prose_slots
+            preparation = None
         if op == "refine":
             attempt_log.record("attempt", "refinement-started", status="running",
                                data={"module_id": module_id})
@@ -3802,10 +3880,13 @@ def _generate(
         llm_log.event("candidate")
         provenance = {
             "trace_id": trace_id,
+            "session_id": session_id,
             "attempt_log_id": attempt_log.current().id,
             "stage_configuration": stage_configuration,
             "budgets": budgets,
             "retry_count": attempt,
+            "candidate_attempt": candidate_attempts,
+            "refinement_attempt": refinements,
             "fixture": fixture,
             "semantic_required": semantic is not None,
             "routing_policy": snapshot.obj["routing_policy"],
@@ -3861,7 +3942,7 @@ def _generate(
                 # The previous request ended on a provider outage; give the
                 # shared pool a window to recover instead of firing again at once.
                 with llm_log.phase("retry_wait", seconds=carry_delay):
-                    sleep(min(carry_delay, max(0, deadline - monotonic())))
+                    wait(min(carry_delay, max(0, deadline - monotonic())))
                 carry_delay = 0.0
                 footprint("reading.bank.transient_retry")
             context = contexts[operation]
@@ -3901,11 +3982,12 @@ def _generate(
             else:
                 system = context.compile(families=families)
             delay = 0.0
-            retry_limit = 0 if data.get("segment") else TRANSIENT_RETRIES
+            retry_limit = 0 if data.get("segment") else settings.reading_transport_retries
+            retry_kind = data.get("_retry_kind")
             for retry in range(retry_limit + 1):
                 if retry:
                     with llm_log.phase("retry_wait", seconds=delay):
-                        sleep(min(delay, max(0, deadline - monotonic())))
+                        wait(min(delay, max(0, deadline - monotonic())))
                     footprint("reading.bank.transient_retry")
                 if not room(1):
                     if monotonic() >= deadline:
@@ -3929,6 +4011,7 @@ def _generate(
                 call.update(
                     scoped=operation == "refine",
                     transport_retry=retry,
+                    retry_kind=retry_kind,
                     full_chars=full_size,
                     packet_chars=len(json.dumps(data)),
                     solve_count=len(projection["questions"])
@@ -4083,10 +4166,17 @@ def _generate(
                     ):
                         delay = _retry_delay(exc, retry, retry_base)
                         if delay < deadline - monotonic():
+                            retry_kind = (
+                                "transport_retries" if exc.code in TRANSIENT_ERRORS
+                                else "provider_response_retries"
+                            )
                             continue
                     if exc.code in TRANSIENT_ERRORS:
                         carry_delay = _retry_delay(exc, retry_limit, retry_base)
                     raise DraftFailure(Defect(stage, exc.code)) from None
+                except CancelledError:
+                    call["outcome"] = "cancelled"
+                    raise
                 except DraftFailure as exc:
                     call.update(outcome=str(exc), validation_failure=str(exc))
                     if str(exc) == "schema_validation":
@@ -4102,6 +4192,10 @@ def _generate(
                         call["passage_repair"].setdefault("outcome", call.get("outcome"))
                         call["passage_repair"]["http_attempts"] = call.get("http_attempts")
                         call["passage_repair"]["logical_operations"] = _operation_charge(call)
+                        attempt_log.record(
+                            segment, "passage-revision-result", data=call["passage_repair"],
+                            section="Passage revisions",
+                        )
                         llm_log.event("passage_repair", **call["passage_repair"])
                     requests += _request_charge(call, reservation_size) - reservation_size
                     calls += _operation_charge(call) - 1
@@ -4224,6 +4318,7 @@ def _generate(
                 request_budget_used=requests,
                 trace_call_counts=call_counts.copy(),
                 trace_usage=summarize(trace_calls),
+                retry_counters=ledger.retry_counters(trace_calls, candidate_attempts),
                 trace_time_to_complete_ms=round((monotonic() - trace_started) * 1000),
             )
 
@@ -4297,7 +4392,7 @@ def _generate(
                 )
             if op == "generate":
                 draft, preparation = _author_module(
-                    ask, room, record_failure,
+                    ask, lambda count: room(count, require_time=True), record_failure,
                     {**details, "assessment_contract": preflight.passage_requirements(
                         ctx.blueprint, reading_operations,
                     )}, settings, ctx, metadata, install,
@@ -4404,7 +4499,9 @@ def _generate(
             review = None
             review_draft = None
             evidence_provenance: dict[str, str] = {}
-            review_limit = profile.max_review_attempts
+            review_limit = min(
+                profile.max_review_attempts, settings.reading_independent_review_attempts,
+            )
             for review_attempt in range(review_limit):
                 try:
                     review_draft = ask(reviewed.Review, "review", review_data)
@@ -4435,6 +4532,7 @@ def _generate(
                         review_data = {
                             **review_data,
                             "defects": next_feedback,
+                            "_retry_kind": "independent_review_repairs",
                         }
                         continue
                     reviewer_response_failed = True
@@ -4495,6 +4593,10 @@ def _generate(
                 "acceptance_attempt": attempt + 1,
                 "warnings": list(review_warnings),
             }
+            if isinstance(content, ConfiguredContent):
+                wait(0)
+                if monotonic() >= deadline:
+                    raise DraftFailure(Defect("provider_transport", "module_deadline"))
             finalize("accepted")
             with llm_log.phase("bank_acceptance"):
                 _approve(
@@ -4521,6 +4623,14 @@ def _generate(
             )
             footprint("reading.bank.candidate_accepted")
             return GenerationResult(trace_id, module_id, tuple(reasons))
+        except CancelledError:
+            finalize("cancelled")
+            db.execute(
+                "UPDATE reading_modules SET status='rejected',provenance=%s WHERE id=%s",
+                (Jsonb(provenance), module_id),
+            )
+            attempt_log.current().finish("cancelled", reason="cancelled", provenance=provenance)
+            raise
         except (DraftFailure, DuplicateRejection) as exc:
             error = (
                 DraftFailure(Defect("duplicate_check", str(exc)))
@@ -4680,7 +4790,7 @@ def _generate(
                 next_scope and not next_scope.intersection(p["slot"] for p in slots)
                 and not provenance.get("unresolved_refinement")
                 and (
-                    not room(2) or attempt >= profile.max_refinements
+                    not room(2) or refinements >= refinement_limit
                 )
             ):
                 exhausted = {

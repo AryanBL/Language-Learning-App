@@ -422,10 +422,10 @@ def test_targeted_passage_assembly_and_scope(delta):
     else:
         paragraph["text"] += " word" * delta
     counts = bank._passage_metrics(original["passages"])
-    assert not bank.passage_length_ok(counts["passage_words"], 600, 750)
+    assert not bank.passage_length_ok(counts["passage_words"], 600, 800)
     scope_plan = bank._repair_plan(plan, original["passages"][0], counts)
     assert scope_plan["minimum_change"] == max(
-        600 - counts["passage_words"], counts["passage_words"] - 750,
+        600 - counts["passage_words"], counts["passage_words"] - 800,
     )
     assert sum(row["change"] for row in scope_plan["paragraphs"]) == scope_plan["target_change"]
     assert scope_plan["unchanged_words"] + sum(
@@ -440,7 +440,7 @@ def test_targeted_passage_assembly_and_scope(delta):
     patch = scope.ParagraphRepair.model_validate({"replacements": replacements})
     repaired = bank._apply_passage_repair(passage, patch, repair_data)
     actual = bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"]
-    assert bank.passage_length_ok(actual, 600, 750)
+    assert bank.passage_length_ok(actual, 600, 800)
     assert repaired.passages[0].title == passage.passages[0].title
     assert [p for p in repaired.passages[0].paragraphs if p.ref not in refs] == [
         p for p in passage.passages[0].paragraphs if p.ref not in refs
@@ -461,7 +461,7 @@ def test_targeted_passage_assembly_and_scope(delta):
     [
         ([403, 458, 675], [403, 458], None),
         ([247, 532, 553], [247, 532], "passage_length"),
-        ([810, 790, 675], [810, 790], None),
+        ([910, 890, 675], [910, 890], None),
         ([458, 403, 675], [458, 458], None),
         ([458, 403, 458], [458, 458], "passage_repair_no_progress"),
     ],
@@ -510,6 +510,64 @@ def test_passage_repair_uses_best_measured_draft_and_stops(counts, expected_base
         repaired = repair()
         assert bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"] == 675
     assert bases == expected_bases
+
+
+@pytest.mark.parametrize(("initial", "expected"), [
+    (592, 600), (599, 600), (600, None), (750, None),
+    (759, None), (800, None), (801, 800),
+])
+def test_passage_length_boundaries_and_small_scoped_repairs(initial, expected):
+    data, raw = _passage()
+    plan = data["slots"][0]
+    paragraph_rows = raw["passages"][0]["paragraphs"]
+
+    def repetitive_english(count):
+        phrase = "The local library is open to everyone in town".split()
+        return " ".join((phrase * count)[:count])
+
+    def passage_with_count(count):
+        size, remainder = divmod(count, len(paragraph_rows))
+        value = deepcopy(raw)
+        for index, row in enumerate(value["passages"][0]["paragraphs"]):
+            row["text"] = repetitive_english(size + (index < remainder))
+        return scope.PassageResponse.model_validate(value)
+
+    calls = []
+
+    def ask(schema, operation, packet):
+        audit = packet["passage_repair"]
+        calls.append(audit)
+        assert expected is not None
+        assert audit["original_words"] == initial
+        assert audit["minimum_change"] == abs(initial - expected)
+        assert audit["target_words"] == (610 if initial < 600 else 790)
+        assert len(audit["paragraphs"]) == 1
+        prompt = bank._segment_prompt("length_repair", packet)
+        assert "600–800" in prompt
+        distance = "shortfall" if initial < 600 else "excess"
+        assert f"{distance} is {abs(initial - expected)}" in prompt
+        # Return the boundary count, even though the repair request targeted a different count.
+        original = packet["previous_passages"][0]
+        ref = audit["paragraphs"][0]["ref"]
+        paragraph = next(row for row in original["paragraphs"] if row["ref"] == ref)
+        measured = bank.word_count(paragraph["text"]) + expected - initial
+        patch = schema.model_validate({
+            "replacements": [{"ref": ref, "text": repetitive_english(measured)}],
+        })
+        return bank._apply_passage_repair(candidate, patch, packet)
+
+    candidate = passage_with_count(initial)
+    repaired = bank._repair_passage(
+        ask, lambda _: True, lambda *args, **kwargs: None, data,
+        get_settings(), plan, candidate,
+    )
+    assert bank._passage_metrics(repaired.model_dump()["passages"])["passage_words"] == (
+        expected or initial
+    )
+    assert len(calls) == int(expected is not None)
+    # Length approval alone cannot freeze repetitive prose or reach question generation.
+    with pytest.raises(bank.DraftFailure, match="repeated_paragraph"):
+        bank._index_passage(repaired, data)
 
 
 def test_benchmark_blind_contract_and_measurement():
