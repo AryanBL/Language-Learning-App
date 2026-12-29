@@ -4,6 +4,7 @@ from html import unescape
 from pathlib import Path
 
 import pytest
+import reading_reference_replay as archived
 from test_reading_preflight import (
     approve,
     distractor,
@@ -41,12 +42,12 @@ def campaign_candidate(case, index, number=0, occurrence=None):
         target.update(start=start, end=start + len(mention["text"]))
     raw["target"] = target
     raw["distractors"] = [distractor(text, target["sentence_id"]) for text in raw["distractors"]]
-    return preflight.ReferenceCandidate.model_validate(raw)
+    return archived.ReferenceCandidate.model_validate(raw)
 
 
 def competing_symbols():
     return [
-        preflight.CandidateDistractor(
+        archived.CandidateDistractor(
             text=text,
             initial_plausibility=plausibility,
             shared_features="A singular means of giving collective memory public form.",
@@ -98,7 +99,7 @@ def campaign_verdict(candidate, raw):
                     }
                 )
                 for item in row.distractors
-                if (text := preflight.review_options(candidate)[item.option_id]) in by_text
+                if (text := archived.review_options(candidate)[item.option_id]) in by_text
             ],
         }
     )
@@ -177,20 +178,19 @@ def test_remember_preserves_the_line_and_rejects_answer_in_distractor_array():
     assert raw["resolved_antecedent"]["text"] == "The line"
     assert len(raw["distractors"]) == 4
     review = campaign_verdict(candidate, raw)
-    proposal = opportunity(index, candidate)
-    row = opportunity_verdict(index, proposal, candidate, review)
-    response = preflight.OpportunityReviewResponse(
-        passage_version=index.version, verdicts=[row], conflicts=[], passage_repairs=[],
-    )
-    row.options.append(row.options[0])
-    _, rejected = preflight.approve_opportunities(response, index, {proposal.id: proposal})
-    assert "opportunity_option_coverage" in rejection_codes(rejected)[proposal.id]
-    row.options.pop()
-    approved, rejected = preflight.approve_opportunities(response, index, {proposal.id: proposal})
+    duplicated = review.model_copy(update={"distractors": [
+        review.distractors[0], review.distractors[0], review.distractors[-1],
+    ]})
+    assert {issue.code for issue in archived._review_defects(candidate, duplicated, index)} == {
+        "reference_review_structure",
+    }
+    approved, rejected = approve(index, [candidate], review)
     assert not approved
-    assert review.resolved_antecedent == candidate.antecedent
-    assert "incompatible_antecedent" in rejection_codes(rejected)[proposal.id]
-    assert len({defect.path[-1] for defect in rejected[proposal.id]}) == 3
+    assert review.resolved_antecedent.text == candidate.antecedent.text
+    assert {"semantic_distractor_mismatch", "implausible_distractor"} <= (
+        rejection_codes(rejected)[candidate.id]
+    )
+    assert len({defect.path[-1] for defect in rejected[candidate.id]}) == 3
 
 
 def test_streets_replays_location_errors_and_museum_ownership():
@@ -199,7 +199,7 @@ def test_streets_replays_location_errors_and_museum_ownership():
     assert index.version == case["planning"]["passage_version"]
     threshold, museum, memory = (campaign_candidate(case, index, i) for i in range(3))
     assert {candidate.slot for candidate in (threshold, museum, memory)} == {"q-a-10"}
-    assert preflight.reference_issue(threshold, index) == "invalid_antecedent_location"
+    assert archived.reference_issue(threshold, index) == "invalid_antecedent_location"
     assert preflight.mention_location(
         index,
         threshold.antecedent.model_copy(
@@ -213,7 +213,7 @@ def test_streets_replays_location_errors_and_museum_ownership():
             )
         }
     )
-    assert preflight.reference_issue(unresolved, index) == "ambiguous_target_occurrence"
+    assert archived.reference_issue(unresolved, index) == "ambiguous_target_occurrence"
     sentence = index.sentences["d7"]
     first, second = [
         sentence.start + m.start() for m in preflight._occurrences(sentence.text, "it")
@@ -232,7 +232,9 @@ def test_streets_replays_location_errors_and_museum_ownership():
     approved, rejected = approve(index, [museum], review)
     assert not approved
     assert {row.path[-1] for row in rejected[museum.id]} == {
-        id_ for id_, text in preflight.candidate_options(opportunity(index, museum), index).items()
+        id_ for id_, text in zip(
+            "BCD", (option.text for option in museum.distractors), strict=True,
+        )
         if text != museum.antecedent.text
     }
     assert all(
@@ -249,9 +251,9 @@ def test_streets_replays_location_errors_and_museum_ownership():
             )
         }
     )
-    assert preflight.reference_issue(corrected, index) is None
+    assert archived.reference_issue(corrected, index) is None
     rejected = approve(index, [corrected], verdict(corrected, decision="ambiguous"))[1]
-    assert "multiple_defensible_antecedents" in rejection_codes(rejected)[corrected.id]
+    assert "ambiguous_opportunity" in rejection_codes(rejected)[corrected.id]
 
 
 def test_same_sentence_candidates_keep_their_own_ids_and_frozen_occurrences():
@@ -259,7 +261,7 @@ def test_same_sentence_candidates_keep_their_own_ids_and_frozen_occurrences():
     index = FrozenPassageIndex.freeze(case["passage"])
     first = campaign_candidate(case, index, 2)
     first.distractors = [
-        preflight.CandidateDistractor.model_validate(distractor(text, sentence))
+        archived.CandidateDistractor.model_validate(distractor(text, sentence))
         for text, sentence in [
             ("a transcript", "c6"),
             ("a dominant account", "f3"),
@@ -298,21 +300,26 @@ def test_same_sentence_candidates_keep_their_own_ids_and_frozen_occurrences():
         answer="a",
         additional_anchors=[],
     )
-    selected = preflight.select_reference(draft, references)
+    selected = archived.select_reference(draft, references)
     assert selected.candidate == second
-    assert preflight.approved_reference_issue(selected, index, "A2") == (
+    assert archived.approved_reference_issue(selected, index, "A2") == (
         "distractor_difficulty_mismatch"
     )
     stale = FrozenPassageIndex.freeze({**case["passage"], "title": "A later version"})
-    assert preflight.approved_reference_issue(selected, stale, "C1") == "passage_version_mismatch"
+    assert archived.approved_reference_issue(selected, stale, "C1") == "passage_version_mismatch"
     proposal = opportunity(index, first)
     response = preflight.OpportunityReviewResponse(
         passage_version=index.version,
         verdicts=[opportunity_verdict(index, proposal, first, verdict(first))],
         conflicts=[], passage_repairs=[],
     )
+    from test_reading_opportunities import fixture_packet
+
+    ctx, *_ = fixture_packet("C1")
     with pytest.raises(bank.DraftFailure, match="passage_version_mismatch"):
-        preflight.approve_opportunities(response, stale, {proposal.id: proposal})
+        preflight.approve_opportunities(
+            response, stale, {proposal.id: proposal}, spec=ctx.blueprint.specs[0],
+        )
 
 
 @pytest.mark.parametrize(("level", "expected"), [("A2", True), ("C1", False)])
@@ -321,21 +328,15 @@ def test_clear_elimination_is_acceptable_at_a2_when_it_would_be_too_easy_at_c1(l
     index = FrozenPassageIndex.freeze(case["passage"])
     candidate = campaign_candidate(case, index)
     candidate.distractors = competing_symbols()
-    proposal = opportunity(index, candidate, level)
-    row = opportunity_verdict(index, proposal, candidate, verdict(candidate))
-    row.options[0].difficulty_appropriate = expected
-    for option in row.options:
-        if not option.defensible:
-            option.difficulty_appropriate = expected
-    approved, rejected = preflight.approve_opportunities(
-        preflight.OpportunityReviewResponse(
-            passage_version=index.version, verdicts=[row], conflicts=[], passage_repairs=[],
-        ),
-        index, {proposal.id: proposal},
-    )
+    row = verdict(candidate)
+    row.distractors = [
+        option.model_copy(update={"difficulty_appropriate": expected})
+        for option in row.distractors
+    ]
+    approved, rejected = approve(index, [candidate], row, difficulty=level)
     assert bool(approved) == expected
     if not expected:
-        assert {d.code for d in rejected[proposal.id]} == {"distractor_difficulty_mismatch"}
+        assert {d.code for d in rejected[candidate.id]} == {"distractor_difficulty_mismatch"}
 
 
 def test_diagnostic_reports_blocking_stage_and_trace_wide_counts():

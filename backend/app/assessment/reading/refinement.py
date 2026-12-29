@@ -64,13 +64,14 @@ def _edit_rule(record, question):
     }:
         return "reconstruct_reference", None
     if len(field) == 2 and code in (
-        "review_distractor", "review_distractors", "review_ambiguous", "review_ambiguity"
+        "review_distractor", "review_distractors", "review_ambiguous", "review_ambiguity",
+        "duplicate_distractor", "distractor_missing_from_passage",
     ):
         if (
             field[0] == "options" and (not reference or field[1] != question.get("answer"))
             and any(o["ref"] == field[1] for o in question.get("options", []))
         ):
-            return "replace_distractor", [field, ["candidate_id"]] if reference else [field]
+            return "replace_distractor", [field]
     if question.get("options") and (
         code == "review_distractors" or reference and code == "review_distractor"
     ):
@@ -78,7 +79,7 @@ def _edit_rule(record, question):
             ["options", option["ref"]] for option in question["options"]
             if option["ref"] != question["answer"]
         ]
-        return "revise_distractors", [*fields, ["candidate_id"]] if reference else fields
+        return "revise_distractors", fields
     if reference:
         return "reconstruct_reference", None
     if code in _PROMPT_DEFECTS:
@@ -152,7 +153,8 @@ def repair_feedback(defects, previous, slots, scope, assembly, index, *, namespa
         if "rejected_content" not in record:
             record["rejected_content"] = question
         record["immutable_fields"] += [
-            "passage_version", "competency", "difficulty", "unaffected_keys", "unaffected_evidence",
+            "passage_version", "blueprint_version", "blueprint_hash", "competency", "difficulty",
+            "unaffected_keys", "unaffected_evidence",
         ]
     return records
 

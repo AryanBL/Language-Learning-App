@@ -164,6 +164,14 @@ def test_campaign_isolates_both_full_lifecycles(storage, b2, request, monkeypatc
         ids.add(UUID(trace["session_id"]))
         ids.update(UUID(candidate_id) for candidate_id in trace["candidate_ids"])
         candidate, = trace["candidates"]
+        assert result["blueprint_id"] == level
+        assert result["blueprint_version"] == trace["snapshot"]["blueprint_version"] == "2.6.0"
+        assert (
+            result["blueprint_hash"] == trace["snapshot"]["blueprint_hashes"][level]
+            == candidate["blueprint_hash"] == candidate["provenance"]["blueprint_hash"]
+            == result["attempts"][0]["blueprint_hash"]
+        )
+        assert result["blueprint_hash"] in (artifacts / "README.md").read_text()
         assert candidate["provenance"]["session_id"] == trace["session_id"]
         ids.add(UUID(candidate["provenance"]["attempt_log_id"]))
         if result["bank_approval_completed"]:

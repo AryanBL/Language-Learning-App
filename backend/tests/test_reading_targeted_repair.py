@@ -40,38 +40,31 @@ class RepairScenario(Content):
             self.repair(data, response)
         return response, model, usage
 
-    def _add_reference_alternative(self, data, response, *, same_relationship):
+    def _add_reference_alternative(self, data, response):
         def span(phrase):
             sentence = next(s for s in data["sentence_index"] if phrase in s["text"])
             start = sentence["text"].index(phrase)
             return {"sentence_id": sentence["id"], "start": start, "end": start + len(phrase)}
 
-        source = next(q for q in response["opportunities"] if q["reference"])
-        candidate = deepcopy(source)
-        candidate["id"] = "ref-journal" if same_relationship else "ref-inspector"
-        candidate["concept"] += " with a more precise comparison."
-        if same_relationship:
-            candidate["distractors"][0]["span"] = span("A journal")
-            candidate["distractors"][0]["evidence_sentence_ids"] = [
-                span("A journal")["sentence_id"],
-            ]
-            candidate["context_sentence_ids"].append(span("A journal")["sentence_id"])
-        else:
-            target, antecedent = span("This scanner"), span("A scanner")
-            candidate["reference"] = {"kind": "nominal", "target": target, "antecedent": antecedent}
-            candidate["answer"] = "A scanner"
-            candidate["evidence_sentence_ids"] = [target["sentence_id"], antecedent["sentence_id"]]
-            candidate["context_sentence_ids"].extend(candidate["evidence_sentence_ids"])
-        candidate["context_sentence_ids"] = list(dict.fromkeys(candidate["context_sentence_ids"]))
+        source = next(q for q in response["opportunities"]
+                      if q["family"] == "REFERENCE_IDENTIFICATION")
+        target, antecedent = span("This scanner"), span("A scanner")
+        candidate = {
+            **source, "id": "ref-inspector", "concept": "What the scanner phrase identifies",
+            "evidence_sentence_ids": [antecedent["sentence_id"], target["sentence_id"]],
+        }
         response["opportunities"].append(candidate)
-        opportunity = preflight.Opportunity.model_validate(candidate)
-        self.fixture.opportunities[opportunity.id] = opportunity
+        self.fixture.opportunities[candidate["id"]] = (
+            preflight.Opportunity.model_validate(candidate)
+        )
+        self.fixture.opportunity_answers[candidate["id"]] = {
+            "answer": "A scanner",
+            "reference": {"kind": "nominal", "target": target, "antecedent": antecedent},
+        }
 
     def reference_option_fixture(self, stage, data, response):
         if stage == "passage":
             response["passages"][0]["paragraphs"][1]["text"] += " A journal stayed closed."
-        elif stage == preflight.PLANNING:
-            self._add_reference_alternative(data, response, same_relationship=True)
 
     def reference_fixture(self, stage, data, response):
         if stage == "passage":
@@ -79,7 +72,11 @@ class RepairScenario(Content):
                 ". A scanner stood on the desk. This scanner recorded the seals."
             )
         elif stage == preflight.PLANNING:
-            self._add_reference_alternative(data, response, same_relationship=False)
+            self._add_reference_alternative(data, response)
+        elif stage == preflight.REVIEW:
+            next(row for row in response["verdicts"] if row["id"] == "ref-inspector")[
+                "quality"
+            ] = "adequate"
 
     def check_or_reject(self, public, response):
         if self.reviews:
@@ -134,10 +131,9 @@ class RepairScenario(Content):
         elif self.mode == "reference":
             finding(response, "reference", [self.target], "The original target is ambiguous.")
         elif self.mode == "reference_option":
-            next(o for o in unit["option_evaluations"] if o["option"] == "b").update(
-                support="supported", defensible=True, ambiguous=True,
-                explanation="The cabinet could also have been open.",
-            )
+            option = next(o for o in unit["option_evaluations"] if o["option"] == "b")
+            option["distractor_check"]["semantic"] = False
+            option["explanation"] = "The cabinet cannot fill the intended semantic role."
         elif self.mode == "synthesis":
             unit["synthesis"]["requires_combination"] = False
             unit["synthesis"]["explanation"] = "One paragraph can answer this alone."
@@ -166,7 +162,8 @@ class RepairScenario(Content):
             changes[self.target]["evidence"].update(anchors=[], sentence_ids=[sentence["id"]])
         elif self.mode == "reference":
             reference, = data["approved_references"]
-            assert reference["id"] == "ref-inspector"
+            assert reference["id"].startswith("s-")
+            assert reference["antecedent_span_id"].startswith("s-")
             question = changes[self.target]
             question.update(
                 candidate_id=reference["id"],
@@ -175,17 +172,17 @@ class RepairScenario(Content):
                 options=[
                     {"ref": ref, "text": text}
                     for ref, text in zip(
-                        "abcd", [reference["antecedent"]["text"], *reference["distractors"]],
+                        "abcd", [reference["antecedent"]["text"], "The cabinet", "the ledger",
+                                 "the noticeboard"],
                         strict=True,
                     )
                 ],
             )
         elif self.mode == "reference_option":
             reference, = data["approved_references"]
-            assert reference["id"] == "ref-journal"
-            changes[self.target]["candidate_id"] = reference["id"]
+            assert reference["id"] == changes[self.target]["candidate_id"]
             option = next(row for row in changes[self.target]["options"] if row["ref"] == "b")
-            option["text"] = reference["distractors"][0]
+            option["text"] = "A journal"
         else:
             for question in changes.values():
                 question["prompt"] += f" Apply reading criterion {len(self.repairs)}."
@@ -294,9 +291,10 @@ def test_reference_replacements_use_the_approved_pool_with_fresh_review(mode):
     ]
     repair, = scenario.repairs
     defect = repair["defects"][0]
-    assert defect["replacement_opportunity_id"] == (
-        "ref-inspector" if mode == "reference" else "ref-journal"
-    )
+    if mode == "reference":
+        assert defect["replacement_opportunity_id"] == "ref-inspector"
+    else:
+        assert "replacement_opportunity_id" not in defect
     before, after = scenario.reviews
     assert before["passages"] == after["passages"]
     old, new = (

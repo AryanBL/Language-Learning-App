@@ -1,17 +1,34 @@
-# Passage-driven generation in Reading v2.6.0
+# Reading opportunity discovery and blueprint verification
 
-A B2 or C1 bank module contains one original passage of 600–800 prose words, inclusive, 7–9 paragraphs, and ten scoring units. The complete assessment pairs one module at each passage level. Item difficulty is assigned separately from passage level and competency. The scoring weights, placement thresholds, and twenty-unit assessment are unchanged.
+## Verified blueprints
 
-## Architecture and blueprint
+Both blueprints come from commit `055767f` on `reading-skill-revise`. Each specifies 600–800 prose words inclusive, with a target of 675, 7–9 paragraphs, and ten scoring units.
 
-The worker begins by choosing the genre and topic. It writes, measures and validates the passage, then freezes its text and sentence coordinates. Opportunity discovery examines the entire passage as one batch. Each proposal identifies its concept, required operation, competency, intended difficulty, potential families, correct answer, exact supporting locations, context scope, and any distractor misconceptions and elimination evidence.
+| Level | Canonical file | Version | SHA-256 |
+| --- | --- | --- | --- |
+| B2 | [B2.yaml](../../backend/app/skills/reading-diagnostic/blueprints/B2.yaml) | `2.6.0` | `3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae` |
+| C1 | [C1.yaml](../../backend/app/skills/reading-diagnostic/blueprints/C1.yaml) | `2.6.0` | `3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9` |
 
-Opportunity review receives the complete passage and independently solves the proposed probes. Its packet contains the candidate formats, task assignments, wording, target occurrence when relevant, and available options. The correct answer, proposed evidence, and distractor rationale stay outside this packet. The review estimates difficulty, identifies necessary reasoning, validates the answer and alternative interpretations, and flags duplicate concepts and clues between candidates. The backend checks the returned answers, evidence and option evaluations before admitting proposals to the approved pool.
+The file loader verifies the raw bytes before parsing the named blueprint. It checks the ID, level, version, passage policy, quotas and competency constraints. The only other B2/C1 YAML files found belong to Writing. The Reading loader has one canonical path per level and shares file contents only during the construction of a configuration snapshot.
 
-The constrained search uses independently rated evidence and question quality to choose complete tasks and distinct opportunities. When several formats are viable, it uses the reviewer's format ranking within the overall assessment constraints. It enforces difficulty quotas, competency coverage, format compatibility, family limits, extractive limits, and at least three families. Families can repeat and formats with weak support can be omitted. For example, an authorial stance can be assessed through multiple choice or a writer-claim judgment when the passage supports that format.
+The worker, single-session runner, campaign and learner-session creation use the same loader. The campaign starts with a shared configuration snapshot and selects the corresponding blueprint for each level. Stored configurations must match the verified blueprint definitions, hashes and operation manifests. A same-version snapshot with a 750-word ceiling or older allocation rules fails validation. Pending review checkpoints from the prior opportunity contract cannot resume, and recorded wire traces use format 3. Historical artifacts remain available for analysis.
+
+An in-flight generation uses its resolved operation contexts even if the files change on disk. A later generation or recovery resolves the files again and rejects a mismatch. Stale active learner attempts fail configuration validation. Completed learner reports retain their recorded history. Module provenance, attempt journals, campaign summaries and final reports identify the version and hashes used.
+
+## Discovery and feasibility
+
+Discovery receives the full frozen passage as indexed sentences, the current blueprint, the assessment constraints, and competency-to-family compatibility. Each candidate contains an ID, competency, one possible family, intended difficulty, distinct concept, reasoning operation, paragraph refs, supporting sentence IDs, a brief explanation and a preliminary feasibility status. A grouped item carries its task ID. The initial target is 12–16 and the hard cap is 16. A smaller pool is valid if it supports the assessment.
+
+Independent feasibility review reads the complete passage and the candidates. It resolves the defensible answer, cites sufficient evidence, checks the competency, reasoning operation, format and difficulty, and determines whether the required alternatives are realistic. It returns a concise verdict or an actionable rejection code and reason. Duplicate reasoning, repeated concepts and answer leakage can be reported as conflicts between candidates. The backend checks stable IDs, evidence scope, answer format, and complete groups before allocation.
+
+If an approved pool cannot satisfy the blueprint, a budgeted supplemental pass can add up to six fresh candidates across the same frozen passage. It receives prior IDs, approval and rejection outcomes, and directly identifiable coverage gaps. An independently justified passage revision is limited to one scoped patch after feasibility failure. A changed passage receives fresh discovery and review, with new sentence IDs in rewritten paragraphs.
+
+## Allocation, authoring and repair
+
+The backend selects ten approved opportunities using a bounded deterministic search. It preserves the exact difficulty quotas, competency coverage, format compatibility, scoring rules, family caps, extractive limits, and eligibility of complete grouped packages. Multiple selected questions may share a family. Unsupported families may be omitted. Conflicting concepts and questions that disclose one another’s answers are excluded from the same allocation.
 
 | Item difficulty | B2 passage | C1 passage |
-|---|---:|---:|
+| --- | ---: | ---: |
 | A1 | 2 | 2 |
 | A2 | 2 | 1 |
 | B1 | 2 | 1 |
@@ -19,71 +36,22 @@ The constrained search uses independently rated evidence and question quality to
 | C1 | 1 | 2 |
 | C2 | 2 | 2 |
 
-B2 still requires R04, R07 and R08, plus at least one of R01, R02, R03, R05 or R06. C1 still requires R04, R05, R07, R08 and R09. These are the existing declared blueprint groups. The old fixed blocks additionally sampled all nine competencies as a side effect of assigning formats in advance. Optional competencies now depend on the passage. For example, C1 still needs a genuine synthesis opportunity. A passage that cannot supply a required competency needs targeted revision or rejection.
+B2 requires R04, R07 and R08, plus at least one of R01, R02, R03, R05 or R06. C1 requires R04, R05, R07, R08 and R09. Each blueprint retains its declared family and extractive limits, and each bank module still supplies ten scoring units to the twenty-unit weighted assessment.
 
-## Authoring and blind review
+Question authoring gets the selected concept, reasoning operation, evidence, format, difficulty and independently resolved answer. It writes the actual questions, distractors and shared matching banks. Distractors should reflect realistic learner errors at the assigned level. The final blind reviewer solves every question and checks each alternative against the stem and passage. The backend requires a structured determination and evidence for each incorrect option in a solved item. Reference alternatives additionally require grammatical and semantic fit.
 
-Question authoring gets the selected blueprints and indexed passage in one batch. Local probes identify the target sentence and neighboring context. Cross-paragraph blueprints supply the relevant contributions. Main-argument, authorial-stance, synthesis and absence tasks can use the complete passage. The backend resolves answer spans from the frozen source, checks that the authored answer stays aligned with its blueprint, and checks pins, shared banks and evidence before review.
+For reference identification, feasibility checks the target and antecedent together. The backend resolves their exact text from indexed offsets and derives stable span IDs. Authoring proposes verbatim passage phrases as alternatives. Assembly extracts their text from the same passage and records the option-to-span mapping. The final reviewer checks whether each alternative fits and whether the context rules it out. A repair can change one distractor while retaining the target, antecedent and unaffected options.
 
-A selected blueprint could ask the generator to write a C1 multiple-choice item about whether the writer treats a rise in visits as evidence for expansion. It would specify R07, require distinguishing an observation from the writer's recommendation, cite the discussion of visits and the later qualification, and require an answer that preserves the writer's conditional support for a trial.
+A rejected opportunity or question records the error code, item ID, rejected content, explanation, relevant evidence, required correction, immutable fields and available approved alternatives. Scoped repairs preserve the passage, unaffected items and existing matching banks. A replacement keeps competency and difficulty, trying the current family first. A matching replacement must preserve its complete group and bank. Every semantic repair receives a fresh full independent review before approval.
 
-For that item, a scope-distortion option might claim that increased visits justify expanding to every branch. A reader who notices the rise and misses the qualification could choose it. The passage would need to limit the recommendation to a trial. An A2 explicit-detail item might instead offer a nearby appointment time attributed to the wrong service. The text must let the learner distinguish the two services directly. Distractors should reflect realistic errors at their intended difficulty.
+## Expected inference and payload impact
 
-Reference discovery evaluates the target and its competing antecedents together. The model identifies the sentence and character range for the target, antecedent and each distractor. The backend extracts their exact text and preserves the chosen occurrence. The reviewer checks agreement, semantic compatibility, contextual plausibility and uniqueness before an item can be authored.
+A clean ten-item module still takes five logical calls. A clean B2/C1 campaign takes ten. One supplemental discovery and review adds up to two calls. A scoped question repair and fresh review add two. A passage revision after failed allocation adds up to three, for revision, rediscovery and feasibility review, before authoring resumes. All recovery draws on the existing per-module operation, HTTP and deadline budgets.
 
-The final reviewer sees the complete passage, final wording, response instructions and options. It solves every question independently and supplies evidence, ambiguity and difficulty findings, and option evaluations. The backend compares its answers with the author keys. A revised question always goes through this same full review.
+The combined default discovery and feasibility completion-token ceilings decreased from 21,000 to 9,000, about 57%. Discovery now returns a short concept record per candidate. Feasibility returns one concise verdict per candidate. The detailed alternatives and option-by-option judgments are confined to the ten selected questions. The stateless requests each carry the full indexed passage once. On a recoverable truncation or timeout, opportunity discovery can retry with a smaller bound and feasibility requests shorter verdicts. The pipeline records request and output size, latency, truncation, and the stage and code of a failure.
 
-## Rejection and recovery
+## Verification and limitations
 
-The attempt journal records passage versions, proposals, option evaluations, discarded opportunities, chosen assignments, authored and independently derived answers, repairs, and verdicts. It keeps human-readable local-time timelines and redacts credentials.
+Deterministic tests cover both blueprint identities and word policies, stale and swapped files, persisted snapshots, pinned generation, campaign parity, compact inventory bounds, evidence and full 800-word context, supplement and replacement, matching-group integrity, ambiguous and duplicate opportunities, exact reference spans, independent distractor review, scoped repair, timeouts and truncated JSON. The tests were prepared and left unexecuted. No inference, API preflight or credential access was performed.
 
-A scoped repair packet can carry a record like this example.
-
-```json
-{
-  "code": "review_distractor",
-  "slot_id": "q-a-9",
-  "option_id": "b",
-  "opportunity_id": "o-16",
-  "rejected_content": "The expansion should begin at every branch immediately.",
-  "reviewer_explanation": "Paragraph D explicitly limits the proposal to a trial. The option is too broad for the C1 distinction this stem asks the reader to make.",
-  "required_correction": "Replace option b with a defensible misconception that careful reading rules out.",
-  "editable_fields": [["options", "b"]],
-  "immutable_fields": ["passage_version", "competency", "difficulty", "unaffected_slots"],
-  "alternative_opportunities": [
-    {"id": "o-19", "concept": "Conditional support after the trial", "families": ["MULTIPLE_CHOICE"]}
-  ]
-}
-```
-
-The packet also carries passage context and independent evidence when available. Deterministic canonicalization handles unambiguous schema and extraction details. When possible, repair targets the affected field. Repeated defects can retire an opportunity and select an approved replacement. The backend tries the existing family before allowing a compatible alternative, while pinning unaffected slots and keeping the coverage and quotas. A reference option may be replaced using an independently approved variant of the same relationship. A shared task can be reassigned as a complete package when its bank stays intact. If the pool cannot satisfy the blueprint, the worker can make one targeted opportunity-related passage revision when the reviewer supplies a repair objective and the budget permits it. The revision invalidates the entire prior opportunity pool and retires sentence IDs in rewritten paragraphs.
-
-The updated blueprint hashes and versioned opportunity checkpoint prevent reuse of earlier fixed-slot artifacts in generation and recovery. Replay traces use format 2. Earlier configuration snapshots that still embed fixed blocks require a fresh current configuration to generate or recover content.
-
-## Inference operation counts
-
-These counts are per ten-item bank module and assume valid responses with no transport retry.
-
-| Path | Operations |
-|---|---:|
-| Clean acceptance | 5 |
-| Complete B2/C1 pair accepted on the first attempt | 10 |
-| Single passage-length patch, followed by acceptance | 6 |
-| One question repair or opportunity replacement and re-review, followed by acceptance | 7 |
-| One field repair, then a replacement and fresh reviews, followed by acceptance | 9 |
-| Discovery returns no structurally valid probes | 2 before rejection |
-| Qualification finishes with no feasible combination and recovery is unavailable | 3 before rejection |
-| One opportunity-related passage patch, fresh discovery and qualification, then acceptance | 8 |
-| Same path with the revised passage still unable to support allocation | Up to 6 before rejection |
-
-The configured operation, HTTP, deadline and recovery limits still apply. The default module operation cap is ten. The discovery and qualification batches have separate configurable output token ceilings. Qualification uses the configured review role. Actual provider token usage and acceptance rates require separate live validation.
-
-## Offline verification
-
-The Reading and diagnostic-routing run passed **311 tests**. It skipped **55 PostgreSQL-dependent tests** because a disposable local database was unavailable. The passing tests cover both blueprint lifecycles with a mocked bank, independent wire packets, archived reference failures, exact spans, allocation constraints, scoped option edits, opportunity replacement, and fresh review after repair. Weighted scoring and placement cutoffs also passed. All verification used offline fixtures or mocks.
-
-Ruff and the Git whitespace check passed. The targeted mypy check reported ten existing errors, compared with thirteen on the branch baseline.
-
-## Limitations
-
-The allocator searches a bounded pool of up to 32 opportunities and caps the number of search nodes. It keeps the best valid combination found within that bound. Semantic duplicates, plausibility and difficulty still depend on independent model judgment. The available pool and frozen group-bank rules limit the replacements the backend can make. Moderately overlapping evidence is allowed when each question serves a distinct purpose.
+Provider token usage, latency and acceptance rates were not measured. Semantic difficulty and plausibility depend on the independent reviewer. A bounded search may exhaust its budget before finding a legal allocation. A frozen shared bank limits grouped replacements. An incompatible saved checkpoint requires a new generation session.

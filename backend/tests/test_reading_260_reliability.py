@@ -93,8 +93,8 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
     bank._check_segment_slots(passage, data)
     assert bank.passage_length_ok(
         bank._passage_metrics(raw["passages"])["passage_words"],
-        600,
-        750,
+        data["slots"][0]["words"]["min"],
+        data["slots"][0]["words"]["max"],
     ) == (invalid is None)
     (entry,) = content.metadata["inference_attempts"]
     assert entry["requested_model"] == content.settings.reading_generation_model

@@ -40,8 +40,8 @@ from app.assessment.reading.text import ReadingError, normalization, word_count
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
+from . import attempt_log, preflight
 from . import authoring as author
-from . import preflight
 from .allocation import expand_slots
 from .contracts import MATCHING
 from .review_contract import Review as ReviewDraft
@@ -572,12 +572,8 @@ def _reference_expression(draft, passage, namespace, slot, old):
     return retained_id(expression, previous), draft.prompt
 
 
-def _approved_reference(draft, passage, namespace, old, answer, preparation, difficulty):
-    item = preflight.select_reference(draft, preparation.references)
-    candidate = item.candidate
+def _approved_reference(draft, passage, namespace, old, answer, preparation, candidate):
     index = preparation.index
-    if issue := preflight.approved_reference_issue(item, index, difficulty):
-        raise DraftFailure(Defect("reference_resolution", "unapproved_reference", observed=issue))
     expression = passage.resolved_span(
         passage.paragraphs[candidate.target.paragraph],
         identifier(namespace, "expression", draft.slot),
@@ -598,7 +594,7 @@ def _approved_reference(draft, passage, namespace, old, answer, preparation, dif
         if (span["paragraph_id"], span["start"], span["end"]) not in locations
     )]
     prompt = preflight.reference_prompt(index, candidate)
-    return expression, prompt, _positive(anchors), item.review.explanation
+    return expression, prompt, _positive(anchors)
 
 
 def _build_question(
@@ -656,15 +652,31 @@ def _build_question(
         ):
             raise failure("paragraph_evidence_mismatch")
     else:
+        authored_options = draft.options
+        if isinstance(draft, DraftReference) and preparation is not None:
+            relation, spans = preparation.reference(draft)
+            authored_options = [
+                option.model_copy(update={"text": spans[option.ref].text})
+                for option in draft.options
+            ]
+            attempt_log.record("reference_resolution", "reference-spans", data={
+                "slot": ref, "opportunity_id": slot["opportunity_id"],
+                "target_span_id": relation.id,
+                "options": {
+                    option: {"span_id": preflight.span_id(preparation.index, span),
+                             **span.model_dump()}
+                    for option, span in spans.items()
+                },
+            }, section="Question generation")
         options = _options(
-            draft.options, namespace, ref, old.options if old else {}, shuffle=True
+            authored_options, namespace, ref, old.options if old else {}, shuffle=True
         )
         selected = lookup(options, draft.answer)
         answer = selected["id"]
         response = {"options": list(options.values())}
         if isinstance(draft, DraftReference) and preparation is not None:
-            expression, prompt, evidence, justification = _approved_reference(
-                draft, passage, namespace, old, answer, preparation, slot["difficulty"],
+            expression, prompt, evidence = _approved_reference(
+                draft, passage, namespace, old, answer, preparation, relation,
             )
             response["expression"] = expression
         elif isinstance(draft, DraftReference):
@@ -872,14 +884,18 @@ def verify_restored_references(draft, assembly):
         question = assembly.questions[slot]
         key = keys[question.public["id"]]
         answer = question.options[item.answer]["id"]
-        expression, prompt, evidence, justification = _approved_reference(
+        relation, spans = preparation.reference(item)
+        expression, prompt, evidence = _approved_reference(
             item, question.passage, assembly.candidate.candidate_id, question, answer, preparation,
-            question.public["difficulty"],
+            relation,
         )
         expected_spans = [span_location(Span.model_validate(span)) for span in evidence["anchors"]]
         if (
             answer != key.answer or expression != question.public["response"]["expression"]
-            or prompt != question.public["prompt"] or justification != key.justification
+            or prompt != question.public["prompt"] or item.justification != key.justification
+            or {ref: span.text for ref, span in spans.items()} != {
+                ref: option["text"] for ref, option in question.options.items()
+            }
             or expected_spans != [span_location(span) for span in key.evidence.anchors]
         ):
             raise failure("unapproved_reference")
@@ -999,6 +1015,29 @@ def assemble_review(
                         invalid_reference=evaluation.option,
                         available_identifiers=tuple(question.options),
                     ))
+                if assembly.preparation is not None and not isinstance(item, UnsolvedQuestion):
+                    is_judgment = isinstance(item, ReviewedTFNG | author.ReviewedClaim)
+                    chosen = item.judgment.answer if is_judgment else item.answer
+                    if chosen in question.options and evaluation.option != chosen:
+                        check = evaluation.distractor_check
+                        refs = check.evidence_sentence_ids if check else []
+                        if (
+                            check is None or (not refs and chosen != "NOT_GIVEN")
+                            or len(refs) != len(set(refs))
+                            or not set(refs) <= question.passage.sentences.keys()
+                            or not is_judgment and (
+                                check.plausible is None or check.difficulty_appropriate is None
+                            )
+                            or item.family == "REFERENCE_IDENTIFICATION" and (
+                                check.grammatical is None or check.semantic is None
+                            )
+                        ):
+                            raise DraftFailure(Defect(
+                                "review_contract", "review_option_coverage",
+                                path=("option_evaluations", evaluation.option, "distractor_check"),
+                                expected="Evaluate the distractor and cite sentence IDs.",
+                                invalid_reference=evaluation.option,
+                            ))
                 evaluations.append(evaluation.model_copy(
                     update={"option": question.options[evaluation.option]["id"]},
                 ))

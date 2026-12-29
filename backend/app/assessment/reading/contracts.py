@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BeforeValidator, Field
+from pydantic import BeforeValidator, Field, StrictBool
 
 from app.assessment.contracts import Band, Contract, Language
 
@@ -271,6 +271,15 @@ class ReviewFinding(Contract):
     relationship: QuestionRelationship | None = None
 
 
+class DistractorCheck(Contract):
+    ruled_out: StrictBool
+    evidence_sentence_ids: list[Id] = Field(max_length=6)
+    plausible: StrictBool | None = None
+    difficulty_appropriate: StrictBool | None = None
+    grammatical: StrictBool | None = None
+    semantic: StrictBool | None = None
+
+
 class OptionEvaluation(Contract):
     option: Text
     support: Literal["supported", "contradicted", "not_mentioned"]
@@ -278,6 +287,7 @@ class OptionEvaluation(Contract):
     partially_correct: bool
     ambiguous: bool
     explanation: Text
+    distractor_check: DistractorCheck | None = None
 
 
 class SynthesisContribution(Contract):

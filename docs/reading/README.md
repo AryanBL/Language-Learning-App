@@ -4,7 +4,7 @@ Reading v2.6.0 serves a single timed assessment with a B2 passage and a C1 passa
 
 ## Bank execution
 
-The foreground worker rechecks demand while holding a PostgreSQL band lock. A new generation attempt creates a private journal and pins its blueprint. The worker authors, measures, validates and freezes the passage before discovering question opportunities across the text. An independent pass solves those probes and evaluates their feasibility. The backend selects a legal combination of approved opportunities and sends the selected question blueprints to the author.
+The foreground worker rechecks demand while holding a PostgreSQL band lock. A new generation attempt creates a private journal and pins its blueprint. The worker authors, measures, validates and freezes the passage before discovering question opportunities across the text. An independent pass resolves defensible answers and checks feasibility. The backend selects a legal combination of approved opportunities, then the author writes the selected questions and their distractors.
 
 The final blind reviewer receives the complete passage, the question wording, options and response rules. It independently solves all ten items, anchors evidence and reports severity-classified findings. Approval checks answer agreement, candidate validity and reviewer findings, then runs the duplicate and database compatibility gates.
 

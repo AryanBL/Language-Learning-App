@@ -119,7 +119,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             assert len(public["questions"]) == 10
             assert set(packet) <= {
                 "language", "target_band", "skill_version", "blueprint_id",
-                "blueprint_version", "draft_version", "public", "defects",
+                "blueprint_version", "blueprint_hash", "draft_version", "public", "defects",
             }
             assert all(
                 not {"answer", "evidence", "justification"} & question.keys()

@@ -11,6 +11,7 @@ from pydantic import TypeAdapter, ValidationError
 from app.assessment.contracts import Contract, Language
 from app.assessment.reading import policy_v6, text
 from app.assessment.reading.contracts import (
+    BLUEPRINT_VERSION,
     RUBRIC,
     AssessmentVersions,
     PrivateAnswer,
@@ -18,7 +19,6 @@ from app.assessment.reading.contracts import (
 )
 from app.assessment.reading.profiles import MODERN
 from app.assessment.reading.skill import (
-    BLUEPRINT_VERSION,
     Blueprint,
     SkillSources,
     load_blueprint_contexts,
@@ -75,18 +75,25 @@ def require_active_skill(version: str) -> str:
 
 @traced
 def current_config(language: Language, *, skill_version: str | None = None) -> AssessmentConfig:
+    config, _ = load_current(language, skill_version=skill_version)
+    return config
+
+
+def load_current(language: Language, *, skill_version: str | None = None):
     skill_version = require_active_skill(
         get_settings().reading_timed_skill if skill_version is None else skill_version
     )
     version = BLUEPRINT_VERSION
     ids = policy_v6.BLUEPRINTS
     blueprints = {}
+    by_band = {}
     manifest: dict[str, str] = {}
     sources = SkillSources()
     for identifier in ids:
         contexts = load_blueprint_contexts(
             language, identifier, version, skill_version=skill_version, sources=sources
         )
+        by_band[identifier] = contexts
         for ctx in contexts.values():
             if any(
                 manifest.get(path, digest) != digest for path, digest in ctx.source_manifest.items()
@@ -98,7 +105,7 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
             source_hashes={op: ctx.source_hash for op, ctx in contexts.items()},
         )
 
-    return AssessmentConfig(
+    config = AssessmentConfig(
         rubric_version=RUBRIC,
         snapshot_version=policy_v6.SNAPSHOT,
         timing_policy=policy_v6.TIMING,
@@ -115,10 +122,11 @@ def current_config(language: Language, *, skill_version: str | None = None) -> A
         source_manifest=manifest,
         blueprints=blueprints,
     )
+    return config, by_band
 
 
 @traced
-def resolve(snapshot, language, rubric) -> Runtime:
+def resolve(snapshot, language, rubric, *, expected: AssessmentConfig | None = None) -> Runtime:
     try:
         config = AssessmentConfig.model_validate(snapshot)
         ids = BLUEPRINT_IDS
@@ -144,6 +152,9 @@ def resolve(snapshot, language, rubric) -> Runtime:
             )
         ):
             raise text.ReadingError("incompatible_snapshot")
+        if expected is None:
+            expected = current_config(language, skill_version=config.skill_version)
+        text.require(config == expected, "incompatible_snapshot")
     except (ValidationError, KeyError, text.ReadingError):
         raise HTTPException(409, CONFIGURATION_UNAVAILABLE) from None
     return Runtime(config, policy_v6, policy_v6, OUTPUT)
@@ -156,7 +167,21 @@ def snapshot_for_start(rubric: str, language: Language) -> Jsonb | None:
     try:
         config = current_config(language)
         snapshot = config.model_dump(mode="json")
-        resolve(snapshot, language, rubric)
+        resolve(snapshot, language, rubric, expected=config)
         return Jsonb(snapshot)
     except (text.ReadingError, HTTPException):
         raise HTTPException(503, CONFIGURATION_UNAVAILABLE) from None
+
+
+def check_context(config: AssessmentConfig, blueprint_id: str, context) -> None:
+    pin = config.blueprints[blueprint_id]
+    text.require(
+        context.blueprint_id == blueprint_id
+        and context.blueprint_version == config.blueprint_version
+        and context.blueprint_hash == config.blueprint_hashes[blueprint_id]
+        and context.skill_version == config.skill_version
+        and context.language == config.language
+        and context.source_hash == pin.source_hashes.get(context.operation)
+        and context.blueprint == pin.definition,
+        "incompatible_configuration",
+    )

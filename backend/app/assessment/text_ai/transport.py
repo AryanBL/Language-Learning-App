@@ -95,7 +95,7 @@ def _error_code(status, error):
     return "provider_error"
 
 
-def _decode(raw, *, unique_keys=False, duplicate_code="invalid_json"):
+def _decode(raw, *, unique_keys=False, duplicate_code="invalid_json", detect_truncation=False):
     def invalid_constant(_):
         raise ValueError("Non-JSON constant")
 
@@ -110,6 +110,12 @@ def _decode(raw, *, unique_keys=False, duplicate_code="invalid_json"):
             raw, parse_constant=invalid_constant,
             object_pairs_hook=unique_object if unique_keys else None,
         )
+    except json.JSONDecodeError as exc:
+        incomplete = (
+            detect_truncation and isinstance(raw, str) and raw.lstrip().startswith("{")
+            and (exc.pos >= len(raw.rstrip()) or exc.msg.startswith("Unterminated string"))
+        )
+        raise ProviderError("truncated_json" if incomplete else "invalid_json") from None
     except (ValueError, RecursionError, UnicodeError):
         raise ProviderError("invalid_json") from None
 
@@ -230,6 +236,8 @@ async def _exchange(config, body, metadata, max_bytes, deadline):
             cause = cause.__cause__
         raise ProviderError("connection") from None
     finally:
+        if raw is not None and "_on_body" in metadata:
+            metadata.update(response_bytes=len(raw), response_body_complete=body_complete)
         if raw is not None and (raw or body_complete) and (capture := metadata.get("_on_body")):
             capture(raw, status=metadata["http_status"], complete=body_complete)
             metadata["_body_persisted"] = True
@@ -359,6 +367,8 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             metadata["response_content_present"] = bool(
                 isinstance(content, str) and content.strip()
             )
+            if isinstance(content, str):
+                metadata["output_bytes"] = len(content.encode("utf-8", errors="replace"))
         if (
             reading_metadata and reasoning
             and metadata.get("reasoning_control") == "disable_requested"
@@ -406,7 +416,7 @@ def _response(config, raw, status, metadata, name, *, reading_metadata=False):
             and isinstance(item["url_citation"].get("url"), str)
         ]
     value = _decode(
-        content, unique_keys=reading_metadata,
+        content, unique_keys=reading_metadata, detect_truncation=reading_metadata,
         duplicate_code=(
             "duplicate_json_member" if reading_metadata and metadata.get("operation") == "review"
             else "invalid_json"
@@ -498,6 +508,9 @@ def complete(
                 if key in body and key not in config.extra_parameters
             }
         if reading_metadata:
+            metadata["request_bytes"] = len(json.dumps(
+                body, ensure_ascii=False, separators=(",", ":"), default=str,
+            ).encode("utf-8"))
             if config.adapter == "kilo" and config.model == "kilo-auto/free":
                 metadata["routed_reasoning_control"] = "unverified"
             wire = metadata.get("wire_reasoning", {})
@@ -515,6 +528,8 @@ def complete(
                 status, raw = asyncio.run(
                     (exchange or _exchange)(config, body, metadata, max_bytes, deadline)
                 )
+                if reading_metadata:
+                    metadata.update(response_bytes=len(raw), response_body_complete=True)
                 if not metadata.get("_body_persisted") and (capture := metadata.get("_on_body")):
                     capture(raw, status=status, complete=True)
                 log.update(raw=raw, http_status=status)

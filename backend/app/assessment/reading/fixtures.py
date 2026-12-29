@@ -1,5 +1,6 @@
 """Synthetic reading modules for development and tests."""
 
+import re
 from random import Random
 from string import ascii_lowercase
 from typing import Any
@@ -89,6 +90,34 @@ def blind_draft(draft, *, public=None, disagreement=False):
             }
             for ref in refs
         ]
+        if public is not None and refs:
+            from .sentences import sentence_index
+
+            index = sentence_index({row["ref"]: row["text"] for row in passage["paragraphs"]})
+            evidence = (
+                review["judgment"]["evidence"] if "judgment" in review else review["evidence"]
+            )
+            anchor = next(iter(evidence["anchors"]), None) if evidence["kind"] == "text" else None
+            if anchor:
+                paragraph = anchor["paragraph"]
+                annotated = next(p for p in public["passages"][0]["sentences"]
+                                 if p["ref"] == paragraph)
+                ids = re.findall(r"\[([a-z0-9-]+)\]", annotated["text"])
+                position = next(i for i, sentence in enumerate(
+                    row for row in index.values() if row.paragraph == paragraph
+                ) if anchor["text"] in sentence.text)
+                evidence_refs = [ids[position]]
+            else:
+                evidence_refs = evidence.get("sentence_ids") or []
+            for option in review["option_evaluations"]:
+                if option["option"] != answer:
+                    option["distractor_check"] = dict(
+                        ruled_out=True, evidence_sentence_ids=evidence_refs,
+                        plausible=True if "judgment" not in review else None,
+                        difficulty_appropriate=True if "judgment" not in review else None,
+                        grammatical=True if family == "REFERENCE_IDENTIFICATION" else None,
+                        semantic=True if family == "REFERENCE_IDENTIFICATION" else None,
+                    )
         if question["slot"] in synthesis:
             paragraphs = dict.fromkeys(
                 anchor["paragraph"] for anchor in review["evidence"]["anchors"]
@@ -111,9 +140,13 @@ def blind_draft(draft, *, public=None, disagreement=False):
             review["answer"] = next(
                 o["ref"] for o in choice["options"] if o["ref"] != review["answer"]
             )
+            check = next((row["distractor_check"] for row in review["option_evaluations"]
+                          if row.get("distractor_check")), None)
             for row in review["option_evaluations"]:
                 row["defensible"] = row["option"] == review["answer"]
                 row["support"] = "supported" if row["defensible"] else "contradicted"
+                if check:
+                    row["distractor_check"] = None if row["defensible"] else check
         else:
             reviews[0] = {
                 "family": "UNSOLVED",
@@ -305,14 +338,19 @@ class ReadingFixture:
         self.source: Any = None
         self.plan: Any = None
         self.opportunities: dict = {}
+        self.opportunity_answers: dict = {}
         self.templates: dict = {}
 
     def _plan(self, data):
         from .assembly import slot_table
-        from .skill import PassagePlan, load_reading_skill
+        from .skill import BLUEPRINT_VERSION, PassagePlan, load_reading_skill
 
         plan = data["slots"][0]
-        ctx = load_reading_skill("generate", "en", plan["band"], "2.6.0")
+        ctx = load_reading_skill(
+            "generate", "en", plan["band"], data.get("blueprint_version", BLUEPRINT_VERSION)
+        )
+        if "blueprint_hash" in data and data["blueprint_hash"] != ctx.blueprint_hash:
+            raise ProviderError("configuration", "blueprint_hash")
         metadata = PassagePlan(genre=plan["genre"], topic=plan["topic"])
         self.plan, = slot_table(ctx, fixture_allocations(ctx.blueprint, metadata=metadata))
         self.source = timed_draft({**data, "slots": [self.plan]}).model_dump()
@@ -321,82 +359,71 @@ class ReadingFixture:
         from . import preflight
         from .contracts import EXTRACTIVE
 
+        if data.get("previously_discovered"):
+            return {"passage_version": data["passage_version"], "opportunities": []}
+
         sentences = data["sentence_index"]
         groups = {g["ref"]: g for g in self.source["passages"][0]["groups"]}
+        paragraphs = list(dict.fromkeys(row["paragraph"] for row in sentences))
+        by_id = {row["id"]: row for row in sentences}
 
         def locate(paragraph, text):
             sentence = next(
-                s for s in sentences if s["paragraph"] == paragraph and text in s["text"]
+                row for row in sentences if row["paragraph"] == paragraph and text in row["text"]
             )
             start = sentence["text"].index(text)
             return {"sentence_id": sentence["id"], "start": start, "end": start + len(text)}
 
         rows = []
         self.templates = {}
+        self.opportunity_answers = {}
         for plan, draft in zip(self.plan["questions"], self.source["questions"], strict=True):
             family, competency = draft["family"], plan["competency"]
             proposal_id = plan["opportunity_id"]
             self.templates[proposal_id] = draft
             group = groups.get(plan.get("group"))
             options = draft.get("options", group["options"] if group else [])
-            answer = draft["answer"]
-            ids, support, distinctive = [], None, None
+            judgment = draft.get("judgment")
+            answer = judgment["answer"] if judgment else draft["answer"]
+            reference = None
             if family == "REFERENCE_IDENTIFICATION":
                 expression = locate("b", draft["expression"]["text"])
                 referent = locate("b", draft["referent"]["text"])
-                ids = [expression["sentence_id"], referent["sentence_id"]]
-                distinctive = dict(kind="pronoun", target=expression, antecedent=referent)
+                ids = list(dict.fromkeys([referent["sentence_id"], expression["sentence_id"]]))
+                reference = dict(kind="pronoun", target=expression, antecedent=referent)
             else:
+                evidence = judgment["evidence"] if judgment else draft["evidence"]
                 ids = list(dict.fromkeys(locate(a["paragraph"], a["text"])["sentence_id"]
-                                         for a in draft["evidence"]["anchors"]))
+                                         for a in evidence["anchors"]))
             if family in EXTRACTIVE:
                 answer = answer[0]
-                support = locate(draft["evidence"]["anchors"][0]["paragraph"], answer)
-            evidence_ids = list(ids)
-            distractors = []
-            for option in options:
-                if option["ref"] == draft["answer"]:
-                    answer = option["text"]
-                    continue
-                span = locate("b", option["text"]) if distinctive else None
-                if span:
-                    ids.append(span["sentence_id"])
-                distractors.append(dict(
-                    text=None if span else option["text"], span=span,
-                    strategy="incorrect_reference" if span else "nearby_detail",
-                    plausible_misreading="A competing detail in the fixture.",
-                    elimination="The cited sentence identifies the correct detail.",
-                    evidence_sentence_ids=[span["sentence_id"]] if span else ids[:1],
-                ))
-            ids = list(dict.fromkeys(ids))
+            elif options and family != "MATCHING_INFORMATION":
+                answer = next(option["text"] for option in options if option["ref"] == answer)
+            refs = (paragraphs if competency in {"R01", "R07", "R09"}
+                    or family in preflight.JUDGMENT else
+                    list(dict.fromkeys(by_id[ref]["paragraph"] for ref in ids)))
             rows.append(dict(
-                id=proposal_id, families=[family], competency=competency,
-                difficulty=plan["difficulty"],
-                concept_key=f"concept-{proposal_id}", concept=f"Fixture concept for {proposal_id}",
-                reasoning=f"Fixture reading operation for {proposal_id}", probe=draft["prompt"],
-                evidence_sentence_ids=evidence_ids, context_sentence_ids=ids,
-                context="complete" if competency in {"R01", "R07", "R09"} else "local",
-                answer=answer, answer_span=support, distractors=distractors, reference=distinctive,
-                task_id=plan.get("group"), feasibility="Fixture evidence is available.",
-                ambiguity="Fixture answer is unique.",
+                id=proposal_id, family=family, competency=competency,
+                difficulty=plan["difficulty"], concept=f"Fixture concept for {proposal_id}",
+                reasoning=f"Fixture reading operation for {proposal_id}", paragraph_refs=refs,
+                evidence_sentence_ids=ids, explanation="Fixture evidence is available.",
+                feasibility="promising", task_id=plan.get("group"),
             ))
-        from copy import deepcopy
-        alternative = deepcopy(rows[0])
+            self.opportunity_answers[proposal_id] = {"answer": answer, "reference": reference}
+
         alternate_answer = self.source["passages"][0]["title"] + "-alternate"
-        # An alternative in the opening text is independent of the two scored details.
         span = locate("a", alternate_answer)
-        alternative.update(
-            id="o-11", concept_key="alternate-extract", concept="Alternate opening detail",
-            probe="Which auxiliary record is listed?", answer=alternate_answer, answer_span=span,
-            families=["SHORT_ANSWER", "SENTENCE_COMPLETION"],
-            evidence_sentence_ids=[span["sentence_id"]], context_sentence_ids=[span["sentence_id"]],
-        )
+        rows.append({
+            **rows[0], "id": "o-11", "concept": "Alternate opening detail",
+            "paragraph_refs": ["a"], "evidence_sentence_ids": [span["sentence_id"]],
+        })
+        self.opportunity_answers["o-11"] = {"answer": alternate_answer, "reference": None}
         self.templates["o-11"] = {
             **self.templates["o-01"], "answer": [alternate_answer],
             "evidence": {"kind": "text", "anchors": [{"paragraph": "a", "text": alternate_answer}]},
-            "prompt": alternative["probe"],
+            "prompt": "Which auxiliary record is listed?",
         }
-        rows.append(alternative)
+        rows = rows[:data.get("candidate_limit", preflight.INITIAL_OPPORTUNITIES)]
         self.opportunities = {row["id"]: preflight.Opportunity.model_validate(row) for row in rows}
         return {"passage_version": data["passage_version"], "opportunities": rows}
 
@@ -404,22 +431,13 @@ class ReadingFixture:
         verdicts = []
         for row in data["opportunities"]:
             proposal = self.opportunities[row["id"]]
-            answer = next((o["id"] for o in row["options"] if o["text"] == proposal.answer),
-                          proposal.answer)
             verdicts.append(dict(
-                id=proposal.id, eligible_families=proposal.families, answer=answer,
-                evidence_sentence_ids=proposal.evidence_sentence_ids, alternatives=[],
-                supported=True,
-                reasoning_necessary=True, competency_met=True,
-                estimated_difficulty=proposal.difficulty,
+                id=proposal.id, **self.opportunity_answers[proposal.id],
+                evidence_sentence_ids=proposal.evidence_sentence_ids,
+                estimated_difficulty=proposal.difficulty, rejection_code=None,
+                distractors_feasible=True,
                 quality="adequate" if proposal.id == "o-11" else "strong",
-                options=[dict(
-                    option_id=o["id"], plausible=True, ruled_out=o["id"] != answer,
-                    defensible=o["id"] == answer, difficulty_appropriate=True,
-                    grammatical=True, semantic=True, reason="Fixture option evaluation.",
-                    evidence_sentence_ids=proposal.evidence_sentence_ids,
-                ) for o in row["options"]],
-                explanation="Fixture opportunity evaluation.",
+                reason="Fixture opportunity evaluation.",
             ))
         return {"passage_version": data["passage_version"], "verdicts": verdicts,
                 "conflicts": [], "passage_repairs": [], "passage_issue": None}
@@ -483,7 +501,10 @@ class ReadingFixture:
                     groups[plan["group"]] = {**source_groups[row["group"]], "ref": plan["group"]}
                     row["group"] = plan["group"]
                 if row["family"] == "REFERENCE_IDENTIFICATION":
-                    row["candidate_id"] = plan["opportunity_id"]
+                    row["candidate_id"] = next(
+                        reference["id"] for reference in data["approved_references"]
+                        if reference["slot"] == plan["slot"]
+                    )
                 if row["family"] == "SENTENCE_COMPLETION":
                     row["prompt"] += " ___"
                 questions.append(row)
@@ -493,5 +514,4 @@ class ReadingFixture:
             })
             return {"passages": [{"slot": selected["slot"], "groups": list(groups.values())}],
                     "questions": questions, "rationale": "Offline fixture"}
-        self.draft = timed_draft(data)
-        return self.draft.model_dump()
+        raise ProviderError("configuration", "reading_stage_contract")

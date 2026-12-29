@@ -10,6 +10,7 @@ from typing import Any
 from . import bank, review_contract, scope
 from .assembly import exact_offset
 from .authoring import IndependentSolve
+from .contracts import BLUEPRINT_VERSION
 from .decisions import REJECTING_SEVERITIES
 from .defects import DraftFailure, FailureCategory, categorize
 from .evidence import span_location
@@ -131,7 +132,7 @@ def _article():
 
 
 def _source(*, campaign=False):
-    ctx = bank.load_blueprint_contexts("en", "B2", "2.6.0", skill_version="2.6.0")["generate"]
+    ctx = bank.load_blueprint_contexts("en", "B2", BLUEPRINT_VERSION)["generate"]
     allocations = fixture_allocations(ctx.blueprint)
     slots = bank.slot_table(ctx, allocations)
     title, paragraphs = _article()

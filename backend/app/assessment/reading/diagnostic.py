@@ -13,6 +13,7 @@ from threading import Event
 from uuid import UUID, uuid4
 
 import psycopg
+from fastapi import HTTPException
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.rows import dict_row
@@ -32,8 +33,9 @@ from . import attempt_log, bank, configuration, ledger, policy_v6
 from .allocation import passage_plan
 from .profiles import MODERN
 from .skill import PassagePlan
+from .text import ReadingError
 
-TRACE_FORMAT = 2
+TRACE_FORMAT = 3
 BUDGET_FIELDS = (
     "reading_max_calls_per_module", "reading_max_http_attempts",
     "reading_module_deadline_seconds", "reading_passage_attempts", "reading_question_attempts",
@@ -177,7 +179,10 @@ def load_trace(directory):
             or (trace["entry_point"] == "resume_review" and not trace["pending"])
         ):
             raise Unreplayable("Trace lacks a supported v2.6.0 lifecycle context")
-        configuration.resolve(trace["snapshot"], "en", bank.RUBRIC)
+        try:
+            configuration.resolve(trace["snapshot"], "en", bank.RUBRIC)
+        except HTTPException as exc:
+            raise Unreplayable("Trace blueprint configuration is stale or unavailable") from exc
         if trace["entry_point"] == "resume_review" and (
             trace["pending"]["provenance"]["review_input"]["config"] != trace["snapshot"]
         ):
@@ -296,6 +301,9 @@ def outcome(row, *, partial=False):
         verdict = provenance.get("outcome", "incomplete")
     return {
         "outcome": verdict, "partial": partial,
+        "blueprint_id": row.get("blueprint_id") if row else None,
+        "blueprint_version": row.get("blueprint_version") if row else None,
+        "blueprint_hash": row.get("blueprint_hash") if row else None,
         "response_decoded": current.get("response_json_decoded", False),
         "schema_valid": current.get("schema_valid", False),
         "slot_plan_valid": stages.get("questions_draft") == "passed",
@@ -351,12 +359,13 @@ def run(db, trace, *, replay, save=lambda: None, provider_db=None, cancel_event=
     except Exception as exc:
         if cancel_event is None:
             raise
-        failure = ("session_error", type(exc).__name__)
+        failure = ("session_error", _configuration_failure(exc))
     if replay and wire.used != len(trace["exchanges"]):
         raise Unreplayable("Recorded exchanges remain after the production lifecycle stopped")
     rows = db.execute("SELECT * FROM reading_modules ORDER BY generated_at,id").fetchall()
     row = rows[-1] if rows else None
     summary = outcome(row, partial=partial)
+    summary.update(_trace_blueprint(trace))
     summary["operation_ledger"] = ledger.campaign(rows)
     if result:
         summary["reasons"] = list(result.reasons)
@@ -366,7 +375,7 @@ def run(db, trace, *, replay, save=lambda: None, provider_db=None, cancel_event=
         trace["finished"] = failure is None
         trace["summary"] = summary
         trace["candidates"] = [{key: item[key] for key in (
-            "id", "skill_version", "blueprint_version", "status", "provenance",
+            "id", "skill_version", "blueprint_version", "blueprint_hash", "status", "provenance",
             "candidate", "blind_review", "public_module", "frozen_keys",
         )} for item in rows]
         if row and row["provenance"].get("outcome") == "review_pending":
@@ -378,12 +387,30 @@ def run(db, trace, *, replay, save=lambda: None, provider_db=None, cancel_event=
     return summary
 
 
-def new_trace(settings, blueprint):
+def _trace_blueprint(trace):
+    snapshot = trace.get("snapshot", {})
+    return {
+        "blueprint_id": trace["blueprint"],
+        "blueprint_version": snapshot.get("blueprint_version"),
+        "blueprint_hash": snapshot.get("blueprint_hashes", {}).get(trace["blueprint"]),
+    }
+
+
+def _configuration_failure(exc):
+    if isinstance(exc, ReadingError):
+        return str(exc)
+    if isinstance(exc, HTTPException) and exc.detail == configuration.CONFIGURATION_UNAVAILABLE:
+        return "incompatible_configuration"
+    return type(exc).__name__
+
+
+def new_trace(settings, blueprint, *, config=None):
+    config = config if config is not None else configuration.current_config("en")
     return {
         "format": TRACE_FORMAT, "finished": False, "entry_point": "generate",
         "recorded_at": datetime.now(UTC).isoformat(),
         "blueprint": blueprint,
-        "snapshot": configuration.current_config("en").model_dump(mode="json"),
+        "snapshot": config.model_dump(mode="json"),
         "budgets": {key: getattr(settings, key) for key in BUDGET_FIELDS},
         "passage_plans": [], "exchanges": [], "candidate_ids": [],
     }
@@ -404,6 +431,7 @@ def run_campaign(dsn, directory, *, cancel_events=None):
     zone = attempt_log.zone_name()
     campaign_id = str(uuid4())
     started = attempt_log.stamp(zone)
+    config = configuration.current_config("en")
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     cancel_events = cancel_events or {}
     controls = {level: cancel_events.get(level, Event()) for level in policy_v6.BLUEPRINTS}
@@ -419,7 +447,7 @@ def run_campaign(dsn, directory, *, cancel_events=None):
 
         try:
             artifacts.mkdir(mode=0o700)
-            trace.update(new_trace(settings, level))
+            trace.update(new_trace(settings, level, config=config))
             save()
             if controls[level].is_set():
                 raise CancelledError
@@ -436,7 +464,7 @@ def run_campaign(dsn, directory, *, cancel_events=None):
             if isinstance(exc, CancelledError):
                 summary.update(outcome="cancelled", reasons=["cancelled"])
             else:
-                summary.update(outcome="session_error", reasons=[type(exc).__name__])
+                summary.update(outcome="session_error", reasons=[_configuration_failure(exc)])
             summary["operation_ledger"] = ledger.campaign([])
         trace.update(completed=attempt_log.stamp(zone), summary=summary)
         try:
@@ -449,10 +477,15 @@ def run_campaign(dsn, directory, *, cancel_events=None):
             "completed": trace["completed"],
             "trace": str(trace_path.relative_to(directory)) if trace_path.is_file() else None,
             **summary,
+            "blueprint_id": level,
+            "blueprint_version": config.blueprint_version,
+            "blueprint_hash": config.blueprint_hashes[level],
             "attempts": [
                 {
                     "candidate_id": str(row["id"]), "status": row["status"],
                     "attempt_id": row["provenance"].get("attempt_log_id"),
+                    "blueprint_version": row["blueprint_version"],
+                    "blueprint_hash": row["blueprint_hash"],
                     "candidate_attempt": row["provenance"].get("candidate_attempt"),
                     "refinement_attempt": row["provenance"].get("refinement_attempt"),
                     **ledger.passage_word_counts(row["provenance"].get("calls", [])),
@@ -498,6 +531,7 @@ def run_campaign(dsn, directory, *, cancel_events=None):
             f"## {level}",
             f"Session {result['session_id']} ran from {result['started']['display']} "
             f"to {result['completed']['display']}. Outcome **{result['outcome']}**.",
+            f"Blueprint `{result['blueprint_version']}` with SHA-256 `{result['blueprint_hash']}`.",
         ])
         if result["trace"]:
             sections.append(f"[Session trace]({result['trace']})")
@@ -505,14 +539,16 @@ def run_campaign(dsn, directory, *, cancel_events=None):
             sections.append(f"Recorded reason `{reason}`.")
         if result["attempts"]:
             rows = [
-                "| Candidate ID | Attempt ID | Initial words | Final words | Status |",
-                "| --- | --- | ---: | ---: | --- |",
+                "| Candidate ID | Attempt ID | Blueprint version | SHA-256 | "
+                "Initial words | Final words | Status |",
+                "| --- | --- | --- | --- | ---: | ---: | --- |",
             ]
             for attempt in result["attempts"]:
                 initial = attempt["initial_words"]
                 final = attempt["final_words"]
                 rows.append(
                     f"| {attempt['candidate_id']} | {attempt['attempt_id']} | "
+                    f"{attempt['blueprint_version']} | `{attempt['blueprint_hash']}` | "
                     f"{initial if initial is not None else '—'} | "
                     f"{final if final is not None else '—'} | {attempt['status']} |",
                 )

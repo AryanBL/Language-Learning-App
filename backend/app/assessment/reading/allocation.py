@@ -1,6 +1,5 @@
 """Passage metadata and deterministic selection from independently approved opportunities."""
 
-import re
 from collections import Counter
 from itertools import combinations, product
 from random import SystemRandom
@@ -101,36 +100,22 @@ def _packages(pool, excluded):
     return packages
 
 
-def _exposes_extract(item, other):
-    if not set(item.families) <= EXTRACTIVE:
-        return False
-    exposed = [other.probe, *(option.text for option in other.distractors if option.text)]
-    return any(re.search(rf"(?<!\w){re.escape(item.answer)}(?!\w)", line, re.I) for line in exposed)
-
-
 def _conflict(left, right):
     a, b = left.proposal, right.proposal
+    answer = left.verdict.answer
     return (
         a.id == b.id
         or (
-            a.reference is not None
-            and b.reference is not None
-            and a.reference.target == b.reference.target
+            left.verdict.reference is not None
+            and right.verdict.reference is not None
+            and left.verdict.reference.target == right.verdict.reference.target
         )
-        or _exposes_extract(a, b)
-        or _exposes_extract(b, a)
-        or normal(a.concept_key) == normal(b.concept_key)
         or normal(a.concept) == normal(b.concept)
         or (
-            normal(a.answer) == normal(b.answer)
-            and a.answer
-            not in {
-                "TRUE",
-                "FALSE",
-                "YES",
-                "NO",
-                "NOT_GIVEN",
-            }
+            normal(answer) == normal(right.verdict.answer)
+            and answer not in {"TRUE", "FALSE", "YES", "NO", "NOT_GIVEN"}
+            and a.family != "MATCHING_INFORMATION"
+            and b.family != "MATCHING_INFORMATION"
         )
         or b.id in left.conflicts
         or a.id in right.conflicts

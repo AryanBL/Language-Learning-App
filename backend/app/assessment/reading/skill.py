@@ -14,13 +14,23 @@ from yaml.nodes import MappingNode  # type: ignore[import-untyped]
 
 from app.assessment.contracts import BANDS, Band, Contract, Language
 from app.assessment.reading import policy_v6
-from app.assessment.reading.contracts import EXTRACTIVE, Competency, ExtractiveFamily, Family
+from app.assessment.reading.contracts import (
+    BLUEPRINT_VERSION,
+    EXTRACTIVE,
+    Competency,
+    ExtractiveFamily,
+    Family,
+)
 from app.assessment.reading.text import ReadingError, require
 from app.footprints import traced
 
 ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 SKILL_VERSION = "2.6.0"
-BLUEPRINT_VERSION = "2.6.0"
+# Both policies share a version with older files. Verify the committed bytes as well.
+BLUEPRINT_HASHES = MappingProxyType({
+    "B2": "3e0a14142083c657c52790e25c2fa1637793957d0ce30701f34228c0aff605ae",
+    "C1": "3d175bf372b3cd4a47745164bbbc897956a4c0e2343ed518bada608c80a404d9",
+})
 PREFIX = f"versions/{SKILL_VERSION}/"
 OPERATIONS = {op: PREFIX + op + ".md" for op in ("generate", "review", "refine")}
 LANGUAGES = {"en": "english"}
@@ -149,6 +159,10 @@ class ReadingSkillContext:
     def blueprint(self) -> Blueprint:
         return Blueprint.model_validate_json(self._blueprint_json)
 
+    @property
+    def blueprint_hash(self) -> str:
+        return self.source_manifest[f"blueprints/{self.blueprint_id}.yaml"]
+
     def compile(self, *, families=()):
         compiled = []
         for fragment in self.instruction_fragments:
@@ -262,7 +276,12 @@ def load_reading_skill(
     base = f"blueprints/{blueprint_id}.yaml"
     taxonomy_source = "references/competencies.yaml"
     try:
-        bp = Blueprint.model_validate(parse(read(base)))
+        blueprint = read(base)
+        if manifest[base] != BLUEPRINT_HASHES[blueprint_id]:
+            raise ReadingError("unexpected_blueprint_hash", entity=blueprint_id, observed={
+                "path": base, "expected": BLUEPRINT_HASHES[blueprint_id], "actual": manifest[base],
+            })
+        bp = Blueprint.model_validate(parse(blueprint))
         taxonomy = Taxonomy.model_validate(parse(read(taxonomy_source)))
     except ValidationError:
         raise ReadingError("invalid_blueprint") from None
@@ -280,8 +299,7 @@ def load_reading_skill(
     require(
         spec.difficulty_quota == policy_v6.QUOTAS[blueprint_id]
         and sum(spec.difficulty_quota.values()) == spec.scoring_units_per_passage
-        and (spec.words.min, spec.words.max) == (600, 800)
-        and spec.words.includes(spec.words.target)
+        and (spec.words.min, spec.words.max, spec.words.target) == (600, 800, 675)
         and (spec.paragraphs.min, spec.paragraphs.max) == (7, 9)
         and (spec.family_max_units_per_passage.keys() & EXTRACTIVE)
         == spec.extractive_max_words.keys()

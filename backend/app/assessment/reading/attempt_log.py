@@ -340,6 +340,8 @@ class AttemptLog:
                 _block(
                     {
                         "status": last["status"],
+                        "blueprint_version": identity.get("blueprint_version"),
+                        "blueprint_hash": identity.get("blueprint_hash"),
                         "completed": completed["display"] if completed else "Unknown",
                         "last_completed_stage": meta["last_completed_stage"] or "Unknown",
                         "final_rejection_reason": meta["final_rejection_reason"] or "Not available",

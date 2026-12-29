@@ -874,6 +874,15 @@ def independent_review_issues(candidate, review):
                     yield ReadingError("review_ambiguity", entity=result.unit_id, observed=data)
             elif option.defensible or option.ambiguous:
                 yield ReadingError("review_distractor", entity=result.unit_id, observed=data)
+            elif (check := option.distractor_check) is not None and (
+                not check.ruled_out or False in (
+                    check.plausible, check.difficulty_appropriate,
+                    check.grammatical, check.semantic,
+                )
+            ):
+                yield ReadingError("review_distractor", entity=result.unit_id, observed={
+                    **data, "evidence_identifiers": check.evidence_sentence_ids,
+                })
         if result.synthesis is not None and not result.synthesis.requires_combination:
             yield ReadingError("review_synthesis", entity=result.unit_id, observed={
                 "explanation": result.synthesis.explanation,

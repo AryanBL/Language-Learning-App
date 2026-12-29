@@ -132,6 +132,7 @@ def view(db, a, review_available, archived):
                 result=ReadingResult.model_validate(a["reading_result"]),
             )
         return ReadingView(**data, state="complete")
+    runtime(a)
     if not row or a["state"] == "generating":
         return ReadingView(**data, state="ready_to_assign")
     if row["submitted_at"]:
