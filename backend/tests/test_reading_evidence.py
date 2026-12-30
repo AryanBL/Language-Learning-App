@@ -5,7 +5,7 @@ from app.assessment.reading.assembly import PassageRefs, _evidence
 from app.assessment.reading.contracts import Evidence
 from app.assessment.reading.defects import DraftFailure
 from app.assessment.reading.draft_contracts import TextEvidence
-from app.assessment.reading.evidence import span_location
+from app.assessment.reading.evidence import excerpt_locations, span_location
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.reading.sentences import sentence_index
 from app.assessment.reading.text import ReadingError
@@ -72,6 +72,38 @@ def test_casefold_expansion_preserves_original_offsets():
     (span,) = Evidence.model_validate(result).anchors
     assert span.text == "Straße"
     assert text[span.start:span.end] == span.text
+
+
+@pytest.mark.parametrize(("text", "excerpt"), [
+    ("A greenhouse keeper watched.", "house keeper"),
+    ("The port authority announced it.", "port author"),
+    ("A greenhouse keeper, waiting.", "house keeper,"),
+    ("They left a well-known place.", "known place"),
+    ("They left a well‑known place.", "well"),
+])
+def test_excerpt_cannot_clip_a_larger_word(text, excerpt):
+    assert excerpt_locations(text, excerpt) == []
+
+
+@pytest.mark.parametrize("hyphen", ["-", "‐", "‑"])
+def test_punctuated_hyphenated_excerpt_keeps_frozen_offsets(hyphen):
+    quoted = f'“Straße{hyphen}side café,”'
+    text = f"Read {quoted} in the register."
+    assert excerpt_locations(text, quoted.upper()) == [(5, 5 + len(quoted))]
+
+
+def test_exact_case_does_not_hide_an_ambiguous_occurrence():
+    text = "Take the North Road. Later, take the NORTH ROAD."
+    passage = PassageRefs({"id": "p"}, {"a": {"id": "a", "text": text}},
+                          sentences=sentence_index({"a": text}))
+    anchor = {"paragraph": "a", "text": "North Road"}
+    with pytest.raises(DraftFailure, match="excerpt_ambiguous"):
+        _evidence(TextEvidence(anchors=[anchor]), passage, "test", "q-a-3")
+    for locator in [{"sentence_id": "a2"}, {"context": "Later, take the NORTH ROAD"}]:
+        result = _evidence(TextEvidence(anchors=[{**anchor, **locator}]), passage, "test", "q-a-3")
+        (span,) = Evidence.model_validate(result).anchors
+        assert span.start == text.index("NORTH ROAD")
+        assert span.text == "NORTH ROAD"
 
 
 @pytest.mark.parametrize(("citation", "occurrence"), [

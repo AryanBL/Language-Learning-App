@@ -82,9 +82,10 @@ def _edit_rule(record, question):
         return "revise_distractors", fields
     if reference:
         return "reconstruct_reference", None
-    if code == "opportunity_answer_changed" and question["family"] in {
-        "MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT", "MATCHING_HEADINGS",
-    }:
+    if (
+        code in {"opportunity_answer_changed", "review_disagreement"}
+        and isinstance(observed, dict) and observed.get("approved_answer")
+    ):
         return "restore_approved_choice", None
     if code in _PROMPT_DEFECTS:
         return "rewrite_prompt", [["prompt"]]

@@ -217,7 +217,7 @@ def test_exhausted_malformed_reviewer_does_not_trigger_passage_regeneration():
     assert not {"questions", "review"} & set(content.calls)
 
 
-@pytest.mark.parametrize("outcome", ["fixed", "persistent", "period", "ellipsis"])
+@pytest.mark.parametrize("outcome", ["fixed", "persistent", "period", "ellipsis", "ambiguous"])
 def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
     class ChoiceContent(Content):
         target = None
@@ -250,7 +250,7 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
                 assert mismatch["supporting_evidence"]["independent"] == list(
                     blueprint["supporting_sentence_ids"]
                 )
-                if outcome in {"fixed", "ellipsis"}:
+                if outcome in {"fixed", "ellipsis", "ambiguous"}:
                     response["questions"][self.target] = original
                 elif self.calls.count("refine") == 1:
                     replacement = response["questions"][self.target]
@@ -258,6 +258,9 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
                         row for row in replacement["options"] if row["ref"] == replacement["answer"]
                     )
                     option["text"] += " again"
+            if outcome == "ambiguous" and data.get("segment") == "answer_semantics":
+                for verdict in response["verdicts"]:
+                    verdict.update(verdict="ambiguous", unique=False)
             return response, model, usage
 
     content = ChoiceContent()
@@ -267,7 +270,7 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
     if outcome == "period":
         assert result.module_id, result.reasons
         assert content.calls[-2:] == ["questions", "review"]
-    elif outcome in {"fixed", "ellipsis"}:
+    elif outcome in {"fixed", "ellipsis", "ambiguous"}:
         assert result.module_id, result.reasons
         assert content.calls[-4:] == ["questions", "answer_semantics", "refine", "review"]
         original, repaired = store.candidates
@@ -294,6 +297,51 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
             "opportunity_answer_changed", "opportunity_answer_changed", "refinement_unchanged",
         )
         assert not result.module_id and "review" not in content.calls
+
+
+def test_equivalent_verdict_cannot_override_the_final_blind_solve():
+    class DisagreeingContent(Content):
+        target = None
+        authored = None
+
+        def complete(self, schema, operation, data, system):
+            payload, model, usage = super().complete(schema, operation, data, system)
+            stage = data.get("segment", operation)
+            if stage == "questions":
+                choice = next(
+                    row for row in payload["questions"] if row["family"] == "MULTIPLE_CHOICE"
+                )
+                self.target, self.authored = choice["slot"], deepcopy(choice)
+                next(row for row in choice["options"] if row["ref"] == choice["answer"])[
+                    "text"
+                ] += " with different wording"
+            if stage == "answer_semantics":
+                for verdict in payload["verdicts"]:
+                    verdict.update(verdict="equivalent", unique=True, grounded=True,
+                                   question_compatible=True)
+            if stage == "review" and self.calls.count(stage) == 1:
+                assert not {"comparisons", "approved_answer", "keyed_option"} & data.keys()
+                unit = next(row for row in payload["units"] if row["question"] == self.target)
+                options = {row["option"]: row for row in unit["option_evaluations"]}
+                old = options.pop(unit["answer"])
+                new = next(iter(options.values()))
+                old.update(support="contradicted", defensible=False,
+                           distractor_check=new.pop("distractor_check"))
+                new.update(support="supported", defensible=True)
+                unit["answer"] = new["option"]
+            if stage == "refine":
+                assert data["repair_scope"] == [self.target]
+                assert any(d["code"] == "review_disagreement" for d in data["defects"])
+                payload["questions"][self.target] = self.authored
+            return payload, model, usage
+
+    content = DisagreeingContent()
+    store = RecordingBank()
+    result = bank.generate(store, "en", "B2", content, fixture=True)
+    assert result.module_id, result.reasons
+    assert content.calls[-5:] == ["questions", "answer_semantics", "review", "refine", "review"]
+    before, after = store.candidates
+    assert before["private_answers"] == after["private_answers"]
 
 
 def test_invalid_ancillary_review_shape_preserves_valid_verdicts():

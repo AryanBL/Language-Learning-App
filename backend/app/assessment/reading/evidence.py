@@ -1,33 +1,45 @@
 """Location and diagnostics shared by evidence resolution and validation."""
 
 import re
+from unicodedata import category
 
 from app.assessment.reading.contracts import Span
 from app.assessment.reading.text import ReadingError
 
+_WORD_JOINERS = frozenset("-‐‑'’")
 
-def _matching_ranges(text, excerpt, whole_words):
-    escaped = re.escape(excerpt)
-    if whole_words:
-        escaped = rf"(?<!\w){escaped}(?!\w)"
-    return (match.span(1) for match in re.finditer(rf"(?=({escaped}))", text))
+
+def _word_character(character):
+    return character.isalnum() or character == "_" or category(character).startswith("M")
+
+
+def _word_boundary(text, offset):
+    if offset == 0 or offset == len(text):
+        return True
+    left, right = text[offset - 1], text[offset]
+    if _word_character(left):
+        return not (
+            _word_character(right)
+            or right in _WORD_JOINERS and offset + 1 < len(text)
+            and _word_character(text[offset + 1])
+        )
+    return not (
+        left in _WORD_JOINERS and _word_character(right)
+        and offset > 1 and _word_character(text[offset - 2])
+    )
+
+
+def _matching_ranges(text, excerpt):
+    return (match.span(1) for match in re.finditer(rf"(?=({re.escape(excerpt)}))", text))
 
 
 def excerpt_locations(
     text: str, excerpt: str, *, whole_words=False, start=0, end=None,
 ) -> list[tuple[int, int]]:
-    """Find exact occurrences first and preserve source offsets for case-only matches."""
+    """Find literal occurrences, allowing case differences at source character boundaries."""
     if not excerpt.strip():
         return []
     end = len(text) if end is None else end
-    whole_words = whole_words or excerpt.isalpha()
-    exact = [
-        (a, b) for a, b in _matching_ranges(text, excerpt, whole_words)
-        if start <= a < b <= end
-    ]
-    if exact:
-        return exact
-
     boundaries = {0: 0}
     parts = []
     offset = 0
@@ -36,11 +48,19 @@ def excerpt_locations(
         parts.append(folded)
         offset += len(folded)
         boundaries[offset] = i
-    return [
-        (boundaries[a], boundaries[b])
-        for a, b in _matching_ranges("".join(parts), excerpt.casefold(), whole_words)
-        if a in boundaries and b in boundaries and start <= boundaries[a] < boundaries[b] <= end
-    ]
+    locations = []
+    for left, right in _matching_ranges("".join(parts), excerpt.casefold()):
+        if left not in boundaries or right not in boundaries:
+            continue
+        a, b = boundaries[left], boundaries[right]
+        if not start <= a < b <= end:
+            continue
+        if (whole_words or _word_character(text[a])) and not _word_boundary(text, a):
+            continue
+        if (whole_words or _word_character(text[b - 1])) and not _word_boundary(text, b):
+            continue
+        locations.append((a, b))
+    return locations
 
 
 def resolve_excerpt(text, excerpt, *, start=0, end=None, context=None, whole_words=False):

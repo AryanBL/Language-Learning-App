@@ -5,6 +5,7 @@ import re
 from hashlib import sha256
 from itertools import product
 
+from . import attempt_log
 from .contracts import Normalization
 from .duplicates import NEAR_THRESHOLD, content_hash, similarity
 from .text import contains_extract, normal, normalization
@@ -95,17 +96,26 @@ def requires_pair_review(signals):
     )
 
 
-def compatible_pair(left, right):
-    signals = pair_signals(left, right)
-    if signals["exact_passage"]:
-        return False
+def pair_review_reports(left, right):
     left_id, right_id = pair_identity(left), pair_identity(right)
-    reports = [
+    return [
         report for row, source, target in ((left, left_id, right_id), (right, right_id, left_id))
         if (report := (row.get("duplicate_checks") or {}).get("pair_reviews", {}).get(target))
         and report.get("source") == source
     ]
+
+
+def compatible_pair(left, right):
+    signals = pair_signals(left, right)
+    if signals["exact_passage"]:
+        return False
+    reports = pair_review_reports(left, right)
     if reports:
-        return all(row["independence"] == "independent" and row["duplication"] == "distinct"
-                   for row in reports)
+        verdicts = {(report["independence"], report["duplication"]) for report in reports}
+        if len(verdicts) > 1:
+            attempt_log.record("compatibility", "pair-review-disagreement", data={
+                "pair": [pair_identity(left), pair_identity(right)],
+                "verdicts": sorted(verdicts), "resolution": "pair_ineligible",
+            })
+        return verdicts == {("independent", "distinct")}
     return not requires_pair_review(signals)

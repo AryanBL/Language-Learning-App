@@ -1,7 +1,7 @@
 """Exact passage identity and budgeted semantic duplicate adjudication."""
 
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from itertools import chain, combinations, product
 from typing import Protocol
@@ -67,6 +67,9 @@ class DuplicateChecks:
     compared_modules: int
     max_similarity: float
     comparisons: list[dict]
+    global_review: dict = field(default_factory=dict)
+    disagreements: list[dict] = field(default_factory=list)
+    pending_pair_comparisons: list[str] = field(default_factory=list)
 
 
 def passage_comparisons(module, originals):
@@ -83,6 +86,19 @@ def passage_comparisons(module, originals):
         )
 
 
+def global_comparison(module, originals, semantic):
+    if semantic is None:
+        return {}
+    try:
+        result = semantic.compare(module, originals)
+    except SemanticUnavailable:
+        return {"status": "unavailable"}
+    return {
+        "status": "executed", "duplicate": result.duplicate,
+        "clusters": sorted(set(result.clusters)),
+    }
+
+
 @traced
 def check_duplicates(
     module: PublicModule,
@@ -90,16 +106,24 @@ def check_duplicates(
     semantic: SemanticProvider | None,
     *,
     verdicts=None,
+    required=(),
+    pending_pairs=(),
+    global_review=None,
+    disagreements=(),
 ):
     hashes = [content_hash(p.text) for p in module.passages]
     module_hash = sha256(":".join(sorted(hashes)).encode()).hexdigest()
-    maximum = 0.0
+    pairs = list(passage_comparisons(module, originals))
+    exact = any(hashes[0] == hashes[1] for _, _, hashes, _ in pairs)
+    if global_review is None:
+        global_review = {} if exact else global_comparison(module, originals, semantic)
+    global_flag = global_review.get("duplicate")
+    required = set(required)
     comparisons = []
     statuses = set()
-    for a, b, pair, score in passage_comparisons(module, originals):
-        maximum = max(maximum, score)
+    for a, b, pair, score in pairs:
         reviewed = (verdicts or {}).get(pair)
-        if score < NEAR_THRESHOLD and reviewed != "duplicate":
+        if score < NEAR_THRESHOLD and pair not in required and not reviewed and not global_flag:
             continue
         verdict = "exact" if pair[0] == pair[1] else reviewed or "unresolved"
         comparisons.append({
@@ -108,34 +132,31 @@ def check_duplicates(
         })
         statuses.add(verdict)
 
-    clusters: list[str] = []
-    status = "not_needed"
+    disagreements = list(disagreements)
+    if global_flag is False and "duplicate" in statuses:
+        disagreements.append({
+            "global": "distinct", "pair": "duplicate", "resolution": "pair_verdict",
+            "pairs": [row["hashes"] for row in comparisons if row["verdict"] == "duplicate"],
+        })
+    if global_flag is True and statuses <= {"distinct"}:
+        disagreements.append({
+            "global": "duplicate", "pair": "distinct", "resolution": "pair_verdicts",
+            "pairs": [row["hashes"] for row in comparisons],
+        })
+
+    status = global_review.get("status", "executed" if comparisons else "not_needed")
     reason = None
-    if "exact" in statuses:
+    if exact:
         status, reason = "not_run", "exact_duplicate"
     elif "duplicate" in statuses:
         status, reason = "executed", "semantic_duplicate"
-    elif semantic is not None:
-        try:
-            result = semantic.compare(module, originals)
-        except SemanticUnavailable:
-            status = "unavailable"
-        else:
-            status, clusters = "executed", sorted(set(result.clusters))
-            if result.duplicate:
-                reason = "semantic_duplicate"
-            else:
-                for comparison in comparisons:
-                    if comparison["verdict"] == "unresolved":
-                        comparison["verdict"] = "distinct"
-                statuses.discard("unresolved")
-    elif comparisons:
-        status = "executed"
-    if reason is None and "unresolved" in statuses:
+    elif "unresolved" in statuses or pending_pairs or status in {"unavailable", "stale"}:
         status, reason = "unresolved", "duplicate_review_unresolved"
 
     checks = DuplicateChecks(
-        module_hash, hashes, clusters, status, len(originals), maximum, comparisons,
+        module_hash, hashes, global_review.get("clusters", []), status, len(originals),
+        max((score for _, _, _, score in pairs), default=0.0), comparisons,
+        global_review, disagreements, list(pending_pairs),
     )
     attempt_log.record("duplicate_check", "passage-comparisons",
                        status=reason or "passed", data=asdict(checks))

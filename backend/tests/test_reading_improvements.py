@@ -1420,6 +1420,91 @@ def test_semantic_review_recovery_cannot_bypass_enabled_checker(recovery_databas
         assert row["duplicate_checks"]["semantic_status"] == "executed"
 
 
+@pytest.mark.parametrize("exhausted", [False, True])
+def test_process_interruption_checkpoints_blind_review_before_passage_review(
+    recovery_database, monkeypatch, exhausted,
+):
+    from app.assessment.reading import semantic_review
+    from app.assessment.reading.duplicates import SemanticResult
+
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "16")
+    monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", "20")
+    get_settings.cache_clear()
+
+    class ProcessInterrupted(BaseException):
+        pass
+
+    class Semantic:
+        calls = 0
+
+        def compare(self, module, originals):
+            self.calls += 1
+            assert len(originals) == 1
+            return SemanticResult(duplicate=True, clusters=("test-cluster",))
+
+    class PassageProvider(RecoveryFixture):
+        interrupt = True
+
+        def complete(self, schema, operation, data, system):
+            if data.get("segment") != semantic_review.PASSAGES:
+                return super().complete(schema, operation, data, system)
+            self.calls.append((operation, data, system))
+            if self.interrupt:
+                raise ProcessInterrupted
+            return {"verdicts": [{
+                "comparison": row["comparison"], "duplication": "distinct",
+                "independence": "independent" if row["check_independence"] else "not_requested",
+                "explanation": "The passages present distinct subject matter.",
+            } for row in data["comparisons"]]}, "fixture", {}
+
+    semantic = Semantic()
+    provider = PassageProvider()
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        archive_provider = RecoveryFixture()
+        archive_provider.pending = False
+        assert not bank.generate(db, "en", "C1", archive_provider, fixture=True).reasons
+        result = bank.generate(db, "en", "B2", provider, fixture=True, semantic=semantic)
+        assert result.reasons[-1] == "review_pending"
+        pending = _reading_rows(db)[-1]
+        provider.pending = False
+        with pytest.raises(ProcessInterrupted):
+            bank.resume_review(db, pending["id"], provider, semantic=semantic)
+        interrupted = _reading_rows(db)[-1]
+        provenance = interrupted["provenance"]
+        assert interrupted["status"] == "validating"
+        assert provenance["completed_blind_review"]["fingerprint"]
+        assert provenance["calls"][-1]["outcome"] == "interrupted"
+        assert provenance["request_budget_used"] == pending["provenance"]["request_budget_used"] + 2
+        if exhausted:
+            db.execute(
+                """UPDATE reading_modules SET provenance=jsonb_set(
+                       provenance, '{budgets,http}', to_jsonb(%s::int)
+                   ) WHERE id=%s""",
+                (provenance["request_budget_used"], pending["id"]),
+            )
+
+    provider.interrupt = False
+    before = len(provider.calls)
+    with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
+        result = bank.resume_review(db, pending["id"], provider, semantic=semantic)
+        row = _reading_rows(db)[-1]
+    assert semantic.calls == 1
+    if exhausted:
+        assert result.reasons == ("duplicate_review_unresolved",)
+        assert row["status"] == "rejected" and len(provider.calls) == before
+        assert row["duplicate_checks"]["comparisons"][0]["verdict"] == "unresolved"
+    else:
+        assert not result.reasons and row["status"] == "accepted"
+        assert [data["segment"] for _, data, _ in provider.calls[before:]] == [
+            semantic_review.PASSAGES,
+        ]
+        checkpoint = provenance["completed_blind_review"]["review"]
+        assert row["blind_review"]["units"] == checkpoint["units"]
+        assert row["duplicate_checks"]["comparisons"][0]["verdict"] == "distinct"
+        assert row["duplicate_checks"]["disagreements"][0]["global"] == "duplicate"
+        assert row["provenance"]["request_budget_used"] == provenance["request_budget_used"] + 1
+
+
 def test_interrupted_refinement_with_exhausted_budget_is_not_reviewed_again(recovery_database):
     from psycopg.types.json import Jsonb
 

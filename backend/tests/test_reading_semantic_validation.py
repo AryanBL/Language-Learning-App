@@ -15,7 +15,12 @@ from app.assessment.reading import (
 )
 from app.assessment.reading.contracts import MultipleChoice, PublicModule
 from app.assessment.reading.defects import DraftFailure
-from app.assessment.reading.duplicates import NEAR_THRESHOLD, DuplicateRejection, check_duplicates
+from app.assessment.reading.duplicates import (
+    NEAR_THRESHOLD,
+    DuplicateRejection,
+    SemanticResult,
+    check_duplicates,
+)
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.reading.sentences import FrozenPassageIndex
 from app.assessment.reading.text import ReadingError
@@ -72,6 +77,20 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
     if verdict == "equivalent":
         semantic_review.verify_answers(assembly, ask, cache)
         semantic_review.verify_answers(assembly, lambda *_: pytest.fail("unchanged item"), cache)
+        cached, = cache.values()
+        cached["evidence_sentence_ids"] = ["stale"]
+        semantic_review.verify_answers(assembly, ask, cache)
+        question.public["prompt"] += " Consider the full argument."
+        with pytest.raises(DraftFailure, match="call_budget"):
+            semantic_review.verify_answers(
+                assembly, lambda *_: pytest.fail("blind solve budget was spent"),
+                cache, room=lambda count: count <= 1, reserve=1,
+            )
+        preparation.pool[0].verdict.evidence_sentence_ids = ["stale"]
+        with pytest.raises(DraftFailure, match="invalid_opportunity_evidence"):
+            semantic_review.verify_answers(
+                assembly, lambda *_: pytest.fail("stale opportunity cited"), cache,
+            )
     else:
         with pytest.raises(DraftFailure, match="opportunity_answer_changed") as error:
             semantic_review.verify_answers(assembly, ask, cache)
@@ -79,6 +98,76 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
         assert error.value.defects[0].observed["semantic_verdict"] == verdict
     assert assembly.candidate.private_answers[0].answer == key
     assert preparation.pool[0].verdict.answer == recording["approved_answer"]
+
+
+def test_changed_shared_option_and_choice_retry_only_unresolved_answer():
+    index = FrozenPassageIndex.freeze({
+        "slot": "p-a", "title": "Library schedule",
+        "paragraphs": [{"ref": "a", "text": "Volunteers processed returns late on Monday."}],
+    })
+    options = [{"id": "x", "text": "Returns processed later"}, {"id": "y", "text": "New rules"}]
+    group = {"id": "g-a", "options": options, "instructions": "Select the best heading."}
+    questions = {
+        "q-1": SimpleNamespace(
+            public={"id": "unit-1", "prompt": "What happened?", "response": {"options": options}},
+            passage=SimpleNamespace(paragraphs={}),
+        ),
+        "q-2": SimpleNamespace(
+            public={"id": "unit-2", "prompt": "Choose a heading.", "response": {"group_id": "g-a"}},
+            passage=SimpleNamespace(paragraphs={}, groups={"a": group}),
+        ),
+    }
+    pool = [
+        SimpleNamespace(
+            proposal=SimpleNamespace(id=ref),
+            verdict=SimpleNamespace(answer="Later returns", evidence_sentence_ids=["a1"]),
+        ) for ref in ("o-1", "o-2")
+    ]
+    assembly = SimpleNamespace(
+        questions=questions,
+        preparation=SimpleNamespace(
+            index=index, pool=pool,
+            selected=[("q-1", "o-1", "MULTIPLE_CHOICE"), ("q-2", "o-2", "MATCHING_HEADINGS")],
+        ),
+        candidate=SimpleNamespace(
+            private_answers=[
+                SimpleNamespace(unit_id=unit, answer="x") for unit in ("unit-1", "unit-2")
+            ],
+        ),
+    )
+    cache = {}
+    sent = []
+
+    def ask(schema, data):
+        sent.append(data["comparisons"])
+        return bank._validate_response(schema, {"verdicts": [{
+            "slot": row["slot"], "verdict": "equivalent", "grounded": True,
+            "question_compatible": True, "unique": True,
+            "evidence_sentence_ids": ["stale" if len(sent) == 1 and row["slot"] == "q-2" else "a1"],
+            "explanation": "Both wordings express the same change to the returns schedule.",
+        } for row in sent[-1]]})
+
+    with pytest.raises(DraftFailure, match="semantic_review_contract"):
+        semantic_review.verify_answers(assembly, ask, cache)
+    assert len(cache) == 1
+    semantic_review.verify_answers(assembly, ask, cache)
+    assert [[row["slot"] for row in packet] for packet in sent] == [["q-1", "q-2"], ["q-2"]]
+    assert sent[1][0]["group_context"]["instructions"] == group["instructions"]
+
+
+def test_choice_wording_preserves_case_that_can_change_meaning():
+    assert semantic_review.choice_wording("US.") != semantic_review.choice_wording("us")
+    assert semantic_review.choice_wording(" Return the form. ") == "Return the form"
+
+
+@pytest.mark.parametrize(("call", "expected"), [
+    ({"outcome": "interrupted", "inference_attempts": [{}]}, 2),
+    ({"outcome": "interrupted", "inference_attempts": [{}, {}, {}]}, 3),
+    ({"outcome": "returned", "http_attempts": 2, "inference_attempts": [{}, {}]}, 2),
+    ({"outcome": "route_blocked", "request_attempted": False}, 0),
+])
+def test_semantic_batch_charges_reservation_or_actual_dispatches(call, expected):
+    assert bank._request_charge(call, 2) == expected
 
 
 def _module(text, band, identity):
@@ -189,6 +278,99 @@ def test_related_metadata_and_shared_cluster_are_not_duplicate_proof():
         target: {"source": source, "independence": "independent", "duplication": "distinct"},
     }}
     assert compatibility.compatible_pair(one, two)
+
+
+@pytest.mark.parametrize(("global_flag", "pair_verdict", "reason"), [
+    (True, "distinct", None),
+    (False, "duplicate", "semantic_duplicate"),
+    (False, "unresolved", "duplicate_review_unresolved"),
+])
+def test_pair_verdict_has_authority_over_global_flag(global_flag, pair_verdict, reason):
+    current = _module(BOILERPLATE + "Fishing was banned.", "B2", "one")
+    prior = _module(BOILERPLATE + "Fishing was subsidized.", "C1", "two")
+    candidate = SimpleNamespace(public=current, private_answers=[])
+    counterpart = {"public_module": prior.model_dump(), "frozen_keys": []}
+    db = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchall=lambda: [counterpart]))
+    semantic = SimpleNamespace(compare=lambda *_: SemanticResult(("a",), global_flag))
+    provenance = {}
+
+    def ask(schema, data):
+        row, = data["comparisons"]
+        assert row["check_independence"] and row["check_duplication"]
+        return schema.model_validate({"verdicts": [{
+            "comparison": row["comparison"], "duplication": pair_verdict,
+            "independence": "independent", "explanation": "Compared the final paragraphs.",
+        }]})
+
+    bank_comparison.review_bank(
+        db, candidate, counterpart, provenance, ask, lambda _: True, semantic=semantic,
+    )
+    kwargs = bank_comparison.approval_comparisons(
+        candidate, counterpart, [counterpart], provenance, semantic,
+    )
+    if reason:
+        with pytest.raises(DuplicateRejection, match=reason) as error:
+            check_duplicates(current, [prior], None, **kwargs)
+        checks = error.value.checks
+    else:
+        checks = check_duplicates(current, [prior], None, **kwargs)
+    if pair_verdict != "unresolved":
+        assert checks.disagreements[0]["pair"] == pair_verdict
+    assert checks.comparisons[0]["verdict"] == pair_verdict
+    row = bank_comparison.bank_row(candidate)
+    row["duplicate_checks"] = {"pair_reviews": provenance["pair_reviews"]}
+    assert compatibility.compatible_pair(row, counterpart) == (pair_verdict == "distinct")
+
+
+def test_partial_archive_batch_reuses_only_resolved_passage_verdicts():
+    current = _module(BOILERPLATE + "Fishing was banned.", "B2", "one")
+    old = [_module(BOILERPLATE + f"{subject} was subsidized.", "B2", str(i))
+           for i, subject in enumerate(["Transport", "Insulation", "Heating", "Boating"])]
+    archive = old[0].model_copy(update={"passages": [row.passages[0] for row in old[:2]]})
+    candidate = SimpleNamespace(public=current, private_answers=[])
+    archived = [{"public_module": row.model_dump(), "frozen_keys": []} for row in (archive, old[2])]
+    db = SimpleNamespace(execute=lambda *_: SimpleNamespace(fetchall=lambda: archived))
+    semantic = SimpleNamespace(compare=lambda *_: SemanticResult((), False))
+    provenance = {}
+    sent = []
+
+    def ask(schema, data):
+        sent.append(data["comparisons"])
+        verdicts = [{
+            "comparison": row["comparison"], "duplication": "distinct",
+            "independence": "not_requested", "explanation": "The subsidy covers another topic.",
+        } for row in sent[-1]]
+        if len(sent) == 1:
+            verdicts[1]["duplication"] = "invalid"
+            verdicts.pop()
+        return bank._validate_response(schema, {"verdicts": verdicts})
+
+    def check():
+        return check_duplicates(
+            current, [PublicModule.model_validate(row["public_module"]) for row in archived],
+            None, **bank_comparison.approval_comparisons(
+                candidate, None, archived, provenance, semantic,
+            ),
+        )
+
+    bank_comparison.review_bank(
+        db, candidate, None, provenance, ask, lambda _: True, semantic=semantic,
+    )
+    with pytest.raises(DuplicateRejection, match="duplicate_review_unresolved") as error:
+        check()
+    assert [row["verdict"] for row in error.value.checks.comparisons] == [
+        "distinct", "unresolved", "unresolved",
+    ]
+    bank_comparison.review_bank(
+        db, candidate, None, provenance, ask, lambda _: True, semantic=semantic,
+    )
+    assert len(sent[1]) == 2
+    assert all(row["verdict"] == "distinct" for row in check().comparisons)
+    archived.append({"public_module": old[3].model_dump(), "frozen_keys": []})
+    with pytest.raises(DuplicateRejection, match="duplicate_review_unresolved") as error:
+        check()
+    assert error.value.checks.global_review == {"status": "stale"}
+
 
 
 def test_cataphora_resolves_the_same_frozen_spans_in_author_and_blind_review():
