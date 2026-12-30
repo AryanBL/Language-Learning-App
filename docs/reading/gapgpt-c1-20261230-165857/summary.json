@@ -1,0 +1,78 @@
+{
+  "commit": "83abe3e8b01e65c7659c8418d5c2422ed86f2e89",
+  "provider": "gapgpt",
+  "model": "deepseek-v4.1-flash",
+  "blueprint": "C1",
+  "blueprint_version": "2.6.0",
+  "blueprint_hash": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
+  "started_at_utc": "2026-12-30T16:59:43.529248Z",
+  "completed_at_utc": "2026-12-30T17:02:17.733313Z",
+  "elapsed_seconds": 154.204,
+  "elapsed_minutes": 2.5701,
+  "provider_calls": 7,
+  "candidate_retries": 1,
+  "length_repairs": 2,
+  "other_retry_counters": 0,
+  "candidates": [
+    {
+      "attempt_id": "261aa788-7438-435c-af57-d208b83bb29e",
+      "status": "rejected",
+      "initial_words": 1038,
+      "final_words": 958,
+      "paragraphs": 9,
+      "reason": "passage_length",
+      "length_repair_words": [994, 958],
+      "last_completed_stage": "length_repair"
+    },
+    {
+      "attempt_id": "a8df505f-f7ea-464d-8379-653f10f7058b",
+      "status": "rejected",
+      "initial_words": 827,
+      "final_words": 827,
+      "paragraphs": 9,
+      "reason": "no_feasible_allocation",
+      "last_completed_stage": "opportunity_review"
+    }
+  ],
+  "suitability": {
+    "status": "passed",
+    "strong_competencies": 9,
+    "unknown_competencies": 0
+  },
+  "discovery": {
+    "raw": 25,
+    "valid": 23,
+    "rejected": 2
+  },
+  "opportunity_review": {
+    "verdicts": 23,
+    "strong": 23,
+    "distractors_feasible": 23,
+    "conflicts": 2
+  },
+  "qualification": {
+    "approved": 8,
+    "discarded": 15,
+    "discard_reasons": {
+      "invalid_extractive_span": 5,
+      "unsupported_opportunity": 3,
+      "invalid_judgment_outcome": 3,
+      "invalid_reference_positions": 2,
+      "invalid_opportunity_evidence": 1,
+      "invalid_task_package": 1
+    }
+  },
+  "allocation": {
+    "status": "failed",
+    "reason": "no_feasible_allocation",
+    "selectable": 7,
+    "question_shortfall": 3,
+    "difficulty_shortfall": {"B1": 1}
+  },
+  "semantic_review": "not_reached",
+  "blind_solving": "not_reached",
+  "bank_approval_completed": false,
+  "final_status": "rejected",
+  "last_completed_stage": "opportunity_review",
+  "artifacts_directory": "artifacts/reading-live-v260/live-20261230-165857-gapgpt-v260-c1-latest/recording/"
+}
