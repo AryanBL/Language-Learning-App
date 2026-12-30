@@ -77,3 +77,65 @@ If sign-in succeeds but the dashboard redirects, check the exact browser and API
 - [Current sprint backlog](First%20Sprint%20Docs/Sprint_01_Diagnostic_First_Backlog.md) and historical reports for [S1.1–S1.3](docs/sprint01/Technical_Report.pdf) and [S1.4–S1.6](docs/sprint01-s146/Technical_Report.pdf)
 
 Rebuild with `tectonic Technical_Report.tex` from `docs/sprint01-final`. The source uses DejaVu Serif, Sans and Sans Mono. Run `python3 report_tables.py` after changing the Markdown tables. To refresh the data dictionary and ER sources, run `PYTHONPATH=. .venv/bin/python ../docs/sprint01-final/schema_docs.py` from `backend` with the disposable test database URL set. Render updated Mermaid with `mmdc -i ER_Diagram.mmd -c docs/sprint01-final/diagrams/theme.json -o docs/sprint01-final/assets/ER_Diagram.pdf -f`.
+
+
+
+
+
+flowchart TD
+    subgraph CONTENT["A. Background Content Production"]
+      START["Worker starts / polls inventory"]
+      DEMAND["Check demand and available stock"]
+      PENDING{"Pending review to recover?"}
+      RECOVER["Resume pending review"]
+      PLAN["Load skill version, CEFR blueprint and generation settings"]
+      PASSAGE["LLM authors passage"]
+      OPPS["Discover and qualify reading opportunities"]
+      ALLOC["Allocate question slots"]
+      QUESTIONS["LLM authors questions and answers"]
+      SEMANTIC["Independent semantic review"]
+      VALIDATE["Backend deterministic validation"]
+      VALID{"Candidate satisfies acceptance rules?"}
+      REPAIR["Scoped refinement / repair"]
+      ACCEPT["Accept and freeze module"]
+      STORE[("Store module in PostgreSQL")]
+      RETRY["Record rejection / retry or cooldown"]
+
+      START --> DEMAND --> PENDING
+      PENDING -->|Yes| RECOVER --> SEMANTIC
+      PENDING -->|No| PLAN
+      PLAN --> PASSAGE --> OPPS --> ALLOC --> QUESTIONS --> SEMANTIC
+      SEMANTIC --> VALIDATE --> VALID
+      VALID -->|No, repairable| REPAIR --> SEMANTIC
+      VALID -->|No, not recoverable| RETRY --> DEMAND
+      VALID -->|Yes| ACCEPT --> STORE --> DEMAND
+    end
+
+    subgraph LEARNER["B. Learner Assessment Delivery"]
+      BEGIN["Learner starts Reading Diagnostic"]
+      API["FastAPI creates / loads assessment attempt"]
+      ASSIGN["Request compatible Reading module"]
+      AVAILABLE{"Accepted module available?"}
+      WAIT["Return waiting state / retry later"]
+      LOAD["Assign module to assessment"]
+      ANSWER["Learner answers timed phases"]
+      SUBMIT["Submit responses"]
+      SAVE[("Persist answers and phase state")]
+      RESULT["Produce diagnostic evidence and result"]
+      UI["Frontend displays result"]
+
+      BEGIN --> API --> ASSIGN --> AVAILABLE
+      AVAILABLE -->|No| WAIT
+      WAIT --> ASSIGN
+      AVAILABLE -->|Yes| LOAD --> ANSWER --> SUBMIT --> SAVE --> RESULT --> UI
+    end
+
+    STORE -. "accepted inventory becomes available" .-> AVAILABLE
+    classDef ai fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef storage fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    class PASSAGE,OPPS,QUESTIONS,SEMANTIC,REPAIR ai
+    class API,ASSIGN,VALIDATE,ACCEPT,LOAD,SUBMIT,RESULT backend
+    class PENDING,VALID,AVAILABLE decision
+    class STORE,SAVE storage
