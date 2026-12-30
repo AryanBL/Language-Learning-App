@@ -23,6 +23,7 @@ from app.assessment.reading.evidence import (
     span_conflict,
     span_location,
     span_record,
+    spans_overlap,
 )
 from app.assessment.reading.profiles import is_weighted
 from app.assessment.reading.sentences import sentence_index
@@ -141,6 +142,51 @@ def normalize_count_variants(candidate: Candidate, record: list[dict]) -> Candid
     ) else candidate
 
 
+def approve_short_answer_variants(candidate: Candidate, review: Review, records: list[dict]):
+    """Add extracts independently identified as equivalent to the approved answer."""
+    units = {unit.id: unit for unit in candidate.public.scoring_units}
+    reviewed = {result.unit_id: result for result in review.units}
+    keys = []
+    for key in candidate.private_answers:
+        keys.append(key)
+        unit = units[key.unit_id]
+        if not isinstance(unit, ShortAnswer) or not isinstance(key.answer, list):
+            continue
+        result = reviewed.get(key.unit_id)
+        rules = key.normalization
+        if result is None or result.answer is None or result.evidence is None or rules is None:
+            continue
+        declared = {normalization(value, rules) for value in key.answer}
+        verified = {
+            normalization(value, rules): value
+            for value in (result.answer, *result.equivalent_answers)
+        }
+        added = [text for value, text in verified.items() if value not in declared]
+        if not added or not declared <= verified.keys() or len(verified) > 8:
+            continue
+        anchors = {span_location(span): span for span in key.evidence.anchors}
+        for value in added:
+            supporting = [
+                span for span in result.evidence.anchors
+                if resolve_extract([span.text], value) is not None
+            ]
+            if not supporting or not 0 < word_count(value) <= unit.response.max_words:
+                break
+            for span in supporting:
+                anchors.setdefault(span_location(span), span)
+        else:
+            keys[-1] = key.model_copy(update={
+                "answer": [*key.answer, *added],
+                "evidence": key.evidence.model_copy(update={"anchors": list(anchors.values())}),
+            })
+            records.append({
+                "rule": "independent_short_answer_variants", "question": key.unit_id,
+                "approved": sorted(declared), "added": added,
+                "normalized": [normalization(value, rules) for value in added],
+            })
+    return candidate.model_copy(update={"private_answers": keys}) if records else candidate
+
+
 def distinct(values):
     values = list(values)
     return len(values) == len(set(values))
@@ -194,20 +240,17 @@ def validate_evidence(
     # Validate ownership and text before comparing any locations.
     for span in evidence.anchors:
         validate_span(span, passage)
-    seen: dict[tuple[str, str, int, int], int] = {}
+    seen: dict[str, int] = {}
     for i, span in enumerate(evidence.anchors):
-        location = span_location(span)
-        if location in seen:
-            j = seen[location]
-            raise ReadingError("duplicate_span", entity=unit.id, observed=span_conflict(
+        j = seen.setdefault(span.id, i)
+        first = evidence.anchors[j]
+        if first != span:
+            raise ReadingError("conflicting_span", entity=unit.id, observed=span_conflict(
                 unit.id,
-                _canonical_citation(
-                    evidence.anchors[j], passage, ("evidence", "anchors", j), index,
-                ),
+                _canonical_citation(first, passage, ("evidence", "anchors", j), index),
                 _canonical_citation(span, passage, ("evidence", "anchors", i), index),
-                classification="exact_duplicate", rule="unique_resolved_evidence_per_question",
+                classification="conflicting_span_id", rule="one_location_per_span_id",
             ))
-        seen[location] = i
     if unit.competency == "R09" and require_synthesis_span:
         require(len({span.paragraph_id for span in evidence.anchors}) >= 2, "synthesis_span")
     if isinstance(unit, MatchingHeading) and unit.family == "MATCHING_HEADINGS":
@@ -240,12 +283,12 @@ def validate_evidence(
                 "classification": "invalid_semantic_reference",
                 "reason": "selected_option_referent_mismatch", "selected_option_id": answer,
             })
-        positions = {paragraph.id: index for index, paragraph in enumerate(passage.paragraphs)}
-        if (positions[target.paragraph_id], target.end) > (
-            positions[expression.paragraph_id], expression.start,
+        if expression.paragraph_id == target.paragraph_id and spans_overlap(
+            (expression.start, expression.end), (target.start, target.end),
         ):
             raise ReadingError("reference_target", observed={
-                "classification": "invalid_semantic_reference", "reason": "antecedent_order",
+                "classification": "invalid_semantic_reference",
+                "reason": "overlapping_reference_spans",
                 "expression": _canonical_citation(
                     expression, passage, ("response", "expression"), index,
                 )[1],
@@ -303,12 +346,6 @@ def validate_public(
         *(p for passage in public.passages for p in passage.paragraphs),
     ]
     require(distinct(row.id for row in entities), "duplicate_id")
-    if len(public.passages) == 2:
-        require(
-            distinct(p.topic for p in public.passages)
-            and distinct(p.genre for p in public.passages),
-            "passage_diversity",
-        )
     require(
         {unit.passage_id for unit in public.scoring_units} == {p.id for p in public.passages},
         "unknown_passage",

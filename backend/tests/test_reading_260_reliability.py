@@ -102,6 +102,72 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
     assert entry["upstream_provider"] == "Recorded Upstream"
 
 
+@pytest.mark.parametrize(("budget", "extra_field"), [(6, False), (7, False), (8, True)])
+def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, extra_field):
+    from test_reading_attempt_logging import Content, journal_events, read_journal, root
+    from test_reading_reviewer_refinement import RecordingBank
+
+    packets = []
+
+    class QuestionContent(Content):
+        def complete(self, schema, operation, data, system):
+            payload, model, usage = super().complete(schema, operation, data, system)
+            if data.get("segment") != "questions":
+                return payload, model, usage
+            packet = deepcopy(data)
+            packets.append(packet)
+            questions = {row["slot"]: {**row} for row in payload["questions"]}
+            if len(packets) == 1:
+                questions["q-a-1-note"] = "placeholder"
+            if extra_field and len(packets) <= 2:
+                questions["q-a-1"]["note"] = "placeholder"
+            passage, = payload["passages"]
+            answer = {
+                "questions": questions, "rationale": payload["rationale"],
+                "groups": {g["ref"]: g for g in passage["groups"]} or [],
+            }
+
+            async def exchange(config, body, metadata, max_bytes, deadline):
+                assert body["response_format"]["type"] == "json_object"
+                return 200, _reply(json.dumps(answer))
+
+            return _content(mode="json_object", exchange=exchange).complete(
+                schema, operation, data, system,
+            )
+
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(budget))
+    content = QuestionContent()
+    result = bank.generate(RecordingBank(), "en", "C1", content, fixture=True)
+    ((path, _),) = read_journal(root())
+    rejected = next(
+        event["data"] for event in journal_events(path) if event["code"] == "allocation"
+    )
+    assert rejected["retrying_stage"] == (budget > 6)
+    defect, = rejected["defects"]
+    expected = [q["slot"] for q in packets[0]["slots"][0]["questions"]]
+    assert defect["observed"] == {
+        "expected_keys": expected, "missing_keys": [], "unexpected_keys": ["q-a-1-note"],
+    }
+    if budget == 6:
+        assert not result.module_id and result.reasons == ("allocation",)
+        assert content.calls[-1:] == ["questions"]
+        return
+    assert result.module_id, result.reasons
+    assert content.calls.count("passage") == 1
+    assert content.calls == [
+        "passage", *bank.preflight.STAGES,
+        *(["questions"] * (3 if extra_field else 2)), "review",
+    ]
+    original, corrected, *followups = packets
+    for packet in (corrected, *followups):
+        for field in ("frozen_passages", "sentence_index", "slots", "question_blueprints"):
+            assert packet[field] == original[field]
+    assert corrected["defects"][0]["observed"] == defect["observed"]
+    if extra_field:
+        retry, = followups
+        assert retry["defects"][0]["observed"] == "extra_forbidden"
+
+
 @pytest.mark.parametrize(
     ("status", "code", "param", "message", "mode", "required", "retry"),
     [

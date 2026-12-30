@@ -427,6 +427,8 @@ def section_for(stage):
         "opportunity_review": "Question generation",
         "questions": "Question generation",
         "review": "Reviews",
+        "answer_semantics": "Reviews",
+        "passage_semantics": "Reviews",
         "refine": "Refinement",
     }.get(stage)
 

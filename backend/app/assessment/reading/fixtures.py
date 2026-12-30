@@ -465,13 +465,55 @@ class ReadingFixture:
         return {"passage_version": data["passage_version"], "verdicts": verdicts,
                 "conflicts": [], "passage_repairs": [], "passage_issue": None}
 
+    def _compare_passages(self, rows):
+        def fixture_band(row):
+            module = row.get("public_module")
+            if module is None:
+                return None
+            first = module["passages"][0]["paragraphs"][0]["text"]
+            if first.startswith("The register lists site-"):
+                return "B2"
+            if first.startswith("The anchors hold markers site-"):
+                return "C1"
+            return None
+
+        verdicts = []
+        for row in rows:
+            left, right = fixture_band(row["left"]), fixture_band(row["right"])
+            known_pair = {left, right} == {"B2", "C1"}
+            verdicts.append({
+                "comparison": row["comparison"],
+                "duplication": "distinct" if known_pair else "unresolved",
+                "independence": (
+                    ("independent" if known_pair else "unresolved")
+                    if row["check_independence"] else "not_requested"
+                ),
+                "explanation": (
+                    "The bank fixture pairs the register passage with the harbor passage."
+                    if known_pair else "This comparison has no recorded fixture verdict."
+                ),
+            })
+        return {"verdicts": verdicts}
+
     def complete(self, operation, data):
-        from . import preflight
+        from . import preflight, semantic_review
         from .authoring import Generation
         from .contracts import MATCHING
         from .text import normal
 
         segment = data.get("segment")
+        if segment == semantic_review.PASSAGES:
+            return self._compare_passages(data["comparisons"])
+        if segment == semantic_review.ANSWERS:
+            return {"verdicts": [
+                {
+                    "slot": row["slot"], "verdict": "not_equivalent",
+                    "grounded": False, "question_compatible": False, "unique": False,
+                    "evidence_sentence_ids": row["evidence_identifiers"],
+                    "explanation": "The option differs from the scripted fixture answer.",
+                }
+                for row in data["comparisons"]
+            ]}
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")
@@ -558,6 +600,10 @@ def assemble_fixture(draft, ctx, slots, candidate_id):
     positions = {ref: i for i, ref in enumerate(index.sentences)}
 
     def locate(excerpt, *, after=None):
+        if excerpt.sentence_id:
+            return preflight.SpanSelection(
+                sentence_id=excerpt.sentence_id, text=excerpt.text, context=excerpt.context,
+            )
         for sentence in index.sentences.values():
             if sentence.paragraph != excerpt.paragraph or (
                 after and positions[sentence.id] <= positions[after.sentence_id]
@@ -577,7 +623,9 @@ def assemble_fixture(draft, ctx, slots, candidate_id):
                 id=plan["opportunity_id"], family=question.family, competency=plan["competency"],
                 difficulty=plan["difficulty"], concept="Resolve the fixture pronoun.",
                 reasoning="Identify the subject continued in the next sentence.",
-                evidence_sentence_ids=[antecedent.sentence_id, target.sentence_id],
+                evidence_sentence_ids=list(dict.fromkeys([
+                    antecedent.sentence_id, target.sentence_id,
+                ])),
                 explanation="The pronoun continues the subject.", feasibility="promising",
             )
             verdict = preflight.OpportunityVerdict(

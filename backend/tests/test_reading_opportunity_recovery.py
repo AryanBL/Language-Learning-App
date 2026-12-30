@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
-from test_reading_attempt_logging import Content, read_journal, root
+from test_reading_attempt_logging import Content, journal_events, read_journal, root
 from test_reading_opportunities import approve, fixture_packet, qualified
 from test_reading_reviewer_refinement import RecordingBank
 
@@ -217,6 +217,85 @@ def test_exhausted_malformed_reviewer_does_not_trigger_passage_regeneration():
     assert not {"questions", "review"} & set(content.calls)
 
 
+@pytest.mark.parametrize("outcome", ["fixed", "persistent", "period", "ellipsis"])
+def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
+    class ChoiceContent(Content):
+        target = None
+        authored = None
+
+        def complete(self, schema, operation, data, system):
+            response, model, usage = super().complete(schema, operation, data, system)
+            if data.get("segment") == "questions":
+                self.authored = deepcopy(response["questions"])
+                choice = next(q for q in response["questions"] if q["family"] == "MULTIPLE_CHOICE")
+                self.target = choice["slot"]
+                option = next(row for row in choice["options"] if row["ref"] == choice["answer"])
+                if outcome == "period":
+                    text = option["text"]
+                    option["text"] = text[:-1] if text.endswith(".") else text + "."
+                elif outcome == "ellipsis":
+                    option["text"] += "..."
+                else:
+                    option["text"] += " with different wording"
+            if operation == "refine":
+                blueprint, = data["question_blueprints"]
+                original = next(row for row in self.authored if row["slot"] == self.target)
+                assert data["repair_scope"] == [self.target]
+                mismatch = next(
+                    d for d in data["defects"] if d["code"] == "opportunity_answer_changed"
+                )
+                assert mismatch["repair_action"] == "restore_approved_choice"
+                assert mismatch["editable_fields"] is None
+                assert mismatch["observed"]["approved_answer"] == blueprint["correct_answer"]
+                assert mismatch["supporting_evidence"]["independent"] == list(
+                    blueprint["supporting_sentence_ids"]
+                )
+                if outcome in {"fixed", "ellipsis"}:
+                    response["questions"][self.target] = original
+                elif self.calls.count("refine") == 1:
+                    replacement = response["questions"][self.target]
+                    option = next(
+                        row for row in replacement["options"] if row["ref"] == replacement["answer"]
+                    )
+                    option["text"] += " again"
+            return response, model, usage
+
+    content = ChoiceContent()
+    store = RecordingBank()
+    result = bank.generate(store, "en", "B2", content, fixture=True)
+    assert content.calls.count("passage") == 1
+    if outcome == "period":
+        assert result.module_id, result.reasons
+        assert content.calls[-2:] == ["questions", "review"]
+    elif outcome in {"fixed", "ellipsis"}:
+        assert result.module_id, result.reasons
+        assert content.calls[-4:] == ["questions", "answer_semantics", "refine", "review"]
+        original, repaired = store.candidates
+        changed = {
+            unit["id"] for unit, after in zip(
+                original["public"]["scoring_units"], repaired["public"]["scoring_units"],
+                strict=True,
+            ) if unit != after
+        }
+        assert len(changed) == 1
+        assert [row for row in original["private_answers"] if row["unit_id"] not in changed] == [
+            row for row in repaired["private_answers"] if row["unit_id"] not in changed
+        ]
+        ((path, _),) = read_journal(root())
+        before, after = [
+            event["data"]["questions"] for event in journal_events(path)
+            if event["event"] == "validated-response" and event["stage"] in {"questions", "refine"}
+        ]
+        assert [row for row in before if row["slot"] != content.target] == [
+            row for row in after if row["slot"] != content.target
+        ]
+    else:
+        assert result.reasons == (
+            "opportunity_answer_changed", "opportunity_answer_changed", "refinement_unchanged",
+        )
+        assert not result.module_id and "review" not in content.calls
+
+
 def test_invalid_ancillary_review_shape_preserves_valid_verdicts():
     ctx, _, fixture, index, raw = fixture_packet()
     candidates, _, _, verdicts = qualified(fixture, index, raw)
@@ -418,8 +497,6 @@ def test_budget_skips_combined_revision_without_spending_reserved_calls(monkeypa
     assert result.module_id is None and result.reasons == ("no_feasible_allocation",)
     assert content.calls == ["passage", *preflight.STAGES]
     ((path, journal),) = read_journal(root())
-    from test_reading_attempt_logging import journal_events
-
     row = next(event["data"] for event in journal_events(path)
                if event["event"] == "recovery-skipped"
                and event["data"]["operation"] == "combined-opportunity-revision")

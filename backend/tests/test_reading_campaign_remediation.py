@@ -94,14 +94,16 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
         preflight.FeasibilityResponse.model_validate(raw)
     proposal, = raw["reference_candidates"]
     target = proposal["target"]
-    # Reproduce the recorded clipped target. The cited sentence starts with a
-    # longer nominal expression, so the proposed words do not match the slice.
+    # The recorded quote differs in case. The verified source coordinates still bind it.
     sentence = index.sentences[target["sentence_id"]]
     position = preflight.SpanSelection(sentence_id=sentence.id, text=target["text"])
-    assert preflight.resolve_span(index, position) is None
-    # The model quoted a clipped expression and it cannot be resolved as a whole phrase.
-    assert not any(preflight._occurrences(row.text, target["text"])
-                   for row in index.sentences.values())
+    resolved = preflight.resolve_span(index, position)
+    assert resolved is not None
+    assert resolved.text == "Their shared certainty"
+    assert index.paragraphs[resolved.paragraph][resolved.start:resolved.end] == resolved.text
+    # A clipped word still cannot become a whole-word referring expression.
+    clipped = position.model_copy(update={"text": target["text"][:-1]})
+    assert preflight.resolve_span(index, clipped) is None
     separate = scope.PassageResponse.model_validate(bank._unpack_generation_slots(
         replay["next_candidate"], slots, passage_only=True, records=[],
     ))

@@ -10,15 +10,15 @@ from .compatibility import find_pair
 
 def supply(db, a, bands):
     return db.execute(
-        """SELECT m.id,m.blueprint_id,m.public_module,m.frozen_keys,m.semantic_clusters
+        """SELECT m.id,m.blueprint_id,m.public_module,m.frozen_keys,m.semantic_clusters,
+        m.duplicate_checks
         FROM reading_modules m WHERE m.status='accepted'
         AND m.blueprint_id=ANY(%s) AND reading_module_compatible(m,%s)
         AND (%s OR NOT coalesce((m.provenance->>'fixture')::boolean,false))
         AND NOT EXISTS(SELECT FROM reading_phase_modules l JOIN assessment_attempts e ON
             e.id=l.attempt_id
            JOIN reading_modules h ON h.id=l.module_id WHERE e.profile_id=%s AND
-           (h.id=m.id OR h.passage_hashes && m.passage_hashes OR h.semantic_clusters &&
-               m.semantic_clusters))
+           (h.id=m.id OR h.passage_hashes && m.passage_hashes))
         ORDER BY m.accepted_at""",
         (
             bands,

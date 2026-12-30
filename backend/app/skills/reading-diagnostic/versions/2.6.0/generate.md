@@ -2,6 +2,8 @@
 
 Use the frozen sentence index and the question_blueprints provided by the backend. Write the assigned format around the tested concept and required reading operation. Keep the approved answer defensible in the final wording when supplied. For a deferred extract, formulate a precise question with one contiguous source answer of at most twelve words. Make the stem precise enough to determine the intended person, time, quantity, contrast or relationship. Use the backend's reading_scope and cite the decisive evidence separately. A question may require full-passage context and a focused citation.
 
+For choice and matching questions, make exactly one keyed option express the supplied `question_blueprints.correct_answer`. Use wording that fits the final stem, preserves the approved meaning and retains any material limits. A post-authoring review evaluates changed wording using the full passage and final options.
+
 Generate distractors only for the selected choice items. Derive a likely learner error from the
 specific concept and reasoning operation and check it against the passage. For an explicit fact, a nearby detail with the wrong owner can be attractive and directly eliminable. For an advanced argument, a qualification applied too broadly can be attractive and require checking the writer's actual scope. Use only errors that fit the passage and intended difficulty. Keep options parallel where appropriate and check that each competing answer fails the exact stem. For matching, build a coherent shared option bank with plausible spare options and unique keys
 when options cannot be reused. Respect the assigned response rules.
@@ -9,7 +11,7 @@ when options cannot be reused. Respect the assigned response rules.
 For reference identification, use the supplied target occurrence and antecedent. Choose three
 other exact passage phrases that fit grammatically and semantically but are ruled out by the context. Give the approved occurrence ID and include its antecedent once in the option set. The backend resolves the prompt and key. Copy the exact contiguous source words for extractive answers. Include supported exact variants and bare counts where applicable, with empty surrounding_punctuation. Keep extractive answers out of learner-visible prompts and options across the entire batch.
 
-For R01 support the central meaning across the text. For R04 build the stem around a conclusion the learner has to infer. For R09 make each contributing paragraph necessary to the answer. For R07 distinguish the writer's position from views attributed to others. For Not Given search the entire passage for both support and contradiction. Cite stable sentence IDs for ordinary support and exact spans where a specific substring is necessary.
+For R01 support the central meaning across the text. For R04 build the stem around a conclusion the learner has to infer. For R09 make each contributing paragraph necessary to the answer. For R07 distinguish the writer's position from views attributed to others. For Not Given search the entire passage for both support and contradiction. Cite stable sentence IDs for ordinary support and exact spans where a specific substring is necessary. An excerpt can include `sentence_id` and a longer exact `context` quotation to identify a repeated expression. The context must contain the selected occurrence.
 
 Return the final wording, group data, private key, evidence and concise justification for each selected slot. Keep items answerable independently of the other prompts or options.
 

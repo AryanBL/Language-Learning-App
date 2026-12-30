@@ -26,6 +26,8 @@ from app.assessment.reading.draft_contracts import (
 )
 from app.assessment.reading.evidence import (
     check_span_location,
+    excerpt_locations,
+    resolve_excerpt,
     span_conflict,
     span_location,
     span_record,
@@ -102,17 +104,10 @@ def lookup(mapping, reference):
 
 
 def exact_offset(text: str, excerpt: str) -> tuple[int, int]:
-    start = text.find(excerpt)
-    if start < 0:
-        raise failure("excerpt_not_found")
-    if text.find(excerpt, start + 1) >= 0:
-        # A standalone pronoun can also occur inside another word ("visit it").
-        if excerpt.isalpha():
-            matches = list(re.finditer(rf"\b{re.escape(excerpt)}\b", text))
-            if len(matches) == 1:
-                return matches[0].span()
-        raise failure("excerpt_ambiguous")
-    return start, start + len(excerpt)
+    locations = excerpt_locations(text, excerpt)
+    if len(locations) != 1:
+        raise failure("excerpt_ambiguous" if locations else "excerpt_not_found")
+    return locations[0]
 
 
 def identifier(namespace: str, role: str, *refs: str) -> str:
@@ -141,27 +136,57 @@ class PassageRefs:
 
     def span(
         self, excerpt: Excerpt, span_id: str, *, stage: str, path: tuple[str | int, ...],
+        cited_sentences=(),
     ) -> dict:
         paragraph = self.excerpt_paragraph(excerpt.paragraph, stage, path)
-        try:
-            start, end = exact_offset(paragraph["text"], excerpt.text)
-        except DraftFailure as exc:
-            code = str(exc)
+        sentence = self.sentences.get(excerpt.sentence_id) if excerpt.sentence_id else None
+        if excerpt.sentence_id and (sentence is None or sentence.paragraph != excerpt.paragraph):
+            raise DraftFailure(Defect(
+                stage, "invalid_reference", path=(*path, "sentence_id"),
+                invalid_reference=excerpt.sentence_id,
+                available_identifiers=tuple(
+                    ref for ref, row in self.sentences.items() if row.paragraph == excerpt.paragraph
+                ),
+                expected="Cite a sentence ID from the selected paragraph.",
+            ))
+        if sentence and (
+            sentence.id != excerpt.sentence_id
+            or not 0 <= sentence.start < sentence.end <= len(paragraph["text"])
+            or paragraph["text"][sentence.start:sentence.end] != sentence.text
+        ):
+            raise DraftFailure(Defect(
+                stage, "invalid_span", path=(*path, "sentence_id"),
+                invalid_reference=excerpt.sentence_id,
+                observed={"classification": "passage_version_mismatch",
+                          "paragraph_ref": excerpt.paragraph},
+                expected="Use an identifier from the current frozen passage index.",
+            ))
+        locations = resolve_excerpt(
+            paragraph["text"], excerpt.text, start=sentence.start if sentence else 0,
+            end=sentence.end if sentence else None, context=excerpt.context,
+        )
+        if len(locations) > 1 and sentence is None and excerpt.context is None:
+            cited = [
+                self.sentences[ref] for ref in cited_sentences if ref in self.sentences
+                and self.sentences[ref].paragraph == excerpt.paragraph
+            ]
+            grounded = [
+                (start, end) for start, end in locations
+                if any(row.start <= start < end <= row.end for row in cited)
+            ]
+            if grounded:
+                locations = grounded
+        if len(locations) != 1:
             other_paragraphs = [
                 ref for ref, row in self.paragraphs.items()
-                if ref != excerpt.paragraph and excerpt.text in row["text"]
-            ] if code == "excerpt_not_found" else []
-            if other_paragraphs:
-                code = "paragraph_evidence_mismatch"
-                classification = "wrong_paragraph"
-            elif code == "excerpt_ambiguous":
-                classification = "ambiguous_excerpt"
+                if ref != excerpt.paragraph and excerpt_locations(row["text"], excerpt.text)
+            ]
+            if locations:
+                code, classification = "excerpt_ambiguous", "ambiguous_excerpt"
+            elif not excerpt.sentence_id and not excerpt.context and other_paragraphs:
+                code, classification = "paragraph_evidence_mismatch", "wrong_paragraph"
             else:
-                classification = "text_mismatch"
-            case_mismatch = (
-                code == "excerpt_not_found"
-                and re.search(re.escape(excerpt.text), paragraph["text"], re.IGNORECASE)
-            )
+                code, classification = "excerpt_not_found", "text_mismatch"
             raise DraftFailure(Defect(
                 stage, code, path=(*path, "text"), invalid_reference=excerpt.paragraph,
                 available_identifiers=tuple(self.paragraphs),
@@ -170,10 +195,23 @@ class PassageRefs:
                     "passage_id": self.public["id"],
                     "paragraph_id": paragraph["id"],
                     "matching_paragraph_refs": other_paragraphs,
-                    **({"reason": "case_mismatch"} if case_mismatch else {}),
+                    "matching_sentence_ids": [
+                        ref for ref, row in self.sentences.items()
+                        if row.paragraph == excerpt.paragraph
+                        and excerpt_locations(row.text, excerpt.text)
+                    ],
+                    "locations": [list(location) for location in locations],
                 },
-            )) from None
-        return self.resolved_span(paragraph, span_id, start, end)
+                expected="Cite the correct paragraph and sentence ID. If the excerpt repeats "
+                         "within that sentence, include a longer unique exact context quotation.",
+            ))
+        start, end = locations[0]
+        resolved = self.resolved_span(paragraph, span_id, start, end)
+        if resolved["text"] != excerpt.text:
+            attempt_log.record(stage, "excerpt-case-resolved", data={
+                "paragraph": excerpt.paragraph, "authored": excerpt.text, "span": resolved,
+            })
+        return resolved
 
     def resolved_span(self, paragraph: dict, span_id: str, start: int, end: int) -> dict:
         return {
@@ -400,34 +438,33 @@ def _build_passage(draft, slot, ordinal, namespace, previous, *, shuffle=False, 
     return refs
 
 
-def _canonical_anchors(citations, passage, question_id, stage, *, sentence_aliases=False):
-    seen = {}
+def _canonical_anchors(citations, passage, question_id, stage):
+    by_id = {}
     resolved = {}
     for data, reference in citations:
         span = Span.model_validate(data)
         location = span_location(span)
-        # A sentence ID and an exact quotation are two forms of the same
-        # citation. Repeating either form is a duplicate declaration.
-        key = (location, "sentence_id" in reference) if sentence_aliases else location
-        if key in seen:
-            first_span, first_reference = seen[key]
+        first_span, first_reference = by_id.setdefault(span.id, (span, reference))
+        if span != first_span:
             raise DraftFailure(Defect(
-                stage, "duplicate_span", question_id, path=reference["path"],
+                stage, "conflicting_span", question_id, path=reference["path"],
                 observed=span_conflict(
                     question_id,
                     (first_reference, passage.describe_span(first_span)),
                     (reference, passage.describe_span(span)),
-                    classification="exact_duplicate",
-                    rule="unique_evidence_declaration_per_question",
+                    classification="conflicting_span_id", rule="one_location_per_span_id",
                 ),
             ))
-        seen[key] = (span, reference)
+        if location in resolved:
+            attempt_log.record(stage, "evidence-deduplicated", data={
+                "question": question_id, "reference": reference, "span": data,
+            })
         resolved.setdefault(location, data)
     return list(resolved.values())
 
 
 def _excerpt_reference(excerpt, path):
-    return {"path": path, "paragraph": excerpt.paragraph, "text": excerpt.text}
+    return {"path": path, **excerpt.model_dump(exclude_none=True)}
 
 
 def _evidence(
@@ -455,7 +492,8 @@ def _evidence(
         paragraph = passage.paragraphs.get(excerpt.paragraph)
         if (
             expression and paragraph and paragraph["id"] == expression["paragraph_id"]
-            and excerpt.text == expression["text"]
+            and excerpt.text.casefold() == expression["text"].casefold()
+            and excerpt.sentence_id is None and excerpt.context is None
         ):
             span = dict(expression)
             try:
@@ -469,7 +507,7 @@ def _evidence(
         else:
             span = passage.span(
                 excerpt, identifier(namespace, "span", span_label, str(index)),
-                stage=stage, path=path,
+                stage=stage, path=path, cited_sentences=getattr(draft, "sentence_ids", ()),
             )
         citations.append((span, _excerpt_reference(excerpt, path)))
 
@@ -507,7 +545,7 @@ def _evidence(
         )
         citations.append((span, {"path": (*root, *path), "sentence_id": ref}))
     return _positive(_canonical_anchors(
-        citations, passage, question_id, stage, sentence_aliases=True,
+        citations, passage, question_id, stage,
     ))
 
 
@@ -854,6 +892,13 @@ def _review_reference(evidence, question, answer):
             target = passage.resolved_span(paragraph, answer["id"], *match.span())
             if any(contains(anchor, target) for anchor in anchors):
                 targets.append(target)
+    explicit = [
+        target for target in targets
+        if any(span_location(Span.model_validate(anchor)) ==
+               span_location(Span.model_validate(target)) for anchor in anchors)
+    ]
+    if explicit:
+        targets = explicit
     if len(targets) != 1:
         raise rejected("ambiguous_antecedent" if targets else "antecedent_not_cited", len(targets))
 

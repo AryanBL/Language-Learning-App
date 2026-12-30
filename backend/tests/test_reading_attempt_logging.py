@@ -41,7 +41,7 @@ class Content:
     def complete(self, schema, operation, data, system):
         stage = data.get("segment", operation)
         self.calls.append(stage)
-        if operation == "review":
+        if stage == "review":
             assert len(data["public"]["questions"]) == 10
             assert not any(
                 {"answer", "evidence", "justification"} & question.keys()

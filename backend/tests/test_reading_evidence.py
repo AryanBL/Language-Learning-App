@@ -43,32 +43,63 @@ def test_aliases_keep_distinct_sentences_paragraphs_and_partial_overlaps(passage
 
 
 @pytest.mark.parametrize("field", ["anchors", "sentence_ids"])
-def test_repeated_declarations_rejected_even_with_other_citation_form(passage_refs, field):
+def test_repeated_declarations_collapse_to_one_grounded_location(passage_refs, field):
     quote = {"paragraph": "a", "text": "The ferry left."}
     raw = {"anchors": [quote], "sentence_ids": ["a1"]}
     raw[field] *= 2
-    with pytest.raises(DraftFailure, match="duplicate_span") as error:
-        _evidence(TextEvidence.model_validate(raw), passage_refs, "test", "q-a-3")
+    result = _evidence(TextEvidence.model_validate(raw), passage_refs, "test", "q-a-3")
+    (span,) = Evidence.model_validate(result).anchors
+    assert span_location(span) == ("passage-1", "para-a", 0, 15)
+    assert span.text == quote["text"]
 
-    record = error.value.defects[0].record()
-    observed = record["observed"]
-    assert observed["classification"] == "exact_duplicate"
-    assert observed["rule"] == "unique_evidence_declaration_per_question"
-    first, second = observed["conflicts"]
-    for i, side in enumerate((first, second)):
-        assert side["question_id"] == "q-a-3"
-        assert side["reference"]["path"] == ("evidence", field, i)
-        if field == "anchors":
-            assert side["reference"]["text"] == quote["text"]
-            assert side["reference"]["paragraph"] == "a"
-        else:
-            assert side["reference"]["sentence_id"] == "a1"
-        span = side["span"]
-        assert (span["passage_id"], span["paragraph_id"], span["paragraph_ref"]) == (
-            "passage-1", "para-a", "a",
-        )
-        assert span["sentence_ids"] == ["a1"]
-        assert (span["start"], span["end"], span["offset_unit"]) == (0, 15, "paragraph_character")
+
+def test_case_differences_resolve_to_the_original_frozen_slice(passage_refs):
+    result = _evidence(TextEvidence(anchors=[
+        {"paragraph": "a", "text": "the FERRY LEFT."},
+    ]), passage_refs, "test", "q-a-3")
+    (span,) = Evidence.model_validate(result).anchors
+    assert span_location(span) == ("passage-1", "para-a", 0, 15)
+    assert span.text == "The ferry left."
+
+
+
+def test_casefold_expansion_preserves_original_offsets():
+    text = "Meet at the Straße office."
+    passage = PassageRefs({"id": "p"}, {"a": {"id": "a", "text": text}})
+    result = _evidence(TextEvidence(anchors=[
+        {"paragraph": "a", "text": "STRASSE"},
+    ]), passage, "test", "q-a-3")
+    (span,) = Evidence.model_validate(result).anchors
+    assert span.text == "Straße"
+    assert text[span.start:span.end] == span.text
+
+
+@pytest.mark.parametrize(("citation", "occurrence"), [
+    ({"sentence_id": "a2"}, 1),
+    ({"sentence_id": "a2", "context": "ferry left after the market closed"}, 1),
+    ({"context": "Before noon the ferry left"}, 0),
+])
+def test_repeated_excerpts_resolve_with_context(citation, occurrence):
+    text = "Before noon the ferry left. The ferry left after the market closed."
+    passage = PassageRefs({"id": "p"}, {"a": {"id": "a", "text": text}},
+                          sentences=sentence_index({"a": text}))
+    result = _evidence(TextEvidence(anchors=[
+        {"paragraph": "a", "text": "ferry left", **citation},
+    ]), passage, "test", "q-a-3")
+    (span,) = Evidence.model_validate(result).anchors
+    assert span.start == [text.index("ferry left"), text.rindex("ferry left")][occurrence]
+
+
+def test_two_occurrences_cannot_be_chosen_without_context():
+    text = "The market opened after the ferry left, and the pier closed after the ferry left."
+    passage = PassageRefs({"id": "p"}, {"a": {"id": "a", "text": text}},
+                          sentences=sentence_index({"a": text}))
+    with pytest.raises(DraftFailure, match="excerpt_ambiguous") as error:
+        _evidence(TextEvidence(anchors=[
+            {"paragraph": "a", "sentence_id": "a1", "text": "ferry left"},
+        ]), passage, "test", "q-a-3")
+    assert len(error.value.defects[0].observed["locations"]) == 2
+    assert "longer unique exact context" in error.value.defects[0].expected
 
 
 @pytest.mark.parametrize(("evidence", "code", "classification", "reason"), [
@@ -79,8 +110,6 @@ def test_repeated_declarations_rejected_even_with_other_citation_form(passage_re
      "paragraph_evidence_mismatch", "wrong_paragraph", None),
     ({"anchors": [{"paragraph": "a", "text": "The ferry arrived."}]},
      "excerpt_not_found", "text_mismatch", None),
-    ({"anchors": [{"paragraph": "a", "text": "the ferry left."}]},
-     "excerpt_not_found", "text_mismatch", "case_mismatch"),
 ])
 def test_invalid_references_classified(passage_refs, evidence, code, classification, reason):
     with pytest.raises(DraftFailure, match=code) as error:
@@ -121,7 +150,7 @@ def test_same_sentence_can_support_different_questions_through_final_validation(
     assert span.text == sentence.text
 
 
-def test_final_validation_preserves_duplicate_and_passage_diagnostics():
+def test_final_validation_tolerates_duplicate_locations_and_checks_passage_ownership():
     ctx, allocations, slots, raw = reviewer_benchmark._source(campaign=True)
     candidate = reviewer_benchmark._assemble(raw, ctx, allocations, slots).candidate
     passage = candidate.public.passages[0]
@@ -129,18 +158,10 @@ def test_final_validation_preserves_duplicate_and_passage_diagnostics():
     key = candidate.private_answers[8]
     (span,) = key.evidence.anchors
     duplicate = span.model_copy(update={"id": "another-span"})
-    with pytest.raises(ReadingError, match="duplicate_span") as error:
-        validate_evidence(
-            key.evidence.model_copy(update={"anchors": [span, duplicate]}),
-            key.answer, unit, passage,
-        )
-    observed = error.value.observed
-    assert observed["rule"] == "unique_resolved_evidence_per_question"
-    assert [side["question_id"] for side in observed["conflicts"]] == [unit.id, unit.id]
-    assert [side["span"]["sentence_ids"] for side in observed["conflicts"]] == [["f4"], ["f4"]]
-    assert [side["reference"]["span_id"] for side in observed["conflicts"]] == [
-        span.id, duplicate.id,
-    ]
+    validate_evidence(
+        key.evidence.model_copy(update={"anchors": [span, duplicate]}),
+        key.answer, unit, passage,
+    )
 
     # Same paragraph ID and character range, but a different passage version.
     other_passage = passage.model_copy(update={"id": "other-passage"})

@@ -15,6 +15,7 @@ from .allocation import GROUPED, JUDGMENT
 from .contracts import EXTRACTIVE, MATCHING, Competency, Family, Text
 from .defects import Defect, DraftFailure, FailureCategory
 from .draft_contracts import DraftReference, Excerpt, Ref
+from .evidence import resolve_excerpt, spans_overlap
 from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
 from .text import EXTRACTIVE_NORMALIZATION, normal, normalization, resolve_extract, word_count
@@ -361,13 +362,11 @@ def reference_relationship_defects(candidate, index):
         defects.append(
             _candidate_defect(candidate, "invalid_reference_context", "context_sentence_ids")
         )
-    if target and antecedent:
-        positions = {ref: i for i, ref in enumerate(index.paragraphs)}
-        if (positions[candidate.antecedent.paragraph], antecedent[1]) > (
-            positions[candidate.target.paragraph],
-            target[0],
-        ):
-            defects.append(_candidate_defect(candidate, "antecedent_order", "antecedent"))
+    if (
+        target and antecedent and candidate.target.paragraph == candidate.antecedent.paragraph
+        and spans_overlap(target, antecedent)
+    ):
+        defects.append(_candidate_defect(candidate, "overlapping_reference_spans", "antecedent"))
     expression = candidate.target.text.casefold()
     if expression in PERSONAL or (candidate.reference_type == "pronoun") != (
         expression in PRONOUNS
@@ -538,15 +537,18 @@ def resolve_span(index, selection):
         return None
     if selection.text != selection.text.strip():
         return None
-    matches = _occurrences(sentence.text, selection.text)
-    if len(matches) > 1 and selection.context:
-        contexts = _occurrences(sentence.text, selection.context)
-        if len(contexts) != 1:
-            return None
-        context = contexts[0]
-        matches = [match for match in matches
-                   if context.start() <= match.start() < match.end() <= context.end()]
-    return _resolved_mention(sentence, matches[0]) if len(matches) == 1 else None
+    source = index.paragraphs[sentence.paragraph]
+    locations = resolve_excerpt(
+        source, selection.text, start=sentence.start, end=sentence.end,
+        context=selection.context, whole_words=True,
+    )
+    if len(locations) != 1:
+        return None
+    start, end = locations[0]
+    return ReferenceTarget(
+        sentence_id=sentence.id, paragraph=sentence.paragraph, text=source[start:end],
+        start=start, end=end,
+    )
 
 
 def _resolved_mention(sentence, match):
@@ -1314,40 +1316,31 @@ class Preparation:
         return relation, options, key
 
     def check_answers(self, draft):
+        """Check exact judgment, paragraph, and extractive answers against preflight."""
         items = {item.proposal.id: item for item in self.pool}
         selected = {slot: items[id_] for slot, id_, _ in self.selected}
-        groups = {g.ref: g for passage in draft.passages for g in passage.groups}
         failures = []
         for question in draft.questions:
-            item = selected[question.slot]
-            if question.family == "REFERENCE_IDENTIFICATION":
+            if question.family not in EXTRACTIVE | JUDGMENT | {"MATCHING_INFORMATION"}:
                 continue
+            item = selected[question.slot]
             data = question.model_dump()
             answer = data.get("answer") or data["judgment"]["answer"]
-            expected_answer = item.verdict.answer
+            expected = item.verdict.answer
             if question.family in EXTRACTIVE:
-                if expected_answer is None:
+                if expected is None:
                     continue
-                rules = EXTRACTIVE_NORMALIZATION
-                agrees = normalization(expected_answer, rules) in {
-                    normalization(value, rules) for value in answer
+                agrees = normalization(expected, EXTRACTIVE_NORMALIZATION) in {
+                    normalization(value, EXTRACTIVE_NORMALIZATION) for value in answer
                 }
             else:
-                options = data.get("options", ())
-                if question.family in MATCHING - {"MATCHING_INFORMATION"}:
-                    group = groups.get(data["group"])
-                    options = [opt.model_dump() for opt in group.options] if group else []
-                if options:
-                    answer = next(
-                        (option["text"] for option in options if option["ref"] == answer), "",
-                    )
-                agrees = normal(answer) == normal(expected_answer)
+                agrees = answer == expected
             if not agrees:
                 failures.append(Defect(
                     "reference_resolution", "opportunity_answer_changed", question.slot,
                     observed={"opportunity_id": item.proposal.id, "answer": answer,
-                              "evidence": item.verdict.evidence_sentence_ids},
-                    expected=f"Retain the independently determined answer {expected_answer!r}.",
+                              "evidence_identifiers": item.verdict.evidence_sentence_ids},
+                    expected=f"Retain the independently determined answer {expected!r}.",
                 ))
         if failures:
             raise DraftFailure(*failures)
@@ -1404,7 +1397,9 @@ def instruction(stage):
         "For judgments evaluate the full proposition using the complete passage and return the "
         "family's verdict label. NOT_GIVEN needs neither support nor contradiction anywhere and "
         "uses an empty evidence list. Verify meaningful shared option banks and unique matching "
-        "keys. For choice and matching tasks assess whether plausible, uniquely eliminable "
+        "keys. For vocabulary in context, phrase the answer as a concise keyed option matching "
+        "the grammatical role of the expression being tested. Give the explanation separately. "
+        "For choice and matching tasks assess whether plausible, uniquely eliminable "
         "distractors are feasible. For reference return exact target and antecedent text, each "
         "with its sentence_id, plus the grammatical or discourse relationship. For a phrase "
         "repeated in the same sentence, include a longer exact context excerpt that identifies "

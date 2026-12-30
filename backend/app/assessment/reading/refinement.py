@@ -82,6 +82,10 @@ def _edit_rule(record, question):
         return "revise_distractors", fields
     if reference:
         return "reconstruct_reference", None
+    if code == "opportunity_answer_changed" and question["family"] in {
+        "MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT", "MATCHING_HEADINGS",
+    }:
+        return "restore_approved_choice", None
     if code in _PROMPT_DEFECTS:
         return "rewrite_prompt", [["prompt"]]
     if code in _EVIDENCE_DEFECTS or code == "invalid_reference" and "evidence" in record["path"]:

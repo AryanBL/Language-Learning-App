@@ -49,6 +49,7 @@ def word_count(text: str) -> int:
 
 _EQUIVALENT_PUNCTUATION = str.maketrans({
     "‘": "'", "’": "'", "ʼ": "'", "“": '"', "”": '"',
+    "＇": "'", "＂": '"', "«": '"', "»": '"',
     "‐": "-", "‑": "-", "–": "-", "—": "-", "…": "...",
 })
 
@@ -104,11 +105,20 @@ def options_for(unit: ScoringUnit, groups: dict[str, HeadingGroup]):
     return getattr(unit.response, "options", [])
 
 
+def typed_forms(answer: str, rules: Normalization) -> set[str]:
+    value = normalization(answer, rules)
+    forms = {value}
+    if len(value) >= 3 and value[0] == value[-1] and value[0] in {"'", '"'}:
+        # Learners may quote a source extract. Keep punctuation inside the quoted text.
+        forms.add(value[1:-1].strip())
+    return forms
+
+
 def matches(key: PrivateAnswer, answer: str) -> bool:
     if isinstance(key.answer, list) and key.normalization is not None:
-        return normalization(answer, key.normalization) in {
+        return bool(typed_forms(answer, key.normalization) & {
             normalization(value, key.normalization) for value in key.answer
-        }
+        })
     return answer == key.answer
 
 

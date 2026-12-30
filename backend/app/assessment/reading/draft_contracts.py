@@ -21,6 +21,8 @@ DraftExtract = Annotated[str, Field(min_length=1, max_length=300)]
 class Excerpt(Contract):
     paragraph: Ref
     text: Text
+    sentence_id: Ref | None = None
+    context: Text | None = None
 
 
 class TextEvidence(Contract):

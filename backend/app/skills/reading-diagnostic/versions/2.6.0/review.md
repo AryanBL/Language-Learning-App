@@ -51,3 +51,6 @@ Return all quality flags and the findings array at the root beside units. A qual
 For a response correction, use the structured defects to locate and correct the affected review
 records. Keep the public questions and passage fixed and derive each corrected answer independently
 from those inputs. Earlier reviewer output in a defect is diagnostic material.
+
+
+A cited excerpt can include `sentence_id` and a longer exact `context` when its text repeats. Resolve reference expressions from the highlighted occurrence and the full passage. A reference can point forward when the syntax and discourse identify a unique later referent. Cite both resolved locations, and report ambiguity or an invalid relationship when the passage provides insufficient grammatical or semantic support.

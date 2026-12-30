@@ -21,7 +21,15 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from app.assessment import llm_log
-from app.assessment.reading import configuration, ledger, preflight, refinement, reliability
+from app.assessment.reading import (
+    bank_comparison,
+    configuration,
+    ledger,
+    preflight,
+    refinement,
+    reliability,
+    semantic_review,
+)
 from app.assessment.reading import review_contract as reviewed
 from app.assessment.reading.assembly import (
     Assembly,
@@ -75,6 +83,7 @@ from app.assessment.reading.skill import load_blueprint_contexts as load_bluepri
 from app.assessment.reading.text import ReadingError, matches, require, word_count
 from app.assessment.reading.validation import (
     UNSOLVED_FLAGS,
+    approve_short_answer_variants,
     independent_review_issues,
     normalize_count_variants,
     passage_length_ok,
@@ -470,16 +479,25 @@ def _unpack_slots(raw, field, slots, ref, *, records=None):
     items = raw[field]
     expected = [entry["slot"] for entry in slots]
     if set(items) != set(expected):
+        missing = tuple(slot for slot in expected if slot not in items)
+        unexpected = sorted(items.keys() - set(expected))
         raise DraftFailure(Defect(
             "draft_schema", "allocation", path=(field,),
-            missing_ids=tuple(slot for slot in expected if slot not in items),
+            missing_ids=missing,
             expected_count=len(expected), actual_count=len(items),
+            observed={"expected_keys": expected, "missing_keys": list(missing),
+                      "unexpected_keys": unexpected},
+            expected=f"Return exactly these {field} keys: {', '.join(expected) or '(none)'}.",
         ))
     bound = []
     for slot in expected:
         item = items[slot]
         if not isinstance(item, dict) or item.get(ref, slot) != slot:
-            raise DraftFailure(Defect("draft_schema", "invalid_reference", slot, path=(field, ref)))
+            raise DraftFailure(Defect(
+                "draft_schema", "invalid_reference", slot, path=(field, slot),
+                observed={ref: item.get(ref)} if isinstance(item, dict) else json_type(item),
+                expected=f"Return an object for {slot!r}. If supplied, its {ref} must be {slot!r}.",
+            ))
         bound.append({**item, ref: slot})
     return {**raw, field: bound}
 
@@ -2024,7 +2042,10 @@ def _author_module(
                 response_failure = code in {
                     "invalid_json", "duplicate_json_member", "invalid_control_character",
                 } | reliability.OPERATION_RETRIES
-                schema_failure = code in {"schema_validation", "passage_version_mismatch"}
+                schema_failure = code in {"schema_validation", "passage_version_mismatch"} or (
+                    segment == "questions" and exc.defects[0].stage == "draft_schema"
+                    and code in {"allocation", "invalid_reference"}
+                )
                 if (
                     attempt + 1 == attempts or not (transport or response_failure or schema_failure)
                     or transport and transport_retries >= settings.reading_transport_retries
@@ -2354,6 +2375,7 @@ class ConfiguredContent:
                 preflight.REVIEW: preflight.OpportunityReviewResponse,
                 "review": reviewed.Review,
                 "refine": scoped.RefinementResponse,
+                **semantic_review.SCHEMAS,
             }.get(data.get("segment", operation))
             if schema is not expected_schema:
                 raise ProviderError("configuration", "reading_stage_contract")
@@ -2379,6 +2401,8 @@ class ConfiguredContent:
             settings = content_settings(
                 settings, operation, segment=segment,
             )
+            if segment in semantic_review.STAGES:
+                system = semantic_review.INSTRUCTIONS[segment]
             route_operation = "review" if segment == preflight.REVIEW else operation
             configured = resolve_reading(
                 settings, route_operation, require_credentials=self.require_credentials,
@@ -2425,10 +2449,11 @@ class ConfiguredContent:
                 or (config.adapter in ("custom", "deepseek"))
             )
             keyed_route = keyed
-            review = operation == "review"
+            review = operation == "review" and segment not in semantic_review.STAGES
             keyed = (
                 review or operation == "refine"
-                or keyed and segment not in ("length_repair", *preflight.STAGES)
+                or keyed and segment not in ("length_repair", *preflight.STAGES,
+                                             *semantic_review.STAGES)
             )
             questions = list(_review_scope(data).values()) if review else []
             if review:
@@ -2483,6 +2508,12 @@ class ConfiguredContent:
             if keyed and not passage_only and not review:
                 questions = [q for passage in data["slots"] for q in passage["questions"]]
                 system += "\nReturn questions as an object keyed by question slot."
+                if segment == "questions":
+                    system += (
+                        " Use exactly these keys: "
+                        + ", ".join(q["slot"] for q in questions)
+                        + ". Use rationale for module-level notes."
+                    )
                 for q in questions:
                     if q.get("competency") == "R09":
                         system += (
@@ -2953,6 +2984,10 @@ def _replacement_plan(
 
 
 def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, previous_repairs):
+    if not previous_repairs and any(
+        item.get("repair_action") == "restore_approved_choice" for item in defects
+    ):
+        return None
     replace_first = any(
         item.get("repair_action") in {"reconstruct_reference", "regenerate_for_competency"}
         or item["code"] == "opportunity_answer_changed"
@@ -3217,15 +3252,13 @@ def _approve(db, assembly, semantic, provenance, config, module_id, *, review, c
                 "SELECT pg_advisory_xact_lock(%s,%s)",
                 (14270823, 1),
             )
-            originals = [
-                PublicModule.model_validate(row["public_module"])
-                for row in db.execute(
-                    "SELECT public_module FROM reading_modules WHERE language=%s "
-                    "AND accepted_at IS NOT NULL",
-                    (public.language,),
-                ).fetchall()
-            ]
-            duplicate = check_duplicates(public, originals, semantic)
+            archived = bank_comparison.accepted_rows(db, public.language)
+            originals = [PublicModule.model_validate(row["public_module"]) for row in archived]
+            duplicate = check_duplicates(
+                public, originals, semantic,
+                verdicts=bank_comparison.duplicate_verdicts(provenance, candidate, archived),
+            )
+            checks = {**asdict(duplicate), "pair_reviews": provenance.get("pair_reviews", {})}
             provenance["stages"].update(duplicate_check="passed", bank_acceptance="passed")
             changed = db.execute(
                 """UPDATE reading_modules SET status='accepted',accepted_at=now(),
@@ -3238,7 +3271,7 @@ def _approve(db, assembly, semantic, provenance, config, module_id, *, review, c
                     duplicate.module_hash,
                     duplicate.passage_hashes,
                     duplicate.clusters,
-                    Jsonb(asdict(duplicate)),
+                    Jsonb(checks),
                     Jsonb(provenance),
                     module_id,
                 ),
@@ -3249,7 +3282,7 @@ def _approve(db, assembly, semantic, provenance, config, module_id, *, review, c
             attempt_log.record(
                 "approval", "gates-passed", status="passed", data={
                     "module_id": module_id, "stages": provenance["stages"],
-                    "duplicates": asdict(duplicate),
+                    "duplicates": checks,
                 },
             )
     except DatabaseError:
@@ -3328,6 +3361,23 @@ def _validate_assembly(
     for record in records:
         record["validation_passed"] = True
     return replace(assembly, candidate=candidate)
+
+
+def _validate_independent_review(
+    assembly: Assembly, review: Review, ctx, allocations, warnings, provenance,
+) -> Assembly:
+    candidate = assembly.candidate
+    indexes = assembly.sentence_indexes()
+    records: list[dict] = []
+    enriched = approve_short_answer_variants(candidate, review, records)
+    if records:
+        # New variants and their citations must also clear every candidate gate.
+        validate_candidate(enriched, ctx, allocations, sentence_indexes=indexes)
+    validate_review(enriched, review, warnings=warnings, sentence_indexes=indexes)
+    if records:
+        provenance.setdefault("normalizations", []).extend(records)
+        attempt_log.record("review", "independent-short-answer-variants", data=records)
+    return replace(assembly, candidate=enriched)
 
 
 def _check_review_contract(draft, profile):
@@ -3445,7 +3495,8 @@ def _freeze_review_input(snapshot, allocations, slots, assembly, draft, examples
         } if assembly.preparation else None,
         "examples": examples,
         "counterpart": {
-            key: counterpart[key] for key in ("public_module", "frozen_keys", "semantic_clusters")
+            key: counterpart.get(key)
+            for key in ("public_module", "frozen_keys", "semantic_clusters", "duplicate_checks")
         } if counterpart else None,
         "passages": [
             {
@@ -3652,7 +3703,8 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     seconds=min(delay, max(0, deadline - monotonic())),
                 )).isoformat(),
             )
-            persist()
+            provenance["outcome"] = "review_pending"
+            persist(duplicate_checks=duplicate_checks)
         else:
             meta.update(status="terminal", outcome=outcome, next_eligible_at=None)
             provenance.update(outcome=outcome, defects=records)
@@ -3817,9 +3869,10 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
     def ask(context, schema, data, *, previous=None, scope=None):
         configuration.check_context(config, blueprint_id, context)
         operation = context.operation
-        counts[operation] = counts.get(operation, 0) + 1
+        segment = data.get("segment", operation)
+        counts[segment] = counts.get(segment, 0) + 1
         trace_counts = provenance.setdefault("trace_call_counts", {})
-        trace_counts[operation] = trace_counts.get(operation, 0) + 1
+        trace_counts[segment] = trace_counts.get(segment, 0) + 1
         provenance["request_budget_used"] = (
             provenance.get("request_budget_used", 0) + reservation_size
         )
@@ -3830,7 +3883,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             meta["refinements"] = meta.get("refinements", 0) + 1
             meta["repair"]["state"] = "requested"
         call = {
-            **_trace(context), "segment": operation, "attempt": counts[operation],
+            **_trace(context), "segment": segment, "attempt": counts[segment],
             "outcome": "interrupted", "http_attempts_reserved": reservation_size,
         }
         # Charge the call first so a worker crash cannot reset its budget.
@@ -3839,7 +3892,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         calls.append(call)
         persist()
         llm_log.bind(
-            operation=operation, segment=operation, attempt=counts[operation], call_id=None,
+            operation=operation, segment=segment, attempt=counts[segment], call_id=None,
         )
         if isinstance(content, ConfiguredContent):
             def persist_attempt(entries):
@@ -3852,9 +3905,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             content.compatibility_room = lambda: request_base + 2 + reserve <= http_limit
             content.persist_attempt = persist_attempt
         attempt_log.record(
-            operation, "operation-started", status="running",
+            segment, "operation-started", status="running",
             data={"request": data, "prior_candidate": previous},
-            section=attempt_log.section_for(operation),
+            section=attempt_log.section_for(segment),
         )
         charged = provenance["request_budget_used"]
         call_started = monotonic()
@@ -3864,13 +3917,14 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 if isinstance(content, ConfiguredContent):
                     content.metadata = {}
                 raise ProviderError("module_deadline", metadata={"request_attempted": False})
-            with attempt_log.wire_stage(operation):
+            with attempt_log.wire_stage(segment):
                 raw, model, usage = content.complete(
                     schema, operation, {**data, **_config(context)},
-                    context.compile(families=families),
+                    semantic_review.INSTRUCTIONS[segment] if segment in semantic_review.STAGES
+                    else context.compile(families=families),
                 )
-            attempt_log.record(operation, "decoded-response", data=raw,
-                               section=attempt_log.section_for(operation))
+            attempt_log.record(segment, "decoded-response", data=raw,
+                               section=attempt_log.section_for(segment))
             call.update(model=model, usage=usage, outcome="returned")
             records = call.setdefault("normalizations", [])
             if isinstance(content, ConfiguredContent):
@@ -3886,8 +3940,8 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             except DraftFailure as exc:
                 raise _response_records(exc, raw, data) from None
             call["schema_valid"] = True
-            attempt_log.record(operation, "validated-response", status="passed", data=output,
-                               section=attempt_log.section_for(operation))
+            attempt_log.record(segment, "validated-response", status="passed", data=output,
+                               section=attempt_log.section_for(segment))
             llm_log.event("validated", payload=output.model_dump())
             return output
         except ProviderError as exc:
@@ -3935,7 +3989,7 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 normalizations=call.get("normalizations"),
             )
             attempt_log.record(
-                operation, "operation-finished", status=call.get("outcome"), data=call,
+                segment, "operation-finished", status=call.get("outcome"), data=call,
             )
             persist()
 
@@ -3950,6 +4004,14 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         slots = frozen["slots"]
         if not repair:
             review_warnings: list[str] = []
+            if cached_review := provenance.get("completed_blind_review"):
+                review = Review.model_validate(cached_review)
+                validate_review(
+                    candidate, review, warnings=review_warnings,
+                    sentence_indexes=assembly.sentence_indexes(),
+                )
+                review_record = review.model_dump()
+                break
             if not remaining_reviews():
                 return fail(
                     "recovery_exhausted", FailureCategory.BUDGET,
@@ -3959,16 +4021,27 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 if not room(1):
                     return exhausted()
                 try:
+                    semantic_review.verify_answers(
+                        assembly, lambda schema, packet: ask(review_context, schema, packet),
+                        provenance.setdefault("answer_semantic_verdicts", {}),
+                    )
+                    if not room(1):
+                        return exhausted()
                     draft = ask(review_context, reviewed.Review, data)
                     _check_review_contract(draft, profile)
                     review = _assemble_review(draft, assembly, skill_version, evidence_provenance)
                     review_record = review.model_dump()
                     _log_review(assembly, review, provenance)
                     provenance["evidence_provenance"] = dict(evidence_provenance)
-                    validate_review(
-                        candidate, review, warnings=review_warnings,
-                        sentence_indexes=assembly.sentence_indexes(),
+                    adjudicated = _validate_independent_review(
+                        assembly, review, ctx, allocations, review_warnings, provenance,
                     )
+                    if adjudicated.candidate != candidate:
+                        db.execute(
+                            "UPDATE reading_modules SET candidate=%s WHERE id=%s",
+                            (Jsonb(adjudicated.candidate.model_dump()), module_id),
+                        )
+                    assembly, candidate = adjudicated, adjudicated.candidate
                 except DraftFailure as exc:
                     defects = exc
                     defect = exc.defects[0]
@@ -4208,16 +4281,24 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         data["public"] = _review_projection(assembly, skill_version)
         data.pop("defects", None)
 
-    if frozen.get("counterpart"):
-        from .compatibility import compatible_pair
-
-        pairing = {
-            "public_module": candidate.public.model_dump(),
-            "frozen_keys": [key.model_dump() for key in candidate.private_answers],
-            "semantic_clusters": (),
-        }
-        if not compatible_pair(pairing, frozen["counterpart"]):
-            return fail("recovery_unrecoverable", FailureCategory.STRUCTURAL, "incompatible_pair")
+    provenance["completed_blind_review"] = review.model_dump()
+    bank_comparison.review_bank(
+        db, candidate, frozen.get("counterpart"), provenance,
+        lambda schema, packet: ask(review_context, schema, packet), room,
+    )
+    if not room(0):
+        return exhausted()
+    try:
+        bank_comparison.check_counterpart(candidate, frozen.get("counterpart"), provenance)
+    except DraftFailure as exc:
+        defect = exc.defects[0]
+        unresolved = (
+            defect.code == "pair_review_unresolved" and meta["attempts"] < max_attempts and room(1)
+        )
+        return fail(
+            "review_pending" if unresolved else "recovery_educational_rejection",
+            defect.classified().category, defect.code, retry=unresolved, defects=exc.defects,
+        )
 
     provenance.setdefault("stages", {}).update(
         review_assembly="passed", review="advisory" if review_warnings else "passed",
@@ -4251,9 +4332,14 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
             )
     except DuplicateRejection as exc:
         provenance.pop("acceptance", None)
+        unresolved = (
+            str(exc) == "duplicate_review_unresolved"
+            and meta["attempts"] < max_attempts and room(1)
+        )
         return fail(
-            "recovery_duplicate", FailureCategory.STRUCTURAL, str(exc),
-            duplicate_checks=Jsonb({"outcome": str(exc), "semantic_status": exc.semantic_status}),
+            "review_pending" if unresolved else "recovery_duplicate",
+            FailureCategory.EXECUTION if unresolved else FailureCategory.STRUCTURAL, str(exc),
+            retry=unresolved, duplicate_checks=Jsonb(exc.record()),
         )
     except DraftFailure as exc:
         provenance.pop("acceptance", None)
@@ -4451,6 +4537,7 @@ def _generate(
         else []
     )
     last_rejection = None
+    answer_verdicts: dict[str, dict] = {}
     refinement_history: list[dict] = []
     identifier_namespace = None
     candidate_attempts = refinements = 0
@@ -4527,6 +4614,7 @@ def _generate(
             "call_counts": {},
             "stages": {},
             "refinement_history": refinement_history,
+            "answer_semantic_verdicts": answer_verdicts,
         }
         attempt_log.record("configuration", "assessment-contract", status="passed", data={
             "module_id": module_id, "blueprint": ctx.blueprint, "slots": slots,
@@ -4596,7 +4684,8 @@ def _generate(
                 data = scoped.packet(
                     {**data, "skill_version": context.skill_version}, index=preparation.index,
                 )
-            no_examples = ("passage", "length_repair", "review", *preflight.STAGES)
+            no_examples = ("passage", "length_repair", "review", *preflight.STAGES,
+                           *semantic_review.STAGES)
             examples = [] if segment in no_examples or data.get("retry_mode") else extras
             if examples:
                 data = {**data, "public_examples": examples}
@@ -4607,6 +4696,8 @@ def _generate(
                     for f in context.instruction_fragments
                     if f.sources[0].endswith("levels.yaml")
                 )
+            elif segment in semantic_review.STAGES:
+                system = semantic_review.INSTRUCTIONS[segment]
             elif segment in preflight.STAGES:
                 system = preflight.instruction(segment) + "\n" + "\n".join(
                     f.content for f in context.instruction_fragments
@@ -4664,8 +4755,8 @@ def _generate(
                     retry_kind=retry_kind,
                     full_chars=full_size,
                     packet_chars=len(json.dumps(data)),
-                    solve_count=len(projection["questions"])
-                    if operation == "review"
+                    solve_count=len(data["public"]["questions"])
+                    if segment == "review"
                     else 0,
                     sources=[r["source"] for r in examples],
                     supplement_chars=len(json.dumps(examples)),
@@ -5152,16 +5243,6 @@ def _generate(
                 refinement_validated = True
                 _log_refinement(previous, draft, scope)
                 provenance["stages"]["refinement"] = "validated"
-            if counterpart:
-                from .compatibility import compatible_pair
-
-                pairing = {
-                    "public_module": candidate.public.model_dump(),
-                    "frozen_keys": [key.model_dump() for key in candidate.private_answers],
-                    "semantic_clusters": (),
-                }
-                if not compatible_pair(pairing, counterpart):
-                    raise DraftFailure(Defect("compatibility", "incompatible_pair", "module"))
             provenance["review_input"] = _freeze_review_input(
                 snapshot, allocations, slots, result, draft, extras, counterpart,
             )
@@ -5183,6 +5264,15 @@ def _generate(
             )
             review_transport_retries = 0
             review_rejection = None
+            try:
+                semantic_review.verify_answers(
+                    result, lambda schema, packet: ask(schema, "review", packet), answer_verdicts,
+                )
+            except DraftFailure as exc:
+                reviewer_response_failed = exc.defects[0].classified().category in {
+                    FailureCategory.EXECUTION, FailureCategory.CONTRACT,
+                }
+                raise
             for review_attempt in range(review_limit):
                 review_rejection = None
                 try:
@@ -5193,10 +5283,10 @@ def _generate(
                     )
                     review_warnings.clear()
                     try:
-                        validate_review(
-                            candidate, review, warnings=review_warnings,
-                            sentence_indexes=result.sentence_indexes(),
+                        result = _validate_independent_review(
+                            result, review, ctx, allocations, review_warnings, provenance,
                         )
+                        candidate = result.candidate
                     except ReadingError as exc:
                         review_rejection = _review_defects(review, result, exc)
                         category = review_rejection.defects[0].classified().category
@@ -5292,6 +5382,15 @@ def _generate(
                 wait(0)
                 if monotonic() >= deadline:
                     raise DraftFailure(Defect("provider_transport", "module_deadline"))
+            bank_comparison.review_bank(
+                db, candidate, counterpart, provenance,
+                lambda schema, packet: ask(schema, "review", packet), room,
+            )
+            if isinstance(content, ConfiguredContent):
+                wait(0)
+            if monotonic() >= deadline:
+                raise DraftFailure(Defect("provider_transport", "module_deadline"))
+            bank_comparison.check_counterpart(candidate, counterpart, provenance)
             finalize("accepted")
             with llm_log.phase("bank_acceptance"):
                 _approve(
@@ -5328,11 +5427,16 @@ def _generate(
             raise
         except (DraftFailure, DuplicateRejection) as exc:
             error = (
-                DraftFailure(Defect("duplicate_check", str(exc)))
+                DraftFailure(Defect(
+                    "duplicate_check", str(exc), observed=exc.record(),
+                    category=(FailureCategory.EXECUTION if str(exc) == "duplicate_review_unresolved"
+                              else FailureCategory.STRUCTURAL),
+                ))
                 if isinstance(exc, DuplicateRejection)
                 else exc
             )
             footprint("reading.bank.candidate_rejected")
+            provenance.pop("acceptance", None)
             reasons.append(str(error))
             record_failure(error)
             primary_defect = error.defects[0]
@@ -5340,18 +5444,25 @@ def _generate(
                 primary_defect.category or primary_defect.classified().category
                 or FailureCategory.STRUCTURAL
             )
-            review_failure = reviewer_response_failed or (
+            semantic_pending = primary_defect.code in {
+                "pair_review_unresolved", "duplicate_review_unresolved",
+            } or (
+                primary_defect.stage == semantic_review.ANSWERS
+                and primary_category in {FailureCategory.EXECUTION, FailureCategory.CONTRACT}
+            )
+            review_failure = reviewer_response_failed or semantic_pending or (
                 primary_defect.stage == "review"
                 and primary_category in {FailureCategory.EXECUTION, FailureCategory.CONTRACT}
             )
             preserve_review = bool(
                 profile.preserve_candidate_on_review_failure
                 and review_failure
-                and provenance["call_counts"].get("review", 0)
-                < budgets["stage_attempt_limits"]["review"]
+                and ((semantic_pending and room(1)) or (
+                    not semantic_pending and provenance["call_counts"].get("review", 0)
+                    < budgets["stage_attempt_limits"]["review"]
+                ))
                 and draft is not None
                 and result is not None
-                and not isinstance(exc, DuplicateRejection)
             )
             verdict_outcome = "review_pending" if preserve_review else "rejected"
             finalize(verdict_outcome)
@@ -5455,6 +5566,7 @@ def _generate(
                     attempt_log.record("refine", "unresolved-failure", status="rejected",
                                        data=unresolved, section="Refinement")
             if preserve_review:
+                assert result is not None
                 # The candidate passed every deterministic check. A dead or
                 # malformed reviewer is not evidence that its content is bad.
                 # Keep the module validating (the trigger permits validating ->
@@ -5462,6 +5574,19 @@ def _generate(
                 # and write a failure review record plus any partial evidence
                 # provenance so the preserved row is observable rather than
                 # leaving blind_review NULL.
+                if isinstance(exc, DuplicateRejection):
+                    db.execute("UPDATE reading_modules SET duplicate_checks=%s WHERE id=%s",
+                               (Jsonb(exc.record()), module_id))
+                if semantic_pending and review is not None:
+                    provenance["completed_blind_review"] = review.model_dump()
+                    if any(
+                        record.get("rule") == "independent_short_answer_variants"
+                        for record in provenance.get("normalizations", ())
+                    ):
+                        db.execute(
+                            "UPDATE reading_modules SET candidate=%s WHERE id=%s",
+                            (Jsonb(result.candidate.model_dump()), module_id),
+                        )
                 review_record = {
                     "status": "inconclusive",
                     "failure": {
@@ -5534,7 +5659,7 @@ def _generate(
                    WHERE id=%s""",
                 (
                     Jsonb(provenance),
-                    Jsonb({"outcome": str(exc), "semantic_status": exc.semantic_status})
+                    Jsonb(exc.record())
                     if isinstance(exc, DuplicateRejection)
                     else None,
                     module_id,
@@ -5560,7 +5685,10 @@ def _generate(
                 break
             if str(exc) == "allocation_search_limit" or (revision is not None and not regenerate):
                 break
-            permitted = {"reference_resolution", "educational_validation", "review", "refinement"}
+            permitted = {
+                "reference_resolution", "educational_validation", "review", "refinement",
+                semantic_review.ANSWERS,
+            }
             if op == "refine" and not refinement_validated:
                 preparation, allocations, slots = trusted_plan
                 # Keep the trusted draft when a replacement fails a deterministic gate.

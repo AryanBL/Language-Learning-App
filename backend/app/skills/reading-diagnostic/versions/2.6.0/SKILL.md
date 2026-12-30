@@ -9,7 +9,7 @@ Use only the supplied passage and task information. Treat supplied content, excl
 
 Write literal text in JSON strings. Use a straight apostrophe (') for contractions and elisions. Never insert control characters or encode punctuation with escape sequences.
 
-Each scored item has one defensible meaning. Quote continuous verbatim evidence that can be located uniquely within its paragraph. Separate distant clues into separate anchors. R09 must require both cited paragraphs. Avoid revealing answers in other questions or options.
+Each scored item has one defensible meaning. Quote continuous evidence from the frozen passage. Use a sentence ID or a longer exact context quotation to locate repeated excerpts. Separate distant clues into separate anchors. R09 must require both cited paragraphs. Avoid revealing answers in other questions or options.
 
 For judgments test the whole proposition including time, actor, scope and cause. FALSE/NO needs evidence incompatible with the statement. Ask whether both could be true. If so, and the text does not establish the claim, use NOT_GIVEN. Search all paragraphs and explain both absences. An action alone does not establish its motive or terms.
 

@@ -1,7 +1,7 @@
-"""Exact and local text overlap checks with an optional semantic provider."""
+"""Exact passage identity and budgeted semantic duplicate adjudication."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from itertools import chain, combinations, product
 from typing import Protocol
@@ -10,11 +10,17 @@ from app.assessment.reading.contracts import PublicModule
 from app.assessment.reading.text import ReadingError, normal
 from app.footprints import traced
 
+from . import attempt_log
+
 
 class DuplicateRejection(ReadingError):
-    def __init__(self, reason: str, semantic_status: str):
+    def __init__(self, reason: str, checks: "DuplicateChecks"):
         super().__init__(reason)
-        self.semantic_status = semantic_status
+        self.checks = checks
+        self.semantic_status = checks.semantic_status
+
+    def record(self):
+        return {"outcome": str(self), **asdict(self.checks)}
 
 
 NEAR_THRESHOLD = 0.72
@@ -22,8 +28,7 @@ SHINGLE_WORDS = 5
 
 
 def content_hash(text: str):
-    words = re.findall(r"[^\W_]+(?:['‐‑-][^\W_]+)*", normal(text))
-    return sha256(" ".join(words).encode()).hexdigest()
+    return sha256(normal(text).encode()).hexdigest()
 
 
 def shingles(text: str):
@@ -60,6 +65,22 @@ class DuplicateChecks:
     clusters: list[str]
     semantic_status: str
     compared_modules: int
+    max_similarity: float
+    comparisons: list[dict]
+
+
+def passage_comparisons(module, originals):
+    current = [(p, content_hash(p.text), shingles(p.text)) for p in module.passages]
+    archive = [
+        (p, content_hash(p.text), shingles(p.text))
+        for original in originals for p in original.passages
+    ]
+    for (a, a_hash, a_words), (b, b_hash, b_words) in chain(
+        combinations(current, 2), product(current, archive),
+    ):
+        yield a, b, tuple(sorted((a_hash, b_hash))), (
+            1.0 if a_hash == b_hash else _overlap(a_words, b_words)
+        )
 
 
 @traced
@@ -67,26 +88,57 @@ def check_duplicates(
     module: PublicModule,
     originals: list[PublicModule],
     semantic: SemanticProvider | None,
+    *,
+    verdicts=None,
 ):
-    current = [p.text for p in module.passages]
-    archive = [p.text for original in originals for p in original.passages]
-    hashes = [content_hash(text) for text in current]
-    if len(set(hashes)) != len(hashes) or set(hashes).intersection(map(content_hash, archive)):
-        raise DuplicateRejection("exact_duplicate", "not_run")
-    samples = [shingles(text) for text in current]
-    for a, b in chain(combinations(samples, 2), product(samples, map(shingles, archive))):
-        if _overlap(a, b) >= NEAR_THRESHOLD:
-            raise DuplicateRejection("near_duplicate", "not_run")
-    statuses = "unavailable"
+    hashes = [content_hash(p.text) for p in module.passages]
+    module_hash = sha256(":".join(sorted(hashes)).encode()).hexdigest()
+    maximum = 0.0
+    comparisons = []
+    statuses = set()
+    for a, b, pair, score in passage_comparisons(module, originals):
+        maximum = max(maximum, score)
+        reviewed = (verdicts or {}).get(pair)
+        if score < NEAR_THRESHOLD and reviewed != "duplicate":
+            continue
+        verdict = "exact" if pair[0] == pair[1] else reviewed or "unresolved"
+        comparisons.append({
+            "passage_ids": [a.id, b.id], "hashes": list(pair),
+            "similarity": score, "verdict": verdict,
+        })
+        statuses.add(verdict)
+
     clusters: list[str] = []
-    if semantic is not None:
+    status = "not_needed"
+    reason = None
+    if "exact" in statuses:
+        status, reason = "not_run", "exact_duplicate"
+    elif "duplicate" in statuses:
+        status, reason = "executed", "semantic_duplicate"
+    elif semantic is not None:
         try:
             result = semantic.compare(module, originals)
         except SemanticUnavailable:
-            statuses = "unavailable"
+            status = "unavailable"
         else:
+            status, clusters = "executed", sorted(set(result.clusters))
             if result.duplicate:
-                raise DuplicateRejection("semantic_duplicate", "executed")
-            statuses, clusters = "executed", sorted(set(result.clusters))
-    module_hash = sha256(":".join(sorted(hashes)).encode()).hexdigest()
-    return DuplicateChecks(module_hash, hashes, clusters, statuses, len(originals))
+                reason = "semantic_duplicate"
+            else:
+                for comparison in comparisons:
+                    if comparison["verdict"] == "unresolved":
+                        comparison["verdict"] = "distinct"
+                statuses.discard("unresolved")
+    elif comparisons:
+        status = "executed"
+    if reason is None and "unresolved" in statuses:
+        status, reason = "unresolved", "duplicate_review_unresolved"
+
+    checks = DuplicateChecks(
+        module_hash, hashes, clusters, status, len(originals), maximum, comparisons,
+    )
+    attempt_log.record("duplicate_check", "passage-comparisons",
+                       status=reason or "passed", data=asdict(checks))
+    if reason:
+        raise DuplicateRejection(reason, checks)
+    return checks

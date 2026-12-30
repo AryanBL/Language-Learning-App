@@ -21,8 +21,13 @@ def passage_plan(bp, *, randomize=False, exclude=(), metadata=None) -> PassagePl
         (genre, topic)
         for genre, topic in product(spec.genre_purposes, spec.allowed_topics)
         if (metadata is None or (genre, topic) == metadata)
-        and all(distinct_metadata(genre, topic, g, t) for g, t in exclude)
     ]
+    if metadata is None and exclude:
+        distinct = [
+            (genre, topic) for genre, topic in choices
+            if all(distinct_metadata(genre, topic, g, t) for g, t in exclude)
+        ]
+        choices = distinct or choices
     if not choices:
         raise ReadingError("pair_allocation" if exclude or metadata else "invalid_blueprint")
     genre, topic = SystemRandom().choice(choices) if randomize else choices[0]
