@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from pathlib import Path
+from time import monotonic
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -120,6 +121,8 @@ class AttemptLog:
         self.secrets = tuple(sorted({s for s in secrets if s}, key=len, reverse=True))
         self.events = []
         self._lock = None
+        self._timer_started_at = None
+        self._timer_monotonic = None
 
     @classmethod
     def create(cls, root, *, secrets=(), parent=None, retry=0, **identity):
@@ -178,6 +181,7 @@ class AttemptLog:
                 json.loads(path.read_text(encoding="utf-8"))
                 for path in sorted(self.path.glob("events/*.json"))
             ]
+            self._load_timer()
             return True
         except BaseException:
             self.close()
@@ -197,6 +201,101 @@ class AttemptLog:
         return next(
             event["status"] for event in reversed(self.events) if event["stage"] == "attempt"
         )
+
+    def _persisted_start_event(self):
+        return next(
+            (
+                event
+                for event in self.events
+                if event["stage"] == "passage" and event["event"] == "operation-started"
+            ),
+            None,
+        )
+
+    def _load_timer(self):
+        timer_path = self.path / "timer.json"
+        if timer_path.exists():
+            try:
+                saved = json.loads(timer_path.read_text(encoding="utf-8"))
+                self._timer_started_at = saved["generation_started_at"]
+                self._timer_monotonic = float(saved["monotonic"])
+                return
+            except (KeyError, TypeError, ValueError, OSError):
+                pass
+        event = self._persisted_start_event()
+        if event is None:
+            return
+        self._timer_started_at = event["timestamp_utc"]
+        started = datetime.fromisoformat(self._timer_started_at)
+        wall_elapsed = max(0.0, (datetime.now(UTC) - started).total_seconds())
+        self._timer_monotonic = monotonic() - wall_elapsed
+
+    def _start_timer(self, event):
+        if self._timer_started_at is not None:
+            return
+        self._timer_started_at = event["timestamp_utc"]
+        self._timer_monotonic = monotonic()
+        _write(
+            self.path / "timer.json",
+            _json({
+                "generation_started_at": self._timer_started_at,
+                "monotonic": self._timer_monotonic,
+            }),
+            snapshot=True,
+        )
+
+    def _timing(self, completed_at):
+        if self._timer_started_at is None:
+            return {
+                "generation_started_at": None,
+                "generation_completed_at": None,
+                "generation_duration_ms": None,
+                "generation_duration_seconds": None,
+            }
+        if self._timer_monotonic is None:
+            started = datetime.fromisoformat(self._timer_started_at)
+            elapsed = max(
+                0.0, (datetime.fromisoformat(completed_at) - started).total_seconds(),
+            )
+        else:
+            elapsed = max(0.0, monotonic() - self._timer_monotonic)
+        duration_ms = round(elapsed * 1000)
+        return {
+            "generation_started_at": self._timer_started_at,
+            "generation_completed_at": completed_at,
+            "generation_duration_ms": duration_ms,
+            "generation_duration_seconds": round(duration_ms / 1000, 3),
+        }
+
+    def _recorded_timing(self):
+        started = self._timer_started_at
+        if started is None and (event := self._persisted_start_event()) is not None:
+            started = event["timestamp_utc"]
+        completed = next(
+            (
+                event
+                for event in reversed(self.events)
+                if event["stage"] == "attempt"
+                and event["event"] == "status-changed"
+                and isinstance(event.get("data"), Mapping)
+                and "generation_started_at" in event["data"]
+            ),
+            None,
+        )
+        if completed is None:
+            return {
+                "generation_started_at": started,
+                "generation_completed_at": None,
+                "generation_duration_ms": None,
+                "generation_duration_seconds": None,
+            }
+        data = completed["data"]
+        return {
+            "generation_started_at": started or data.get("generation_started_at"),
+            "generation_completed_at": data.get("generation_completed_at"),
+            "generation_duration_ms": data.get("generation_duration_ms"),
+            "generation_duration_seconds": data.get("generation_duration_seconds"),
+        }
 
     def scrub(self, value):
         if isinstance(value, Mapping):
@@ -240,6 +339,8 @@ class AttemptLog:
         }
         _write(self.path / event["artifact"], _json(event))
         self.events.append(event)
+        if stage == "passage" and kind == "operation-started":
+            self._start_timer(event)
         self.refresh()
 
     def refresh(self):
@@ -265,8 +366,10 @@ class AttemptLog:
             ),
             {"provider": "Unavailable"},
         )
+        timing = self._recorded_timing()
         meta = {
             **identity,
+            **timing,
             "created": {k: first[k] for k in _STAMP_FIELDS},
             "completed": {k: completed[k] for k in _STAMP_FIELDS} if completed else None,
             "final_status": last["status"],
@@ -348,6 +451,10 @@ class AttemptLog:
                         "retry_number": identity["retry_number"],
                         "recovery_count": meta["recovery_count"],
                         "inference_operations_started": len(operations),
+                        "generation_started_at": meta["generation_started_at"],
+                        "generation_completed_at": meta["generation_completed_at"],
+                        "generation_duration_ms": meta["generation_duration_ms"],
+                        "generation_duration_seconds": meta["generation_duration_seconds"],
                         **outcome,
                     }
                 ),
@@ -360,12 +467,16 @@ class AttemptLog:
         calls = [row["data"] for row in self.events if row["event"] == "operation-finished"]
         usage = summarize(calls)
         total_cost = usage.get("provider_reported_cost")
-        completed_at = datetime.now(UTC)
+        name = self.events[0]["data"]["timezone"] if self.events else None
+        completed_stamp = stamp(name)
+        completed_at = datetime.fromisoformat(completed_stamp["timestamp_utc"])
         created_at = datetime.fromisoformat(self.events[0]["timestamp_utc"])
+        timing = self._timing(completed_stamp["timestamp_utc"])
         self.event(
             "attempt",
             "status-changed",
             status=status,
+            timestamp=completed_stamp,
             data={
                 "reason": reason,
                 "chain_operations": info.get("content_operations", "Unknown"),
@@ -377,6 +488,7 @@ class AttemptLog:
                 ),
                 "stages": info.get("stages", {}),
                 "reported_cost": total_cost or "Not available",
+                **timing,
             },
         )
 

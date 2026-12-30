@@ -109,6 +109,27 @@ def test_rejected_passage_remains_in_full(local_bank, monkeypatch, repeat, count
         assert validation["passage_words"] == count * len(paragraphs)
         assert metadata["final_status"] == "rejected"
         assert metadata["final_rejection_reason"] == "passage_length"
+        assert metadata["generation_started_at"] == next(
+            row["timestamp_utc"] for row in events
+            if row["stage"] == "passage" and row["event"] == "operation-started"
+        )
+        assert metadata["generation_completed_at"] is not None
+        assert metadata["generation_duration_ms"] >= 0
+        assert metadata["generation_duration_seconds"] == round(
+            metadata["generation_duration_ms"] / 1000, 3,
+        )
+        status = next(
+            row for row in reversed(events)
+            if row["stage"] == "attempt" and row["event"] == "status-changed"
+        )
+        for field in (
+            "generation_started_at", "generation_completed_at",
+            "generation_duration_ms", "generation_duration_seconds",
+        ):
+            assert status["data"][field] == metadata[field]
+            assert f'"{field}":' in (path / "README.md").read_text().split(
+                "## Final result", 1,
+            )[1]
         assert "passage_length" in (path / "timeline.md").read_text()
         assert repeat.strip() in (path / "README.md").read_text()
 
@@ -173,6 +194,8 @@ def test_retry_and_resume_preserve_original_review_artifacts(local_bank, databas
     ((_, complete),) = read_journal(root())
     assert complete["attempt_id"] == pending["attempt_id"]
     assert complete["final_status"] == "approved" and complete["recovery_count"] == 1
+    assert complete["generation_started_at"] == pending["generation_started_at"]
+    assert complete["generation_duration_ms"] >= pending["generation_duration_ms"]
     assert (path / "timeline.md").read_bytes().startswith(old_timeline)
     assert all(event.read_bytes() == value for event, value in original.items())
     assert content.calls == [
@@ -375,6 +398,13 @@ def test_full_review_runs_again_after_scoped_revision(local_bank):
     ((path, metadata),) = read_journal(root())
     assert metadata["final_status"] == "approved"
     records = journal_events(path)
+    first_start = next(
+        row["timestamp_utc"] for row in records
+        if row["stage"] == "passage" and row["event"] == "operation-started"
+    )
+    assert metadata["generation_started_at"] == first_start
+    assert any(row["stage"] == "refine" and row["event"] == "operation-started"
+               for row in records)
     assert sum(row["event"] == "canonical-review" for row in records) == 2
     assert any(row["event"] == "before-refinement" for row in records)
     (decision,) = [row for row in records if row["event"] == "fresh-review-decision"]
@@ -387,6 +417,88 @@ def test_full_review_runs_again_after_scoped_revision(local_bank):
         sum(row["stage"] == "refine" and row["event"] == "validated-response" for row in records)
         == 1
     )
+
+
+def test_generation_timer_starts_at_first_passage_operation_started(tmp_path, monkeypatch):
+    ticks = iter([100.0, 102.5])
+    monkeypatch.setattr(attempt_log, "monotonic", lambda: next(ticks))
+    journal = attempt_log.AttemptLog.create(tmp_path, cefr_level="C1")
+    started = attempt_log.stamp(None, datetime(2026, 1, 1, 12, 0, tzinfo=UTC))
+    journal.event(
+        "configuration", "assessment-contract", status="passed",
+        data={"stage_configuration": {"provider": "test"}},
+    )
+    journal.event(
+        "passage", "operation-started", status="running", timestamp=started,
+    )
+    journal.event("passage", "operation-started", status="running")
+    journal.event("refine", "operation-started", status="running")
+    journal.finish("approved")
+    journal.close()
+    assert (journal.path / "timer.json").is_file()
+    metadata = json.loads((journal.path / "attempt.json").read_text())
+    events = journal_events(journal.path)
+    status = next(row for row in reversed(events) if row["event"] == "status-changed")
+    assert metadata["generation_started_at"] == started["timestamp_utc"]
+    assert metadata["generation_completed_at"] == status["timestamp_utc"]
+    assert metadata["generation_duration_ms"] == 2500
+    assert metadata["generation_duration_seconds"] == 2.5
+    assert status["data"]["elapsed_ms"] >= 0
+    for field in (
+        "generation_started_at", "generation_completed_at",
+        "generation_duration_ms", "generation_duration_seconds",
+    ):
+        assert status["data"][field] == metadata[field]
+    final_result = (journal.path / "README.md").read_text().split("## Final result", 1)[1]
+    assert f'"generation_started_at": "{metadata["generation_started_at"]}"' in final_result
+    assert f'"generation_duration_ms": {metadata["generation_duration_ms"]}' in final_result
+    assert f'"generation_duration_seconds": {metadata["generation_duration_seconds"]}' in final_result
+
+
+def test_interrupted_attempt_recovers_persisted_generation_timer(tmp_path, monkeypatch):
+    ticks = iter([50.0, 65.25])
+    monkeypatch.setattr(attempt_log, "monotonic", lambda: next(ticks))
+    journal = attempt_log.AttemptLog.create(tmp_path, cefr_level="B2")
+    started = attempt_log.stamp(None, datetime(2026, 1, 2, 9, 30, tzinfo=UTC))
+    journal.event(
+        "passage", "operation-started", status="running", timestamp=started,
+    )
+    journal.close()
+    resumed = attempt_log.AttemptLog(journal.path)
+    assert resumed.acquire()
+    resumed.finish("failed", reason="provider")
+    resumed.close()
+    metadata = json.loads((journal.path / "attempt.json").read_text())
+    assert metadata["final_status"] == "failed"
+    assert metadata["generation_started_at"] == started["timestamp_utc"]
+    assert metadata["generation_duration_ms"] == 15250
+    assert metadata["generation_duration_seconds"] == 15.25
+
+
+def test_each_candidate_attempt_has_an_independent_generation_timer(tmp_path, monkeypatch):
+    ticks = iter([10.0, 12.0, 30.0, 35.0])
+    monkeypatch.setattr(attempt_log, "monotonic", lambda: next(ticks))
+    first = attempt_log.AttemptLog.create(tmp_path, cefr_level="B2")
+    first_started = attempt_log.stamp(None, datetime(2026, 1, 3, 8, 0, tzinfo=UTC))
+    first.event(
+        "passage", "operation-started", status="running", timestamp=first_started,
+    )
+    first.event("passage", "operation-started", status="running")
+    first.finish("approved")
+    first.close()
+    second = attempt_log.AttemptLog.create(tmp_path, cefr_level="B2", retry=1)
+    second_started = attempt_log.stamp(None, datetime(2026, 1, 3, 8, 5, tzinfo=UTC))
+    second.event(
+        "passage", "operation-started", status="running", timestamp=second_started,
+    )
+    second.finish("rejected", reason="passage_length")
+    second.close()
+    first_meta = json.loads((first.path / "attempt.json").read_text())
+    second_meta = json.loads((second.path / "attempt.json").read_text())
+    assert first_meta["generation_duration_ms"] == 2000
+    assert second_meta["generation_duration_ms"] == 5000
+    assert first_meta["generation_started_at"] == first_started["timestamp_utc"]
+    assert second_meta["generation_started_at"] == second_started["timestamp_utc"]
 
 
 def test_forward_migration_preserves_other_skills(database, tmp_path):
