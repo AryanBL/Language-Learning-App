@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, replace
 from dataclasses import field as dataclass_field
 from hashlib import sha256
 from html import escape
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from pydantic import Field, StrictBool, StrictInt, ValidationError, model_validator
 
@@ -282,16 +282,49 @@ def verify_passage(response, index, stage):
 
 
 def verify_discovery(response, index, limit):
+    """Check the frozen version and cut an oversized batch down to ``limit`` records."""
     verify_passage(response, index, PLANNING)
-    count = len(response.opportunities)
-    if count > limit:
-        raise DraftFailure(Defect(
-            PLANNING, "candidate_limit", path=("opportunities",),
-            expected=f"Return at most {limit} opportunities, counting each task member separately.",
-            observed={"candidate_limit": limit, "returned": count},
-            actual_count=count, expected_count=limit, category=FailureCategory.CONTRACT,
-        ))
-    return response
+    rows = list(response.opportunities)
+    if len(rows) <= limit:
+        return response
+    kept = _fit_opportunities(rows, limit)
+    if isinstance(response, PartialResponse):
+        return replace(response, opportunities=kept)
+    return response.model_copy(update={"opportunities": list(kept)})
+
+
+def _fit_opportunities(rows, limit):
+    """Keep whole task units, one per difficulty band first, then in response order."""
+    raw = [_raw(row) for row in rows]
+    units = {}
+    for pos, row in enumerate(raw):
+        content = row if isinstance(row, dict) else {}
+        task = content.get("task_id")
+        # Judgment rows stay scoreable alone, so their task never binds them together.
+        grouped = isinstance(task, str) and str(content.get("family")) not in JUDGMENT
+        units.setdefault(task if grouped else pos, []).append(pos)
+    # A task with more than four members fails qualification, so it goes last.
+    ordered = sorted(units.values(), key=lambda unit: len(unit) > 4)
+    kept, covered = set(), set()
+
+    def take(unit):
+        if kept.isdisjoint(unit) and len(kept) + len(unit) <= limit:
+            kept.update(unit)
+            covered.update(
+                str(raw[pos].get("difficulty")) for pos in unit if isinstance(raw[pos], dict)
+            )
+
+    for band in get_args(Band):
+        for unit in ordered:
+            if band in covered:
+                break
+            if len(unit) <= 4 and any(
+                isinstance(raw[pos], dict) and raw[pos].get("difficulty") == band for pos in unit
+            ):
+                take(unit)
+    for unit in ordered:
+        take(unit)
+    return tuple(row for pos, row in enumerate(rows) if pos in kept)
 
 
 def _support(index, ids):
@@ -491,6 +524,8 @@ Rejection = Literal[
 
 class OpportunityVerdict(Contract):
     id: Ref
+    # Field order is the order the model writes: reasoning settles before the key.
+    reason: ReviewText
     answer: ConceptText | None = None
     evidence_sentence_ids: EvidenceRefs = Field(default_factory=list)
     estimated_difficulty: Band
@@ -498,7 +533,6 @@ class OpportunityVerdict(Contract):
     rejection_code: Rejection | None
     distractors_feasible: StrictBool
     reference: ReferencePlan | None
-    reason: ReviewText
 
 
 class ConflictSupport(Contract):
@@ -815,7 +849,7 @@ def without_derived_context(raw):
 def qualified_proposals(
     response, index, spec, *, limit=INITIAL_OPPORTUNITIES, existing=(), retained=(),
 ):
-    verify_discovery(response, index, limit)
+    response = verify_discovery(response, index, limit)
     raw = [_raw(item) for item in response.opportunities]
     reserved_ids = {item.id if isinstance(item, Opportunity) else item for item in existing}
     reserved_tasks = {item.task_id for item in (*existing, *retained)
@@ -1643,10 +1677,16 @@ def instruction(stage):
             "them with the text. Return at most candidate_limit new opportunities total, counting "
             "every revised and grouped member separately. Use the assessment contract to meet the "
             "scoring-unit count, coverage, difficulty and format limits. "
+            "Without allocation_feedback, propose at least two candidates at every difficulty "
+            "band that has a minimum in assessment_contract.difficulty_ranges, including the "
+            "easiest and hardest, because review may discard one. "
             + family_contract
             + "Omit task_id for standalone candidates. Keep the key out of the reviewer-visible "
             "concept and reasoning. For an extract, first verify that the intended response can "
-            "be copied as a single passage span within the word cap. For sentence completion, "
+            "be copied as a single passage span within the word cap. Propose the shortest span "
+            "that "
+            "completely answers the single request; the word cap is a limit, not a target, so "
+            "leave out clauses and details the request does not need. For sentence completion, "
             "count only the words in the gap. If the intended answer is a paraphrase, inference or "
             "needs disconnected excerpts, narrow the question or use a compatible selection "
             "family. "
@@ -1662,14 +1702,20 @@ def instruction(stage):
         "family, competency, reasoning and difficulty. For approved candidates use strong or "
         "adequate quality and null rejection_code. Reject genuinely unsupported, ambiguous, "
         "misclassified or unsuitable concepts with the closest code and an actionable reason. "
+        "Settle any trimming or correction of an answer or reference in reason, then write that "
+        "final value in answer or reference. "
         + family_contract
         + "Supply the independently solved key in answer for each matching or choice member. "
-        "Use option text before authoring assigns option IDs, except MATCHING_INFORMATION uses "
-        "the paragraph ref. Check the complete package before approving its members. For an "
+        "Options are written later, so none are supplied: state the correct answer as option "
+        "text in your own words, except MATCHING_INFORMATION uses the paragraph ref. Never "
+        "leave answer null for an approved matching or choice member. "
+        "Check the complete package before approving its members. For an "
         "extract, give the exact contiguous words in the cited passage. Put explanations in "
         "reason. Use null only when the concept can yield a valid exact extract and the final stem "
         "has yet to establish its boundaries, or for reference as required by its family. "
-        "Reject paraphrased or over-limit extractive keys. For an ambiguous reference with an "
+        "Reject paraphrased or over-limit extractive keys. Trim an approved extract to the "
+        "shortest span that completely answers the request; when the request needs every item "
+        "of a list, keep the whole list. For an ambiguous reference with an "
         "identifiable target, supply that target and a null antecedent. Use null reference for "
         "other families. Report at most one conflict per pair. For duplication name the exact "
         "duplicated fact or reading operation. For answer_leakage or answer_dependency include "

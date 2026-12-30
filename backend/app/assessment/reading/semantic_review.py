@@ -17,6 +17,7 @@ from .text import COMPLETION_BLANK, EXTRACTIVE_NORMALIZATION, normal, normalizat
 ANSWERS = "answer_semantics"
 PASSAGES = "passage_semantics"
 STAGES = (ANSWERS, PASSAGES)
+ANSWER_REVIEW_ATTEMPTS = 2  # A reviewer may drop a requested slot; ask again for those.
 WORDING_FAMILIES = (CHOICE | MATCHING) - {"REFERENCE_IDENTIFICATION", "MATCHING_INFORMATION"}
 SENTENCE_FAMILIES = {"SENTENCE_COMPLETION", "MATCHING_SENTENCE_ENDINGS"}
 
@@ -268,7 +269,9 @@ def verify_answers(
                 pass
             del cache[key]
     missing = {slot: row for slot, row in rows.items() if fingerprints[slot] not in cache}
-    if missing:
+    for attempt in range(1, ANSWER_REVIEW_ATTEMPTS + 1):
+        if not missing:
+            break
         if not room(1 + reserve):
             raise DraftFailure(Defect(ANSWERS, "call_budget", category=FailureCategory.BUDGET))
         response = ask(AnswerReview, {
@@ -284,11 +287,22 @@ def verify_answers(
         for slot, row in verdicts.items():
             cache[fingerprints[slot]] = row.model_dump()
         checkpoint()
-        if invalid:
-            raise DraftFailure(Defect(
-                ANSWERS, "semantic_review_contract", category=FailureCategory.CONTRACT,
-                expected="Return one consistent verdict per requested slot and valid sentence IDs.",
-            ))
+        missing = {slot: row for slot, row in missing.items() if slot not in verdicts}
+        # A reviewer that answers every requested slot settles the batch. Otherwise the
+        # unanswered or unusable slots are asked again, rather than discarding a module
+        # whose other answers were already established.
+        if not invalid:
+            break
+        attempt_log.record(ANSWERS, "semantic-review-retry", data={
+            "attempt": attempt, "unanswered_slots": sorted(missing),
+            "verdicts": sorted(verdicts), "passage_version": index.version,
+        })
+    if missing:
+        raise DraftFailure(Defect(
+            ANSWERS, "semantic_review_contract", category=FailureCategory.CONTRACT,
+            observed={"unanswered_slots": sorted(missing)},
+            expected="Return one consistent verdict per requested slot and valid sentence IDs.",
+        ))
     cases = []
     for slot, item in rows.items():
         verdict = cache[fingerprints[slot]]

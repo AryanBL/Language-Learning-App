@@ -115,6 +115,7 @@ from .allocation import allocation_for, passage_plan, select_opportunities, vali
 GENERATION_OPERATIONS = 5
 DISCOVERY_RESERVE = GENERATION_OPERATIONS - 1
 ALLOCATION_RECOVERY_RESERVE = 3  # Authoring, semantic review, blind solve.
+REFINEMENT_RESERVE = 3  # Refinement, semantic review, blind solve.
 SCHEMA_IDS = dict(
     generate="reading-module-candidate",
     refine="reading-module-candidate",
@@ -1520,6 +1521,7 @@ def _prepare_passage(
         ],
     }
     contract = data["assessment_contract"]
+    planning_available = remaining[preflight.PLANNING]
     suitability_data = {
         **source, "assessment_contract": contract, "_frozen_passages": data["frozen_passages"],
     }
@@ -1682,12 +1684,21 @@ def _prepare_passage(
                 )
             audit("opportunity-revision-requested" if targets else "supplemental-discovery",
                   operation=kind, instructions=data, budget=recovery_budget(downstream + 1))
+
+        def fit_to_limit(response, _):
+            fitted = preflight.verify_discovery(response, index, limit)
+            if fitted is not response:
+                returned = [preflight._raw(row) for row in response.opportunities]
+                kept = [preflight._raw(row) for row in fitted.opportunities]
+                audit("opportunities-trimmed", operation=kind, candidate_limit=limit,
+                      returned=len(returned),
+                      dropped=[row for row in returned if row not in kept])
+            return fitted
+
         try:
             response = request(preflight.FeasibilityResponse, preflight.PLANNING, data,
                                remaining[preflight.PLANNING], downstream + 1,
-                               validate=lambda response, _: preflight.verify_discovery(
-                                   response, index, limit,
-                               ))
+                               validate=fit_to_limit)
             candidates, defects = preflight.qualified_proposals(
                 response, index, spec, limit=limit, retained=keep,
                 existing=tuple(value for key, value in seen.items()
@@ -1868,7 +1879,11 @@ def _prepare_passage(
             return "discovery_attempts_exhausted"
         if not remaining[preflight.REVIEW]:
             return "opportunity_review_attempts_exhausted"
-        if not room(downstream + 2):
+        # The first revision is needed to allocate at all. A later one must leave
+        # enough calls to repair what independent review rejects.
+        rounds = planning_available - remaining[preflight.PLANNING]
+        repair = REFINEMENT_RESERVE if rounds >= 2 else 0
+        if not room(downstream + 2 + repair):
             return "insufficient_requests_after_downstream_reserve"
         return None
 
@@ -2144,14 +2159,11 @@ def _author_module(
                     "invalid_json", "duplicate_json_member", "invalid_control_character",
                 } | reliability.OPERATION_RETRIES
                 schema_failure = code in {
-                    "schema_validation", "passage_version_mismatch", "candidate_limit",
+                    "schema_validation", "passage_version_mismatch",
                 } or (
                     segment == "questions" and exc.defects[0].stage == "draft_schema"
                     and code in {"allocation", "invalid_reference"}
                 )
-                if code == "candidate_limit":
-                    reserve = max(reserve, ALLOCATION_RECOVERY_RESERVE + 1)
-                    data["_http_reserve"] = reserve
                 if (
                     attempt + 1 == attempts or not (transport or response_failure or schema_failure)
                     or transport and transport_retries >= settings.reading_transport_retries

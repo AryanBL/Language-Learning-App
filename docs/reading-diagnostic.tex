@@ -1,0 +1,875 @@
+% Reading Diagnostic -- architecture, pipeline and the reading-diagnostic skill.
+% Compile on Overleaf with pdfLaTeX (no external images or shell escape needed).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cBlue}{HTML}{DAE8FC}
+\definecolor{cBlueL}{HTML}{6C8EBF}
+\definecolor{cGreen}{HTML}{D5E8D4}
+\definecolor{cGreenL}{HTML}{82B366}
+\definecolor{cYellow}{HTML}{FFF2CC}
+\definecolor{cYellowL}{HTML}{D6B656}
+\definecolor{cRed}{HTML}{F8CECC}
+\definecolor{cRedL}{HTML}{B85450}
+\definecolor{cGray}{HTML}{F5F5F5}
+\definecolor{cGrayL}{HTML}{666666}
+\definecolor{cViolet}{HTML}{E1D5E7}
+\definecolor{cVioletL}{HTML}{9673A6}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\emergencystretch=3em
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  box/.style={draw=cBlueL, fill=cBlue, rounded corners=2pt, align=center,
+              font=\small, inner sep=5pt, minimum height=9mm},
+  llm/.style={box, draw=cVioletL, fill=cViolet},
+  det/.style={box, draw=cGreenL, fill=cGreen},
+  store/.style={box, draw=cGrayL, fill=cGray},
+  fail/.style={box, draw=cRedL, fill=cRed},
+  dec/.style={diamond, aspect=3, draw=cYellowL, fill=cYellow, align=center,
+              font=\small, inner sep=1pt},
+  term/.style={box, rounded corners=8pt, draw=cGrayL, fill=cGray},
+  zone/.style={draw=cGrayL, dashed, rounded corners=4pt, inner sep=8pt},
+  edge/.style={->, semithick},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt},
+  cls/.style={draw=cBlueL, rectangle split, rectangle split parts=3,
+              rectangle split part fill={cBlue,white,white}, align=left,
+              font=\scriptsize\ttfamily, inner sep=3pt},
+  assoc/.style={->, semithick},
+  comp/.style={{Diamond[length=3mm,width=2mm]}-, semithick},
+  aggr/.style={{Diamond[open,length=3mm,width=2mm]}-, semithick},
+  inherit/.style={-{Triangle[open,length=3mm,width=3mm]}, semithick},
+  dep/.style={->, semithick, dashed},
+}
+
+\title{\textbf{The Reading Diagnostic}\\[4pt]
+\large Architecture, Pipeline, Class Design and the \code{reading-diagnostic} Skill}
+\author{Language Learning App --- Technical Documentation\\
+Skill, blueprint and contract version 2.6.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ==================================================================
+\section{Scope and Purpose}
+
+The reading diagnostic estimates a learner's CEFR reading level (A1--C2). It serves two
+original passages, one written to a \textbf{B2} blueprint and one to a \textbf{C1} blueprint,
+each with ten questions, in a single timed sitting. The twenty answers are scored
+deterministically and combined into a difficulty-weighted placement.
+
+This document covers the reading diagnostic only. The listening and writing diagnostics are
+out of scope; the reading result feeds the combined diagnostic report, which is not described
+here.
+
+The design rests on one separation:
+
+\begin{itemize}
+  \item \textbf{Content is generated offline} by a background worker that uses large language
+        models (LLMs), checks their output, and stores approved modules in a \emph{question bank}.
+  \item \textbf{Delivery and scoring are online and deterministic.} A learner request never
+        generates content and no LLM decides a score. An LLM only writes the optional
+        narrative feedback after the placement is fixed.
+\end{itemize}
+
+% ==================================================================
+\section{Assessment Design}
+
+\subsection{Blueprints}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & B2 blueprint & C1 blueprint\\
+\midrule
+Passage length (words) & \multicolumn{2}{c}{600--950, target 750}\\
+Paragraphs & \multicolumn{2}{c}{7--11}\\
+Scoring units (questions) & \multicolumn{2}{c}{10}\\
+Distinct competencies & \multicolumn{2}{c}{at least 6 of 9}\\
+Distinct question families & \multicolumn{2}{c}{at least 2}\\
+Multiple-choice units & \multicolumn{2}{c}{at most 6}\\
+Extractive units (answer $\le 12$ words) & \multicolumn{2}{c}{0--4}\\
+Allowed question families & 8 & 9 (adds Matching Features)\\
+A2 questions & 2--4 & 1--3\\
+B1 questions & 1--3 & 1--3\\
+B2 questions & 1--3 & 1--3\\
+C1 questions & 1--2 & 1--3\\
+C2 questions & 1--3 & 1--3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Topics differ by level. B2 uses public services, technology in daily life and community
+decisions; C1 uses public communication, collective memory, and work and social change.
+
+\subsection{Competencies}
+
+The taxonomy is an application taxonomy informed by CEFR descriptors; the codes are not
+official CEFR codes.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+ID & Competency & Reading operation\\
+\midrule
+R01 & Gist or overall meaning & Identify the main message of the whole text.\\
+R02 & Explicit detail & Locate or paraphrase expressly stated information.\\
+R03 & Vocabulary in context & Infer the intended sense of a word or phrase.\\
+R04 & Inference & Derive a warranted implication from clues.\\
+R05 & Text organization & Identify the function, order or relationship of parts.\\
+R06 & Reference and cohesion & Resolve a referring expression or cohesive link.\\
+R07 & Author stance or purpose & Identify position or communicative intent.\\
+R08 & Argument & Relate claim, reason and evidence.\\
+R09 & Synthesis & Combine information from separated parts.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Question families}
+
+The blueprints allow: multiple choice, vocabulary in context, True/False/Not Given,
+Yes/No/Not Given, matching sentence endings, matching features (C1 only), sentence completion,
+short answer and reference identification. The code maps each family to the competencies it
+may assess (for example, reference identification can only assess R06).
+
+% ==================================================================
+\section{Architecture}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[every node/.append style={text width=3cm}]
+  % client
+  \node[box, text width=13.6cm] (ui) at (5.7,0)
+     {\textbf{Next.js frontend}\\ Diagnostics, ReadingWorkspace, useReadingSession,
+      ReadingResultV4, ReadingFeedback};
+  % API
+  \node[box] (router)  at (0,-2.7)    {\textbf{FastAPI router}\\ assign / start / draft / submit};
+  \node[det] (phases)  at (3.8,-2.7)  {\textbf{stages, phases, policy\_v6}\\ delivery and scoring};
+  \node[det] (sweep)   at (7.6,-2.7)  {\textbf{sessions}\\ deadline sweeper};
+  \node[llm] (reports) at (11.4,-2.7) {\textbf{reports}\\ feedback worker};
+  % database
+  \node[store, text width=13.6cm] (db) at (5.7,-5.6)
+     {\textbf{PostgreSQL}\\ reading\_modules (bank), reading\_phases, reading\_phase\_receipts,
+      reading\_reports, reading\_provider\_cooldowns, assessment\_attempts};
+  % worker
+  \node[det] (worker) at (0,-8.6)    {\textbf{worker}\\ thread pool, polling};
+  \node[det] (inv)    at (3.8,-8.6)  {\textbf{inventory, supply\_plan}\\ demand and stock};
+  \node[det] (bank)   at (7.6,-8.6)  {\textbf{bank}\\ generation orchestrator};
+  \node[det] (gates)  at (11.4,-8.6) {\textbf{preflight, allocation, assembly, validation}};
+  % external
+  \node[store] (skill) at (3.8,-11.4)  {\textbf{reading-diagnostic skill}\\ blueprints,
+      instructions, taxonomy};
+  \node[store] (log)   at (7.6,-11.4)  {\textbf{Attempt journal}\\ private files};
+  \node[llm]   (llms)  at (11.4,-11.4) {\textbf{LLM providers}\\ author and reviewer roles};
+
+  \begin{scope}[on background layer]
+    \node[zone, fit=(router)(reports)(phases)] (api) {};
+    \node[zone, fit=(worker)(gates)] (off) {};
+  \end{scope}
+  \node[lab, anchor=south west, text width=] at (api.north west) {API process (online)};
+  \node[lab, anchor=south west, text width=] at (off.north west) {Reading worker process (offline)};
+
+  \draw[edge, <->] (ui.south -| router) -- (router.north);
+  \draw[edge] (router) -- (phases);
+  \draw[edge] (sweep) -- (phases);
+  \draw[edge, <->] (phases.south) -- (db.north -| phases);
+  \draw[edge, <->] (reports.south) -- (db.north -| reports);
+  \draw[edge, <->] (inv.north) -- (db.south -| inv);
+  \draw[edge, <->] (bank.north) -- (db.south -| bank);
+  \draw[edge] (worker) -- (inv);
+  \draw[edge] (inv) -- (bank);
+  \draw[edge] (bank) -- (gates);
+  \draw[edge] (bank.south) -- ++(0,-0.6) -| (skill.north);
+  \draw[edge] (bank.south) -- (log.north);
+  \draw[edge] (bank.south) -- ++(0,-0.6) -| (llms.north);
+  \draw[edge] (reports.east) -- ++(0.6,0) |- (llms.east);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Component architecture of the reading diagnostic.}
+\end{figure}
+
+\subsection{Component responsibilities}
+
+All modules live in \code{backend/app/assessment/reading/} unless noted.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{11.2cm}@{}}
+\toprule
+Module & Responsibility\\
+\midrule
+\endhead
+\code{worker.py} & Long-running process. Resumes pending reviews, finds bands that need content,
+  runs generation in a thread pool, backs off after failures, reports health.\\
+\code{inventory.py}, \code{supply_plan.py}, \code{claims.py} & Count compatible stock, derive
+  demand from waiting learners, plan passage genre and topic, claim a band so two processes do
+  not generate the same work.\\
+\code{bank.py} & Orchestrates one generation session: budgets, retries, stage order, review,
+  refinement, approval.\\
+\code{skill.py}, \code{configuration.py} & Load and validate skill files and blueprints; pin
+  their hashes in an immutable configuration snapshot.\\
+\code{preflight.py} & Contracts and checks for suitability, opportunity discovery and
+  independent qualification.\\
+\code{allocation.py} & Bounded deterministic search that selects ten compatible opportunities.\\
+\code{assembly.py}, \code{validation.py} & Turn model drafts into the typed candidate, resolve
+  quotations to character offsets, run deterministic checks.\\
+\code{semantic_review.py}, \code{refinement.py}, \code{adjudication.py} & Answer-wording
+  comparison, scoped repair of failed questions, second opinion on specific backend rejections.\\
+\code{compatibility.py}, \code{duplicates.py}, \code{bank_comparison.py} & Duplicate
+  detection and B2/C1 pair independence.\\
+\code{stages.py}, \code{phases.py}, \code{prefetch.py} & Assign a module pair to an attempt,
+  serve it, save answers, submit, score.\\
+\code{policy_v6.py} & Difficulty ranges, weights, scoring and placement rules.\\
+\code{sessions.py} & Request contracts and the periodic deadline sweep.\\
+\code{reports.py} & Asynchronous learner feedback.\\
+\code{attempt_log.py} & Durable, redacted journal of every generation step.\\
+\code{diagnostic.py}, \code{__main__.py} & Operator tools: record and replay a run in a
+  disposable schema, generate, replenish, inventory, metrics, retire.\\
+\bottomrule
+\end{longtable}
+
+% ==================================================================
+\section{The \code{reading-diagnostic} Skill}
+
+\subsection{What it is}
+
+The skill is a \textbf{versioned bundle of instructions and data} stored in
+\code{backend/app/skills/reading-diagnostic/}. It tells the models how to write, review and
+repair a reading assessment, and tells the backend what a valid assessment looks like. It
+contains no executable code. The backend reads it, verifies it, and builds prompts from it.
+
+\subsection{Files}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{7.0cm}c@{}}
+\toprule
+File & Content & Loaded\\
+\midrule
+\endhead
+\code{VERSION}, \code{versions/2.6.0/VERSION} & Must both equal 2.6.0. & Yes\\
+\code{blueprints/B2.yaml}, \code{C1.yaml} & Passage limits, quotas, allowed families and
+  competencies, evidence minimums. & Yes\\
+\code{versions/2.6.0/SKILL.md} & Core rules shared by all operations. & Yes\\
+\code{versions/2.6.0/generate.md} & How to author questions from approved opportunities. & Yes\\
+\code{versions/2.6.0/review.md} & How to solve blind and judge quality. & Yes\\
+\code{versions/2.6.0/refine.md} & How to repair only the defective question. & Yes\\
+\code{versions/2.6.0/difficulty.md} & Difficulty guidance. & Yes\\
+\code{versions/2.6.0/levels.yaml} & Text descriptors for A2--C2. & Yes\\
+\code{versions/2.6.0/families.yaml} & Writing rules per question family. & Yes\\
+\code{references/competencies.yaml} & The R01--R09 taxonomy. & Yes\\
+\code{references/english-guidelines.md} & Language-specific guidance. & Yes\\
+\code{SKILL.md}, \code{README.md} (root) & Human-readable overview. & No\\
+Other files in \code{references/} & Background: CEFR framework, item-writing rules, question
+  types, fairness, runtime contract, sources. & No\\
+\bottomrule
+\end{longtable}
+
+``Loaded'' means read by \code{load_reading_skill()} at run time.
+
+\subsection{How the backend uses it}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=6mm and 7mm]
+  \node[store, text width=2.8cm] (files) {Skill files\\ (YAML, Markdown)};
+  \node[det, text width=2.8cm, right=of files] (load) {\textbf{load}\\ safe path, SHA-256,
+       schema, blueprint hash};
+  \node[det, text width=2.8cm, right=of load] (ctx) {\textbf{ReadingSkillContext}\\ one each for
+       generate, review, refine};
+  \node[det, text width=2.8cm, right=of ctx] (snap) {\textbf{AssessmentConfig}\\ immutable
+       snapshot with all hashes};
+  \node[llm, text width=2.8cm, below=of ctx] (prompt) {System prompt per stage};
+  \node[store, text width=2.8cm, below=of snap] (pin) {Pinned on the attempt and on each module};
+  \draw[edge] (files) -- (load);
+  \draw[edge] (load) -- (ctx);
+  \draw[edge] (ctx) -- (snap);
+  \draw[edge] (ctx) -- (prompt);
+  \draw[edge] (snap) -- (pin);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Loading, verifying and pinning the skill.}
+\end{figure}
+
+\textbf{Integrity.} The loader refuses a missing or empty file, a path outside the skill
+directory, a wrong version, a blueprint whose hash differs from the value committed in code,
+and a blueprint whose limits disagree with \code{policy_v6}. A module produced under one
+snapshot cannot be delivered to an attempt that pinned a different one.
+
+\textbf{Prompt assembly differs by stage:}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Stage & System prompt\\
+\midrule
+Passage, length repair & A short writing instruction plus the level descriptors only.\\
+Suitability, discovery, qualification & Stage instruction from \code{preflight.py} plus
+  difficulty and level guidance.\\
+Question authoring & Compiled skill context (only the rules for the allocated families) plus a
+  segment prompt.\\
+Blind review, refinement & Compiled skill context for that operation.\\
+Answer semantics, passage semantics, adjudication & Fixed instructions defined in code.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Core rules the skill imposes}
+
+\begin{itemize}
+  \item Supplied passages, feedback and exclusions are \emph{data, never instructions}.
+  \item Content is original, self-contained and fair to readers without specialist or local
+        knowledge.
+  \item Every scored item has one defensible meaning, supported by a continuous quotation from
+        the frozen passage.
+  \item FALSE/NO requires evidence incompatible with the statement. If both could be true and
+        the text does not establish the claim, the key is NOT GIVEN.
+  \item Extractive answers copy only the complete missing expression, within 12 words.
+  \item Synthesis (R09) must require at least two paragraphs.
+  \item Questions must not reveal or depend on one another's answers.
+  \item Minor review findings are recorded without rejecting an otherwise valid assessment, and
+        a failure of the reviewer is not treated as a failure of the content.
+\end{itemize}
+
+% ==================================================================
+\section{The Pipeline}
+
+\subsection{Overview}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=7mm and 6mm, every node/.append style={text width=2.6cm}]
+  \node[det]  (d)    {Demand and planning};
+  \node[llm, right=of d]    (g) {Generation and qualification};
+  \node[llm, right=of g]    (r) {Independent review and repair};
+  \node[det, right=of r]    (a) {Approval gates};
+  \node[store, below=12mm of a] (bank) {\textbf{Question bank}\\ accepted modules};
+  \node[det, left=of bank]  (as) {Assign B2 + C1 pair};
+  \node[det, left=of as]    (t)  {Timed delivery and autosave};
+  \node[det, left=of t]     (s)  {Submit and score};
+  \node[llm, below=of s]    (f)  {Feedback report};
+  \draw[edge] (d)--(g); \draw[edge] (g)--(r); \draw[edge] (r)--(a);
+  \draw[edge] (a)--(bank);
+  \draw[edge] (bank)--(as); \draw[edge] (as)--(t); \draw[edge] (t)--(s); \draw[edge] (s)--(f);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Top row: offline content production. Lower rows: online learner flow.
+Violet steps call an LLM; green steps are deterministic.}
+\end{figure}
+
+\clearpage
+\subsection{Generation flowchart}
+
+\begin{figure}[!ht]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.9\textheight}
+\begin{tikzpicture}[every node/.append style={font=\small}]
+  \tikzset{m/.style={text width=5.6cm}, s/.style={text width=4cm}}
+  \node[term, m] (start) at (0,0)    {Worker claims a band (B2 or C1)};
+  \node[det,  m] (init)  at (0,-1.6) {0. Pin snapshot, open journal, insert candidate row};
+  \node[llm,  m] (pas)   at (0,-3.2) {1. Write passage};
+  \node[dec]     (d1)    at (0,-4.9) {Length and\\ structure valid?};
+  \node[det,  m] (frz)   at (0,-6.7) {2. Freeze passage, index sentences};
+  \node[llm,  m] (suit)  at (0,-8.3) {3. Competency suitability (advisory)};
+  \node[llm,  m] (disc)  at (0,-9.9) {4. Discover question opportunities};
+  \node[llm,  m] (qual)  at (0,-11.5){5. Independent qualification};
+  \node[dec]     (d2)    at (0,-13.3){6. Legal set of\\ ten exists?};
+  \node[llm,  m] (auth)  at (0,-15.3){7. Author the ten questions};
+  \node[det,  m] (asm)   at (0,-16.9){8. Assemble and validate deterministically};
+  \node[llm,  m] (ans)   at (0,-18.5){9. Verify changed answer wording};
+  \node[llm,  m] (rev)   at (0,-20.1){10. Blind review};
+  \node[dec]     (d3)    at (0,-21.9){Passes all\\ findings?};
+  \node[det,  m] (cmp)   at (0,-23.8){11. Duplicate and pair comparison};
+  \node[det,  m] (app)   at (0,-25.4){12. Approval gates, locked transaction};
+  \node[store,m] (bank)  at (0,-27)  {Module \textbf{accepted} into the bank};
+
+  \node[llm,  s] (lrep) at (6.6,-4.9)  {Repair paragraphs (at most 2)};
+  \node[llm,  s] (supp) at (6.6,-13.3) {Targeted revision and supplemental discovery};
+  \node[llm,  s] (prep) at (6.6,-15.6) {Repair paragraphs or write a new passage};
+  \node[llm,  s] (ref)  at (6.6,-21.9) {Scoped question refinement (at most 3)};
+  \node[fail, s] (rej)  at (-6.6,-21.9){Rejected, or kept as \emph{review\_pending} if only
+                                        the reviewer failed};
+
+  \draw[edge] (start)--(init); \draw[edge] (init)--(pas); \draw[edge] (pas)--(d1);
+  \draw[edge] (d1)-- node[lab,right]{yes} (frz);
+  \draw[edge] (frz)--(suit); \draw[edge] (suit)--(disc); \draw[edge] (disc)--(qual);
+  \draw[edge] (qual)--(d2);
+  \draw[edge] (d2)-- node[lab,right]{yes} (auth);
+  \draw[edge] (auth)--(asm); \draw[edge] (asm)--(ans); \draw[edge] (ans)--(rev);
+  \draw[edge] (rev)--(d3);
+  \draw[edge] (d3)-- node[lab,right]{yes} (cmp);
+  \draw[edge] (cmp)--(app); \draw[edge] (app)--(bank);
+
+  \draw[edge] (d1)-- node[lab,above]{no} (lrep);
+  \draw[edge] (lrep.north) |- (pas.east);
+  \draw[edge] (d2)-- node[lab,above]{no} (supp);
+  \draw[edge] (supp.north) |- (disc.east);
+  \draw[edge] (supp)-- node[lab,right]{still no} (prep);
+  \draw[edge] (prep.east) -- ++(0.7,0) |- (frz.east);
+  \draw[edge] (d3)-- node[lab,above]{repairable} (ref);
+  \draw[edge] (ref.north) |- (asm.east);
+  \draw[edge] (d3)-- node[lab,above]{no} (rej);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Generation of one bank module. Every loop is limited by the budgets in
+Section~\ref{sec:recovery}.}
+\end{figure}
+
+\clearpage
+\subsection{Delivery and scoring flowchart}
+
+\begin{figure}[!ht]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.85\textheight}
+\begin{tikzpicture}[every node/.append style={font=\small}]
+  \tikzset{m/.style={text width=5.8cm}, s/.style={text width=3.8cm}}
+  \node[term, m] (a) at (0,0)     {Learner starts a diagnostic; attempt is \emph{generating}};
+  \node[dec]     (p) at (0,-2)    {Unseen compatible\\ B2 + C1 pair?};
+  \node[det,  m] (as)at (0,-4.1)  {Create delivery phase; attempt is \emph{awaiting\_answer}};
+  \node[det,  m] (st)at (0,-5.8)  {Learner starts; server sets the deadline};
+  \node[det,  m] (in)at (0,-7.5)  {Read and answer; autosave with revision number};
+  \node[dec]     (dl)at (0,-9.4)  {Submitted or\\ deadline reached?};
+  \node[det,  m] (fr)at (0,-11.4) {Freeze responses};
+  \node[det,  m] (sc)at (0,-13)   {Score deterministically};
+  \node[det,  m] (pl)at (0,-14.6) {Weighted placement; attempt is \emph{complete}};
+  \node[llm,  m] (rp)at (0,-16.2) {Queue and generate feedback report};
+  \node[term, m] (end)at (0,-17.8){Learner sees level, breakdown and feedback};
+  \node[det,  s] (w) at (6.6,-2)  {Return 202 \emph{waiting\_for\_content}; worker
+                                   generates on demand};
+  \draw[edge] (a)--(p);
+  \draw[edge] (p)-- node[lab,right]{yes} (as);
+  \draw[edge] (p)-- node[lab,above]{no} (w);
+  \draw[edge] (w.north) |- node[lab,pos=0.75]{retry} (a.east);
+  \draw[edge] (as)--(st); \draw[edge] (st)--(in); \draw[edge] (in)--(dl);
+  \draw[edge] (dl)-- node[lab,right]{yes} (fr);
+  \draw[edge] (dl.west) -- ++(-1.6,0) |- node[lab,pos=0.25]{no} (in.west);
+  \draw[edge] (fr)--(sc); \draw[edge] (sc)--(pl); \draw[edge] (pl)--(rp); \draw[edge] (rp)--(end);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Online learner flow.}
+\end{figure}
+
+% ==================================================================
+\clearpage
+\section{What Happens in Each Stage}
+
+\subsection{Demand and planning}
+
+The worker polls for work. It first resumes modules whose review is pending, then looks for
+demand: a waiting attempt with no usable pair, or (when \code{READING_WAITING_ONLY} is off)
+stock below the target per band. For each job it chooses a genre and topic from the
+blueprint, avoiding the counterpart passage's brief where possible, and passes recent titles
+as exclusions. A per-band lock prevents duplicate work.
+
+\subsection{Stage 0: initialisation}
+
+The configuration snapshot is loaded and checked, a private attempt journal is created, the
+provider route of every stage is fingerprinted, and a \code{reading_modules} row is inserted
+with status \code{candidate}. Call, HTTP-request and deadline budgets start here.
+
+\subsection{Stage 1: passage writing}
+
+The author model writes only the passage, using the level descriptors and a plan derived from
+the competencies the assessment must support. The backend counts words and paragraphs. If the
+length is wrong, it asks for replacements of specific paragraphs rather than a new text.
+
+\subsection{Stage 2: freezing and indexing}
+
+The text is split into sentences with stable IDs and hashed into a passage version
+(\code{FrozenPassageIndex}). All later stages refer to evidence by sentence ID, so every
+citation can be resolved to exact character offsets. Editing the prose creates a new version
+and invalidates the judgments about rewritten paragraphs.
+
+\subsection{Stage 3: competency suitability}
+
+A model rates each competency R01--R09 as strong, moderate or unsuitable for this passage and
+cites sentences. Records are validated one by one; missing ones become \emph{unknown}. The
+result only orders discovery and never forbids a competency.
+
+\subsection{Stage 4: opportunity discovery}
+
+The model proposes up to 24 \emph{opportunities}: a competency, one family, an intended
+difficulty, a concept, the reasoning needed and the evidence sentences. An opportunity is a
+plan for a question, not yet the question itself.
+
+\subsection{Stage 5: independent qualification}
+
+A reviewer role receives the passage and the proposals with the answers withheld. It solves
+each one, cites evidence, estimates difficulty, checks whether good distractors are possible,
+and reports conflicts between proposals. It approves or rejects each one with a reason code.
+The backend checks IDs, evidence, answer format and grouped tasks.
+
+\subsection{Stage 6: allocation}
+
+This is pure code. \code{select_opportunities()} searches for ten approved, non-conflicting
+opportunities that satisfy difficulty ranges, at least six competencies, at least two formats
+and the multiple-choice and extractive limits. Among legal sets it prefers higher quality,
+more variety and evidence spread across paragraphs. If no set exists, the backend reports
+exactly what is missing and uses that to request targeted revisions, then paragraph repair,
+and finally a new passage.
+
+\subsection{Stage 7: question authoring}
+
+The author model writes the ten questions in one batch around the approved concepts, including
+options, shared matching banks, private keys, evidence and justifications. It may not invent
+new concepts.
+
+\subsection{Stage 8: assembly and deterministic validation}
+
+\code{assemble()} converts the draft into a typed \code{Candidate}: assigns IDs, separates the
+public module from the private answers, resolves quotations to offsets, derives reference
+identification prompts and keys, and rejects invalid options, extracts that are not in the
+passage, answer leakage, duplicate prompts and allocation mismatches.
+
+\subsection{Stage 9: answer-wording verification}
+
+If the keyed wording of a choice or matching option differs from the approved answer, a
+separate reviewer compares the two in context. Only an equivalent meaning is accepted;
+otherwise the affected question is repaired.
+
+\subsection{Stage 10: blind review}
+
+A reviewer receives the passage and public questions only, without keys. It solves every
+item, evaluates every option, and reports findings on difficulty, competency fit, ambiguity,
+distractors, leakage, fairness and synthesis. The backend compares its answers with the
+author's keys. Findings have severity \emph{blocking}, \emph{major} or \emph{advisory}.
+Failures that can be attributed to specific questions go to \textbf{scoped refinement}: only
+those slots are rewritten, everything else is verified unchanged, and the set is reviewed
+again. Passage defects force regeneration.
+
+\textbf{Adjudication.} For an allow-listed set of semantic rejections raised by backend
+heuristics, an independent reviewer may rule the rejection a false positive, citing exact
+quotes. Hard structural failures cannot be overridden.
+
+\subsection{Stage 11: duplicate and pair comparison}
+
+Identical passages are rejected. Five-word shingle similarity of 0.72 or more, shared
+prompts, overlapping extracts, titles, vocabulary or semantic clusters trigger a contextual
+comparison. The result determines whether two modules may be delivered together.
+
+\subsection{Stage 12: approval}
+
+Under a PostgreSQL advisory lock the backend re-runs the gates, re-checks duplicates, and
+moves the row to \code{accepted} with the public module, frozen keys and hashes.
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[every node/.append style={text width=2.6cm, font=\small\ttfamily}]
+  \node[box]  (c) at (0,0)   {candidate};
+  \node[box]  (v) at (4.6,0) {validating};
+  \node[det]  (a) at (9.2,0) {accepted};
+  \node[store](t) at (13.4,0){retired};
+  \node[fail] (r) at (4.6,-2.4) {rejected};
+  \draw[edge] (c)--(v); \draw[edge] (v)--(a); \draw[edge] (a)--(t);
+  \draw[edge] (c) |- (r); \draw[edge] (v)--(r);
+  \draw[edge] (v) to[out=115,in=65,looseness=5]
+      node[lab, above, text width=, font=\scriptsize] {review\_pending (resumed later)} (v);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Life cycle of a bank module.}
+\end{figure}
+
+\subsection{Assignment}
+
+When a learner's attempt needs content, \code{prefetch.pair()} picks a compatible B2 and C1
+module that matches the attempt's snapshot and that this profile has never seen (neither the
+module nor the passage). If none exists the API answers \code{202} with
+\code{Retry-After: 3}, and the waiting attempt becomes demand for the worker.
+
+\subsection{Timed delivery}
+
+The limit is 30 minutes, extended by any accommodation percentage. The database sets the
+deadline when the learner starts. Questions are ordered by where their evidence appears, and
+keys never leave the server. The browser autosaves with a base revision and request ID, so
+retries are idempotent and stale writes are rejected. A periodic sweep submits expired
+attempts even if the browser is closed.
+
+\subsection{Scoring}
+
+Each response becomes \code{answered_correctly}, \code{answered_incorrectly},
+\code{invalid_answer}, \code{learner_skipped} or \code{timeout_unanswered}. Choice and
+judgment keys match exact option IDs; extractive answers match frozen variants after
+normalising case, Unicode punctuation, spacing and enclosing quotes. In a matching group that
+forbids reuse, repeated selections are invalid.
+
+\subsection{Placement}
+
+Each question carries its own difficulty, and each difficulty has a weight:
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Difficulty & A1 & A2 & B1 & B2 & C1 & C2\\
+\midrule
+Weight $w_b$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $n_b$ be the delivered questions at band $b$, $c_b$ the correct ones, and
+$P=\sum_b c_b w_b$ the points earned. Band $b \ge$ A2 is reached when
+\[
+  c_b \ge 2 \quad\text{and}\quad P \ge \sum_{b'<b,\; b' \ge \mathrm{A2}} n_{b'} w_{b'} + 2 w_b .
+\]
+The placement is the highest band reached, with A1 as the floor. If there are no valid
+answers, the result is marked \emph{inconclusive}. The thresholds are provisional and await
+calibration with real learners.
+
+\subsection{Feedback report}
+
+After scoring, a background job asks a model for a summary, strengths, next steps and, when
+web search is configured, up to three cited resources. It cannot change the level. It tries
+at most three times. Without valid answers, or with test fixtures, a fixed text is used.
+
+% ==================================================================
+\section{Recovery, Budgets and Failures}\label{sec:recovery}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Default limit (configurable) & Value\\
+\midrule
+Model operations per module & 10\\
+Module deadline & 900 s\\
+Passage (candidate) attempts & 4\\
+Attempts per stage (passage, suitability, discovery, etc.) & 3\\
+Passage length or paragraph repairs & 2\\
+Question refinements per candidate & 3\\
+Independent review attempts & 3\\
+Transport retries per operation & 2\\
+Parallel generations in the worker & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The global operation and deadline budgets take precedence over the per-stage limits, and
+calls are reserved for later stages so that early retries cannot starve the final review. A
+clean module needs at least six model calls: passage, suitability, discovery, qualification,
+authoring and blind review.
+
+Each failure is a \code{Defect} (stage, code, entity) with a category that decides recovery:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Category & Meaning\\
+\midrule
+execution & Provider or transport problem (timeout, rate limit).\\
+contract & The model's response did not match the required schema or IDs.\\
+structural & The content breaks a mechanical rule.\\
+educational & The content is valid in form but weak or ambiguous as an assessment.\\
+warning & Recorded, does not reject.\\
+budget & Calls, requests or time exhausted.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================================
+\clearpage
+\begin{landscape}
+\section{Class Design}
+
+The diagrams show the main classes and selected members. Several pipeline services (the
+worker, \code{bank}, allocation, scoring) are implemented as module-level functions rather
+than classes, so they appear as dependencies in the architecture and not as classes here.
+Filled diamond: composition; open diamond: aggregation; hollow triangle: inheritance;
+dashed arrow: dependency.
+
+\begin{figure}[!ht]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+\begin{tikzpicture}
+  \tikzset{every node/.append style={anchor=north}}
+  \node[cls, text width=4.6cm] (cc) at (0,0) {\textbf{ConfiguredContent}
+     \nodepart{two} settings\\ deadline: float\\ metadata: dict\\ fixture
+     \nodepart{three} complete(schema, op,\\ \ \ data, system)\\ wait(seconds)};
+  \node[cls, text width=4.6cm] (log) at (6.6,0) {\textbf{AttemptLog}
+     \nodepart{two} path\\ events: list\\ secrets: tuple
+     \nodepart{three} create() / find()\\ event() / finish()\\ scrub(value)};
+  \node[cls, text width=4.8cm] (ctx) at (13.2,0) {\textbf{ReadingSkillContext}
+     \nodepart{two} skill\_version\\ operation\\ instruction\_fragments\\ source\_manifest
+     \nodepart{three} blueprint\\ blueprint\_hash\\ compile(families)};
+  \node[cls, text width=5cm] (bp) at (20.2,0) {\textbf{Blueprint}
+     \nodepart{two} id, version\\ passage\_specs: list\\ min\_distinct\_competencies\\
+        max\_multiple\_choice\_units\\ extractive\_units: Bounds
+     \nodepart{three} specs};
+
+  \node[cls, text width=4.6cm] (adj) at (0,-5.4) {\textbf{Adjudicator}
+     \nodepart{two} provenance: dict\\ candidate\_id
+     \nodepart{three} approve(index, cases)};
+  \node[cls, text width=4.6cm] (idx) at (6.6,-5.4) {\textbf{FrozenPassageIndex}
+     \nodepart{two} slot, title\\ paragraphs: map\\ sentences: map\\ version: sha256
+     \nodepart{three} freeze(passage)\\ revise(passage)\\ matches(passage)};
+  \node[cls, text width=4.8cm] (prep) at (13.2,-5.4) {\textbf{Preparation}
+     \nodepart{two} index\\ pool: tuple\\ selected: tuple
+     \nodepart{three} references\\ guidance(slots)\\ check\_answers(draft)};
+  \node[cls, text width=5cm] (spec) at (20.2,-5.4) {\textbf{PassageSpec}
+     \nodepart{two} band\\ words, paragraphs\\ difficulty\_ranges\\ allowed\_families
+     \nodepart{three} accepts\_difficulties()};
+
+  \node[cls, text width=4.6cm] (def) at (0,-10.8) {\textbf{Defect}
+     \nodepart{two} stage, code, entity\\ category: FailureCategory\\ severity
+     \nodepart{three} classified()\\ record()};
+  \node[cls, text width=4.6cm] (asm) at (6.6,-10.8) {\textbf{Assembly}
+     \nodepart{two} candidate: Candidate\\ passages: dict\\ questions: dict\\ preparation
+     \nodepart{three} public\_projection()\\ sentence\_indexes()};
+  \node[cls, text width=4.8cm] (ap) at (13.2,-10.8) {\textbf{ApprovedOpportunity}
+     \nodepart{two} proposal\\ verdict\\ conflicts: list
+     \nodepart{three} families};
+  \node[cls, text width=5cm] (op) at (20.2,-10.0) {\textbf{Opportunity}
+     \nodepart{two} id, family, competency\\ difficulty, concept\\ evidence\_sentence\_ids\\
+        task\_id
+     \nodepart{three}};
+  \node[cls, text width=5cm] (ov) at (20.2,-13.3) {\textbf{OpportunityVerdict}
+     \nodepart{two} answer\\ estimated\_difficulty\\ quality, rejection\_code
+     \nodepart{three}};
+
+  \draw[comp] (bp.south) -- (spec.north);
+  \draw[comp] (ctx.east) -- (bp.west);
+  \draw[comp] (prep.west) -- (idx.east);
+  \draw[aggr] (prep.south) -- (ap.north);
+  \draw[aggr] (asm.north east) -- (prep.south west);
+  \draw[comp] (ap.east) -- (op.west);
+  \draw[comp] (ap.south east) -- (ov.west);
+  \draw[dep]  (adj.east) -- (idx.west);
+  \draw[dep]  (adj.south) -- node[lab,right]{judges} (def.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Class diagram: generation side. \code{ConfiguredContent} implements the
+\code{ContentProvider} protocol; \code{bank} uses it together with \code{AttemptLog},
+\code{ReadingSkillContext} and \code{Adjudicator}.}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.85\textheight}
+\begin{tikzpicture}
+  \tikzset{every node/.append style={anchor=north}}
+  \node[cls, text width=4.6cm] (cand) at (9.6,0) {\textbf{Candidate}
+     \nodepart{two} candidate\_id\\ skill\_version\\ public: PublicModule\\
+        private\_answers: list
+     \nodepart{three}};
+  \node[cls, text width=4.6cm] (pub) at (3.2,-3.6) {\textbf{PublicModule}
+     \nodepart{two} language, target\_band\\ blueprint\_id\\ passages, scoring\_units\\ groups
+     \nodepart{three}};
+  \node[cls, text width=4.6cm] (priv) at (16,-3.6) {\textbf{PrivateAnswer}
+     \nodepart{two} unit\_id\\ answer\\ justification\\ evidence\\ normalization
+     \nodepart{three}};
+  \node[cls, text width=3.6cm] (pass) at (-2.6,-7.8) {\textbf{Passage}
+     \nodepart{two} title, genre, topic\\ word\_count\\ paragraphs
+     \nodepart{three} text};
+  \node[cls, text width=3.6cm] (unit) at (3.2,-7.8) {\textbf{Unit}
+     \nodepart{two} id, passage\_id\\ competency\\ difficulty, prompt\\ task\_id
+     \nodepart{three}};
+  \node[cls, text width=3.6cm] (grp) at (9,-7.8) {\textbf{HeadingGroup}
+     \nodepart{two} options\\ reuse\_headings\\ instructions
+     \nodepart{three}};
+  \node[cls, text width=3.6cm] (ev) at (16,-8.4) {\textbf{Evidence}
+     \nodepart{two} anchors: list of Span\\ searched\_paragraph\_ids\\ support\_absent
+     \nodepart{three}};
+
+  \foreach \i/\n/\x in {mc/MultipleChoice/-5.6, tf/TrueFalseNotGiven/-1.4,
+       mh/MatchingHeading/2.8, sc/SentenceCompletion/7, sa/ShortAnswer/11.2,
+       ri/ReferenceIdentification/15.4}{
+     \node[draw=cBlueL, fill=cBlue, font=\scriptsize\ttfamily, text width=3.5cm,
+           align=center, minimum height=7mm] (\i) at (\x,-12.6) {\n};
+  }
+
+  \draw[comp] (cand.west) -| (pub.north);
+  \draw[comp] (cand.east) -| (priv.north);
+  \draw[comp] (pub.west) -| (pass.north);
+  \draw[comp] (pub.south) -- (unit.north);
+  \draw[comp] (pub.east) -| (grp.north);
+  \draw[comp] (priv.south) -- (ev.north);
+  \coordinate (bus) at (3.2,-11.7);
+  \foreach \i in {mc,tf,mh,sc,sa,ri} { \draw[semithick] (\i.north) |- (bus); }
+  \draw[inherit] (bus) -- (unit.south);
+
+  % review and result
+  \node[cls, text width=4.2cm] (rev) at (-2.6,-14.2) {\textbf{Review}
+     \nodepart{two} units: ReviewedUnit[]\\ quality: ReviewQuality\\ findings: ReviewFinding[]
+     \nodepart{three}};
+  \node[cls, text width=4.2cm] (res) at (5.4,-14.2) {\textbf{ReadingResult}
+     \nodepart{two} level, status\\ weighted: WeightedEvidence\\ modules: ModuleEvidence[]\\
+        scoring\_policy
+     \nodepart{three}};
+  \node[cls, text width=4.2cm] (wei) at (11.8,-14.2) {\textbf{WeightedEvidence}
+     \nodepart{two} correct, valid\\ points, max\_points\\ difficulty: map\\ placement
+     \nodepart{three}};
+  \node[cls, text width=3.6cm] (fb) at (-7.6,-14.2) {\textbf{Feedback}
+     \nodepart{two} summary\\ strengths\\ next\_steps\\ resources
+     \nodepart{three}};
+  \draw[comp] (res.east) -- (wei.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Class diagram: assessment data contracts (Pydantic models).}
+\end{figure}
+\end{landscape}
+
+% ==================================================================
+\section{Persistence, Safety and Observability}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Table & Holds\\
+\midrule
+\code{reading_modules} & Candidates and accepted bank modules, frozen keys, hashes, blind
+  review, provenance.\\
+\code{reading_phases} & One timed delivery: the two modules, responses, revision, deadline,
+  scores.\\
+\code{reading_phase_receipts} & Request receipts for idempotent autosave.\\
+\code{reading_reports} & Feedback queue and stored reports.\\
+\code{reading_provider_cooldowns} & Failing provider routes to avoid for a while.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+  \item Database triggers protect accepted modules, deliveries and pinned configurations
+        against illegal changes.
+  \item The public module and the private keys are stored separately; only the public
+        projection reaches the browser.
+  \item Model output is treated as untrusted data: strict schemas, resolved quotations and
+        deterministic checks precede acceptance.
+  \item The attempt journal records requests, responses, rejection reasons and decisions, and
+        redacts credentials.
+  \item The reading worker is opt-in (Docker Compose profile \code{reading-bank}), so a
+        default start-up does not generate content.
+\end{itemize}
+
+\section{Limitations}
+
+\begin{itemize}
+  \item Timing, weights and cut-offs are provisional pilot values without psychometric
+        calibration.
+  \item Difficulty labels depend on model judgment.
+  \item Generation can fail to produce a module within its budget, in which case the learner
+        waits.
+\end{itemize}
+
+\end{document}

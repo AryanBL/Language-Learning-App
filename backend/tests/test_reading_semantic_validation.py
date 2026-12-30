@@ -200,12 +200,91 @@ def test_changed_shared_option_and_choice_retry_only_unresolved_answer():
             "explanation": "Both wordings express the same change to the returns schedule.",
         } for row in sent[-1]]})
 
-    with pytest.raises(DraftFailure, match="semantic_review_contract"):
-        semantic_review.verify_answers(assembly, ask, cache)
-    assert len(cache) == 1
     semantic_review.verify_answers(assembly, ask, cache)
+    assert len(cache) == 2
     assert [[row["slot"] for row in packet] for packet in sent] == [["q-1", "q-2"], ["q-2"]]
     assert sent[1][0]["group_context"]["instructions"] == group["instructions"]
+
+
+def test_answer_review_asks_again_only_for_the_dropped_slots():
+    index = FrozenPassageIndex.freeze({
+        "slot": "p-a", "title": "Library schedule",
+        "paragraphs": [{"ref": "a", "text": "Volunteers processed returns late on Monday."}],
+    })
+    questions = {
+        slot: SimpleNamespace(
+            public={"id": f"unit-{slot}", "prompt": "What happened?", "response": {}},
+            passage=SimpleNamespace(paragraphs={}),
+        ) for slot in ("q-1", "q-2")
+    }
+    assembly = SimpleNamespace(
+        questions=questions,
+        preparation=SimpleNamespace(
+            index=index,
+            pool=[
+                SimpleNamespace(
+                    proposal=_proposal(f"o-{n}"),
+                    verdict=SimpleNamespace(answer="processed returns late",
+                                           evidence_sentence_ids=["a1"]),
+                ) for n in (1, 2)
+            ],
+            selected=[("q-1", "o-1", "SHORT_ANSWER"), ("q-2", "o-2", "SHORT_ANSWER")],
+        ),
+        candidate=SimpleNamespace(private_answers=[
+            _key("unit-q-1", "processed returns late"),
+            _key("unit-q-2", "processed returns late"),
+        ]),
+    )
+    sent = []
+
+    def ask(schema, data):
+        sent.append([row["slot"] for row in data["comparisons"]])
+        asked = sent[-1]
+        return schema.model_validate({"verdicts": [{
+            "slot": slot, "verdict": "equivalent", "grounded": True,
+            "question_compatible": True, "unique": True, "problem_field": None,
+            "evidence_sentence_ids": ["a1"],
+            "explanation": "The extract repeats the change to the returns schedule.",
+        } for slot in asked if len(sent) > 1 or slot == "q-1"]})
+
+    cache = {}
+    semantic_review.verify_answers(assembly, ask, cache)
+    assert sent == [["q-1", "q-2"], ["q-2"]]
+    assert len(cache) == 2
+
+
+def test_answer_review_fails_after_the_retry_is_exhausted():
+    index = FrozenPassageIndex.freeze({
+        "slot": "p-a", "title": "Library schedule",
+        "paragraphs": [{"ref": "a", "text": "Volunteers processed returns late on Monday."}],
+    })
+    assembly = SimpleNamespace(
+        questions={"q-1": SimpleNamespace(
+            public={"id": "unit-1", "prompt": "What happened?", "response": {}},
+            passage=SimpleNamespace(paragraphs={}),
+        )},
+        preparation=SimpleNamespace(
+            index=index,
+            pool=[SimpleNamespace(
+                proposal=_proposal("o-1"),
+                verdict=SimpleNamespace(answer="processed returns late",
+                                       evidence_sentence_ids=["a1"]),
+            )],
+            selected=[("q-1", "o-1", "SHORT_ANSWER")],
+        ),
+        candidate=SimpleNamespace(private_answers=[
+            _key("unit-1", "processed returns late"),
+        ]),
+    )
+    calls = []
+
+    def ask(schema, _):
+        calls.append(1)
+        return schema.model_construct(verdicts=[])
+
+    with pytest.raises(DraftFailure, match="semantic_review_contract"):
+        semantic_review.verify_answers(assembly, ask, {})
+    assert len(calls) == semantic_review.ANSWER_REVIEW_ATTEMPTS
 
 
 def test_choice_wording_preserves_case_that_can_change_meaning():

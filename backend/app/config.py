@@ -241,7 +241,7 @@ class Settings(BaseSettings):
     )
 
     reading_call_timeout_seconds: Seconds = 30
-    reading_max_calls_per_module: int = Field(default=10, ge=2, le=16)
+    reading_max_calls_per_module: int = Field(default=12, ge=2, le=16)
     reading_max_http_attempts: int | None = Field(default=None, ge=2, le=24)
     reading_attempt_log_directory: str = "artifacts/reading-attempts"
     reading_provider_failure_threshold: int = Field(default=2, ge=1, le=10)

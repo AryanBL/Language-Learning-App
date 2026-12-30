@@ -47,14 +47,36 @@ def qualification(campaign):
     return candidates, response, pool, rejected | discarded
 
 
-def test_recorded_overflow_is_retried_as_a_batch(campaign):
+def test_recorded_overflow_is_trimmed_to_the_limit(campaign):
     data, index, blueprint = campaign
-    with pytest.raises(DraftFailure, match="candidate_limit") as failure:
-        proposals(index, blueprint, data["discovery"]["opportunities"])
-    defect, = failure.value.defects
-    assert defect.path == ("opportunities",)
-    assert defect.actual_count == 25 and defect.expected_count == 24
-    assert defect.observed == {"candidate_limit": 24, "returned": 25}
+    candidates, rejected = proposals(index, blueprint, data["discovery"]["opportunities"])
+    assert len(candidates) + len(rejected) == preflight.INITIAL_OPPORTUNITIES
+    assert "candidate_limit" not in {defects[0].code for defects in rejected.values()}
+
+
+def test_trimming_keeps_the_only_easy_band_and_whole_tasks():
+    path = Path(__file__).parent / "fixtures" / "reading_gapgpt_c1_235715_overflow.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    index = FrozenPassageIndex.freeze(data["passage"])
+    rows = data["discovery"]["opportunities"]
+    assert len(rows) == 30
+    response = preflight.PartialResponse(index.version, opportunities=tuple(rows))
+
+    kept = preflight.verify_discovery(response, index, 24).opportunities
+
+    assert len(kept) <= 24
+    assert {row["id"] for row in rows if row["difficulty"] == "A2"} <= {row["id"] for row in kept}
+    for task in {row["task_id"] for row in kept if row["task_id"]}:
+        members = [row for row in rows if row["task_id"] == task]
+        assert all(row in kept for row in members)
+
+    tight = preflight.verify_discovery(response, index, 5).opportunities
+    assert {row["difficulty"] for row in tight} == {row["difficulty"] for row in rows}
+
+
+def test_reviewer_writes_its_reason_before_the_key():
+    fields = list(preflight.OpportunityVerdict.model_fields)
+    assert fields.index("reason") < fields.index("answer") < fields.index("reference")
 
 
 def test_recorded_outcomes_separate_reviewer_omissions_from_compatibility(campaign):

@@ -1,0 +1,505 @@
+{
+ "passage": {
+  "slot": "passage-a",
+  "title": "The Looms That Learned Our Names",
+  "paragraphs": [
+   {
+    "ref": "a",
+    "text": "When the old textile mill on the river closed, it did not simply stop; it changed its promises. For generations my neighbours had traded their mornings for wages and their bodies for the rhythms of machinery. The work was hard, and the pay was modest, but it was dependable, and dependability, in a town like ours, felt almost like dignity."
+   },
+   {
+    "ref": "b",
+    "text": "The mill had once been the source of everything: the school on the hill, the football pitch behind the pub, the savings that let a family take a week by the sea. Nobody in the town would have described this arrangement as fair. Yet people trusted it because it repeated itself, year after year, without explanation, like a tide that never quite forgot the shore."
+   },
+   {
+    "ref": "c",
+    "text": "Then the automation arrived, not as a sudden storm but as a quiet substitution. The machines did not replace the workers all at once; they replaced them one task at a time, until the tasks that remained were the ones machines could not yet do. A woman who had once operated a spinning frame found herself inspecting yarn, then supervising other inspectors, then recording the results of inspections in a database she did not own."
+   },
+   {
+    "ref": "d",
+    "text": "I want to be precise, because the story is often told too neatly. The new software did not eliminate her work; it redistributed it. What it removed was the sequence she had learned to expect: the same colleagues each shift, the same sounds, the slow accumulation of skills that made her valuable to the people around her. In their place it offered flexibility, a word she has come to distrust."
+   },
+   {
+    "ref": "e",
+    "text": "Some of my neighbours disagree with her. They argue that the change brought new kinds of opportunity, and they are not wrong. A young man who might once have carried bales now manages inventory data and earns more than his father did. He tells me the old mill was romanticised by people who never had to lift anything. He thinks the town should stop grieving and start retraining."
+   },
+   {
+    "ref": "f",
+    "text": "His argument has a real strength, and it would be dishonest to ignore it. Retraining programmes in the town have indeed produced certificates, diplomas, evening classes with motivational tutors. But certificates are not the same as security, and the transition is uneven: those who learn fastest move away, and those who cannot leave are left with qualifications that the local economy struggles to absorb. The town is not divided between the able and the unable so much as stretched along a slope of readiness."
+   },
+   {
+    "ref": "g",
+    "text": "The mill owners themselves have largely vanished from the argument. Their machines still hum in warehouses a hundred miles away, and their profits, reinvested or moved offshore, no longer circulate through our schools and pubs. The people who profit most from automation rarely encounter the people it displaces, and this separation is not accidental; it is the distance that efficiency purchases. We are told we live in a knowledge economy, but knowledge, too, has owners."
+   },
+   {
+    "ref": "h",
+    "text": "What the old mill gave, and what the new arrangement withholds, is not merely money. It gave a shared calendar: the same holidays, the same gossip, the same sound of the whistle that pulled a whole town into a single rhythm. Work, at its best, is a public thing; it teaches us how to depend on strangers and how to be depended on. When work becomes a private transaction, that curriculum disappears, and no certificate replaces it."
+   },
+   {
+    "ref": "i",
+    "text": "I do not want to claim that the past was better, or that machines are enemies. The past was not better; it was merely more legible, easier to narrate and easier to trust. My neighbours are arguing about jobs, but they are also arguing about whether a community can be held together by anything other than wages. The honest answer is that we do not know, and the difficulty of answering is itself the most important fact about the change we are living through."
+   }
+  ]
+ },
+ "discovery": {
+  "passage_version": "b1b63f5de895ecff82ac858aa6f395b304e603dc4e126927db0398ed4965d1f5",
+  "opportunities": [
+   {
+    "id": "mcq-main",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R01",
+    "difficulty": "C1",
+    "concept": "Writer's central message about what the mill closure and automation really cost the town",
+    "reasoning": "i3 explicitly states the debate is about whether a community can be held together by anything other than wages, and i4 calls the unresolved difficulty 'the most important fact'. h3-h4 develop work as a public thing whose social curriculum cannot be replaced. i1-i2 disclaim nostalgia. Together these support a main-message option about lost social contract rather than lost jobs alone, while distractors can cite the romanticised-past or simple-economic-gain readings.",
+    "evidence_sentence_ids": [
+     "i1",
+     "i2",
+     "i3",
+     "i4",
+     "h3",
+     "h4"
+    ],
+    "explanation": "The writer's main point is that the change matters less as a loss of jobs than as the loss of a shared, legible social contract, and the text treats this unresolved question as its most important fact.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mcq-r09-trust",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R09",
+    "difficulty": "C2",
+    "concept": "Interpretation integrating what workers traded in (paragraph a) with the value repetition produced (b3) and its dissolution (d3)",
+    "reasoning": "Requires joining a2-a3 (mornings and bodies traded for wages, dependability as dignity) with b3 (trust earned through repetition) and d3 (removal of the expected sequence and accumulated skills). No single paragraph states that dependability itself was the asset automation dissolved; the interpretation must be assembled. Distractors can offer single-paragraph readings.",
+    "evidence_sentence_ids": [
+     "a2",
+     "a3",
+     "b3",
+     "d3"
+    ],
+    "explanation": "The passage supports the interpretation that the mill's real product was a dependable, repeated rhythm that created trust and dignity, and that automation dissolved precisely that asset rather than only the wages.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mcq-r09-cohesion",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R09",
+    "difficulty": "C2",
+    "concept": "Integrating b1 and h1-h2 into the claim that the mill's chief legacy was a shared social calendar, not only income",
+    "reasoning": "b1 lists the school, football pitch and seaside savings; h1-h2 state the mill gave a shared calendar of holidays, gossip and a whistle pulling the town into one rhythm. The two paragraphs are separated and neither alone supports the interpretation that social synchronisation, not wages alone, was the mill's deepest function. d3's lost sequence complements this.",
+    "evidence_sentence_ids": [
+     "b1",
+     "h1",
+     "h2",
+     "d3"
+    ],
+    "explanation": "The interpretation combines the mill's role in funding communal amenities with the claim that it provided a shared calendar and single rhythm, showing that its deepest legacy was social synchronisation rather than income alone.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mcq-claim-evidence",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R08",
+    "difficulty": "B2",
+    "concept": "Which evidence supports the concession that automation brought real opportunity while limiting that claim",
+    "reasoning": "f1 concedes the opposing argument's strength; f2 gives the supporting evidence of certificates and classes; f3 rebuts with 'certificates are not the same as security' and uneven transition. e3 supplies a concrete example of gain. The relationship between concession, support and rebuttal is explicitly marked and grounds a claim-evidence question.",
+    "evidence_sentence_ids": [
+     "f1",
+     "f2",
+     "f3",
+     "e3"
+    ],
+    "explanation": "The writer concedes that retraining produced real certifications and that at least one worker gained, but limits the concession by arguing certificates do not equal security and the transition is uneven.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mcq-function-d",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R05",
+    "difficulty": "B2",
+    "concept": "Function of paragraph d within the argument's development",
+    "reasoning": "d1 announces the narrator's intent to be precise because 'the story is often told too neatly'; d2-d3 correct the simple elimination claim by saying work was redistributed and what was lost was the expected sequence; d4 pivots to 'flexibility' as dubious compensation. Paragraph d therefore functions to qualify and refine rather than to concede or reject. Distractors can claim d introduces the counter-argument, which paragraph e actually does.",
+    "evidence_sentence_ids": [
+     "d1",
+     "d2",
+     "d3",
+     "d4"
+    ],
+    "explanation": "Paragraph d qualifies the automation account, insisting the software redistributed rather than eliminated work and that the real loss was the familiar sequence of work, recast as dubious 'flexibility'.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mcq-author-stance",
+    "family": "MULTIPLE_CHOICE",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Writer's stance toward the word 'flexibility' as compensation for lost sequence",
+    "reasoning": "d4 states 'it offered flexibility, a word she has come to distrust', embedding the writer's skepticism in reported attitude. d1's insistence on precision and f3's 'certificates are not the same as security' support the reading that flexibility is offered but not accepted as equivalent. Distractors can claim the writer endorses flexibility as genuine gain, following e2.",
+    "evidence_sentence_ids": [
+     "d4",
+     "d1",
+     "f3"
+    ],
+    "explanation": "The writer presents 'flexibility' as an offered compensation that is not trusted, since it replaces the sequence, colleagues and accumulated skill that gave work its value.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "ref-it-c1",
+    "family": "REFERENCE_IDENTIFICATION",
+    "competency": "R06",
+    "difficulty": "B1",
+    "concept": "Antecedent of 'it' in sentence c1",
+    "reasoning": "c1 reads 'Then the automation arrived, not as a sudden storm but as a quiet substitution.' The pronoun 'it' in 'it changed its promises' (a1) and the cohesive chain around c1 link back to automation as the arrived entity. In c1 itself, 'it' refers to the automation just named. Alternative candidates (the mill, the storm, the substitution) are eliminable because the mill is the agent in a1 and 'substitution' is the manner, not the arriving entity.",
+    "evidence_sentence_ids": [
+     "c1",
+     "a1"
+    ],
+    "explanation": "'It' refers to the automation that arrived as a quiet substitution.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "ref-in-place",
+    "family": "REFERENCE_IDENTIFICATION",
+    "competency": "R06",
+    "difficulty": "C1",
+    "concept": "Antecedent of 'In their place' in sentence d4",
+    "reasoning": "d3 lists what was removed: the same colleagues each shift, the same sounds, the slow accumulation of skills. d4 begins 'In their place it offered flexibility'. 'Their' must pick up the removed sequence of colleagues, sounds and accumulated skills. Alternatives (the machines, the flexibility, the database) are eliminable because they are not what was removed. The antecedent spans the full list, so the reference is cohesive across sentences.",
+    "evidence_sentence_ids": [
+     "d3",
+     "d4"
+    ],
+    "explanation": "'In their place' refers back to the removed sequence of colleagues, sounds and accumulated skills described in the previous sentence.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "ref-curriculum",
+    "family": "REFERENCE_IDENTIFICATION",
+    "competency": "R06",
+    "difficulty": "C1",
+    "concept": "Antecedent of 'that curriculum' in sentence h4",
+    "reasoning": "h3 states that work 'teaches us how to depend on strangers and how to be depended on'. h4 then says 'When work becomes a private transaction, that curriculum disappears'. The demonstrative 'that curriculum' refers to the social lessons described in h3. Alternatives (school subjects, certificates, the mill) are eliminable because h3 supplies the teaching content and h4 denies certificates can replace it.",
+    "evidence_sentence_ids": [
+     "h3",
+     "h4"
+    ],
+    "explanation": "'That curriculum' refers to the social lessons of work described in the previous sentence, namely learning to depend on strangers and to be depended on.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sa-entitlements",
+    "family": "SHORT_ANSWER",
+    "competency": "R02",
+    "difficulty": "A2",
+    "concept": "Three communal goods the mill formerly funded",
+    "reasoning": "b1 expressly lists the school on the hill, the football pitch behind the pub and the savings that let a family take a week by the sea. The answer is a single contiguous span naming the school, football pitch and seaside savings within the 12-word cap. No inference is needed.",
+    "evidence_sentence_ids": [
+     "b1"
+    ],
+    "explanation": "The school on the hill, the football pitch behind the pub and the savings for a week by the sea.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sa-inventory",
+    "family": "SHORT_ANSWER",
+    "competency": "R02",
+    "difficulty": "A2",
+    "concept": "What the young man now manages and how his earnings compare to his father's",
+    "reasoning": "e3 states he 'manages inventory data and earns more than his father did'. The extract supplies both the task and the comparison in one contiguous span within the word cap, requiring only basic paraphrase recognition.",
+    "evidence_sentence_ids": [
+     "e3"
+    ],
+    "explanation": "He manages inventory data and earns more than his father did.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sa-distance",
+    "family": "SHORT_ANSWER",
+    "competency": "R08",
+    "difficulty": "C1",
+    "concept": "Why the writer says the separation between beneficiaries and displaced people is not accidental",
+    "reasoning": "g3 states the separation 'is not accidental; it is the distance that efficiency purchases'. The reason is given in the same sentence as an appositive clause. Extract can capture the clause within the cap. The reasoning link between the claim (not accidental) and the explanation (efficiency purchases the distance) is explicit.",
+    "evidence_sentence_ids": [
+     "g3"
+    ],
+    "explanation": "It is the distance that efficiency purchases.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sc-funding",
+    "family": "SENTENCE_COMPLETION",
+    "competency": "R02",
+    "difficulty": "A2",
+    "concept": "The mill funded a school on the hill and a football pitch behind the ___.",
+    "reasoning": "b1 expressly states 'the football pitch behind the pub'. The missing word 'pub' is a single-word gap directly supported by the sentence. Count is one word, within the 12-word cap for sentence completion.",
+    "evidence_sentence_ids": [
+     "b1"
+    ],
+    "explanation": "pub",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sc-db",
+    "family": "SENTENCE_COMPLETION",
+    "competency": "R02",
+    "difficulty": "B1",
+    "concept": "The woman recorded inspection results in a database she did not ___.",
+    "reasoning": "c3 states she was 'recording the results of inspections in a database she did not own'. The gap word 'own' completes the clause and is directly supported. Single word, within the cap. A2/B1 boundary: comprehension is simple, but the phrase is embedded in a longer clause, so B1 is defensible.",
+    "evidence_sentence_ids": [
+     "c3"
+    ],
+    "explanation": "own",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "sc-certificates",
+    "family": "SENTENCE_COMPLETION",
+    "competency": "R08",
+    "difficulty": "B2",
+    "concept": "Certificates are not the same as ___, and the transition is uneven (f3).",
+    "reasoning": "f3 states 'certificates are not the same as security, and the transition is uneven'. The gap 'security' completes the claim. The operation links the concession about certificates (f2) to the qualification in f3, so the claim-evidence relationship matters, supporting R08 at B2. Single-word gap.",
+    "evidence_sentence_ids": [
+     "f3",
+     "f2"
+    ],
+    "explanation": "security",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "voc-flexibility",
+    "family": "VOCABULARY_IN_CONTEXT",
+    "competency": "R03",
+    "difficulty": "C1",
+    "concept": "Sense of 'flexibility' as offered by the new arrangement in d4",
+    "reasoning": "d4 says 'it offered flexibility, a word she has come to distrust'. The intended sense is an offered benefit the worker distrusts, functioning as a euphemism for unstable, reassigned work without the prior sequence. Distractors: literal physical suppleness; genuine freedom to choose hours; adaptable management policy. Contextual signals (d3 loss of sequence, d4 distrust) eliminate the positive senses.",
+    "evidence_sentence_ids": [
+     "d4",
+     "d3"
+    ],
+    "explanation": "A promised adaptability that the worker distrusts because it replaces the stable, familiar sequence of work.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "voc-legible",
+    "family": "VOCABULARY_IN_CONTEXT",
+    "competency": "R03",
+    "difficulty": "C1",
+    "concept": "Sense of 'legible' in i2",
+    "reasoning": "i2 says 'the past was not better; it was merely more legible, easier to narrate and easier to trust'. The following appositive glosses 'legible' as easier to narrate and trust, i.e. comprehensible and predictable rather than physically readable. Distractors: capable of being read (typography); lawful; memorable. The appositive strongly constrains the answer, making it grounded but requiring recognition of the non-literal use.",
+    "evidence_sentence_ids": [
+     "i2"
+    ],
+    "explanation": "Easier to understand, narrate and trust; clear and predictable rather than physically readable.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "tf-owners",
+    "family": "TRUE_FALSE_NOT_GIVEN",
+    "competency": "R02",
+    "difficulty": "B2",
+    "concept": "Proposition: the mill owners' profits are reinvested in local schools and pubs",
+    "reasoning": "g2 states the profits, 'reinvested or moved offshore, no longer circulate through our schools and pubs'. The proposition that profits are reinvested locally directly contradicts 'no longer circulate through our schools and pubs'. The same proposition is contradicted, so FALSE holds. Scanned all paragraphs for support; none supports local reinvestment. Distinguish from the general reinvestment clause which is disjunctive, not local.",
+    "evidence_sentence_ids": [
+     "g2"
+    ],
+    "explanation": "The passage says the owners' profits no longer circulate through the town's schools and pubs, contradicting the proposition.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "tf-past",
+    "family": "TRUE_FALSE_NOT_GIVEN",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Proposition: the writer believes the past was better than the present arrangement",
+    "reasoning": "i1 explicitly says 'I do not want to claim that the past was better', and i2 states 'The past was not better; it was merely more legible'. The proposition contradicts the writer's explicit denial, so FALSE holds. This tests distinguishing stated position from assumed nostalgia. Scanned all paragraphs for support; none endorses the past as better.",
+    "evidence_sentence_ids": [
+     "i1",
+     "i2"
+    ],
+    "explanation": "The writer explicitly denies that the past was better, saying it was only more legible and easier to trust.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "yn-recovery",
+    "family": "YES_NO_NOT_GIVEN",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Writer's endorsement of the claim that the town simply needs to stop grieving and start retraining",
+    "reasoning": "e5 reports the young man's view that the town should stop grieving and start retraining. f1 concedes this argument has real strength, but f3 limits it and i4 concludes the honest answer is that we do not know. The writer neither endorses the simple recovery claim nor fully rejects the role of retraining. No paragraph establishes writer endorsement; reported views must be distinguished from the writer's. Evidence searched across all paragraphs for a writer endorsement or rejection of the exact proposition; none decisive, so NOT_GIVEN.",
+    "evidence_sentence_ids": [],
+    "explanation": "NOT_GIVEN. Nearby context: the view in e5 is attributed to the young man, f1 concedes the argument has strength, f3 limits retraining, and i4 concludes the honest answer is unknown; the writer never endorses or rejects the exact claim that the town should simply stop grieving and retrain.",
+    "feasibility": "promising",
+    "task_id": null
+   },
+   {
+    "id": "mse-group",
+    "family": "MATCHING_SENTENCE_ENDINGS",
+    "competency": "R04",
+    "difficulty": "C1",
+    "concept": "Shared stems about implications of the transition",
+    "reasoning": "Group of four stems testing the R04 competency via warranted implications from separated clauses: f3 supports migration of the fastest learners and unabsorbed qualifications; f4 supports a continuum of readiness rather than a binary; g3 supports structurally produced separation; h4 supports the unavailability of any certificate substitute. Each has a distinct keyed ending, all endings are grammatical completions, and no key is reused. Members are independent because each uses a different sentence and implication.",
+    "evidence_sentence_ids": [
+     "f3",
+     "f4",
+     "g3",
+     "h4"
+    ],
+    "explanation": "Each stem completes with a distinct warranted implication drawn from the support clauses across paragraphs f, g and h.",
+    "feasibility": "promising",
+    "task_id": "mse-slope-01"
+   },
+   {
+    "id": "mse-s1",
+    "family": "MATCHING_SENTENCE_ENDINGS",
+    "competency": "R04",
+    "difficulty": "C1",
+    "concept": "Stem: Because those who learn fastest move away,",
+    "reasoning": "Keyed ending: the remaining qualifications are hard for the local economy to absorb (f3). Distractors from f4, g3, h4. Independently solvable from f3 alone.",
+    "evidence_sentence_ids": [
+     "f3"
+    ],
+    "explanation": "Keyed ending: the qualifications of those who stay are hard for the local economy to absorb.",
+    "feasibility": "promising",
+    "task_id": "mse-slope-01"
+   },
+   {
+    "id": "mse-s2",
+    "family": "MATCHING_SENTENCE_ENDINGS",
+    "competency": "R04",
+    "difficulty": "C1",
+    "concept": "Stem: The phrase 'stretched along a slope of readiness' implies that the town",
+    "reasoning": "Keyed ending: is arranged along a continuum rather than split into the able and the unable (f4). Distractors from f3, g3, h4. Independently solvable from f4.",
+    "evidence_sentence_ids": [
+     "f4"
+    ],
+    "explanation": "Keyed ending: is arranged along a continuum rather than divided into the able and the unable.",
+    "feasibility": "promising",
+    "task_id": "mse-slope-01"
+   },
+   {
+    "id": "mse-s3",
+    "family": "MATCHING_SENTENCE_ENDINGS",
+    "competency": "R04",
+    "difficulty": "C1",
+    "concept": "Stem: The writer's claim that the separation is 'not accidental' implies that the gap between beneficiaries and the displaced",
+    "reasoning": "Keyed ending: is produced by the logic of efficiency rather than by chance (g3). Distractors from f3, f4, h4. Independently solvable from g3.",
+    "evidence_sentence_ids": [
+     "g3"
+    ],
+    "explanation": "Keyed ending: is created by the way efficiency operates rather than by chance.",
+    "feasibility": "promising",
+    "task_id": "mse-slope-01"
+   },
+   {
+    "id": "mse-s4",
+    "family": "MATCHING_SENTENCE_ENDINGS",
+    "competency": "R04",
+    "difficulty": "C1",
+    "concept": "Stem: If work becomes a private transaction,",
+    "reasoning": "Keyed ending: the social lessons it taught disappear and no certificate replaces them (h3-h4). Distractors from f3, f4, g3. Independently solvable from h4.",
+    "evidence_sentence_ids": [
+     "h3",
+     "h4"
+    ],
+    "explanation": "Keyed ending: the social lessons work taught disappear and no certificate can replace them.",
+    "feasibility": "promising",
+    "task_id": "mse-slope-01"
+   },
+   {
+    "id": "mf-group",
+    "family": "MATCHING_FEATURES",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Whose position or outlook each statement reflects",
+    "reasoning": "Group of four members mapping statements to the young man, the older woman (the former spinning-frame operator), the mill owners, or the writer, using e3-e5, c3-d4, g2-g3 and i1-i4 respectively. Each member has exactly one keyed label, keys differ across members, and the shared bank is plausible for all. Members are independent because each uses a different speaker and paragraph span.",
+    "evidence_sentence_ids": [
+     "e4",
+     "e5",
+     "d4",
+     "g2",
+     "i1",
+     "i4"
+    ],
+    "explanation": "Each statement matches a distinct voice: the young man, the woman, the owners, or the writer, verifiable from their respective paragraphs.",
+    "feasibility": "promising",
+    "task_id": "mf-voices-01"
+   },
+   {
+    "id": "mf-m1",
+    "family": "MATCHING_FEATURES",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Says the old mill was romanticised by people who never had to lift anything",
+    "reasoning": "Keyed label: the young man (e4). Distractors: the woman, the owners, the writer. Independently verifiable from e4. Bank plausibility: all labels could in principle hold opinions, but only e4 attributes this.",
+    "evidence_sentence_ids": [
+     "e4"
+    ],
+    "explanation": "Keyed label: the young man.",
+    "feasibility": "promising",
+    "task_id": "mf-voices-01"
+   },
+   {
+    "id": "mf-m2",
+    "family": "MATCHING_FEATURES",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Has come to distrust the word 'flexibility'",
+    "reasoning": "Keyed label: the woman, the former spinning-frame operator, in c3-d4. Distractors: the young man, the owners, the writer. Independently verifiable from d4.",
+    "evidence_sentence_ids": [
+     "d4",
+     "c3"
+    ],
+    "explanation": "Keyed label: the woman, the former spinning-frame operator.",
+    "feasibility": "promising",
+    "task_id": "mf-voices-01"
+   },
+   {
+    "id": "mf-m3",
+    "family": "MATCHING_FEATURES",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Have largely vanished from the argument while their machines hum elsewhere",
+    "reasoning": "Keyed label: the mill owners (g1-g2). Distractors: the woman, the young man, the writer. Independently verifiable from g1-g2.",
+    "evidence_sentence_ids": [
+     "g1",
+     "g2"
+    ],
+    "explanation": "Keyed label: the mill owners.",
+    "feasibility": "promising",
+    "task_id": "mf-voices-01"
+   },
+   {
+    "id": "mf-m4",
+    "family": "MATCHING_FEATURES",
+    "competency": "R07",
+    "difficulty": "C1",
+    "concept": "Refuses to claim the past was better while arguing the new arrangement withholds something wages cannot replace",
+    "reasoning": "Keyed label: the writer (i1-i4, h1-h4). Distractors: the woman, the young man, the owners. Independently verifiable from i1 and i4.",
+    "evidence_sentence_ids": [
+     "i1",
+     "i4",
+     "h1"
+    ],
+    "explanation": "Keyed label: the writer.",
+    "feasibility": "promising",
+    "task_id": "mf-voices-01"
+   }
+  ]
+ }
+}

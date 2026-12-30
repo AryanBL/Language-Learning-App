@@ -612,34 +612,49 @@ def test_combined_revision_leaves_capacity_for_semantic_review_and_blind_solve(m
     assert reserves["answer_semantics"] == 1
 
 
-@pytest.mark.parametrize("limit", [7, 8])
-def test_oversized_discovery_retries_without_qualifying_a_partial_batch(monkeypatch, limit):
-    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(limit))
+def test_oversized_discovery_is_trimmed_without_spending_a_retry(monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "7")
 
     class OverflowContent(RecoveryContent):
         def complete(self, schema, operation, data, system):
             value, model, usage = Content.complete(self, schema, operation, data, system)
             if data.get("segment") == preflight.PLANNING:
                 self.packets.append(deepcopy(data))
-                if len(self.packets) == 1:
-                    first = value["opportunities"][0]
-                    value["opportunities"] = [
-                        {**first, "id": f"candidate-{i}"}
-                        for i in range(data["candidate_limit"] + 1)
-                    ]
+                first = value["opportunities"][0]
+                # One task too large to fit, so every surplus row is padding.
+                value["opportunities"] += [
+                    {**first, "id": f"pad-{i}", "family": "MATCHING_FEATURES",
+                     "task_id": "pad-task"}
+                    for i in range(data["candidate_limit"] + 1)
+                ]
             return value, model, usage
 
     content = OverflowContent("overflow")
     result = bank.generate(RecordingBank(), "en", "C1", content, fixture=True)
-    if limit == 7:
-        assert result.reasons == ("candidate_limit",)
-        assert preflight.REVIEW not in content.calls
-    else:
-        assert result.module_id, result.reasons
-        first, retry = content.packets
-        assert first["candidate_limit"] == retry["candidate_limit"] == 24
-        assert retry["_http_reserve"] == 4
-        defect, = retry["defects"]
-        assert defect["code"] == "candidate_limit" and defect["actual_count"] == 25
-        assert content.calls.count(preflight.PLANNING) == 2
-        assert content.calls.count(preflight.REVIEW) == 1
+
+    assert result.module_id, result.reasons
+    assert len(content.packets) == 1
+    assert content.calls.count(preflight.PLANNING) == 1
+    assert content.calls.count(preflight.REVIEW) == 1
+
+
+@pytest.mark.parametrize(("limit", "rounds"), [(12, 2), (16, 3)])
+def test_later_revisions_leave_calls_for_refinement(limit, rounds, monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(limit))
+
+    class NeverRepaired(RecoveryContent):
+        def complete(self, schema, operation, data, system):
+            value, model, usage = super().complete(schema, operation, data, system)
+            if data.get("segment") == preflight.PLANNING:
+                self.originals.update({row["id"]: dict(row) for row in value["opportunities"]})
+            if data.get("segment") == preflight.REVIEW:
+                for row in value["verdicts"]:
+                    if row["id"] == "o-02" or row["id"].startswith(("revision", "supplement")):
+                        row["answer"] = "A plausible paraphrase outside the passage"
+            return value, model, usage
+
+    content = NeverRepaired("semantic-revision")
+    result = bank.generate(RecordingBank(), "en", "B2", content, fixture=True)
+
+    assert result.module_id is None
+    assert content.calls.count(preflight.PLANNING) == rounds
