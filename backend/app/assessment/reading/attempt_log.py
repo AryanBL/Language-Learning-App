@@ -487,6 +487,11 @@ class AttemptLog:
                     calls, 1,
                 ),
                 "stages": info.get("stages", {}),
+                "adjudication_by_rule": info.get("adjudication_by_rule", {}),
+                "adjudication_outcomes": {
+                    key: entry["final_outcome"]
+                    for key, entry in info.get("adjudications", {}).items()
+                },
                 "reported_cost": total_cost or "Not available",
                 **timing,
             },
@@ -541,6 +546,7 @@ def section_for(stage):
         "review": "Reviews",
         "answer_semantics": "Reviews",
         "passage_semantics": "Reviews",
+        "rejection_adjudication": "Reviews",
         "refine": "Refinement",
     }.get(stage)
 

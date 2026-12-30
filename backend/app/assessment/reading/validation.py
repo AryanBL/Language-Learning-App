@@ -127,6 +127,7 @@ def normalize_count_variants(candidate: Candidate, record: list[dict]) -> Candid
         subject = prompt[question.end():].split()
         if (
             len(subject) < 2 or subject[0] != noun or subject[1] in {"and", "or"}
+            or re.search(r"\b(?:and|or) (?:what|when|where|why|which|who|how)\b", prompt)
             or re.search(
                 r"\b(units?|exact format|digits?|spell|words only|include|with|per)\b", prompt,
             )
@@ -345,8 +346,15 @@ def validate_passage_text(title, paragraphs, language, *, check_repetition):
         require(distinct(sentences), "repeated_sentence")
 
 
+def _semantic_issue(issue: ReadingError, issues: list[ReadingError] | None) -> None:
+    if issues is None:
+        raise issue
+    issues.append(issue)
+
+
 def validate_public(
-    public: PublicModule, ctx: ReadingSkillContext, allocations=None
+    public: PublicModule, ctx: ReadingSkillContext, allocations=None, *,
+    semantic_issues: list[ReadingError] | None = None,
 ):
     bp = ctx.blueprint
     require(public.language == ctx.language, "language_mismatch")
@@ -530,9 +538,13 @@ def validate_public(
                     "heading_target",
                 )
             if isinstance(unit, TrueFalseNotGiven) and not judgment_proposition(unit.prompt):
-                raise ReadingError(
-                    "invalid_judgment_proposition", observed={"prompt": unit.prompt},
+                issue = ReadingError(
+                    "invalid_judgment_proposition", entity=unit.id,
+                    observed={"prompt": unit.prompt},
                 )
+                if unit.prompt.rstrip().endswith("?") or word_count(unit.prompt) < 2:
+                    raise issue
+                _semantic_issue(issue, semantic_issues)
             if isinstance(unit, ReferenceIdentification):
                 validate_span(unit.response.expression, passage)
             options = options_for(unit, groups)
@@ -572,12 +584,12 @@ def _visible_strings(public: PublicModule):
 @traced
 def validate_candidate(
     candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *,
-    sentence_indexes=None,
+    sentence_indexes=None, semantic_issues: list[ReadingError] | None = None,
 ):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
     require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
-    validate_public(public, ctx, allocations)
+    validate_public(public, ctx, allocations, semantic_issues=semantic_issues)
     passages = {p.id: p for p in public.passages}
     groups = {g.id: g for g in public.groups}
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -635,10 +647,10 @@ def validate_candidate(
                     for value in normalized:
                         count = COUNT_PREFIX.match(value)
                         if count and count.end() < len(value) and count.group() not in normalized:
-                            raise ReadingError("count_variant", observed={
+                            _semantic_issue(ReadingError("count_variant", entity=unit.id, observed={
                                 "prompt": unit.prompt, "answer_variants": key.answer,
                                 "standalone_count": count.group(),
-                            })
+                            }), semantic_issues)
                 for value in normalized:
                     if (word_count(value) > 1 or len(value) >= 5):
                         clues = [
@@ -650,17 +662,21 @@ def validate_candidate(
                                 ))
                             )
                         ]
-                        group_clue = any(
-                            contains_extract(normalization(text, rules), value)
+                        bank_clues = [
+                            {"group": g.id, "text": text}
                             for g in public.groups
                             for text in (
                                 g.instructions or "", *g.headers, *(o.text for o in g.options)
                             )
-                        )
-                        if clues or group_clue:
-                            raise ReadingError("cross_question_leakage", observed={
-                                "clue_units": clues, "shared_bank_clue": group_clue,
-                            })
+                            if contains_extract(normalization(text, rules), value)
+                        ]
+                        if clues or bank_clues:
+                            _semantic_issue(ReadingError(
+                                "cross_question_leakage", entity=unit.id, observed={
+                                    "clue_units": clues, "shared_bank_clue": bool(bank_clues),
+                                    "bank_clues": bank_clues, "answer_variant": value,
+                                },
+                            ), semantic_issues)
                     require(
                         0 < word_count(value) <= unit.response.max_words,
                         "extractive_key",
@@ -864,7 +880,7 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
 @traced
 def validate_review(
     candidate: Candidate, review: Review, *, warnings: list[str] | None = None,
-    sentence_indexes=None,
+    sentence_indexes=None, semantic_issues: list[ReadingError] | None = None,
 ):
     """Require independent agreement and reject every blocking or major finding."""
     from .decisions import REJECTING_SEVERITIES
@@ -890,8 +906,8 @@ def validate_review(
             raise ReadingError("review_" + finding.dimension)
         if warnings is not None:
             warnings.append("review_" + finding.dimension)
-    if issue := next(review_prompt_issues(candidate, review), None):
-        raise issue
+    for issue in review_prompt_issues(candidate, review):
+        _semantic_issue(issue, semantic_issues)
 
 
 def independent_review_issues(candidate, review):

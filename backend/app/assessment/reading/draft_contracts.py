@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import Field, ValidationError, field_validator, model_validator
+from pydantic import BeforeValidator, Field, ValidationError, field_validator, model_validator
 from pydantic.json_schema import SkipJsonSchema
 
 from app.assessment.contracts import Contract
@@ -12,6 +12,8 @@ from app.assessment.reading.contracts import (
     SynthesisEvaluation,
     Text,
 )
+
+from .text import judgment_label
 
 Ref = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,31}$")]
 ChoiceCode = Literal["TRUE", "FALSE"]
@@ -55,7 +57,17 @@ class AbsenceJudgment(Contract):
     evidence: AbsenceEvidence
 
 
-TFNGJudgment = Annotated[TextJudgment | AbsenceJudgment, Field(discriminator="answer")]
+def normalize_judgment(value):
+    if isinstance(value, dict) and isinstance(value.get("answer"), str):
+        return {**value, "answer": judgment_label(value["answer"])}
+    return value
+
+
+TFNGJudgment = Annotated[
+    TextJudgment | AbsenceJudgment,
+    Field(discriminator="answer"),
+    BeforeValidator(normalize_judgment),
+]
 
 
 class DraftOption(Contract):

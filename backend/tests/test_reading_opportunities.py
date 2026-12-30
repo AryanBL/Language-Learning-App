@@ -386,7 +386,8 @@ def test_combined_discovery_fills_shortfall_without_rewriting_passage(monkeypatc
     result, store, content = run("C1", "supplement", monkeypatch)
     assert result.module_id, result.reasons
     assert content.calls == [
-        "passage", *preflight.STAGES, *preflight.OPPORTUNITY_STAGES, "questions", "review",
+        "passage", *preflight.STAGES, "rejection_adjudication",
+        *preflight.OPPORTUNITY_STAGES, "questions", "review",
     ]
     first, second = [packet for stage, packet in content.packets if stage == preflight.PLANNING]
     assert first["passage_version"] == second["passage_version"]

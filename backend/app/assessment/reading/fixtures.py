@@ -496,12 +496,18 @@ class ReadingFixture:
         return {"verdicts": verdicts}
 
     def complete(self, operation, data):
-        from . import preflight, semantic_review
+        from . import adjudication, preflight, semantic_review
         from .authoring import Generation
         from .contracts import MATCHING
         from .text import EXTRACTIVE_NORMALIZATION, normal, normalization
 
         segment = data.get("segment")
+        if segment == adjudication.STAGE:
+            return {"verdicts": [
+                {"id": row["id"], "verdict": "ambiguous", "evidence": [],
+                 "explanation": "No adjudication is recorded for this fixture rejection."}
+                for row in data["rejections"]
+            ]}
         if segment == semantic_review.PASSAGES:
             return self._compare_passages(data["comparisons"])
         if segment == semantic_review.ANSWERS:

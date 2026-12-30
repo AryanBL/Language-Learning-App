@@ -10,7 +10,7 @@ from .text import normal
 from .validation import judgment_proposition, review_prompt_issues
 
 
-def dependency_links(assembly, review):
+def dependency_links(assembly, review, *, prompt_issues=None):
     """Track actual citation overlaps and relationships reported by the blind review."""
     links = []
     for left, right in combinations(review.units, 2):
@@ -31,7 +31,9 @@ def dependency_links(assembly, review):
                 "relationship": relationship,
                 "slots": [assembly.entity(ref) for ref in finding.affected_ids],
             })
-    for issue in review_prompt_issues(assembly.candidate, review):
+    if prompt_issues is None:
+        prompt_issues = review_prompt_issues(assembly.candidate, review)
+    for issue in prompt_issues:
         if str(issue) == "review_leakage":
             link = {
                 "relationship": "answer_leakage",

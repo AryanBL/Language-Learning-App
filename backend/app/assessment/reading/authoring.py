@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import BeforeValidator, Field
 
 from .contracts import Contract, Normalization, Text
 from .draft_contracts import (
@@ -22,6 +22,7 @@ from .draft_contracts import (
     ReviewedTFNG,
     TextEvidence,
     UnsolvedQuestion,
+    normalize_judgment,
 )
 
 
@@ -45,9 +46,14 @@ class Claim(Contract):
     evidence: TextEvidence
 
 
+ClaimJudgment = Annotated[
+    Claim | AbsenceJudgment, Field(discriminator="answer"), BeforeValidator(normalize_judgment),
+]
+
+
 class WriterClaim(DraftQuestion):
     family: Literal["YES_NO_NOT_GIVEN"]
-    judgment: Claim | AbsenceJudgment
+    judgment: ClaimJudgment
 
 
 class Vocabulary(DraftQuestion):
@@ -98,7 +104,7 @@ class Generation(Contract):
 class ReviewedClaim(IndependentAnswer):
     family: Literal["YES_NO_NOT_GIVEN"]
     question: Ref
-    judgment: Claim | AbsenceJudgment
+    judgment: ClaimJudgment
 
 
 class ReviewedMatch(IndependentAnswer):

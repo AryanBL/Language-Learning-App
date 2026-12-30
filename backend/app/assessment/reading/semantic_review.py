@@ -7,7 +7,7 @@ from pydantic import Field, StrictBool, ValidationError
 
 from app.assessment.contracts import Contract
 
-from . import attempt_log, refinement
+from . import adjudication, attempt_log, refinement
 from .contracts import EXTRACTIVE, MATCHING, Text
 from .defects import Defect, DraftFailure, FailureCategory
 from .draft_contracts import Ref
@@ -246,6 +246,8 @@ def _valid_verdict(row, index, item):
 def verify_answers(
     assembly, ask, cache, *, repaired_slots=(), room=lambda _: True, reserve=0,
     checkpoint=lambda: None,
+    adjudicator: adjudication.Adjudicator | None = None,
+    adjudication_reserve=0,
 ):
     """Review final answer meaning against the approved opportunity and frozen passage."""
     rows = comparison_rows(assembly, repaired_slots)
@@ -287,7 +289,7 @@ def verify_answers(
                 ANSWERS, "semantic_review_contract", category=FailureCategory.CONTRACT,
                 expected="Return one consistent verdict per requested slot and valid sentence IDs.",
             ))
-    defects = []
+    cases = []
     for slot, item in rows.items():
         verdict = cache[fingerprints[slot]]
         attempt_log.record(ANSWERS, "semantic-answer-verdict", data={
@@ -299,7 +301,7 @@ def verify_answers(
                 "stem": ("prompt",), "completion": ("answer",),
                 "keyed_option": ("options",), "approved_answer": ("approved_answer",),
             }[field]
-            defects.append(Defect(
+            defect = Defect(
                 ANSWERS, "opportunity_answer_changed", slot,
                 path=("questions", slot, *path),
                 observed={**item, "reason": verdict["explanation"],
@@ -308,6 +310,15 @@ def verify_answers(
                 expected="Make the final item express the approved meaning with one grounded "
                          "answer. Preserve the approved opportunity and the private key.",
                 category=FailureCategory.EDUCATIONAL,
+            )
+            cases.append(adjudication.Case(
+                defect, item, tuple(dict.fromkeys([
+                    *item["evidence_identifiers"], *verdict["evidence_sentence_ids"],
+                ])),
             ))
+    grants = adjudicator.approve(
+        index, cases, reserve=reserve + adjudication_reserve,
+    ) if cases and adjudicator else set()
+    defects = [case.defect for case in cases if case.key not in grants]
     if defects:
         raise DraftFailure(*defects)

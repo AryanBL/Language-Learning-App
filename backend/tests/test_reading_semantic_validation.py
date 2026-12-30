@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from app.assessment.reading import (
+    adjudication,
     bank,
     bank_comparison,
     compatibility,
@@ -38,10 +39,15 @@ def _key(unit_id, answer):
     return SimpleNamespace(unit_id=unit_id, answer=answer, evidence=SimpleNamespace(anchors=[]))
 
 
-@pytest.mark.parametrize(("key", "verdict"), [
-    ("b", "equivalent"), ("a", "not_equivalent"), ("b", "ambiguous"),
+@pytest.mark.parametrize(("key", "verdict", "appeal", "accepted"), [
+    ("b", "equivalent", None, True),
+    ("a", "not_equivalent", "backend_correct", False),
+    ("b", "ambiguous", "ambiguous", False),
+    ("b", "not_equivalent", "backend_false_positive", True),
+    ("b", "not_equivalent", "invalid_evidence", False),
+    ("b", "not_equivalent", "needs_repair", False),
 ])
-def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
+def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict, appeal, accepted):
     recording = json.loads(
         (Path(__file__).parent / "fixtures" / "reading_gapgpt_answer_wording.json").read_text()
     )
@@ -71,6 +77,30 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
         candidate=SimpleNamespace(private_answers=[_key(slot, key)]),
     )
     cache = {}
+    provenance = {}
+    calls = []
+
+    def adjudicate(schema, packet):
+        calls.append(packet)
+        assert packet["_http_reserve"] == 1
+        rejection, = packet["rejections"]
+        assert rejection["content"]["prompt"] == recording["question"]["prompt"]
+        assert rejection["rejection"]["code"] == "opportunity_answer_changed"
+        assert rejection["rejection"]["observed"]["semantic_verdict"] == verdict
+        return schema.model_validate({"verdicts": [{
+            "id": rejection["id"],
+            "verdict": "backend_false_positive" if appeal == "invalid_evidence" else appeal,
+            "explanation": "Returns refers to what the garden produces in the cost comparison.",
+            "evidence": [{
+                "sentence_id": "stale" if appeal == "invalid_evidence" else "b2",
+                "quote": "costs more to maintain than it returns",
+            }],
+        }]})
+
+    reviewer = adjudication.Adjudicator(
+        provenance, bank.load_blueprint_contexts("en", "B2", "2.6.0")["generate"]
+        .blueprint.model_dump(), ask=adjudicate, room=lambda count: count <= 2,
+    )
 
     def ask(schema, data):
         (comparison,) = data["comparisons"]
@@ -103,11 +133,22 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
             semantic_review.verify_answers(
                 assembly, lambda *_: pytest.fail("stale opportunity cited"), cache,
             )
+    elif accepted:
+        semantic_review.verify_answers(assembly, ask, cache, adjudicator=reviewer, reserve=1)
+        semantic_review.verify_answers(
+            assembly, lambda *_: pytest.fail("The original rejection was already reviewed"),
+            cache, adjudicator=reviewer, reserve=1,
+        )
     else:
         with pytest.raises(DraftFailure, match="opportunity_answer_changed") as error:
-            semantic_review.verify_answers(assembly, ask, cache)
+            semantic_review.verify_answers(assembly, ask, cache, adjudicator=reviewer, reserve=1)
         assert [d.entity for d in error.value.defects] == [slot]
         assert error.value.defects[0].observed["semantic_verdict"] == verdict
+    if appeal:
+        assert len(calls) == 1
+        entry, = provenance["adjudications"].values()
+        assert entry["forced_approval"] == accepted
+        assert entry["status"] == ("invalid_verdict" if appeal == "invalid_evidence" else appeal)
     assert assembly.candidate.private_answers[0].answer == key
     assert preparation.pool[0].verdict.answer == recording["approved_answer"]
 

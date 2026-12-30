@@ -149,6 +149,7 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(budget))
     content = QuestionContent()
     result = bank.generate(RecordingBank(), "en", "C1", content, fixture=True)
+    assert "rejection_adjudication" not in content.calls
     ((path, _),) = read_journal(root())
     rejected = next(
         event["data"] for event in journal_events(path) if event["code"] == "allocation"

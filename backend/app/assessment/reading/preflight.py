@@ -3,6 +3,7 @@
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
+from dataclasses import field as dataclass_field
 from hashlib import sha256
 from html import escape
 from typing import Annotated, Literal
@@ -11,6 +12,7 @@ from pydantic import Field, StrictBool, StrictInt, ValidationError, model_valida
 
 from app.assessment.contracts import Band, Contract
 
+from . import adjudication
 from .allocation import GROUPED, JUDGMENT
 from .contracts import EXTRACTIVE, MATCHING, Competency, Family, Text
 from .defects import Defect, DraftFailure, FailureCategory
@@ -18,7 +20,7 @@ from .draft_contracts import DraftReference, Excerpt, Ref
 from .evidence import excerpt_locations, resolve_excerpt, spans_overlap
 from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
-from .text import normal, resolve_extract, word_count
+from .text import judgment_label, normal, resolve_extract, word_count
 
 SUITABILITY = "passage_suitability"
 PLANNING = "question_feasibility"
@@ -1093,7 +1095,10 @@ def review_records(response, index, proposals, *, known_ids, focus_ids=None, com
     return rows, rejected, links, hints, issue, audit
 
 
-def approve_opportunities(response, index, proposals, *, previous=(), spec, malformed=None):
+def approve_opportunities(
+    response, index, proposals, *, previous=(), spec, malformed=None,
+    adjudicator: adjudication.Adjudicator | None = None, reserve=0,
+):
     known = proposals.keys() | {item.proposal.id for item in previous}
     if malformed is None:
         records = review_records(response, index, proposals, known_ids=known,
@@ -1103,29 +1108,84 @@ def approve_opportunities(response, index, proposals, *, previous=(), spec, malf
         _require_version(response.passage_version, index, REVIEW)
         rows = {row.id: row for row in response.verdicts}
         links = response.conflicts
+    rejected = dict(malformed)
+    checks = {}
+    for id_, verdict in rows.items():
+        item = proposals[id_]
+        hard = _verdict_hard_issue(item, verdict, index, spec)
+        if verdict.rejection_code and verdict.rejection_code not in adjudication.SEMANTIC_RULES[
+            REVIEW
+        ]:
+            hard = verdict.rejection_code, CORRECTIONS[verdict.rejection_code]
+        if hard:
+            # Preserve the original negative judgment when the record cannot be approved.
+            issue = (verdict.rejection_code, CORRECTIONS[verdict.rejection_code]) if (
+                verdict.rejection_code
+            ) else hard
+            missing_answer = issue[0] == "unsupported_opportunity" and not verdict.rejection_code
+            rejected[id_] = [_opportunity_defect(
+                index, item, *issue, verdict=verdict, field="answer" if missing_answer else None,
+            )]
+            continue
+        checks[id_] = _verdict_cases(item, verdict, index)
+
+    comparison = {item.proposal.id: item.proposal for item in previous} | {
+        id_: proposals[id_] for id_ in checks
+    }
+    conflict_cases = {}
+    for link in links:
+        if (
+            link.reason in {"overlapping_evidence", "no_conflict"}
+            or not {link.left, link.right} <= comparison.keys()
+        ):
+            continue
+        left, right = comparison[link.left], comparison[link.right]
+        if (
+            normal(left.concept) == normal(right.concept)
+            and normal(left.reasoning) == normal(right.reasoning)
+        ):
+            continue
+        pair = tuple(sorted((link.left, link.right)))
+        conflict_cases[pair] = adjudication.Case(
+            Defect("opportunity_conflict", link.reason, "/".join(pair),
+                   observed=link.model_dump(),
+                   expected="Allocate independently answerable, distinct reading tasks."),
+            {"opportunities": [comparison[id_].model_dump() for id_ in pair]},
+            tuple(left.evidence_sentence_ids + right.evidence_sentence_ids),
+        )
+    grants = adjudicator.approve(
+        index, [*(case for cases in checks.values() for case in cases), *conflict_cases.values()],
+        reserve=reserve,
+    ) if adjudicator else set()
     conflicts: dict[str, set[str]] = {id_: set() for id_ in known}
     for link in links:
         if link.reason in {"overlapping_evidence", "no_conflict"}:
             continue
-        conflicts[link.left].add(link.right)
-        conflicts[link.right].add(link.left)
+        pair = tuple(sorted((link.left, link.right)))
+        case = conflict_cases.get(pair)
+        if case is None or case.key not in grants:
+            conflicts[link.left].add(link.right)
+            conflicts[link.right].add(link.left)
 
-    approved, rejected = {}, dict(malformed)
-    for id_, verdict in rows.items():
-        item = proposals[id_]
-        issue = _verdict_issue(item, verdict, index, spec)
-        if issue:
-            missing_answer = (
-                issue[0] == "unsupported_opportunity" and verdict.rejection_code is None
-            )
-            rejected[id_] = [_opportunity_defect(
-                index, item, *issue, verdict=verdict, field="answer" if missing_answer else None,
-            )]
-        else:
-            verdict = _canonical_verdict(item, verdict, index)
-            approved[id_] = ApprovedOpportunity(
-                proposal=item, verdict=verdict, conflicts=sorted(conflicts[id_]),
-            )
+    approved = {}
+    for id_, cases in checks.items():
+        verdict, item = rows[id_], proposals[id_]
+        remaining = [case.defect for case in cases if case.key not in grants]
+        if remaining:
+            rejected[id_] = remaining
+            continue
+        if cases:
+            verdict = verdict.model_copy(update={
+                "rejection_code": None,
+                "quality": "adequate" if verdict.quality == "rejected" else verdict.quality,
+                "estimated_difficulty": item.difficulty,
+                "distractors_feasible": True if item.family in CHOICE | MATCHING else
+                verdict.distractors_feasible,
+            })
+        approved[id_] = ApprovedOpportunity(
+            proposal=item, verdict=_canonical_verdict(item, verdict, index),
+            conflicts=sorted(conflicts[id_]),
+        )
     combined = {
         item.proposal.id: item.model_copy(update={
             "conflicts": sorted(set(item.conflicts) | conflicts[item.proposal.id]),
@@ -1135,20 +1195,23 @@ def approve_opportunities(response, index, proposals, *, previous=(), spec, malf
         span = resolve_span(index, selection)
         return (span.sentence_id, span.start, span.end) if span else None
 
-    by_target = {}
-    ambiguous = {}
+    by_target: dict[tuple, list[tuple[ApprovedOpportunity, tuple | None]]] = {}
+    ambiguous: dict[tuple, list[tuple[Opportunity, OpportunityVerdict]]] = {}
     for id_, verdict in rows.items():
         ref = verdict.reference
-        if (proposals[id_].family == "REFERENCE_IDENTIFICATION"
+        if (id_ not in approved and proposals[id_].family == "REFERENCE_IDENTIFICATION"
                 and verdict.rejection_code == "ambiguous_opportunity" and ref
                 and (key := location(ref.target))):
             ambiguous.setdefault(key, []).append((proposals[id_], verdict))
     for item in combined.values():
         reference = item.verdict.reference
         if reference and reference.antecedent:
-            by_target.setdefault(location(reference.target), []).append(item)
-    for target, items in by_target.items():
-        resolutions = {location(item.verdict.reference.antecedent) for item in items}
+            target = location(reference.target)
+            if target is not None:
+                by_target.setdefault(target, []).append((item, location(reference.antecedent)))
+    for target, group in by_target.items():
+        items = [item for item, _ in group]
+        resolutions = {antecedent for _, antecedent in group}
         if len(resolutions) > 1 or target in ambiguous:
             for item in items:
                 combined.pop(item.proposal.id)
@@ -1183,13 +1246,8 @@ def _canonical_verdict(item, verdict, index):
         answer = _opportunity_extract(verdict, index)
         return verdict.model_copy(update={"answer": answer})
     if item.family in JUDGMENT:
-        return verdict.model_copy(update={"answer": _judgment_label(verdict.answer)})
+        return verdict.model_copy(update={"answer": judgment_label(verdict.answer or "")})
     return verdict
-
-
-def _judgment_label(answer):
-    label = (answer or "").strip().upper()
-    return "NOT_GIVEN" if re.fullmatch(r"NOT(?:\s+|\s*_\s*)GIVEN", label) else label
 
 
 def _opportunity_extract(verdict, index):
@@ -1216,14 +1274,18 @@ def _opportunity_extract(verdict, index):
     return None
 
 
-def _verdict_issue(item, verdict, index, spec):
-    if verdict.rejection_code:
-        return verdict.rejection_code, CORRECTIONS[verdict.rejection_code]
-    if verdict.quality == "rejected" or not verdict.reason.strip():
-        return "infeasible_opportunity", "Provide a viable concept and a reasoned judgment."
+def _verdict_hard_issue(item, verdict, index, spec):
+    if (
+        item.family not in spec.allowed_families
+        or item.competency not in spec.allowed_competencies
+        or item.competency not in COMPATIBLE[item.family]
+    ):
+        return "incompatible_task", CORRECTIONS["incompatible_task"]
+    if not verdict.reason.strip():
+        return "incomplete_opportunity", "Provide a reasoned judgment."
     answer = verdict.answer
     if item.family in JUDGMENT:
-        answer = _judgment_label(answer)
+        answer = judgment_label(answer or "")
         labels = {"TRUE", "FALSE"} if item.family == "TRUE_FALSE_NOT_GIVEN" else {"YES", "NO"}
         if answer not in labels | {"NOT_GIVEN"}:
             expected_labels = ", ".join([*sorted(labels), "NOT_GIVEN"])
@@ -1236,12 +1298,6 @@ def _verdict_issue(item, verdict, index, spec):
         return "unsupported_opportunity", (
             "Supply the independently solved answer for this single member using its family rule."
         )
-    if verdict.estimated_difficulty != item.difficulty:
-        return ("opportunity_difficulty_mismatch",
-                f"Verify independently assessed band {verdict.estimated_difficulty}; "
-                f"proposed {item.difficulty}.")
-    if item.family in CHOICE | MATCHING and not verdict.distractors_feasible:
-        return "infeasible_distractors", CORRECTIONS["infeasible_distractors"]
     if issue := _evidence_issue(
         item, index, verdict.evidence_sentence_ids,
         allows_absence=(item.family == "REFERENCE_IDENTIFICATION"
@@ -1266,13 +1322,59 @@ def _verdict_issue(item, verdict, index, spec):
             return "invalid_reference_positions", (
                 f"The {' and '.join(invalid)} did not resolve uniquely. {correction}"
             )
-        if defects := reference_relationship_defects(relationship, index):
+        if defects := [
+            row for row in reference_relationship_defects(relationship, index)
+            if row.code != "nonreferential_pronoun"
+        ]:
             issues = ", ".join(defect.code for defect in defects)
             return ("invalid_reference_positions",
                     f"Reference checks failed ({issues}). {correction}")
     elif verdict.reference is not None:
         return "incompatible_task", "Use a reference relationship only for reference questions."
     return None
+
+
+def _reference_case(item, index, relationship):
+    defect = _opportunity_defect(
+        index, item, "nonreferential_pronoun",
+        "The exact pronoun occurrence must refer to the selected antecedent.", field="reference",
+    )
+    return adjudication.Case(
+        replace(defect, stage=REVIEW, path=("verdicts", item.id, "reference")),
+        {"opportunity": item.model_dump(), "reference": relationship.model_dump(exclude={"slot"})},
+        tuple(relationship.context_sentence_ids),
+        tuple(sorted({relationship.target.sentence_id, relationship.antecedent.sentence_id})),
+    )
+
+
+def _verdict_cases(item, verdict, index):
+    rules = {}
+    if verdict.rejection_code:
+        rules[verdict.rejection_code] = CORRECTIONS[verdict.rejection_code]
+    elif verdict.quality == "rejected":
+        rules["infeasible_opportunity"] = "Provide a viable concept and a reasoned judgment."
+    if verdict.estimated_difficulty != item.difficulty:
+        rules.setdefault(
+            "opportunity_difficulty_mismatch",
+            f"Verify independently assessed band {verdict.estimated_difficulty}; "
+            f"proposed {item.difficulty}.",
+        )
+    if item.family in CHOICE | MATCHING and not verdict.distractors_feasible:
+        rules.setdefault("infeasible_distractors", CORRECTIONS["infeasible_distractors"])
+    cases = [
+        adjudication.Case(
+            _opportunity_defect(index, item, code, rule, verdict=verdict),
+            {"opportunity": item.model_dump(), "independent_verdict": verdict.model_dump()},
+            tuple(verdict.evidence_sentence_ids or item.evidence_sentence_ids),
+        )
+        for code, rule in rules.items()
+    ]
+    if item.family == "REFERENCE_IDENTIFICATION":
+        relationship = _relationship(verdict, index, item.id)
+        if any(defect.code == "nonreferential_pronoun"
+               for defect in reference_relationship_defects(relationship, index)):
+            cases.append(_reference_case(item, index, relationship))
+    return cases
 
 
 FAMILY_ANSWERS = {
@@ -1349,6 +1451,9 @@ class Preparation:
     pool: tuple[ApprovedOpportunity, ...]
     selected: tuple[tuple[str, str, str], ...]  # slot, opportunity ID, family
     retired: tuple[str, ...] = ()
+    adjudicator: adjudication.Adjudicator | None = dataclass_field(
+        default=None, compare=False, repr=False,
+    )
 
     @property
     def references(self):
@@ -1357,8 +1462,20 @@ class Preparation:
         for slot, id_, family in self.selected:
             if family != "REFERENCE_IDENTIFICATION":
                 continue
-            relationship = _relationship(items[id_].verdict, self.index, slot)
-            if relationship is None or reference_relationship_defects(relationship, self.index):
+            item = items[id_]
+            relationship = _relationship(item.verdict, self.index, slot)
+            defects = (
+                reference_relationship_defects(relationship, self.index) if relationship else ()
+            )
+            allowed = not defects
+            if defects and self.adjudicator and all(
+                row.code == "nonreferential_pronoun" for row in defects
+            ):
+                case = _reference_case(item.proposal, self.index, relationship)
+                allowed = case.key in self.adjudicator.approve(
+                    self.index, [case], reserve=0, cached_only=True,
+                )
+            if relationship is None or not allowed:
                 raise DraftFailure(Defect(
                     "reference_resolution", "unapproved_reference", slot,
                     observed={"opportunity_id": id_},
@@ -1451,11 +1568,11 @@ class Preparation:
             ))
         return relation, options, key
 
-    def check_answers(self, draft):
+    def check_answers(self, draft, *, reserve=0, cached_only=False):
         """Bind categorical keys to the opportunity before assembling the question."""
         items = {item.proposal.id: item for item in self.pool}
         selected = {slot: items[id_] for slot, id_, _ in self.selected}
-        failures = []
+        cases = []
         for question in draft.questions:
             if question.family not in JUDGMENT | {"MATCHING_INFORMATION"}:
                 continue
@@ -1464,12 +1581,27 @@ class Preparation:
             answer = data.get("answer") or data["judgment"]["answer"]
             expected = item.verdict.answer
             if answer != expected:
-                failures.append(Defect(
-                    "reference_resolution", "opportunity_answer_changed", question.slot,
+                defect = Defect(
+                    "opportunity_answer_binding", "opportunity_answer_changed", question.slot,
+                    path=("questions", question.slot, "judgment" if question.family in JUDGMENT
+                          else "answer"),
                     observed={"opportunity_id": item.proposal.id, "answer": answer,
                               "evidence_identifiers": item.verdict.evidence_sentence_ids},
                     expected=f"Retain the independently determined answer {expected!r}.",
+                )
+                cases.append(adjudication.Case(
+                    defect,
+                    {"draft": data, "opportunity": item.proposal.model_dump(),
+                     "independent_verdict": item.verdict.model_dump()},
+                    tuple(item.verdict.evidence_sentence_ids),
                 ))
+        grants = self.adjudicator.approve(
+            self.index, cases, reserve=reserve, cached_only=cached_only,
+        ) if cases and self.adjudicator else set()
+        failures = [
+            replace(case.defect, stage="reference_resolution")
+            for case in cases if case.key not in grants
+        ]
         if failures:
             raise DraftFailure(*failures)
 

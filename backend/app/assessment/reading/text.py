@@ -45,6 +45,11 @@ def normal(text: str, *, ignore_case: bool = True, punctuation: str = "") -> str
     return normalize("NFC", text.casefold() if ignore_case else text)
 
 
+def judgment_label(answer: str) -> str:
+    label = answer.strip().upper()
+    return "NOT_GIVEN" if re.fullmatch(r"NOT(?:\s+|\s*_\s*)GIVEN", label) else label
+
+
 def word_count(text: str) -> int:
     return sum(any(character.isalnum() for character in token) for token in text.split())
 

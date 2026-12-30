@@ -218,7 +218,10 @@ def test_exhausted_malformed_reviewer_does_not_trigger_passage_regeneration():
 
 
 @pytest.mark.parametrize("outcome", ["fixed", "persistent", "period", "ellipsis", "ambiguous"])
-def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
+def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome, monkeypatch):
+    if outcome == "persistent":
+        monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+
     class ChoiceContent(Content):
         target = None
         authored = None
@@ -277,8 +280,9 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
         assert content.calls[-2:] == ["questions", "review"]
     elif outcome in {"fixed", "ellipsis", "ambiguous"}:
         assert result.module_id, result.reasons
-        assert content.calls[-5:] == [
-            "questions", "answer_semantics", "refine", "answer_semantics", "review",
+        assert content.calls[-6:] == [
+            "questions", "answer_semantics", "rejection_adjudication", "refine",
+            "answer_semantics", "review",
         ]
         original, repaired = store.candidates
         changed = {
