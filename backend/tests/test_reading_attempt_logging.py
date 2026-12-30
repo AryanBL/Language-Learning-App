@@ -452,7 +452,10 @@ def test_generation_timer_starts_at_first_passage_operation_started(tmp_path, mo
     final_result = (journal.path / "README.md").read_text().split("## Final result", 1)[1]
     assert f'"generation_started_at": "{metadata["generation_started_at"]}"' in final_result
     assert f'"generation_duration_ms": {metadata["generation_duration_ms"]}' in final_result
-    assert f'"generation_duration_seconds": {metadata["generation_duration_seconds"]}' in final_result
+    assert (
+        f'"generation_duration_seconds": {metadata["generation_duration_seconds"]}'
+        in final_result
+    )
 
 
 def test_interrupted_attempt_recovers_persisted_generation_timer(tmp_path, monkeypatch):
