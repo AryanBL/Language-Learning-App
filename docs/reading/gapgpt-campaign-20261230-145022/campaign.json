@@ -1,0 +1,1032 @@
+{
+  "campaign_id": "4df8bd6d-002c-4670-8b2d-90cac4a81421",
+  "status": "failed",
+  "started": {
+    "timestamp_utc": "2026-12-30T11:21:00.810882Z",
+    "timestamp_local": "2026-12-30T14:51:00.810882+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-30 14:51:00 +0330",
+    "filename": "20261230-145100+0330"
+  },
+  "completed": {
+    "timestamp_utc": "2026-12-30T11:26:22.896989Z",
+    "timestamp_local": "2026-12-30T14:56:22.896989+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-30 14:56:22 +0330",
+    "filename": "20261230-145622+0330"
+  },
+  "approved_sessions": 0,
+  "bank_approval_completed": false,
+  "sessions": {
+    "B2": {
+      "session_id": "4a318515-f435-4c26-a439-95a56e914a72",
+      "level": "B2",
+      "started": {
+        "timestamp_utc": "2026-12-30T11:21:01.668365Z",
+        "timestamp_local": "2026-12-30T14:51:01.668365+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 14:51:01 +0330",
+        "filename": "20261230-145101+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-30T11:26:22.655445Z",
+        "timestamp_local": "2026-12-30T14:56:22.655445+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 14:56:22 +0330",
+        "filename": "20261230-145622+0330"
+      },
+      "trace": "b2-4a318515-f435-4c26-a439-95a56e914a72/trace.json",
+      "outcome": "blocking_structural_defect",
+      "partial": false,
+      "blueprint_id": "B2",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "difficulty_counts": {},
+      "format_counts": {},
+      "allocation_deficits": null,
+      "passage_valid": false,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 9,
+        "request_budget_used": 9,
+        "call_counts": {
+          "refine": 2,
+          "passage": 2,
+          "questions": 1,
+          "opportunity_review": 2,
+          "passage_suitability": 1,
+          "question_feasibility": 1
+        },
+        "trace_usage": {
+          "operations": 9,
+          "input_tokens": {
+            "sum": 61653,
+            "observations": 9
+          },
+          "total_tokens": {
+            "sum": 77596,
+            "observations": 9
+          },
+          "output_tokens": {
+            "sum": 15943,
+            "observations": 9
+          },
+          "estimated_cost": {
+            "sum": 0.01881375,
+            "observations": 9
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 9
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 9
+          },
+          "requests_attempted": 9,
+          "responses_received": 9,
+          "cached_input_tokens": {
+            "sum": 4096,
+            "observations": 9
+          },
+          "validation_failures": 4,
+          "reported_total_tokens": {
+            "sum": 77596,
+            "observations": 9
+          },
+          "uncached_input_tokens": {
+            "sum": 57557,
+            "observations": 9
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 15943,
+            "observations": 9
+          }
+        }
+      },
+      "stages": {
+        "refinement": "failed",
+        "refine_draft": "passed"
+      },
+      "defects": [
+        {
+          "code": "refinement_unchanged",
+          "path": [
+            "module"
+          ],
+          "stage": "refinement",
+          "actual": "refinement_unchanged",
+          "entity": "module",
+          "category": "structural",
+          "expected": "Revise the prompt, options, answer, or evidence causing rejection.",
+          "observed": "refinement_unchanged",
+          "original": null,
+          "severity": null,
+          "competency": null,
+          "recoverability": "repair_component",
+          "rejection_code": "refinement_unchanged",
+          "passage_context": {
+            "passage": "passage-a",
+            "paragraphs": [],
+            "sentence_ids": [],
+            "question_prompt": null,
+            "full_passage_in_packet": true
+          },
+          "immutable_fields": [
+            "passage",
+            "paragraph_ids",
+            "sentence_ids",
+            "group_banks",
+            "question_ids",
+            "allocation",
+            "unaffected_slots"
+          ],
+          "required_correction": "Revise the prompt, options, answer, or evidence causing rejection.",
+          "available_identifiers": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "d7",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5"
+          ]
+        }
+      ],
+      "first_failing_stage": "refinement",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 1,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "suitability_schema_corrections": 0,
+          "opportunity_schema_corrections": 0,
+          "opportunity_review_schema_corrections": 1,
+          "opportunity_semantic_revisions": 0,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 2,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 9,
+        "logical_operations_completed": 9,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 9,
+          "requests_attempted": 9,
+          "responses_received": 9,
+          "validation_failures": 4,
+          "input_tokens": {
+            "sum": 61653,
+            "observations": 9
+          },
+          "output_tokens": {
+            "sum": 15943,
+            "observations": 9
+          },
+          "total_tokens": {
+            "sum": 77596,
+            "observations": 9
+          },
+          "reported_total_tokens": {
+            "sum": 77596,
+            "observations": 9
+          },
+          "cached_input_tokens": {
+            "sum": 4096,
+            "observations": 9
+          },
+          "uncached_input_tokens": {
+            "sum": 57557,
+            "observations": 9
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 9
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 9
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 15943,
+            "observations": 9
+          },
+          "estimated_cost": {
+            "sum": 0.01881375,
+            "observations": 9
+          }
+        },
+        "http_attempts_by_stage": {
+          "opportunity_review": 2,
+          "passage": 2,
+          "passage_suitability": 1,
+          "question_feasibility": 1,
+          "questions": 1,
+          "refine": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 9
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 9
+        },
+        "observed_content_responses": 9,
+        "decoded_json_responses": 9,
+        "structurally_valid_responses": 5,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "opportunity_answer_changed",
+        "opportunity_answer_changed",
+        "refinement_unchanged"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "cb35363a-04ad-4a7b-ac08-4a125847a85d",
+          "status": "rejected",
+          "attempt_id": "f29a2f7e-8462-4626-a9fe-2ec70921be83",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 720,
+          "final_words": 943,
+          "stages": {
+            "passage_draft": "passed",
+            "generate_draft": "passed",
+            "questions_draft": "passed",
+            "question_preflight": "passed",
+            "passage_length_check": "passed",
+            "reference_resolution": "failed",
+            "opportunity_review_draft": "passed",
+            "passage_suitability_draft": "passed",
+            "question_feasibility_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "opportunity_answer_changed",
+              "path": [
+                "questions",
+                "q-a-3"
+              ],
+              "stage": "reference_resolution",
+              "actual": {
+                "answer": "gives back money or benefit",
+                "evidence": [
+                  "b2"
+                ],
+                "opportunity_id": "q03"
+              },
+              "entity": "q-a-3",
+              "category": "structural",
+              "expected": "Retain the independently determined answer 'the benefit or income the garden produces'.",
+              "observed": {
+                "answer": "gives back money or benefit",
+                "evidence": [
+                  "b2"
+                ],
+                "opportunity_id": "q03"
+              },
+              "original": null,
+              "severity": null,
+              "competency": null,
+              "recoverability": "repair_component",
+              "rejection_code": "opportunity_answer_changed",
+              "passage_context": {
+                "passage": "passage-a",
+                "paragraphs": [
+                  {
+                    "ref": "b",
+                    "text": "To understand our concern, it may help to know some of the background. The library has faced budget cuts for several years, and the council has argued that the garden, which is small and rarely used for events, costs more to maintain than it returns. We accept this. The library needs money, and we are not suggesting that it should spend funds it does not have. Yet the car park proposal is not the only option. A local business has already offered to sponsor the garden for three years, and two volunteers have said they would take care of the plants. This suggests that the financial argument, while real, is not as simple as it first appears. The council's figures also include the cost of a new car park sign, which the sponsor would not pay, so the comparison is not entirely fair."
+                  }
+                ],
+                "sentence_ids": [
+                  "b1",
+                  "b2",
+                  "b3",
+                  "b4",
+                  "b5",
+                  "b6",
+                  "b7",
+                  "b8"
+                ],
+                "question_prompt": "In paragraph b, what does the word \"returns\" most nearly mean in the phrase \"costs more to maintain than it returns\"?",
+                "full_passage_in_packet": true
+              },
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "required_correction": "Retain the independently determined answer 'the benefit or income the garden produces'.",
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i",
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7",
+                "b8",
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "d7",
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "i1",
+                "i2",
+                "i3",
+                "i4",
+                "i5"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "bfdf6df7-5a5a-48e0-980e-36e77a1f9048",
+          "status": "rejected",
+          "attempt_id": "f29a2f7e-8462-4626-a9fe-2ec70921be83",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+          "candidate_attempt": 1,
+          "refinement_attempt": 1,
+          "initial_words": null,
+          "final_words": null,
+          "stages": {
+            "refine_draft": "passed",
+            "reference_resolution": "failed"
+          },
+          "defects": [
+            {
+              "code": "opportunity_answer_changed",
+              "path": [
+                "questions",
+                "q-a-3"
+              ],
+              "stage": "reference_resolution",
+              "actual": {
+                "answer": "produces in benefit or income",
+                "evidence": [
+                  "b2"
+                ],
+                "opportunity_id": "q03"
+              },
+              "entity": "q-a-3",
+              "category": "structural",
+              "expected": "Retain the independently determined answer 'the benefit or income the garden produces'.",
+              "observed": {
+                "answer": "produces in benefit or income",
+                "evidence": [
+                  "b2"
+                ],
+                "opportunity_id": "q03"
+              },
+              "original": null,
+              "severity": null,
+              "competency": null,
+              "recoverability": "repair_component",
+              "rejection_code": "opportunity_answer_changed",
+              "passage_context": {
+                "passage": "passage-a",
+                "paragraphs": [
+                  {
+                    "ref": "b",
+                    "text": "To understand our concern, it may help to know some of the background. The library has faced budget cuts for several years, and the council has argued that the garden, which is small and rarely used for events, costs more to maintain than it returns. We accept this. The library needs money, and we are not suggesting that it should spend funds it does not have. Yet the car park proposal is not the only option. A local business has already offered to sponsor the garden for three years, and two volunteers have said they would take care of the plants. This suggests that the financial argument, while real, is not as simple as it first appears. The council's figures also include the cost of a new car park sign, which the sponsor would not pay, so the comparison is not entirely fair."
+                  }
+                ],
+                "sentence_ids": [
+                  "b1",
+                  "b2",
+                  "b3",
+                  "b4",
+                  "b5",
+                  "b6",
+                  "b7",
+                  "b8"
+                ],
+                "question_prompt": "In paragraph b, what does the word \"returns\" most nearly mean in the phrase \"costs more to maintain than it returns\"?",
+                "full_passage_in_packet": true
+              },
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "required_correction": "Retain the independently determined answer 'the benefit or income the garden produces'.",
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i",
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7",
+                "b8",
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "d7",
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "i1",
+                "i2",
+                "i3",
+                "i4",
+                "i5"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "2642f65c-0956-474c-b776-0c074ff94b3f",
+          "status": "rejected",
+          "attempt_id": "f29a2f7e-8462-4626-a9fe-2ec70921be83",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+          "candidate_attempt": 1,
+          "refinement_attempt": 2,
+          "initial_words": null,
+          "final_words": null,
+          "stages": {
+            "refinement": "failed",
+            "refine_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "refinement_unchanged",
+              "path": [
+                "module"
+              ],
+              "stage": "refinement",
+              "actual": "refinement_unchanged",
+              "entity": "module",
+              "category": "structural",
+              "expected": "Revise the prompt, options, answer, or evidence causing rejection.",
+              "observed": "refinement_unchanged",
+              "original": null,
+              "severity": null,
+              "competency": null,
+              "recoverability": "repair_component",
+              "rejection_code": "refinement_unchanged",
+              "passage_context": {
+                "passage": "passage-a",
+                "paragraphs": [],
+                "sentence_ids": [],
+                "question_prompt": null,
+                "full_passage_in_packet": true
+              },
+              "immutable_fields": [
+                "passage",
+                "paragraph_ids",
+                "sentence_ids",
+                "group_banks",
+                "question_ids",
+                "allocation",
+                "unaffected_slots"
+              ],
+              "required_correction": "Revise the prompt, options, answer, or evidence causing rejection.",
+              "available_identifiers": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i",
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7",
+                "b8",
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "d7",
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "f1",
+                "f2",
+                "f3",
+                "f4",
+                "f5",
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "i1",
+                "i2",
+                "i3",
+                "i4",
+                "i5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "session_id": "9857ae7e-80e5-4380-ae14-8650af440a7f",
+      "level": "C1",
+      "started": {
+        "timestamp_utc": "2026-12-30T11:21:01.668730Z",
+        "timestamp_local": "2026-12-30T14:51:01.668730+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 14:51:01 +0330",
+        "filename": "20261230-145101+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-30T11:25:46.101818Z",
+        "timestamp_local": "2026-12-30T14:55:46.101818+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 14:55:46 +0330",
+        "filename": "20261230-145546+0330"
+      },
+      "trace": "c1-9857ae7e-80e5-4380-ae14-8650af440a7f/trace.json",
+      "outcome": "blocking_contract_defect",
+      "partial": false,
+      "blueprint_id": "C1",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
+      "response_decoded": true,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "difficulty_counts": {
+        "A2": 2,
+        "B1": 2,
+        "B2": 1,
+        "C1": 3,
+        "C2": 2
+      },
+      "format_counts": {
+        "SHORT_ANSWER": 1,
+        "MULTIPLE_CHOICE": 6,
+        "SENTENCE_COMPLETION": 1,
+        "TRUE_FALSE_NOT_GIVEN": 2
+      },
+      "allocation_deficits": null,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 5,
+        "request_budget_used": 5,
+        "call_counts": {
+          "passage": 1,
+          "questions": 1,
+          "opportunity_review": 1,
+          "passage_suitability": 1,
+          "question_feasibility": 1
+        },
+        "trace_usage": {
+          "operations": 5,
+          "input_tokens": {
+            "sum": 32709,
+            "observations": 5
+          },
+          "total_tokens": {
+            "sum": 49291,
+            "observations": 5
+          },
+          "output_tokens": {
+            "sum": 16582,
+            "observations": 5
+          },
+          "estimated_cost": {
+            "sum": 0.01485555,
+            "observations": 5
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "requests_attempted": 5,
+          "responses_received": 5,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "validation_failures": 1,
+          "reported_total_tokens": {
+            "sum": 49291,
+            "observations": 5
+          },
+          "uncached_input_tokens": {
+            "sum": 32709,
+            "observations": 5
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 16582,
+            "observations": 5
+          }
+        }
+      },
+      "stages": {
+        "draft_schema": "failed",
+        "passage_draft": "passed",
+        "question_preflight": "passed",
+        "passage_length_check": "passed",
+        "opportunity_review_draft": "passed",
+        "passage_suitability_draft": "passed",
+        "question_feasibility_draft": "passed"
+      },
+      "defects": [
+        {
+          "code": "allocation",
+          "path": [
+            "questions"
+          ],
+          "stage": "draft_schema",
+          "actual": "allocation",
+          "entity": "module",
+          "category": "contract",
+          "expected": "Use each supplied slot and its assigned question family exactly once.",
+          "observed": "allocation",
+          "original": null,
+          "severity": null,
+          "competency": null,
+          "actual_count": 11,
+          "expected_count": 10,
+          "recoverability": "retry_response",
+          "rejection_code": "allocation",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Use each supplied slot and its assigned question family exactly once.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "draft_schema",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 0,
+          "suitability_schema_corrections": 0,
+          "opportunity_schema_corrections": 0,
+          "opportunity_review_schema_corrections": 0,
+          "opportunity_semantic_revisions": 0,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 5,
+        "logical_operations_completed": 5,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 5,
+          "requests_attempted": 5,
+          "responses_received": 5,
+          "validation_failures": 1,
+          "input_tokens": {
+            "sum": 32709,
+            "observations": 5
+          },
+          "output_tokens": {
+            "sum": 16582,
+            "observations": 5
+          },
+          "total_tokens": {
+            "sum": 49291,
+            "observations": 5
+          },
+          "reported_total_tokens": {
+            "sum": 49291,
+            "observations": 5
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "uncached_input_tokens": {
+            "sum": 32709,
+            "observations": 5
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 5
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 16582,
+            "observations": 5
+          },
+          "estimated_cost": {
+            "sum": 0.01485555,
+            "observations": 5
+          }
+        },
+        "http_attempts_by_stage": {
+          "opportunity_review": 1,
+          "passage": 1,
+          "passage_suitability": 1,
+          "question_feasibility": 1,
+          "questions": 1
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 5
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 5
+        },
+        "observed_content_responses": 5,
+        "decoded_json_responses": 5,
+        "structurally_valid_responses": 4,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "allocation"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "4c041693-fdd5-495d-8432-0c9438e7c17f",
+          "status": "rejected",
+          "attempt_id": "60b0782d-2401-4324-b8fc-1b8c0721c014",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 940,
+          "final_words": 940,
+          "stages": {
+            "draft_schema": "failed",
+            "passage_draft": "passed",
+            "question_preflight": "passed",
+            "passage_length_check": "passed",
+            "opportunity_review_draft": "passed",
+            "passage_suitability_draft": "passed",
+            "question_feasibility_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "allocation",
+              "path": [
+                "questions"
+              ],
+              "stage": "draft_schema",
+              "actual": "allocation",
+              "entity": "module",
+              "category": "contract",
+              "expected": "Use each supplied slot and its assigned question family exactly once.",
+              "observed": "allocation",
+              "original": null,
+              "severity": null,
+              "competency": null,
+              "actual_count": 11,
+              "expected_count": 10,
+              "recoverability": "retry_response",
+              "rejection_code": "allocation",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Use each supplied slot and its assigned question family exactly once.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
