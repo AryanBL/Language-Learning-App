@@ -725,13 +725,17 @@ def _normalize_review(raw, data, records):
     return {**raw, "units": units}
 
 
-def _response_records(exc, raw, data):
+def _response_records(exc, raw, data, *, passage_response=False):
     """Attach the rejected record and its assigned reading operation to response defects."""
     plan = _review_scope(data) if "public" in data else {
         row["slot"]: row for slot in data.get("slots", ()) for row in slot["questions"]
     }
     defects = []
     for defect in exc.defects:
+        if passage_response and defect.code == "schema_validation" and len(defect.path) <= 1:
+            # Envelope errors have no passage record to repair. The journal holds the raw reply.
+            defects.append(replace(defect, actual=None))
+            continue
         original, entity = raw, defect.entity
         if defect.path and isinstance(raw, dict):
             field, *location = defect.path
@@ -4868,7 +4872,9 @@ def _generate(
                                 failure_stage=exc.defects[0].stage)
                     if str(exc) == "schema_validation":
                         call["schema_error_paths"] = [item.path for item in exc.defects]
-                    raise _response_records(exc, raw, data) from None
+                    raise _response_records(
+                        exc, raw, data, passage_response=schema is scoped.PassageResponse,
+                    ) from None
                 finally:
                     if isinstance(content, ConfiguredContent):
                         content.persist_attempt = content.compatibility_room = None

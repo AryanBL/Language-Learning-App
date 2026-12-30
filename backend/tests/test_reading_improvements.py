@@ -940,6 +940,7 @@ def test_recovery_attempts_bounded():
 
 @pytest.fixture
 def recovery_database(database, monkeypatch):
+    monkeypatch.setenv("READING_TRANSPORT_RETRIES", "0")
     migrate(database)
     return database
 
@@ -957,7 +958,7 @@ class RecoveryFixture:
     def complete(self, schema, operation, data, system):
         self.calls.append((operation, data, system))
         if self.pending and operation == "review":
-            raise bank.ProviderError("rate_limit")
+            raise bank.ProviderError("timeout")
         if operation == "generate":
             # Use identical source prose when a test repeats an allocation.
             data = {**data, "_candidate_id": "pending-review-regression"}

@@ -171,6 +171,10 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             content.settings = content.settings.model_copy(
                 update={"reading_review_model": "gpt-4.1"},
             )
+            assert bank.resume_review(db, pending["id"], content) is None
+            pending["provenance"]["recovery"]["next_eligible_at"] = "2000-01-01T00:00:00Z"
+        with diagnostic.disposable_bank(database) as db:
+            diagnostic.checkpoint(db, pending)
             held = bank.resume_review(db, pending["id"], content)
             assert held.reasons == ("stage_configuration_changed",)
 
