@@ -7,7 +7,7 @@ from itertools import combinations
 from .assembly import identifier
 from .defects import Defect, DraftFailure, feedback_records
 from .text import normal
-from .validation import review_prompt_issues
+from .validation import judgment_proposition, review_prompt_issues
 
 
 def dependency_links(assembly, review):
@@ -58,6 +58,18 @@ def _edit_rule(record, question):
     field = record["path"][2:]
     observed = record.get("observed")
     reference = question["family"] == "REFERENCE_IDENTIFICATION"
+    if code == "invalid_judgment_proposition":
+        return "rewrite_judgment_proposition", [["prompt"]]
+    if code == "opportunity_answer_changed" and record["stage"] == "answer_semantics":
+        fields = [["prompt"]]
+        if question.get("options") and observed["problem_field"] == "keyed_option":
+            fields.append(["options", question["answer"]])
+        if question.get("options") and observed["semantic_verdict"] == "ambiguous":
+            fields.extend(
+                ["options", option["ref"]] for option in question["options"]
+                if option["ref"] != question["answer"]
+            )
+        return "restore_answer_in_context", fields
     if reference and code in {
         "review_reference", "review_ambiguous", "review_ambiguity", "review_unanswerable",
         "review_disagreement", "unapproved_reference",
@@ -141,7 +153,8 @@ def repair_feedback(defects, previous, slots, scope, assembly, index, *, namespa
                     key: question[key] for key in ("expression", "referent", "additional_anchors")
                     if key in question
                 },
-                "independent": detail.get("anchors") or detail.get("evidence_identifiers") or [],
+                "independent": detail.get("reviewer_sentence_ids") or detail.get("anchors")
+                or detail.get("evidence_identifiers") or [],
             },
             repair_action=action,
             editable_fields=fields,
@@ -161,7 +174,25 @@ def repair_feedback(defects, previous, slots, scope, assembly, index, *, namespa
             "passage_version", "blueprint_version", "blueprint_hash", "competency", "difficulty",
             "unaffected_keys", "unaffected_evidence",
         ]
+        if pins_answer(record):
+            record["immutable_fields"] += ["approved_opportunity", "private_key"]
     return records
+
+
+def pins_answer(record):
+    return record.get("repair_action") in {
+        "rewrite_judgment_proposition", "restore_answer_in_context",
+    }
+
+
+def pinned_answer_slots(records):
+    return {row["slot_id"] for row in records if pins_answer(row)}
+
+
+def semantic_repair_slots(records):
+    return {
+        row["slot_id"] for row in records if row.get("repair_action") == "restore_answer_in_context"
+    }
 
 
 def merge_feedback(before, after):
@@ -196,12 +227,20 @@ def enforce_edit_scope(before, after, scope, defects):
     """Compare actual changes to the backend's field-level repair plan."""
     old, new = _questions(before, scope), _questions(after, scope)
     for slot in sorted(scope):
-        rules = [
-            row["editable_fields"] for row in defects
+        records = [
+            row for row in defects
             if row.get("slot_id") == slot and row["code"] not in {
                 "refinement_scope", "refinement_unchanged",
             }
         ]
+        if any(pins_answer(row) for row in records):
+            for path in _changed_fields(old[slot], new[slot]):
+                if path in {("answer",), ("normalization",), ("judgment", "answer")}:
+                    raise DraftFailure(Defect(
+                        "refinement", "refinement_scope", slot, path=("questions", slot, *path),
+                        expected="Preserve the frozen private answer and normalization.",
+                    ))
+        rules = [row["editable_fields"] for row in records]
         if not rules or None in rules:
             continue
         allowed = [("justification",), *(tuple(path) for rule in rules for path in rule)]
@@ -225,7 +264,10 @@ def _questions(draft, scope):
 def _content(question):
     content = {key: value for key, value in question.items() if key != "justification"}
     # Exact answer and citation changes, including casing, can correct a defect.
-    content["prompt"] = normal(question["prompt"], punctuation=".!?")
+    prompt = question["prompt"]
+    content["prompt"] = normal(prompt, punctuation=".!?")
+    if "judgment" in question and not judgment_proposition(prompt):
+        content["prompt"] = normal(prompt)
     return content
 
 
@@ -253,7 +295,9 @@ def _defect_key(record):
         "review_answerability": "review_unanswerable",
     }.get(record["code"], record["code"])
     field = record.get("path", [])[2:]
-    option = field[1] if len(field) == 2 and field[0] == "options" else None
+    option = field[1] if (
+        code != "opportunity_answer_changed" and len(field) == 2 and field[0] == "options"
+    ) else None
     return record["stage"], code, record.get("entity"), option
 
 

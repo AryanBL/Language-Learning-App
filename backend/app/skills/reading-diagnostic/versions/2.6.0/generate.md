@@ -2,7 +2,12 @@
 
 Use the frozen sentence index and the question_blueprints provided by the backend. Write the assigned format around the tested concept and required reading operation. Keep the approved answer defensible in the final wording when supplied. For a deferred extract, formulate a precise question with one contiguous source answer of at most twelve words. Make the stem precise enough to determine the intended person, time, quantity, contrast or relationship. Use the backend's reading_scope and cite the decisive evidence separately. A question may require full-passage context and a focused citation.
 
-For choice and matching questions, make exactly one keyed option express the supplied `question_blueprints.correct_answer`. Use wording that fits the final stem, preserves the approved meaning and retains any material limits. A post-authoring review evaluates changed wording using the full passage and final options.
+For choice and matching questions, make exactly one keyed option express the supplied `question_blueprints.correct_answer` in context. For sentence completion and matching sentence endings, read the stem with the keyed completion inserted. The resulting sentence must be grammatical and preserve the approved meaning. Use the stem to supply context without repeating it in the gap. Copy extractive completions as contiguous passage wording within the slot's word limit. For short answers, make every keyed extract fully answer the exact stem.
+
+Write True/False/Not Given and Yes/No/Not Given prompts as standalone declarative propositions. Use statement word order and omit the question mark. The learner judges the statement against the passage.
+
+- “Does the passage claim that the library scheme was the only cause?” is an invalid judgment prompt.
+- “The passage claims that the library scheme was the only cause.” is a valid judgment prompt.
 
 Generate distractors only for the selected choice items. Derive a likely learner error from the
 specific concept and reasoning operation and check it against the passage. For an explicit fact, a nearby detail with the wrong owner can be attractive and directly eliminable. For an advanced argument, a qualification applied too broadly can be attractive and require checking the writer's actual scope. Use only errors that fit the passage and intended difficulty. Keep options parallel where appropriate and check that each competing answer fails the exact stem. For matching, build a coherent shared option bank with plausible spare options and unique keys

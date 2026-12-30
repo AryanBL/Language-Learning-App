@@ -148,7 +148,10 @@ GUIDANCE = {
     "review_extract_variants": (
         "Keep independently confirmed equivalents and cite their source, or narrow the prompt."
     ),
-    "invalid_judgment_proposition": "Write one specific proposition the passage can adjudicate.",
+    "invalid_judgment_proposition": (
+        "Rewrite the prompt as one standalone declarative proposition the passage can "
+        "adjudicate. Use subject–verb statement order and omit the question mark."
+    ),
     "review_coverage": "Return one unit for each requested question, including missing_ids.",
     "unexpected_review_unit": "Return only the requested question slots.",
     "duplicate_review_identifier": "Return exactly one unit per requested question.",
@@ -264,6 +267,7 @@ def default_path(code, entity):
         "review_unanswerable": "prompt",
         "review_external_knowledge": "prompt",
         "duplicate_prompt": "prompt",
+        "invalid_judgment_proposition": "prompt",
         "duplicate_option": "options",
     }.get(code)
     if entity.startswith("q-"):

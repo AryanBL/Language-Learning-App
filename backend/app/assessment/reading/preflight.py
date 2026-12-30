@@ -18,7 +18,7 @@ from .draft_contracts import DraftReference, Excerpt, Ref
 from .evidence import resolve_excerpt, spans_overlap
 from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
-from .text import EXTRACTIVE_NORMALIZATION, normal, normalization, resolve_extract, word_count
+from .text import normal, resolve_extract, word_count
 
 SUITABILITY = "passage_suitability"
 PLANNING = "question_feasibility"
@@ -1316,26 +1316,18 @@ class Preparation:
         return relation, options, key
 
     def check_answers(self, draft):
-        """Check exact judgment, paragraph, and extractive answers against preflight."""
+        """Bind categorical keys to the opportunity before assembling the question."""
         items = {item.proposal.id: item for item in self.pool}
         selected = {slot: items[id_] for slot, id_, _ in self.selected}
         failures = []
         for question in draft.questions:
-            if question.family not in EXTRACTIVE | JUDGMENT | {"MATCHING_INFORMATION"}:
+            if question.family not in JUDGMENT | {"MATCHING_INFORMATION"}:
                 continue
             item = selected[question.slot]
             data = question.model_dump()
             answer = data.get("answer") or data["judgment"]["answer"]
             expected = item.verdict.answer
-            if question.family in EXTRACTIVE:
-                if expected is None:
-                    continue
-                agrees = normalization(expected, EXTRACTIVE_NORMALIZATION) in {
-                    normalization(value, EXTRACTIVE_NORMALIZATION) for value in answer
-                }
-            else:
-                agrees = answer == expected
-            if not agrees:
+            if answer != expected:
                 failures.append(Defect(
                     "reference_resolution", "opportunity_answer_changed", question.slot,
                     observed={"opportunity_id": item.proposal.id, "answer": answer,

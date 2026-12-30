@@ -244,8 +244,13 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
                 mismatch = next(
                     d for d in data["defects"] if d["code"] == "opportunity_answer_changed"
                 )
-                assert mismatch["repair_action"] == "restore_approved_choice"
-                assert mismatch["editable_fields"] is None
+                assert mismatch["repair_action"] == "restore_answer_in_context"
+                assert mismatch["editable_fields"] == (
+                    [["prompt"], ["options", original["answer"]]]
+                    + ([["options", option["ref"]] for option in original["options"]
+                        if option["ref"] != original["answer"]] if outcome == "ambiguous" else [])
+                )
+                assert "private_key" in mismatch["immutable_fields"]
                 assert mismatch["observed"]["approved_answer"] == blueprint["correct_answer"]
                 assert mismatch["supporting_evidence"]["independent"] == list(
                     blueprint["supporting_sentence_ids"]
@@ -258,7 +263,7 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
                         row for row in replacement["options"] if row["ref"] == replacement["answer"]
                     )
                     option["text"] += " again"
-            if outcome == "ambiguous" and data.get("segment") == "answer_semantics":
+            if outcome == "ambiguous" and self.calls[-2:] == ["questions", "answer_semantics"]:
                 for verdict in response["verdicts"]:
                     verdict.update(verdict="ambiguous", unique=False)
             return response, model, usage
@@ -272,7 +277,9 @@ def test_choice_answer_mismatch_repairs_the_original_opportunity(outcome):
         assert content.calls[-2:] == ["questions", "review"]
     elif outcome in {"fixed", "ellipsis", "ambiguous"}:
         assert result.module_id, result.reasons
-        assert content.calls[-4:] == ["questions", "answer_semantics", "refine", "review"]
+        assert content.calls[-5:] == [
+            "questions", "answer_semantics", "refine", "answer_semantics", "review",
+        ]
         original, repaired = store.candidates
         changed = {
             unit["id"] for unit, after in zip(
@@ -318,7 +325,7 @@ def test_equivalent_verdict_cannot_override_the_final_blind_solve():
             if stage == "answer_semantics":
                 for verdict in payload["verdicts"]:
                     verdict.update(verdict="equivalent", unique=True, grounded=True,
-                                   question_compatible=True)
+                                   question_compatible=True, problem_field=None)
             if stage == "review" and self.calls.count(stage) == 1:
                 assert not {"comparisons", "approved_answer", "keyed_option"} & data.keys()
                 unit = next(row for row in payload["units"] if row["question"] == self.target)

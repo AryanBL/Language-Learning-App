@@ -945,8 +945,9 @@ def _english_slot_guidance(questions):
     if families & EXTRACTIVE:
         limits = ", ".join(f"{q['slot']}: {q['max_words']}" for q in questions if "max_words" in q)
         lines.append(
-            "Reserve a separate fact for each extract. Every entry in the answer array must be "
-            "a complete answer copied as a continuous phrase from one cited excerpt. Keep it "
+            "Reserve a separate fact for each extract. Copy each answer as a continuous phrase "
+            "from one cited excerpt. In sentence completion, copy only the words needed in "
+            "the gap. The completed sentence carries the approved meaning. Keep each extract "
             "out of all question and option text. Include additional variants only if each "
             "one independently answers the prompt, occurs verbatim and fits the word limit."
         )
@@ -982,8 +983,11 @@ def _segment_prompt(segment, data):
             "a JSON boolean, including false when options cannot be reused. Use empty headers "
             "outside tables. Each choice question has four options with refs a–d. "
             "For true/false and writer-claim questions, put answer and evidence inside "
-            "judgment. Write one specific, decidable proposition per question. Judgments can "
-            "stand alone. Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
+            "judgment. Write one standalone declarative proposition in subject–verb order. "
+            "The interrogative “Does the passage claim that the library scheme was the only "
+            "cause?” is invalid. The declarative “The passage claims that the library scheme "
+            "was the only cause.” is valid. "
+            "Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
             "For NOT_GIVEN use evidence.kind=not_given with searched (all paragraph refs, in any "
             "order), support_absent, contradiction_absent and nearby (an array of excerpts). "
             "Leave anchors out of NOT_GIVEN evidence. Give one short justification per "
@@ -2872,7 +2876,7 @@ def _trace(ctx):
     }
 
 
-def _repair_opportunities(preparation, scope, defects):
+def _repair_opportunities(preparation, scope, defects, *, history=()):
     installed = {slot: (id_, family) for slot, id_, family in preparation.selected}
     used = {id_ for _, id_, _ in preparation.selected} | set(preparation.retired)
     by_id = {item.proposal.id: item for item in preparation.pool}
@@ -2882,6 +2886,10 @@ def _repair_opportunities(preparation, scope, defects):
             continue
         selected = by_id[installed[slot][0]].proposal
         defect["opportunity_id"] = selected.id
+        if refinement.pins_answer(defect):
+            if history and (before := history[-1]["before"].get(slot)):
+                defect["previous_repair_input"] = before
+            continue
         defect["alternative_opportunities"] = [
             {"id": a.proposal.id, "concept": a.proposal.concept, "families": a.families}
             for a in preparation.pool
@@ -2986,6 +2994,10 @@ def _replacement_plan(
 
 
 def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, previous_repairs):
+    scope = scope - refinement.pinned_answer_slots(defects)
+    if not scope:
+        return None
+    defects = [item for item in defects if item.get("slot_id") in scope]
     if not previous_repairs and any(
         item.get("repair_action") == "restore_approved_choice" for item in defects
     ):
@@ -3032,7 +3044,7 @@ def _check_frozen_prose(previous, successor):
         raise DraftFailure(Defect("refinement", "refinement_scope", slot))
 
 
-def _check_refinement(original, successor, scope=()):
+def _check_refinement(original, successor, scope=(), *, pinned_answers=()):
     candidate = successor.candidate
     if original is None:
         require(candidate.generation.replaces_candidate_id is None, "refinement_lineage")
@@ -3067,9 +3079,21 @@ def _check_refinement(original, successor, scope=()):
         unchanged = old.public == new.public and old_keys[unit_id] == new_keys[unit_id]
         if slot not in scope and not unchanged:
             raise DraftFailure(Defect("refinement", "refinement_scope", slot))
+        if slot in pinned_answers:
+            old_key, new_key = old_keys[unit_id], new_keys[unit_id]
+            if old_key.answer != new_key.answer or old_key.normalization != new_key.normalization:
+                raise DraftFailure(Defect(
+                    "refinement", "refinement_scope", slot, path=("questions", slot, "answer"),
+                    expected="Preserve the frozen private answer and normalization.",
+                ))
 
 
 def _validation_defect(exc, stage, assembly: Assembly):
+    if str(exc) == "invalid_judgment_proposition" and (slot := assembly.entity(exc.entity)):
+        return DraftFailure(Defect(
+            stage, str(exc), slot, path=("questions", slot, "prompt"),
+            observed=exc.observed, actual=exc.observed["prompt"],
+        ))
     if str(exc) == "cross_question_leakage" and exc.observed:
         target = assembly.entity(exc.entity)
         clues = [assembly.entity(ref) for ref in exc.observed["clue_units"]]
@@ -4079,6 +4103,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                     semantic_review.verify_answers(
                         assembly, lambda schema, packet: ask(review_context, schema, packet),
                         provenance.setdefault("answer_semantic_verdicts", {}),
+                        repaired_slots=refinement.semantic_repair_slots(
+                            meta.get("refinement_review_defects", ()),
+                        ),
                         room=room, reserve=int(cached_review is None), checkpoint=persist,
                     )
                     checking_semantics = False
@@ -4232,7 +4259,9 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
         previous_call_count = len(calls)
         try:
             preparation = assembly.preparation
-            repair["defects"] = _repair_opportunities(preparation, scope, repair["defects"])
+            repair["defects"] = _repair_opportunities(
+                preparation, scope, repair["defects"], history=refinement_history,
+            )
             trial = _maybe_reassign(
                 ctx, preparation, allocations, scope, repair["defects"], previous,
                 previous_repairs=bool(refinement_history),
@@ -4272,7 +4301,10 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 preparation=preparation,
             )
             successor = _validate_assembly(successor, ctx, next_allocations, provenance, "refine")
-            _check_refinement(assembly, successor, scope)
+            _check_refinement(
+                assembly, successor, scope,
+                pinned_answers=refinement.pinned_answer_slots(repair["defects"]),
+            )
             next_candidate = successor.candidate.model_copy(update={
                 "candidate_id": candidate.candidate_id, "generation": candidate.generation,
             })
@@ -5197,7 +5229,7 @@ def _generate(
                     namespace=identifier_namespace,
                 )
                 details["defects"] = _repair_opportunities(
-                    preparation, scope, details["defects"],
+                    preparation, scope, details["defects"], history=refinement_history,
                 )
                 trial = _maybe_reassign(
                     ctx, preparation, allocations, scope, details["defects"], previous_draft,
@@ -5305,7 +5337,10 @@ def _generate(
             )
             try:
                 if op != "refine" or original is not None:
-                    _check_refinement(original, result, scope)
+                    _check_refinement(
+                        original, result, scope,
+                        pinned_answers=refinement.pinned_answer_slots(details.get("defects", ())),
+                    )
                 elif candidate.generation.replaces_candidate_id != previous_id:
                     raise ReadingError("refinement_lineage")
             except DraftFailure:
@@ -5349,6 +5384,7 @@ def _generate(
             try:
                 semantic_review.verify_answers(
                     result, lambda schema, packet: ask(schema, "review", packet), answer_verdicts,
+                    repaired_slots=refinement.semantic_repair_slots(details.get("defects", ())),
                     room=room, reserve=1, checkpoint=checkpoint_review,
                 )
             except DraftFailure as exc:

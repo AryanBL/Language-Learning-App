@@ -499,21 +499,39 @@ class ReadingFixture:
         from . import preflight, semantic_review
         from .authoring import Generation
         from .contracts import MATCHING
-        from .text import normal
+        from .text import EXTRACTIVE_NORMALIZATION, normal, normalization
 
         segment = data.get("segment")
         if segment == semantic_review.PASSAGES:
             return self._compare_passages(data["comparisons"])
         if segment == semantic_review.ANSWERS:
-            return {"verdicts": [
-                {
-                    "slot": row["slot"], "verdict": "not_equivalent",
-                    "grounded": False, "question_compatible": False, "unique": False,
+            verdicts = []
+            for row in data["comparisons"]:
+                approved = row["approved_answer"]
+                if row.get("extractive"):
+                    same = all(
+                        normalization(value, EXTRACTIVE_NORMALIZATION)
+                        == normalization(approved, EXTRACTIVE_NORMALIZATION)
+                        for value in row["keyed_answer"]
+                    )
+                    field = "completion"
+                else:
+                    same = (
+                        semantic_review.choice_wording(row["keyed_option"]["text"])
+                        == semantic_review.choice_wording(approved)
+                    )
+                    field = "keyed_option"
+                verdicts.append({
+                    "slot": row["slot"], "verdict": "equivalent" if same else "not_equivalent",
+                    "problem_field": None if same else field,
+                    "grounded": same, "question_compatible": same, "unique": same,
                     "evidence_sentence_ids": row["evidence_identifiers"],
-                    "explanation": "The option differs from the scripted fixture answer.",
-                }
-                for row in data["comparisons"]
-            ]}
+                    "explanation": (
+                        "The key matches the scripted fixture answer." if same
+                        else "The key differs from the scripted fixture answer."
+                    ),
+                })
+            return {"verdicts": verdicts}
         if operation == "review":
             if self.draft is None:
                 raise ProviderError("configuration", "fixture")

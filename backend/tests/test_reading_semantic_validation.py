@@ -27,6 +27,17 @@ from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_evidence
 
 
+def _proposal(id_):
+    return SimpleNamespace(
+        id=id_, concept="Fixture concept", reasoning="Fixture reasoning",
+        competency="R02", difficulty="B2",
+    )
+
+
+def _key(unit_id, answer):
+    return SimpleNamespace(unit_id=unit_id, answer=answer, evidence=SimpleNamespace(anchors=[]))
+
+
 @pytest.mark.parametrize(("key", "verdict"), [
     ("b", "equivalent"), ("a", "not_equivalent"), ("b", "ambiguous"),
 ])
@@ -49,7 +60,7 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
     preparation = SimpleNamespace(
         index=index, selected=[(slot, opportunity, "VOCABULARY_IN_CONTEXT")],
         pool=[SimpleNamespace(
-            proposal=SimpleNamespace(id=opportunity), verdict=SimpleNamespace(
+            proposal=_proposal(opportunity), verdict=SimpleNamespace(
                 answer=recording["approved_answer"],
                 evidence_sentence_ids=recording["sentence_ids"],
             ),
@@ -57,7 +68,7 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
     )
     assembly = SimpleNamespace(
         preparation=preparation, questions={slot: question},
-        candidate=SimpleNamespace(private_answers=[SimpleNamespace(unit_id=slot, answer=key)]),
+        candidate=SimpleNamespace(private_answers=[_key(slot, key)]),
     )
     cache = {}
 
@@ -69,6 +80,7 @@ def test_recorded_gapgpt_wording_requires_contextual_verdict(key, verdict):
         assert {s["id"] for s in data["passage"]} == index.sentences.keys()
         return schema.model_validate({"verdicts": [{
             "slot": slot, "verdict": verdict, "grounded": key == "b",
+            "problem_field": None if verdict == "equivalent" else "keyed_option",
             "question_compatible": key == "b", "unique": verdict == "equivalent",
             "evidence_sentence_ids": ["b2"],
             "explanation": "The costs and returns describe financial benefit in paragraph b.",
@@ -119,7 +131,7 @@ def test_changed_shared_option_and_choice_retry_only_unresolved_answer():
     }
     pool = [
         SimpleNamespace(
-            proposal=SimpleNamespace(id=ref),
+            proposal=_proposal(ref),
             verdict=SimpleNamespace(answer="Later returns", evidence_sentence_ids=["a1"]),
         ) for ref in ("o-1", "o-2")
     ]
@@ -131,7 +143,7 @@ def test_changed_shared_option_and_choice_retry_only_unresolved_answer():
         ),
         candidate=SimpleNamespace(
             private_answers=[
-                SimpleNamespace(unit_id=unit, answer="x") for unit in ("unit-1", "unit-2")
+                _key(unit, "x") for unit in ("unit-1", "unit-2")
             ],
         ),
     )
@@ -142,7 +154,7 @@ def test_changed_shared_option_and_choice_retry_only_unresolved_answer():
         sent.append(data["comparisons"])
         return bank._validate_response(schema, {"verdicts": [{
             "slot": row["slot"], "verdict": "equivalent", "grounded": True,
-            "question_compatible": True, "unique": True,
+            "question_compatible": True, "unique": True, "problem_field": None,
             "evidence_sentence_ids": ["stale" if len(sent) == 1 and row["slot"] == "q-2" else "a1"],
             "explanation": "Both wordings express the same change to the returns schedule.",
         } for row in sent[-1]]})

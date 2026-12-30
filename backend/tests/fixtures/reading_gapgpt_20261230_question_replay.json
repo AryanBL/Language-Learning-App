@@ -1,0 +1,1164 @@
+{
+  "B2": {
+    "source_attempt": "attempt-1e420b83-7579-497b-826b-9a4cb195da9b",
+    "plan": {
+      "slot": "passage-a",
+      "band": "B2",
+      "genre": "formal_correspondence",
+      "topic": "public services",
+      "purpose": "correspondence",
+      "words": {
+        "min": 600,
+        "max": 950,
+        "target": 750
+      },
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R04",
+          "difficulty": "C1",
+          "opportunity_id": "mc-grey-area"
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R05",
+          "difficulty": "B2",
+          "opportunity_id": "mc-para-d-function"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "opportunity_id": "mc-support-vs-idea"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A2",
+          "opportunity_id": "sa-bin-process",
+          "max_words": 12
+        },
+        {
+          "slot": "q-a-5",
+          "family": "SHORT_ANSWER",
+          "competency": "R02",
+          "difficulty": "A2",
+          "opportunity_id": "sa-ref-followup",
+          "max_words": 12
+        },
+        {
+          "slot": "q-a-6",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R02",
+          "difficulty": "A2",
+          "opportunity_id": "sc-auth-advice",
+          "max_words": 12
+        },
+        {
+          "slot": "q-a-7",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R08",
+          "difficulty": "B1",
+          "opportunity_id": "tf-budget-cause"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R02",
+          "difficulty": "A2",
+          "opportunity_id": "tf-legal-advice-permitted"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "B2",
+          "opportunity_id": "vic-grey-area"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "YES_NO_NOT_GIVEN",
+          "competency": "R07",
+          "difficulty": "B2",
+          "opportunity_id": "yn-scheme-sole-cause"
+        }
+      ],
+      "word_budget": [
+        55,
+        86
+      ],
+      "groups": [],
+      "paragraphs": {
+        "min": 7,
+        "max": 11
+      },
+      "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+    },
+    "draft": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "When the Library Started Answering the Phone",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "When the local council announced that its library service would begin handling calls about missed bin collections, many residents were puzzled. The library had always been a place for borrowing books, using computers, and finding a quiet desk. Yet the council argued that libraries were already trusted public buildings with trained staff. Putting a phone line there, officials said, would bring basic services closer to people who rarely visited the main office."
+            },
+            {
+              "ref": "b",
+              "text": "The background was a familiar one. After several years of budget reductions, the council had fewer front-line staff. Residents complained that the central service desk closed before many finished work, and that telephone hold times could stretch past twenty minutes. At the same time, libraries remained open on Saturdays and some evenings. The council therefore proposed a shared arrangement: library workers would answer simple enquiries, while complex cases would be passed to the specialist team."
+            },
+            {
+              "ref": "c",
+              "text": "The scheme worked through a short list of steps. When a resident rang the library number, a librarian first checked whether the request involved a missing bin, a broken streetlight, or an overflowing public litter bin. If it did, the librarian recorded the address and the problem on a simple form. The details were then sent automatically to the correct department. The resident received a reference number by text or email. If the matter was not resolved within five working days, the same reference could be used to follow up."
+            },
+            {
+              "ref": "d",
+              "text": "Take one ordinary example. A woman in her seventies called about a bin that had not been emptied for two weeks. She had tried the main number twice but had given up because the recorded options confused her. The librarian asked three questions, entered the answers, and read the reference number aloud. Four days later, a collection crew arrived. The woman later said that the library felt less intimidating than the council office."
+            },
+            {
+              "ref": "e",
+              "text": "Other residents saw it differently. Some argued that libraries should not become call centres. A retired teacher pointed out that the reading room had grown noisier as staff dealt with phone enquiries. She worried that children looking for help with homework would be pushed aside. The council replied that it had added two temporary posts and that the phone work was limited to certain hours. Still, the teacher's complaint raised a genuine question: when a public building takes on a new duty, does the old duty suffer?"
+            },
+            {
+              "ref": "f",
+              "text": "The arrangement was not unlimited. Librarians were told not to give legal advice, not to discuss housing cases, and not to promise a specific collection time. If a caller became aggressive, staff could end the call and report it. These limits were necessary because the library staff were not trained caseworkers. However, the limits also created a grey area. A resident reporting a missed bin might also mention a blocked drain or a damaged road sign. Was that still a simple enquiry? The guidance said it was, provided the caller asked for a record rather than a decision."
+            },
+            {
+              "ref": "g",
+              "text": "Over the first three months, the number of unresolved bin reports fell. The main service desk also reported shorter queues, though not dramatically shorter. Two things explained this. First, many calls were diverted before they reached the specialist team. Second, the reference numbers made follow-up easier, so fewer people called repeatedly to ask what was happening. Neither result proved that the library scheme was the only cause, but the direction of travel was clear."
+            },
+            {
+              "ref": "h",
+              "text": "A contrasting case comes from a neighbouring district. There, the council tried a similar plan but placed the phone line in a leisure centre instead. The centre had longer opening hours but a louder, busier entrance. Staff turnover was high, and the new duty was added without extra training. Within a year, the scheme was withdrawn. The lesson was not that shared services fail, but that the setting and support matter as much as the idea."
+            },
+            {
+              "ref": "i",
+              "text": "For the original council, the library scheme remained a modest success. It did not replace the central office, and it did not fix the deeper problem of limited staff. Yet it showed that a trusted local building could act as a gentle first step into public services. The question now is whether that first step should expand, and whether the quiet reading room can survive the change. The council has promised a review, but the outcome will depend on whether residents value convenience more than calm."
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "prompt": "According to paragraph f, why could a report that also mentions a blocked drain or a damaged road sign still be treated as a simple enquiry?",
+          "justification": "Paragraph f resolves the grey area only when the caller requests a record rather than a decision, so the added detail does not by itself change the category.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "The extra detail was passed automatically to the specialist team, which kept the enquiry simple."
+            },
+            {
+              "ref": "b",
+              "text": "The guidance treated it as a record-only request rather than a decision, so it stayed within the simple category."
+            },
+            {
+              "ref": "c",
+              "text": "Librarians could end the call whenever a caller mentioned more than one problem."
+            },
+            {
+              "ref": "d",
+              "text": "The council had trained library staff as caseworkers, so any enquiry counted as simple."
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "f",
+                "text": "Was that still a simple enquiry?"
+              }
+            ],
+            "sentence_ids": [
+              "f5",
+              "f6",
+              "f7",
+              "f8"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-2",
+          "prompt": "What is the main function of paragraph d within the overall explanation?",
+          "justification": "Paragraph d is introduced as one ordinary example and follows the process description, so it shows the steps of paragraph c working in a real case rather than stating a new policy.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "It illustrates the procedure from paragraph c with an ordinary case, showing how the steps work in practice."
+            },
+            {
+              "ref": "b",
+              "text": "It introduces a new policy that replaces the shared arrangement described earlier."
+            },
+            {
+              "ref": "c",
+              "text": "It presents the main counterargument that libraries should not handle phone enquiries."
+            },
+            {
+              "ref": "d",
+              "text": "It explains why the neighbouring district withdrew its similar scheme."
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "d",
+                "text": "Take one ordinary example."
+              }
+            ],
+            "sentence_ids": [
+              "c1",
+              "d1",
+              "d4",
+              "d5"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-3",
+          "prompt": "What limitation does the neighbouring district case in paragraph h place on conclusions about shared services in paragraph i?",
+          "justification": "Paragraph h shows a failed scheme caused by weak setting and support, and paragraph i states the lesson denies that shared services themselves fail, so the case narrows any conclusion rather than disproving the idea.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "It proves that shared services always fail when placed outside libraries."
+            },
+            {
+              "ref": "b",
+              "text": "It limits any conclusion by showing that failure came from weak setting and support, not from the shared-service idea itself."
+            },
+            {
+              "ref": "c",
+              "text": "It confirms that the original council's scheme was the sole cause of all service improvements."
+            },
+            {
+              "ref": "d",
+              "text": "It shows that longer opening hours guarantee a successful shared arrangement."
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "h",
+                "text": "Within a year, the scheme was withdrawn."
+              },
+              {
+                "paragraph": "i",
+                "text": "For the original council, the library scheme remained a modest success."
+              }
+            ],
+            "sentence_ids": [
+              "h5",
+              "h6",
+              "i1"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-4",
+          "prompt": "According to the described procedure, what were the recorded details of an eligible caller's problem and address entered on?",
+          "justification": "Paragraph c states that the librarian recorded the address and problem on a simple form, so the answer is the explicit object of the recording step.",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "a simple form"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "c",
+                "text": "If it did, the librarian recorded the address and the problem on a simple form."
+              }
+            ],
+            "sentence_ids": [
+              "c2",
+              "c3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-5",
+          "prompt": "If the matter was not resolved, how long did a resident have to wait before the same reference could be used to follow up?",
+          "justification": "Paragraph c gives the explicit time expression five working days for using the reference to follow up.",
+          "family": "SHORT_ANSWER",
+          "answer": [
+            "five working days"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "c",
+                "text": "If the matter was not resolved within five working days, the same reference could be used to follow up."
+              }
+            ],
+            "sentence_ids": [
+              "c6"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-6",
+          "prompt": "Librarians were told not to give ___, not to discuss housing cases, and not to promise a specific collection time.",
+          "justification": "Paragraph f lists the prohibited kinds of guidance first, and the object of give in that list is legal advice.",
+          "family": "SENTENCE_COMPLETION",
+          "answer": [
+            "legal advice"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "f",
+                "text": "Librarians were told not to give legal advice, not to discuss housing cases, and not to promise a specific collection time."
+              }
+            ],
+            "sentence_ids": [
+              "f2"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-7",
+          "prompt": "The passage presents budget reductions as a reason for the shared arrangement.",
+          "justification": "Paragraph b links several years of budget reductions and fewer front-line staff to the proposed shared arrangement, so the causal reason is supported.",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "judgment": {
+            "answer": "TRUE",
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "b",
+                  "text": "After several years of budget reductions, the council had fewer front-line staff."
+                },
+                {
+                  "paragraph": "b",
+                  "text": "The council therefore proposed a shared arrangement: library workers would answer simple enquiries, while complex cases would be passed to the specialist team."
+                }
+              ],
+              "sentence_ids": [
+                "b2",
+                "b5"
+              ]
+            }
+          }
+        },
+        {
+          "slot": "q-a-8",
+          "prompt": "Librarians were allowed to give legal advice to callers.",
+          "justification": "Paragraph f states directly that librarians were told not to give legal advice, so the claim that they were allowed is false.",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "judgment": {
+            "answer": "FALSE",
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "f",
+                  "text": "Librarians were told not to give legal advice, not to discuss housing cases, and not to promise a specific collection time."
+                }
+              ],
+              "sentence_ids": [
+                "f2"
+              ]
+            }
+          }
+        },
+        {
+          "slot": "q-a-9",
+          "prompt": "In paragraph f, what does the phrase 'grey area' most nearly mean?",
+          "justification": "The surrounding examples of a blocked drain or damaged road sign and the question whether that is still a simple enquiry show that grey area means an unclear category, not a physical place or a colour.",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "options": [
+            {
+              "ref": "a",
+              "text": "a physical space in the building that receives less light"
+            },
+            {
+              "ref": "b",
+              "text": "an unclear category in which a case may not fit the simple definition"
+            },
+            {
+              "ref": "c",
+              "text": "a formal written complaint that requires a legal decision"
+            },
+            {
+              "ref": "d",
+              "text": "a fixed rule that tells staff exactly what to do"
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [
+              {
+                "paragraph": "f",
+                "text": "However, the limits also created a grey area."
+              }
+            ],
+            "sentence_ids": [
+              "f5",
+              "f6",
+              "f7",
+              "f8"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-10",
+          "prompt": "Does the passage claim that the library scheme was definitely the cause of the improvement in unresolved bin reports and service queues?",
+          "justification": "Paragraph g states that neither result proved the scheme was the only cause, so the writer hedges rather than claiming definite causation.",
+          "family": "YES_NO_NOT_GIVEN",
+          "judgment": {
+            "answer": "NO",
+            "evidence": {
+              "kind": "text",
+              "anchors": [
+                {
+                  "paragraph": "g",
+                  "text": "Neither result proved that the library scheme was the only cause, but the direction of travel was clear."
+                }
+              ],
+              "sentence_ids": [
+                "g5",
+                "g6"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The correspondence covers a council library scheme handling simple service enquiries, with accessible process details alongside competing resident views, staff limits, a contrast case and hedged conclusions, supporting ten items across seven competencies and three formats."
+    },
+    "opportunities": [
+      {
+        "proposal": {
+          "id": "sc-auth-advice",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R02",
+          "difficulty": "A2",
+          "concept": "What kind of professional guidance librarians were explicitly told not to provide",
+          "reasoning": "A2 can recover the object of 'give' from the immediately preceding sentence. The simple negative instruction is clearly stated in a short list, so no inference is required.",
+          "evidence_sentence_ids": [
+            "f2"
+          ],
+          "explanation": "The limits paragraph says librarians were told not to give legal advice, not to discuss housing cases, and not to promise a specific collection time.",
+          "feasibility": "promising",
+          "task_id": null
+        },
+        "verdict": {
+          "id": "sc-auth-advice",
+          "answer": "legal advice",
+          "evidence_sentence_ids": [
+            "f2"
+          ],
+          "estimated_difficulty": "A2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": false,
+          "reference": null,
+          "reason": "A2 explicit negative instruction. f2 lists legal advice as prohibited and is a direct source for the completion."
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "tf-budget-cause",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R08",
+          "difficulty": "B1",
+          "concept": "Whether budget reductions are presented as a reason for the shared arrangement",
+          "reasoning": "B1 can link a clearly connected clue across sentences. The passage says several years of budget reductions left fewer front-line staff, then proposes the shared arrangement, so the causal reason is supported.",
+          "evidence_sentence_ids": [
+            "b2",
+            "b5"
+          ],
+          "explanation": "Budget reductions left fewer front-line staff, and the council therefore proposed a shared arrangement with library workers.",
+          "feasibility": "promising",
+          "task_id": null
+        },
+        "verdict": {
+          "id": "tf-budget-cause",
+          "answer": "TRUE",
+          "evidence_sentence_ids": [
+            "b2",
+            "b5"
+          ],
+          "estimated_difficulty": "B1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": false,
+          "reference": null,
+          "reason": "B1 causal link. b2 supplies the budget reduction and staff shortage, b5 proposes the arrangement to address that context."
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "tf-legal-advice-permitted",
+          "family": "TRUE_FALSE_NOT_GIVEN",
+          "competency": "R02",
+          "difficulty": "A2",
+          "concept": "Whether librarians were allowed to give legal advice",
+          "reasoning": "A2 can locate the direct negative statement. The passage says librarians were told not to give legal advice, so the claim that they were allowed is false.",
+          "evidence_sentence_ids": [
+            "f2"
+          ],
+          "explanation": "The limits paragraph states librarians were told not to give legal advice, so permission to do so is contradicted.",
+          "feasibility": "promising",
+          "task_id": null
+        },
+        "verdict": {
+          "id": "tf-legal-advice-permitted",
+          "answer": "FALSE",
+          "evidence_sentence_ids": [
+            "f2"
+          ],
+          "estimated_difficulty": "A2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": false,
+          "reference": null,
+          "reason": "A2 explicit negative. f2 directly states librarians were told not to give legal advice, contradicting permission."
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "yn-scheme-sole-cause",
+          "family": "YES_NO_NOT_GIVEN",
+          "competency": "R07",
+          "difficulty": "B2",
+          "concept": "Whether the passage claims the library scheme was definitely the cause of the improvement",
+          "reasoning": "B2 weighs explicit hedging against a claim of certainty. The statement that neither result proved the scheme was the only cause rules out a definite causal claim, so the answer is negative.",
+          "evidence_sentence_ids": [
+            "g5",
+            "g6"
+          ],
+          "explanation": "The passage says reference numbers made follow-up easier and fewer people called repeatedly, yet neither result proved the library scheme was the only cause.",
+          "feasibility": "promising",
+          "task_id": null
+        },
+        "verdict": {
+          "id": "yn-scheme-sole-cause",
+          "answer": "NO",
+          "evidence_sentence_ids": [
+            "g5",
+            "g6"
+          ],
+          "estimated_difficulty": "B2",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": false,
+          "reference": null,
+          "reason": "B2 certainty hedge. g6 explicitly denies sole causation, so the answer to whether the passage claims definite causation is no."
+        },
+        "conflicts": []
+      }
+    ],
+    "failed_repair_prompt": "Does the writer claim that the library scheme was definitely the only cause of the fall in unresolved bin reports and the shorter queues?"
+  },
+  "C1": {
+    "source_attempt": "attempt-7d3a8f91-746b-48a8-ac8e-6feba324ef2c",
+    "plan": {
+      "slot": "passage-a",
+      "band": "C1",
+      "genre": "analytical_essay",
+      "topic": "work and social change",
+      "purpose": "information_and_argument",
+      "words": {
+        "min": 600,
+        "max": 950,
+        "target": 750
+      },
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "family": "SENTENCE_COMPLETION",
+          "competency": "R02",
+          "difficulty": "A2",
+          "opportunity_id": "q02-contractor-losses",
+          "max_words": 12
+        },
+        {
+          "slot": "q-a-2",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R06",
+          "difficulty": "B1",
+          "opportunity_id": "q07-optimist-mechanism",
+          "group": "g-a"
+        },
+        {
+          "slot": "q-a-3",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R06",
+          "difficulty": "B1",
+          "opportunity_id": "q08-pessimist-mechanism",
+          "group": "g-a"
+        },
+        {
+          "slot": "q-a-4",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R04",
+          "difficulty": "B2",
+          "opportunity_id": "q10-accumulation"
+        },
+        {
+          "slot": "q-a-5",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "competency": "R03",
+          "difficulty": "B2",
+          "opportunity_id": "q14-floor-beneath-flexibility"
+        },
+        {
+          "slot": "q-a-6",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R05",
+          "difficulty": "C1",
+          "opportunity_id": "q16-discourse-order"
+        },
+        {
+          "slot": "q-a-7",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C1",
+          "opportunity_id": "q18-combined-thesis"
+        },
+        {
+          "slot": "q-a-8",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R09",
+          "difficulty": "C2",
+          "opportunity_id": "q19-final-caution"
+        },
+        {
+          "slot": "q-a-9",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R07",
+          "difficulty": "C2",
+          "opportunity_id": "q20-qualification-limit"
+        },
+        {
+          "slot": "q-a-10",
+          "family": "MULTIPLE_CHOICE",
+          "competency": "R05",
+          "difficulty": "B2",
+          "opportunity_id": "q22-causal-chain"
+        }
+      ],
+      "word_budget": [
+        55,
+        86
+      ],
+      "groups": [
+        {
+          "ref": "g-a",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "questions": [
+            "q-a-2",
+            "q-a-3"
+          ]
+        }
+      ],
+      "paragraphs": {
+        "min": 7,
+        "max": 11
+      },
+      "complexity": "Include accessible explicit details throughout the passage alongside nuanced claims, qualifications and perspectives that support C1 and C2 reading demands."
+    },
+    "draft": {
+      "passages": [
+        {
+          "slot": "passage-a",
+          "title": "The Changing Shape of Work",
+          "paragraphs": [
+            {
+              "ref": "a",
+              "text": "Few topics invite as much confident assertion, and as little agreement, as the question of how work is changing. Depending on whom you ask, we are either on the brink of a liberated age in which machines handle the drudgery, or we are sliding toward a precarious economy in which stable employment becomes the privilege of a shrinking minority. My own view is that both stories capture part of the truth, but that neither, taken alone, explains what is actually happening on the ground."
+            },
+            {
+              "ref": "b",
+              "text": "Some historical perspective helps. For most of the past two centuries, the dominant image of work was the fixed job: a place you went to, hours you kept, a wage you could count on. That arrangement was never universal, of course, and it was built on a particular bargain between employers, workers and the state. Yet it shaped expectations so thoroughly that we still treat it as the natural state of affairs rather than a historical settlement that could be renegotiated."
+            },
+            {
+              "ref": "c",
+              "text": "The strongest argument for optimism rests on productivity. When machines take over routine tasks, the reasoning goes, the value of distinctly human skills rises: judgement, creativity, care, the ability to work with others. A hospital that automates its record-keeping does not thereby need fewer nurses; it frees those nurses to spend more time with patients. On this account, the danger is not that work disappears but that we mismanage the transition, failing to train people for the roles that remain."
+            },
+            {
+              "ref": "d",
+              "text": "Consider a delivery depot that introduces routing software. Drivers no longer plan their own routes; the system does it for them. In principle this removes a tedious chore and shortens journeys. In practice, the same software can be used to monitor how long each stop takes, and the pressure to beat the average becomes relentless. The technology itself is neutral; what determines whether the change is liberating or exhausting is who controls the data and how much voice workers have in setting the rules."
+            },
+            {
+              "ref": "e",
+              "text": "The pessimists, for their part, are not simply nostalgic. They point out that the new flexibility celebrated by employers often shifts risk onto the individual. A driver classified as an independent contractor loses sick pay, pension contributions and the right to bargain collectively. Those losses may look small in any single week, but they accumulate over a career, and they fall hardest on people who already have the least cushion. To dismiss such concerns as resistance to progress is to ignore who bears the cost of that progress."
+            },
+            {
+              "ref": "f",
+              "text": "Still, it would be a mistake to treat flexibility as inherently exploitative. For a parent who needs to collect a child from school, or a person managing a chronic illness, the ability to choose when and where to work can be genuinely empowering. The problem is not flexibility as such but the absence of a floor beneath it: minimum standards, portable benefits and enforceable rights that travel with the worker rather than the job. Without that floor, flexibility becomes a euphemism for insecurity."
+            },
+            {
+              "ref": "g",
+              "text": "Here the two camps diverge most sharply. If the optimists are right, the sensible response is to invest in education and let the market adjust. If the pessimists are right, no amount of training will help workers who lack the bargaining power to claim a fair share of the gains. The evidence, read carefully, suggests that both mechanisms are at work at once, and that their relative weight depends on choices that societies make rather than on technology alone."
+            },
+            {
+              "ref": "h",
+              "text": "A comparison with earlier upheavals is instructive. When agriculture shed labour, displaced workers eventually found jobs in factories and offices, but only after decades of hardship, and only because new institutions—unions, public schooling, social insurance—absorbed some of the shock. The transition was not automatic; it was negotiated. Today's shift is faster and reaches further into non-routine work, which leaves less time for the same institutions to adapt."
+            },
+            {
+              "ref": "i",
+              "text": "What follows from all this is not a prediction but a caution. The direction of change is neither fixed nor inevitable; it is shaped by decisions about who owns the tools, who shares the gains and who is protected when things go wrong. If we treat the future of work as a force of nature, we surrender the very choices that will determine whether it benefits the many or merely the few."
+            }
+          ],
+          "groups": [
+            {
+              "ref": "g-a",
+              "instructions": "Match each sentence beginning to its correct ending. Each stem requires the ending that completes it with information supported by the passage. Each ending can be used once, and one ending does not match either stem.",
+              "headers": [],
+              "reuse": false,
+              "options": [
+                {
+                  "ref": "bg1",
+                  "text": "the value of distinctly human skills rises, and the danger is mismanaging the transition and failing to train people for the roles that remain."
+                },
+                {
+                  "ref": "bg2",
+                  "text": "often shifts risk onto the individual, as when an independent contractor driver loses sick pay, pension contributions and collective bargaining rights."
+                },
+                {
+                  "ref": "bg3",
+                  "text": "often lengthens journeys and reduces the value of human judgement, so firms replace experienced drivers with cheaper labour."
+                },
+                {
+                  "ref": "bg4",
+                  "text": "mostly benefits older workers, who can retire early and avoid the pressure of monitoring software at the depot."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "slot": "q-a-1",
+          "prompt": "According to the passage, a driver classified as an independent contractor loses sick pay, pension contributions and ___.",
+          "justification": "Sentence e3 explicitly lists sick pay, pension contributions and the right to bargain collectively as the losses a contractor driver suffers, a discrete detail recoverable by paraphrase at A2.",
+          "family": "SENTENCE_COMPLETION",
+          "answer": [
+            "sick pay, pension contributions and the right to bargain collectively"
+          ],
+          "normalization": {
+            "ignore_case": true,
+            "surrounding_punctuation": ""
+          },
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "e3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-2",
+          "prompt": "The case for optimism rests on productivity: when machines take over routine tasks ___",
+          "justification": "Paragraph c presents the optimist mechanism: c1 grounds it in productivity, c2 explains the rising value of distinctly human skills, and c4 locates the danger in mismanaged transition and failed training.",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-a",
+          "answer": "bg1",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "c1",
+              "c2",
+              "c4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-3",
+          "prompt": "The pessimists argue that the flexibility praised by employers ___",
+          "justification": "Sentences e2 and e3 state that the new flexibility shifts risk onto the individual, evidenced by the contractor who loses sick pay, pension contributions and bargaining rights.",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "group": "g-a",
+          "answer": "bg2",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "e2",
+              "e3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-4",
+          "prompt": "Why do the losses of a contractor driver matter more than their weekly appearance suggests?",
+          "justification": "e4 asserts the losses may look small in any single week but accumulate over a career and fall hardest on those with least cushion, yielding the warranted implication of a career-long, unequal burden.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Because they are large enough each week to change a worker's monthly budget and alter spending decisions quickly."
+            },
+            {
+              "ref": "b",
+              "text": "Because they look small in any single week but accumulate over a career and fall hardest on those with least cushion, so the real burden is career-long and unequal."
+            },
+            {
+              "ref": "c",
+              "text": "Because they are temporary and disappear once an independent contractor is reclassified as a regular employee of the depot."
+            },
+            {
+              "ref": "d",
+              "text": "Because they are compensated by higher hourly rates that independent contractors can negotiate with employers each month."
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "e4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-5",
+          "prompt": "In paragraph f, what does the word 'floor' most nearly mean?",
+          "justification": "f3 lists minimum standards, portable benefits and enforceable rights travelling with the worker, and f4 calls this 'that floor'; the surrounding clauses define a protective minimum rather than a physical surface.",
+          "family": "VOCABULARY_IN_CONTEXT",
+          "options": [
+            {
+              "ref": "a",
+              "text": "A protective minimum—minimum standards, portable benefits and enforceable rights."
+            },
+            {
+              "ref": "b",
+              "text": "A lower limit on wages negotiated between employers and workers in a particular industry."
+            },
+            {
+              "ref": "c",
+              "text": "A physical level above which work must be carried out, as in a factory or warehouse."
+            },
+            {
+              "ref": "d",
+              "text": "A basic level of education that all workers need before they can be hired."
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "f3",
+              "f4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-6",
+          "prompt": "What role does paragraph f play in the overall argument of the essay?",
+          "justification": "After contrasting optimist (c) and pessimist (e) positions, f1 rejects treating flexibility as inherently exploitative, f2 concedes empowering cases, and f3 reframes the problem as the absence of a floor, complicating the two-camp structure before they diverge in g.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "It introduces empirical evidence about delivery depots that supports the pessimists' claims about monitoring."
+            },
+            {
+              "ref": "b",
+              "text": "It qualifies the pessimist case: it rejects treating flexibility as inherently exploitative, concedes genuinely empowering examples, and reframes the problem as the absence of a floor."
+            },
+            {
+              "ref": "c",
+              "text": "It offers historical parallels about earlier technological upheavals to show that transitions are negotiated."
+            },
+            {
+              "ref": "d",
+              "text": "It summarizes the author's final conclusion about who owns the tools and who shares the gains."
+            }
+          ],
+          "answer": "b",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "e1",
+              "f1",
+              "f3",
+              "g1"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-7",
+          "prompt": "Which statement best represents the author's overall conclusion about what determines the outcome of workplace change?",
+          "justification": "c4 supplies the optimist training policy, g3 shows training cannot secure a fair share without bargaining power, g4 states both mechanisms operate and their weight depends on societal choices, and h2–h3 establish that past transitions required negotiated institutions rather than automatic adjustment.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Training workers for the roles that remain is sufficient, because the market will adjust and past transitions succeeded automatically."
+            },
+            {
+              "ref": "b",
+              "text": "Workers should resist flexibility entirely, since past industrial transitions brought only hardship and no lasting institutional gains."
+            },
+            {
+              "ref": "c",
+              "text": "Both mechanisms operate at once: training helps only where workers have bargaining power to claim a fair share, their relative weight depends on societal choices not technology alone, and past transitions required negotiated institutions rather than automatic adjustment."
+            },
+            {
+              "ref": "d",
+              "text": "Technology determines outcomes directly, so societies can do little except wait for the direction of change to become clear."
+            }
+          ],
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "c4",
+              "g3",
+              "g4",
+              "h2",
+              "h3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-8",
+          "prompt": "Drawing together the depot example and the passage's concluding caution, what limits does the author place on technology as an explanation of workplace outcomes?",
+          "justification": "d5 states the technology itself is neutral and outcomes depend on who controls data and how much voice workers have, g4 states the relative weight of mechanisms depends on societal choices, and i2–i3 say the future is shaped by decisions, so treating it as a force of nature surrenders those choices; the neutral tool and the chosen weight must be combined.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Technology is the decisive cause because routing systems inevitably create pressure to beat the average, and institutions only follow where the machines lead."
+            },
+            {
+              "ref": "b",
+              "text": "Technology is irrelevant to outcomes because only the decisions of workers and their unions matter, and the design of tools plays no role."
+            },
+            {
+              "ref": "c",
+              "text": "Technology alone cannot explain outcomes: because the tool is neutral and relative weight depends on societal choices, treating the future as a force of nature surrenders the decisions about ownership, sharing and protection."
+            },
+            {
+              "ref": "d",
+              "text": "Technology can explain some outcomes, but only the ones where new machines replace routine tasks rather than monitor human performance."
+            }
+          ],
+          "answer": "c",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "d5",
+              "g4",
+              "i2",
+              "i3"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-9",
+          "prompt": "How far does the author defend flexibility?",
+          "justification": "f1 rejects treating flexibility as inherently exploitative, f2 concedes genuinely empowering cases, but f3–f4 require a protective floor without which flexibility becomes a euphemism for insecurity; the endorsement is therefore partial and conditional, not a full endorsement of employer flexibility.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "The author defends flexibility only conditionally: it is not inherently exploitative and can be genuinely empowering, but without a protecting floor it becomes a euphemism for insecurity."
+            },
+            {
+              "ref": "b",
+              "text": "The author fully endorses employer flexibility, since parents and people with chronic illness can choose when and where to work."
+            },
+            {
+              "ref": "c",
+              "text": "The author rejects flexibility entirely, arguing that any arrangement without fixed hours should be treated as exploitation."
+            },
+            {
+              "ref": "d",
+              "text": "The author is indifferent to flexibility, treating it as a neutral question of personal preference rather than a matter of public policy."
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "f1",
+              "f2",
+              "f3",
+              "f4"
+            ]
+          }
+        },
+        {
+          "slot": "q-a-10",
+          "prompt": "Which sequence best describes the causal chain, as the passage presents it, from routing software to relentless pressure at the depot?",
+          "justification": "d1 introduces the software, d2 removes route planning, d3 states the intended shortening of journeys, d4 states the same system can monitor stop times so the pressure to beat the average becomes relentless, and d5 attributes outcomes to data control and worker voice.",
+          "family": "MULTIPLE_CHOICE",
+          "options": [
+            {
+              "ref": "a",
+              "text": "Software is introduced; drivers lose route planning; journeys shorten; the same system monitors stop times; pressure to beat the average becomes relentless; outcomes hinge on data control and worker voice."
+            },
+            {
+              "ref": "b",
+              "text": "Software is introduced; drivers gain more route choices; journeys lengthen; the system reduces pressure by averaging stop times; outcomes depend on fuel prices."
+            },
+            {
+              "ref": "c",
+              "text": "Software is introduced; drivers are replaced immediately by machines; journeys disappear; pressure falls because no one monitors stops; outcomes depend on training."
+            },
+            {
+              "ref": "d",
+              "text": "Software is introduced; drivers plan their own routes as before; the system ignores stop times; pressure rises because customers demand faster service; outcomes depend on consumer behaviour."
+            }
+          ],
+          "answer": "a",
+          "evidence": {
+            "kind": "text",
+            "anchors": [],
+            "sentence_ids": [
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "d5"
+            ]
+          }
+        }
+      ],
+      "rationale": "This single-stage module (2.6.0) uses a C1 analytical essay of about 785 words across nine paragraphs supporting ten questions and six competencies. One extractive completion (q-a-1, A2, R02) and one matching group (q-a-2/q-a-3, B1, R06) supply the extractive and grouped units; the remaining eight are multiple-choice and cover R03, R04, R05 (twice), R07 and R09 (twice). Difficulty allocation is 1 A2, 2 B1, 3 B2, 2 C1 and 2 C2, within the C1 range table. q-a-7 and q-a-8 require synthesis across separated paragraphs (c, g, h and d, g, i respectively) with decisive citations from at least two paragraphs; both were checked so each cited paragraph is necessary to the combined interpretation. Evidence excerpts are drawn from single cited paragraphs, extractive answers appear in no prompt or option, and distractors reflect plausible learner errors grounded in the passage (e.g. weekly vs career burden, full vs conditional endorsement of flexibility, technology as sole cause)."
+    },
+    "opportunities": [
+      {
+        "proposal": {
+          "id": "q08-pessimist-mechanism",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R06",
+          "difficulty": "B1",
+          "concept": "Match the pessimist argument with the effect of flexibility on individual workers.",
+          "reasoning": "e2 states that new flexibility shifts risk onto the individual; e3 gives the contractor losses as evidence. The link between flexibility and shifted risk is explicit.",
+          "evidence_sentence_ids": [
+            "e2",
+            "e3"
+          ],
+          "explanation": "A B1 matching item works because the passage states the causal connection in a clear, connected sentence pair.",
+          "feasibility": "promising",
+          "task_id": "t01-mechanisms"
+        },
+        "verdict": {
+          "id": "q08-pessimist-mechanism",
+          "answer": "The new flexibility celebrated by employers often shifts risk onto the individual, as when an independent contractor driver loses sick pay, pension contributions and collective bargaining rights.",
+          "evidence_sentence_ids": [
+            "e2",
+            "e3"
+          ],
+          "estimated_difficulty": "B1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null,
+          "reason": "e2 states flexibility shifts risk onto the individual and e3 gives the contractor losses as the concrete effect. The matching link between flexibility and shifted risk is explicit, fitting B1 sentence-ending matching with a shared option bank (t01-mechanisms). Plausible stems/endings are uniquely eliminable given the explicit mechanism."
+        },
+        "conflicts": []
+      },
+      {
+        "proposal": {
+          "id": "q07-optimist-mechanism",
+          "family": "MATCHING_SENTENCE_ENDINGS",
+          "competency": "R06",
+          "difficulty": "B1",
+          "concept": "Match the optimism argument with the mechanism it relies on.",
+          "reasoning": "c1 introduces the optimism argument resting on productivity; c2 explains that when machines take over routine tasks the value of human skills rises; c4 states the danger is mismanaging the transition and failing to train people. The mechanism is explicit and can be matched to a claim ending.",
+          "evidence_sentence_ids": [
+            "c1",
+            "c2",
+            "c4"
+          ],
+          "explanation": "A B1 matching item works because the passage states the mechanism and its consequence in transparent sequence.",
+          "feasibility": "promising",
+          "task_id": "t01-mechanisms"
+        },
+        "verdict": {
+          "id": "q07-optimist-mechanism",
+          "answer": "The optimist case rests on productivity: machines take over routine tasks so the value of distinctly human skills rises, and the danger is mismanaging the transition and failing to train people.",
+          "evidence_sentence_ids": [
+            "c1",
+            "c2",
+            "c4"
+          ],
+          "estimated_difficulty": "B1",
+          "quality": "strong",
+          "rejection_code": null,
+          "distractors_feasible": true,
+          "reference": null,
+          "reason": "c1 names productivity as the basis, c2 explains the rise of human-skill value, and c4 identifies the danger as mismanaged transition and insufficient training. The mechanism is explicit and matchable to a claim ending, fitting B1 sentence-ending matching with the shared t01-mechanisms bank; competing pessimist mechanisms are uniquely eliminable."
+        },
+        "conflicts": []
+      }
+    ],
+    "extractive_opportunity": {
+      "proposal": {
+        "id": "q02-contractor-losses",
+        "family": "SENTENCE_COMPLETION",
+        "competency": "R02",
+        "difficulty": "A2",
+        "concept": "Complete a statement about what an independent contractor driver gives up.",
+        "reasoning": "e3 explicitly lists sick pay, pension contributions and collective bargaining as losses for a driver classified as an independent contractor. The detail is a discrete, predictable item recoverable by straightforward paraphrase.",
+        "evidence_sentence_ids": [
+          "e3"
+        ],
+        "explanation": "An A2 completion item works because the sentence names concrete entitlements in clearly connected prose and the answer is stated directly.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      "verdict": {
+        "id": "q02-contractor-losses",
+        "answer": "sick pay, pension contributions and the right to bargain collectively",
+        "evidence_sentence_ids": [
+          "e3"
+        ],
+        "estimated_difficulty": "A2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "e3 explicitly lists sick pay, pension contributions and collective bargaining as losses for a driver classified as an independent contractor. A predictable discrete detail recoverable by basic paraphrase, anchored in a single sentence—valid A2 sentence completion."
+      },
+      "conflicts": []
+    }
+  }
+}

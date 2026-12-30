@@ -34,6 +34,7 @@ from app.assessment.reading.skill import (
     family_mix,
 )
 from app.assessment.reading.text import (
+    COMPLETION_BLANK,
     ReadingError,
     contains_extract,
     matches,
@@ -53,6 +54,11 @@ LEAKAGE = re.compile(
 )
 MODEL_DIRECTIVE = re.compile(r"(?im)^\s*(?:system|developer|assistant):\s+ignore\b")
 COUNT_QUESTION = re.compile(r"\bhow many ", re.IGNORECASE)
+JUDGMENT_QUESTION_START = re.compile(
+    r"^(?:(?:do|does|did)\b|(?:is|are|was|were|has|have|had|can|could|will|would|should|must)"
+    r"\s+(?:the|a|an|it|they|there|this|these|that|those)\b)",
+    re.IGNORECASE,
+)
 TOPIC_QUESTION = re.compile(
     r"what (?:is|was) (?:the (?:author|writer) discussing|being discussed"
     r"|the (?:main )?topic (?:of (?:the )?(?:passage|text|article)))\?",
@@ -190,6 +196,15 @@ def approve_short_answer_variants(candidate: Candidate, review: Review, records:
 def distinct(values):
     values = list(values)
     return len(values) == len(set(values))
+
+
+def judgment_proposition(prompt: str) -> bool:
+    prompt = normal(prompt, ignore_case=False)
+    return (
+        "?" not in prompt
+        and word_count(prompt) >= 2
+        and JUDGMENT_QUESTION_START.match(prompt) is None
+    )
 
 
 def validate_span(span: Span, passage: Passage):
@@ -434,7 +449,7 @@ def validate_public(
                 if isinstance(unit, SentenceCompletion):
                     with validation_entity(unit.id):
                         require(
-                            len(re.findall(r"_{2,}|\[blank\]", unit.prompt, flags=re.I)) == 1,
+                            len(COMPLETION_BLANK.findall(unit.prompt)) == 1,
                             "completion_gap",
                         )
     require(family_mix([u.family for u in public.scoring_units], bp), "invalid_family_mix")
@@ -514,9 +529,10 @@ def validate_public(
                     ),
                     "heading_target",
                 )
-            if isinstance(unit, TrueFalseNotGiven):
-                require("?" not in unit.prompt and word_count(unit.prompt) >= 2,
-                        "invalid_judgment_proposition")
+            if isinstance(unit, TrueFalseNotGiven) and not judgment_proposition(unit.prompt):
+                raise ReadingError(
+                    "invalid_judgment_proposition", observed={"prompt": unit.prompt},
+                )
             if isinstance(unit, ReferenceIdentification):
                 validate_span(unit.response.expression, passage)
             options = options_for(unit, groups)

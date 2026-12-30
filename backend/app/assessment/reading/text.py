@@ -11,6 +11,8 @@ from app.assessment.reading.contracts import (
     ScoringUnit,
 )
 
+COMPLETION_BLANK = re.compile(r"_{2,}|\[blank\]", re.IGNORECASE)
+
 
 class ReadingError(ValueError):
     """Stable diagnostic reason without content or answer keys."""

@@ -478,7 +478,8 @@ def test_unrecoverable_passage_is_bounded(monkeypatch, mode, limit, reason):
 
 @pytest.mark.parametrize("mode", ("replacement", "family_reassignment"))
 def test_replacement_reuses_pool_and_preserves_other_items(monkeypatch, mode):
-    result, store, content = run("B2", mode, monkeypatch)
+    answer_reviews = ["answer_semantics"] if mode == "family_reassignment" else []
+    result, store, content = run("B2", mode, monkeypatch, limit=10 + len(answer_reviews))
     assert result.module_id, result.reasons
     assert content.calls == [
         "passage",
@@ -488,6 +489,7 @@ def test_replacement_reuses_pool_and_preserves_other_items(monkeypatch, mode):
         "refine",
         "review",
         "refine",
+        *answer_reviews,
         "review",
     ]
     before, _, after = store.candidates
