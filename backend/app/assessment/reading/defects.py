@@ -142,7 +142,11 @@ GUIDANCE = {
         "word_count from the prose."
     ),
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
-    "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
+    "count_variant": (
+        "For a count-only question, include the exact standalone quantity as an accepted extract. "
+        "If the prompt asks for a count and another detail, rewrite it as a single request for "
+        "the passage description. Keep only variants that answer that full request."
+    ),
     "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",
     "invalid_extractive_span": "Use a continuous passage extract within the word cap.",
     "review_extract_variants": (
@@ -379,6 +383,7 @@ class DraftFailure(ReadingError):
 # untrusted field names stay masked so free-form model text never leaks.
 DIAGNOSTIC_FIELDS = frozenset({
     "metadata",
+    "evidence",
     "word_count",
     "definition",
     "questions",

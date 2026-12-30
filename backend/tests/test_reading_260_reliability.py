@@ -102,8 +102,11 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
     assert entry["upstream_provider"] == "Recorded Upstream"
 
 
-@pytest.mark.parametrize(("budget", "extra_field"), [(6, False), (7, False), (8, True)])
-def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, extra_field):
+@pytest.mark.parametrize(("budget", "extra_field", "nested"), [
+    (6, False, False), (7, False, False), (8, True, False), (7, False, True),
+])
+def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, extra_field,
+                                                         nested):
     from test_reading_attempt_logging import Content, journal_events, read_journal, root
     from test_reading_reviewer_refinement import RecordingBank
 
@@ -118,7 +121,13 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
             packets.append(packet)
             questions = {row["slot"]: {**row} for row in payload["questions"]}
             if len(packets) == 1:
-                questions["q-a-1-note"] = "placeholder"
+                if nested:
+                    q8, q9, q10 = (questions.pop(f"q-a-{i}") for i in (8, 9, 10))
+                    q9["q-a-10"] = q10
+                    q8["q-a-9"] = q9
+                    questions["q-a-7"]["q-a-8"] = q8
+                else:
+                    questions["q-a-1-note"] = "placeholder"
             if extra_field and len(packets) <= 2:
                 questions["q-a-1"]["note"] = "placeholder"
             passage, = payload["passages"]
@@ -129,6 +138,8 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
 
             async def exchange(config, body, metadata, max_bytes, deadline):
                 assert body["response_format"]["type"] == "json_object"
+                if len(packets) > 1:
+                    assert "make each slot a sibling directly in questions" in system
                 return 200, _reply(json.dumps(answer))
 
             return _content(mode="json_object", exchange=exchange).complete(
@@ -145,9 +156,16 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
     assert rejected["retrying_stage"] == (budget > 6)
     defect, = rejected["defects"]
     expected = [q["slot"] for q in packets[0]["slots"][0]["questions"]]
-    assert defect["observed"] == {
-        "expected_keys": expected, "missing_keys": [], "unexpected_keys": ["q-a-1-note"],
-    }
+    if nested:
+        assert defect["observed"] == {
+            "expected_keys": expected, "missing_keys": ["q-a-8", "q-a-9", "q-a-10"],
+            "unexpected_keys": [], "nested_keys": [{"slot": "q-a-8", "inside": "q-a-7"}],
+        }
+        assert "directly under questions" in defect["required_correction"]
+    else:
+        assert defect["observed"] == {
+            "expected_keys": expected, "missing_keys": [], "unexpected_keys": ["q-a-1-note"],
+        }
     if budget == 6:
         assert not result.module_id and result.reasons == ("allocation",)
         assert content.calls[-1:] == ["questions"]
@@ -166,6 +184,23 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
     if extra_field:
         retry, = followups
         assert retry["defects"][0]["observed"] == "extra_forbidden"
+
+
+def test_reference_authoring_retry_names_forbidden_evidence():
+    _, _, slots, raw = reviewer_benchmark._source()
+    question = next(row for row in raw["questions"] if row["family"] == "REFERENCE_IDENTIFICATION")
+    response = {
+        "passages": [{"slot": raw["passages"][0]["slot"], "groups": []}],
+        "questions": [{**question, "evidence": {"kind": "text", "sentence_ids": ["b1"]}}],
+        "rationale": "Keep the approved reference.",
+    }
+    with pytest.raises(bank.DraftFailure, match="schema_validation") as failure:
+        bank._validate_response(scope.QuestionResponse, response)
+    data = {"slots": slots, "frozen_passages": raw["passages"]}
+    defects = bank._response_records(failure.value, response, data).defects
+    correction, = bank._author_feedback(defects, data)
+    assert correction["path"][-2:] == ["REFERENCE_IDENTIFICATION", "evidence"]
+    assert correction["required_correction"].startswith("Remove the evidence field")
 
 
 @pytest.mark.parametrize(

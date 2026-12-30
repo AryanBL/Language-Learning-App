@@ -504,10 +504,13 @@ def test_replacement_reuses_pool_and_preserves_other_items(monkeypatch, mode):
 @pytest.mark.parametrize("reason", ("answer_leakage", "overlapping_evidence"))
 def test_review_conflicts_and_missing_verdicts_block_selection(reason):
     ctx, metadata, fixture, index, raw = fixture_packet()
+    clue = fixture.opportunity_answers["o-01"]["answer"]
+    raw["opportunities"][1]["concept"] += f". The opening time is {clue}."
     candidates, _, _, verdicts = qualified(fixture, index, raw)
     verdicts["conflicts"].append(dict(
         left="o-01", right="o-02", reason=reason,
         explanation="The second stem gives the opening time that the first asks learners to find.",
+        support={"source": "o-02", "clue": clue, "target_text": candidates["o-01"].concept},
     ))
     pool, _ = approve(ctx, index, candidates, verdicts)
     selected = select_opportunities(ctx.blueprint, metadata, pool)
@@ -566,6 +569,9 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
         elif stage == preflight.PLANNING:
             assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "opportunities"}
+            assert "Return at most 12 opportunities" in body["messages"][0]["content"]
+            assert all(family in packet["assessment_contract"]["family_answers"]
+                       for family in ctx.blueprint.specs[0].allowed_families)
         else:
             assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "competencies"}
@@ -598,6 +604,8 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
               "assessment_contract": contract}
     if stage == preflight.REVIEW:
         packet["opportunities"] = blind
+    if stage == preflight.PLANNING:
+        packet["candidate_limit"] = 12
     if stage == preflight.SUITABILITY:
         packet["target_competencies"] = sorted(contract["competencies"])
     decoded, _, _ = provider.complete(schema, "generate", packet, preflight.instruction(stage))
@@ -656,7 +664,7 @@ def test_both_opportunity_operations_keep_every_sentence_of_950_word_passage():
         return validate(parsed, packet) if validate else parsed
 
     remaining = dict.fromkeys(preflight.STAGES, 2)
-    preparation, allocation = bank._prepare_passage(
+    preparation, allocation, authoring_reserve = bank._prepare_passage(
         request, {**index.packet(), "assessment_contract": preflight.passage_requirements(
             ctx.blueprint, {},
         ), "frozen_passages": [passage]}, index, ctx.blueprint, metadata,
@@ -667,4 +675,5 @@ def test_both_opportunity_operations_keep_every_sentence_of_950_word_passage():
         assert packet["sentence_index"][-1]["text"].endswith(additions[-1] + ".")
         assert [row["id"] for row in packet["sentence_index"]] == list(index.sentences)
     assert preparation.index == index
+    assert authoring_reserve == 1
     validate_revision(ctx.blueprint, [allocation])

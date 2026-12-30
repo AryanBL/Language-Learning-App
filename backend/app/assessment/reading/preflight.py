@@ -15,7 +15,7 @@ from .allocation import GROUPED, JUDGMENT
 from .contracts import EXTRACTIVE, MATCHING, Competency, Family, Text
 from .defects import Defect, DraftFailure, FailureCategory
 from .draft_contracts import DraftReference, Excerpt, Ref
-from .evidence import resolve_excerpt, spans_overlap
+from .evidence import excerpt_locations, resolve_excerpt, spans_overlap
 from .sentences import FrozenPassageIndex
 from .skill import COMPATIBLE
 from .text import normal, resolve_extract, word_count
@@ -31,6 +31,7 @@ ReviewText = Annotated[str, Field(min_length=1, max_length=800)]
 ScoredBand = Literal["A2", "B1", "B2", "C1", "C2"]
 PassageVersion = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 ContextSentences = Annotated[list[Ref], Field(min_length=1, max_length=12)]
+MAX_ANTECEDENT_WORDS = 8
 DIFFICULTY_EXPECTATIONS = {
     "A2": "Simple, understandable alternatives with clear contextual elimination.",
     "B1": "Reasonable alternatives requiring attention to nearby context.",
@@ -278,6 +279,19 @@ def verify_passage(response, index, stage):
     return response
 
 
+def verify_discovery(response, index, limit):
+    verify_passage(response, index, PLANNING)
+    count = len(response.opportunities)
+    if count > limit:
+        raise DraftFailure(Defect(
+            PLANNING, "candidate_limit", path=("opportunities",),
+            expected=f"Return at most {limit} opportunities, counting each task member separately.",
+            observed={"candidate_limit": limit, "returned": count},
+            actual_count=count, expected_count=limit, category=FailureCategory.CONTRACT,
+        ))
+    return response
+
+
 def _support(index, ids):
     if not ids or len(ids) != len(set(ids)) or any(ref not in index.sentences for ref in ids):
         return None
@@ -298,9 +312,9 @@ def mention_location(index, mention):
         return target_location(index, ReferenceTarget(**mention.model_dump()))
     source = index.paragraphs[mention.paragraph]
     matches = [
-        match.span()
-        for match in _occurrences(source, mention.text)
-        if sentence.start <= match.start() < match.end() <= sentence.end
+        (start, end) for start, end in excerpt_locations(
+            source, mention.text, whole_words=True, start=sentence.start, end=sentence.end,
+        ) if source[start:end] == mention.text
     ]
     return matches[0] if len(matches) == 1 else None
 
@@ -313,9 +327,9 @@ def target_location(index, target):
     source = index.paragraphs[target.paragraph]
     if (
         sentence.start <= start < end <= sentence.end
-        and target.text.strip()
         and source[start:end] == target.text
-        and re.compile(rf"(?<!\w){re.escape(target.text)}(?!\w)").match(source, start)
+        and (start, end) in excerpt_locations(source, target.text, whole_words=True,
+                                              start=start, end=end)
     ):
         return start, end
     return None
@@ -342,7 +356,8 @@ def reference_relationship_defects(candidate, index):
         repeated = (
             target_sentence
             and target_sentence.paragraph == candidate.target.paragraph
-            and len(_occurrences(target_sentence.text, candidate.target.text)) > 1
+            and len(excerpt_locations(target_sentence.text, candidate.target.text,
+                                      whole_words=True)) > 1
         )
         code = (
             "ambiguous_target_occurrence"
@@ -352,7 +367,7 @@ def reference_relationship_defects(candidate, index):
         defects.append(_candidate_defect(candidate, code, "target"))
     if antecedent is None:
         defects.append(_candidate_defect(candidate, "invalid_antecedent_location", "antecedent"))
-    if word_count(candidate.antecedent.text) > 8:
+    if word_count(candidate.antecedent.text) > MAX_ANTECEDENT_WORDS:
         defects.append(_candidate_defect(candidate, "antecedent_word_limit", "antecedent"))
     ids = candidate.context_sentence_ids
     if not _support(index, ids) or {
@@ -399,14 +414,9 @@ def highlight(text, start, end):
 
 def reference_prompt(index, candidate):
     target = candidate.target
-    occurrences = [
-        match.start()
-        for match in re.finditer(
-            rf"(?=(?<!\w){re.escape(target.text)}(?!\w))",
-            index.paragraphs[target.paragraph],
-            re.I,
-        )
-    ]
+    occurrences = [start for start, _ in excerpt_locations(
+        index.paragraphs[target.paragraph], target.text, whole_words=True,
+    )]
     location = f"In paragraph {target.paragraph.upper()}"
     if len(occurrences) > 1:
         sentence = index.sentences[target.sentence_id]
@@ -489,6 +499,13 @@ class OpportunityVerdict(Contract):
     reason: ReviewText
 
 
+class ConflictSupport(Contract):
+    source: Ref
+    clue: ConceptText
+    target_text: ConceptText
+    sentence_id: Ref | None = None
+
+
 class OpportunityConflict(Contract):
     left: Ref
     right: Ref
@@ -497,6 +514,7 @@ class OpportunityConflict(Contract):
         "answer_leakage", "answer_dependency", "no_conflict",
     ]
     explanation: ReviewText
+    support: ConflictSupport | None = None
 
 
 class OpportunityReviewResponse(Contract):
@@ -594,13 +612,15 @@ CORRECTIONS = {
         "Identify plausible competing interpretations or revise the concept or family."
     ),
     "invalid_task_package": (
-        "Repair all members as one 2–4 unit package or use compatible standalone families."
+        "Return a complete 2–4 unit package with a fresh shared task_id and one key per member, "
+        "or use compatible standalone families."
     ),
     "invalid_opportunity_evidence": (
         "Replace invalid citations with existing sentence IDs that decisively support the answer."
     ),
     "invalid_reference_positions": (
-        "Supply exact, uniquely identifiable phrases and their actual sentence IDs."
+        "Supply exact, uniquely identifiable phrases and their actual sentence IDs. "
+        f"The antecedent must identify the complete referent within {MAX_ANTECEDENT_WORDS} words."
     ),
     "invalid_extractive_span": (
         "Locate one exact, unambiguous passage span within the word cap "
@@ -793,7 +813,7 @@ def without_derived_context(raw):
 def qualified_proposals(
     response, index, spec, *, limit=INITIAL_OPPORTUNITIES, existing=(), retained=(),
 ):
-    _require_version(response.passage_version, index, PLANNING)
+    verify_discovery(response, index, limit)
     raw = [_raw(item) for item in response.opportunities]
     reserved_ids = {item.id if isinstance(item, Opportunity) else item for item in existing}
     reserved_tasks = {item.task_id for item in (*existing, *retained)
@@ -819,10 +839,6 @@ def qualified_proposals(
                 defect = _record_defect(index, PLANNING, id_, original, "invalid_opportunity_id",
                                         "Use one allowed, unique opportunity ID per record.",
                                         field=("id",), actual=id_, contract=True, position=pos)
-            elif pos >= limit:
-                defect = _record_defect(index, PLANNING, id_, original, "candidate_limit",
-                                        f"Return at most {limit} opportunities.",
-                                        field=("id",), actual=pos + 1, contract=True, position=pos)
             if defect is not None:
                 defects.append(defect)
             if not defects:
@@ -904,13 +920,30 @@ def _prune_tasks(index, proposals, found, rejected, *, reserved=()):
             tasks.setdefault(item.task_id, []).append(item)
     for task, members in tasks.items():
         surviving = [item for item in members if item.id in found]
+        distinct_concepts = len({normal(item.concept) for item in members}) == len(members)
         complete = (task not in reserved and len(surviving) == len(members)
                     and 2 <= len(members) <= 4 and len({item.family for item in members}) == 1
-                    and len({normal(item.concept) for item in members}) == len(members))
-        if complete and members[0].family in MATCHING - {"MATCHING_INFORMATION"}:
+                    and distinct_concepts)
+        correction = CORRECTIONS["invalid_task_package"]
+        if not distinct_concepts:
+            correction = (
+                "Give each member its own specific concept (one stem, claim or target). "
+                "Share the task_id and bank across members. " + correction
+            )
+        elif complete:
             values = [found[item.id] for item in members]
             if isinstance(values[0], ApprovedOpportunity):
-                complete = len({normal(item.verdict.answer) for item in values}) == len(members)
+                ids = {item.id for item in members}
+                if any(ids.intersection(item.conflicts) for item in values):
+                    complete = False
+                    correction = (
+                        "Replace members with dependent or duplicated answers. " + correction
+                    )
+                elif members[0].family in MATCHING - {"MATCHING_INFORMATION"} and len({
+                    normal(item.verdict.answer) for item in values
+                }) != len(members):
+                    complete = False
+                    correction = "Give each member a distinct key in the shared bank. " + correction
         if not complete and all(item.family in JUDGMENT for item in members):
             for item in surviving:
                 row = found[item.id]
@@ -921,7 +954,7 @@ def _prune_tasks(index, proposals, found, rejected, *, reserved=()):
             for item in surviving:
                 removed = found.pop(item.id)
                 rejected[item.id] = [_opportunity_defect(
-                    index, item, "invalid_task_package", CORRECTIONS["invalid_task_package"],
+                    index, item, "invalid_task_package", correction,
                     verdict=removed.verdict if isinstance(removed, ApprovedOpportunity) else None,
                 )]
 
@@ -936,7 +969,29 @@ def blind_opportunities(proposals, index=None):
     return rows
 
 
-def review_records(response, index, proposals, *, known_ids, focus_ids=None):
+def _substantiated_conflict(link, index, proposals):
+    support = link.support
+    pair = {link.left, link.right}
+    if support is None or support.source not in pair or not pair <= proposals.keys():
+        return False
+    source = proposals[support.source]
+    target_id = link.right if link.left == support.source else link.left
+    if not excerpt_locations(proposals[target_id].concept, support.target_text,
+                             whole_words=True):
+        return False
+    if link.reason == "answer_leakage":
+        return support.sentence_id is None and bool(excerpt_locations(
+            source.concept, support.clue, whole_words=True,
+        ))
+    return (
+        support.sentence_id in source.evidence_sentence_ids
+        and support.sentence_id in index.sentences
+        and bool(excerpt_locations(index.sentences[support.sentence_id].text, support.clue,
+                                   whole_words=True))
+    )
+
+
+def review_records(response, index, proposals, *, known_ids, focus_ids=None, compare_to=None):
     _require_version(response.passage_version, index, REVIEW)
     rows, rejected, audit = {}, {}, list(getattr(response, "metadata_errors", ()))
     raw = [_raw(row) for row in response.verdicts]
@@ -996,6 +1051,7 @@ def review_records(response, index, proposals, *, known_ids, focus_ids=None):
                               "original": raw, "errors": exc.errors(include_url=False)})
 
     focus_ids = proposals.keys() if focus_ids is None else focus_ids
+    comparison = (compare_to or {}) | proposals
     by_pair = {}
     for link in ancillary(response.conflicts, OpportunityConflict, "conflicts"):
         pair = tuple(sorted((link.left, link.right)))
@@ -1015,6 +1071,13 @@ def review_records(response, index, proposals, *, known_ids, focus_ids=None):
         if len({link.reason for link in group}) > 1:
             audit.extend({"code": "contradictory_conflict", "field": "conflicts",
                           "original": _raw(link)} for link in group)
+        elif group[0].reason in {"answer_leakage", "answer_dependency"}:
+            grounded = [link for link in group if _substantiated_conflict(link, index, comparison)]
+            if grounded:
+                links.append(grounded[0])
+            else:
+                audit.extend({"code": "unsubstantiated_conflict", "original": _raw(link)}
+                             for link in group)
         else:
             links.append(group[0])
     hints = []
@@ -1033,7 +1096,8 @@ def review_records(response, index, proposals, *, known_ids, focus_ids=None):
 def approve_opportunities(response, index, proposals, *, previous=(), spec, malformed=None):
     known = proposals.keys() | {item.proposal.id for item in previous}
     if malformed is None:
-        records = review_records(response, index, proposals, known_ids=known)
+        records = review_records(response, index, proposals, known_ids=known,
+                                 compare_to={item.proposal.id: item.proposal for item in previous})
         rows, malformed, links, _, _, _ = records
     else:
         _require_version(response.passage_version, index, REVIEW)
@@ -1051,7 +1115,12 @@ def approve_opportunities(response, index, proposals, *, previous=(), spec, malf
         item = proposals[id_]
         issue = _verdict_issue(item, verdict, index, spec)
         if issue:
-            rejected[id_] = [_opportunity_defect(index, item, *issue, verdict=verdict)]
+            missing_answer = (
+                issue[0] == "unsupported_opportunity" and verdict.rejection_code is None
+            )
+            rejected[id_] = [_opportunity_defect(
+                index, item, *issue, verdict=verdict, field="answer" if missing_answer else None,
+            )]
         else:
             verdict = _canonical_verdict(item, verdict, index)
             approved[id_] = ApprovedOpportunity(
@@ -1113,7 +1182,14 @@ def _canonical_verdict(item, verdict, index):
     if item.family in EXTRACTIVE and verdict.answer is not None:
         answer = _opportunity_extract(verdict, index)
         return verdict.model_copy(update={"answer": answer})
+    if item.family in JUDGMENT:
+        return verdict.model_copy(update={"answer": _judgment_label(verdict.answer)})
     return verdict
+
+
+def _judgment_label(answer):
+    label = (answer or "").strip().upper()
+    return "NOT_GIVEN" if re.fullmatch(r"NOT(?:\s+|\s*_\s*)GIVEN", label) else label
 
 
 def _opportunity_extract(verdict, index):
@@ -1146,27 +1222,32 @@ def _verdict_issue(item, verdict, index, spec):
     if verdict.quality == "rejected" or not verdict.reason.strip():
         return "infeasible_opportunity", "Provide a viable concept and a reasoned judgment."
     answer = verdict.answer
-    if (item.family not in EXTRACTIVE | {"REFERENCE_IDENTIFICATION"}
+    if item.family in JUDGMENT:
+        answer = _judgment_label(answer)
+        labels = {"TRUE", "FALSE"} if item.family == "TRUE_FALSE_NOT_GIVEN" else {"YES", "NO"}
+        if answer not in labels | {"NOT_GIVEN"}:
+            expected_labels = ", ".join([*sorted(labels), "NOT_GIVEN"])
+            return "invalid_judgment_outcome", f"Use one of {expected_labels}."
+        if answer == "NOT_GIVEN" and verdict.evidence_sentence_ids:
+            return ("invalid_opportunity_evidence",
+                    "Use no decisive sentence IDs for absence. Explain nearby clues in the reason.")
+    elif (item.family not in EXTRACTIVE | {"REFERENCE_IDENTIFICATION"}
             and (not answer or not answer.strip())):
-        return "unsupported_opportunity", CORRECTIONS["unsupported_opportunity"]
+        return "unsupported_opportunity", (
+            "Supply the independently solved answer for this single member using its family rule."
+        )
     if verdict.estimated_difficulty != item.difficulty:
         return ("opportunity_difficulty_mismatch",
                 f"Verify independently assessed band {verdict.estimated_difficulty}; "
                 f"proposed {item.difficulty}.")
     if item.family in CHOICE | MATCHING and not verdict.distractors_feasible:
         return "infeasible_distractors", CORRECTIONS["infeasible_distractors"]
-    if item.family != "REFERENCE_IDENTIFICATION" and (issue := _evidence_issue(
+    if issue := _evidence_issue(
         item, index, verdict.evidence_sentence_ids,
-        allows_absence=item.family in JUDGMENT and answer == "NOT_GIVEN",
-    )):
+        allows_absence=(item.family == "REFERENCE_IDENTIFICATION"
+                        or item.family in JUDGMENT and answer == "NOT_GIVEN"),
+    ):
         return issue
-    if item.family in JUDGMENT:
-        labels = {"TRUE", "FALSE"} if item.family.startswith("TRUE_") else {"YES", "NO"}
-        if answer not in labels | {"NOT_GIVEN"}:
-            return "invalid_judgment_outcome", "Use the family verdict labels."
-        if answer == "NOT_GIVEN" and verdict.evidence_sentence_ids:
-            return ("invalid_opportunity_evidence",
-                    "Use no decisive sentence IDs for absence. Explain nearby clues in the reason.")
     if item.family == "MATCHING_INFORMATION" and answer not in index.paragraphs:
         return "invalid_opportunity_evidence", "Use the independently supported paragraph ref."
     if item.family in EXTRACTIVE and answer is not None:
@@ -1175,11 +1256,65 @@ def _verdict_issue(item, verdict, index, spec):
             return "invalid_extractive_span", CORRECTIONS["invalid_extractive_span"]
     if item.family == "REFERENCE_IDENTIFICATION":
         relationship = _relationship(verdict, index, item.id)
-        if relationship is None or reference_relationship_defects(relationship, index):
-            return "invalid_reference_positions", CORRECTIONS["invalid_reference_positions"]
+        correction = CORRECTIONS["invalid_reference_positions"]
+        if relationship is None:
+            reference = verdict.reference
+            if reference is None or reference.antecedent is None:
+                return "invalid_reference_positions", f"Supply both reference spans. {correction}"
+            invalid = [field for field in ("target", "antecedent")
+                       if resolve_span(index, getattr(reference, field)) is None]
+            return "invalid_reference_positions", (
+                f"The {' and '.join(invalid)} did not resolve uniquely. {correction}"
+            )
+        if defects := reference_relationship_defects(relationship, index):
+            issues = ", ".join(defect.code for defect in defects)
+            return ("invalid_reference_positions",
+                    f"Reference checks failed ({issues}). {correction}")
     elif verdict.reference is not None:
         return "incompatible_task", "Use a reference relationship only for reference questions."
     return None
+
+
+FAMILY_ANSWERS = {
+    "MULTIPLE_CHOICE": (
+        "One passage-supported keyed option text. Plan three plausible alternatives."
+    ),
+    "VOCABULARY_IN_CONTEXT": (
+        "One concise keyed sense in the same grammatical role as the expression. "
+        "Plan three plausible competing senses."
+    ),
+    "TRUE_FALSE_NOT_GIVEN": (
+        "TRUE for explicit support of a factual proposition, FALSE for contradiction of the "
+        "same proposition, or NOT_GIVEN when neither holds anywhere in the passage."
+    ),
+    "YES_NO_NOT_GIVEN": (
+        "YES for the writer's endorsement, NO for an incompatible writer position, or "
+        "NOT_GIVEN when the passage establishes neither. Distinguish reported views."
+    ),
+    "MATCHING_HEADINGS": "One keyed heading text per section in the shared heading bank.",
+    "MATCHING_INFORMATION": "One existing lower-case paragraph ref per member. Reuse is allowed.",
+    "MATCHING_FEATURES": "One keyed person, group or feature label per member in a shared bank.",
+    "MATCHING_SENTENCE_ENDINGS": (
+        "One keyed ending per stem in a shared bank. Check that the entire completed sentence "
+        "is grammatical and supported."
+    ),
+    "REFERENCE_IDENTIFICATION": (
+        "Use null answer. Supply the reference kind, exact target and exact, complete antecedent "
+        f"of up to {MAX_ANTECEDENT_WORDS} words, each with its actual sentence ID. Where a phrase "
+        "repeats in its sentence, give an exact enclosing excerpt that singles out the occurrence. "
+        "Give the grammatical or discourse link and check three distinct, eliminable alternatives."
+    ),
+    "SHORT_ANSWER": (
+        "One uniquely supported contiguous extract answering a single request. A count question "
+        "must accept the exact count alone. For a count and a separate time or other detail, "
+        "ask for one coherent passage description or use a compatible selection family."
+    ),
+    "SENTENCE_COMPLETION": "One contiguous passage extract containing only the words in the gap.",
+    "SUMMARY_COMPLETION": "One contiguous passage extract per gap in the connected summary.",
+    "NOTE_COMPLETION": "One contiguous passage extract per gap in the shared notes.",
+    "TABLE_COMPLETION": "One contiguous passage extract in the last cell of each table row.",
+    "FLOWCHART_COMPLETION": "One contiguous passage extract per gap in the shared sequence.",
+}
 
 
 def passage_requirements(bp, operations):
@@ -1197,6 +1332,7 @@ def passage_requirements(bp, operations):
         },
         "max_multiple_choice": bp.max_multiple_choice_units,
         "minimum_families": bp.min_distinct_families,
+        "family_answers": {family: FAMILY_ANSWERS[family] for family in spec.allowed_families},
         "grouped_families": [f for f in spec.allowed_families if f in GROUPED],
         "standalone_judgment_families": sorted(JUDGMENT & set(spec.allowed_families)),
         "extractive_units": bp.extractive_units.model_dump(),
@@ -1356,26 +1492,37 @@ def instruction(stage):
             "paragraphs. For a near miss, explain what the best clues fail to establish. "
             "The backend derives paragraph references and reading scope. Echo passage_version."
         )
+    family_contract = (
+        "Use assessment_contract.family_answers for the answer format of every allowed family, "
+        "competencies for the permitted family and competency combinations, and "
+        "extractive_word_limits for each extractive family. Use decisive, distinct existing "
+        "sentence IDs. R09 needs decisive evidence in two different paragraphs. For NOT_GIVEN, "
+        "search every paragraph for support and contradiction of the exact proposition. Use an "
+        "empty decisive evidence list and discuss nearby context in the rationale. Each grouped "
+        "task needs 2–4 same-family members with one scoring unit per row and a shared task_id. "
+        "Write a distinct concept for each row naming its own stem, claim or target. Keep the "
+        "shared task directions out of the member concept. "
+        "Matching needs one shared, plausible option bank, one defensible key per member, and "
+        "different keys unless the family allows reuse. Check for dependence between members. "
+    )
     if stage == PLANNING:
         return (
             "Read the entire frozen passage. Use suitability findings as leads and challenge "
-            "them with the text. Return defensible candidates within candidate_limit. Give one "
-            "allowed family per candidate and use the assessment contract to work toward ten "
-            "questions, at least six competencies, the A2–C2 ranges, and the format limits. "
-            "Repeat competencies or formats for distinct reading operations or facts. Favor "
-            "natural candidates over a forced format. Cite decisive sentence IDs, using at "
-            "least two paragraphs for R09 and no decisive IDs for absence-based judgments. "
-            "Judgments can stand alone and must test a clear proposition. Matching and other "
-            "required packages use 2–4 same-family members with a shared task_id. Omit task_id "
-            "for standalone candidates. Describe the reading target without giving away its "
-            "answer. For extracts identify a concept that can elicit one contiguous passage "
-            "phrase within twelve words. The exact extract may be determined during authoring. "
-            "If the answer needs disconnected excerpts, narrow the concept or use another format. "
+            "them with the text. Return at most candidate_limit new opportunities total, counting "
+            "every revised and grouped member separately. Use the assessment contract to meet the "
+            "scoring-unit count, coverage, difficulty and format limits. "
+            + family_contract
+            + "Omit task_id for standalone candidates. Keep the key out of the reviewer-visible "
+            "concept and reasoning. For an extract, first verify that the intended response can "
+            "be copied as a single passage span within the word cap. For sentence completion, "
+            "count only the words in the gap. If the intended answer is a paraphrase, inference or "
+            "needs disconnected excerpts, narrow the question or use a compatible selection "
+            "family. "
             "Use revision_targets and allocation_feedback together. Preserve approved candidates. "
             "Repair or replace rejected ones using the supplied replacement IDs, or omit them when "
-            "unsuitable. A replacement can change format, competency or difficulty as the text "
-            "warrants. Supplement with fresh IDs and task IDs to address the selectable set's "
-            "missing bands, competencies or usable candidates. Echo passage_version."
+            "unsuitable. Return complete replacement packages for the targeted broken task IDs. "
+            "Use fresh IDs and prioritize the exact remaining shortages and feasible options in "
+            "allocation_feedback. Echo passage_version."
         )
     return (
         "Independently evaluate every requested opportunity against the complete frozen passage. "
@@ -1383,25 +1530,24 @@ def instruction(stage):
         "family, competency, reasoning and difficulty. For approved candidates use strong or "
         "adequate quality and null rejection_code. Reject genuinely unsupported, ambiguous, "
         "misclassified or unsuitable concepts with the closest code and an actionable reason. "
-        "Give decisive evidence IDs. For an extract, supply the exact contiguous source phrase "
-        "of up to twelve words when clear. Use null answer when the concept is sound and final "
-        "wording will establish the extract. Reject concepts that cannot yield a valid extract. "
-        "For judgments evaluate the full proposition using the complete passage and return the "
-        "family's verdict label. NOT_GIVEN needs neither support nor contradiction anywhere and "
-        "uses an empty evidence list. Verify meaningful shared option banks and unique matching "
-        "keys. For vocabulary in context, phrase the answer as a concise keyed option matching "
-        "the grammatical role of the expression being tested. Give the explanation separately. "
-        "For choice and matching tasks assess whether plausible, uniquely eliminable "
-        "distractors are feasible. For reference return exact target and antecedent text, each "
-        "with its sentence_id, plus the grammatical or discourse relationship. For a phrase "
-        "repeated in the same sentence, include a longer exact context excerpt that identifies "
-        "one occurrence. The backend derives "
-        "locations and the key. Use null answer for references. Reject genuine ambiguity. If the "
-        "target is known but its antecedent is ambiguous, give the target and a null antecedent. "
-        "Use null reference for other families. Report at most one conflict verdict per pair. "
-        "Name the duplicated fact or reading operation, the exact clue that leaks an answer, or "
-        "the specific dependency. Shared paragraphs, evidence, competencies and formats are "
-        "legitimate without such a relationship. Use overlapping_evidence for an advisory note. "
+        + family_contract
+        + "Supply the independently solved key in answer for each matching or choice member. "
+        "Use option text before authoring assigns option IDs, except MATCHING_INFORMATION uses "
+        "the paragraph ref. Check the complete package before approving its members. For an "
+        "extract, give the exact contiguous words in the cited passage. Put explanations in "
+        "reason. Use null only when the concept can yield a valid exact extract and the final stem "
+        "has yet to establish its boundaries, or for reference as required by its family. "
+        "Reject paraphrased or over-limit extractive keys. For an ambiguous reference with an "
+        "identifiable target, supply that target and a null antecedent. Use null reference for "
+        "other families. Report at most one conflict per pair. For duplication name the exact "
+        "duplicated fact or reading operation. For answer_leakage or answer_dependency include "
+        "support with source (the revealing opportunity ID), target_text (an exact excerpt of "
+        "the affected opportunity's concept), and clue. For leakage the clue is exact prospective "
+        "learner-facing text from the source concept and sentence_id is null. For dependency the "
+        "clue is an exact premise from a cited sentence of the source opportunity, and sentence_id "
+        "identifies that sentence. Explain how the clue reveals the answer or which indispensable "
+        "premise is supplied by solving the other opportunity. Use overlapping_evidence for a "
+        "shared paragraph, broad theme or general interpretive overlap. "
         "Compare with previous candidates, but return verdicts only for the current batch. "
         "When asked for review_metadata_corrections, repair the specified metadata. Use an empty "
         "verdict list if no opportunities were requested. Report a passage_issue only for a "

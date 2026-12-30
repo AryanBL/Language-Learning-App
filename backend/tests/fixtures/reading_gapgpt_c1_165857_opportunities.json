@@ -1,0 +1,910 @@
+{
+  "source": {
+    "run": "live-20261230-165857-gapgpt-v260-c1-latest",
+    "attempt": "attempt-a8df505f-f7ea-464d-8379-653f10f7058b",
+    "qualification_utc": "2026-12-30T17:02:16.454090Z"
+  },
+  "passage": {
+    "slot": "passage-a",
+    "title": "A Letter from the Operations Director on Remote Work and Community Renewal",
+    "paragraphs": [
+      {
+        "ref": "a",
+        "text": "When I wrote to you last autumn about the company's move towards hybrid working, I did not foresee how much the debate would shift. At that point, our main concern was whether teams could remain productive when colleagues were no longer in the same building. Recent figures from our internal review suggest they can, and in some divisions they already do. I am writing now because the question has changed: it is no longer only whether remote work functions, but what it does to the places where our staff live."
+      },
+      {
+        "ref": "b",
+        "text": "Some background may help. For thirty years our firm, like many others in this city, expected employees to travel to a central office each morning. Shops, cafes and transport services grew around that daily movement. When the pandemic forced us home, that traffic vanished almost overnight, and local businesses that had depended on it struggled. Some have since closed. Others adapted by offering deliveries or by serving residents who now spend more time in their own neighbourhoods. The employment relationship and the high street, it turns out, are more tightly connected than most of us assumed."
+      },
+      {
+        "ref": "c",
+        "text": "The mechanism linking the two is straightforward, though easily overlooked. When a large employer releases staff from a fixed workplace, it also releases the money and time those staff once spent near that workplace. That spending does not disappear; it moves. A worker who no longer buys lunch beside the office may buy it near home instead, or invest the saved hours in family, study or rest. The effect on any single neighbourhood depends on how many such workers live there and how readily local traders can respond. In other words, remote work redistributes demand rather than destroying it outright."
+      },
+      {
+        "ref": "d",
+        "text": "Consider one concrete case. In the eastern district, where about two hundred of our colleagues live, a former office-supply shop reopened last year as a small grocery and co-working space. Its owner told our community liaison that weekday trade is now steadier than it ever was near the old business park. The shop rents desks by the hour and sells sandwiches to people who would once have eaten in the city centre. This is not a triumphant story on its own, but it illustrates how a change in where people work can reshape what a local economy sells and when it sells it."
+      },
+      {
+        "ref": "e",
+        "text": "A contrasting case is worth weighing. Our branch in the northern suburbs has seen little renewal of this kind. Many employees there commute only occasionally, and the surrounding area already had few independent shops. The commercial vacancy rate has barely moved. One manager argues that the company should subsidise local businesses directly; another insists that such spending would be misplaced because the district's problems predate remote work and have deeper causes. Both views deserve a hearing, and neither can be dismissed as simple self-interest."
+      },
+      {
+        "ref": "f",
+        "text": "There is a further complication we cannot ignore. Remote work is not evenly distributed across our workforce. Staff in customer service and software development can perform most duties from home; technicians who maintain equipment and staff who handle confidential records cannot. If we design policies around the experience of the former group, we risk overlooking the latter, whose daily travel still sustains the businesses near our sites. A policy that looks progressive for one group may quietly disadvantage another, and we should be honest about that tension rather than resolving it with slogans."
+      },
+      {
+        "ref": "g",
+        "text": "If we accept that remote work moves spending rather than removes it, several conclusions follow. First, the company's interests and the city's interests may align more than a narrow reading of the payroll suggests. Second, any support we offer to local areas should be targeted rather than uniform, since demand has clearly shifted towards residential districts. Third, and perhaps most importantly, we should measure success not only by output figures but by whether our choices leave the surrounding communities more or less able to adapt."
+      },
+      {
+        "ref": "h",
+        "text": "I should say plainly where I stand. I support hybrid arrangements, but not because they are cheaper. I support them because they can distribute opportunity beyond the city centre, provided we plan deliberately. That qualification matters: left to drift, hybrid work may concentrate advantage among those already able to choose where they live, while those tied to a fixed site bear the costs of empty high streets. My preference, therefore, is for a policy that pairs flexibility with practical support for the places our staff call home."
+      },
+      {
+        "ref": "i",
+        "text": "I would welcome your thoughts before the board meets in June. You know the northern branch far better than I do, and your judgement on what is feasible there would be valuable. If you can, please also ask your team what they have noticed in their own neighbourhoods. The wider significance of this letter is simple: work and social change are not separate questions, and a company that pretends otherwise will eventually find its decisions questioned, not only by regulators but by the communities it depends on to thrive."
+      }
+    ]
+  },
+  "discovery": {
+    "passage_version": "34ffa523a1d79cb799c1f5aba880927d17f87082a3e6a8384c05588028806cec",
+    "opportunities": [
+      {
+        "id": "rw-a2-review-finding",
+        "family": "SHORT_ANSWER",
+        "competency": "R02",
+        "difficulty": "A2",
+        "concept": "The company's internal review reached a conclusion about how teams perform when colleagues are no longer in the same building. What does the review suggest about teams?",
+        "reasoning": "a3 states the review's finding with plain vocabulary that can be located through basic paraphrase.",
+        "evidence_sentence_ids": [
+          "a3"
+        ],
+        "explanation": "The internal review suggests that teams can remain productive when colleagues are no longer in the same building, and in some divisions they already do.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-b1-pandemic-shops",
+        "family": "SENTENCE_COMPLETION",
+        "competency": "R02",
+        "difficulty": "B1",
+        "concept": "Paragraph b explains what happened to local businesses when commuting stopped; some closed, but others changed how they operated. Complete: When the pandemic forced staff home, local businesses that had depended on the traffic struggled; while some closed, others adapted by ...",
+        "reasoning": "b4 and b6 together give the chain from vanished traffic to adaptation, requiring a short connected inference at B1.",
+        "evidence_sentence_ids": [
+          "b4",
+          "b6"
+        ],
+        "explanation": "Others adapted by offering deliveries or by serving residents who now spend more time in their own neighbourhoods.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-d2-eastern-renovation",
+        "family": "SENTENCE_COMPLETION",
+        "competency": "R02",
+        "difficulty": "A2",
+        "concept": "A former office-supply shop in the eastern district changed its business after reopening. Complete: A former office-supply shop in the eastern district reopened last year as ...",
+        "reasoning": "d2 states the shop's new form directly and the sentence frame keeps the item extractive within twelve words.",
+        "evidence_sentence_ids": [
+          "d2"
+        ],
+        "explanation": "It reopened as a small grocery and co-working space.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-f3-remote-split",
+        "family": "MATCHING_FEATURES",
+        "competency": "R02",
+        "difficulty": "B1",
+        "concept": "Match each staff group to whether they can perform most duties from home. Groups: customer service and software development staff; technicians who maintain equipment and staff who handle confidential records.",
+        "reasoning": "f3 states which groups can and cannot work remotely, and the two-part matching package uses same-family features with a shared task_id.",
+        "evidence_sentence_ids": [
+          "f3"
+        ],
+        "explanation": "Customer service and software development staff can perform most duties from home, while technicians and confidential-records staff cannot.",
+        "feasibility": "promising",
+        "task_id": "rw-match-staff-remote"
+      },
+      {
+        "id": "rw-f3-fixed-site",
+        "family": "MATCHING_FEATURES",
+        "competency": "R02",
+        "difficulty": "B1",
+        "concept": "Match each staff group to whether they are tied to a fixed site. Groups: customer service and software development staff; technicians who maintain equipment and staff who handle confidential records.",
+        "reasoning": "f3 supplies the contrast needed for the second matching-feature slot in the same task.",
+        "evidence_sentence_ids": [
+          "f3"
+        ],
+        "explanation": "Technicians and confidential-records staff cannot work from home, so their daily travel still sustains businesses near company sites.",
+        "feasibility": "promising",
+        "task_id": "rw-match-staff-remote"
+      },
+      {
+        "id": "rw-ref-that-traffic",
+        "family": "REFERENCE_IDENTIFICATION",
+        "competency": "R06",
+        "difficulty": "B1",
+        "concept": "In the sentence describing what vanished when the pandemic forced staff home, the phrase \"that traffic\" points back to a form of movement established earlier in the paragraph. What does \"that traffic\" refer to?",
+        "reasoning": "b4's referring expression must be resolved through b2-b3, where the daily travel to the central office is established.",
+        "evidence_sentence_ids": [
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "explanation": "It refers to the daily movement of employees travelling to the central office, which local shops and services had grown around.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-ref-latter",
+        "family": "REFERENCE_IDENTIFICATION",
+        "competency": "R06",
+        "difficulty": "B2",
+        "concept": "In the sentence contrasting remote-capable staff with other staff, the expression \"the latter\" is used. Which employees does \"the latter\" identify?",
+        "reasoning": "f4's \"the latter\" depends on the two groups listed in f3 and on the immediately preceding clause in f4, making this a cohesive-link resolution with some distance.",
+        "evidence_sentence_ids": [
+          "f3",
+          "f4"
+        ],
+        "explanation": "It identifies technicians who maintain equipment and staff who handle confidential records—the employees who cannot perform most duties from home.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r01-main-message",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R01",
+        "difficulty": "C1",
+        "concept": "The letter's overall message about what remote work does to local economies and what the company should therefore do.",
+        "reasoning": "The main message must be assembled from a4, b7, c6, g1-g4 and h5, but it is explicitly restated, so a reliable C1 key can be built.",
+        "evidence_sentence_ids": [
+          "a4",
+          "b7",
+          "c6",
+          "g4",
+          "h5",
+          "i4"
+        ],
+        "explanation": "Remote work shifts rather than destroys local demand, so the firm should plan deliberately to support the communities where staff live while measuring success partly by communities' ability to adapt.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r05-para-c-role",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R05",
+        "difficulty": "B2",
+        "concept": "The function of paragraph c within the letter's developing argument: what it adds after the historical background and before the concrete cases.",
+        "reasoning": "c1 announces that a mechanism follows, and c2-c6 explain how spending moves, so the paragraph's discourse function is signposted and testable at B2.",
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c6"
+        ],
+        "explanation": "Paragraph c explains the mechanism by which remote work redistributes rather than destroys demand, preparing the ground for the examples that follow.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r05-para-e-role",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R05",
+        "difficulty": "B2",
+        "concept": "The function of paragraph e in relation to paragraph d: why the letter introduces the northern suburbs after the eastern district case.",
+        "reasoning": "e1 signals a contrasting case and e5-e6 present competing explanations, so the paragraph qualifies the optimism of d.",
+        "evidence_sentence_ids": [
+          "d5",
+          "e1",
+          "e5",
+          "e6"
+        ],
+        "explanation": "Paragraph e presents a contrasting case and competing explanations in order to qualify the optimism suggested by the eastern district example in paragraph d.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r05-sentence-order",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R05",
+        "difficulty": "C1",
+        "concept": "Match each opening from the letter's argument to the sentence ending that completes its discourse move. Openings: (1) \"There is a further complication we cannot ignore\" (f1); (2) \"If we accept that remote work moves spending rather than removes it\" (g1); (3) \"I should say plainly where I stand\" (h1).",
+        "reasoning": "f1, g1 and h1 each announce a distinct discourse step—complication, consequence, personal stance—so a three-item same-family package with a shared task_id tests how parts relate.",
+        "evidence_sentence_ids": [
+          "f1",
+          "f2",
+          "g1",
+          "g2",
+          "h1",
+          "h5"
+        ],
+        "explanation": "f1 introduces a complication about uneven access to remote work; g1 draws conclusions from the redistribution claim; h1 states the author's own position and its qualification.",
+        "feasibility": "promising",
+        "task_id": "rw-match-discourse-moves"
+      },
+      {
+        "id": "rw-r05-consequence-ending",
+        "family": "MATCHING_SENTENCE_ENDINGS",
+        "competency": "R05",
+        "difficulty": "C1",
+        "concept": "Complete the sentence beginning \"If we accept that remote work moves spending rather than removes it\" with the ending that states what follows for the company and city.",
+        "reasoning": "g1 sets up a conditional and g2 states the first consequence, so this slot in the shared discourse-move package tests the relationship between condition and conclusion.",
+        "evidence_sentence_ids": [
+          "g1",
+          "g2",
+          "g3"
+        ],
+        "explanation": "Several conclusions follow, including that the company's interests and the city's interests may align more than a narrow reading of the payroll suggests.",
+        "feasibility": "promising",
+        "task_id": "rw-match-discourse-moves"
+      },
+      {
+        "id": "rw-r08-evidence-redistribution",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R08",
+        "difficulty": "B2",
+        "concept": "The support offered for the claim that remote work redistributes demand rather than destroying it.",
+        "reasoning": "c2-c6 develop the mechanism that spending moves with workers, and c6 states the claim, so the relationship between claim and support is explicit but requires linking several sentences.",
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "explanation": "The claim is supported by the explanation that when staff stop spending near a fixed workplace, their spending does not vanish but moves to where they now live, depending on how many such workers a neighbourhood has and how local traders respond.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r08-contrast-limits",
+        "family": "SHORT_ANSWER",
+        "competency": "R08",
+        "difficulty": "C1",
+        "concept": "Why the northern-suburbs case qualifies rather than refutes the redistribution claim: what condition does it show the effect depends on?",
+        "reasoning": "e3 and e4 supply the local conditions (few employees spending nearby, few independent shops) that explain the weak renewal, so the answer must relate evidence to the claim.",
+        "evidence_sentence_ids": [
+          "e2",
+          "e3",
+          "e4",
+          "c5"
+        ],
+        "explanation": "It shows the effect depends on local conditions: the area already had few independent shops and few employees spending time there, so demand did not shift towards it.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-yn-uneven-benefits",
+        "family": "YES_NO_NOT_GIVEN",
+        "competency": "R07",
+        "difficulty": "C1",
+        "concept": "Does the author regard remote work's benefits as reaching all staff equally?",
+        "reasoning": "f2-f5 and h4 directly state that remote work is unevenly distributed and may concentrate advantage, so the author's negative position is explicit but requires assembling a qualification.",
+        "evidence_sentence_ids": [
+          "f2",
+          "f3",
+          "f4",
+          "h4"
+        ],
+        "explanation": "No. The author states that remote work is not evenly distributed and warns that, without deliberate planning, it may concentrate advantage among some while others bear the costs.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-yn-subsidise",
+        "family": "YES_NO_NOT_GIVEN",
+        "competency": "R07",
+        "difficulty": "B2",
+        "concept": "Does the author personally endorse the manager's proposal that the company should subsidise local businesses directly?",
+        "reasoning": "e5 reports the two managers' views, e6 says both deserve a hearing, and the author's own preference in h5 is for pairing flexibility with practical support, but the author never endorses the specific subsidy proposal, so the key is NOT GIVEN.",
+        "evidence_sentence_ids": [
+          "e5",
+          "e6",
+          "h5"
+        ],
+        "explanation": "Not given. The letter reports the subsidy proposal sympathetically but never states whether the author personally endorses it.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-tf-redistribute",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "competency": "R08",
+        "difficulty": "B2",
+        "concept": "Statement: The letter argues that remote work destroys the demand that once supported businesses near central offices.",
+        "reasoning": "c3 and c6 explicitly correct this view, so the statement is false and tests the claim-support relationship.",
+        "evidence_sentence_ids": [
+          "c3",
+          "c6"
+        ],
+        "explanation": "False. The passage argues that spending does not disappear but moves, so remote work redistributes demand rather than destroying it.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-tf-company-interests",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "competency": "R07",
+        "difficulty": "C1",
+        "concept": "Statement: The author believes the company's interests may align more with the city's interests than a limited focus on pay and output suggests.",
+        "reasoning": "g2 states this directly as the first conclusion, and the surrounding argument supports it, so the statement is true.",
+        "evidence_sentence_ids": [
+          "g2",
+          "g4"
+        ],
+        "explanation": "True. The author concludes that the company's interests and the city's interests may align more than a narrow reading of the payroll suggests.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-tf-technicians-benefit",
+        "family": "TRUE_FALSE_NOT_GIVEN",
+        "competency": "R04",
+        "difficulty": "B2",
+        "concept": "Statement: According to the letter, technicians and records staff benefit most from home working.",
+        "reasoning": "f3 states they cannot work from home, and f4 warns that policies based on the remote-capable group may overlook them, so the statement contradicts the text.",
+        "evidence_sentence_ids": [
+          "f3",
+          "f4"
+        ],
+        "explanation": "False. The letter says technicians and confidential-records staff cannot do most duties from home, and it warns that they may be overlooked.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-vocab-redistributes",
+        "family": "VOCABULARY_IN_CONTEXT",
+        "competency": "R03",
+        "difficulty": "B2",
+        "concept": "What the phrase \"redistributes demand\" means in the sentence that says remote work does this rather than destroying demand outright.",
+        "reasoning": "c2-c5 clarify that spending moves rather than vanishes, so the phrase's sense must be inferred from surrounding sentences, not a dictionary.",
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "c6"
+        ],
+        "explanation": "It means that spending and activity move from one area to another instead of stopping altogether.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-vocab-left-to-drift",
+        "family": "SHORT_ANSWER",
+        "competency": "R03",
+        "difficulty": "C1",
+        "concept": "What \"left to drift\" suggests about hybrid work in the sentence warning that unplanned hybrid work may concentrate advantage among those already able to choose where they live.",
+        "reasoning": "h4 contrasts the qualified position with unplanned development, so the phrase must be interpreted from its clause and the surrounding argument.",
+        "evidence_sentence_ids": [
+          "h3",
+          "h4",
+          "h5"
+        ],
+        "explanation": "It suggests hybrid work developing without deliberate planning or direction, rather than being actively managed to distribute opportunity.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-vocab-narrow-reading",
+        "family": "SENTENCE_COMPLETION",
+        "competency": "R03",
+        "difficulty": "C1",
+        "concept": "In the conclusion that company and city interests may align more than \"a narrow reading of the payroll\" suggests, the phrase contrasts with a broader view. Complete: A narrow reading of the payroll would measure the company's interests only by ...",
+        "reasoning": "g2's phrase is clarified by g3-g4 and h5, which broaden the measure to community adaptability, so the intended contrast is inferential.",
+        "evidence_sentence_ids": [
+          "g2",
+          "g3",
+          "g4",
+          "h5"
+        ],
+        "explanation": "A narrow reading would measure the company's interests only by output or pay figures, ignoring effects on surrounding communities.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r04-northern-implication",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R04",
+        "difficulty": "C2",
+        "concept": "What the northern-branch contrast implies about whether remote work alone can revive a district's commercial life.",
+        "reasoning": "e2-e4 combined with c5 and e6 support an inference that local conditions and pre-existing problems limit the mechanism, and competing readings must be weighed.",
+        "evidence_sentence_ids": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "c5"
+        ],
+        "explanation": "It implies that remote work alone is unlikely to revive a district where few staff spend time locally and independent shops were already scarce, since deeper local causes are also at work.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r09-conditional-support",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R09",
+        "difficulty": "C2",
+        "concept": "The best integrated interpretation of the author's support for hybrid work when the access distinction in paragraph f is combined with the qualification in paragraph h.",
+        "reasoning": "This interpretation needs f2-f5 (uneven access, fixed-site staff) plus h2-h5 (qualified support) in separate paragraphs, and the relationship between them changes what the support means.",
+        "evidence_sentence_ids": [
+          "f3",
+          "f4",
+          "f5",
+          "h3",
+          "h4",
+          "h5"
+        ],
+        "explanation": "The author supports hybrid work as a way to distribute opportunity, but because some staff cannot work remotely and unplanned hybrid work may concentrate advantage, that support is conditional on deliberate policies that also support fixed-site workers and their communities.",
+        "feasibility": "promising",
+        "task_id": null
+      },
+      {
+        "id": "rw-r09-revision-targets",
+        "family": "MULTIPLE_CHOICE",
+        "competency": "R09",
+        "difficulty": "C2",
+        "concept": "What the letter's closing claim that work and social change are not separate questions adds to the earlier economic argument about redistributed demand.",
+        "reasoning": "This requires integrating the mechanism in paragraphs c-g with the closing rhetorical claim in i4 and the author's stance in h, whose relationship changes how the whole argument should be read.",
+        "evidence_sentence_ids": [
+          "c6",
+          "g4",
+          "h5",
+          "i4"
+        ],
+        "explanation": "It reframes the economic argument as a social one: because company decisions reshape communities, firms that treat work and social change as separate will eventually be questioned by the communities they depend on.",
+        "feasibility": "promising",
+        "task_id": null
+      }
+    ]
+  },
+  "review": {
+    "passage_version": "34ffa523a1d79cb799c1f5aba880927d17f87082a3e6a8384c05588028806cec",
+    "verdicts": [
+      {
+        "id": "rw-a2-review-finding",
+        "answer": "Teams can remain productive, and in some divisions already do.",
+        "evidence_sentence_ids": [
+          "a3"
+        ],
+        "estimated_difficulty": "A2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "a3 plainly states the review's finding; basic paraphrase and location in adjacent prose. Valid A2 R02."
+      },
+      {
+        "id": "rw-b1-pandemic-shops",
+        "answer": "offering deliveries or serving residents who now spend more time in their own neighbourhoods",
+        "evidence_sentence_ids": [
+          "b4",
+          "b6"
+        ],
+        "estimated_difficulty": "B1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "b4 sets up the problem, b6 supplies the adaptation; a short local inference within the paragraph. Valid B1 R02 extractive completion."
+      },
+      {
+        "id": "rw-d2-eastern-renovation",
+        "answer": "a small grocery and co-working space",
+        "evidence_sentence_ids": [
+          "d2"
+        ],
+        "estimated_difficulty": "A2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "d2 states the new form directly in a single clause; extractive and predictable. Valid A2 R02."
+      },
+      {
+        "id": "rw-f3-remote-split",
+        "answer": null,
+        "evidence_sentence_ids": [
+          "f3"
+        ],
+        "estimated_difficulty": "B1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "f3 states that customer service and software development staff can perform most duties from home; the shared task_id and two keyed groups give a uniquely determinable match. Valid B1 R02 matching."
+      },
+      {
+        "id": "rw-f3-fixed-site",
+        "answer": null,
+        "evidence_sentence_ids": [
+          "f3"
+        ],
+        "estimated_difficulty": "B1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "f3 contrasts remote-capable staff with technicians and confidential-records staff, tying the latter to fixed sites. Second slot in the shared matching bank, uniquely resolvable. Valid B1 R02."
+      },
+      {
+        "id": "rw-ref-that-traffic",
+        "answer": null,
+        "evidence_sentence_ids": [
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "estimated_difficulty": "B1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": {
+          "kind": "nominal",
+          "target": {
+            "sentence_id": "b4",
+            "text": "that traffic",
+            "context": "When the pandemic forced us home, that traffic vanished almost overnight, and local businesses that had depended on it struggled."
+          },
+          "antecedent": {
+            "sentence_id": "b2",
+            "text": "expected employees to travel to a central office each morning",
+            "context": "For thirty years our firm, like many others in this city, expected employees to travel to a central office each morning."
+          },
+          "relationship": "anaphoric nominal referring to the daily commuting movement described in b2 and elaborated by b3"
+        },
+        "reason": "\"That traffic\" can only denote the daily travel to the central office; b2-b3 establish it and b4 is the target. Clear reference."
+      },
+      {
+        "id": "rw-ref-latter",
+        "answer": null,
+        "evidence_sentence_ids": [
+          "f3",
+          "f4"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": {
+          "kind": "nominal",
+          "target": {
+            "sentence_id": "f4",
+            "text": "the latter",
+            "context": "If we design policies around the experience of the former group, we risk overlooking the latter, whose daily travel still sustains the businesses near our sites."
+          },
+          "antecedent": {
+            "sentence_id": "f3",
+            "text": "technicians who maintain equipment and staff who handle confidential records",
+            "context": "Staff in customer service and software development can perform most duties from home; technicians who maintain equipment and staff who handle confidential records cannot."
+          },
+          "relationship": "the latter of two previously contrasted groups; the second group in f3, reinforced by the relative clause in f4"
+        },
+        "reason": "\"The latter\" is unambiguous: the second group in f3, the non-remote staff. Resolvable from f3-f4."
+      },
+      {
+        "id": "rw-r01-main-message",
+        "answer": "Remote work shifts demand rather than removing it, and the company should pair flexible work with targeted support for the places its staff live.",
+        "evidence_sentence_ids": [
+          "a4",
+          "b7",
+          "c6",
+          "g4",
+          "h5",
+          "i4"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "The letter's whole-text message is explicitly restated in c6, g4 and h5, allowing a reliable C1 main-idea key while still requiring integration across paragraphs."
+      },
+      {
+        "id": "rw-r05-para-c-role",
+        "answer": "It explains the mechanism by which spending and time move with workers, preparing the reader for the concrete cases that follow.",
+        "evidence_sentence_ids": [
+          "c1",
+          "c2",
+          "c6"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "c1 signposts a mechanism and c2-c6 explain how demand moves; the discourse function is clearly testable at B2."
+      },
+      {
+        "id": "rw-r05-para-e-role",
+        "answer": "It introduces a contrasting case that qualifies the optimism of the eastern-district example and shows the mechanism depends on local conditions.",
+        "evidence_sentence_ids": [
+          "d5",
+          "e1",
+          "e5",
+          "e6"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "e1 explicitly signals a contrasting case, and e5-e6 present competing explanations; the function is inferable from discourse markers."
+      },
+      {
+        "id": "rw-r05-sentence-order",
+        "answer": null,
+        "evidence_sentence_ids": [
+          "f1",
+          "f2",
+          "g1",
+          "g2",
+          "h1",
+          "h5"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "f1, g1 and h1 each announce a distinct discourse move—complication, consequence, personal stance—making a uniquely resolvable three-item matching package. Valid C1 R05."
+      },
+      {
+        "id": "rw-r05-consequence-ending",
+        "answer": "the company's interests and the city's interests may align more than a narrow reading of the payroll suggests",
+        "evidence_sentence_ids": [
+          "g1",
+          "g2",
+          "g3"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "g2 states the first consequence of the conditional in g1; within the shared discourse-move task, the ending is uniquely determined. Valid C1 R05."
+      },
+      {
+        "id": "rw-r08-evidence-redistribution",
+        "answer": "It moves with workers rather than vanishing: a worker who no longer buys lunch beside the office may buy it near home instead.",
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "c2-c6 develop the mechanism that supports the claim in c6; the relationship of claim to supporting evidence is explicit but spans several sentences. Valid B2 R08."
+      },
+      {
+        "id": "rw-r08-contrast-limits",
+        "answer": "The effect depends on how many remote workers live in the neighbourhood and how readily local traders can respond.",
+        "evidence_sentence_ids": [
+          "e2",
+          "e3",
+          "e4",
+          "c5"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "c5 states the general condition, and e3-e4 show the northern district lacks both remote-worker spending and independent shops, so the answer relates evidence to the claim. Valid C1 R08."
+      },
+      {
+        "id": "rw-yn-uneven-benefits",
+        "answer": "No",
+        "evidence_sentence_ids": [
+          "f2",
+          "f3",
+          "f4",
+          "h4"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "f2-f5 and h4 explicitly state that remote work is unevenly distributed and may concentrate advantage; the author's negative position is clear but assembled across paragraphs. Valid C1 R07."
+      },
+      {
+        "id": "rw-yn-subsidise",
+        "answer": "Not Given",
+        "evidence_sentence_ids": [],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "e5 reports the manager's proposal and e6 says both views deserve a hearing, but the author never endorses direct subsidies; h5 supports practical support generally, not this specific proposal. NOT GIVEN correctly requires absence throughout the passage."
+      },
+      {
+        "id": "rw-tf-redistribute",
+        "answer": "False",
+        "evidence_sentence_ids": [
+          "c3",
+          "c6"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "c3 and c6 explicitly correct the notion that demand is destroyed; the statement contradicts the stated claim-support relationship. Valid B2 R08."
+      },
+      {
+        "id": "rw-tf-company-interests",
+        "answer": "True",
+        "evidence_sentence_ids": [
+          "g2",
+          "g4"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "g2 states the alignment directly as the first conclusion, supported by g4's broader measure of success; the author's position is evident. Valid C1 R07."
+      },
+      {
+        "id": "rw-vocab-redistributes",
+        "answer": "moves spending to different places rather than eliminating it",
+        "evidence_sentence_ids": [
+          "c2",
+          "c3",
+          "c4",
+          "c6"
+        ],
+        "estimated_difficulty": "B2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "c2-c5 make it clear spending relocates instead of disappearing, and c6 names the claim; the phrase's sense is inferable from surrounding sentences. Valid B2 R03."
+      },
+      {
+        "id": "rw-vocab-left-to-drift",
+        "answer": "allowed to develop without deliberate planning or direction",
+        "evidence_sentence_ids": [
+          "h3",
+          "h4",
+          "h5"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "h4 contrasts unplanned drift with deliberate planning, and h5 states the author's preference for paired flexibility and support; the phrase is interpretable from its clause. Valid C1 R03."
+      },
+      {
+        "id": "rw-vocab-narrow-reading",
+        "answer": "pay and output figures",
+        "evidence_sentence_ids": [
+          "g2",
+          "g3",
+          "g4",
+          "h5"
+        ],
+        "estimated_difficulty": "C1",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "g4 contrasts output figures with community adaptability, and h5 broadens the measure further; the intended contrast is inferential across paragraphs. Valid C1 R03."
+      },
+      {
+        "id": "rw-r04-northern-implication",
+        "answer": "Remote work alone cannot revive a district's commercial life; pre-existing conditions and the number of resident remote workers limit the effect.",
+        "evidence_sentence_ids": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "c5"
+        ],
+        "estimated_difficulty": "C2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "e2-e4, c5 and e6 support the warranted inference that local conditions and deeper problems constrain the mechanism; competing readings must be weighed. Valid C2 R04."
+      },
+      {
+        "id": "rw-r09-conditional-support",
+        "answer": "The author supports hybrid work conditionally, aware that it benefits those who can choose where to live while fixed-site staff bear the costs of empty high streets, so policy must pair flexibility with practical support.",
+        "evidence_sentence_ids": [
+          "f3",
+          "f4",
+          "f5",
+          "h3",
+          "h4",
+          "h5"
+        ],
+        "estimated_difficulty": "C2",
+        "quality": "strong",
+        "rejection_code": null,
+        "distractors_feasible": true,
+        "reference": null,
+        "reason": "The interpretation integrates the uneven access in paragraph f with the qualified stance in paragraph h; their relationship changes what the support means. Valid C2 R09."
+      }
+    ],
+    "conflicts": [
+      {
+        "left": "rw-f3-remote-split",
+        "right": "rw-f3-fixed-site",
+        "reason": "duplicate_concept",
+        "explanation": "Both matching slots rely on the same sentence f3 and the same contrast between remote-capable and non-remote staff. The fixed-site distinction is a paraphrase of the same fact as the remote-work distinction, so the pair duplicates the concept and the reasoning."
+      },
+      {
+        "left": "rw-r05-para-e-role",
+        "right": "rw-r04-northern-implication",
+        "reason": "answer_dependency",
+        "explanation": "Both items turn on paragraph e: the R05 function item needs the contrast/qualification reading, and the R04 implication item requires the same local-conditions reading. Solving the function item supplies the interpretation needed for the implication item, creating an answer dependency across the pair."
+      }
+    ],
+    "passage_issue": null
+  },
+  "original_approved": [
+    "rw-d2-eastern-renovation",
+    "rw-r01-main-message",
+    "rw-r05-para-c-role",
+    "rw-r05-para-e-role",
+    "rw-r08-evidence-redistribution",
+    "rw-vocab-redistributes",
+    "rw-r04-northern-implication",
+    "rw-r09-conditional-support"
+  ],
+  "original_rejections": {
+    "rw-r09-revision-targets": "candidate_limit",
+    "rw-tf-technicians-benefit": "incompatible_task",
+    "rw-a2-review-finding": "invalid_extractive_span",
+    "rw-b1-pandemic-shops": "invalid_extractive_span",
+    "rw-f3-remote-split": "unsupported_opportunity",
+    "rw-f3-fixed-site": "unsupported_opportunity",
+    "rw-ref-that-traffic": "invalid_reference_positions",
+    "rw-ref-latter": "invalid_reference_positions",
+    "rw-r05-sentence-order": "unsupported_opportunity",
+    "rw-r08-contrast-limits": "invalid_extractive_span",
+    "rw-yn-uneven-benefits": "invalid_judgment_outcome",
+    "rw-yn-subsidise": "invalid_opportunity_evidence",
+    "rw-tf-redistribute": "invalid_judgment_outcome",
+    "rw-tf-company-interests": "invalid_judgment_outcome",
+    "rw-vocab-left-to-drift": "invalid_extractive_span",
+    "rw-vocab-narrow-reading": "invalid_extractive_span",
+    "rw-r05-consequence-ending": "invalid_task_package"
+  },
+  "original_deficits": {
+    "question_shortfall": 3,
+    "difficulty_shortfall": {
+      "B1": 1
+    },
+    "distinct_competency_shortfall": 0,
+    "minimum_family_shortfall": 0,
+    "reason": "no_feasible_allocation",
+    "conflicts": [
+      [
+        "rw-r04-northern-implication",
+        "rw-r05-para-e-role"
+      ]
+    ]
+  },
+  "original_recovery": {
+    "reason": "insufficient_requests_after_downstream_reserve",
+    "remaining_stage_attempts": {
+      "passage_suitability": 2,
+      "question_feasibility": 2,
+      "opportunity_review": 2
+    },
+    "reserved_downstream_calls": 3,
+    "global_operations_remaining": 3,
+    "global_http_requests_remaining": 3
+  }
+}

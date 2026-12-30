@@ -177,20 +177,30 @@ def test_monitor_reports_missing_executable_and_configuration(
     assert "Compose configuration missing" in capsys.readouterr().out
 
 
-def test_count_normalization_preserves_candidate_extractive_validation(monkeypatch):
+@pytest.mark.parametrize("recorded_compound", [False, True])
+def test_count_normalization_preserves_candidate_extractive_validation(monkeypatch,
+                                                                      recorded_compound):
     from types import SimpleNamespace
 
     from app.assessment.reading import validation
     from app.assessment.reading.contracts import Paragraph, Passage
 
     prose = "12 researchers attended the experiment."
+    prompt = "How many researchers attended?"
+    answer, bare_count = "12 researchers", "12"
+    if recorded_compound:
+        prose = ("The proposal was modest: keep three branches open until seven on weeknights "
+                 "instead of five.")
+        prompt = ("According to the proposal, how many branches were to stay open later, and until "
+                  "what time on weeknights?")
+        answer, bare_count = "three branches open until seven on weeknights", "three"
     passage = Passage.model_construct(id="p1", paragraphs=[Paragraph(id="a", text=prose)])
     unit = ShortAnswer.model_construct(
-        id="item", passage_id="p1", competency="R02", prompt="How many researchers attended?",
-        response=ExtractiveResponse(max_words=2),
+        id="item", passage_id="p1", competency="R02", prompt=prompt,
+        response=ExtractiveResponse(max_words=12 if recorded_compound else 2),
     )
     key = PrivateAnswer(
-        unit_id="item", answer=["12 researchers"], justification="The attendance is explicit.",
+        unit_id="item", answer=[answer], justification="The passage gives the answer explicitly.",
         evidence=Evidence(
             anchors=[Span(id="span", passage_id="p1", paragraph_id="a", start=0, end=len(prose),
                           text=prose)],
@@ -209,9 +219,15 @@ def test_count_normalization_preserves_candidate_extractive_validation(monkeypat
     )
     # Exercise the real key, grounding, leakage and word-limit checks on this isolated item.
     monkeypatch.setattr(validation, "validate_public", lambda *args, **kwargs: None)
-    with pytest.raises(ValueError, match="count_variant"):
+    with pytest.raises(validation.ReadingError, match="count_variant") as failure:
         validation.validate_candidate(candidate, context)
+    assert failure.value.observed == {
+        "prompt": prompt, "answer_variants": [answer], "standalone_count": bare_count,
+    }
     normalized = normalize_count_variants(candidate, [])
+    if recorded_compound:
+        assert normalized.private_answers[0].answer == [answer]
+        unit.prompt = "What change in weekday opening hours did the proposal call for?"
     validation.validate_candidate(normalized, context)
     normalized.private_answers[0].answer.append("13")
     with pytest.raises(ValueError, match="extract_not_in_passage"):

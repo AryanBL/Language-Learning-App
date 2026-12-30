@@ -634,8 +634,11 @@ def validate_candidate(
                     # A quantity question must not require copying the accompanying noun.
                     for value in normalized:
                         count = COUNT_PREFIX.match(value)
-                        if count and count.end() < len(value):
-                            require(count.group() in normalized, "count_variant")
+                        if count and count.end() < len(value) and count.group() not in normalized:
+                            raise ReadingError("count_variant", observed={
+                                "prompt": unit.prompt, "answer_variants": key.answer,
+                                "standalone_count": count.group(),
+                            })
                 for value in normalized:
                     if (word_count(value) > 1 or len(value) >= 5):
                         clues = [

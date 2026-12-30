@@ -283,14 +283,15 @@ def test_review_rejects_an_expression_projected_from_another_passage_version():
     assert error.value.defects[0].observed["classification"] == "passage_id_mismatch"
 
 
-def test_reference_distractor_cannot_create_word_boundary_by_clipping():
+@pytest.mark.parametrize("text", ["The evening bu", "beside the library the evening bus"])
+def test_reference_distractor_requires_an_exact_whole_word_span(text):
     ctx, allocations, slots, raw = reviewer_benchmark._source()
-    raw["questions"][3]["options"][1]["text"] = "The evening bu"
+    raw["questions"][3]["options"][1]["text"] = text
     with pytest.raises(DraftFailure, match="distractor_missing_from_passage") as error:
         reviewer_benchmark._assemble(raw, ctx, allocations, slots)
     defect = error.value.defects[0]
     assert defect.entity == "q-a-4"
-    assert defect.observed["text"] == "The evening bu"
+    assert defect.observed["text"] == text
 
 
 def test_reference_requires_the_canonical_antecedent_in_the_option_set():

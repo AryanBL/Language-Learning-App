@@ -387,11 +387,18 @@ def test_flexible_coverage_omits_three_competencies_while_preserving_extracts(al
 
 def test_allocation_feedback_counts_compatible_units_instead_of_raw_supply():
     ctx, metadata, fixture, index, raw = fixture_packet()
+    pairs = (("o-01", "o-02"), ("o-11", "o-02"), ("o-01", "o-11"))
+    for left, right in pairs:
+        clue = fixture.opportunity_answers[left]["answer"]
+        row = next(item for item in raw["opportunities"] if item["id"] == right)
+        row["concept"] += f". The record gives {clue}."
     candidates, _, _, verdicts = qualified(fixture, index, raw)
     verdicts["conflicts"].extend(
         {"left": left, "right": right, "reason": "answer_leakage",
-         "explanation": "The second prompt prints the exact record requested by the first."}
-        for left, right in (("o-01", "o-02"), ("o-11", "o-02"), ("o-01", "o-11"))
+         "explanation": "The second prompt prints the exact record requested by the first.",
+         "support": {"source": right, "clue": fixture.opportunity_answers[left]["answer"],
+                     "target_text": candidates[left].concept}}
+        for left, right in pairs
     )
     pool, _ = approve(ctx, index, candidates, verdicts)
     feedback = {}
@@ -557,6 +564,78 @@ def test_budget_skips_combined_revision_without_spending_reserved_calls(monkeypa
                and event["data"]["operation"] == "combined-opportunity-revision")
     assert row["reason"] == "insufficient_requests_after_downstream_reserve"
     assert row["budget"]["global_http_requests_remaining"] == 3
-    assert row["budget"]["reserved_downstream_calls"] == 3
+    assert row["budget"]["reserved_downstream_calls"] == 4
+    assert row["required_calls"] == 5
     assert row["deficits"]["question_shortfall"] == 1
     assert journal["final_status"] == "rejected"
+
+
+def test_combined_revision_leaves_capacity_for_semantic_review_and_blind_solve(monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "9")
+    monkeypatch.setenv("READING_MAX_HTTP_ATTEMPTS", "9")
+
+    class SemanticContent(RecoveryContent):
+        def complete(self, schema, operation, data, system):
+            value, model, usage = super().complete(schema, operation, data, system)
+            if data.get("segment") == "questions":
+                choice = next(row for row in value["questions"]
+                              if row["family"] == "MULTIPLE_CHOICE")
+                option = next(row for row in choice["options"] if row["ref"] == choice["answer"])
+                option["text"] = option["text"].upper()
+            elif data.get("segment") == "answer_semantics":
+                comparison, = data["comparisons"]
+                assert comparison["keyed_option"]["text"] == comparison["approved_answer"].upper()
+                verdict, = value["verdicts"]
+                verdict.update(verdict="equivalent", problem_field=None, grounded=True,
+                               question_compatible=True, unique=True)
+            return value, model, usage
+
+    store = RecordingBank()
+    content = SemanticContent("semantic-revision")
+    result = bank.generate(store, "en", "B2", content, fixture=True)
+    assert result.module_id, result.reasons
+    assert content.calls == [
+        "passage", *preflight.STAGES, *preflight.OPPORTUNITY_STAGES,
+        "questions", "answer_semantics", "review",
+    ]
+    provenance = store.rows[result.module_id]["provenance"]
+    assert sum(row["http_attempts_reserved"] for row in provenance["calls"]) == 9
+    reserves = {stage: packet["_http_reserve"] for stage, packet in content.packets
+                if stage != "review"}
+    assert reserves[preflight.PLANNING] == 4
+    assert reserves[preflight.REVIEW] == 3
+    assert reserves["questions"] == 2
+    assert reserves["answer_semantics"] == 1
+
+
+@pytest.mark.parametrize("limit", [7, 8])
+def test_oversized_discovery_retries_without_qualifying_a_partial_batch(monkeypatch, limit):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(limit))
+
+    class OverflowContent(RecoveryContent):
+        def complete(self, schema, operation, data, system):
+            value, model, usage = Content.complete(self, schema, operation, data, system)
+            if data.get("segment") == preflight.PLANNING:
+                self.packets.append(deepcopy(data))
+                if len(self.packets) == 1:
+                    first = value["opportunities"][0]
+                    value["opportunities"] = [
+                        {**first, "id": f"candidate-{i}"}
+                        for i in range(data["candidate_limit"] + 1)
+                    ]
+            return value, model, usage
+
+    content = OverflowContent("overflow")
+    result = bank.generate(RecordingBank(), "en", "C1", content, fixture=True)
+    if limit == 7:
+        assert result.reasons == ("candidate_limit",)
+        assert preflight.REVIEW not in content.calls
+    else:
+        assert result.module_id, result.reasons
+        first, retry = content.packets
+        assert first["candidate_limit"] == retry["candidate_limit"] == 24
+        assert retry["_http_reserve"] == 4
+        defect, = retry["defects"]
+        assert defect["code"] == "candidate_limit" and defect["actual_count"] == 25
+        assert content.calls.count(preflight.PLANNING) == 2
+        assert content.calls.count(preflight.REVIEW) == 1
