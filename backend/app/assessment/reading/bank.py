@@ -4459,7 +4459,7 @@ def _generate(
                    if "error" in pin and stage != preflight.SUITABILITY]
         if missing:
             raise ReadingError("Invalid Reading stage configuration for " + ", ".join(missing))
-    budgets = {
+    budgets: dict[str, Any] = {
         "operations": settings.reading_max_calls_per_module, "http": http_limit,
         "recovery_attempts": settings.reading_recovery_max_attempts,
         "candidate_attempts": settings.reading_candidate_attempts,
@@ -5235,7 +5235,7 @@ def _generate(
                     )
                     correction = exc.defects[0].classified().category == FailureCategory.CONTRACT
                     next_feedback = _review_feedback(
-                        exc.defects, projection, index=result.preparation.index,
+                        exc.defects, projection, index=preparation.index,
                     )
                     if correction:
                         provenance.setdefault("recovery", {})["review_defects"] = next_feedback
