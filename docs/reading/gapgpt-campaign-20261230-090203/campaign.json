@@ -1,0 +1,610 @@
+{
+  "campaign_id": "aa898713-f23d-49b7-b927-31505bc8b5c4",
+  "status": "failed",
+  "started": {
+    "timestamp_utc": "2026-12-30T05:32:52.847037Z",
+    "timestamp_local": "2026-12-30T09:02:52.847037+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-30 09:02:52 +0330",
+    "filename": "20261230-090252+0330"
+  },
+  "completed": {
+    "timestamp_utc": "2026-12-30T05:34:46.857875Z",
+    "timestamp_local": "2026-12-30T09:04:46.857875+03:30",
+    "utc_offset": "+0330",
+    "timezone": "Asia/Tehran",
+    "display": "2026-12-30 09:04:46 +0330",
+    "filename": "20261230-090446+0330"
+  },
+  "approved_sessions": 0,
+  "bank_approval_completed": false,
+  "sessions": {
+    "B2": {
+      "session_id": "87e87d1b-0499-4e1c-89c5-2c9c02064383",
+      "level": "B2",
+      "started": {
+        "timestamp_utc": "2026-12-30T05:32:53.984264Z",
+        "timestamp_local": "2026-12-30T09:02:53.984264+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 09:02:53 +0330",
+        "filename": "20261230-090253+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-30T05:34:46.689499Z",
+        "timestamp_local": "2026-12-30T09:04:46.689499+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 09:04:46 +0330",
+        "filename": "20261230-090446+0330"
+      },
+      "trace": "b2-87e87d1b-0499-4e1c-89c5-2c9c02064383/trace.json",
+      "outcome": "blocking_contract_defect",
+      "partial": false,
+      "blueprint_id": "B2",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
+      "response_decoded": true,
+      "schema_valid": true,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "call_counts": {
+          "passage": 1,
+          "passage_suitability": 2
+        },
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 9283,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 14519,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 5236,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.0045340499999999995,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 2,
+          "reported_total_tokens": {
+            "sum": 14519,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 9283,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5236,
+            "observations": 3
+          }
+        }
+      },
+      "stages": {
+        "passage_draft": "passed",
+        "passage_suitability": "failed",
+        "passage_length_check": "passed",
+        "passage_suitability_draft": "passed"
+      },
+      "defects": [
+        {
+          "code": "schema_validation",
+          "path": [
+            "competencies"
+          ],
+          "stage": "passage_suitability",
+          "entity": "R02",
+          "category": "contract",
+          "expected": "Use consistent suitability, discoverability, compatible families and valid frozen paragraph and sentence IDs.",
+          "observed": {
+            "competency": "R02",
+            "worthwhile": true,
+            "suitability": "strong",
+            "sentence_ids": [
+              "a2",
+              "a3",
+              "c3",
+              "d4",
+              "f3",
+              "i3"
+            ],
+            "justification": "Concrete, expressly stated details recur throughout in plainly connected prose, giving ample scope for locating or paraphrasing information.",
+            "paragraph_refs": [
+              "a",
+              "c",
+              "d",
+              "f",
+              "h",
+              "i"
+            ],
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ],
+            "potential_concepts": [
+              "The medication app shows which patients need medication, which rooms are free and whether a treatment plan changed (a2).",
+              "Five years earlier the same ward information came from a clipboard passed between staff (a3).",
+              "The weather app uses satellite and ground-station data compared with past patterns (c3).",
+              "A 10 a.m. medication reminder can rest on information a doctor entered hours earlier (d4).",
+              "A smartphone can become useless in rural areas or during power cuts (f3).",
+              "Weather forecasts help farmers plan harvests and commuters avoid delays (i3)."
+            ]
+          },
+          "severity": null,
+          "recoverability": "retry_response",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Use consistent suitability, discoverability, compatible families and valid frozen paragraph and sentence IDs.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "passage_suitability",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 3,
+        "logical_operations_completed": 3,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 3,
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "validation_failures": 2,
+          "input_tokens": {
+            "sum": 9283,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 5236,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 14519,
+            "observations": 3
+          },
+          "reported_total_tokens": {
+            "sum": 14519,
+            "observations": 3
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 9283,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 5236,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.0045340499999999995,
+            "observations": 3
+          }
+        },
+        "http_attempts_by_stage": {
+          "passage": 1,
+          "passage_suitability": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 3
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 3
+        },
+        "observed_content_responses": 3,
+        "decoded_json_responses": 3,
+        "structurally_valid_responses": 1,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "schema_validation"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "f93e96d3-b7bf-47b3-9291-2507a6e45fdf",
+          "status": "rejected",
+          "attempt_id": "72e76119-314e-4f72-8073-e525788a032f",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 609,
+          "final_words": 609,
+          "stages": {
+            "passage_draft": "passed",
+            "passage_suitability": "failed",
+            "passage_length_check": "passed",
+            "passage_suitability_draft": "passed"
+          },
+          "defects": [
+            {
+              "code": "schema_validation",
+              "path": [
+                "competencies"
+              ],
+              "stage": "passage_suitability",
+              "entity": "R02",
+              "category": "contract",
+              "expected": "Use consistent suitability, discoverability, compatible families and valid frozen paragraph and sentence IDs.",
+              "observed": {
+                "competency": "R02",
+                "worthwhile": true,
+                "suitability": "strong",
+                "sentence_ids": [
+                  "a2",
+                  "a3",
+                  "c3",
+                  "d4",
+                  "f3",
+                  "i3"
+                ],
+                "justification": "Concrete, expressly stated details recur throughout in plainly connected prose, giving ample scope for locating or paraphrasing information.",
+                "paragraph_refs": [
+                  "a",
+                  "c",
+                  "d",
+                  "f",
+                  "h",
+                  "i"
+                ],
+                "viable_families": [
+                  "SHORT_ANSWER",
+                  "SENTENCE_COMPLETION",
+                  "MULTIPLE_CHOICE",
+                  "TRUE_FALSE_NOT_GIVEN"
+                ],
+                "potential_concepts": [
+                  "The medication app shows which patients need medication, which rooms are free and whether a treatment plan changed (a2).",
+                  "Five years earlier the same ward information came from a clipboard passed between staff (a3).",
+                  "The weather app uses satellite and ground-station data compared with past patterns (c3).",
+                  "A 10 a.m. medication reminder can rest on information a doctor entered hours earlier (d4).",
+                  "A smartphone can become useless in rural areas or during power cuts (f3).",
+                  "Weather forecasts help farmers plan harvests and commuters avoid delays (i3)."
+                ]
+              },
+              "severity": null,
+              "recoverability": "retry_response",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Use consistent suitability, discoverability, compatible families and valid frozen paragraph and sentence IDs.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "session_id": "039d8570-2d86-4f22-bd56-a305c640e2d7",
+      "level": "C1",
+      "started": {
+        "timestamp_utc": "2026-12-30T05:32:53.984582Z",
+        "timestamp_local": "2026-12-30T09:02:53.984582+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 09:02:53 +0330",
+        "filename": "20261230-090253+0330"
+      },
+      "completed": {
+        "timestamp_utc": "2026-12-30T05:34:27.742338Z",
+        "timestamp_local": "2026-12-30T09:04:27.742338+03:30",
+        "utc_offset": "+0330",
+        "timezone": "Asia/Tehran",
+        "display": "2026-12-30 09:04:27 +0330",
+        "filename": "20261230-090427+0330"
+      },
+      "trace": "c1-039d8570-2d86-4f22-bd56-a305c640e2d7/trace.json",
+      "outcome": "blocking_contract_defect",
+      "partial": false,
+      "blueprint_id": "C1",
+      "blueprint_version": "2.6.0",
+      "blueprint_hash": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
+      "response_decoded": true,
+      "schema_valid": false,
+      "slot_plan_valid": false,
+      "allocation_valid": false,
+      "passage_valid": true,
+      "questions_projected": false,
+      "evidence_validated": false,
+      "independent_review_passed": false,
+      "approval_prerequisites_satisfied": false,
+      "bank_approval_completed": false,
+      "provider_failure": false,
+      "resource_accounting": {
+        "content_operations": 3,
+        "request_budget_used": 3,
+        "call_counts": {
+          "passage": 1,
+          "passage_suitability": 2
+        },
+        "trace_usage": {
+          "operations": 3,
+          "input_tokens": {
+            "sum": 9747,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 14641,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 4894,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00439845,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "validation_failures": 2,
+          "reported_total_tokens": {
+            "sum": 14641,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 9747,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4894,
+            "observations": 3
+          }
+        }
+      },
+      "stages": {
+        "draft_schema": "failed",
+        "passage_draft": "passed",
+        "passage_length_check": "passed"
+      },
+      "defects": [
+        {
+          "code": "schema_validation",
+          "path": [
+            "competencies",
+            7,
+            "potential_concepts"
+          ],
+          "stage": "draft_schema",
+          "entity": "module",
+          "category": "contract",
+          "expected": "Conform to the supplied contract and blueprint.",
+          "observed": "too_long",
+          "severity": null,
+          "recoverability": "retry_response",
+          "passage_context": {
+            "paragraphs": [],
+            "sentence_ids": []
+          },
+          "immutable_fields": [
+            "allocation"
+          ],
+          "required_correction": "Conform to the supplied contract and blueprint.",
+          "available_identifiers": []
+        }
+      ],
+      "first_failing_stage": "draft_schema",
+      "recovery": null,
+      "operation_ledger": {
+        "candidate_attempts": 1,
+        "retry_counters": {
+          "candidate_attempts": 1,
+          "candidate_retries": 0,
+          "passage_draft_repairs": 0,
+          "passage_length_repairs": 0,
+          "passage_opportunity_repairs": 0,
+          "opportunity_retries": 1,
+          "transport_retries": 0,
+          "provider_response_retries": 0,
+          "wire_compatibility_retries": 0,
+          "question_generation_repairs": 0,
+          "question_refinements": 0,
+          "independent_review_repairs": 0
+        },
+        "logical_operations_started": 3,
+        "logical_operations_completed": 3,
+        "operations_without_attempt_records": 0,
+        "approved_candidates": 0,
+        "preflight_requests": null,
+        "resources": {
+          "operations": 3,
+          "requests_attempted": 3,
+          "responses_received": 3,
+          "validation_failures": 2,
+          "input_tokens": {
+            "sum": 9747,
+            "observations": 3
+          },
+          "output_tokens": {
+            "sum": 4894,
+            "observations": 3
+          },
+          "total_tokens": {
+            "sum": 14641,
+            "observations": 3
+          },
+          "reported_total_tokens": {
+            "sum": 14641,
+            "observations": 3
+          },
+          "cached_input_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "uncached_input_tokens": {
+            "sum": 9747,
+            "observations": 3
+          },
+          "cache_write_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "reasoning_tokens": {
+            "sum": 0,
+            "observations": 3
+          },
+          "non_reasoning_output_tokens": {
+            "sum": 4894,
+            "observations": 3
+          },
+          "estimated_cost": {
+            "sum": 0.00439845,
+            "observations": 3
+          }
+        },
+        "http_attempts_by_stage": {
+          "passage": 1,
+          "passage_suitability": 2
+        },
+        "http_attempts_by_route": [
+          {
+            "provider": "gapgpt",
+            "requested_model": "deepseek-v4.1-flash",
+            "actual_model": "deepseek-v4.1-flash",
+            "upstream_provider": null,
+            "http_attempts": 3
+          }
+        ],
+        "http_attempt_outcomes": {
+          "returned": 3
+        },
+        "observed_content_responses": 3,
+        "decoded_json_responses": 3,
+        "structurally_valid_responses": 1,
+        "locally_valid_candidates": 0
+      },
+      "reasons": [
+        "schema_validation"
+      ],
+      "attempts": [
+        {
+          "candidate_id": "5831aae1-2882-44ca-9869-332b5e87c0d4",
+          "status": "rejected",
+          "attempt_id": "f6be267c-c8f4-4d35-b82b-85865321a153",
+          "blueprint_version": "2.6.0",
+          "blueprint_hash": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
+          "candidate_attempt": 1,
+          "refinement_attempt": 0,
+          "initial_words": 827,
+          "final_words": 827,
+          "stages": {
+            "draft_schema": "failed",
+            "passage_draft": "passed",
+            "passage_length_check": "passed"
+          },
+          "defects": [
+            {
+              "code": "schema_validation",
+              "path": [
+                "competencies",
+                7,
+                "potential_concepts"
+              ],
+              "stage": "draft_schema",
+              "entity": "module",
+              "category": "contract",
+              "expected": "Conform to the supplied contract and blueprint.",
+              "observed": "too_long",
+              "severity": null,
+              "recoverability": "retry_response",
+              "passage_context": {
+                "paragraphs": [],
+                "sentence_ids": []
+              },
+              "immutable_fields": [
+                "allocation"
+              ],
+              "required_correction": "Conform to the supplied contract and blueprint.",
+              "available_identifiers": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
