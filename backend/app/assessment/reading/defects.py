@@ -185,7 +185,7 @@ class Defect:
     code: str
     entity: str | None = None
     path: tuple[str | int, ...] = ()
-    observed: str | dict[str, Any] | None = None
+    observed: str | list[str] | dict[str, Any] | None = None
     category: FailureCategory | None = None
     severity: Severity | None = None
     expected_type: str | None = None
