@@ -36,7 +36,7 @@ from app.assessment.reading.skill import (
     PassagePlan,
     ReadingSkillContext,
 )
-from app.assessment.reading.text import ReadingError, normalization, word_count
+from app.assessment.reading.text import ReadingError, normalization, resolve_extract, word_count
 from app.assessment.reading.validation import validate_evidence
 from app.footprints import traced
 
@@ -49,18 +49,6 @@ from .review_contract import Review as ReviewDraft
 TFNG_LABELS = {
     "en": {"TRUE": "True", "FALSE": "False", "NOT_GIVEN": "Not given"},
 }
-LEADING_ARTICLE = re.compile(r"^(?:(?:a|an|the)\s+)", re.IGNORECASE)
-
-
-def same_referent(first: str, second: str) -> bool:
-    """Match a referent with its option when only a leading article differs."""
-
-    def normalize(text: str) -> str:
-        return LEADING_ARTICLE.sub("", " ".join(text.split())).casefold()
-
-    return normalize(first) == normalize(second)
-
-
 def slot_table(
     ctx: ReadingSkillContext, allocations: list[Allocation] | list[PassagePlan],
 ) -> list[dict]:
@@ -532,46 +520,6 @@ def _positive(anchors):
     }
 
 
-def _reference_expression(draft, passage, namespace, slot, old):
-    span_id = identifier(namespace, "expression", slot)
-    previous = old.public["response"]["expression"] if old else None
-    paragraph = passage.excerpt_paragraph(
-        draft.expression.paragraph, "reference_resolution", ("expression",),
-    )
-    source = paragraph["text"]
-    occurrences = list(re.finditer(
-        rf"(?<!\w){re.escape(draft.expression.text)}(?!\w)", source, re.IGNORECASE
-    ))
-    if len(occurrences) != 1:
-        # Only resolve repetitions when we can name that position publicly.
-        pronouns = ("It", "They", "He", "She")
-        target = draft.expression.text
-        second = passage.sentences.get(f"{draft.expression.paragraph}2")
-        match = re.match(rf"{re.escape(target)}\b", second.text) if second else None
-        if target in pronouns and match:
-            expression = passage.resolved_span(
-                paragraph, span_id, second.start, second.start + match.end(),
-            )
-            label = draft.expression.paragraph.upper()
-            prompt = (
-                f"In paragraph {label}, what does “{target}” at the start of the "
-                "second sentence refer to?"
-            )
-            return retained_id(expression, previous), prompt
-        raise DraftFailure(Defect(
-            "reference_resolution", "reference_context", path=("expression", "text"),
-            observed={
-                "classification": "ambiguous_expression" if occurrences else "text_mismatch",
-                "paragraph_id": paragraph["id"], "occurrence_count": len(occurrences),
-            },
-        ))
-    # The model may echo a mid-sentence pronoun in lowercase even when the
-    # passage capitalizes it at a sentence start. Store the passage's own
-    # casing so the exact span lookup cannot fail on case alone.
-    expression = passage.resolved_span(paragraph, span_id, *occurrences[0].span())
-    return retained_id(expression, previous), draft.prompt
-
-
 def _approved_reference(draft, passage, namespace, old, answer, preparation, candidate):
     index = preparation.index
     expression = passage.resolved_span(
@@ -587,11 +535,13 @@ def _approved_reference(draft, passage, namespace, old, answer, preparation, can
     context = _evidence(
         TextEvidence(sentence_ids=candidate.context_sentence_ids), passage, namespace, draft.slot,
     )["anchors"]
-    locations = {(span["paragraph_id"], span["start"], span["end"])
-                 for span in (expression, antecedent)}
     anchors = [expression, antecedent, *(
         span for span in context
-        if (span["paragraph_id"], span["start"], span["end"]) not in locations
+        if not any(
+            span["paragraph_id"] == anchor["paragraph_id"]
+            and span["start"] <= anchor["start"] < anchor["end"] <= span["end"]
+            for anchor in (expression, antecedent)
+        )
     )]
     prompt = preflight.reference_prompt(index, candidate)
     return expression, prompt, _positive(anchors)
@@ -616,12 +566,22 @@ def _build_question(
             draft.judgment.evidence, passage, namespace, ref, root=("judgment", "evidence"),
         )
     elif isinstance(draft, DraftExtractive | author.Gap):
-        # Freeze keys using the same declared rules as learner and reviewer responses.
-        answer = [normalization(value, draft.normalization) for value in draft.answer]
         limit = passage_spec.extractive_max_words[draft.family]
         response = {"max_words": limit}
         rules = draft.normalization.model_dump()
         evidence = _evidence(draft.evidence, passage, namespace, ref)
+        sources = [span["text"] for span in evidence["anchors"]]
+        canonical = {}
+        for value in draft.answer:
+            exact = resolve_extract(sources, value)
+            if exact is None or not 0 < word_count(exact) <= limit:
+                raise DraftFailure(Defect(
+                    "reference_resolution", "invalid_extractive_span", ref, path=("answer",),
+                    observed={"answer": value, "limit": limit, "evidence": sources},
+                    expected="Use a complete, contiguous extract within the supported word limit.",
+                ))
+            canonical.setdefault(normalization(exact, draft.normalization), exact)
+        answer = list(canonical.values())
     elif isinstance(draft, DraftMatching | author.Match):
         if "group" in slot and draft.group != slot["group"]:
             raise failure("allocation")
@@ -653,8 +613,10 @@ def _build_question(
             raise failure("paragraph_evidence_mismatch")
     else:
         authored_options = draft.options
-        if isinstance(draft, DraftReference) and preparation is not None:
-            relation, spans = preparation.reference(draft)
+        if isinstance(draft, DraftReference):
+            if preparation is None:
+                raise failure("unapproved_reference")
+            relation, spans, selected_ref = preparation.reference(draft)
             authored_options = [
                 option.model_copy(update={"text": spans[option.ref].text})
                 for option in draft.options
@@ -668,71 +630,19 @@ def _build_question(
                     for option, span in spans.items()
                 },
             }, section="Question generation")
+        else:
+            selected_ref = draft.answer
         options = _options(
             authored_options, namespace, ref, old.options if old else {}, shuffle=True
         )
-        selected = lookup(options, draft.answer)
+        selected = lookup(options, selected_ref)
         answer = selected["id"]
         response = {"options": list(options.values())}
-        if isinstance(draft, DraftReference) and preparation is not None:
+        if isinstance(draft, DraftReference):
             expression, prompt, evidence = _approved_reference(
                 draft, passage, namespace, old, answer, preparation, relation,
             )
             response["expression"] = expression
-        elif isinstance(draft, DraftReference):
-            expression, prompt = _reference_expression(
-                draft, passage, namespace, ref, old
-            )
-            referent_excerpt = draft.referent
-            referent_paragraph = passage.paragraphs.get(referent_excerpt.paragraph)
-            if (
-                referent_paragraph and same_referent(referent_excerpt.text, selected["text"])
-                and referent_excerpt.text != selected["text"]
-            ):
-                # The model selected the right option but dropped a leading
-                # article in its referent. Prefer the option's exact wording
-                # only when that wording occurs uniquely in the cited paragraph.
-                source = referent_paragraph["text"]
-                found = list(
-                    re.finditer(
-                        rf"(?<!\w){re.escape(selected['text'])}(?!\w)", source, re.IGNORECASE
-                    )
-                )
-                if len(found) == 1:
-                    match = found[0]
-                    referent_excerpt = Excerpt(
-                        paragraph=referent_excerpt.paragraph,
-                        text=source[match.start() : match.end()],
-                    )
-            stage = "reference_resolution"
-            referent = passage.span(referent_excerpt, answer, stage=stage, path=("referent",))
-            selected_text = selected["text"].casefold()
-            option_is_expression = selected_text == expression["text"].casefold()
-            if selected_text != referent["text"].casefold() or option_is_expression:
-                raise DraftFailure(Defect(
-                    stage, "reference_target", path=("answer",), invalid_reference=draft.answer,
-                    observed={
-                        "classification": "invalid_semantic_reference",
-                        "reason": (
-                            "selected_option_is_expression" if option_is_expression
-                            else "selected_option_referent_mismatch"
-                        ),
-                        "expression": passage.describe_span(Span.model_validate(expression)),
-                        "referent": passage.describe_span(Span.model_validate(referent)),
-                    },
-                ))
-            response["expression"] = expression
-            citations = [
-                (expression, _excerpt_reference(draft.expression, ("expression",))),
-                (referent, _excerpt_reference(draft.referent, ("referent",))),
-            ]
-            for i, excerpt in enumerate(draft.additional_anchors):
-                path = ("additional_anchors", i)
-                span = passage.span(
-                    excerpt, identifier(namespace, "span", ref, str(i)), stage=stage, path=path,
-                )
-                citations.append((span, _excerpt_reference(excerpt, path)))
-            evidence = _positive(_canonical_anchors(citations, passage, ref, stage))
         else:
             evidence = _evidence(draft.evidence, passage, namespace, ref)
     public = {
@@ -883,8 +793,8 @@ def verify_restored_references(draft, assembly):
     for slot, item in references.items():
         question = assembly.questions[slot]
         key = keys[question.public["id"]]
-        answer = question.options[item.answer]["id"]
-        relation, spans = preparation.reference(item)
+        relation, spans, selected_ref = preparation.reference(item)
+        answer = question.options[selected_ref]["id"]
         expression, prompt, evidence = _approved_reference(
             item, question.passage, assembly.candidate.candidate_id, question, answer, preparation,
             relation,
@@ -1127,6 +1037,18 @@ def assemble_review(
                     "reviewer_resolved" if getattr(evidence_draft, "sentence_ids", ())
                     else "reviewer_selected"
                 )
+                if limit:
+                    sources = [span["text"] for span in evidence["anchors"]]
+                    values = [answer, *getattr(item, "equivalent_answers", ())]
+                    resolved = []
+                    for value in values:
+                        exact = resolve_extract(sources, value)
+                        if exact is None or not 0 < word_count(exact) <= limit:
+                            raise failure(
+                                "review_extract_evidence", stage="review_response_evidence",
+                            )
+                        resolved.append(exact)
+                    answer, result["equivalent_answers"] = resolved[0], resolved[1:]
                 result.update(answer=answer, evidence=evidence)
         except DraftFailure as exc:
             raise exc.at(ref) from None

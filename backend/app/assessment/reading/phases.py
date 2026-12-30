@@ -211,6 +211,7 @@ def score(db, a, row, reason):
         module = policy_v6.evidence(public, outcomes, reason)
         evidence.append(module.model_dump())
         for unit in public.scoring_units:
+            weighted_counts[unit.difficulty].total += 1
             if outcomes[unit.id] == "answered_correctly":
                 weighted_counts[unit.difficulty].correct += 1
         points += module.total_correct

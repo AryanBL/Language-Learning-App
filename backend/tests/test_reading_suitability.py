@@ -8,7 +8,7 @@ from test_reading_attempt_logging import Content, journal_events, read_journal, 
 from test_reading_campaign_isolation import CampaignBank
 from test_reading_opportunities import fixture_packet
 
-from app.assessment.reading import bank, policy_v6, preflight
+from app.assessment.reading import bank, preflight
 from app.assessment.reading.allocation import validate_revision
 from app.assessment.reading.sentences import FrozenPassageIndex
 from app.assessment.text_ai.configuration import ProviderError
@@ -327,8 +327,12 @@ class SuitabilityContent(Content):
                 first and self.mode in {"missed", "preserve", "copy"}
             ):
                 value["opportunities"] = [
-                    row for row in value["opportunities"] if row["competency"] != "R09"
+                    row for row in value["opportunities"]
+                    if row["competency"] != "R09" and row["id"] != "o-11"
                 ]
+        if stage == preflight.REVIEW and self.mode in {"missed", "preserve", "copy"}:
+            if self.calls.count(stage) == 1:
+                value["passage_issue"] = "The account omits the second case needed for comparison."
         return value, model, usage
 
 
@@ -336,9 +340,9 @@ def test_generation_replans_and_replaces_the_passage(monkeypatch):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
     store, content = CampaignBank(), SuitabilityContent("missed")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and result.reasons == ("no_feasible_allocation",)
+    assert result.module_id and result.reasons == ("passage_coherence",)
     assert content.calls.count("passage") == 2
-    assert content.calls.count(preflight.PLANNING) == 3
+    assert content.calls.count(preflight.PLANNING) == 2
     assert content.calls.count("questions") == content.calls.count("review") == 1
 
     first, revised = [packet for stage, packet in content.packets if stage == "passage"]
@@ -346,7 +350,7 @@ def test_generation_replans_and_replaces_the_passage(monkeypatch):
     assert plan["minimum_distinct_competencies"] == 6
     assert len(plan["content_options"]) == 9
     assert "revision" not in first["passage_plan"]["competency_content_plan"]
-    assert plan["revision"]["difficulty_shortfall"] == {"C2": 1}
+    assert plan["revision"]["difficulty_shortfall"] == {}
     assert "R09" in plan["target_competencies"]
     assert plan["revision"]["distinct_competency_shortfall"] == 0
     assessments = [packet for stage, packet in content.packets if stage == preflight.SUITABILITY]
@@ -360,7 +364,7 @@ def test_generation_replans_and_replaces_the_passage(monkeypatch):
     ctx = bank.load_blueprint_contexts("en", "C1", "2.6.0")["generate"]
     allocation = bank.Allocation.model_validate(frozen["allocations"][0])
     validate_revision(ctx.blueprint, [allocation])
-    assert Counter(allocation.difficulties) == policy_v6.QUOTAS["C1"]
+    assert ctx.blueprint.specs[0].accepts_difficulties(allocation.difficulties)
 
 
 @pytest.mark.parametrize("mode", ("persistent", "none"))
@@ -370,11 +374,11 @@ def test_unsuitable_passages_exhaust_only_the_candidate_bound(monkeypatch, mode)
     store, content = CampaignBank(), SuitabilityContent(mode)
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id is None and not store.accepted
-    assert result.reasons == ("no_feasible_allocation",) * 2
-    assert content.calls.count("passage") == 2
+    assert result.reasons == ("no_feasible_allocation",)
+    assert content.calls.count("passage") == 1
     assert "questions" not in content.calls and "review" not in content.calls
     assert [row["provenance"]["passage_disposition"]["action"] for row in store.rows.values()] == [
-        "regenerate", "reject",
+        "reject",
     ]
 
 
@@ -385,7 +389,7 @@ def test_regeneration_rejects_repeated_prose_before_another_analysis(monkeypatch
     store, content = CampaignBank(), SuitabilityContent("copy")
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id is None and not store.accepted
-    assert result.reasons == ("no_feasible_allocation", "regenerated_passage_unchanged")
+    assert result.reasons == ("passage_coherence", "regenerated_passage_unchanged")
     assert content.calls == ["passage", *preflight.STAGES, "passage"]
 
 
@@ -395,7 +399,7 @@ def test_regeneration_preserves_unchanged_approved_evidence_for_fresh_review(mon
     monkeypatch.setenv("READING_OPPORTUNITY_REVIEW_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("preserve")
     result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and result.reasons == ("no_feasible_allocation",)
+    assert result.module_id and result.reasons == ("passage_coherence",)
     assert content.calls == ["passage", *preflight.STAGES, "passage", *preflight.STAGES,
                              "questions", "review"]
     first, revised = [packet for stage, packet in content.packets if stage == preflight.PLANNING]

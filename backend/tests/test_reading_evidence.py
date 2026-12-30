@@ -230,35 +230,55 @@ def test_review_rejects_an_expression_projected_from_another_passage_version():
     assert error.value.defects[0].observed["classification"] == "passage_id_mismatch"
 
 
-def test_review_projection_cannot_create_a_word_boundary_from_clipped_evidence():
+def test_reference_distractor_cannot_create_word_boundary_by_clipping():
     ctx, allocations, slots, raw = reviewer_benchmark._source()
     raw["questions"][3]["options"][1]["text"] = "The evening bu"
-    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
-    response = blind_draft(scope.GenerationResponse.model_validate(raw))
-    response["units"][3].update(
-        answer="b",
-        evidence={"kind": "text", "anchors": [
-            {"paragraph": "b", "text": "The evening bu"},
-            {"paragraph": "b", "text": "It"},
-        ]},
-    )
-    packet = {"public": bank._review_projection(assembly, ctx.skill_version)}
-    draft = bank._validate_review_response(response, packet, [])
-    with pytest.raises(DraftFailure, match="reference_target") as error:
-        bank._assemble_review(draft, assembly, ctx.skill_version, {})
-    defect = error.value.defects[0]
-    assert defect.stage == "review_response_evidence"
-    assert defect.entity == "q-a-4"
-    assert defect.observed["reason"] == "antecedent_not_cited"
-
-
-def test_c1_style_inverse_reference_is_a_semantic_failure():
-    ctx, allocations, slots, raw = reviewer_benchmark._source()
-    raw["questions"][3]["options"][0]["text"] = "It"
-    with pytest.raises(DraftFailure, match="reference_target") as error:
+    with pytest.raises(DraftFailure, match="distractor_missing_from_passage") as error:
         reviewer_benchmark._assemble(raw, ctx, allocations, slots)
     defect = error.value.defects[0]
-    assert defect.observed["classification"] == "invalid_semantic_reference"
-    assert defect.observed["reason"] == "selected_option_is_expression"
-    assert defect.observed["expression"]["sentence_ids"] == ["b2"]
-    assert defect.observed["referent"]["sentence_ids"] == ["b1"]
+    assert defect.entity == "q-a-4"
+    assert defect.observed["text"] == "The evening bu"
+
+
+def test_reference_requires_the_canonical_antecedent_in_the_option_set():
+    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    raw["questions"][3]["options"][0]["text"] = "It"
+    with pytest.raises(DraftFailure, match="opportunity_answer_changed") as error:
+        reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    defect = error.value.defects[0]
+    assert defect.entity == "q-a-4"
+    assert "It" in defect.observed
+
+
+def test_extractive_variants_keep_source_text_and_require_blind_confirmation():
+    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    paragraph = raw["passages"][0]["paragraphs"][0]
+    citation = "On King Street (also recorded as King St)"
+    paragraph["text"] = paragraph["text"].replace("On King Street", citation, 1)
+    item = raw["questions"][0]
+    item["evidence"]["anchors"][0]["text"] = citation
+    item["answer"] = ["king  street", "KING ST"]
+    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    key = assembly.candidate.private_answers[0]
+    assert key.answer == ["King Street", "King St"]
+    draft = scope.GenerationResponse.model_validate(raw)
+    reviewer = blind_draft(draft)
+    packet = {"public": bank._review_projection(assembly, ctx.skill_version)}
+    review = bank._assemble_review(
+        bank._validate_review_response(reviewer, packet, []), assembly, ctx.skill_version, {},
+    )
+    bank.validate_review(assembly.candidate, review)
+    reviewer["units"][0].pop("equivalent_answers")
+    review = bank._assemble_review(
+        bank._validate_review_response(reviewer, packet, []), assembly, ctx.skill_version, {},
+    )
+    with pytest.raises(ReadingError, match="review_extract_variants"):
+        bank.validate_review(assembly.candidate, review)
+
+
+def test_extractive_resolver_normalizes_equivalent_punctuation_without_splicing():
+    from app.assessment.reading.text import resolve_extract
+
+    source = "The council’s mid‑week test ran on two evenings."
+    assert resolve_extract([source], "COUNCIL'S  MID-WEEK") == "council’s mid‑week"
+    assert resolve_extract([source], "mid-week two evenings") is None

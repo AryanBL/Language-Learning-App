@@ -348,12 +348,24 @@ export function ReadingWorkspace<T extends { reading: ReadingView | null }>({
             aria-label={p.title ?? undefined}
           >
             <h3>{p.title}{p.target_band && <small> · <bdi>{p.target_band}</bdi></small>}</h3>
-            {p.paragraphs.map((para, i) => (
-              <p key={para.id}>
-                <strong>{String.fromCharCode(65 + i)} </strong>
-                {para.text}
-              </p>
-            ))}
+            {p.paragraphs.map((para, i) => {
+              const expression = active.response.expression;
+              const highlighted = expression?.paragraph_id === para.id;
+              // Server offsets count Unicode code points.
+              const characters = highlighted ? Array.from(para.text) : [];
+              return (
+                <p key={para.id}>
+                  <strong>{String.fromCharCode(65 + i)} </strong>
+                  {highlighted ? (
+                    <>
+                      {characters.slice(0, expression.start).join("")}
+                      <u>{characters.slice(expression.start, expression.end).join("")}</u>
+                      {characters.slice(expression.end).join("")}
+                    </>
+                  ) : para.text}
+                </p>
+              );
+            })}
           </article>
         ))}
         <div className="reading-questions" ref={panel}>

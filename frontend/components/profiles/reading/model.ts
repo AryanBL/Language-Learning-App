@@ -25,7 +25,7 @@ export type ReadingUnit = {
     group_id?: string;
     paragraph_id?: string;
     max_words?: number;
-    expression?: { text: string };
+    expression?: { paragraph_id: string; start: number; end: number; text: string };
   };
 };
 

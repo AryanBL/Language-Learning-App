@@ -2,7 +2,8 @@
 
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 from app.assessment.contracts import Contract
 from app.assessment.reading.contracts import (
@@ -101,11 +102,20 @@ class DraftExtractive(DraftQuestion):
 class DraftReference(DraftQuestion):
     family: Literal["REFERENCE_IDENTIFICATION"]
     candidate_id: Ref
-    options: Annotated[list[DraftOption], Field(min_length=2)]
-    answer: Ref
-    expression: Excerpt
-    referent: Excerpt
-    additional_anchors: list[Excerpt]
+    options: Annotated[list[DraftOption], Field(min_length=4, max_length=4)]
+    # Offline fixture annotations do not participate in authoring or key resolution.
+    answer: SkipJsonSchema[Ref | None] = None
+    expression: SkipJsonSchema[Excerpt | None] = None
+    referent: SkipJsonSchema[Excerpt | None] = None
+    additional_anchors: SkipJsonSchema[list[Excerpt]] = Field(default_factory=list)
+
+    @field_validator("answer", "expression", "referent", "additional_anchors", mode="wrap")
+    @classmethod
+    def ignore_malformed_annotations(cls, value, handler, info):
+        try:
+            return handler(value)
+        except ValidationError:
+            return [] if info.field_name == "additional_anchors" else None
 
 
 class IndependentAnswer(Contract):
@@ -132,6 +142,7 @@ class ReviewedExtract(IndependentAnswer):
     family: Literal["SENTENCE_COMPLETION", "SHORT_ANSWER"]
     question: Ref
     answer: DraftExtract
+    equivalent_answers: list[DraftExtract] = Field(default_factory=list, max_length=7)
     evidence: TextEvidence
 
 

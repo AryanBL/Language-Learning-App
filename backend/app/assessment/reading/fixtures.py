@@ -56,8 +56,9 @@ def blind_draft(draft, *, public=None, disagreement=False):
         if family in ("TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"):
             review["judgment"] = question["judgment"]
         elif family == "REFERENCE_IDENTIFICATION":
+            antecedent = question["referent"]["text"]
             review.update(
-                answer=question["answer"],
+                answer=next(o["ref"] for o in question["options"] if o["text"] == antecedent),
                 evidence={
                     "kind": "text",
                     "anchors": [
@@ -73,6 +74,8 @@ def blind_draft(draft, *, public=None, disagreement=False):
                 answer=answer[0] if isinstance(answer, list) else answer,
                 evidence=question["evidence"],
             )
+            if isinstance(answer, list) and len(answer) > 1:
+                review["equivalent_answers"] = answer[1:]
         answer = review["judgment"]["answer"] if "judgment" in review else review["answer"]
         options = question.get("options", groups.get(question.get("group"), []))
         refs = [row["ref"] for row in options]
@@ -90,7 +93,7 @@ def blind_draft(draft, *, public=None, disagreement=False):
             }
             for ref in refs
         ]
-        if public is not None and refs:
+        if refs:
             from .sentences import sentence_index
 
             index = sentence_index({row["ref"]: row["text"] for row in passage["paragraphs"]})
@@ -100,13 +103,16 @@ def blind_draft(draft, *, public=None, disagreement=False):
             anchor = next(iter(evidence["anchors"]), None) if evidence["kind"] == "text" else None
             if anchor:
                 paragraph = anchor["paragraph"]
-                annotated = next(p for p in public["passages"][0]["sentences"]
-                                 if p["ref"] == paragraph)
-                ids = re.findall(r"\[([a-z0-9-]+)\]", annotated["text"])
-                position = next(i for i, sentence in enumerate(
-                    row for row in index.values() if row.paragraph == paragraph
-                ) if anchor["text"] in sentence.text)
-                evidence_refs = [ids[position]]
+                sentences = [row for row in index.values() if row.paragraph == paragraph]
+                position = next((i for i, row in enumerate(sentences)
+                                 if anchor["text"] in row.text), 0)
+                if public is None:
+                    evidence_refs = [sentences[position].id]
+                else:
+                    annotated = next(p for p in public["passages"][0]["sentences"]
+                                     if p["ref"] == paragraph)
+                    ids = re.findall(r"\[([a-z0-9-]+)\]", annotated["text"])
+                    evidence_refs = [ids[position]]
             else:
                 evidence_refs = evidence.get("sentence_ids") or []
             for option in review["option_evaluations"]:
@@ -229,7 +235,7 @@ def timed_draft(data):
                 dict(
                     ref=g["ref"],
                     options=options,
-                    reuse=g["family"] not in {"MATCHING_HEADINGS", "MATCHING_SENTENCE_ENDINGS"},
+                    reuse=g["family"] == "MATCHING_INFORMATION",
                     instructions="Complete the task.",
                     headers=["Site", "Code"] if g["family"] == "TABLE_COMPLETION" else [],
                 )
@@ -251,6 +257,7 @@ def timed_draft(data):
             )
             if family in ("YES_NO_NOT_GIVEN", "TRUE_FALSE_NOT_GIVEN"):
                 item.update(
+                    prompt=f"The passage records {fragment(i)} as the detail for entry {i + 1}.",
                     judgment=dict(
                         answer="YES" if family.startswith("YES") else "TRUE", evidence=evidence
                     )
@@ -369,8 +376,7 @@ class ReadingFixture:
             sentence = next(
                 row for row in sentences if row["paragraph"] == paragraph and text in row["text"]
             )
-            start = sentence["text"].index(text)
-            return {"sentence_id": sentence["id"], "start": start, "end": start + len(text)}
+            return {"sentence_id": sentence["id"], "text": text}
 
         rows = []
         self.templates = {}
@@ -388,7 +394,10 @@ class ReadingFixture:
                 expression = locate("b", draft["expression"]["text"])
                 referent = locate("b", draft["referent"]["text"])
                 ids = list(dict.fromkeys([referent["sentence_id"], expression["sentence_id"]]))
-                reference = dict(kind="pronoun", target=expression, antecedent=referent)
+                reference = dict(
+                    kind="pronoun", target=expression, antecedent=referent,
+                    relationship="The pronoun continues the subject from the preceding sentence.",
+                )
             else:
                 evidence = judgment["evidence"] if judgment else draft["evidence"]
                 ids = list(dict.fromkeys(locate(a["paragraph"], a["text"])["sentence_id"]
@@ -531,3 +540,68 @@ class ReadingFixture:
             return {"passages": [{"slot": selected["slot"], "groups": list(groups.values())}],
                     "questions": questions, "rationale": "Offline fixture"}
         raise ProviderError("configuration", "reading_stage_contract")
+
+
+def assemble_fixture(draft, ctx, slots, candidate_id):
+    """Bind the known fixture reference to a qualified opportunity before assembly."""
+    from . import preflight
+    from .assembly import assemble
+    from .draft_contracts import DraftReference
+    from .sentences import FrozenPassageIndex
+
+    index = FrozenPassageIndex.freeze(draft.passages[0].model_dump())
+    questions = []
+    pool = []
+    selected = []
+    plans = {row["slot"]: row for row in slots[0]["questions"]}
+
+    positions = {ref: i for i, ref in enumerate(index.sentences)}
+
+    def locate(excerpt, *, after=None):
+        for sentence in index.sentences.values():
+            if sentence.paragraph != excerpt.paragraph or (
+                after and positions[sentence.id] <= positions[after.sentence_id]
+            ):
+                continue
+            selection = preflight.SpanSelection(sentence_id=sentence.id, text=excerpt.text)
+            if preflight.resolve_span(index, selection):
+                return selection
+        raise AssertionError(f"Unresolved fixture excerpt: {excerpt}")
+
+    for question in draft.questions:
+        if isinstance(question, DraftReference):
+            plan = plans[question.slot]
+            antecedent = locate(question.referent)
+            target = locate(question.expression, after=antecedent)
+            proposal = preflight.Opportunity(
+                id=plan["opportunity_id"], family=question.family, competency=plan["competency"],
+                difficulty=plan["difficulty"], concept="Resolve the fixture pronoun.",
+                reasoning="Identify the subject continued in the next sentence.",
+                evidence_sentence_ids=[antecedent.sentence_id, target.sentence_id],
+                explanation="The pronoun continues the subject.", feasibility="promising",
+            )
+            verdict = preflight.OpportunityVerdict(
+                id=proposal.id, evidence_sentence_ids=proposal.evidence_sentence_ids,
+                estimated_difficulty=proposal.difficulty, quality="strong", rejection_code=None,
+                distractors_feasible=True, reason=proposal.explanation,
+                reference=preflight.ReferencePlan(
+                    kind="pronoun", target=target, antecedent=antecedent,
+                    relationship=proposal.reasoning,
+                ),
+            )
+            approved, rejected = preflight.approve_opportunities(
+                preflight.OpportunityReviewResponse(
+                    passage_version=index.version, verdicts=[verdict], conflicts=[],
+                    passage_repairs=[],
+                ), index, {proposal.id: proposal}, spec=ctx.blueprint.specs[0],
+            )
+            assert approved and not rejected, rejected
+            pool.extend(approved)
+            selected.append((question.slot, proposal.id, question.family))
+            relation = preflight.Preparation(index, tuple(pool), tuple(selected)).references[-1]
+            question = question.model_copy(update={"candidate_id": relation.id})
+        questions.append(question)
+    return assemble(
+        draft.model_copy(update={"questions": questions}), ctx, slots, candidate_id,
+        preparation=preflight.Preparation(index, tuple(pool), tuple(selected)) if pool else None,
+    )

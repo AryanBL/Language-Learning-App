@@ -397,7 +397,7 @@ def test_forward_migration_preserves_other_skills(database, tmp_path):
     from app.migrate import FILES
 
     for migration in FILES.glob("*.sql"):
-        if not migration.name.startswith(("022_", "023_")):
+        if not migration.name.startswith(("022_", "023_", "024_")):
             copyfile(migration, tmp_path / migration.name)
     migrate(database, tmp_path)
     owner, profile, diagnostic, reading, writing, listening = [uuid4() for _ in range(6)]

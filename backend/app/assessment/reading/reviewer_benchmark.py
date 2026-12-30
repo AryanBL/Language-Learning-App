@@ -14,7 +14,7 @@ from .contracts import BLUEPRINT_VERSION
 from .decisions import REJECTING_SEVERITIES
 from .defects import DraftFailure, FailureCategory, categorize
 from .evidence import span_location
-from .fixtures import fixture_allocations
+from .fixtures import assemble_fixture, fixture_allocations
 from .text import ReadingError, matches
 
 
@@ -320,7 +320,7 @@ def _source(*, campaign=False):
 
 def _assemble(raw, ctx, allocations, slots):
     draft = bank._validate_response(scope.GenerationResponse, raw)
-    assembly = bank.assemble(draft, ctx, slots, "89f114a8-5f87-4bdc-8200-e177c0423a58")
+    assembly = assemble_fixture(draft, ctx, slots, "89f114a8-5f87-4bdc-8200-e177c0423a58")
     return bank._validate_assembly(assembly, ctx, allocations, {}, "benchmark")
 
 

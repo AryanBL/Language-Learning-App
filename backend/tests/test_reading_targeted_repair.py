@@ -43,8 +43,7 @@ class RepairScenario(Content):
     def _add_reference_alternative(self, data, response):
         def span(phrase):
             sentence = next(s for s in data["sentence_index"] if phrase in s["text"])
-            start = sentence["text"].index(phrase)
-            return {"sentence_id": sentence["id"], "start": start, "end": start + len(phrase)}
+            return {"sentence_id": sentence["id"], "text": phrase}
 
         source = next(q for q in response["opportunities"]
                       if q["family"] == "REFERENCE_IDENTIFICATION")
@@ -59,7 +58,10 @@ class RepairScenario(Content):
         )
         self.fixture.opportunity_answers[candidate["id"]] = {
             "answer": "A scanner",
-            "reference": {"kind": "nominal", "target": target, "antecedent": antecedent},
+            "reference": {
+                "kind": "nominal", "target": target, "antecedent": antecedent,
+                "relationship": "The demonstrative phrase resumes the scanner on the desk.",
+            },
         }
 
     def reference_option_fixture(self, stage, data, response):
@@ -163,7 +165,9 @@ class RepairScenario(Content):
         elif self.mode == "reference":
             reference, = data["approved_references"]
             assert reference["id"].startswith("s-")
-            assert reference["antecedent_span_id"].startswith("s-")
+            assert reference["antecedent"]["sentence_id"]
+            assert {"start", "end"}.isdisjoint(reference["target"])
+            assert {"start", "end"}.isdisjoint(reference["antecedent"])
             question = changes[self.target]
             question.update(
                 candidate_id=reference["id"],

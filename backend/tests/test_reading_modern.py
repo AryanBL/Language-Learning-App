@@ -109,7 +109,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
             reference = next(q for q in value["questions"]
                              if q["family"] == "REFERENCE_IDENTIFICATION")
             original.update(deepcopy(reference))
-            reference["expression"]["text"] = "She"
+            reference["candidate_id"] = "unknown-occurrence"
         if segment == "review":
             public = packet["public"]
             paragraphs = public["passages"][0]["paragraphs"]

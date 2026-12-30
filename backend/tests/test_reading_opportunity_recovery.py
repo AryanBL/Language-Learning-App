@@ -53,19 +53,24 @@ def test_recorded_global_scope_and_extractive_verdict_are_checked_separately(rec
         preflight.PartialResponse(passage_version, verdicts=(verdict,)), index, candidates,
         spec=spec("B2"),
     )
-    assert not approved
-    failure, = rejected[extract_id]
-    assert failure.code == "invalid_extractive_span" and failure.path[-1] == "answer"
-    assert failure.observed["actual"] == "Thirty thousand"
-    assert "6 words" in failure.expected
-    assert any("Offer: thirty thousand." in sentence["text"]
-               for sentence in failure.observed["evidence"])
-    approved, rejected = preflight.approve_opportunities(
-        preflight.PartialResponse(
-            passage_version, verdicts=({**verdict, "answer": "thirty thousand"},),
-        ), index, candidates, spec=spec("B2"),
-    )
     assert len(approved) == 1 and not rejected
+    assert approved[0].verdict.answer == "thirty thousand"
+    for answer, expected in [
+        ("THIRTY   THOUSAND", "thirty thousand"),
+        (None, None),
+        ("thirty ... thousand", "invalid_extractive_span"),
+    ]:
+        approved, rejected = preflight.approve_opportunities(
+            preflight.PartialResponse(
+                passage_version, verdicts=({**verdict, "answer": answer},),
+            ), index, candidates, spec=spec("B2"),
+        )
+        if expected == "invalid_extractive_span":
+            failure, = rejected[extract_id]
+            assert failure.code == expected and failure.path[-1] == "answer"
+            assert failure.observed["actual"] == answer
+        else:
+            assert approved[0].verdict.answer == expected and not rejected
 
 
 def test_recorded_discovery_length_and_bad_package_allow_partial_recovery(recording):
@@ -84,11 +89,15 @@ def test_recorded_discovery_length_and_bad_package_allow_partial_recovery(record
 
     replay = recording["C1"]
     index = FrozenPassageIndex.freeze(replay["passage"])
-    _, rejected = discover(index, [replay["group"]], "C1")
     group = replay["group"]
+    found, rejected = discover(index, [group], "C1")
+    assert found[group["id"]].task_id is None and not rejected
+    broken = {**group, "family": "MATCHING_SENTENCE_ENDINGS", "competency": "R05",
+              "task_id": None}
+    _, rejected = discover(index, [broken], "C1")
     defect, = rejected[group["id"]]
     assert defect.code == "invalid_task_package" and defect.path[-1] == "task_id"
-    assert defect.observed["rejected"] == group
+    assert defect.observed["rejected"] == broken
 
 
 class RecoveryContent(Content):
@@ -123,7 +132,11 @@ class RecoveryContent(Content):
                 if self.mode == "malformed-opportunities":
                     target = next(row for row in payload["opportunities"] if row["id"] == "o-06")
                     target["concept"] = "X" * 501
-                elif self.mode == "reclassify":
+                if self.mode != "malformed-opportunities":
+                    payload["opportunities"] = [
+                        row for row in payload["opportunities"] if row["id"] != "o-11"
+                    ]
+                if self.mode == "reclassify":
                     target = next(row for row in payload["opportunities"] if row["id"] == "o-02")
                     target["difficulty"] = "A2"
         if stage == preflight.REVIEW and self.mode == "unresolved-review":
@@ -158,7 +171,7 @@ def test_bank_recovers_only_affected_records_and_blindly_reviews_changes(mode, r
         assert all(not {"answer", "correct_answer", "review_findings"} & row.keys()
                    for row in packet["opportunities"] + packet["compare_to"])
         assert packet["sentence_index"] == discoveries[0]["sentence_index"]
-    if mode in {"malformed-opportunities", "semantic-revision"}:
+    if mode in {"malformed-opportunities", "semantic-revision", "reclassify"}:
         initial, revision = discoveries
         targets = revision["revision_targets"]
         assert {row["opportunity_id"] for row in targets} == revised_ids
@@ -166,13 +179,17 @@ def test_bank_recovers_only_affected_records_and_blindly_reviews_changes(mode, r
         assert revised <= {row["id"] for row in reviews[-1]["opportunities"]}
         assert revised_ids.isdisjoint(row["id"] for row in reviews[-1]["opportunities"])
         if mode == "malformed-opportunities":
-            assert len(reviews) == 1
+            assert len(reviews) == 2 and len(reviews[1]["compare_to"]) >= 7
             invalid = next(row for row in targets if row["opportunity_id"] == "o-06")
             failure, = invalid["defects"]
             assert failure["actual"] == "X" * 501 and failure["invalid_field"] == ["concept"]
         else:
             assert len(reviews) == 2 and len(reviews[1]["compare_to"]) >= 9
-            assert targets[0]["defects"][0]["code"] == "invalid_extractive_span"
+            assert targets[0]["defects"][0]["code"] == (
+                "invalid_extractive_span" if mode == "semantic-revision"
+                else "opportunity_difficulty_mismatch"
+            )
+            assert revision["allocation_feedback"]["question_shortfall"] == 1
     else:
         assert len(discoveries) == 1 and len(reviews) == 2
         assert {row["id"] for row in reviews[-1]["opportunities"]} == revised_ids
@@ -184,9 +201,6 @@ def test_bank_recovers_only_affected_records_and_blindly_reviews_changes(mode, r
             assert correction["actual"] == correction["original"]["reason"] == "x" * 801
             assert correction["competency"] == "R02"
             assert correction["available_identifiers"] and correction["retained_records"]
-        else:
-            assert reviews[0]["opportunities"][1]["difficulty"] == "A2"
-            assert reviews[1]["opportunities"][0]["difficulty"] == "B2"
 
     ((path, journal),) = read_journal(root())
     assert journal["final_status"] == "approved"
@@ -241,13 +255,176 @@ def test_allocation_feedback_counts_compatible_units_instead_of_raw_supply():
     ctx, metadata, fixture, index, raw = fixture_packet()
     candidates, _, _, verdicts = qualified(fixture, index, raw)
     verdicts["conflicts"].extend(
-        {"left": id_, "right": "o-02", "reason": "answer_leakage", "explanation": "Overlaps."}
-        for id_ in ("o-01", "o-11")
+        {"left": left, "right": right, "reason": "answer_leakage",
+         "explanation": "The second prompt prints the exact record requested by the first."}
+        for left, right in (("o-01", "o-02"), ("o-11", "o-02"), ("o-01", "o-11"))
     )
     pool, _ = approve(ctx, index, candidates, verdicts)
     feedback = {}
     with pytest.raises(ReadingError, match="no_feasible_allocation"):
         select_opportunities(ctx.blueprint, metadata, pool, feedback=feedback)
     assert len(pool) == 11 and len(feedback["selectable_opportunities"]) == 9
-    assert feedback["difficulty_shortfall"] == {"B2": 1}
+    assert feedback["difficulty_shortfall"] == {}
     assert ["o-01", "o-02"] in feedback["conflicts"]
+
+
+@pytest.fixture
+def latest_campaign():
+    path = (Path(__file__).parents[2] / "docs" / "reading"
+            / "gapgpt-campaign-20261230-104959")
+    outcomes = json.loads((path / "campaign.json").read_text())["sessions"]
+    passages = json.loads((path / "candidate-passages.json").read_text())
+    return {
+        band: (FrozenPassageIndex.freeze(passages[band]["passage"]),
+               outcomes[band]["defects"][0]["observed"]) for band in outcomes
+    }
+
+
+def test_latest_campaign_repairs_exact_source_answers(latest_campaign):
+    index, observed = latest_campaign["B2"]
+    records = {row["opportunity_id"]: row for row in observed["discarded"]}
+    row = records["r02-cancel-terms"]
+    candidates, rejected = discover(index, [row["original"]], "B2")
+    assert not rejected
+    verdict = row["review_findings"]
+    approved, rejected = preflight.approve_opportunities(
+        preflight.PartialResponse(index.version, verdicts=(verdict,)),
+        index, candidates, spec=spec("B2"),
+    )
+    assert approved[0].verdict.answer == "at least one hour before the meeting begins"
+    assert not rejected
+
+    row = records["revision-8"]
+    assert row["code"] == "invalid_reference_positions"
+    candidates, rejected = discover(index, [row["original"]], "B2")
+    assert not rejected
+    verdict = deepcopy(row["review_findings"])
+    reference = verdict["reference"]
+    reference["target"]["text"] = "these spaces"
+    reference["antecedent"]["text"] = "Rooms 12 and 14"
+    reference["relationship"] = (
+        "The demonstrative phrase refers to the pair of bookable rooms just named."
+    )
+    verdict["answer"] = "An unnecessary duplicate answer field"
+    approved, rejected = preflight.approve_opportunities(
+        preflight.PartialResponse(index.version, verdicts=(verdict,)),
+        index, candidates, spec=spec("B2"),
+    )
+    assert not rejected
+    item, = approved
+    relation, = preflight.Preparation(
+        index, approved, (("q-a-1", item.proposal.id, item.proposal.family),),
+    ).references
+    assert item.verdict.answer == "Rooms 12 and 14"
+    assert index.paragraphs[relation.target.paragraph][relation.target.start:relation.target.end]
+    assert relation.target.text == "these spaces"
+
+
+def test_latest_campaign_packages_and_real_deficits(latest_campaign):
+    for band, (index, observed) in latest_campaign.items():
+        records = observed["discarded"]
+        judgments = [
+            row["original"] for row in records if row["code"] == "invalid_task_package"
+            and row["original"]["family"] in {"TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"}
+        ]
+        for judgment in judgments:
+            found, rejected = discover(index, [judgment], band)
+            assert found[judgment["id"]].task_id is None and not rejected
+        for issue in ("incompatible_task", "unsupported_opportunity"):
+            for record in (row for row in records if row["code"] == issue):
+                verdict = record["review_findings"]
+                if issue == "unsupported_opportunity" and verdict["quality"] != "rejected":
+                    continue
+                found, rejected = discover(index, [record["original"]], band)
+                if issue == "incompatible_task":
+                    assert rejected[record["opportunity_id"]][0].code == issue
+                elif found:
+                    _, rejected = preflight.approve_opportunities(
+                        preflight.PartialResponse(index.version, verdicts=(verdict,)),
+                        index, found, spec=spec(band),
+                    )
+                    assert rejected[record["opportunity_id"]][0].code == issue
+
+        ctx = bank.load_blueprint_contexts("en", band, "2.6.0")["generate"]
+        # Replay the original approved supply. The relaxed limits still require missing
+        # competency coverage for B2 and a supported B1 opportunity for C1.
+        pool = tuple(preflight.ApprovedOpportunity.model_validate(row)
+                     for row in observed["approved_pool"])
+        feedback = {}
+        with pytest.raises(ReadingError, match="no_feasible_allocation"):
+            select_opportunities(ctx.blueprint, bank.passage_plan(ctx.blueprint), pool,
+                                 feedback=feedback)
+        assert feedback["difficulty_shortfall"] == ({"A2": 1} if band == "B2" else {"B1": 1})
+        assert feedback["distinct_competency_shortfall"] >= (1 if band == "B2" else 0)
+
+
+def test_contradictory_conflict_pair_is_never_used_for_allocation():
+    ctx, _, fixture, index, raw = fixture_packet()
+    candidates, _, _, verdicts = qualified(fixture, index, raw)
+    explanation = "The second stem prints the opening time requested by the first prompt."
+    verdicts["conflicts"] = [
+        {"left": "o-01", "right": "o-02", "reason": "answer_leakage", "explanation": explanation},
+        {"left": "o-02", "right": "o-01", "reason": "no_conflict",
+         "explanation": "The questions ask about separate facts."},
+    ]
+    response = preflight.OpportunityReviewResponse.model_validate(verdicts)
+    _, _, links, _, _, audit = preflight.review_records(
+        response, index, candidates, known_ids=candidates.keys(),
+    )
+    assert not links
+    assert {row["code"] for row in audit} == {"contradictory_conflict"}
+    pool, _ = approve(ctx, index, candidates, verdicts)
+    assert all(not item.conflicts for item in pool)
+
+
+def test_allocator_accepts_six_choices_and_no_extracts_with_two_formats():
+    ctx, metadata, fixture, index, replay = fixture_packet()
+    template = replay["opportunities"][0]
+    competencies = ("R01", "R02", "R03", "R04", "R05", "R07", "R08", "R02", "R07", "R08")
+    difficulties = ("A2", "A2", "A2", "A2", "B1", "B2", "B2", "C1", "C2", "C2")
+    opportunities = []
+    for i, (competency, difficulty) in enumerate(zip(competencies, difficulties, strict=True)):
+        id_ = f"distinct-{i}"
+        choice = i < 6
+        opportunities.append({
+            **template, "id": id_, "competency": competency, "difficulty": difficulty,
+            "family": "MULTIPLE_CHOICE" if choice else "TRUE_FALSE_NOT_GIVEN",
+            "concept": f"Distinct recorded reading target {i}.",
+        })
+        fixture.opportunity_answers[id_] = {
+            "answer": "A common answer string for separate choice prompts" if choice else "TRUE",
+            "reference": None,
+        }
+    candidates, rejected, _, verdicts = qualified(fixture, index, {
+        "passage_version": index.version, "opportunities": opportunities,
+    })
+    assert not rejected
+    pool, rejected = approve(ctx, index, candidates, verdicts)
+    assert not rejected
+    choices = select_opportunities(ctx.blueprint, metadata, pool)
+    assert len(choices) == 10
+    assert sum(family == "MULTIPLE_CHOICE" for _, family in choices) == 6
+    illegal = [item if item.proposal.id != "distinct-9" else item.model_copy(
+        update={"proposal": item.proposal.model_copy(update={"family": "MULTIPLE_CHOICE"})},
+    ) for item in pool]
+    with pytest.raises(ReadingError, match="no_feasible_allocation"):
+        select_opportunities(ctx.blueprint, metadata, illegal)
+
+
+def test_budget_skips_combined_revision_without_spending_reserved_calls(monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "7")
+    content = RecoveryContent("semantic-revision")
+    result = bank.generate(RecordingBank(), "en", "B2", content, fixture=True)
+    assert result.module_id is None and result.reasons == ("no_feasible_allocation",)
+    assert content.calls == ["passage", *preflight.STAGES]
+    ((path, journal),) = read_journal(root())
+    from test_reading_attempt_logging import journal_events
+
+    row = next(event["data"] for event in journal_events(path)
+               if event["event"] == "recovery-skipped"
+               and event["data"]["operation"] == "combined-opportunity-revision")
+    assert row["reason"] == "insufficient_requests_after_downstream_reserve"
+    assert row["budget"]["global_http_requests_remaining"] == 3
+    assert row["budget"]["reserved_downstream_calls"] == 3
+    assert row["deficits"]["question_shortfall"] == 1
+    assert journal["final_status"] == "rejected"

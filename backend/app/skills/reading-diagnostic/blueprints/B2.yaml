@@ -7,12 +7,12 @@ passage_count: 1
 scoring_unit_count: 10
 require_independent_passages: true
 passage_specs:
-- difficulty_quota:
-    A2: 3
-    B1: 2
-    B2: 2
-    C1: 1
-    C2: 2
+- difficulty_ranges:
+    A2: {min: 2, max: 4}
+    B1: {min: 1, max: 3}
+    B2: {min: 1, max: 3}
+    C1: {min: 1, max: 2}
+    C2: {min: 1, max: 3}
   paragraphs:
     min: 7
     max: 11
@@ -44,32 +44,25 @@ passage_specs:
   - R07
   - R09
   - R05
-  family_max_units_per_passage:
-    SHORT_ANSWER: 4
-    SENTENCE_COMPLETION: 4
-    VOCABULARY_IN_CONTEXT: 4
-    REFERENCE_IDENTIFICATION: 4
-    MULTIPLE_CHOICE: 4
-    TRUE_FALSE_NOT_GIVEN: 4
-    YES_NO_NOT_GIVEN: 4
-    MATCHING_SENTENCE_ENDINGS: 4
-  extractive_units_per_passage:
-    min: 0
-    max: 3
+  allowed_families:
+  - SHORT_ANSWER
+  - SENTENCE_COMPLETION
+  - VOCABULARY_IN_CONTEXT
+  - REFERENCE_IDENTIFICATION
+  - MULTIPLE_CHOICE
+  - TRUE_FALSE_NOT_GIVEN
+  - YES_NO_NOT_GIVEN
+  - MATCHING_SENTENCE_ENDINGS
   extractive_max_words:
-    SHORT_ANSWER: 6
-    SENTENCE_COMPLETION: 6
+    SHORT_ANSWER: 12
+    SENTENCE_COMPLETION: 12
 min_distinct_competencies: 6
-min_distinct_families: 3
-max_multiple_choice_units: 3
-selected_units:
-  min: 5
-  max: 9
+min_distinct_families: 2
+max_multiple_choice_units: 6
 extractive_units:
-  min: 1
-  max: 5
+  min: 0
+  max: 4
 evidence_minimum:
   anchored_spans_per_answer: 1
   separated_spans_for_R09: 2
   not_given_scope: all_paragraphs
-allow_surrounding_punctuation_normalization: false

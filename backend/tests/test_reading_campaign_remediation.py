@@ -1,4 +1,5 @@
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
 
@@ -22,6 +23,15 @@ def annotated_review(name, public):
         unit = response["units"][question["slot"]]
         options = question.get("options", groups.get(question.get("group"), []))
         answer = unit.get("answer", unit.get("judgment", {}).get("answer"))
+        evidence = unit.get("evidence", unit.get("judgment", {}).get("evidence", {}))
+        anchor = next(iter(evidence.get("anchors", ())), None)
+        sentence_ids = evidence.get("sentence_ids", [])
+        if anchor and not sentence_ids:
+            annotated = next(p["text"] for p in public["passages"][0]["sentences"]
+                             if p["ref"] == anchor["paragraph"])
+            lines = annotated.splitlines()
+            found = next((line for line in lines if anchor["text"] in line), annotated)
+            sentence_ids = re.findall(r"\[([a-z0-9-]+)\]", found)[:1]
         unit["option_evaluations"] = [
             {
                 "option": row["ref"],
@@ -30,6 +40,11 @@ def annotated_review(name, public):
                 "partially_correct": False,
                 "ambiguous": False,
                 "explanation": "Offline annotation for the archived comparison case.",
+                "distractor_check": None if row["ref"] == answer or not answer else {
+                    "ruled_out": True, "evidence_sentence_ids": sentence_ids,
+                    "plausible": True, "difficulty_appropriate": True,
+                    "grammatical": True, "semantic": True,
+                },
             }
             for row in options
         ]
@@ -82,12 +97,11 @@ def test_recorded_c1_repairs_reach_range_before_a_separate_draft_fails_length():
     # Reproduce the recorded clipped target. The cited sentence starts with a
     # longer nominal expression, so the proposed words do not match the slice.
     sentence = index.sentences[target["sentence_id"]]
-    position = preflight.SpanSelection(
-        sentence_id=sentence.id, start=0, end=len(target["text"]),
-    )
-    assert preflight.resolve_span(index, position).text != target["text"]
-    target.update(start=sentence.start, end=sentence.start + len(target["text"]))
-    assert preflight.target_location(index, preflight.ReferenceTarget(**target)) is None
+    position = preflight.SpanSelection(sentence_id=sentence.id, text=target["text"])
+    assert preflight.resolve_span(index, position) is None
+    # The model quoted a clipped expression and it cannot be resolved as a whole phrase.
+    assert not any(preflight._occurrences(row.text, target["text"])
+                   for row in index.sentences.values())
     separate = scope.PassageResponse.model_validate(bank._unpack_generation_slots(
         replay["next_candidate"], slots, passage_only=True, records=[],
     ))

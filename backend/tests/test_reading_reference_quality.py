@@ -125,10 +125,13 @@ def test_exact_highlight_with_repeated_unicode_and_punctuation(count):
     assert len(matches) == count
     for number, match in enumerate(matches, 1):
         start = index.sentences["a2"].start + match.start()
-        span = preflight.resolve_span(index, preflight.SpanSelection(
-            sentence_id="a2", start=match.start(), end=match.end(),
-        ))
-        assert (span.start, span.end, span.text) == (start, start + 2, "it")
+        span = preflight.resolve_span(
+            index, preflight.SpanSelection(sentence_id="a2", text="it"),
+        )
+        if count == 1:
+            assert (span.start, span.end, span.text) == (start, start + 2, "it")
+        else:
+            assert span is None
         candidate = campaign_candidate(case, index)
         candidate.target = preflight.ReferenceTarget(
             paragraph="a",

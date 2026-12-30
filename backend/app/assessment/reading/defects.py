@@ -144,6 +144,11 @@ GUIDANCE = {
     "extractive_key": "Use a nonempty passage extract within the item's word limit.",
     "count_variant": "Include the exact standalone count or rewrite to avoid a compound quantity.",
     "extract_not_in_passage": "Quote the answer exactly inside a cited evidence excerpt.",
+    "invalid_extractive_span": "Use a continuous passage extract within the word cap.",
+    "review_extract_variants": (
+        "Keep independently confirmed equivalents and cite their source, or narrow the prompt."
+    ),
+    "invalid_judgment_proposition": "Write one specific proposition the passage can adjudicate.",
     "review_coverage": "Return one unit for each requested question, including missing_ids.",
     "unexpected_review_unit": "Return only the requested question slots.",
     "duplicate_review_identifier": "Return exactly one unit per requested question.",

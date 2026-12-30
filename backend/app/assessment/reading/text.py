@@ -5,16 +5,11 @@ from unicodedata import normalize
 from app.assessment.reading.contracts import (
     Answered,
     HeadingGroup,
-    LearnerResponse,
     MatchingHeading,
     Normalization,
     PrivateAnswer,
-    PublicModule,
     ScoringUnit,
 )
-from app.footprints import traced
-
-SCORING_VERSION = "reading-objective-1"
 
 
 class ReadingError(ValueError):
@@ -52,15 +47,55 @@ def word_count(text: str) -> int:
     return sum(any(character.isalnum() for character in token) for token in text.split())
 
 
+_EQUIVALENT_PUNCTUATION = str.maketrans({
+    "‘": "'", "’": "'", "ʼ": "'", "“": '"', "”": '"',
+    "‐": "-", "‑": "-", "–": "-", "—": "-", "…": "...",
+})
+
+
 def normalization(text: str, rules: Normalization) -> str:
-    return normal(text, ignore_case=rules.ignore_case, punctuation=rules.surrounding_punctuation)
+    return normal(
+        text.translate(_EQUIVALENT_PUNCTUATION), ignore_case=rules.ignore_case,
+        punctuation=rules.surrounding_punctuation,
+    )
+
+
+EXTRACTIVE_NORMALIZATION = Normalization(ignore_case=True, surrounding_punctuation="")
 
 
 def contains_extract(haystack: str, needle: str) -> bool:
-    # Hyphens belong to the word, even when matched without case.
+    # Hyphens and apostrophes belong to words. Paired quotation marks can wrap a span.
+    if not needle:
+        return False
     if re.search(rf"(?<![\w'‐‑-])'{re.escape(needle)}'(?![\w'‐‑-])", haystack):
         return True
     return bool(re.search(rf"(?<![\w'‐‑-]){re.escape(needle)}(?![\w'‐‑-])", haystack))
+
+
+def resolve_extract(sources, value):
+    """Return original passage wording for a normalized, contiguous whole-word match."""
+    needle = normalization(value, EXTRACTIVE_NORMALIZATION)
+    if not needle:
+        return None
+    for source in sources:
+        # Keep a mapping through normalization so the result comes from the original prose.
+        parts = []
+        locations = []
+        for match in re.finditer(r"\s+|[^\s][\u0300-\u036f]*", source):
+            token = " " if match[0].isspace() else normalization(match[0], EXTRACTIVE_NORMALIZATION)
+            parts.append(token)
+            locations.extend([match.span()] * len(token))
+        haystack = "".join(parts)
+        match = re.search(
+            rf"(?<![\w'-]){re.escape(needle)}(?![\w'-])|"
+            rf"(?<![\w'-])'({re.escape(needle)})'(?![\w'-])", haystack,
+        )
+        if match:
+            start, end = match.span(1) if match[1] is not None else match.span()
+            if ((not start or locations[start - 1] != locations[start])
+                    and (end == len(locations) or locations[end - 1] != locations[end])):
+                return source[locations[start][0]:locations[end - 1][1]]
+    return None
 
 
 def options_for(unit: ScoringUnit, groups: dict[str, HeadingGroup]):
@@ -71,7 +106,9 @@ def options_for(unit: ScoringUnit, groups: dict[str, HeadingGroup]):
 
 def matches(key: PrivateAnswer, answer: str) -> bool:
     if isinstance(key.answer, list) and key.normalization is not None:
-        return normalization(answer, key.normalization) in key.answer
+        return normalization(answer, key.normalization) in {
+            normalization(value, key.normalization) for value in key.answer
+        }
     return answer == key.answer
 
 
@@ -79,25 +116,3 @@ def response_valid(unit: ScoringUnit, response: Answered, groups: dict[str, Head
     if hasattr(unit.response, "max_words"):
         return 0 < word_count(response.answer) <= unit.response.max_words
     return response.answer in {option.id for option in options_for(unit, groups)}
-
-
-@traced
-def score(
-    public: PublicModule, keys: dict[str, PrivateAnswer], responses: dict[str, LearnerResponse]
-) -> dict[str, str]:
-    """reading-objective-1. Retain the normalization and scoring rules for pinned attempts."""
-    groups = {g.id: g for g in public.groups}
-    scores = {}
-    for unit in public.scoring_units:
-        response = responses[unit.id]
-        if isinstance(response, Answered):
-            require(response_valid(unit, response, groups), "invalid_response")
-            scores[unit.id] = (
-                "answered_correctly"
-                if matches(keys[unit.id], response.answer)
-                else "answered_incorrectly"
-            )
-        else:
-            require(response.status == "learner_skipped", "missing_response")
-            scores[unit.id] = "learner_skipped"
-    return scores

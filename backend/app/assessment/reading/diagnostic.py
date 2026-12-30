@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import os
+from collections import Counter
 from concurrent.futures import CancelledError, ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from copy import deepcopy
@@ -303,6 +304,14 @@ def outcome(row, *, partial=False):
         verdict = "locally_valid_candidate"
     else:
         verdict = provenance.get("outcome", "incomplete")
+    allocation = provenance.get("opportunity_plan") or {}
+    frozen_allocations = (provenance.get("review_input") or {}).get("allocations", ())
+    difficulty_counts = Counter(
+        band for plan in frozen_allocations for band in plan.get("difficulties", ())
+    )
+    format_counts = Counter(
+        family for plan in frozen_allocations for family in plan.get("families", ())
+    )
     return {
         "outcome": verdict, "partial": partial,
         "blueprint_id": row.get("blueprint_id") if row else None,
@@ -312,6 +321,13 @@ def outcome(row, *, partial=False):
         "schema_valid": current.get("schema_valid", False),
         "slot_plan_valid": stages.get("questions_draft") == "passed",
         "allocation_valid": stages.get("educational_validation") == "passed",
+        "difficulty_counts": dict(difficulty_counts) or allocation.get("difficulty_counts", {}),
+        "format_counts": dict(format_counts) or allocation.get("format_counts", {}),
+        "allocation_deficits": next((
+            defect["observed"]["content_plan_revision"] for defect in defects
+            if isinstance(defect.get("observed"), dict)
+            and "content_plan_revision" in defect["observed"]
+        ), None),
         "passage_valid": stages.get("passage_length_check") == "passed",
         "questions_projected": stages.get("assembly") == "passed",
         "evidence_validated": stages.get("educational_validation") == "passed",

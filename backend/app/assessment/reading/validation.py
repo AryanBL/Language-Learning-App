@@ -1,7 +1,6 @@
 """Deterministic content checks. Semantic quality remains a separate review."""
 
 import re
-from collections import Counter
 
 from app.assessment.contracts import BANDS, check_language
 from app.assessment.reading.contracts import (
@@ -31,7 +30,6 @@ from app.assessment.reading.skill import (
     COMPATIBLE,
     Allocation,
     ReadingSkillContext,
-    family_counts,
     family_mix,
 )
 from app.assessment.reading.text import (
@@ -42,6 +40,7 @@ from app.assessment.reading.text import (
     normalization,
     options_for,
     require,
+    resolve_extract,
     validation_entity,
     word_count,
 )
@@ -114,7 +113,7 @@ def normalize_count_variants(candidate: Candidate, record: list[dict]) -> Candid
             continue
         prompt = normal(unit.prompt)
         question = COUNT_QUESTION.match(prompt)
-        match = _COUNT_EXTRACT.fullmatch(variants[0])
+        match = _COUNT_EXTRACT.fullmatch(normalization(variants[0], rules))
         if not question or not match or not prompt.endswith("?"):
             continue
         count, noun = match.groups()
@@ -127,7 +126,7 @@ def normalize_count_variants(candidate: Candidate, record: list[dict]) -> Candid
             or count in variants or any(value != variants[0] for value in variants)
             or contains_extract(normalization(unit.prompt, rules), count)
             or not any(
-                _grounded_count(normalization(span.text, rules), variants[0])
+                _grounded_count(normalization(span.text, rules), normalization(variants[0], rules))
                 for span in key.evidence.anchors
             )
         ):
@@ -257,7 +256,7 @@ def validate_evidence(
         require(
             all(
                 any(
-                    contains_extract(span.text.casefold(), value.casefold())
+                    resolve_extract([span.text], value) is not None
                     for span in evidence.anchors
                 )
                 for value in answers
@@ -267,11 +266,7 @@ def validate_evidence(
 
 
 
-def passage_length_ok(count: int, minimum: int, maximum: int, *, relaxed: bool = False) -> bool:
-    if relaxed:
-        # Allow ten percent around the band range while keeping a finite bound.
-        minimum -= minimum // 10
-        maximum += maximum // 10
+def passage_length_ok(count: int, minimum: int, maximum: int) -> bool:
     return minimum <= count <= maximum
 
 
@@ -293,7 +288,7 @@ def validate_passage_text(title, paragraphs, language, *, check_repetition):
 
 
 def validate_public(
-    public: PublicModule, ctx: ReadingSkillContext, allocations=None, *, relaxed=False
+    public: PublicModule, ctx: ReadingSkillContext, allocations=None
 ):
     bp = ctx.blueprint
     require(public.language == ctx.language, "language_mismatch")
@@ -334,11 +329,7 @@ def validate_public(
             )
             require(
                 word_count(passage.text) == passage.word_count
-                and (
-                    passage_length_ok(
-                        passage.word_count, spec.words.min, spec.words.max, relaxed=relaxed
-                    )
-                ),
+                and passage_length_ok(passage.word_count, spec.words.min, spec.words.max),
                 "passage_length",
             )
             require(
@@ -354,7 +345,7 @@ def validate_public(
             require(len(units) == spec.scoring_units_per_passage, "scoring_unit_count")
             if is_weighted(ctx.skill_version):
                 require(
-                    Counter(u.difficulty for u in units) == spec.difficulty_quota,
+                    spec.accepts_difficulties(u.difficulty for u in units),
                     "difficulty_mix",
                 )
             if spec.paragraphs:
@@ -367,7 +358,7 @@ def validate_public(
                 seen_prompts.add(signature)
             families = [u.family for u in units]
             competencies = [u.competency for u in units]
-            require(family_counts(families, spec), "invalid_family")
+            require(set(families) <= set(spec.allowed_families), "invalid_family")
             require(
                 set(competencies) <= set(spec.allowed_competencies)
                 and len(set(competencies)) >= bp.min_distinct_competencies,
@@ -423,10 +414,7 @@ def validate_public(
                 "group_members",
             )
             family = members[0].family
-            if family in {
-                "MATCHING_HEADINGS",
-                "MATCHING_SENTENCE_ENDINGS",
-            }:
+            if family in MATCHING - {"MATCHING_INFORMATION"}:
                 require(not group.reuse_headings, "group_reuse")
             if family == "TABLE_COMPLETION":
                 columns = len(group.headers)
@@ -475,10 +463,13 @@ def validate_public(
     for unit in public.scoring_units:
         passage = passages[unit.passage_id]
         with validation_entity(unit.id):
+            if unit.task_id is not None:
+                require(unit.task_id in groups, "invalid_task_package")
             if isinstance(unit, MatchingHeading):
                 matching_group = groups.get(unit.response.group_id)
                 require(
                     matching_group
+                    and unit.task_id == unit.response.group_id
                     and matching_group.passage_id == unit.passage_id
                     and (
                         unit.family != "MATCHING_HEADINGS"
@@ -486,6 +477,9 @@ def validate_public(
                     ),
                     "heading_target",
                 )
+            if isinstance(unit, TrueFalseNotGiven):
+                require("?" not in unit.prompt and word_count(unit.prompt) >= 2,
+                        "invalid_judgment_proposition")
             if isinstance(unit, ReferenceIdentification):
                 validate_span(unit.response.expression, passage)
             options = options_for(unit, groups)
@@ -524,13 +518,13 @@ def _visible_strings(public: PublicModule):
 
 @traced
 def validate_candidate(
-    candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *, relaxed=False,
+    candidate: Candidate, ctx: ReadingSkillContext, allocations=None, *,
     sentence_indexes=None,
 ):
     require(candidate.skill_version == ctx.skill_version, "skill_version")
     require(candidate.contract_version == ctx.skill_version, "contract_version")
     public = candidate.public
-    validate_public(public, ctx, allocations, relaxed=relaxed)
+    validate_public(public, ctx, allocations)
     passages = {p.id: p for p in public.passages}
     groups = {g.id: g for g in public.groups}
     keys = {k.unit_id: k for k in candidate.private_answers}
@@ -547,7 +541,6 @@ def validate_candidate(
         if isinstance(unit, ReferenceIdentification)
     }
     assigned_headings: dict[str, set[str]] = {}
-    bp = ctx.blueprint
     indexes = sentence_indexes or {}
     for unit in public.scoring_units:
         key = keys[unit.id]
@@ -580,22 +573,17 @@ def validate_candidate(
                 )
                 if rules is None or not isinstance(key.answer, list):
                     raise ReadingError("extractive_key")
-                require(
-                    not rules.surrounding_punctuation
-                    or (
-                        bp.allow_surrounding_punctuation_normalization
-                        and set(rules.surrounding_punctuation) <= set('.,!?;:«»"')
-                    ),
-                    "normalization_rules",
-                )
-                require(distinct(key.answer), "duplicate_variant")
+                require(rules.ignore_case and not rules.surrounding_punctuation,
+                        "normalization_rules")
+                normalized = [normalization(value, rules) for value in key.answer]
+                require(distinct(normalized), "duplicate_variant")
                 if isinstance(unit, ShortAnswer) and COUNT_QUESTION.search(normal(unit.prompt)):
                     # A quantity question must not require copying the accompanying noun.
-                    for value in key.answer:
+                    for value in normalized:
                         count = COUNT_PREFIX.match(value)
                         if count and count.end() < len(value):
-                            require(count.group() in key.answer, "count_variant")
-                for value in key.answer:
+                            require(count.group() in normalized, "count_variant")
+                for value in normalized:
                     if (word_count(value) > 1 or len(value) >= 5):
                         clues = [
                             other.id for other in public.scoring_units if other.id != unit.id
@@ -618,8 +606,7 @@ def validate_candidate(
                                 "clue_units": clues, "shared_bank_clue": group_clue,
                             })
                     require(
-                        value == normalization(value, rules)
-                        and 0 < word_count(value) <= unit.response.max_words,
+                        0 < word_count(value) <= unit.response.max_words,
                         "extractive_key",
                     )
                     require(
@@ -713,6 +700,7 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
             if result.unsolved_reason is not None:
                 require(
                     flags == {UNSOLVED_FLAGS[result.unsolved_reason]}
+                    and not result.equivalent_answers
                     and result.answer is None and result.evidence is None
                     and source.get(result.unit_id) == "unavailable",
                     "review_unit_consistency",
@@ -739,17 +727,19 @@ def validate_review_contract(candidate: Candidate, review: Review, *, sentence_i
                 )
             rules = keys[result.unit_id].normalization
             if rules is not None:
+                if not isinstance(unit, ShortAnswer | SentenceCompletion):
+                    raise ReadingError("review_invalid_answer")
+                variants = [answer, *result.equivalent_answers]
                 require(
-                    any(
-                        contains_extract(
-                            normalization(span.text, rules), normalization(answer, rules)
-                        )
-                        for span in evidence.anchors
-                    ),
+                    all(0 < word_count(value) <= unit.response.max_words
+                        and resolve_extract([span.text for span in evidence.anchors], value)
+                        is not None for value in variants),
                     "review_extract_evidence",
                 )
             else:
-                require(answer in options, "review_invalid_answer")
+                require(
+                    answer in options and not result.equivalent_answers, "review_invalid_answer",
+                )
             validate_evidence(
                 evidence, answer, unit, passage,
                 index=(sentence_indexes or {}).get(unit.passage_id),
@@ -855,6 +845,19 @@ def independent_review_issues(candidate, review):
     for result in review.units:
         if result.unsolved_reason is not None:
             continue
+        key = keys[result.unit_id]
+        if (key.normalization is not None and isinstance(key.answer, list)
+                and result.answer is not None):
+            declared = {normalization(value, key.normalization) for value in key.answer}
+            verified = {
+                normalization(value, key.normalization)
+                for value in (result.answer, *result.equivalent_answers)
+            }
+            if declared != verified:
+                yield ReadingError("review_extract_variants", entity=result.unit_id, observed={
+                    "unverified_variants": sorted(declared - verified),
+                    "independently_supported_variants": sorted(verified - declared),
+                })
         for option in result.option_evaluations:
             data = option.model_dump()
             if option.option == result.answer:

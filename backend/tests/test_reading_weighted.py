@@ -9,53 +9,48 @@ from reading_test_support import answers, make_profile, start
 
 from app.assessment.contracts import BANDS
 from app.assessment.reading import inventory, policy_v6
-from app.assessment.reading.assembly import assemble, slot_table
+from app.assessment.reading.assembly import slot_table
 from app.assessment.reading.compatibility import compatible_pair
-from app.assessment.reading.fixtures import fixture_allocations, timed_draft
+from app.assessment.reading.fixtures import assemble_fixture, fixture_allocations, timed_draft
 from app.assessment.reading.profiles import MODERN
 from app.assessment.reading.skill import load_reading_skill
 from app.assessment.reading.text import ReadingError
 from app.assessment.reading.validation import validate_public
 
 
-def placement(correct):
+def placement(correct, totals):
     counts = policy_v6.difficulty_counts()
-    for band, n in zip(BANDS, correct, strict=True):
+    for band, n, total in zip(BANDS, correct, totals, strict=True):
         counts[band].correct = n
+        counts[band].total = total
     return policy_v6.placement(counts)
 
 
-@pytest.mark.parametrize(("band", "cut"), zip(BANDS[1:], (4, 16, 30, 48, 65), strict=True))
-def test_weighted_cutoffs(band, cut):
-    index = BANDS.index(band)
-    counts = policy_v6.difficulty_counts()
-    scores = [counts[b].total if i < index else 2 if i == index else 0
-              for i, b in enumerate(BANDS)]
-    assert placement(scores) == (band, cut, 77)
-    scores[index] -= 1
-    assert placement(scores)[0] == BANDS[index - 1]
-
-
-def test_weighted_floor_and_difficulty_evidence():
-    assert placement([0, 0, 0, 0, 0, 0]) == ("A1", 0, 77)
-    assert placement([0, 1, 0, 0, 0, 0]) == ("A1", 2, 77)
-    assert placement([0, 3, 0, 0, 0, 0]) == ("A2", 6, 77)
-    assert placement([0, 3, 3, 1, 1, 1]) == ("B1", 30, 77)
-    assert placement([0, 5, 4, 4, 3, 4]) == ("C2", 77, 77)
+@pytest.mark.parametrize("totals", [(0, 5, 4, 4, 3, 4), (0, 3, 3, 5, 4, 5)])
+def test_weighted_cutoffs_follow_delivered_band_counts(totals):
+    maximum = sum(n * i for i, n in enumerate(totals, 1))
+    for index, band in enumerate(BANDS[1:], 1):
+        cut = sum(totals[i] * (i + 1) for i in range(index)) + 2 * (index + 1)
+        scores = [total if i < index else 2 if i == index else 0
+                  for i, total in enumerate(totals)]
+        assert placement(scores, totals) == (band, cut, maximum)
+        scores[index] -= 1
+        assert placement(scores, totals)[0] == BANDS[index - 1]
+    assert placement([0] * len(BANDS), totals) == ("A1", 0, maximum)
+    assert placement([0, 1, 0, 0, 0, 0], totals) == ("A1", 2, maximum)
+    assert placement(totals, totals) == ("C2", maximum, maximum)
 
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
-def test_weighted_allocations_keep_difficulty_quota_when_randomized(blueprint):
+def test_weighted_blueprints_accept_inclusive_difficulty_ranges(blueprint):
     ctx = load_reading_skill(
         "generate", "en", blueprint, "2.6.0", skill_version=MODERN.skill_version,
     )
-    for _ in range(100):
-        allocations = fixture_allocations(ctx.blueprint, randomize=True)
-        for allocation in allocations:
-            assert (
-                Counter(allocation.difficulties)
-                == policy_v6.QUOTAS[blueprint]
-            )
+    spec = ctx.blueprint.specs[0]
+    for allocation in fixture_allocations(ctx.blueprint, randomize=True):
+        assert spec.accepts_difficulties(allocation.difficulties)
+    assert spec.accepts_difficulties(["A2"] * 3 + ["B1"] + ["B2"] * 2 + ["C1", "C2"] * 2)
+    assert not spec.accepts_difficulties(["A1", "A2", "B1", "B2", "C1", "C2"] * 2)
 
 
 @pytest.mark.parametrize("blueprint", policy_v6.BLUEPRINTS)
@@ -67,7 +62,7 @@ def test_passage_requires_ten_questions_with_pinned_difficulty(blueprint):
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
     draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))
-    public = assemble(draft, ctx, slots, uid).candidate.public
+    public = assemble_fixture(draft, ctx, slots, uid).candidate.public
     validate_public(public, ctx, allocations)
     unit = public.scoring_units[0]
     public.scoring_units.append(unit.model_copy(update={"id": "extra"}))
@@ -85,7 +80,7 @@ def test_duplicate_prompt_identifies_the_repeated_unit():
     slots = slot_table(ctx, allocations)
     uid = str(uuid4())
     draft = timed_draft(dict(slots=slots, skill_version=MODERN.skill_version, _candidate_id=uid))
-    public = assemble(draft, ctx, slots, uid).candidate.public
+    public = assemble_fixture(draft, ctx, slots, uid).candidate.public
     first = public.scoring_units[0]
     second = next(u for u in public.scoring_units[1:] if u.passage_id == first.passage_id)
     second.prompt = first.prompt.upper() + "?!"
@@ -94,9 +89,19 @@ def test_duplicate_prompt_identifies_the_repeated_unit():
     assert caught.value.entity == second.id
 
 
-@pytest.mark.parametrize("mode", ("perfect", "timeout", "combined"))
+@pytest.mark.parametrize("mode", ("perfect", "timeout", "combined", "flexible"))
 def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mode):
     from app.assessment.diagnostics import finalize
+    from app.assessment.reading import fixtures
+
+    if mode == "flexible":
+        def flexible_plan(blueprint, **kwargs):
+            plan, = fixture_allocations(blueprint, **kwargs)
+            if blueprint.id == "B2":
+                plan.difficulties[0] = "B1"
+            return [plan]
+
+        monkeypatch.setattr(fixtures, "fixture_allocations", flexible_plan)
 
     client, db = request.getfixturevalue("configured_reading_site")
     profile = make_profile(client)
@@ -198,7 +203,11 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
     assert result["result_version"] == 3
     assert result["assessment_versions"]["skill_version"] == MODERN.skill_version
     evidence = result["weighted"]
-    assert evidence["max_points"] == 77
+    expected_max = 78 if mode == "flexible" else 77
+    assert evidence["max_points"] == expected_max
+    if mode == "flexible":
+        assert evidence["difficulty"]["A2"]["total"] == 4
+        assert evidence["difficulty"]["B1"]["total"] == 5
     assert evidence["difficulty"]["A1"] == {"correct": 0, "total": 0, "weight": 1}
     if mode == "timeout":
         assert result["status"] == "inconclusive"
@@ -210,7 +219,7 @@ def test_single_stage_reports_and_preserves_saved_draft(request, monkeypatch, mo
         )
     else:
         assert (result["level"], evidence["reason"], evidence["correct"], evidence["points"]) == (
-            "C2", "manual", 20, 77,
+            "C2", "manual", 20, expected_max,
         )
     if mode == "combined":
         older = []

@@ -14,8 +14,8 @@ from app.assessment.reading.contracts import RUBRIC
 from app.assessment.reading.text import ReadingError
 
 EXPECTED_HASHES = {
-    "B2": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
-    "C1": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
+    "B2": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+    "C1": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
 }
 
 
@@ -65,7 +65,7 @@ def test_stale_blueprint_sources_fail_without_fallback(blueprint_assets, change,
         shutil.copyfile(blueprint_assets / "C1.yaml", b2)
     elif change == "allocation":
         b2.write_text(b2.read_text().replace(
-            "min_distinct_families: 3", "min_distinct_families: 2",
+            "min_distinct_families: 2", "min_distinct_families: 3",
         ))
     else:
         b2.write_text(stale)

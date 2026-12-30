@@ -18,10 +18,25 @@ For gaps and short answers copy only the complete missing expression within max_
 
 Version 2.6.0 uses severity-based findings. Minor findings are recorded without rejecting an otherwise valid assessment. Reviewer execution or response-contract failures are recovered without treating the candidate as educationally invalid.
 
-Each passage supports ten scoring units across at least six distinct competencies. Choose from all nine based on the passage. Use 600–950 words in 7–11 paragraphs and aim for about 750 words. Use the full passage as reading context for overall meaning, synthesis, author purpose and absence judgments. Cite only the decisive evidence, with separate necessary anchors for synthesis. The extractive maximum is six words. Keep explanations concise and complete.
+Each passage has ten questions across at least six distinct competencies, with repeated competencies allowed. Choose formats that suit the text. Use at least two formats, at most six multiple-choice items, and zero to four extractive items. Prefer three formats, three multiple-choice items and one to three extracts when supported. Standalone judgment questions are allowed. Matching uses a shared option bank and distinct keys. Use 600–950 words in 7–11 paragraphs and aim for about 750 words. Use the full passage as reading context for overall meaning, synthesis, author purpose and absence judgments. Cite only the decisive evidence, with separate necessary anchors for synthesis. The extractive maximum is twelve words. Keep explanations concise and complete.
 
 Use suitability observations to prioritize discovery. Strong findings come first, moderate and
 unknown competencies merit investigation, and unsuitable findings have lower priority. Consider
 every compatible pairing that has passage support. The backend supplies compatible families and
 derives paragraph references from sentence IDs. Discovery requires fresh independent qualification
 before an opportunity can be allocated.
+
+Use the inclusive difficulty ranges below. Every question is A2–C2.
+
+| Difficulty | B2 passage | C1 passage |
+| --- | --- | --- |
+| A2 | 2–4 | 1–3 |
+| B1 | 1–3 | 1–3 |
+| B2 | 1–3 | 1–3 |
+| C1 | 1–2 | 1–3 |
+| C2 | 1–3 | 1–3 |
+
+Maintain independent solving, passage grounding and unambiguous answers when changing formats or
+balancing the allocation. Reuse verified opportunities and combine targeted repairs with fresh
+discovery. Treat overlapping evidence and repeated competencies or formats as advisory unless
+one question duplicates, reveals the answer to, or depends on another.

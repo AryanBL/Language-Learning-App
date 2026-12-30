@@ -11,34 +11,20 @@ from .contracts import Answered, Competency, ModuleEvidence, WeightedBandCount
 SKILL = "2.6.0"
 SNAPSHOT: Final = 6
 VERSION = "reading-routing-7"
-SCORING_VERSION = "reading-objective-7"
+SCORING_VERSION = "reading-objective-8"
 TIMING = "reading-timing-4"
 BLUEPRINTS = ("B2", "C1")
 UNITS_PER_PASSAGE = 10
 WEIGHTS = dict(zip(BANDS, range(1, 7), strict=True))
-QUOTAS = {
-    "B2": dict(zip(BANDS[1:], (3, 2, 2, 1, 2), strict=True)),
-    "C1": dict(zip(BANDS[1:], (2, 2, 2, 2, 2), strict=True)),
+DIFFICULTY_RANGES = {
+    "B2": dict(zip(BANDS[1:], ((2, 4), (1, 3), (1, 3), (1, 2), (1, 3)), strict=True)),
+    "C1": {band: (1, 3) for band in BANDS[1:]},
 }
-
-
-def _total(band):
-    return sum(quota.get(band, 0) for quota in QUOTAS.values())
-
-
-# Two correct at the target band plus all available points below it.
-CUTS = {"A1": 0}
-points_below = 0
-for band in BANDS[1:]:
-    CUTS[band] = points_below + 2 * WEIGHTS[band]
-    points_below += _total(band) * WEIGHTS[band]
 
 
 def difficulty_counts():
     return {
-        band: WeightedBandCount(
-            weight=weight, correct=0, total=_total(band)
-        )
+        band: WeightedBandCount(weight=weight, correct=0, total=0)
         for band, weight in WEIGHTS.items()
     }
 
@@ -46,13 +32,14 @@ def difficulty_counts():
 def placement(counts):
     points = sum(count.correct * count.weight for count in counts.values())
     maximum = sum(count.total * count.weight for count in counts.values())
-    level = next(
-        (
-            band for band in reversed(BANDS[1:])
-            if points >= CUTS[band] and counts[band].correct >= 2
-        ),
-        "A1",
-    )
+    # Require two demonstrations at the band and a cut based on the delivered questions.
+    level = "A1"
+    points_below = 0
+    for band in BANDS[1:]:
+        count = counts[band]
+        if count.correct >= 2 and points >= points_below + 2 * count.weight:
+            level = band
+        points_below += count.total * count.weight
     return level, points, maximum
 
 

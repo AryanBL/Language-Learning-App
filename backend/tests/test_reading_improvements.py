@@ -91,10 +91,10 @@ def test_sentence_ids_resolve_to_canonical_spans():
 def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
     from reading_test_support import investigation_fixture
 
-    from app.assessment.reading.assembly import assemble
+    from app.assessment.reading.fixtures import assemble_fixture
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
-    result = assemble(draft, ctx, slots, "severity")
+    result = assemble_fixture(draft, ctx, slots, "severity")
     candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
     base = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
     provenance = [{"unit_id": unit.unit_id, "source": "reviewer_selected"} for unit in base.units]
@@ -119,10 +119,10 @@ def test_severity_review_accepts_minor_and_rejects_major(monkeypatch):
 def test_wrong_answer_never_passes_even_with_warnings(monkeypatch):
     from reading_test_support import investigation_fixture
 
-    from app.assessment.reading.assembly import assemble
+    from app.assessment.reading.fixtures import assemble_fixture
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 4, monkeypatch)
-    result = assemble(draft, ctx, slots, "wrong")
+    result = assemble_fixture(draft, ctx, slots, "wrong")
     candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
     review = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
     public = next(u for u in candidate.public.scoring_units if u.family == "MULTIPLE_CHOICE")
@@ -222,10 +222,11 @@ def test_260_legacy_difficulty_fit_needs_structured_finding():
 def test_260_validate_review_blocks_unverified_evidence(monkeypatch):
     from reading_test_support import investigation_fixture
 
-    from app.assessment.reading.assembly import assemble, assemble_review
+    from app.assessment.reading.assembly import assemble_review
+    from app.assessment.reading.fixtures import assemble_fixture
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 1, monkeypatch)
-    result = assemble(draft, ctx, slots, "generate-260")
+    result = assemble_fixture(draft, ctx, slots, "generate-260")
     candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
     base = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
     prov = [{"unit_id": u.unit_id, "source": "generator_fallback"} for u in base.units]
@@ -265,10 +266,11 @@ def test_260_minor_difficulty_finding_needs_no_blocking_metadata():
 def test_260_advisory_quality_and_minor_findings_never_block(monkeypatch):
     from reading_test_support import investigation_fixture
 
-    from app.assessment.reading.assembly import assemble, assemble_review
+    from app.assessment.reading.assembly import assemble_review
+    from app.assessment.reading.fixtures import assemble_fixture
 
     ctx, _, slots, _, draft = investigation_fixture("en", "B2", 1, monkeypatch)
-    result = assemble(draft, ctx, slots, "advisory")
+    result = assemble_fixture(draft, ctx, slots, "advisory")
     candidate = result.candidate.model_copy(update={"skill_version": "2.6.0"})
     base = assemble_review(ReviewDraft.model_validate(blind_draft(draft)), result)
     provenance = [

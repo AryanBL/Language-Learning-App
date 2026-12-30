@@ -364,6 +364,9 @@ def _slot_schema(
     if passages:
         passage_fields = {}
         bank_only = segment == "questions"
+        definitions["Normalization"]["properties"]["ignore_case"] = {
+            "type": "boolean", "enum": [True],
+        }
         definitions["Normalization"]["properties"]["surrounding_punctuation"] = {
             "type": "string",
             "enum": [""],
@@ -388,7 +391,7 @@ def _slot_schema(
                 )
             for q in passage["questions"]:
                 question_props = fields[q["slot"]]["properties"]
-                if "options" in question_props:
+                if "options" in question_props and "answer" in question_props:
                     question_props["answer"] = {"type": "string", "enum": list("abcd")}
                 elif q["family"] == "MATCHING_INFORMATION":
                     question_props["answer"] = {
@@ -398,7 +401,7 @@ def _slot_schema(
                 if "max_words" in q:
                     question_props["answer"]["items"] = {
                         "type": "string",
-                        "pattern": rf"^\S+( \S+){{0,{q['max_words'] - 1}}}$",
+                        "pattern": rf"^\s*\S+(\s+\S+){{0,{q['max_words'] - 1}}}\s*$",
                     }
                 if "group" in question_props:
                     question_props["group"] = {"type": "string", "enum": [q["group"]]}
@@ -412,31 +415,10 @@ def _slot_schema(
                     }
                 if q["family"] == "REFERENCE_IDENTIFICATION":
                     approved = [row for row in approved_references if row["slot"] == q["slot"]]
-                    for field, role in (("expression", "target"), ("referent", "antecedent")):
-                        pairs = dict.fromkeys(
-                            (row[role]["paragraph"], row[role]["text"]) for row in approved
-                        )
-                        if pairs:
-                            question_props[field] = {
-                                "anyOf": [
-                                    {
-                                        "type": "object",
-                                        "additionalProperties": False,
-                                        "properties": {
-                                            "paragraph": {"type": "string", "enum": [ref]},
-                                            "text": {"type": "string", "enum": [text]},
-                                        },
-                                        "required": ["paragraph", "text"],
-                                    }
-                                    for ref, text in pairs
-                                ]
-                            }
                     if approved:
                         question_props["candidate_id"] = {
                             "type": "string", "enum": [row["id"] for row in approved],
                         }
-                        question_props["options"].update(minItems=4, maxItems=4)
-                        question_props["additional_anchors"]["maxItems"] = 0
             groups = {}
             for spec in passage["groups"]:
                 group = deepcopy(definitions["Group"])
@@ -453,11 +435,7 @@ def _slot_schema(
                     options.update(minItems=0, maxItems=count)
                 elif family in MATCHING:
                     options.update(minItems=len(spec["questions"]) + 1)
-                    if family in {
-                        "MATCHING_HEADINGS",
-                        "MATCHING_SENTENCE_ENDINGS",
-                    }:
-                        group_props["reuse"] = {"type": "boolean", "enum": [False]}
+                    group_props["reuse"] = {"type": "boolean", "enum": [False]}
                 else:
                     options.update(minItems=0, maxItems=0)
                 groups[spec["ref"]] = group
@@ -958,15 +936,11 @@ def _english_slot_guidance(questions):
 
 
 REFERENCE_INSTRUCTIONS = (
-    "Use one approved_references entry for the exact question slot. Copy its id into candidate_id "
-    "to preserve the exact occurrence. Copy its target paragraph "
-    "and text into expression, and its antecedent paragraph and text into referent. Use the "
-    "exact antecedent as the correct option. Generate three distinct, exact passage phrases "
-    "as alternatives that fit grammatically and semantically but are ruled out by the context. "
-    "Give each option a distinct ref. Leave additional_anchors empty because the "
-    "backend attaches the validated context. Ask what the expression refers to."
+    "Copy the approved reference ID for this slot into candidate_id. Include the exact "
+    "antecedent once in the four-option set and write three exact passage phrases that "
+    "are grammatically and semantically plausible but ruled out by the context. Give "
+    "options distinct refs a–d. The backend sets the key, prompt and highlighted occurrence."
 )
-
 
 def _segment_prompt(segment, data):
     plan = data["slots"][0]
@@ -974,7 +948,10 @@ def _segment_prompt(segment, data):
         instructions = (
             "\nUse the supplied frozen passage as the sole source. Quote only from this "
             "passage. Follow question_blueprints. Preserve each approved concept, operation, "
-            "difficulty and answer. Design each distractor for this concept and reading operation. "
+            "difficulty and independently determined answer when supplied. For a deferred "
+            "extract, narrow the question to one contiguous passage answer or choose a more "
+            "suitable opportunity during discovery. Design each distractor for the concept "
+            "and reading operation. "
             "Use realistic, difficulty-appropriate learner misunderstandings grounded in the "
             "passage where applicable. Keep every option relevant and clearly eliminable without "
             "creating another defensible answer. Give matching groups a cohesive shared bank "
@@ -985,7 +962,8 @@ def _segment_prompt(segment, data):
             "a JSON boolean, including false when options cannot be reused. Use empty headers "
             "outside tables. Each choice question has four options with refs a–d. "
             "For true/false and writer-claim questions, put answer and evidence inside "
-            "judgment. Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
+            "judgment. Write one specific, decidable proposition per question. Judgments can "
+            "stand alone. Use evidence.kind=text with anchors for TRUE, FALSE, YES and NO. "
             "For NOT_GIVEN use evidence.kind=not_given with searched (all paragraph refs, in any "
             "order), support_absent, contradiction_absent and nearby (an array of excerpts). "
             "Leave anchors out of NOT_GIVEN evidence. Give one short justification per "
@@ -1479,7 +1457,7 @@ def _repair_passage(ask, room, record_failure, details, settings, plan, passage)
 
 def _prepare_passage(
     request, data, index, blueprint, metadata, remaining, room, check, *, retained=(),
-    repair_available=False,
+    budget_status=None,
 ):
     # Indexed sentences carry the whole frozen passage exactly once on the wire.
     source = {
@@ -1500,8 +1478,11 @@ def _prepare_passage(
     transport_retries = 0
     retry_kind = None
     disposition = None
+    reserve = DISCOVERY_RESERVE
     for attempt_number in range(1, remaining[preflight.SUITABILITY] + 1):
-        if not targets or not room(DISCOVERY_RESERVE + 1):
+        # Advisory retry yields to a full discover/review recovery cycle.
+        reserve = DISCOVERY_RESERVE + (2 if attempt_number > 1 else 0)
+        if not targets or not room(reserve + 1):
             break
         check()
         packet = {**suitability_data, "target_competencies": sorted(targets)}
@@ -1520,7 +1501,7 @@ def _prepare_passage(
         try:
             response = request(
                 preflight.SuitabilityResponse, preflight.SUITABILITY, packet, 1,
-                DISCOVERY_RESERVE,
+                reserve,
             )
             valid, defects, corrections = preflight.suitability_records(
                 response, index, contract, targets,
@@ -1572,6 +1553,9 @@ def _prepare_passage(
         "reason": disposition or ("complete" if not targets else "attempts_exhausted"
                                  if not remaining[preflight.SUITABILITY] else "downstream_reserve"),
         "discovery": "guided" if suitability else "independent",
+        "remaining_stage_attempts": dict(remaining),
+        "reserved_downstream_calls": reserve,
+        **(budget_status() if budget_status else {}),
     }, section=attempt_log.section_for(preflight.SUITABILITY))
     spec = blueprint.specs[0]
     queued = {item.id: item for item in retained}
@@ -1585,7 +1569,17 @@ def _prepare_passage(
         "competency_suitability": findings, "_frozen_passages": data["frozen_passages"],
     }
 
+    def recovery_budget(reserve):
+        return {
+            "remaining_stage_attempts": dict(remaining),
+            "reserved_downstream_calls": reserve,
+            **(budget_status() if budget_status else
+               {"can_request_with_reserve": room(1 + reserve)}),
+        }
+
     def audit(kind, **data):
+        if kind.startswith(("recovery-", "opportunity-", "supplemental-")):
+            data.setdefault("budget", recovery_budget(downstream))
         attempt_log.record("questions", kind, data={"passage_version": index.version, **data},
                            section="Question generation")
 
@@ -1616,7 +1610,7 @@ def _prepare_passage(
             FailureCategory.CONTRACT, FailureCategory.EXECUTION, FailureCategory.BUDGET,
         } for defect in exc.defects) and str(exc) != "module_deadline"
 
-    def discover(kind, limit, *, keep=(), targets=(), allocation_feedback=None, preserve=None):
+    def discover(kind, limit, *, keep=(), targets=(), allocation_feedback=None):
         data = {**discovery_data, "candidate_limit": limit}
         if keep:
             data["retained_proposals"] = preflight.blind_opportunities(
@@ -1624,8 +1618,6 @@ def _prepare_passage(
             )
         if targets:
             data["revision_targets"] = targets
-            if preserve:
-                data["preserved_proposals"] = preflight.blind_opportunities(preserve, index)
         if allocation_feedback is not None:
             data["allocation_feedback"] = allocation_feedback
         if kind != "initial":
@@ -1638,7 +1630,7 @@ def _prepare_passage(
                     {item.proposal.id: item.proposal for item in approved}, index,
                 )
             audit("opportunity-revision-requested" if targets else "supplemental-discovery",
-                  operation=kind, instructions=data)
+                  operation=kind, instructions=data, budget=recovery_budget(downstream + 1))
         try:
             response = request(preflight.FeasibilityResponse, preflight.PLANNING, data,
                                remaining[preflight.PLANNING], downstream + 1,
@@ -1649,8 +1641,6 @@ def _prepare_passage(
                 response, index, spec, limit=limit, retained=keep,
                 existing=tuple(value for key, value in seen.items()
                                if key not in {item.id for item in keep}),
-                previous_approved=approved,
-                allowed_ids={row["replacement_id"] for row in targets} if targets else None,
             )
         except DraftFailure as exc:
             if kind == "initial" or not recoverable(exc):
@@ -1781,7 +1771,10 @@ def _prepare_passage(
                 break
             if not remaining[preflight.REVIEW] or not room(downstream + 1):
                 audit("recovery-skipped", operation="opportunity-review-repair",
-                      reason="review_attempts_or_provider_budget", pending=sorted(malformed),
+                      reason=("opportunity_review_attempts_exhausted"
+                              if not remaining[preflight.REVIEW]
+                              else "insufficient_requests_after_downstream_reserve"),
+                      pending=sorted(malformed),
                       metadata=metadata_corrections)
                 break
             pending = {id_: proposals[id_] for id_ in malformed}
@@ -1808,36 +1801,19 @@ def _prepare_passage(
             for pos, (id_, errors) in enumerate(defects.items(), 1)
         ]
 
-    def can_discover():
-        return room(downstream + 2) and all(
-            remaining[stage] for stage in preflight.OPPORTUNITY_STAGES
-        )
+    def discovery_blocker():
+        if not remaining[preflight.PLANNING]:
+            return "discovery_attempts_exhausted"
+        if not remaining[preflight.REVIEW]:
+            return "opportunity_review_attempts_exhausted"
+        if not room(downstream + 2):
+            return "insufficient_requests_after_downstream_reserve"
+        return None
 
-    proposals, discovery_defects = discover(
+    proposals, _ = discover(
         "initial", preflight.INITIAL_OPPORTUNITIES - len(queued), keep=tuple(queued.values()),
     )
-    schema_repairs = preflight.package_repairs(
-        discovery_defects, lambda d: d.classified().category == FailureCategory.CONTRACT
-        and d.code != "candidate_limit",
-    )
-    if schema_repairs:
-        if can_discover():
-            batch = preflight.revision_batch(
-                schema_repairs, preflight.INITIAL_OPPORTUNITIES - len(proposals),
-            )
-            if skipped := schema_repairs.keys() - batch.keys():
-                audit("recovery-skipped", operation="malformed-opportunities",
-                      reason="revision_batch_cap", opportunities=sorted(skipped))
-            if batch:
-                repaired, _ = discover(
-                    "malformed-opportunities", len(batch), targets=targets_for(batch, "repair"),
-                    preserve=proposals,
-                )
-                proposals.update(repaired)
-        else:
-            audit("recovery-skipped", operation="malformed-opportunities",
-                  reason="stage_attempts_or_provider_budget", defects=records(schema_repairs))
-    review_defects = qualify(proposals)
+    qualify(proposals)
 
     diagnosis = {}
 
@@ -1859,61 +1835,13 @@ def _prepare_passage(
         return selected
 
     selected = allocate()
-    if selected is None and not passage_issue:
-        defects = {
-            key: errors for key, errors in discovery_defects.items() if key not in schema_repairs
-        }
-        defects.update({
-            key: errors for key, errors in review_defects.items()
-            if all(d.classified().category != FailureCategory.CONTRACT for d in errors)
-        })
-        coverage = {item.proposal.competency for item in approved}
-        for key in list(defects):
-            if (defects[key][0].code == "unsupported_opportunity"
-                    and len(coverage) >= contract["minimum_distinct_competencies"]):
-                audit("opportunity-discarded", opportunity_id=key, reason="unsupported_competency",
-                      defects=records({key: defects.pop(key)}))
-        reclassified = {}
-        for key, errors in list(defects.items()):
-            item = proposals.get(key)
-            review = errors[0].observed["review_findings"]
-            if (errors[0].code == "opportunity_difficulty_mismatch" and item and not item.task_id
-                    and review and review["estimated_difficulty"] in spec.difficulty_quota
-                    and review["estimated_difficulty"] != item.difficulty):
-                replacement = item.model_copy(update={"difficulty": review["estimated_difficulty"]})
-                reclassified[key] = replacement
-                del defects[key]
-        if reclassified and remaining[preflight.REVIEW] and room(downstream + 1):
-            audit("opportunities-reclassified", original=[proposals[key] for key in reclassified],
-                  revised=list(reclassified.values()))
-            seen.update(reclassified)
-            qualify(reclassified, revised=True)
-            selected = allocate()
-        elif reclassified:
-            audit("recovery-skipped", operation="difficulty-reclassification",
-                  reason="review_attempts_or_provider_budget", opportunities=sorted(reclassified))
-        if selected is None and defects and not passage_issue:
-            if can_discover():
-                batch = preflight.revision_batch(defects, preflight.INITIAL_OPPORTUNITIES)
-                if skipped := defects.keys() - batch.keys():
-                    audit("recovery-skipped", operation="semantic-revision",
-                          reason="revision_batch_cap", opportunities=sorted(skipped))
-                if batch:
-                    targets = targets_for(batch, "revision")
-                    revised, _ = discover("semantic-revision", len(targets), targets=targets)
-                    qualify(revised, revised=True)
-                    selected = allocate()
-            else:
-                audit("recovery-skipped", operation="semantic-revision",
-                      reason="stage_attempts_or_provider_budget", defects=records(defects))
 
-    feedback = {}
-    if selected is None or passage_issue:
-        feedback = {
+    def allocation_feedback():
+        covered = set(diagnosis.get("competencies_covered", ()))
+        return {
             **diagnosis,
             "candidate_competencies_for_added_coverage": [
-                row["competency"] for row in findings
-                if row["competency"] not in diagnosis.get("competencies_covered", ())
+                competency for competency in contract["competencies"] if competency not in covered
             ],
             "approved": [
                 item.proposal.model_dump() | {
@@ -1922,28 +1850,46 @@ def _prepare_passage(
                 } for item in approved
             ],
             "rejected": records(rejected),
-            "incomplete_grouped_tasks": sorted({
-                original["task_id"] for group in rejected.values() for defect in group
-                if isinstance(original := defect.observed["rejected"], dict)
-                and isinstance(original.get("task_id"), str)
-            }),
-            "instruction": "Address the gaps in the jointly selectable set. Use fresh concepts "
-                           "and complete task packages. Explore all contract-compatible "
-                           "competencies.",
+            "instruction": "Address joint allocation deficits. Repair affected records or add "
+                           "fresh concepts with suitable new competencies, bands or formats.",
         }
-        reserve_local = (hints and repair_available and room(GENERATION_OPERATIONS)
-                         and not room(GENERATION_OPERATIONS + 2))
-        if selected is None and not passage_issue and can_discover() and not reserve_local:
-            extra, _ = discover("supplemental", preflight.SUPPLEMENT_OPPORTUNITIES,
-                                allocation_feedback=feedback)
-            qualify(extra)
-            selected = allocate()
-        else:
-            audit("recovery-skipped", operation="supplemental-discovery",
-                  reason=("passage_coherence" if passage_issue else "reserve_for_local_repair"
-                          if reserve_local else "stage_attempts_or_provider_budget"),
-                  deficits=diagnosis)
 
+    while selected is None and not passage_issue:
+        feedback = allocation_feedback()
+        if blocker := discovery_blocker():
+            audit("recovery-skipped", operation="combined-opportunity-revision",
+                  reason=blocker, deficits=diagnosis, defects=feedback["rejected"],
+                  budget=recovery_budget(downstream + 1))
+            break
+        # Reserve room in the same response for supplementary candidates.
+        missing = set(diagnosis.get("difficulty_shortfall", {}))
+        uncovered = set(feedback["candidate_competencies_for_added_coverage"])
+
+        def priority(record):
+            original = record[1][0].observed["rejected"]
+            if not isinstance(original, dict):
+                return (False, False)
+            difficulty, competency = original.get("difficulty"), original.get("competency")
+            return (isinstance(difficulty, str) and difficulty in missing,
+                    isinstance(competency, str) and competency in uncovered)
+
+        batch = preflight.revision_batch(
+            dict(sorted(rejected.items(), key=priority, reverse=True)),
+            preflight.INITIAL_OPPORTUNITIES - preflight.SUPPLEMENT_OPPORTUNITIES,
+        )
+        prefix = f"revision-{remaining[preflight.PLANNING]}"
+        targets = targets_for(batch, prefix)
+        revised, _ = discover(
+            "combined-opportunity-revision", len(targets) + preflight.SUPPLEMENT_OPPORTUNITIES,
+            targets=targets, allocation_feedback=feedback,
+        )
+        qualify(revised, revised=True)
+        selected = allocate()
+
+    feedback = allocation_feedback() if selected is None else {}
+    if selected is not None and passage_issue:
+        audit("recovery-skipped", operation="passage-revision",
+              reason="approved_questions_meet_coverage", passage_issue=passage_issue)
     if selected is None and not passage_issue:
         unresolved_review = {
             key: errors for key, errors in rejected.items()
@@ -1959,7 +1905,7 @@ def _prepare_passage(
                 expected="Independently review the remaining opportunities before allocation.",
             ))
 
-    if selected is None or passage_issue:
+    if selected is None:
         code = "passage_coherence" if passage_issue else diagnosis["reason"]
         revision = {
             **diagnosis,
@@ -1977,7 +1923,8 @@ def _prepare_passage(
         raise DraftFailure(Defect(
             preflight.PLANNING, code, index.slot,
             observed={"approved": [a.proposal.id for a in approved], "discarded": records(rejected),
-                      "passage_repairs": list(hints.values()), "passage_issue": passage_issue,
+                      "passage_repairs": list(hints.values()) if passage_issue else [],
+                      "passage_issue": passage_issue,
                       "source_passage_version": index.version, "source_title": index.title,
                       "source_prose_hash": content_hash(" ".join(index.paragraphs.values())),
                       "suitability_findings": findings,
@@ -1991,7 +1938,7 @@ def _prepare_passage(
                       },
                       "content_plan_revision": revision},
             expected="Provide ten compatible questions spanning at least six competencies "
-                     "and satisfying difficulty quotas and family limits.",
+                     "and satisfying the difficulty ranges and format limits.",
         ))
     attempt_log.record("passage", "passage-retained", status="passed", data={
         "passage_version": index.version,
@@ -2044,7 +1991,7 @@ def _opportunity_patch(index, repairs):
 
 def _author_module(
     ask, room, record_failure, details, settings, ctx, metadata, install, check,
-    *, previous_preflight=None,
+    *, previous_preflight=None, budget_status=None,
 ):
     per_passage = {
         preflight.SUITABILITY: settings.reading_suitability_attempts,
@@ -2062,6 +2009,12 @@ def _author_module(
                 break
             if segment in remaining:
                 remaining[segment] -= 1
+            attempt_log.record(segment, "stage-request-budget", data={
+                "attempt": attempt + 1, "attempts_remaining_in_request": attempts - attempt - 1,
+                "remaining_stage_attempts": dict(remaining),
+                "reserved_downstream_calls": reserve,
+                **(budget_status() if budget_status else {}),
+            })
             try:
                 response = ask(schema, "generate", data)
                 return validate(response, data) if validate else response
@@ -2136,7 +2089,7 @@ def _author_module(
         try:
             preparation, allocation = _prepare_passage(
                 request, question_data, index, ctx.blueprint, metadata, remaining, room, check,
-                retained=retained, repair_available=repairs_left > 0,
+                retained=retained, budget_status=budget_status,
             )
             break
         except DraftFailure as failure:
@@ -2147,9 +2100,15 @@ def _author_module(
             reserve = GENERATION_OPERATIONS - 1
             if not repairs or not room(1 + reserve) or not repairs_left:
                 attempt_log.record("passage", "recovery-skipped", data={
-                    "operation": "paragraph-repair", "reason": ("no_supported_paragraph_targets"
-                        if not repairs else "repair_attempts_or_provider_budget"),
+                    "operation": "paragraph-repair",
+                    "reason": ("no_verified_textual_deficiency" if not feedback["passage_issue"]
+                               else "no_supported_paragraph_targets" if not repairs
+                               else "paragraph_repair_attempts_exhausted" if not repairs_left
+                               else "insufficient_requests_after_downstream_reserve"),
                     "passage_version": index.version,
+                    "remaining_stage_attempts": dict(remaining),
+                    "reserved_downstream_calls": reserve,
+                    **(budget_status() if budget_status else {}),
                 })
                 raise
             record_failure(failure, terminal=False)
@@ -3016,7 +2975,7 @@ def _maybe_reassign(ctx, preparation, allocations, scope, defects, previous, *, 
                 )
                 item["immutable_fields"] = [
                     field for field in item["immutable_fields"] if field != "allocation"
-                ] + ["difficulty_quota", "required_competencies"]
+                ] + ["difficulty_ranges", "minimum_distinct_competencies"]
         attempt_log.record(
             "refine", "opportunity-replacement", data={
                 "retired": revised.retired, "selected": revised.selected,
@@ -3169,7 +3128,9 @@ def _review_defects(review, assembly, error):
         )
         if option and str(issue) == "review_distractor":
             defective_options.setdefault(issue.entity, set()).add(option)
-        field = "evidence" if str(issue) == "review_synthesis" else "prompt"
+        field = {"review_synthesis": "evidence", "review_extract_variants": "answer"}.get(
+            str(issue), "prompt",
+        )
         path = ("questions", ref, "options", option) if option else ("questions", ref, field)
         evidence = next(unit.evidence for unit in review.units if unit.unit_id == issue.entity)
         if evidence is not None:
@@ -4596,6 +4557,8 @@ def _generate(
             provenance["opportunity_plan"] = {
                 "version": preflight.OPPORTUNITY_VERSION, "passage_version": approved.index.version,
                 "selected": [list(row) for row in approved.selected],
+                "difficulty_counts": dict(Counter(allocation.difficulties)),
+                "format_counts": dict(Counter(allocation.families)),
             }
             attempt_log.record("questions", "allocation-resolved", status="passed", data={
                 "passage_version": approved.index.version,
@@ -5105,6 +5068,12 @@ def _generate(
                     )}, settings, ctx, metadata, install,
                     lambda: configuration.check_context(config, blueprint_id, ctx),
                     previous_preflight=previous_preflight,
+                    budget_status=lambda: {
+                        "global_operations_remaining": (
+                            settings.reading_max_calls_per_module - calls
+                        ),
+                        "global_http_requests_remaining": http_limit - requests,
+                    },
                 )
                 provenance["stages"]["generate_draft"] = "passed"
             else:
@@ -5433,7 +5402,7 @@ def _generate(
             observed = primary_defect.observed if isinstance(primary_defect.observed, dict) else {}
             revision = observed.get("content_plan_revision")
             regenerate = (
-                op == "generate" and revision is not None
+                op == "generate" and revision is not None and bool(observed.get("passage_issue"))
                 and primary_category not in {FailureCategory.EXECUTION, FailureCategory.BUDGET}
                 and str(error) not in PERMANENT_ERRORS | {"allocation_search_limit"}
                 and candidate_attempts < settings.reading_candidate_attempts

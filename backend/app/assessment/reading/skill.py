@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[2] / "skills" / "reading-diagnostic"
 SKILL_VERSION = "2.6.0"
 # Both policies share a version with older files. Verify the committed bytes as well.
 BLUEPRINT_HASHES = MappingProxyType({
-    "B2": "cd069751861f0a2bf3001b61001ebb57b2101f11a1838e38a395cc8568f5f083",
-    "C1": "15f2a12aec56f4b767473a96893b64324023ad9900d6e944fef1f2eb5c4ddd37",
+    "B2": "daa98d62b2df40e601e7099f0b3b4416a98a096ff0612846ae99b0d13a3c22f8",
+    "C1": "608ce344bdf22b9fda2bd9ddc7491425183f760e28d4ff00fa6e35f538afbcee",
 })
 PREFIX = f"versions/{SKILL_VERSION}/"
 OPERATIONS = {op: PREFIX + op + ".md" for op in ("generate", "review", "refine")}
@@ -68,7 +68,7 @@ class Words(Bounds):
 
 
 class PassageSpec(Contract):
-    difficulty_quota: dict[Band, Positive]
+    difficulty_ranges: dict[Band, Bounds]
     paragraphs: Bounds
     band: Band
     count: Literal[1, 2]
@@ -78,9 +78,14 @@ class PassageSpec(Contract):
     allowed_topics: list[str]
     complexity: str
     allowed_competencies: list[Competency]
-    family_max_units_per_passage: dict[Family, Positive]
-    extractive_units_per_passage: Bounds
+    allowed_families: list[Family]
     extractive_max_words: dict[ExtractiveFamily, Positive]
+
+    def accepts_difficulties(self, difficulties):
+        counts = Counter(difficulties)
+        return counts.keys() <= self.difficulty_ranges.keys() and all(
+            limits.includes(counts[band]) for band, limits in self.difficulty_ranges.items()
+        )
 
 
 class EvidenceMinimum(Contract):
@@ -101,11 +106,9 @@ class Blueprint(Contract):
     passage_specs: list[PassageSpec]
     min_distinct_competencies: Positive
     min_distinct_families: Positive
-    max_multiple_choice_units: Annotated[int, Field(ge=0, le=3)]
-    selected_units: Bounds
+    max_multiple_choice_units: Annotated[int, Field(ge=0, le=6)]
     extractive_units: Bounds
     evidence_minimum: EvidenceMinimum
-    allow_surrounding_punctuation_normalization: bool
 
     @property
     def specs(self) -> list[PassageSpec]:
@@ -171,16 +174,7 @@ def family_mix(families, blueprint: Blueprint):
         len(counts) >= blueprint.min_distinct_families
         and counts["MULTIPLE_CHOICE"] <= blueprint.max_multiple_choice_units
         and blueprint.extractive_units.includes(extracts)
-        and blueprint.selected_units.includes(blueprint.scoring_unit_count - extracts)
     )
-
-
-def family_counts(families, spec: PassageSpec):
-    counts = Counter(families)
-    return all(
-        count <= spec.family_max_units_per_passage.get(family, 0)
-        for family, count in counts.items()
-    ) and spec.extractive_units_per_passage.includes(sum(counts[family] for family in EXTRACTIVE))
 
 
 class PassagePlan(Contract):
@@ -283,16 +277,18 @@ def load_reading_skill(
     )
     spec = bp.specs[0]
     require(
-        spec.difficulty_quota == policy_v6.QUOTAS[blueprint_id]
-        and sum(spec.difficulty_quota.values()) == spec.scoring_units_per_passage
+        {band: (bounds.min, bounds.max) for band, bounds in spec.difficulty_ranges.items()}
+        == policy_v6.DIFFICULTY_RANGES[blueprint_id]
         and (spec.words.min, spec.words.max, spec.words.target) == (600, 950, 750)
         and (spec.paragraphs.min, spec.paragraphs.max) == (7, 11)
-        and (spec.family_max_units_per_passage.keys() & EXTRACTIVE)
+        and (set(spec.allowed_families) & EXTRACTIVE)
         == spec.extractive_max_words.keys()
         and set(spec.allowed_competencies) == ids
-        and bp.min_distinct_competencies == 6
-        and all(n == 6 for n in spec.extractive_max_words.values())
-        and all(any(c in COMPATIBLE[f] for f in spec.family_max_units_per_passage)
+        and (bp.min_distinct_competencies, bp.min_distinct_families, bp.max_multiple_choice_units)
+        == (6, 2, 6)
+        and (bp.extractive_units.min, bp.extractive_units.max) == (0, 4)
+        and all(n == 12 for n in spec.extractive_max_words.values())
+        and all(any(c in COMPATIBLE[f] for f in spec.allowed_families)
                 for c in spec.allowed_competencies),
         "invalid_blueprint",
     )

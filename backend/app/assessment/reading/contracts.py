@@ -306,6 +306,9 @@ class ReviewedUnit(Contract):
     answer: Text | None
     evidence: Evidence | None
     explanation: Text
+    equivalent_answers: list[Text] = Field(
+        default_factory=list, max_length=7, exclude_if=lambda v: not v,
+    )
     confidence: Literal["high", "medium", "low"] | None = None
     unsolved_reason: Literal[
         "ambiguous", "unanswerable", "insufficient_evidence", "external_knowledge"

@@ -108,11 +108,21 @@ def opportunity(index, candidate, difficulty="C1"):
 
 
 def opportunity_verdict(index, proposal, candidate, row):
-    def coords(mention):
-        start, end = preflight.mention_location(index, mention)
+    def selection(mention):
         sentence = index.sentences[mention.sentence_id]
+        location = preflight.mention_location(index, mention)
+        matches = preflight._occurrences(sentence.text, mention.text)
+        context = None
+        if len(matches) > 1 and location:
+            start, end = location
+            initial = start - sentence.start
+            for extra in range(1, len(sentence.text) - (end - sentence.start) + 1):
+                excerpt = sentence.text[initial:end - sentence.start + extra].rstrip()
+                if len(preflight._occurrences(sentence.text, excerpt)) == 1:
+                    context = excerpt
+                    break
         return preflight.SpanSelection(
-            sentence_id=sentence.id, start=start - sentence.start, end=end - sentence.start,
+            sentence_id=mention.sentence_id, text=mention.text, context=context,
         )
 
     rejection = {
@@ -125,8 +135,9 @@ def opportunity_verdict(index, proposal, candidate, row):
         estimated_difficulty=proposal.difficulty, quality="rejected" if rejection else "strong",
         rejection_code=rejection, distractors_feasible=True, reason=row.explanation[:180],
         reference=preflight.ReferencePlan(
-            kind=candidate.reference_type, target=coords(candidate.target),
-            antecedent=coords(candidate.antecedent),
+            kind=candidate.reference_type, target=selection(candidate.target),
+            antecedent=selection(row.resolved_antecedent or candidate.antecedent),
+            relationship=row.explanation[:600] or "The coreference was evaluated from the passage.",
         ),
     )
 
@@ -297,7 +308,7 @@ def test_wrong_antecedent_with_unique_independent_resolution(indexed_passage, pr
         verdict(wrong, resolved=intended.antecedent),
     )
     assert not approved
-    assert "invalid_reference_positions" in rejection_codes(rejected)[wrong.id]
+    assert "independent_antecedent_disagreement" in rejection_codes(rejected)[wrong.id]
 
 
 def test_competing_antecedents_for_one_occurrence(indexed_passage, proposal):
