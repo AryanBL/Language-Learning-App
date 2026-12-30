@@ -364,8 +364,6 @@ class ReadingFixture:
 
         sentences = data["sentence_index"]
         groups = {g["ref"]: g for g in self.source["passages"][0]["groups"]}
-        paragraphs = list(dict.fromkeys(row["paragraph"] for row in sentences))
-        by_id = {row["id"]: row for row in sentences}
 
         def locate(paragraph, text):
             sentence = next(
@@ -399,13 +397,10 @@ class ReadingFixture:
                 answer = answer[0]
             elif options and family != "MATCHING_INFORMATION":
                 answer = next(option["text"] for option in options if option["ref"] == answer)
-            refs = (paragraphs if competency in {"R01", "R07", "R09"}
-                    or family in preflight.JUDGMENT else
-                    list(dict.fromkeys(by_id[ref]["paragraph"] for ref in ids)))
             rows.append(dict(
                 id=proposal_id, family=family, competency=competency,
                 difficulty=plan["difficulty"], concept=f"Fixture concept for {proposal_id}",
-                reasoning=f"Fixture reading operation for {proposal_id}", paragraph_refs=refs,
+                reasoning=f"Fixture reading operation for {proposal_id}",
                 evidence_sentence_ids=ids, explanation="Fixture evidence is available.",
                 feasibility="promising", task_id=plan.get("group"),
             ))
@@ -415,7 +410,7 @@ class ReadingFixture:
         span = locate("a", alternate_answer)
         rows.append({
             **rows[0], "id": "o-11", "concept": "Alternate opening detail",
-            "paragraph_refs": ["a"], "evidence_sentence_ids": [span["sentence_id"]],
+            "evidence_sentence_ids": [span["sentence_id"]],
         })
         self.opportunity_answers["o-11"] = {"answer": alternate_answer, "reference": None}
         self.templates["o-11"] = {
@@ -432,16 +427,17 @@ class ReadingFixture:
     def _suitability(self, data):
         sentences = data["sentence_index"]
         rows = []
-        for competency, definition in data["assessment_contract"]["competencies"].items():
+        competencies = data["assessment_contract"]["competencies"]
+        for competency in data.get("target_competencies", competencies):
+            definition = competencies[competency]
             distributed = competency == "R09"
             support = [sentences[0], sentences[-1]] if distributed else sentences[:1]
             rows.append({
                 "competency": competency, "suitability": "strong",
-                "paragraph_refs": list(dict.fromkeys(row["paragraph"] for row in support)),
                 "sentence_ids": [row["id"] for row in support],
                 "potential_concepts": [f"Fixture content for {competency}"],
                 "justification": "Fixture passages supply the requisite material.",
-                "worthwhile": True, "viable_families": definition["families"],
+                "viable_families": definition["families"],
             })
         return {"passage_version": data["passage_version"], "competencies": rows}
 

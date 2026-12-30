@@ -79,7 +79,7 @@ def test_c1_attempt_report_contains_all_stages(local_bank):
         assert f"## {section}" in report
     assert "author_answers" in report
     assert "canonical-review" in report
-    assert "passage-suitability-reviewed" in report
+    assert "suitability-record-validation" in report
     assert content.calls == [
         "passage", *preflight.STAGES, "questions", "review",
     ]

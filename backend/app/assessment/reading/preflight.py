@@ -2,7 +2,7 @@
 
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from html import escape
 from typing import Annotated, Literal
@@ -62,15 +62,18 @@ OPPORTUNITIES = {
 }
 
 
+SUITABILITY_CONCEPT_LIMIT = 20
+SuitabilityConcept = Annotated[str, Field(min_length=1, max_length=800)]
+SuitabilityJustification = Annotated[str, Field(min_length=1, max_length=1200)]
+
+
 class CompetencySuitability(Contract):
     competency: Competency
     suitability: Literal["strong", "moderate", "unsuitable"]
-    paragraph_refs: list[Ref] = Field(max_length=11)
-    sentence_ids: list[Ref] = Field(max_length=12)
-    potential_concepts: list[ConceptText] = Field(max_length=6)
-    justification: ExplanationText
-    worthwhile: StrictBool
-    viable_families: list[Family] = Field(max_length=12)
+    sentence_ids: list[Ref] = Field(description="Distinct supporting IDs from the passage index.")
+    potential_concepts: list[SuitabilityConcept] = Field(max_length=SUITABILITY_CONCEPT_LIMIT)
+    justification: SuitabilityJustification
+    viable_families: list[Family] = Field(max_length=len(COMPATIBLE))
 
 
 class SuitabilityResponse(Contract):
@@ -78,95 +81,136 @@ class SuitabilityResponse(Contract):
     competencies: list[CompetencySuitability] = Field(max_length=len(OPPORTUNITIES))
 
 
-def validate_suitability(response, index, contract):
+def suitability_records(response, index, contract, targets):
+    """Preserve each independently valid judgment for the current frozen passage."""
     _require_version(response.passage_version, index, SUITABILITY)
-    expected = contract["competencies"]
-    rows = {row.competency: row for row in response.competencies}
-    if rows.keys() != expected.keys() or len(rows) != len(response.competencies):
-        raise DraftFailure(Defect(
-            SUITABILITY, "schema_validation", path=("competencies",),
-            expected="Return exactly one suitability entry per contract competency.",
-            observed={"missing": sorted(expected.keys() - rows.keys()),
-                      "unexpected": sorted(rows.keys() - expected.keys())},
-        ))
-    for row in rows.values():
-        paragraphs = set(row.paragraph_refs)
-        sentence_paragraphs = _support(index, row.sentence_ids)
-        families = set(row.viable_families)
-        if (
-            len(paragraphs) != len(row.paragraph_refs) or not paragraphs <= index.paragraphs.keys()
-            or (row.sentence_ids and sentence_paragraphs != paragraphs)
-            or (paragraphs and not row.sentence_ids)
-            or len(families) != len(row.viable_families)
-            or not families <= set(expected[row.competency]["families"])
-            or not row.justification.strip()
-            or not all(concept.strip() for concept in row.potential_concepts)
-            or (row.suitability == "unsuitable" and (row.worthwhile or families))
-            or (row.suitability == "strong" and not row.worthwhile)
-            or bool(families) != row.worthwhile
-            or (row.worthwhile and (
-                not sentence_paragraphs or not row.potential_concepts
-                or (row.competency == "R09" and len(paragraphs) < 2)
+    groups = {}
+    defects, corrections = [], list(getattr(response, "metadata_errors", ()))
+    for pos, original in enumerate(response.competencies):
+        row = _raw(original)
+        id_ = row.get("competency") if isinstance(row, dict) else None
+        if not isinstance(id_, str) or id_ not in targets:
+            defects.append(_record_defect(
+                index, SUITABILITY, id_ if isinstance(id_, str) else None, row,
+                "unexpected_suitability_competency",
+                f"Return one object for each requested competency: {', '.join(sorted(targets))}.",
+                field=("competency",), actual=id_, contract=True, position=pos,
             ))
-        ):
-            raise DraftFailure(Defect(
-                SUITABILITY, "schema_validation", row.competency, path=("competencies",),
-                expected="Use consistent suitability, discoverability, compatible families "
-                         "and valid frozen paragraph and sentence IDs.",
-                observed=row.model_dump(),
-            ))
-    return response
-
-
-def viable_pairs(analysis):
-    return {
-        row.competency: frozenset(row.viable_families)
-        for row in analysis.competencies if row.worthwhile
-    }
-
-
-def suitability_limits(contract, viable):
-    """Report only blueprint constraints the judged passage cannot possibly meet."""
-    families = {family for options in viable.values() for family in options}
-    extracts = sum(contract["family_caps"][family] for family in families & EXTRACTIVE)
-    selected = sum(contract["family_caps"][family] for family in families - EXTRACTIVE)
-    units = contract["scoring_units"]
-    selected_range = contract["selected_units"]
-    extractive_range = contract["extractive_units"]
-    minimum_extracts = max(extractive_range["min"], units - selected_range["max"],
-                           units - selected)
-    maximum_extracts = min(extractive_range["max"], units - selected_range["min"], extracts)
-    return {
-        "distinct_competency_shortfall": max(
-            0, contract["minimum_distinct_competencies"] - len(viable),
-        ),
-        "family_shortfall": max(0, contract["minimum_families"] - len(families)),
-        "insufficient_family_capacity": minimum_extracts > maximum_extracts,
-    }
-
-
-def confirmation_targets(contract, analysis, viable, limits):
-    """Recheck ambiguous findings only when they could change the preflight decision."""
-    competency_gap = limits["distinct_competency_shortfall"]
-    family_gap = limits["family_shortfall"] or limits["insufficient_family_capacity"]
-    available = {family for families in viable.values() for family in families}
-    targets = {}
-    possible = dict(viable)
-    for row in analysis.competencies:
-        # A near miss can still have candidate evidence. An unsupported operation
-        # with no candidate material gives confirmation nothing concrete to test.
-        if row.suitability != "moderate" and not (
-            row.suitability == "unsuitable" and (row.sentence_ids or row.potential_concepts)
-        ):
             continue
-        definition = contract["competencies"][row.competency]
-        families = frozenset(definition["families"])
-        if (competency_gap and row.competency not in viable) or (
-            family_gap and families - available
-        ):
-            targets[row.competency] = definition
-            possible[row.competency] = families
-    return {} if any(suitability_limits(contract, possible).values()) else targets
+        groups.setdefault(id_, []).append((pos, row))
+
+    valid = {}
+    for id_ in sorted(targets):
+        entries = groups.get(id_, ())
+        if not entries:
+            defects.append(_record_defect(
+                index, SUITABILITY, id_, None, "missing_suitability_competency",
+                "Return one evidence-based record for this competency.",
+                field=("competency",), actual="missing", contract=True,
+            ))
+            continue
+        normalized = []
+        for pos, original in entries:
+            row = {**original}
+            for field in ("paragraph_refs", "worthwhile", "reading_scope", "compatible_families"):
+                if field in row:
+                    corrections.append({
+                        "competency": id_, "path": ["competencies", pos, field],
+                        "code": "derived_field_removed", "original": row.pop(field),
+                    })
+            for field in ("sentence_ids", "potential_concepts", "viable_families"):
+                values = row.get(field)
+                if isinstance(values, list) and all(isinstance(value, str) for value in values):
+                    row[field] = list(dict.fromkeys(values))
+                    if row[field] != values:
+                        corrections.append({"competency": id_, "path": ["competencies", pos, field],
+                                            "code": "duplicates_removed", "original": values,
+                                            "corrected": row[field]})
+            normalized.append(row)
+
+        pos, original = entries[0]
+        if any(row != normalized[0] for row in normalized[1:]):
+            defects.append(_record_defect(
+                index, SUITABILITY, id_, original, "conflicting_suitability_records",
+                "Return a single judgment for this competency grounded in the frozen passage.",
+                field=("competency",), actual=[row for _, row in entries],
+                contract=True, position=pos,
+            ))
+            continue
+        if len(entries) > 1:
+            corrections.append({
+                "competency": id_, "path": ["competencies"], "code": "identical_records_merged",
+                "positions": [i for i, _ in entries],
+            })
+        try:
+            item = CompetencySuitability.model_validate(normalized[0])
+        except ValidationError as exc:
+            defects.extend(_schema_issues(
+                index, SUITABILITY, id_, original, exc, position=pos,
+            ))
+            continue
+
+        issues = _control_issues(index, SUITABILITY, id_, original, item, position=pos)
+
+        def reject(code, field, expected):
+            issues.append(_record_defect(
+                index, SUITABILITY, id_, original, code, expected, field=(field,),
+                actual=getattr(item, field), contract=True, position=pos,
+            ))
+
+        invalid = [ref for ref in item.sentence_ids if ref not in index.sentences]
+        if invalid:
+            reject("invalid_suitability_evidence", "sentence_ids",
+                   f"Replace or remove these unrecognized IDs: {', '.join(invalid)}. "
+                   "Use only supporting sentence IDs from the frozen index.")
+        allowed = contract["competencies"][id_]["families"]
+        if set(item.viable_families) - set(allowed):
+            reject("incompatible_suitability_family", "viable_families",
+                   f"Suggest only promising families from: {', '.join(allowed)}.")
+        if not item.justification.strip():
+            reject("empty_suitability_justification", "justification",
+                   "Give a brief passage-based justification.")
+        if any(not concept.strip() for concept in item.potential_concepts):
+            reject("empty_suitability_concept", "potential_concepts", "Use nonblank concepts.")
+        if item.suitability == "unsuitable" and item.viable_families:
+            reject("inconsistent_suitability", "viable_families",
+                   "Use an empty family list for an unsuitable classification, or correct it "
+                   "if the passage supports a promising family.")
+        if item.suitability == "strong" and not item.viable_families:
+            reject("missing_suitability_families", "viable_families",
+                   "Name at least one promising family for strong, or revise the classification.")
+        if item.suitability == "strong" or item.viable_families:
+            if not invalid and (not item.sentence_ids or id_ == "R09" and len(
+                _support(index, item.sentence_ids) or ()
+            ) < 2):
+                reject("insufficient_suitability_evidence", "sentence_ids",
+                       "Cite relevant sentence IDs from at least two paragraphs." if id_ == "R09"
+                       else "Cite at least one relevant existing sentence ID.")
+            if not item.potential_concepts:
+                reject("missing_suitability_concepts", "potential_concepts",
+                       "Supply at least one specific passage-supported concept.")
+        if issues:
+            defects.extend(issues)
+        else:
+            valid[id_] = item
+    return valid, defects, corrections
+
+
+def suitability_findings(index, contract, records):
+    """Supply ranked observations alongside every legally available pairing."""
+    order = {"strong": 0, "moderate": 1, "unknown": 2, "unsuitable": 3}
+    findings = []
+    for id_, definition in contract["competencies"].items():
+        item = records.get(id_)
+        row = item.model_dump() if item else {"competency": id_, "suitability": "unknown"}
+        paragraphs = _support(index, item.sentence_ids) if item else None
+        findings.append({
+            **row, "compatible_families": definition["families"],
+            "evidence_paragraph_refs": [
+                ref for ref in index.paragraphs if paragraphs and ref in paragraphs
+            ],
+        })
+    return sorted(findings, key=lambda row: order[row["suitability"]])
 
 
 class Mention(Excerpt):
@@ -208,9 +252,8 @@ def evidence_scope(slot):
 def reading_scope(index, opportunity, *, evidence_ids=None):
     """Derive reading context independently of the answer's decisive evidence."""
     mode = evidence_scope(opportunity.model_dump())
-    refs = set(opportunity.paragraph_refs)
-    refs.update(_support(index, evidence_ids if evidence_ids is not None
-                         else opportunity.evidence_sentence_ids) or ())
+    refs = _support(index, evidence_ids if evidence_ids is not None
+                    else opportunity.evidence_sentence_ids) or set()
     return {
         "mode": mode,
         "paragraph_refs": [
@@ -221,7 +264,17 @@ def reading_scope(index, opportunity, *, evidence_ids=None):
 
 def _require_version(version, index, stage):
     if version != index.version:
-        raise DraftFailure(Defect(stage, "passage_version_mismatch"))
+        raise DraftFailure(Defect(
+            stage, "passage_version_mismatch", path=("passage_version",),
+            expected=f"Echo the frozen passage version {index.version} exactly.",
+            observed=version, actual=version, available_identifiers=tuple(index.sentences),
+            category=FailureCategory.CONTRACT,
+        ))
+
+
+def verify_passage(response, index, stage):
+    _require_version(response.passage_version, index, stage)
+    return response
 
 
 def _support(index, ids):
@@ -373,7 +426,7 @@ SUPPLEMENT_OPPORTUNITIES = 10
 MAX_OPPORTUNITIES = INITIAL_OPPORTUNITIES + SUPPLEMENT_OPPORTUNITIES
 MAX_CONFLICTS = 96
 MAX_PASSAGE_REPAIRS = 6
-OPPORTUNITY_VERSION = "passage-opportunities-3"
+OPPORTUNITY_VERSION = "passage-opportunities-4"
 CHOICE = {"MULTIPLE_CHOICE", "VOCABULARY_IN_CONTEXT", "REFERENCE_IDENTIFICATION"}
 JUDGMENT = {"TRUE_FALSE_NOT_GIVEN", "YES_NO_NOT_GIVEN"}
 MAX_EVIDENCE_SENTENCES = 12
@@ -399,7 +452,6 @@ class Opportunity(Contract):
     difficulty: ScoredBand
     concept: ConceptText
     reasoning: ExplanationText
-    paragraph_refs: list[Ref] = Field(max_length=11)
     evidence_sentence_ids: EvidenceRefs
     explanation: ExplanationText
     feasibility: Literal["promising", "uncertain"]
@@ -543,6 +595,7 @@ class PartialResponse:
     passage_repairs: tuple = ()
     passage_issue: object = None
     metadata_errors: tuple = ()
+    competencies: tuple = ()
 
     def model_dump(self, *, mode="python"):
         return asdict(self)
@@ -553,10 +606,15 @@ def partial_response(schema, payload):
     if not isinstance(payload, dict):
         return schema.model_validate(payload)
     header = {**payload}
-    primary = "opportunities" if schema is FeasibilityResponse else "verdicts"
+    primary = {SuitabilityResponse: "competencies", FeasibilityResponse: "opportunities",
+               OpportunityReviewResponse: "verdicts"}[schema]
     if isinstance(header.get(primary), list):
         header[primary] = []
     events = []
+    if schema is SuitabilityResponse:
+        for field in payload.keys() - {"passage_version", primary}:
+            events.append({"code": "unexpected_suitability_metadata_removed",
+                           "path": [field], "original": header.pop(field)})
     ancillary = {}
     if schema is OpportunityReviewResponse:
         for field in ("conflicts", "passage_repairs"):
@@ -607,7 +665,7 @@ def revision_batch(defects, limit):
 
 def _context(index, raw, extra=()):
     raw = raw if isinstance(raw, dict) else {}
-    ids = raw.get("evidence_sentence_ids")
+    ids = raw.get("evidence_sentence_ids", raw.get("sentence_ids"))
     ids = [ref for ref in ids if isinstance(ref, str)] if isinstance(ids, list) else []
     refs = raw.get("paragraph_refs")
     paragraphs = {ref for ref in refs if isinstance(ref, str)} if isinstance(refs, list) else set()
@@ -620,33 +678,37 @@ def _context(index, raw, extra=()):
 
 
 def _record_defect(index, stage, id_, raw, code, rule, *, field, actual, reason=None,
-                   verdict=None, contract=False):
+                   verdict=None, contract=False, position=None):
+    collection = {REVIEW: "verdicts", PLANNING: "opportunities", SUITABILITY: "competencies"}
+    context = _context(index, raw, verdict.evidence_sentence_ids
+                       if isinstance(verdict, OpportunityVerdict) else ())
     return Defect(
-        stage, code, id_, path=(("verdicts" if stage == REVIEW else "opportunities"), id_, *field),
+        stage, code, id_,
+        path=(collection[stage], position if position is not None else id_ or "<missing>", *field),
+        available_identifiers=tuple(index.sentences),
         category=FailureCategory.CONTRACT if contract else None,
         observed={
             "rejected": raw, "actual": actual, "reason": reason or rule,
             "review_findings": _raw(verdict),
-            "evidence": _context(index, raw, verdict.evidence_sentence_ids
-                                 if isinstance(verdict, OpportunityVerdict) else ()),
+            "evidence": context,
             "immutable_fields": ["passage_version", "blueprint_hash", "assessment_contract"],
         },
         expected=rule,
     )
 
 
-def _schema_issues(index, stage, id_, original, exc, *, verdict=None):
+def _schema_issues(index, stage, id_, original, exc, *, verdict=None, position=None):
     return [
         _record_defect(
             index, stage, id_, original, f"schema_{error['type']}", error["msg"],
             field=error["loc"], actual=error.get("input"), verdict=verdict, contract=True,
-            reason=f"Response field violates the schema: {error['msg']}",
+            reason=f"Response field violates the schema: {error['msg']}", position=position,
         )
         for error in exc.errors(include_url=False)
     ]
 
 
-def _control_issues(index, stage, id_, original, record, *, verdict=None):
+def _control_issues(index, stage, id_, original, record, *, verdict=None, position=None):
     raw = _raw(record)
     found = []
 
@@ -661,7 +723,7 @@ def _control_issues(index, stage, id_, original, record, *, verdict=None):
             found.append(_record_defect(
                 index, stage, id_, original, "schema_invalid_control_character",
                 "Use ordinary text without control characters.", field=path, actual=value,
-                verdict=verdict, contract=True,
+                verdict=verdict, contract=True, position=position,
             ))
 
     scan(raw, ())
@@ -705,9 +767,16 @@ def _evidence_issue(item, index, ids, *, allows_absence):
     return None
 
 
+def without_derived_context(raw):
+    if not isinstance(raw, dict):
+        return raw
+    return {key: value for key, value in raw.items()
+            if key not in {"paragraph_refs", "reading_scope"}}
+
+
 def qualified_proposals(
     response, index, spec, *, limit=INITIAL_OPPORTUNITIES, existing=(), previous_approved=(),
-    viable=None, retained=(), allowed_ids=None,
+    retained=(), allowed_ids=None,
 ):
     _require_version(response.passage_version, index, PLANNING)
     raw = [_raw(item) for item in response.opportunities]
@@ -717,6 +786,7 @@ def qualified_proposals(
     counts = Counter(row["id"] for row in raw if isinstance(row, dict)
                      and isinstance(row.get("id"), str))
     found, rejected, candidates = {}, {}, list(retained)
+    candidate_originals = {}
     broken_tasks = set()
     for pos, original in enumerate(raw):
         content = original if isinstance(original, dict) else {}
@@ -724,25 +794,26 @@ def qualified_proposals(
         id_ = id_ if isinstance(id_, str) else f"#{pos + 1}"
         task = content.get("task_id")
         try:
-            item = Opportunity.model_validate(original)
+            item = Opportunity.model_validate(without_derived_context(original))
         except ValidationError as exc:
-            defects = _schema_issues(index, PLANNING, id_, original, exc)
+            defects = _schema_issues(index, PLANNING, id_, original, exc, position=pos)
         else:
-            defects = _control_issues(index, PLANNING, id_, original, item)
+            defects = _control_issues(index, PLANNING, id_, original, item, position=pos)
             defect = None
             if (counts[id_] > 1 or id_ in reserved_ids or id_ in {a.id for a in retained}
                     or allowed_ids is not None and id_ not in allowed_ids):
                 defect = _record_defect(index, PLANNING, id_, original, "invalid_opportunity_id",
                                         "Use one allowed, unique opportunity ID per record.",
-                                        field=("id",), actual=id_, contract=True)
+                                        field=("id",), actual=id_, contract=True, position=pos)
             elif pos >= limit:
                 defect = _record_defect(index, PLANNING, id_, original, "candidate_limit",
                                         f"Return at most {limit} opportunities.",
-                                        field=("id",), actual=pos + 1, contract=True)
+                                        field=("id",), actual=pos + 1, contract=True, position=pos)
             if defect is not None:
                 defects.append(defect)
             if not defects:
                 candidates.append(item)
+                candidate_originals[id_] = (pos, original)
                 continue
         rejected.setdefault(id_, []).extend(defects)
         if isinstance(task, str):
@@ -754,20 +825,14 @@ def qualified_proposals(
             item, index, item.evidence_sentence_ids, allows_absence=item.family in JUDGMENT,
         )
         field = None
-        paragraphs = set(item.paragraph_refs)
         if (item.family not in spec.family_max_units_per_passage
                 or item.competency not in spec.allowed_competencies
                 or item.competency not in COMPATIBLE[item.family]):
             issue = "incompatible_task", CORRECTIONS["incompatible_task"]
-        elif viable is not None and item.family not in viable.get(item.competency, ()):
-            issue = "unsuitable_opportunity", "Use a viable competency and family pairing."
         elif (item.family in GROUPED) != bool(item.task_id) or (
             item.task_id in reserved_tasks and item not in retained
         ):
             issue = "invalid_task_package", CORRECTIONS["invalid_task_package"]
-        elif len(paragraphs) != len(item.paragraph_refs) or paragraphs - index.paragraphs.keys():
-            issue = "invalid_opportunity_evidence", "Use distinct, valid context refs."
-            field = "paragraph_refs"
         elif blank := next((name for name in ("concept", "reasoning", "explanation")
                             if not getattr(item, name).strip()), None):
             issue = "incomplete_opportunity", f"Supply a nonblank {blank}."
@@ -781,6 +846,14 @@ def qualified_proposals(
             found[item.id] = item
 
     _prune_tasks(index, candidates, found, rejected, reserved=broken_tasks)
+    for id_, errors in rejected.items():
+        if id_ in candidate_originals:
+            pos, original = candidate_originals[id_]
+            rejected[id_] = [
+                replace(error, path=(error.path[0], pos, *error.path[2:]),
+                        observed={**error.observed, "rejected": original})
+                for error in errors
+            ]
     return found, rejected
 
 
@@ -836,7 +909,7 @@ def _prune_tasks(index, proposals, found, rejected, *, reserved=()):
 def blind_opportunities(proposals, index=None):
     rows = []
     for item in proposals.values():
-        row = item.model_dump(exclude={"feasibility", "explanation", "paragraph_refs"})
+        row = item.model_dump(exclude={"feasibility", "explanation"})
         if index is not None:
             row["reading_scope"] = reading_scope(index, item)
         rows.append(row)
@@ -862,15 +935,19 @@ def review_records(response, index, proposals, *, known_ids, focus_ids=None):
             rejected.setdefault(id_, []).append(_record_defect(
                 index, REVIEW, id_, _raw(item), "duplicate_verdict_id",
                 "Return exactly one verdict per requested ID.", field=("id",),
-                actual=counts[id_], verdict=original, contract=True,
+                actual=counts[id_], verdict=original, contract=True, position=pos,
             ))
             continue
         try:
             row = OpportunityVerdict.model_validate(original)
         except ValidationError as exc:
-            rejected[id_] = _schema_issues(index, REVIEW, id_, _raw(item), exc, verdict=original)
+            rejected[id_] = _schema_issues(
+                index, REVIEW, id_, _raw(item), exc, verdict=original, position=pos,
+            )
         else:
-            issues = _control_issues(index, REVIEW, id_, _raw(item), row, verdict=original)
+            issues = _control_issues(
+                index, REVIEW, id_, _raw(item), row, verdict=original, position=pos,
+            )
             if issues:
                 rejected[id_] = issues
             else:
@@ -1229,51 +1306,37 @@ class Preparation:
             raise DraftFailure(*failures)
 
 
-def instruction(stage, *, confirming=False):
+def instruction(stage):
     if stage == SUITABILITY:
-        if confirming:
-            return (
-                "Independently recheck only the competencies in assessment_contract.competencies. "
-                "Use the frozen sentence index and the initial findings in confirmation_findings. "
-                "Does a defensible opportunity genuinely exist for the defined reading operation? "
-                "Return one entry per target. Mark worthwhile only when you can identify a "
-                "specific concept and cite decisive existing sentence IDs with their paragraph "
-                "refs. For R09 cite at least two paragraphs when worthwhile. List only "
-                "compatible families the evidence supports, including a complete package for "
-                "grouped families. If the evidence falls short, report unsuitable with false "
-                "and no viable families. Never invent an opportunity, question, key or "
-                "distractor. Echo passage_version."
-            )
         return (
-            "Read the entire frozen passage before evaluating the assessment contract. Return "
-            "exactly one entry for each competency listed. Judge each on its own evidence. "
-            "Classify each as strong when clear defensible "
-            "opportunities exist, moderate when careful construction is needed, or unsuitable "
-            "when the content or evidence is insufficient. Supply the relevant sentence IDs and "
-            "their paragraph refs, up to six potential concepts and a brief justification. "
-            "For a near miss, cite the most plausible existing clues or concepts and say why "
-            "they fall short. Use empty lists where evidence or concepts are absent. "
-            "Mark worthwhile only if "
-            "further discovery is justified. List only compatible families genuinely workable "
-            "for that competency, considering that grouped_families need a complete package "
-            "of 2–4 distinct units. Omit families whose format the passage cannot sustain. "
-            "For unsuitable "
-            "competencies use false and no viable families. For R09 cite at least two "
-            "paragraphs when worthwhile. Do not write questions, keys or distractors. "
-            "Echo passage_version."
+            "Read the entire frozen passage. Return one entry per requested competency; "
+            "on a repair, return only target_competencies and leave retained_records "
+            "unchanged. Classify each as strong when clear defensible opportunities exist, "
+            "moderate when careful construction is needed, or unsuitable when evidence or "
+            "content is insufficient. Cite only relevant existing sentence IDs, up to all "
+            "distinct sentences in the passage. "
+            "Supply up to 20 concepts (800 characters each) and a justification of up to 1200 "
+            "characters. These are maximums; prefer a few specific concepts and a brief reason. "
+            "List only genuinely promising families from the contract. For grouped families "
+            "consider whether the passage could supply a complete package of 2–4 distinct units. "
+            "Use an empty family list for unsuitable. A strong finding requires a family, "
+            "a concept and evidence. Any promising R09 pairing needs evidence from at least two "
+            "paragraphs. For a near miss, explain what the best clues fail to establish. "
+            "The backend derives paragraph references and reading scope. Echo passage_version."
         )
     if stage == PLANNING:
         return (
-            "Read the entire frozen passage. Use suitability findings to identify worthwhile "
-            "competency and family pairings. If suitability projects a shortfall, independently "
-            "check for overlooked pairings within the assessment contract. Return only defensible "
-            "opportunities, within "
-            "candidate_limit. Give one family per candidate. Multiple candidates may share a "
+            "Read the entire frozen passage. Prioritize strong findings, investigate moderate and "
+            "unknown competencies, and deprioritize unsuitable findings. All contract-compatible "
+            "pairings remain available. Challenge any finding when the passage provides contrary "
+            "evidence. If all findings are unknown, discover independently across the full "
+            "contract. Return only defensible opportunities, within candidate_limit. "
+            "Give one family per candidate. Multiple candidates may share a "
             "competency or family when they test distinct concepts. Aim for the blueprint's "
             "distinct competency count and difficulty quotas. An opportunity can use a focused "
             "citation even when solving it requires the whole passage. Cite only decisive "
-            "sentence IDs, with separate paragraphs for R09. Use paragraph_refs for relevant "
-            "context if helpful, or an empty list. For absence-based judgments, use an empty "
+            "sentence IDs, with separate paragraphs for R09. The backend derives paragraph "
+            "references and reading scope. For absence-based judgments, use an empty "
             "evidence list and explain the intended reading operation. For grouped families "
             "give 2–4 distinct concepts with one family and shared task_id; otherwise use null. "
             "Describe concepts and reasoning as answer-neutral reading targets. "

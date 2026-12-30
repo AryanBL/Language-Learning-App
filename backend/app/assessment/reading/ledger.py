@@ -16,19 +16,37 @@ def retry_counters(calls, candidate_attempts):
     return {
         "candidate_attempts": candidate_attempts,
         "candidate_retries": max(0, candidate_attempts - 1),
-        "passage_draft_repairs": kinds["passage_draft_repairs"],
+        "passage_draft_repairs": (
+            kinds["passage_draft_repairs"] + kinds["passage_schema_corrections"]
+        ),
         "passage_length_repairs": sum(p.get("mode") != "opportunity" for p in length_repairs),
         "passage_opportunity_repairs": sum(p.get("mode") == "opportunity" for p in length_repairs),
-        "opportunity_retries": kinds["opportunity_retries"],
+        "opportunity_retries": (
+            kinds["opportunity_retries"] + kinds["opportunity_schema_corrections"]
+            + kinds["opportunity_review_schema_corrections"]
+            + kinds["opportunity_semantic_revisions"]
+            + kinds["question_feasibility_schema_corrections"]
+        ),
+        "suitability_schema_corrections": kinds["suitability_schema_corrections"],
+        "opportunity_schema_corrections": (
+            kinds["opportunity_schema_corrections"]
+            + kinds["question_feasibility_schema_corrections"]
+        ),
+        "opportunity_review_schema_corrections": kinds["opportunity_review_schema_corrections"],
+        "opportunity_semantic_revisions": kinds["opportunity_semantic_revisions"],
         "transport_retries": kinds["transport_retries"],
         "provider_response_retries": kinds["provider_response_retries"],
         "wire_compatibility_retries": sum(
             attempt.get("compatibility_retry", False)
             for call in calls for attempt in call.get("inference_attempts") or ()
         ),
-        "question_generation_repairs": kinds["question_generation_repairs"],
+        "question_generation_repairs": (
+            kinds["question_generation_repairs"] + kinds["questions_schema_corrections"]
+        ),
         "question_refinements": segments["refine"],
-        "independent_review_repairs": kinds["independent_review_repairs"],
+        "independent_review_repairs": (
+            kinds["independent_review_repairs"] + kinds["independent_review_schema_corrections"]
+        ),
     }
 
 

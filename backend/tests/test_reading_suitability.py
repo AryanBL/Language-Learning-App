@@ -1,13 +1,17 @@
+import json
 from collections import Counter
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
-from test_reading_attempt_logging import Content
+from test_reading_attempt_logging import Content, journal_events, read_journal, root
 from test_reading_campaign_isolation import CampaignBank
 from test_reading_opportunities import fixture_packet
 
 from app.assessment.reading import bank, policy_v6, preflight
 from app.assessment.reading.allocation import validate_revision
+from app.assessment.reading.sentences import FrozenPassageIndex
+from app.assessment.text_ai.configuration import ProviderError
 
 
 def suitability(fixture, index, contract):
@@ -17,65 +21,265 @@ def suitability(fixture, index, contract):
 
 
 def omit(row):
-    row.update(suitability="unsuitable", worthwhile=False, viable_families=[],
-               paragraph_refs=[], sentence_ids=[], potential_concepts=[],
-               justification="The text lacks the evidence needed for this operation.")
+    row.update(suitability="unsuitable", viable_families=[], sentence_ids=[],
+               potential_concepts=[], justification="The text lacks the evidence needed.")
 
 
-@pytest.mark.parametrize("level", ("B2", "C1"))
-def test_suitability_validates_all_competencies_and_frozen_evidence(level):
-    ctx, _, fixture, index, _ = fixture_packet(level)
+def records(raw, index, contract):
+    response = bank._validate_response(preflight.SuitabilityResponse, raw)
+    return preflight.suitability_records(response, index, contract, set(contract["competencies"]))
+
+
+@pytest.mark.parametrize(("band", "attempt"), [("B2", 0), ("B2", 1), ("C1", 0), ("C1", 1)])
+def test_exact_gapgpt_suitability_failures_reach_discovery(band, attempt):
+    # Decoded responses copied verbatim from the four manifest-verified event files.
+    replay = json.loads(Path(__file__).with_name("fixtures").joinpath(
+        "reading_suitability_failure_replay.json",
+    ).read_text())[band]
+    ctx, metadata, _, _, _ = fixture_packet(band)
+    index = FrozenPassageIndex.freeze(replay["passage"])
+    raw = replay["responses"][attempt]
+    contract = preflight.passage_requirements(ctx.blueprint, {})
+    valid, defects, corrections = records(raw, index, contract)
+    assert not defects
+    assert valid.keys() == contract["competencies"].keys()
+    assert any(row["code"] == "derived_field_removed" for row in corrections)
+    if band == "C1":
+        assert (len(valid["R08"].potential_concepts) == 7 if attempt
+                else len(valid["R08"].sentence_ids) == 13)
+    else:
+        detail = next(row for row in raw["competencies"] if row["competency"] == "R02")
+        assert "h" in detail["paragraph_refs"]
+        assert "h" not in {index.sentences[ref].paragraph for ref in valid["R02"].sentence_ids}
+
+    class ReachedDiscovery(Exception):
+        pass
+
+    def request(schema, stage, data, *args, **kwargs):
+        if stage == preflight.PLANNING:
+            assert all(row["suitability"] != "unknown" for row in data["competency_suitability"])
+            for row in data["competency_suitability"]:
+                assert set(row["evidence_paragraph_refs"]) == {
+                    index.sentences[ref].paragraph for ref in row["sentence_ids"]
+                }
+            raise ReachedDiscovery
+        assert stage == preflight.SUITABILITY
+        return bank._validate_response(schema, raw)
+
+    with pytest.raises(ReachedDiscovery):
+        bank._prepare_passage(
+            request, {**index.packet(), "assessment_contract": contract,
+                      "frozen_passages": [replay["passage"]]},
+            index, ctx.blueprint, metadata, dict.fromkeys(preflight.STAGES, 3),
+            lambda _: True, lambda: None,
+        )
+
+
+def test_deterministic_normalization_and_passage_wide_evidence():
+    ctx, _, fixture, index, _ = fixture_packet()
     contract = preflight.passage_requirements(ctx.blueprint, {})
     raw = suitability(fixture, index, contract)
-    response = preflight.SuitabilityResponse.model_validate(raw)
-    result = preflight.validate_suitability(response, index, contract)
-    assert set(preflight.viable_pairs(result)) == set(ctx.blueprint.specs[0].allowed_competencies)
-    assert not any(preflight.suitability_limits(contract, preflight.viable_pairs(result)).values())
-    assert all(row.worthwhile and row.suitability == "strong" for row in result.competencies)
-
-    for bad_response, code in (
-        ({**raw, "passage_version": "0" * 64}, "passage_version_mismatch"),
-        ({**raw, "competencies": raw["competencies"][:-1]}, "schema_validation"),
-        ({**raw, "competencies": [raw["competencies"][0], *raw["competencies"][:-1]]},
-         "schema_validation"),
-        ({**raw, "competencies": [
-            {**raw["competencies"][0], "sentence_ids": ["unknown"]}, *raw["competencies"][1:],
-        ]}, "schema_validation"),
-    ):
-        with pytest.raises(bank.DraftFailure, match=code):
-            preflight.validate_suitability(
-                preflight.SuitabilityResponse.model_validate(bad_response), index, contract,
-            )
+    row = raw["competencies"][0]
+    row.update(sentence_ids=[*index.sentences, next(iter(index.sentences))],
+               paragraph_refs=["H", "H"], worthwhile=False, justification="j" * 1200,
+               potential_concepts=[str(i) + "x" * (800 - len(str(i))) for i in range(20)])
+    row["potential_concepts"].append(row["potential_concepts"][0])
+    raw["competencies"].append(deepcopy(row))
+    valid, defects, corrections = records(raw, index, contract)
+    assert not defects
+    assert valid[row["competency"]].sentence_ids == list(index.sentences)
+    assert {fix["code"] for fix in corrections} == {
+        "derived_field_removed", "duplicates_removed", "identical_records_merged",
+    }
 
 
-def test_partial_suitability_filters_families_without_capping_each_competency():
-    ctx, _, fixture, index, raw = fixture_packet()
+def test_invalid_records_are_isolated_and_precisely_reported():
+    ctx, _, fixture, index, _ = fixture_packet()
     contract = preflight.passage_requirements(ctx.blueprint, {})
-    analysis = suitability(fixture, index, contract)
-    for row in analysis["competencies"]:
-        if row["competency"] == "R06":
-            omit(row)
-        if row["competency"] == "R02":
-            row.update(suitability="moderate", viable_families=["SHORT_ANSWER"])
-    result = preflight.validate_suitability(
-        preflight.SuitabilityResponse.model_validate(analysis), index, contract,
-    )
-    viable = preflight.viable_pairs(result)
-    assert "R06" not in viable
-    assert not any(preflight.suitability_limits(contract, viable).values())
-    raw["opportunities"].append({
-        **raw["opportunities"][0], "id": "sentence-test", "family": "SENTENCE_COMPLETION",
-        "concept": "A different opening detail for sentence completion",
-    })
-    proposals, rejected = preflight.qualified_proposals(
-        preflight.FeasibilityResponse.model_validate(raw), index, ctx.blueprint.specs[0],
-        viable=viable,
-    )
-    assert {defects[0].code for defects in rejected.values()} == {"unsuitable_opportunity"}
-    assert "sentence-test" in rejected
-    assert all(row.family != "REFERENCE_IDENTIFICATION" for row in proposals.values())
-    assert sum(row.competency == "R02" and row.family == "SHORT_ANSWER"
-               for row in proposals.values()) == 3
+    raw = suitability(fixture, index, contract)
+    missing, malformed, evidence, duplicate, inconsistent, *retained = raw["competencies"]
+    malformed["potential_concepts"] = ["x" * 801]
+    evidence["sentence_ids"] = ["unknown"]
+    inconsistent["suitability"] = "unsuitable"
+    raw["competencies"] = [malformed, evidence, duplicate, inconsistent, *retained,
+                           {**duplicate, "justification": "Conflicting assessment."}, 13]
+    valid, defects, _ = records(raw, index, contract)
+    assert set(valid) == {row["competency"] for row in retained}
+    entries = {item.entity: item for item in defects}
+    assert entries[missing["competency"]].code == "missing_suitability_competency"
+    assert entries[malformed["competency"]].path == ("competencies", 0, "potential_concepts", 0)
+    issue = entries[evidence["competency"]]
+    assert issue.code == "invalid_suitability_evidence"
+    assert issue.observed["rejected"] == evidence
+    assert issue.observed["actual"] == ["unknown"]
+    assert issue.available_identifiers == tuple(index.sentences)
+    assert entries[duplicate["competency"]].code == "conflicting_suitability_records"
+    assert entries[inconsistent["competency"]].code == "inconsistent_suitability"
+    assert entries[None].code == "unexpected_suitability_competency"
+
+
+class RecoveryContent(Content):
+    def __init__(self, mode):
+        super().__init__()
+        self.mode = mode
+        self.packets = []
+        self.original = None
+
+    def complete(self, schema, operation, data, system):
+        stage = data.get("segment", operation)
+        self.packets.append((stage, deepcopy(data)))
+        value, model, usage = super().complete(schema, operation, data, system)
+        if stage != preflight.SUITABILITY:
+            return value, model, usage
+        if self.mode == "transport" and self.calls.count(stage) == 1:
+            raise ProviderError("connection")
+        if self.mode == "malformed":
+            return {"competencies": "not a list"}, model, usage
+        if self.mode == "wrong_passage":
+            value["passage_version"] = "0" * 64
+        if self.mode in {"repair", "exhaust"}:
+            if self.calls.count(stage) == 1:
+                self.original = deepcopy(value)
+                value["competencies"] = [row for row in value["competencies"]
+                                         if row["competency"] != "R09"]
+            for row in value["competencies"]:
+                if row["competency"] == "R02" and (
+                    self.calls.count(stage) == 1 or self.mode == "exhaust"
+                ):
+                    row["sentence_ids"] = ["invalid"]
+        if self.mode == "unsuitable":
+            for row in value["competencies"]:
+                omit(row)
+        return value, model, usage
+
+
+@pytest.mark.parametrize(("mode", "attempts", "unknown"), [
+    ("repair", 2, set()), ("exhaust", 3, {"R02"}), ("malformed", 3, set(preflight.OPPORTUNITIES)),
+    ("wrong_passage", 3, set(preflight.OPPORTUNITIES)), ("unsuitable", 1, set()),
+    ("transport", 2, set()),
+])
+def test_suitability_recovery_preserves_findings_and_never_gates_discovery(
+    monkeypatch, mode, attempts, unknown,
+):
+    monkeypatch.setattr(bank, "sleep", lambda _: None)
+    store, content = CampaignBank(), RecoveryContent(mode)
+    result = bank.generate(store, "en", "C1", content, fixture=True)
+    assert result.module_id and not result.reasons
+    requests = [packet for stage, packet in content.packets if stage == preflight.SUITABILITY]
+    assert len(requests) == attempts
+    discoveries = [packet for stage, packet in content.packets if stage == preflight.PLANNING]
+    discovery, = discoveries
+    findings = {row["competency"]: row for row in discovery["competency_suitability"]}
+    assert {id_ for id_, row in findings.items() if row["suitability"] == "unknown"} == unknown
+    assert findings.keys() == discovery["assessment_contract"]["competencies"].keys()
+    assert all(row["compatible_families"] for row in findings.values())
+    if mode in {"repair", "exhaust"}:
+        repaired = requests[1]
+        assert repaired["target_competencies"] == ["R02", "R09"]
+        assert {row["competency"] for row in repaired["retained_records"]} == (
+            findings.keys() - {"R02", "R09"}
+        )
+        invalid = next(item for item in repaired["defects"] if item["competency"] == "R02")
+        assert invalid["code"] == "invalid_suitability_evidence"
+        assert invalid["original"]["sentence_ids"] == ["invalid"]
+        assert invalid["path"][-1] == "sentence_ids"
+        assert invalid["available_identifiers"] == [s["id"] for s in repaired["sentence_index"]]
+        for original in content.original["competencies"]:
+            if original["competency"] not in unknown:
+                assert original.items() <= findings[original["competency"]].items()
+
+
+@pytest.mark.parametrize(("setting", "limit", "attempts"), [
+    ("READING_MAX_CALLS_PER_MODULE", "5", 0),
+    ("READING_MAX_HTTP_ATTEMPTS", "6", 1),
+    ("READING_SUITABILITY_ATTEMPTS", "1", 1),
+])
+def test_suitability_preserves_downstream_capacity(monkeypatch, setting, limit, attempts):
+    monkeypatch.setenv(setting, limit)
+    content = RecoveryContent("exhaust")
+    result = bank.generate(CampaignBank(), "en", "C1", content, fixture=True)
+    assert result.module_id
+    assert content.calls.count(preflight.SUITABILITY) == attempts
+    assert content.calls[-4:] == [*preflight.OPPORTUNITY_STAGES, "questions", "review"]
+
+
+def test_suitability_journal_preserves_original_and_logs_targeted_repair():
+    content = RecoveryContent("repair")
+    assert bank.generate(CampaignBank(), "en", "C1", content, fixture=True).module_id
+    ((path, _),) = read_journal(root())
+    events = [event for event in journal_events(path) if event["stage"] == preflight.SUITABILITY]
+    original = next(row["data"] for row in events if row["event"] == "decoded-response")
+    assert any(row["sentence_ids"] == ["invalid"] for row in original["competencies"])
+    validation = next(row for row in events if row["event"] == "suitability-record-validation")
+    assert validation["data"]["unknown"] == ["R02", "R09"]
+    assert len(validation["data"]["retained"]) == 7
+    assert validation["timestamp_local"] and validation["utc_offset"]
+    repair = next(row for row in events if row["event"] == "suitability-repair-requested")
+    assert repair["data"]["target_competencies"] == ["R02", "R09"]
+
+
+def test_all_six_stages_have_independent_attempts_and_actionable_feedback(monkeypatch):
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "12")
+    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
+    requests = {}
+    original = {}
+
+    class CorrectingContent(Content):
+        def complete(self, schema, operation, data, system):
+            stage = data.get("segment", operation)
+            requests.setdefault(stage, []).append(deepcopy(data))
+            value, model, usage = super().complete(schema, operation, data, system)
+            if self.calls.count(stage) == 1:
+                if stage == "passage":
+                    value["passages"][0]["title"] = 42
+                elif stage == preflight.SUITABILITY:
+                    value["competencies"][0]["justification"] = "x" * 1201
+                elif stage == preflight.PLANNING:
+                    value["opportunities"] = "invalid"
+                elif stage == preflight.REVIEW:
+                    value["verdicts"][0]["reason"] = "x" * 801
+                elif stage == "questions":
+                    value["questions"][0]["prompt"] = 42
+                else:
+                    value["units"][0]["answer"] = {"invalid": 42}
+                original[stage] = deepcopy(value)
+            return value, model, usage
+
+    content = CorrectingContent()
+    result = bank.generate(CampaignBank(), "en", "B2", content, fixture=True)
+    assert result.module_id, result.reasons
+    assert Counter(content.calls) == dict.fromkeys(("passage", *preflight.STAGES,
+                                                  "questions", "review"), 2)
+    for stage, packets in requests.items():
+        retry = packets[1]
+        issues = retry.get("verdict_corrections", retry.get("defects"))
+        assert issues
+        issue = issues[0]
+        assert issue["code"] and issue["path"] and issue["expected"]
+        assert issue["original"] is not None
+        if stage != "passage":
+            assert issue["available_identifiers"] and issue["passage_context"]
+    question_issues = requests["questions"][1]["defects"]
+    issue = next(row for row in question_issues if row["path"][-1] == "prompt")
+    assert issue["original"] == original["questions"]["questions"][0]
+    assert issue["actual"] == 42 and issue["competency"] == "R02"
+    assert len(issue["retained_records"]) == 9
+
+
+def test_suitability_deadline_still_prevents_dispatch(monkeypatch):
+    now = [0]
+    monkeypatch.setattr(bank, "monotonic", lambda: now[0])
+    monkeypatch.setenv("READING_MODULE_DEADLINE_SECONDS", "1")
+
+    def expire(stage, value):
+        if stage == preflight.SUITABILITY:
+            now[0] = 2
+        return value
+
+    content = Content(expire)
+    result = bank.generate(CampaignBank(), "en", "C1", content, fixture=True)
+    assert result.reasons == ("module_deadline",)
+    assert content.calls == ["passage", preflight.SUITABILITY]
 
 
 class SuitabilityContent(Content):
@@ -109,47 +313,11 @@ class SuitabilityContent(Content):
             else:
                 passage["paragraphs"] = self.paragraphs
         if stage == preflight.SUITABILITY:
-            confirming = "confirmation_findings" in data
-            if confirming:
-                assert set(data["assessment_contract"]["competencies"]) == {"R02"}
-                assert "genuinely exist" in system
             for row in value["competencies"]:
-                if self.mode == "none" or (
-                    row["competency"] == "R09" and (
-                        self.mode == "persistent" or (first and self.mode in {"unsuitable", "copy"})
-                    )
-                ):
+                if self.mode == "none" or (row["competency"] == "R09" and self.mode in {
+                    "persistent", "unsuitable",
+                }):
                     omit(row)
-                if self.mode == "optional" and row["competency"] == "R06":
-                    omit(row)
-                if self.mode == "unavailable":
-                    row["viable_families"] = [
-                        family for family in row["viable_families"]
-                        if family != "TRUE_FALSE_NOT_GIVEN"
-                    ]
-                if self.mode == "family_shortfall":
-                    if "MULTIPLE_CHOICE" in row["viable_families"]:
-                        row["viable_families"] = ["MULTIPLE_CHOICE"]
-                    else:
-                        omit(row)
-                if first and row["competency"] in {"R03", "R08"} and self.mode in {
-                    "borderline", "false_negative", "confirmed_absent", "invalid_confirmation",
-                }:
-                    row["viable_families"] = [
-                        family for family in row["viable_families"]
-                        if family not in {"SHORT_ANSWER", "SENTENCE_COMPLETION"}
-                    ]
-                if first and row["competency"] == "R02" and self.mode in {
-                    "borderline", "false_negative", "confirmed_absent", "invalid_confirmation",
-                }:
-                    if not confirming:
-                        row.update(suitability="moderate", worthwhile=False, viable_families=[])
-                        if self.mode == "false_negative":
-                            row["suitability"] = "unsuitable"
-                    elif self.mode == "confirmed_absent":
-                        omit(row)
-                    elif self.mode == "invalid_confirmation":
-                        row["sentence_ids"] = ["unknown"]
             if self.expire:
                 self.expire()
         if stage == preflight.PLANNING:
@@ -212,7 +380,8 @@ def test_unsuitable_passages_exhaust_only_the_candidate_bound(monkeypatch, mode)
 
 def test_regeneration_rejects_repeated_prose_before_another_analysis(monkeypatch):
     monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "2")
-    monkeypatch.setenv("READING_QUESTION_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_OPPORTUNITY_DISCOVERY_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_OPPORTUNITY_REVIEW_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("copy")
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id is None and not store.accepted
@@ -220,92 +389,10 @@ def test_regeneration_rejects_repeated_prose_before_another_analysis(monkeypatch
     assert content.calls == ["passage", *preflight.STAGES, "passage"]
 
 
-def test_optional_unsuitable_competency_allows_discovery_and_review(monkeypatch):
-    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
-    monkeypatch.setenv("READING_QUESTION_ATTEMPTS", "1")
-    store, content = CampaignBank(), SuitabilityContent("optional")
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and not result.reasons
-    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
-    review = dict(content.packets)[preflight.REVIEW]
-    assert all(row["competency"] != "R06" for row in review["opportunities"])
-
-
-def test_unavailable_family_is_not_required_when_the_blueprint_can_be_met():
-    store, content = CampaignBank(), SuitabilityContent("unavailable")
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and not result.reasons
-    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
-    discovery = dict(content.packets)[preflight.PLANNING]
-    assert not any("TRUE_FALSE_NOT_GIVEN" in row["viable_families"]
-                   for row in discovery["competency_suitability"])
-
-
-def test_discovery_can_correct_an_inaccurate_suitability_family_shortfall(monkeypatch):
-    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
-    store, content = CampaignBank(), SuitabilityContent("family_shortfall")
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and not result.reasons
-    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
-    limits = dict(content.packets)[preflight.PLANNING]["suitability_limits"]
-    assert limits["family_shortfall"] > 0 and limits["insufficient_family_capacity"]
-
-
-@pytest.mark.parametrize("mode", ("borderline", "false_negative", "confirmed_absent"))
-def test_only_uncertain_competency_affecting_family_capacity_is_confirmed(mode):
-    store, content = CampaignBank(), SuitabilityContent(mode)
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and not result.reasons
-    initial, confirmation = [
-        packet for stage, packet in content.packets if stage == preflight.SUITABILITY
-    ]
-    assert initial["passage_version"] == confirmation["passage_version"]
-    finding, = confirmation["confirmation_findings"]
-    assert finding["competency"] == "R02" and not finding["worthwhile"]
-    assert set(finding["sentence_ids"]) <= {row["id"] for row in confirmation["sentence_index"]}
-    assert confirmation["assessment_contract"]["competencies"]["R02"] == (
-        initial["assessment_contract"]["competencies"]["R02"]
-    )
-    assert content.calls == ["passage", preflight.SUITABILITY, *preflight.STAGES,
-                             "questions", "review"]
-
-
-@pytest.mark.parametrize(("setting", "value"), [
-    ("READING_MAX_CALLS_PER_MODULE", "6"),
-    ("READING_MAX_HTTP_ATTEMPTS", "6"),
-    ("READING_QUESTION_ATTEMPTS", "1"),
-])
-def test_confirmation_respects_existing_budgets(monkeypatch, setting, value):
-    monkeypatch.setenv(setting, value)
-    store, content = CampaignBank(), SuitabilityContent("borderline")
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.module_id and not result.reasons
-    assert content.calls == ["passage", *preflight.STAGES, "questions", "review"]
-    assert not any("confirmation_findings" in packet for _, packet in content.packets)
-
-
-def test_confirmation_respects_module_deadline(monkeypatch):
-    now = [0]
-    monkeypatch.setattr(bank, "monotonic", lambda: now[0])
-    monkeypatch.setenv("READING_MODULE_DEADLINE_SECONDS", "1")
-    store = CampaignBank()
-    content = SuitabilityContent("borderline", expire=lambda: now.__setitem__(0, 2))
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.reasons == ("module_deadline",)
-    assert content.calls == ["passage", preflight.SUITABILITY]
-
-
-def test_confirmation_requires_valid_evidence_and_does_not_retry(monkeypatch):
-    monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
-    store, content = CampaignBank(), SuitabilityContent("invalid_confirmation")
-    result = bank.generate(store, "en", "C1", content, fixture=True)
-    assert result.reasons == ("schema_validation",)
-    assert content.calls == ["passage", preflight.SUITABILITY, preflight.SUITABILITY]
-
-
 def test_regeneration_preserves_unchanged_approved_evidence_for_fresh_review(monkeypatch):
     monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "10")
-    monkeypatch.setenv("READING_QUESTION_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_OPPORTUNITY_DISCOVERY_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_OPPORTUNITY_REVIEW_ATTEMPTS", "1")
     store, content = CampaignBank(), SuitabilityContent("preserve")
     result = bank.generate(store, "en", "C1", content, fixture=True)
     assert result.module_id and result.reasons == ("no_feasible_allocation",)

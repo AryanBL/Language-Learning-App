@@ -99,7 +99,7 @@ def test_discovery_inventory_is_compact_and_has_a_hard_cap():
     assert len(raw["opportunities"]) == 11
     first = raw["opportunities"][0]
     assert set(first) == {
-        "id", "family", "competency", "difficulty", "concept", "reasoning", "paragraph_refs",
+        "id", "family", "competency", "difficulty", "concept", "reasoning",
         "evidence_sentence_ids", "explanation", "feasibility", "task_id",
     }
     with pytest.raises(ValidationError):
@@ -390,14 +390,21 @@ def test_supplement_fills_missing_quota_without_rewriting_passage(monkeypatch):
 @pytest.mark.parametrize(("mode", "accepted", "code"), [
     ("timeout", True, "timeout"), ("truncated", False, "truncated_json"),
 ])
-def test_discovery_retries_with_compact_output_once(monkeypatch, mode, accepted, code):
+def test_discovery_distinguishes_transport_from_compact_response_retry(
+    monkeypatch, mode, accepted, code,
+):
     result, store, content = run("B2", mode, monkeypatch, limit=16)
     assert bool(result.module_id) is accepted
     assert content.calls.count("passage") == 1
-    first, second = [p for stage, p in content.packets if stage == preflight.PLANNING]
-    assert second["candidate_limit"] == first["candidate_limit"]
-    assert second["retry_mode"] == "compact"
-    assert first["sentence_index"] == second["sentence_index"]
+    first, *retries = [p for stage, p in content.packets if stage == preflight.PLANNING]
+    assert len(retries) == (1 if accepted else 2)
+    for packet in retries:
+        assert packet["candidate_limit"] == first["candidate_limit"]
+        assert packet["sentence_index"] == first["sentence_index"]
+        assert packet["_retry_kind"] == (
+            "transport_retries" if accepted else "provider_response_retries"
+        )
+        assert packet.get("retry_mode") == (None if accepted else "compact")
     if accepted:
         call = next(c for c in store.rows[result.module_id]["provenance"]["calls"]
                     if c.get("outcome") == code)
@@ -438,8 +445,8 @@ def test_discovery_wire_distinguishes_truncated_and_malformed_json(finish, outpu
     ("mode", "limit", "reason"),
     [
         # Allow the repair but leave too few calls to regenerate a whole passage.
-        ("short", 10, "passage_length"),
-        ("duplicate", 10, "repeated_paragraph"),
+        ("short", 9, "passage_length"),
+        ("duplicate", 9, "repeated_paragraph"),
         ("stale", 10, "passage_version_mismatch"),
         ("stale_ids", 10, "no_feasible_allocation"),
         ("budget", 6, "no_feasible_allocation"),
@@ -545,6 +552,10 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
             assert config.model == "gpt-4.1-mini"
             assert set(schema["properties"]) == {"passage_version", "competencies"}
             assert packet["assessment_contract"] == contract
+            assert body["max_completion_tokens"] == 16000
+            fields = schema["$defs"]["CompetencySuitability"]["properties"]
+            assert fields["sentence_ids"]["items"]["enum"] == list(index.sentences)
+            assert not {"paragraph_refs", "worthwhile", "reading_scope"} & fields.keys()
         metadata.update(request_attempted=True, http_attempts=1, http_status=200)
         value = {preflight.SUITABILITY: suitability, preflight.PLANNING: raw,
                  preflight.REVIEW: reviewed}[stage]
@@ -569,6 +580,8 @@ def test_preflight_wire_schema_and_independent_model_route(stage):
               "assessment_contract": contract}
     if stage == preflight.REVIEW:
         packet["opportunities"] = blind
+    if stage == preflight.SUITABILITY:
+        packet["target_competencies"] = sorted(contract["competencies"])
     decoded, _, _ = provider.complete(schema, "generate", packet, preflight.instruction(stage))
     assert schema.model_validate(decoded).passage_version == index.version
 

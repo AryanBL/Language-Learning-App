@@ -179,8 +179,11 @@ def test_bank_recovers_only_affected_records_and_blindly_reviews_changes(mode, r
         assert len(reviews[-1]["compare_to"]) >= 9
         if mode == "malformed-verdict":
             correction, = reviews[1]["verdict_corrections"]
-            assert correction["field"] == ["reason"]
-            assert "answer" not in correction and "actual" not in correction
+            assert correction["invalid_field"] == ["reason"]
+            assert correction["code"] == "schema_string_too_long"
+            assert correction["actual"] == correction["original"]["reason"] == "x" * 801
+            assert correction["competency"] == "R02"
+            assert correction["available_identifiers"] and correction["retained_records"]
         else:
             assert reviews[0]["opportunities"][1]["difficulty"] == "A2"
             assert reviews[1]["opportunities"][0]["difficulty"] == "B2"

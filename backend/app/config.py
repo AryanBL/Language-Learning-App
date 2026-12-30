@@ -141,7 +141,10 @@ class Settings(BaseSettings):
     reading_worker_poll_seconds: float = Field(default=2, ge=0.25, le=60)
     reading_generation_concurrency: int = Field(default=2, ge=1, le=8)
     reading_candidate_attempts: int = Field(default=4, ge=1, le=4)
-    reading_passage_attempts: int = Field(default=2, ge=1, le=3)
+    reading_passage_attempts: int = Field(default=3, ge=1, le=3)
+    reading_suitability_attempts: int = Field(default=3, ge=1, le=3)
+    reading_opportunity_discovery_attempts: int = Field(default=3, ge=1, le=3)
+    reading_opportunity_review_attempts: int = Field(default=3, ge=1, le=3)
     reading_question_attempts: int = Field(default=3, ge=1, le=3)
     reading_length_repairs: int = Field(default=2, ge=0, le=2)
     reading_transport_retries: int = Field(default=2, ge=0, le=2)
@@ -152,6 +155,7 @@ class Settings(BaseSettings):
     reading_questions_model: str = ""
     reading_passage_max_completion_tokens: PositiveInt = 3500
     reading_questions_max_completion_tokens: PositiveInt = 8000
+    reading_suitability_max_completion_tokens: PositiveInt = 16000
     reading_opportunity_discovery_max_completion_tokens: PositiveInt = 12000
     reading_opportunity_review_max_completion_tokens: PositiveInt = 14000
     reading_waiting_only: bool = True

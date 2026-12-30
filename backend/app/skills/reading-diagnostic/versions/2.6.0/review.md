@@ -47,3 +47,7 @@ Return all quality flags and the findings array at the root beside units. A qual
 | topic_and_genre_fit | topic |
 | writing_burden_appropriate | writing_burden |
 | passages_independent | independence |
+
+For a response correction, use the structured defects to locate and correct the affected review
+records. Keep the public questions and passage fixed and derive each corrected answer independently
+from those inputs. Earlier reviewer output in a defect is diagnostic material.

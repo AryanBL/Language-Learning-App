@@ -191,6 +191,10 @@ class Defect:
     invalid_reference: str | None = None
     available_identifiers: tuple[str, ...] = ()
     expected: str | None = None
+    original: Any = None
+    actual: Any = None
+    rejection_code: str | None = None
+    competency: str | None = None
 
     def classified(self) -> "Defect":
         category = self.category or categorize(self.stage, self.code)
@@ -213,6 +217,9 @@ class Defect:
             self.code, "Conform to the supplied contract and blueprint."
         )
         item["required_correction"] = item["expected"]
+        item["rejection_code"] = self.rejection_code or self.code
+        if self.actual is None and self.rejection_code is None and self.original is None:
+            item["actual"] = item["observed"]
         item["immutable_fields"] = (
             ["passage", "paragraph_ids", "sentence_ids", "questions", "options"]
             if self.stage.startswith("review") and category == FailureCategory.CONTRACT
@@ -283,9 +290,20 @@ def feedback_records(defects, passages, questions, *, index=None):
             *record["available_identifiers"], *paragraphs, *sentences,
         ]))
         observed = defect.observed if isinstance(defect.observed, dict) else {}
-        evidence = question.get("evidence") or question.get("judgment", {}).get("evidence") or {}
-        refs = {row["paragraph"] for row in evidence.get("anchors", [])}
-        cited = set(evidence.get("sentence_ids", []))
+        source = defect.original if isinstance(defect.original, dict) else {}
+        judgment = source.get("judgment")
+        judgment_evidence = judgment.get("evidence") if isinstance(judgment, dict) else None
+        evidence = (source.get("evidence") or judgment_evidence or question.get("evidence")
+                    or (question.get("judgment") or {}).get("evidence") or {})
+        if not isinstance(evidence, dict):
+            evidence = {}
+        anchors = evidence.get("anchors")
+        refs = {
+            row["paragraph"] for row in anchors
+            if isinstance(row, dict) and isinstance(row.get("paragraph"), str)
+        } if isinstance(anchors, list) else set()
+        ids = evidence.get("sentence_ids")
+        cited = {ref for ref in ids if isinstance(ref, str)} if isinstance(ids, list) else set()
         cited.update(observed.get("evidence_identifiers", ()))
         refs.update(sentences[ref].paragraph for ref in cited if ref in sentences)
         refs.update(ref for ref in cited if ref in paragraphs)
@@ -323,6 +341,11 @@ def feedback_records(defects, passages, questions, *, index=None):
             {"ref": ref, "text": text} for ref, text in paragraphs.items() if ref in refs
         ]
         context["sentence_ids"] = [s.id for s in sentences.values() if s.paragraph in refs]
+        if not refs and record.get("original") is not None:
+            context["paragraphs"] = [
+                {"ref": ref, "text": text} for ref, text in paragraphs.items()
+            ]
+            context["sentence_ids"] = list(sentences)
         context["full_passage_in_packet"] = True
         record["passage_context"] = context
     return records
@@ -366,7 +389,9 @@ def json_type(value):
     }.get(type(value), "unknown")
 
 
-def schema_defects(schema, error: ValidationError, stage: str, *, with_types=False) -> list[Defect]:
+def schema_defects(
+    schema, error: ValidationError, stage: str, *, with_types=False, detailed=False,
+) -> list[Defect]:
     known: set[str] = set()
 
     def visit(value):
@@ -385,7 +410,7 @@ def schema_defects(schema, error: ValidationError, stage: str, *, with_types=Fal
 
     visit(schema.model_json_schema())
     defects = []
-    for entry in error.errors(include_url=False, include_context=False, include_input=with_types)[
+    for entry in error.errors(include_url=False, include_input=with_types or detailed)[
         :MAX_DEFECTS
     ]:
         location = list(entry["loc"])
@@ -427,6 +452,10 @@ def schema_defects(schema, error: ValidationError, stage: str, *, with_types=Fal
                 observed=issue_type,
                 expected_type=expected_type,
                 actual_type=actual_type,
+                rejection_code=entry["type"] if detailed else None,
+                expected=entry["msg"] if detailed else None,
+                actual=("missing" if entry["type"] == "missing" else entry.get("input"))
+                if detailed else None,
             )
         )
     return defects

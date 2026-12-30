@@ -153,7 +153,7 @@ def test_campaign_isolates_both_full_lifecycles(storage, b2, request, monkeypatc
     }[b2]
     assert wire_cancelled.is_set() == (b2 == "cancelled")
     assert results["B2"]["operation_ledger"]["retry_counters"]["transport_retries"] == (
-        0 if b2 == "cancelled" else 1
+        {"cancelled": 0, "approved": 1, "timeout": 2}[b2]
     )
     assert results["C1"]["operation_ledger"]["retry_counters"]["transport_retries"] == 0
 

@@ -1,0 +1,1367 @@
+{
+  "B2": {
+    "passage": {
+      "slot": "passage-a",
+      "title": "The Quiet Revolution in Your Pocket",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "When Amara, a nurse in Sheffield, begins her shift at 7 a.m., the first thing she does is check a small app on her phone. It tells her which patients need medication, which rooms are free, and whether a doctor has updated a treatment plan. Five years ago, the same information came from a clipboard passed between staff. The clipboard sometimes went missing; the app does not."
+        },
+        {
+          "ref": "b",
+          "text": "This shift is not unique to hospitals. Over the past decade, ordinary objects—phones, watches, household speakers—have quietly become tools for managing daily tasks. Many people now use voice commands to set alarms, order groceries, or play music. The technology is so common that it often goes unnoticed. Yet behind each simple request lies a system of data collection, algorithms, and decisions about what information is worth keeping."
+        },
+        {
+          "ref": "c",
+          "text": "Consider how a weather app works. It does not measure the air outside your window. Instead, it receives data from distant satellites and ground stations, compares that data to past patterns, and then produces a forecast for your area. When you ask, “Will it rain today?”, the app is not answering from direct observation. It is making an educated guess based on models that are constantly updated."
+        },
+        {
+          "ref": "d",
+          "text": "Amara's medication app works in a similar way. It does not know her patients personally. It draws on a hospital database that records each dose given and each dose scheduled. When the app reminds her to give a pill at 10 a.m., that reminder is based on information entered by a doctor hours earlier—perhaps while Amara was still asleep. The app is useful because it connects separate pieces of information quickly. But it can only be as accurate as the data it receives."
+        },
+        {
+          "ref": "e",
+          "text": "Not everyone welcomes this reliance on digital tools. Some patients find it unsettling that a nurse consults a screen during a conversation. They worry that machines are replacing human judgment. Others argue the opposite: that by handling routine checks, technology frees nurses to spend more time talking with patients. Both views contain truth. The technology does not remove human judgment; it shifts where that judgment is applied."
+        },
+        {
+          "ref": "f",
+          "text": "There is also a practical constraint. Apps and devices depend on reliable networks and electricity. In rural areas or during power cuts, a smartphone can become useless. A paper clipboard, by contrast, works in the dark. This does not mean digital tools are worse; it means they are not sufficient on their own. The most resilient systems keep both options available."
+        },
+        {
+          "ref": "g",
+          "text": "The deeper change is not about specific gadgets. It is about how decisions are made. When a weather app predicts rain, you decide whether to carry an umbrella. When a medication app sends a reminder, the nurse decides whether to give the pill immediately or check with a doctor first. In each case, the technology informs a human choice. The responsibility for the outcome remains with the person, not the device."
+        },
+        {
+          "ref": "h",
+          "text": "This distinction matters because it is easy to forget. A study of drivers using navigation apps found that some followed directions into dead ends or closed roads, even when the road ahead looked clearly blocked. The app said “turn,” so they turned. The same risk applies to any tool that offers instructions: the more convenient it becomes, the less we may question it."
+        },
+        {
+          "ref": "i",
+          "text": "None of this suggests we should abandon the technology. Amara's app saves time and reduces errors. The weather forecast helps farmers plan harvests and commuters avoid delays. What it suggests is that we treat these tools as assistants rather than authorities. They are powerful because they process information quickly, but they are not wise. Wisdom still comes from the person holding the phone."
+        }
+      ]
+    },
+    "responses": [
+      {
+        "passage_version": "ebba37dc3088597791ab5fea79f544c6208893fbf787af6b122996c39c3dee3d",
+        "competencies": [
+          {
+            "competency": "R02",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "c",
+              "d",
+              "f",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a2",
+              "a3",
+              "c3",
+              "d4",
+              "f3",
+              "i3"
+            ],
+            "potential_concepts": [
+              "The app lists patients needing medication, free rooms and updated treatment plans (a2).",
+              "Five years ago the same information came from a clipboard passed between staff (a3).",
+              "The weather app receives satellite and ground-station data and compares it to past patterns (c3).",
+              "A reminder can be based on information entered by a doctor hours earlier (d4).",
+              "In rural areas or power cuts a smartphone can become useless (f3).",
+              "Weather forecasts help farmers plan harvests and commuters avoid delays (i3)."
+            ],
+            "justification": "The passage states many concrete, checkable facts in plainly connected prose, so locating or paraphrasing expressly stated information is straightforward and well supported.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          {
+            "competency": "R03",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "c",
+              "e",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "c5",
+              "d6",
+              "e6",
+              "h4",
+              "i4",
+              "i5"
+            ],
+            "potential_concepts": [
+              "\"Educated guess\" in c5 means a reasoned estimate, not direct observation.",
+              "\"As accurate as the data it receives\" in d6 caps the tool's accuracy by its input.",
+              "\"Shifts where that judgment is applied\" in e6 means the location, not the amount, of judgment changes.",
+              "\"The more convenient it becomes, the less we may question it\" in h4 expresses an inverse relationship.",
+              "\"Assistants rather than authorities\" in i4 draws a role distinction.",
+              "\"Not wise\" in i5 distinguishes information processing from wisdom."
+            ],
+            "justification": "Several phrases carry contextual meanings that can be pinned down from surrounding sentences, but most are fairly transparent and only a few offer genuinely non-obvious senses, so items need careful construction.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R06",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            "sentence_ids": [
+              "b5",
+              "c3",
+              "c4",
+              "d2",
+              "d5",
+              "e6"
+            ],
+            "potential_concepts": [
+              "\"It\" in c2/c3 refers back to the weather app introduced in c1.",
+              "\"It\" in c4 refers to the app answering the rain question.",
+              "\"It\" in d2/d3 refers to Amara's medication app.",
+              "\"It\" in d5 refers to the app connecting information quickly.",
+              "\"That reminder\" in d4 refers to the app reminder to give a pill at 10 a.m.",
+              "\"That judgment\" in e6 refers to human judgment discussed in e4-e5."
+            ],
+            "justification": "The passage repeatedly uses pronouns and demonstratives whose referents are recoverable from nearby clauses, giving clear, defensible reference-resolution targets throughout.",
+            "worthwhile": true,
+            "viable_families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R01",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "b2",
+              "b4",
+              "g1",
+              "i4",
+              "i5"
+            ],
+            "potential_concepts": [
+              "Ordinary objects have quietly become tools for managing daily tasks (b2).",
+              "The technology is so common that it often goes unnoticed (b4).",
+              "The deeper change is not about gadgets but about how decisions are made (g1-g2).",
+              "These tools should be treated as assistants rather than authorities (i4).",
+              "They process information quickly but are not wise; wisdom comes from the person (i5-i6)."
+            ],
+            "justification": "The passage has a clearly recoverable central message about everyday digital tools informing rather than replacing human decisions, and it is reiterated in the title and closing paragraphs.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R04",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "e",
+              "f",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "d6",
+              "f5",
+              "f6",
+              "h2",
+              "h4",
+              "i4"
+            ],
+            "potential_concepts": [
+              "An app's usefulness is bounded by the accuracy of its input data (d6).",
+              "Digital tools are not sufficient on their own (f5).",
+              "The most resilient systems keep digital and paper options available (f6).",
+              "Navigation-app users followed instructions into blocked roads (h2-h3).",
+              "Convenience may reduce how much we question a tool's instructions (h4).",
+              "Tools should be treated as assistants rather than authorities (i4)."
+            ],
+            "justification": "The text supplies multiple clues from which defensible implications can be drawn, especially about the limits and risks of relying on convenient tools.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R08",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "e",
+              "f",
+              "h"
+            ],
+            "sentence_ids": [
+              "d5",
+              "d6",
+              "e4",
+              "e6",
+              "f5",
+              "h3"
+            ],
+            "potential_concepts": [
+              "The app is useful because it connects separate pieces of information quickly (d5), but only as accurate as its data (d6).",
+              "Technology frees nurses to talk with patients according to one view (e4); the technology shifts where judgment is applied (e6).",
+              "Digital tools are not sufficient on their own; resilient systems keep both options (f5-f6).",
+              "Drivers turned because the app said \"turn,\" illustrating uncritical reliance (h3-h4)."
+            ],
+            "justification": "The passage repeatedly pairs claims with explicit reasons, examples and qualifications, so claim-reason-evidence relationships can be examined with solid textual support.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R07",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "e",
+              "f",
+              "g",
+              "i"
+            ],
+            "sentence_ids": [
+              "e5",
+              "e6",
+              "f5",
+              "i1",
+              "i4",
+              "i5"
+            ],
+            "potential_concepts": [
+              "Both views contain truth, so the author avoids siding fully with either (e5).",
+              "The technology shifts where human judgment is applied rather than removing it (e6).",
+              "Digital tools are not sufficient on their own (f5).",
+              "The author does not suggest abandoning the technology (i1).",
+              "Tools should be assistants rather than authorities (i4).",
+              "Tools are powerful but not wise; wisdom comes from the person (i5-i6)."
+            ],
+            "justification": "The author's balanced, cautionary but pro-technology stance is stated clearly enough in paragraphs e, f and i to support intent and position items.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          {
+            "competency": "R09",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "d5",
+              "d6",
+              "e6",
+              "f6",
+              "g5",
+              "h4"
+            ],
+            "potential_concepts": [
+              "The app is useful yet only as accurate as its data (d5-d6).",
+              "Technology shifts rather than removes human judgment (e6).",
+              "Resilience requires keeping both digital and paper options (f6).",
+              "Technology informs a human choice; responsibility stays with the person (g5-g6).",
+              "The more convenient a tool, the less we may question it (h4)."
+            ],
+            "justification": "Interpreting the passage's central argument requires combining statements from at least two separated paragraphs, such as the limits of the app (d), the shifting role of judgment (e/g) and the caution about convenience (h).",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R05",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "c",
+              "d",
+              "e",
+              "f",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "c1",
+              "d1",
+              "e1",
+              "f1",
+              "h2",
+              "i4"
+            ],
+            "potential_concepts": [
+              "Paragraph c uses a weather app example to explain the mechanism before paragraph d applies it to Amara's app.",
+              "Paragraph d1 makes an explicit comparison back to the weather app example.",
+              "Paragraph e presents two opposing views before concluding both contain truth.",
+              "Paragraph f introduces a practical constraint and a qualification.",
+              "Paragraph h uses a driving study as an illustrative example.",
+              "Paragraph i qualifies the overall argument and states the recommendation."
+            ],
+            "justification": "The passage has clear discourse moves, including examples, comparison and concession, but the ordering is fairly transparent, so function-and-relationship items require careful design rather than being obviously available.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        ]
+      },
+      {
+        "passage_version": "ebba37dc3088597791ab5fea79f544c6208893fbf787af6b122996c39c3dee3d",
+        "competencies": [
+          {
+            "competency": "R02",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "c",
+              "d",
+              "f",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a2",
+              "a3",
+              "c3",
+              "d4",
+              "f3",
+              "i3"
+            ],
+            "potential_concepts": [
+              "The medication app shows which patients need medication, which rooms are free and whether a treatment plan changed (a2).",
+              "Five years earlier the same ward information came from a clipboard passed between staff (a3).",
+              "The weather app uses satellite and ground-station data compared with past patterns (c3).",
+              "A 10 a.m. medication reminder can rest on information a doctor entered hours earlier (d4).",
+              "A smartphone can become useless in rural areas or during power cuts (f3).",
+              "Weather forecasts help farmers plan harvests and commuters avoid delays (i3)."
+            ],
+            "justification": "Concrete, expressly stated details recur throughout in plainly connected prose, giving ample scope for locating or paraphrasing information.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN"
+            ]
+          },
+          {
+            "competency": "R03",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "b",
+              "c",
+              "d",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "b2",
+              "c5",
+              "d5",
+              "h4",
+              "i4",
+              "i5"
+            ],
+            "potential_concepts": [
+              "\"quietly become tools\" suggests unobtrusive, gradual adoption rather than dramatic change (b2).",
+              "\"educated guess\" means a reasoned estimate rather than a random or idle guess (c5).",
+              "\"as accurate as the data it receives\" marks a dependency limit on the app's reliability (d6).",
+              "\"the more convenient it becomes, the less we may question it\" names a trade-off between ease and scrutiny (h4).",
+              "\"assistants rather than authorities\" distinguishes helpful support from final decision-making power (i4).",
+              "\"powerful ... but not wise\" contrasts processing capacity with judgment (i5)."
+            ],
+            "justification": "Several phrases carry a contextually determined sense, but most are transparent rather than strongly idiomatic, so items need careful selection to avoid trivial vocabulary lookup.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "VOCABULARY_IN_CONTEXT",
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R06",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a4",
+              "d3",
+              "d6",
+              "e6",
+              "f4",
+              "g5"
+            ],
+            "potential_concepts": [
+              "\"the app does not\" completes the contrast with the clipboard that sometimes went missing (a4).",
+              "\"It\" in \"It draws on a hospital database\" refers back to Amara's medication app (d3).",
+              "\"it\" in \"as the data it receives\" refers to the app (d6).",
+              "\"it shifts where that judgment is applied\" refers to the technology itself (e6).",
+              "\"A paper clipboard, by contrast\" sets up an explicit contrast with the smartphone (f4).",
+              "\"In each case\" in g5 summarises the two preceding examples (g3–g4)."
+            ],
+            "justification": "The passage relies heavily on pronouns and cohesive signposts whose referents are recoverable from nearby clauses, making reference resolution well supported.",
+            "worthwhile": true,
+            "viable_families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R01",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "e",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "b2",
+              "e5",
+              "e6",
+              "g6",
+              "h4",
+              "i4"
+            ],
+            "potential_concepts": [
+              "Ordinary objects have quietly become tools for managing daily tasks (b2).",
+              "Both optimistic and worried views of digital tools contain truth (e5).",
+              "Technology does not remove human judgment but shifts where it is applied (e6).",
+              "Responsibility for outcomes remains with the person, not the device (g6).",
+              "Convenience can reduce how much we question a tool's instructions (h4).",
+              "Digital tools should be treated as assistants rather than authorities (i4)."
+            ],
+            "justification": "A clear central argument about technology informing rather than replacing human judgment runs through the text, so whole-text main-message items are defensible.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R04",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "d6",
+              "e6",
+              "f5",
+              "g6",
+              "h4",
+              "i4"
+            ],
+            "potential_concepts": [
+              "An app's usefulness is limited by the accuracy of its input data (d6).",
+              "Technology shifts rather than removes human judgment (e6).",
+              "Digital tools are not self-sufficient because of network and power dependence (f5).",
+              "Human beings retain responsibility for outcomes (g6).",
+              "Unquestioning reliance can grow as tools become more convenient (h4).",
+              "Tools should be treated as assistants, not authorities (i4)."
+            ],
+            "justification": "Several statements invite warranted inferences about limits, responsibility and reliance, each anchored in explicit textual clues rather than mere opinion.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R08",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "d5",
+              "d6",
+              "f5",
+              "g5",
+              "h2",
+              "h4"
+            ],
+            "potential_concepts": [
+              "The app is useful because it connects separate pieces of information quickly (d5), but its accuracy depends on received data (d6).",
+              "Digital tools are not sufficient alone because they need networks and electricity (f2–f5).",
+              "Technology informs a human choice, so responsibility stays with the person (g4–g6).",
+              "The navigation-app study of drivers entering dead ends illustrates why this distinction matters (h1–h3).",
+              "Greater convenience can reduce questioning of a tool's instructions (h4).",
+              "The conclusion treats tools as assistants rather than authorities (i4–i5)."
+            ],
+            "justification": "Claim–reason–evidence relations are explicitly signposted throughout, and paragraph h supplies a concrete supporting study, making this competency strongly supported.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R07",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "e4",
+              "e5",
+              "e6",
+              "f5",
+              "h4",
+              "i5"
+            ],
+            "potential_concepts": [
+              "The author acknowledges both patient unease and the argument that technology frees nurses' time (e2–e4).",
+              "Both views contain truth, showing a balanced rather than one-sided stance (e5).",
+              "Technology shifts rather than removes human judgment (e6).",
+              "Digital tools are not sufficient on their own (f5).",
+              "Convenience can weaken scrutiny of automated instructions (h4).",
+              "Tools are powerful but not wise; wisdom comes from the person (i5–i6)."
+            ],
+            "justification": "The writer's measured, qualified position and communicative intent are consistently signposted by balancing phrases and concluding evaluations.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN"
+            ]
+          },
+          {
+            "competency": "R09",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "d6",
+              "f5",
+              "g6",
+              "h2",
+              "h4",
+              "i4"
+            ],
+            "potential_concepts": [
+              "Limits of dependence on data (d6) combine with the navigation-app example (h2–h4) to show why convenience can erode scrutiny.",
+              "The claim that technology shifts judgment (e6) and that responsibility remains human (g6) jointly frame the conclusion about assistants and authorities (i4).",
+              "The need for both digital and paper systems (f5–f6) qualifies the benefits described earlier (d5, i2–i3).",
+              "The weather and medication examples both end with a human decision (g3–g5), integrating the argument across paragraphs.",
+              "The parallel between following a faulty app route (h2–h3) and following a medication reminder (g4) supports a unified interpretation of over-reliance.",
+              "The final distinction between power and wisdom (i5) depends on the earlier evidence about data limits and human responsibility."
+            ],
+            "justification": "Interpretation requires combining claims, examples and qualifications from two or more separate passages, each pair anchored in different paragraphs.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R05",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "h"
+            ],
+            "sentence_ids": [
+              "a1",
+              "b1",
+              "c1",
+              "d1",
+              "f1",
+              "h1"
+            ],
+            "potential_concepts": [
+              "Amara's hospital example opens the passage before generalisation to everyday devices (a then b).",
+              "The weather-app example (c) parallels the medication app (d) as an illustration of indirect data use.",
+              "\"There is also a practical constraint\" (f1) shifts from benefits to limitations.",
+              "\"This distinction matters because it is easy to forget\" (h1) signals the navigation study as explanatory support.",
+              "\"None of this suggests we should abandon the technology\" (i1) marks a concluding concession and refocus.",
+              "Paragraph pairs (c/d and e/f) are developed by mirrored example and qualification."
+            ],
+            "justification": "Discourse moves are signposted by topic sentences and contrast markers, but the ordering is largely chronological and illustrative rather than formally structured, so function-and-order items need careful design.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "C1": {
+    "passage": {
+      "slot": "passage-a",
+      "title": "Work, Change, and the Limits of Choice",
+      "paragraphs": [
+        {
+          "ref": "a",
+          "text": "Work is rarely just a way to earn money. It shapes where people live, how they spend their waking hours, and often who they become. When commentators argue that the world of work is changing faster than ever, they are usually describing shifts in technology, global competition, and the expectations workers place on employers. At the same time, many of these shifts are not entirely new. What has changed is the speed and visibility of the disruption. A factory closing in one country can be reported the same day in another, and a new app can redefine an entire service within a few years."
+        },
+        {
+          "ref": "b",
+          "text": "Historically, debates about work have set the interests of employers against those of employees, but the picture is more complicated. Businesses often need flexibility to survive seasonal demand or sudden downturns. Workers need security, fair pay, and a measure of control over their schedules. Governments try to balance growth with protection, though they rarely satisfy everyone. A policy that protects existing jobs may slow the creation of new ones; a policy that encourages rapid hiring may leave some workers without adequate safeguards. None of these tensions is easily resolved, and pretending otherwise leads to bad decisions."
+        },
+        {
+          "ref": "c",
+          "text": "One reason the current period feels unsettling is that education no longer guarantees a stable career. For much of the twentieth century, a degree or a skilled trade could carry a person through an entire working life. Today, many workers expect to retrain several times. This is not simply a matter of personal ambition. Industries vanish, roles are automated, and the skills that once secured a position can become outdated within a decade. The result is that workers are asked to be adaptable even when their circumstances offer little room for risk."
+        },
+        {
+          "ref": "d",
+          "text": "Consider a mid-sized manufacturing town where a large plant closes. At first, the closure is reported as a statistic: hundreds of jobs lost. But the effects unfold slowly. Local shops lose customers, tax revenue falls, and young people move away. Some former employees find work in warehouses or delivery services, often for lower pay and less predictable hours. Others enroll in short training programs that may or may not lead to stable employment. The plant’s closure is not only an economic event; it reshapes the social fabric of the town, weakening the networks that once helped people find work in the first place."
+        },
+        {
+          "ref": "e",
+          "text": "Those who emphasize the benefits of change point to new industries and flexible arrangements. Remote work, for example, can allow people with disabilities or caring responsibilities to participate more fully. Online learning platforms can reach students in places without a nearby university. Start-ups can emerge quickly and create jobs that did not exist a generation ago. From this perspective, disruption is not merely a threat but an opportunity, and the best response is to help workers move toward the new opportunities rather than defend the old ones."
+        },
+        {
+          "ref": "f",
+          "text": "Yet the opportunity narrative has limits. Flexibility often benefits those with savings, health insurance, and in-demand skills. For workers already in precarious positions, flexible work can mean irregular hours, no paid leave, and income that varies from month to month. Even training programs, however well intentioned, may fail if local employers are not hiring or if the training does not match the skills actually needed. Moreover, the psychological cost of constant uncertainty is real. People who cannot predict their income may delay major life decisions, from buying a home to starting a family."
+        },
+        {
+          "ref": "g",
+          "text": "The differences between these views matter because they lead to different priorities. If the main problem is a shortage of skills, then investment in education and retraining is the logical answer. If the main problem is a shortage of good jobs, then training alone will not solve it. The two explanations are not mutually exclusive, but they direct attention to different remedies: one favors individual preparation, the other favors broader economic policy. A serious discussion must acknowledge both without collapsing into the comfortable belief that any job is better than no job."
+        },
+        {
+          "ref": "h",
+          "text": "There are also broader consequences that neither view captures fully. When work becomes less secure, trust in institutions can weaken. People may become more receptive to simple explanations and quick fixes, even when those fixes are unlikely to work. Communities with fewer stable jobs often struggle to maintain public services, and the resulting decline can discourage further investment. These effects are difficult to measure, but they shape the context in which all work-related decisions are made."
+        },
+        {
+          "ref": "i",
+          "text": "A reasonable conclusion is not that change should be stopped or that workers should simply adapt. It is that the costs of change are unevenly distributed and that those who bear them often have the least influence over the decisions that create them. Policymakers, employers, and educators each have a role to play, but their efforts will only succeed if they are honest about what work provides beyond a paycheck: stability, identity, and a sense of belonging. Ignoring that reality makes any solution incomplete."
+        }
+      ]
+    },
+    "responses": [
+      {
+        "passage_version": "194aee056f1a2dcef97bca6fbba4af679ab26e55945b82398770c9999e50847f",
+        "competencies": [
+          {
+            "competency": "R01",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "i",
+              "g",
+              "f"
+            ],
+            "sentence_ids": [
+              "a1",
+              "i1",
+              "i2",
+              "i3",
+              "g1",
+              "f1"
+            ],
+            "potential_concepts": [
+              "The passage's main message is that the costs of work-related change are unevenly distributed and cannot be solved by adaptation alone",
+              "Work provides stability, identity, and belonging, not just income",
+              "The opportunity narrative of disruption has limits and must be balanced against job shortages and precarity",
+              "Different diagnoses of the problem lead to different policy priorities, and both must be acknowledged"
+            ],
+            "justification": "The text is explicitly structured around competing views of work change and concludes with a synthesizing thesis in i1–i3, making main-message identification well supported.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R02",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "d",
+              "e",
+              "f",
+              "g"
+            ],
+            "sentence_ids": [
+              "a2",
+              "b2",
+              "b3",
+              "d4",
+              "d5",
+              "e2",
+              "f3",
+              "g4"
+            ],
+            "potential_concepts": [
+              "Specific effects of work on people's lives and identities",
+              "Employer needs for flexibility versus worker needs for security and control",
+              "Concrete consequences of a plant closure for a local economy",
+              "Examples of flexible arrangements and training benefits",
+              "Conditions under which flexibility benefits or harms workers"
+            ],
+            "justification": "The passage explicitly states numerous details that can be located or paraphrased with simple wording, including definitions of employer-worker needs and examples of disruption.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R03",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "a",
+              "c",
+              "f",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a5",
+              "c6",
+              "f3",
+              "f5",
+              "h3",
+              "i2"
+            ],
+            "potential_concepts": [
+              "visibility and speed as related but distinct aspects of disruption",
+              "adaptability under constrained circumstances",
+              "precarious as a synonym for insecure or unstable work",
+              "simple explanations and quick fixes as rhetorical rather than factual solutions",
+              "unevenly distributed costs implying disproportionate burden"
+            ],
+            "justification": "Several phrases carry nuanced sense that can be clarified from context, though most are transparent and only a few support strong contextual vocabulary inference.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "VOCABULARY_IN_CONTEXT"
+            ]
+          },
+          {
+            "competency": "R04",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "d",
+              "f",
+              "h",
+              "g",
+              "i"
+            ],
+            "sentence_ids": [
+              "d3",
+              "d6",
+              "d7",
+              "f4",
+              "f6",
+              "h2",
+              "h4",
+              "g3",
+              "i2"
+            ],
+            "potential_concepts": [
+              "Plant closures may indirectly weaken job-finding networks and social capital",
+              "Training programs can fail when local labor demand is absent or mismatched",
+              "Constant income uncertainty may delay major life decisions such as home ownership or starting a family",
+              "Weak institutional trust may make communities more vulnerable to simplistic political fixes",
+              "Training alone will not solve a shortage of good jobs"
+            ],
+            "justification": "The passage offers clear clues for warranted but not explicitly stated implications, especially in the community decline and training-limit examples.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R05",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a3",
+              "a4",
+              "b1",
+              "b5",
+              "d1",
+              "e1",
+              "f1",
+              "g1",
+              "g4",
+              "h1",
+              "i1",
+              "i2"
+            ],
+            "potential_concepts": [
+              "The passage moves from general change in paragraph a to competing perspectives and then to synthesis",
+              "Paragraph b presents a tension among employers, workers, and governments before the case study in d",
+              "Paragraph e introduces the opportunity narrative before paragraph f qualifies it",
+              "The contrast between two explanations in g determines different remedial priorities",
+              "Paragraph h extends the discussion to broader institutional and community consequences"
+            ],
+            "justification": "The text uses explicit signposting and contrastive ordering, making analysis of discourse function and relationship well supported.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R06",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "c",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a4",
+              "b1",
+              "b6",
+              "c4",
+              "e5",
+              "f1",
+              "g1",
+              "g3",
+              "h5",
+              "i2",
+              "i4"
+            ],
+            "potential_concepts": [
+              "these shifts refers back to the technological and competitive changes described in a3",
+              "this perspective refers back to the benefits-of-change position in e1–e5",
+              "the two explanations refers to skill shortage versus good job shortage in g2–g3",
+              "the costs of change refers to the negative consequences described in paragraphs d and f–h",
+              "that reality refers to work's provision of stability, identity, and belonging in i3"
+            ],
+            "justification": "The passage contains multiple pronoun and demonstrative references with clear antecedents across paragraph boundaries.",
+            "worthwhile": true,
+            "viable_families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R07",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "b6",
+              "e5",
+              "f1",
+              "f2",
+              "g5",
+              "h1",
+              "i1",
+              "i2",
+              "i3",
+              "i4"
+            ],
+            "potential_concepts": [
+              "The author rejects simplistic resolution of employer-worker-government tensions",
+              "The author acknowledges the opportunity narrative but insists it has limits",
+              "The author warns against collapsing into the belief that any job is better than no job",
+              "The author's conclusion emphasizes uneven costs and unequal influence over decisions",
+              "The author insists solutions must acknowledge work's non-economic functions"
+            ],
+            "justification": "Authorial stance is expressed through evaluation and limitation phrases, making communicative intent reliably inferable from evidence.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R08",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "g2",
+              "g3",
+              "g5",
+              "h2",
+              "h3",
+              "h4",
+              "i2",
+              "i3"
+            ],
+            "potential_concepts": [
+              "Claim: flexibility benefits only those with savings, insurance, and in-demand skills; support: precarious workers face irregular hours and income",
+              "Claim: training may fail; support: local employers may not hire or training may not match needed skills",
+              "Claim: uncertainty has psychological costs; support: people delay major life decisions",
+              "Claim: diagnosis determines remedy; support: skill shortage points to education, job shortage points to economic policy",
+              "Claim: insecure work weakens institutions; support: communities struggle to maintain services and may become receptive to quick fixes"
+            ],
+            "justification": "The passage repeatedly pairs explicit claims with specific evidence, making claim-reason-evidence relationships readily identifiable.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R09",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "d",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a1",
+              "a2",
+              "d7",
+              "f2",
+              "f3",
+              "h2",
+              "h4",
+              "g3",
+              "i2",
+              "i3"
+            ],
+            "potential_concepts": [
+              "Combining the psychological costs of uncertain work with the social costs of plant closures to conclude that stability is both personal and communal",
+              "Integrating the opportunity narrative's limitations with the uneven distribution of costs to support a targeted policy rather than universal adaptation",
+              "Joining the shortage-of-good-jobs point with community decline and weak institutional trust to argue training-only remedies are incomplete",
+              "Linking work's non-economic value in i3 with earlier effects on identity, networks, and public services to build a holistic interpretation"
+            ],
+            "justification": "The passage separates its key evidence across multiple paragraphs, and a supported interpretation requires integrating at least two of them rather than relying on a single statement.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          }
+        ]
+      },
+      {
+        "passage_version": "194aee056f1a2dcef97bca6fbba4af679ab26e55945b82398770c9999e50847f",
+        "competencies": [
+          {
+            "competency": "R01",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "a1",
+              "b6",
+              "c6",
+              "f1",
+              "g5",
+              "i1",
+              "i2",
+              "i3"
+            ],
+            "potential_concepts": [
+              "Main tension between employer flexibility and worker security",
+              "Change is rapid but uneven in its costs",
+              "Opportunity narrative undercut by precarious work",
+              "Two explanations (skills shortage vs good-jobs shortage)",
+              "Costs of change fall on those with least influence",
+              "Work provides identity and belonging beyond income"
+            ],
+            "justification": "The passage presents a clear central thesis across paragraphs: change is real, its benefits and costs are unevenly distributed, and simple narratives (either stop change or adapt) are inadequate. Paragraphs f, g, and i explicitly summarize and qualify the overall message, giving decisive evidence for whole-text main-idea tasks.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          },
+          {
+            "competency": "R02",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "a",
+              "b",
+              "d",
+              "e",
+              "h"
+            ],
+            "sentence_ids": [
+              "a3",
+              "b2",
+              "b3",
+              "d5",
+              "d6",
+              "e2",
+              "e3",
+              "h4"
+            ],
+            "potential_concepts": [
+              "Factory closure reported as jobs statistic",
+              "Former employees move to lower-paid warehouse or delivery work",
+              "Remote work enables disabled and carers to participate",
+              "Online learning reaches students without nearby universities",
+              "Shops lose customers and tax revenue falls",
+              "Communities with fewer stable jobs struggle to maintain services"
+            ],
+            "justification": "Many facts are explicitly stated and can be located or paraphrased directly across separated paragraphs, making location and basic paraphrase tasks defensible. Evidence is concrete and retrievable without deep inference.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R03",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "a",
+              "c",
+              "f",
+              "g",
+              "i"
+            ],
+            "sentence_ids": [
+              "a5",
+              "c6",
+              "f3",
+              "g5",
+              "i2"
+            ],
+            "potential_concepts": [
+              "'disruption' as visible speed of change",
+              "'adaptable' under constrained circumstances",
+              "'precarious positions' as insecure work",
+              "'comfortable belief' as self-satisfied assumption",
+              "'unevenly distributed' costs"
+            ],
+            "justification": "Several word senses are inferable from context, especially 'disruption', 'precarious', and 'comfortable belief', but the passage rarely hinges on a single ambiguous term. Careful construction is needed to avoid trivial literal look-up and to ensure surrounding language disambiguates the intended sense.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "VOCABULARY_IN_CONTEXT"
+            ]
+          },
+          {
+            "competency": "R04",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "c",
+              "d",
+              "f",
+              "g",
+              "h"
+            ],
+            "sentence_ids": [
+              "c6",
+              "d7",
+              "f4",
+              "f6",
+              "g4",
+              "h3"
+            ],
+            "potential_concepts": [
+              "Training may fail without matching local employer demand",
+              "Uncertain income delays major life decisions",
+              "Weakened networks undermine future job finding",
+              "Decline discourages further investment",
+              "Simple fixes attract people facing insecurity"
+            ],
+            "justification": "The passage supplies multiple clue clusters from which warranted implications can be derived, such as the causal chain in paragraph d and the qualifying conditions in paragraphs f and h. These require combining visible evidence rather than mere restatement.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R05",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "e",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "e5",
+              "f1",
+              "g1",
+              "g4",
+              "h1",
+              "i1"
+            ],
+            "potential_concepts": [
+              "Concession then limitation structure",
+              "Paragraph g contrasts two diagnoses and remedies",
+              "Paragraph f qualifies the opportunity narrative",
+              "Paragraph h introduces broader unmeasured consequences",
+              "Conclusion rejects two oversimplified responses"
+            ],
+            "justification": "Discourse structure is explicit and functional: paragraph e presents the optimistic case, f limits it, g contrasts priorities, h adds broader effects, and i concludes. This supports tasks about function, order, and relationships of parts.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R06",
+            "suitability": "moderate",
+            "paragraph_refs": [
+              "e",
+              "f",
+              "g"
+            ],
+            "sentence_ids": [
+              "e5",
+              "f2",
+              "f3",
+              "f4",
+              "g4"
+            ],
+            "potential_concepts": [
+              "'this perspective' refers back to benefits-of-change argument",
+              "'those' with savings and insurance contrasted with precarious workers",
+              "'the two explanations' refers to skills shortage vs jobs shortage",
+              "'their' referring to workers asked to adapt"
+            ],
+            "justification": "Several referring expressions are present and resolvable, but most are straightforward and low in ambiguity. Careful construction is needed to make reference resolution genuinely challenging rather than mechanical, and to avoid duplicating content covered by comprehension items.",
+            "worthwhile": true,
+            "viable_families": [
+              "REFERENCE_IDENTIFICATION",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R07",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "f",
+              "g",
+              "i"
+            ],
+            "sentence_ids": [
+              "b6",
+              "f5",
+              "g5",
+              "i1",
+              "i2",
+              "i4"
+            ],
+            "potential_concepts": [
+              "Author rejects simplistic tension resolution",
+              "Author warns against comforting belief any job is better",
+              "Author asserts costs are unevenly borne",
+              "Author insists work provides stability and belonging",
+              "Author calls for honest acknowledgement of non-economic work value"
+            ],
+            "justification": "The author's stance is clearly signalled through evaluative language such as 'pretending otherwise leads to bad decisions,' 'the opportunity narrative has limits,' and the concluding assertion about identity and belonging. This supports position and intent tasks with defensible evidence.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_FEATURES"
+            ]
+          },
+          {
+            "competency": "R08",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "b",
+              "c",
+              "d",
+              "f",
+              "g",
+              "h"
+            ],
+            "sentence_ids": [
+              "b5",
+              "c5",
+              "d7",
+              "f4",
+              "g2",
+              "g3",
+              "h2",
+              "h3"
+            ],
+            "potential_concepts": [
+              "Policy protecting jobs may slow new job creation",
+              "Automation and industry change make skills outdated",
+              "Closure weakens social networks that helped employment",
+              "Training fails without employer demand or matching skills",
+              "Skills-shortage diagnosis leads to education remedy",
+              "Jobs-shortage diagnosis makes training insufficient",
+              "Job insecurity weakens institutional trust"
+            ],
+            "justification": "Claims are consistently paired with reasons or evidence, as in the trade-off logic of b5, the causal chain of c5-d7, and the conditional remedies in g2-g3. This provides strong material for relating claim, reason, and evidence.",
+            "worthwhile": true,
+            "viable_families": [
+              "SHORT_ANSWER",
+              "SENTENCE_COMPLETION",
+              "MULTIPLE_CHOICE",
+              "TRUE_FALSE_NOT_GIVEN",
+              "YES_NO_NOT_GIVEN",
+              "MATCHING_SENTENCE_ENDINGS"
+            ]
+          },
+          {
+            "competency": "R09",
+            "suitability": "strong",
+            "paragraph_refs": [
+              "c",
+              "d",
+              "f",
+              "g",
+              "h",
+              "i"
+            ],
+            "sentence_ids": [
+              "c6",
+              "d5",
+              "d7",
+              "f2",
+              "f3",
+              "g4",
+              "h4",
+              "i2",
+              "i3"
+            ],
+            "potential_concepts": [
+              "Adaptability demand collides with limited risk capacity",
+              "Local closure damages networks and tax base",
+              "Flexibility benefits the secure but burdens the precarious",
+              "Contrasting remedies depend on diagnosing the main problem",
+              "Uneven costs tied to unequal influence over decisions",
+              "Work's non-financial value qualifies purely economic solutions"
+            ],
+            "justification": "The passage repeatedly requires integrating separated material: paragraph c's adaptability demand must be read with f's precariousness, and d's local decline with g's policy alternatives and i's conclusion. At least two distinct paragraphs are necessary for each defensible interpretation.",
+            "worthwhile": true,
+            "viable_families": [
+              "MULTIPLE_CHOICE"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

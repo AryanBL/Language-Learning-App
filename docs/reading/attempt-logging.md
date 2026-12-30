@@ -32,7 +32,13 @@ python scripts/diagnostics.py --attempts --trace ATTEMPT_UUID
 python scripts/diagnostics.py --trace ATTEMPT_UUID --call 1
 ```
 
-## Opportunity recovery
+## Suitability and opportunity recovery
+
+The suitability events record decoded responses before normalization, validated records, exact
+record defects and automatic corrections. Repair requests include the defective original, field
+path, actual value, constraint, available sentence IDs, passage context and retained records.
+The disposition event lists retained and unknown competencies and gives the reason discovery
+continues with those findings or independently across the full contract.
 
 The discovery event records every returned opportunity and its individual validation result. Qualification events show accepted and discarded records, including their exact reason and passage evidence. Revision requests carry the field, expected constraint, actual value and corrective action. The journal links original and replacement records and records which unaffected approvals were retained.
 
@@ -44,7 +50,7 @@ The Reading diagnostic supports `--live --campaign` with the existing live opt-i
 
 The campaign's `README.md` and `campaign.json` report both session outcomes and the total approved. A campaign with one approval has status `partial_success`, and the CLI returns a failing exit status whenever either approval is missing. The private session trace captures lifecycle data and links candidate IDs to their attempt journals. Both reports record local and UTC times.
 
-Candidate retries, targeted passage-length repairs, transport retries, question-generation repairs, scoped question refinements, and independent-review repairs have separate counters. The attempt journal records the computed initial and final prose counts and the result of each repair. Operation, HTTP request, and time budgets still apply across the session.
+The ledger distinguishes transport retries, malformed response retries, schema corrections and semantic revisions. Each generation and review stage tracks its own attempts. The attempt journal records the computed initial and final prose counts and the result of each repair. Operation, HTTP request, and time budgets still apply across the session.
 
 ## Sanitized example
 

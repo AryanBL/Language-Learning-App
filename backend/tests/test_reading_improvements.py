@@ -341,8 +341,16 @@ def test_260_absence_evidence_needs_every_paragraph_not_fixed_order():
 
 
 def test_260_review_pending_preserved_on_reviewer_failure(recovery_database):
+    class MalformedReviewer(RecoveryFixture):
+        def complete(self, schema, operation, data, system):
+            if operation == "review":
+                return {"unknown": "invalid"}, "fixture", {}
+            return super().complete(schema, operation, data, system)
+
     with psycopg.connect(recovery_database, autocommit=True, row_factory=dict_row) as db:
-        row, _ = _pending(db)
+        result = bank.generate(db, "en", "B2", MalformedReviewer(), fixture=True)
+        assert result.reasons[-1] == "review_pending"
+        row = _reading_rows(db)[-1]
         assert row["blind_review"]["status"] == "inconclusive"
         assert row["blind_review"]["failure"]["category"] == "contract"
         assert inventory.pending_review_modules(db, "en")[0]["id"] == row["id"]
@@ -879,6 +887,7 @@ def test_unaffected_questions_remain_unchanged():
 
 
 def test_reviewer_timeout_preserves_candidate(recovery_database, monkeypatch):
+    monkeypatch.setenv("READING_TRANSPORT_RETRIES", "1")
     monkeypatch.setattr(bank, "sleep", lambda _: None)
 
     class TimeoutFixture(RecoveryFixture):
@@ -948,7 +957,7 @@ class RecoveryFixture:
     def complete(self, schema, operation, data, system):
         self.calls.append((operation, data, system))
         if self.pending and operation == "review":
-            return {"unknown": "invalid"}, "fixture", {}
+            raise bank.ProviderError("rate_limit")
         if operation == "generate":
             # Use identical source prose when a test repeats an allocation.
             data = {**data, "_candidate_id": "pending-review-regression"}

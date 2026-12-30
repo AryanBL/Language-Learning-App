@@ -130,6 +130,8 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
                 assert defect["path"] == ["findings"]
                 assert defect["expected_type"] == "array"
                 assert defect["actual_type"] == "missing"
+            if mode == "recover" and fail_review:
+                return 429, b'{"error":{"message":"Offline fixture throttled"}}'
             if fail_review or fail_once_in_recovery:
                 del value["findings"]
                 fail_once_in_recovery = False
@@ -152,7 +154,7 @@ def test_wire_replay_reuses_production_lifecycle(database, monkeypatch, tmp_path
     if mode in {"pending", "recover"}:
         assert recorded["outcome"] == "awaiting_independent_review"
         assert not recorded["bank_approval_completed"]
-        assert seen.count("review") == 2  # Repeated identical structural defects stop early.
+        assert seen.count("review") == (1 if mode == "recover" else 2)
     else:
         assert recorded["bank_approval_completed"], recorded
         assert seen == [

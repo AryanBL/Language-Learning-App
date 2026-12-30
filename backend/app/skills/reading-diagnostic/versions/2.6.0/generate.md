@@ -14,3 +14,7 @@ For R01 support the central meaning across the text. For R04 build the stem arou
 Return the final wording, group data, private key, evidence and concise justification for each selected slot. Keep items answerable independently of the other prompts or options.
 
 An extractive question may assess an explicit detail, a contextual meaning, or the role of an argument’s support. For contextual meaning, use a paraphrase that leads to the exact passage phrase. For argument, make the reader identify the relationship between the claim and its support before copying the phrase.
+
+For a response correction, use the rejection code, field path, actual value and passage context
+supplied in the packet. Correct the affected record and preserve the assigned slots, frozen passage
+and unaffected authored records. Use only valid sentence IDs in the packet.

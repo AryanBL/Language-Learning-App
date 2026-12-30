@@ -102,7 +102,6 @@ def opportunity(index, candidate, difficulty="C1"):
         id=candidate.id, family="REFERENCE_IDENTIFICATION", competency="R06",
         difficulty=difficulty, concept=f"Resolve reference {candidate.id}",
         reasoning="Use grammatical agreement and context to identify the antecedent.",
-        paragraph_refs=list(dict.fromkeys(index.sentences[ref].paragraph for ref in ids)),
         evidence_sentence_ids=ids, explanation="The text can establish the reference.",
         task_id=None, feasibility="promising",
     )
@@ -350,7 +349,6 @@ def test_reading_scope_is_independent_of_decisive_evidence(indexed_passage, comp
 
     ctx, _, _, _, raw = fixture_packet()
     row = next(r for r in raw["opportunities"] if r["competency"] == competency)
-    row["paragraph_refs"] = ["a"]
     row["evidence_sentence_ids"] = ["a1", "a2"]
     response = preflight.FeasibilityResponse(
         passage_version=indexed_passage.version, opportunities=[preflight.Opportunity(**row)],
