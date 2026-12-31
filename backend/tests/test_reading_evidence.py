@@ -284,14 +284,22 @@ def test_review_rejects_an_expression_projected_from_another_passage_version():
 
 
 @pytest.mark.parametrize("text", ["The evening bu", "beside the library the evening bus"])
-def test_reference_distractor_requires_an_exact_whole_word_span(text):
+def test_reference_distractor_accepts_imperfect_passage_wording(text):
     ctx, allocations, slots, raw = reviewer_benchmark._source()
     raw["questions"][3]["options"][1]["text"] = text
-    with pytest.raises(DraftFailure, match="distractor_missing_from_passage") as error:
-        reviewer_benchmark._assemble(raw, ctx, allocations, slots)
-    defect = error.value.defects[0]
-    assert defect.entity == "q-a-4"
-    assert defect.observed["text"] == text
+    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    option = next(
+        row for row in assembly.questions["q-a-4"].options.values() if row["text"] == text
+    )
+    assert option["text"] == text
+
+
+def test_reference_distractor_accepts_overlapping_alternatives():
+    ctx, allocations, slots, raw = reviewer_benchmark._source()
+    raw["questions"][3]["options"][1]["text"] = "The evening"
+    assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
+    texts = [row["text"] for row in assembly.questions["q-a-4"].options.values()]
+    assert len(texts) == 4 and "The evening" in texts
 
 
 def test_reference_requires_the_canonical_antecedent_in_the_option_set():

@@ -654,18 +654,22 @@ def _build_question(
         if isinstance(draft, DraftReference):
             if preparation is None:
                 raise failure("unapproved_reference")
-            relation, spans, selected_ref = preparation.reference(draft)
+            relation, resolved_options, selected_ref = preparation.reference(draft)
             authored_options = [
-                option.model_copy(update={"text": spans[option.ref].text})
+                option.model_copy(update={"text": resolved_options[option.ref].text})
                 for option in draft.options
             ]
             attempt_log.record("reference_resolution", "reference-spans", data={
                 "slot": ref, "opportunity_id": slot["opportunity_id"],
                 "target_span_id": relation.id,
                 "options": {
-                    option: {"span_id": preflight.span_id(preparation.index, span),
-                             **span.model_dump()}
-                    for option, span in spans.items()
+                    option: (
+                        {"span_id": preflight.span_id(preparation.index, resolved.span),
+                         **resolved.span.model_dump()}
+                        if resolved.span is not None else
+                        {"span_id": None, "text": resolved.text}
+                    )
+                    for option, resolved in resolved_options.items()
                 },
             }, section="Question generation")
         else:
@@ -831,7 +835,7 @@ def verify_restored_references(draft, assembly):
     for slot, item in references.items():
         question = assembly.questions[slot]
         key = keys[question.public["id"]]
-        relation, spans, selected_ref = preparation.reference(item)
+        relation, resolved_options, selected_ref = preparation.reference(item)
         answer = question.options[selected_ref]["id"]
         expression, prompt, evidence = _approved_reference(
             item, question.passage, assembly.candidate.candidate_id, question, answer, preparation,
@@ -841,7 +845,7 @@ def verify_restored_references(draft, assembly):
         if (
             answer != key.answer or expression != question.public["response"]["expression"]
             or prompt != question.public["prompt"] or item.justification != key.justification
-            or {ref: span.text for ref, span in spans.items()} != {
+            or {ref: option.text for ref, option in resolved_options.items()} != {
                 ref: option["text"] for ref, option in question.options.items()
             }
             or expected_spans != [span_location(span) for span in key.evidence.anchors]

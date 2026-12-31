@@ -1542,6 +1542,12 @@ def passage_requirements(bp, operations):
 
 
 @dataclass(frozen=True)
+class ReferenceOption:
+    text: str
+    span: Mention | None = None
+
+
+@dataclass(frozen=True)
 class Preparation:
     index: FrozenPassageIndex
     pool: tuple[ApprovedOpportunity, ...]
@@ -1625,7 +1631,6 @@ class Preparation:
                 observed=draft.model_dump(),
                 expected="Keep the approved occurrence ID and provide four distinct options.",
             ))
-        labels = [option_value(relation.antecedent.text)]
         options = {}
         keys = [option.ref for option in draft.options
                 if normal(option.text) == normal(relation.antecedent.text)]
@@ -1639,32 +1644,22 @@ class Preparation:
         key = keys[0]
         for option in draft.options:
             if option.ref == key:
-                options[option.ref] = relation.antecedent
+                options[option.ref] = ReferenceOption(
+                    relation.antecedent.text, relation.antecedent,
+                )
                 continue
-            # Resolve verbatim alternatives against the same immutable sentence index.
+            # Resolve verbatim alternatives against the immutable sentence index.
+            # Imperfect distractors are acceptable: keep the authored wording when
+            # it is not an exact passage span or repeats another option.
             spans = (
                 _resolved_mention(sentence, match) for sentence in index.sentences.values()
                 for match in _occurrences(sentence.text, option.text)
             )
             span = min(spans, key=lambda row: row.sentence_id not in relation.context_sentence_ids,
                        default=None)
-            label = option_value(option.text)
-            if span is None:
-                code = "distractor_missing_from_passage"
-            elif (not label or label == option_value(relation.target.text)
-                  or any(_overlaps_option(label, other) for other in labels)):
-                code = "duplicate_distractor"
-            else:
-                options[option.ref] = span
-                labels.append(label)
-                continue
-            raise DraftFailure(Defect(
-                "reference_resolution", code, draft.slot,
-                path=("questions", draft.slot, "options", option.ref),
-                observed={"text": option.text, "target_span_id": relation.id,
-                          "evidence": relation.context_sentence_ids},
-                expected="Choose a distinct, exact passage phrase with the same grammatical role.",
-            ))
+            options[option.ref] = ReferenceOption(
+                span.text if span is not None else option.text, span,
+            )
         return relation, options, key
 
     def check_answers(self, draft, *, reserve=0, cached_only=False):
