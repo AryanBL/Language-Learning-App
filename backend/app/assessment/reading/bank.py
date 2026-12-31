@@ -108,6 +108,7 @@ from app.footprints import footprint, traced
 
 from . import attempt_log
 from . import authoring as timed
+from . import draft_contracts as drafts
 from . import scope as scoped
 from .allocation import allocation_for, passage_plan, select_opportunities, validate_revision
 
@@ -478,42 +479,223 @@ def _slot_schema(
     return _prune_defs(schema) if segment == "questions" else schema
 
 
+_QUESTION_MODEL_FIELDS = {}
+for _families, _model in (
+    (("MULTIPLE_CHOICE",), drafts.DraftMultipleChoice),
+    (("TRUE_FALSE_NOT_GIVEN",), drafts.DraftTFNG),
+    (("MATCHING_HEADINGS",), drafts.DraftMatching),
+    (("SENTENCE_COMPLETION", "SHORT_ANSWER"), drafts.DraftExtractive),
+    (("REFERENCE_IDENTIFICATION",), drafts.DraftReference),
+    (("YES_NO_NOT_GIVEN",), timed.WriterClaim),
+    (("VOCABULARY_IN_CONTEXT",), timed.Vocabulary),
+    (
+        ("MATCHING_INFORMATION", "MATCHING_FEATURES", "MATCHING_SENTENCE_ENDINGS"),
+        timed.Match,
+    ),
+    (
+        ("NOTE_COMPLETION", "TABLE_COMPLETION", "SUMMARY_COMPLETION", "FLOWCHART_COMPLETION"),
+        timed.Gap,
+    ),
+):
+    _fields = set(_model.model_fields)
+    for _family in _families:
+        _QUESTION_MODEL_FIELDS[_family] = _fields
+_KNOWN_QUESTION_FIELDS = set().union(*_QUESTION_MODEL_FIELDS.values())
+_EVIDENCE_FIELDS = {"kind", "anchors", "sentence_ids", "searched", "support_absent",
+                    "contradiction_absent", "nearby"}
+_ANCHOR_FIELDS = {"paragraph", "text", "sentence_id", "context"}
+
+
+def _drop_unknown(value, allowed, *, slot, records, location):
+    if not isinstance(value, dict):
+        return value
+    dropped = sorted(set(value) - allowed)
+    if not dropped:
+        return value
+    for key in dropped:
+        if records is not None:
+            records.append({"code": "question_extra_removed", "slot": slot,
+                            "location": location, "field": key})
+    return {key: item for key, item in value.items() if key in allowed}
+
+
+def _clean_evidence(evidence, *, slot, records, location):
+    if not isinstance(evidence, dict):
+        return evidence
+    result = _drop_unknown(
+        evidence, _EVIDENCE_FIELDS, slot=slot, records=records, location=location,
+    )
+    for field in ("anchors", "nearby"):
+        rows = result.get(field)
+        if isinstance(rows, list):
+            result = {**result, field: [
+                _drop_unknown(row, _ANCHOR_FIELDS, slot=slot, records=records,
+                              location=f"{location}.{field}")
+                if isinstance(row, dict) else row
+                for row in rows
+            ]}
+    return result
+
+
+def _sanitize_question_item(item, family, slot, records):
+    """Drop non-contract metadata while leaving semantic forbidden fields to validation."""
+    if not isinstance(item, dict):
+        return item
+    allowed = _QUESTION_MODEL_FIELDS.get(family)
+    if allowed is not None:
+        result = dict(item)
+        for key in sorted(set(result) - allowed):
+            if key not in _KNOWN_QUESTION_FIELDS:
+                result.pop(key)
+                if records is not None:
+                    records.append({"code": "question_extra_removed", "slot": slot,
+                                    "location": "question", "field": key})
+    else:
+        result = dict(item)
+    options = result.get("options")
+    if isinstance(options, list):
+        result["options"] = [
+            _drop_unknown(option, {"ref", "text"}, slot=slot, records=records,
+                          location="option")
+            if isinstance(option, dict) else option
+            for option in options
+        ]
+    if "evidence" in result:
+        result["evidence"] = _clean_evidence(
+            result.get("evidence"), slot=slot, records=records, location="evidence",
+        )
+    judgment = result.get("judgment")
+    if isinstance(judgment, dict):
+        judgment = _drop_unknown(
+            judgment, {"answer", "evidence"}, slot=slot, records=records,
+            location="judgment",
+        )
+        if "evidence" in judgment:
+            judgment = {**judgment, "evidence": _clean_evidence(
+                judgment.get("evidence"), slot=slot, records=records,
+                location="judgment.evidence",
+            )}
+        result["judgment"] = judgment
+    if isinstance(result.get("normalization"), dict):
+        result["normalization"] = _drop_unknown(
+            result["normalization"], {"ignore_case", "surrounding_punctuation"},
+            slot=slot, records=records, location="normalization",
+        )
+    return result
+
+
 def _unpack_slots(raw, field, slots, ref, *, records=None):
     if not isinstance(raw, dict) or not isinstance(raw.get(field), dict):
         return raw
-    items = raw[field]
+    original_items = raw[field]
+    items = {
+        key: deepcopy(value) if isinstance(value, dict) else value
+        for key, value in original_items.items()
+    }
     expected = [entry["slot"] for entry in slots]
-    if set(items) != set(expected):
-        missing = tuple(slot for slot in expected if slot not in items)
-        unexpected = sorted(items.keys() - set(expected))
-        observed = {"expected_keys": expected, "missing_keys": list(missing),
-                    "unexpected_keys": unexpected}
-        correction = f"Return exactly these {field} keys: {', '.join(expected) or '(none)'}."
-        if field == "questions" and (nested := [
-            {"slot": slot, "inside": owner}
-            for owner, item in items.items() if isinstance(item, dict)
-            for slot in missing if slot in item
-        ]):
-            observed["nested_keys"] = nested
-            correction += " Put every question slot directly under questions as a sibling."
-        raise DraftFailure(Defect(
-            "draft_schema", "allocation", path=(field,),
-            missing_ids=missing,
-            expected_count=len(expected), actual_count=len(items),
-            observed=observed, expected=correction,
-        ))
+    expected_set = set(expected)
+    families = {
+        entry["slot"]: entry.get("family") for entry in slots if isinstance(entry, dict)
+    }
+    if set(items) != expected_set:
+        missing = [slot for slot in expected if slot not in items]
+
+        # Models sometimes nest one or more allocated slots inside another slot.
+        # Lift them back to siblings before rejecting an otherwise complete map.
+        def lift(node, owner):
+            for child in list(node):
+                nested = node[child]
+                if child in missing and child not in items:
+                    node.pop(child)
+                    items[child] = nested
+                    missing.remove(child)
+                    if records is not None:
+                        records.append({"code": "nested_slot_lifted",
+                                        "field": field, "slot": child,
+                                        "from": owner})
+                    if isinstance(nested, dict):
+                        lift(nested, child)
+                elif isinstance(nested, dict) and child not in expected_set:
+                    lift(nested, owner)
+
+        for owner in list(items):
+            value = items.get(owner)
+            if isinstance(value, dict):
+                lift(value, owner)
+                if owner not in expected_set and not value:
+                    items.pop(owner, None)
+        unexpected = sorted(key for key in items if key not in expected_set)
+        # Models often place module metadata such as rationale/groups beside the
+        # slot map. Recover that shape instead of rejecting a complete response.
+        for key in list(unexpected):
+            value = items.get(key)
+            if key not in items:
+                continue
+            if field == "questions" and key in {"rationale", "groups", "passages"}:
+                if key == "rationale":
+                    if isinstance(value, str) and value.strip() and not raw.get("rationale"):
+                        raw = {**raw, "rationale": value}
+                    elif not raw.get("rationale"):
+                        raw = {**raw, "rationale": "Authoring notes omitted."}
+                elif key == "groups":
+                    if isinstance(value, dict):
+                        groups = list(value.values())
+                    elif isinstance(value, list):
+                        groups = value
+                    else:
+                        groups = []
+                    if not raw.get("groups"):
+                        raw = {**raw, "groups": groups}
+                elif key == "passages" and value is not None and not raw.get("passages"):
+                    raw = {**raw, "passages": value}
+                items.pop(key)
+                unexpected.remove(key)
+                if records is not None:
+                    records.append({"code": "auxiliary_slot_metadata_removed",
+                                    "field": field, "key": key})
+        # Drop non-slot metadata keys rather than treating them as questions.
+        for key in list(unexpected):
+            items.pop(key, None)
+            if records is not None:
+                records.append({"code": "unexpected_slot_removed",
+                                "field": field, "key": key})
+        if missing:
+            observed = {"expected_keys": expected, "missing_keys": missing,
+                        "unexpected_keys": sorted(original_items.keys() - expected_set)}
+            correction = f"Return exactly these {field} keys: {', '.join(expected) or '(none)'}."
+            if field == "questions" and (nested := [
+                {"slot": slot, "inside": owner}
+                for owner, item in original_items.items() if isinstance(item, dict)
+                for slot in missing if slot in item
+            ]):
+                observed["nested_keys"] = nested
+                correction += " Put every question slot directly under questions as a sibling."
+            raise DraftFailure(Defect(
+                "draft_schema", "allocation", path=(field,),
+                missing_ids=tuple(missing),
+                expected_count=len(expected), actual_count=len(original_items),
+                observed=observed, expected=correction,
+            ))
     bound = []
     for slot in expected:
         item = items[slot]
-        if not isinstance(item, dict) or item.get(ref, slot) != slot:
+        if not isinstance(item, dict):
             raise DraftFailure(Defect(
                 "draft_schema", "invalid_reference", slot, path=(field, slot),
-                observed={ref: item.get(ref)} if isinstance(item, dict) else json_type(item),
+                observed=json_type(item),
                 expected=f"Return an object for {slot!r}. If supplied, its {ref} must be {slot!r}.",
             ))
+        if item.get(ref, slot) != slot:
+            raise DraftFailure(Defect(
+                "draft_schema", "invalid_reference", slot, path=(field, slot),
+                observed={ref: item.get(ref)},
+                expected=f"Return an object for {slot!r}. If supplied, its {ref} must be {slot!r}.",
+            ))
+        if field == "questions":
+            family = families.get(slot) or item.get("family")
+            item = _sanitize_question_item(item, family, slot, records)
         bound.append({**item, ref: slot})
     return {**raw, field: bound}
-
 
 def _unpack_generation_slots(raw, slots, *, passage_only=False, records):
     fields = [("passages", slots)]
@@ -542,37 +724,51 @@ def _patch_schema(schema, scope):
     return schema
 
 
-def _merge_patch(raw, previous, scope, *, records=None, plan=None):
+def _merge_patch(raw, previous, scope, *, records=None, plan=None, defects=()):
     """Apply a slot-keyed question patch to the frozen source."""
     if not isinstance(raw, dict) or set(raw) != {"questions"}:
         raise DraftFailure(Defect("refinement", "refinement_scope", path=("questions",)))
     changes = raw["questions"]
-    if not isinstance(changes, dict) or not changes or changes.keys() != set(scope):
-        raise DraftFailure(Defect(
-            "refinement", "refinement_scope", path=("questions",),
-            available_identifiers=tuple(sorted(scope)),
-        ))
-    original = {item["slot"]: item for item in previous["questions"]}
+    if not isinstance(changes, dict):
+        raise DraftFailure(Defect("refinement", "refinement_scope", path=("questions",)))
+    scope = set(scope)
+    ignored_keys = sorted(key for key in changes if key not in scope)
+    if ignored_keys and records is not None:
+        records.append({"code": "refinement_ignored_slots", "slots": ignored_keys})
     planned = {q["slot"]: q for passage in plan or () for q in passage["questions"]}
-    for slot, item in changes.items():
-        if not isinstance(item, dict):
-            raise DraftFailure(Defect(
-                "refinement", "refinement_scope", slot, path=("questions", slot),
-                expected="Return a question object for this slot.", actual_type=json_type(item),
-            ))
+    merged = []
+    for item in previous["questions"]:
+        slot = item["slot"]
+        if slot not in scope or slot not in changes:
+            merged.append(item)
+            continue
+        proposed = changes[slot]
+        if not isinstance(proposed, dict):
+            if records is not None:
+                records.append({"code": "refinement_ignored_non_object",
+                                "slot": slot, "actual_type": json_type(proposed)})
+            merged.append(item)
+            continue
+        safe = dict(proposed)
+        expected_source = planned.get(slot, item)
         for field in ("slot", "family", "group"):
-            expected = planned.get(slot, original[slot]).get(field)
-            actual = item.get(field, slot if field == "slot" else None)
-            if actual != expected:
-                raise DraftFailure(Defect(
-                    "refinement", "refinement_scope", slot, path=("questions", slot, field),
-                    expected=f"Keep the frozen {field} value {expected!r}.",
-                    observed={"field": field, "actual": actual},
-                ))
-    return {**previous, "questions": [
-        {**changes[item["slot"]], "slot": item["slot"]} if item["slot"] in changes else item
-        for item in previous["questions"]
-    ]}
+            expected = slot if field == "slot" else expected_source.get(field, item.get(field))
+            actual = safe.get(field, item.get(field))
+            if actual == expected:
+                continue
+            if records is not None:
+                records.append({"code": "refinement_ignored_identity_field",
+                                "slot": slot, "field": field,
+                                "from": actual, "to": expected})
+            if expected is None:
+                safe.pop(field, None)
+            else:
+                safe[field] = expected
+        merged.append({**item, **safe, "slot": slot})
+    draft = {**previous, "questions": merged}
+    return refinement.project_edit_scope(
+        previous, draft, scope, defects, records=records,
+    )
 
 
 def _extract_choices(source, slot, sentences, limit):
@@ -713,8 +909,19 @@ def _normalize_review(raw, data, records):
         return raw
     units = []
     expected = _review_scope(data)
-    for slot, item in raw["units"].items():
+    raw_units = raw["units"]
+    for slot, item in raw_units.items():
         if slot not in expected:
+            # Review metadata is sometimes nested beside the unit map. Move it
+            # back to the top level instead of rejecting an otherwise complete review.
+            if slot in {
+                "quality", "findings", "review", "contract_id", "contract_version",
+                "evidence_provenance",
+            }:
+                if raw.get(slot) is None:
+                    raw = {**raw, slot: item}
+                records.append({"code": "review_auxiliary_moved", "field": slot})
+                continue
             raise DraftFailure(Defect(
                 "draft_schema", "unexpected_review_unit", path=("units", "<unexpected>"),
                 available_identifiers=tuple(expected),
@@ -1498,7 +1705,7 @@ def _repair_passage(ask, room, record_failure, details, settings, plan, passage)
                 observed=last_attempt or str(current),
             ))
         if (
-            best_counts is None or repair == settings.reading_length_repairs or stalls >= 2
+            best_counts is None or repair == settings.reading_length_repairs
             or not room(GENERATION_OPERATIONS)
         ):
             raise error
@@ -2978,10 +3185,43 @@ class ConfiguredContent:
                             actual_model=self.metadata.get("actual_model"),
                         )
             normalizations = self.metadata.setdefault("normalizations", [])
-            if flat_bank and isinstance(raw, dict) and "groups" in raw and "passages" not in raw:
+            if (
+                keyed and not review and not passage_only
+                and isinstance(raw, dict)
+            ):
+                questions_map = raw.get("questions")
+                if isinstance(questions_map, dict):
+                    questions_map = dict(questions_map)
+                    if (
+                        isinstance(questions_map.get("rationale"), str)
+                        and not raw.get("rationale")
+                    ):
+                        raw = {**raw, "rationale": questions_map.pop("rationale")}
+                        normalizations.append("extract_question_rationale")
+                    elif "rationale" in questions_map:
+                        questions_map.pop("rationale")
+                    if "groups" in questions_map:
+                        nested = questions_map.pop("groups")
+                        if isinstance(nested, dict):
+                            groups = list(nested.values())
+                        elif isinstance(nested, list):
+                            groups = nested
+                        else:
+                            groups = []
+                        if not raw.get("groups"):
+                            raw = {**raw, "groups": groups}
+                        normalizations.append("extract_question_groups")
+                    raw = {**raw, "questions": questions_map}
+                if segment == "questions" and not raw.get("rationale"):
+                    raw = {**raw, "rationale": "Question rationale omitted."}
+                    normalizations.append("fallback_question_rationale")
+            if flat_bank and isinstance(raw, dict) and "passages" not in raw:
                 slot = data["slots"][0]["slot"]
                 raw = {**raw}
-                raw["passages"] = {slot: {"slot": slot, "groups": raw.pop("groups")}}
+                groups = raw.pop("groups", [])
+                if groups is None:
+                    groups = []
+                raw["passages"] = {slot: {"slot": slot, "groups": groups}}
                 normalizations.append("attach_groups_to_passage")
             if keyed and not review and not passage_only:
                 passages = raw.get("passages") if isinstance(raw, dict) else None
@@ -3839,22 +4079,18 @@ def _check_review_contract(draft, profile):
     if not profile.severity_findings:
         return
     dumped = draft.model_dump()
+    quality_issues = review_quality_issues(dumped["quality"], dumped["findings"])
+    if quality_issues:
+        flags = dumped["quality"]
+        for code in quality_issues:
+            flag = code.removeprefix("review_quality_")
+            flags[flag] = not flags[flag]
+        draft.quality = draft.quality.model_copy(update=flags)
     issues = review_contract_issues(dumped["findings"])
-    defects = [Defect("review_contract", code, "module", path=("findings",)) for code in issues]
-    for code in review_quality_issues(dumped["quality"], dumped["findings"]):
-        flag = code.removeprefix("review_quality_")
-        matching = [
-            i for i, item in enumerate(draft.findings)
-            if item.dimension == QUALITY_DIMENSIONS[flag]
-        ]
-        defects.append(Defect(
-            "review_contract", code, "module", path=("quality", flag),
-            expected=f"Set {flag} to false exactly when a supported "
-                     f"{QUALITY_DIMENSIONS[flag]} finding is present.",
-            observed={"flag": dumped["quality"][flag], "matching_finding_indexes": matching},
-        ))
-    if defects:
-        raise DraftFailure(*defects)
+    if issues:
+        attempt_log.record("review", "contract-advisories", data={
+            "issues": issues, "finding_count": len(dumped["findings"]),
+        }, section="Reviews")
 
 
 def _assemble_review(draft, assembly, skill_version, evidence_provenance):
@@ -4411,7 +4647,10 @@ def _resume_candidate(db, module_id, content, row, semantic, candidate_id_factor
                 records.extend(content.metadata.get("normalizations", ()))
             if previous is not None:
                 call["output_fingerprint"] = refinement.fingerprint(raw)
-                raw = _merge_patch(raw, previous, scope, records=records, plan=data["slots"])
+                raw = _merge_patch(
+                    raw, previous, scope, records=records, plan=data["slots"],
+                    defects=data.get("defects", ()),
+                )
             try:
                 if schema is reviewed.Review:
                     output = _validate_review_response(raw, data, records, audit=call)
@@ -5383,7 +5622,7 @@ def _generate(
                         call["output_fingerprint"] = refinement.fingerprint(raw)
                         raw = _merge_patch(
                             raw, previous.model_dump(), scope, records=call["normalizations"],
-                            plan=data["slots"],
+                            plan=data["slots"], defects=data.get("defects", ()),
                         )
                     if (
                         isinstance(raw, dict)

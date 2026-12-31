@@ -234,8 +234,107 @@ def _changed_fields(before, after):
         yield (key,)
 
 
+def _allowed_paths(records):
+    rules = [row.get("editable_fields") for row in records]
+    if not rules or None in rules:
+        return None
+    return [("justification",), *(tuple(path) for rule in rules for path in rule)]
+
+
+def _apply_changed_path(target, source, path):
+    if len(path) == 1:
+        key = path[0]
+        if key in source:
+            target[key] = source[key]
+        else:
+            target.pop(key, None)
+        return
+    if path[0] == "options" and len(path) == 2:
+        ref = path[1]
+        source_option = next(
+            (option for option in source.get("options", ()) if option.get("ref") == ref), None,
+        )
+        if source_option is None:
+            return
+        options = list(target.get("options", ()))
+        for index, option in enumerate(options):
+            if option.get("ref") == ref:
+                options[index] = source_option
+                break
+        else:
+            options.append(source_option)
+        target["options"] = options
+        return
+    if path[0] == "judgment" and len(path) == 2:
+        field = path[1]
+        judgment = dict(target.get("judgment") or {})
+        if field in (source.get("judgment") or {}):
+            judgment[field] = source["judgment"][field]
+        else:
+            judgment.pop(field, None)
+        target["judgment"] = judgment
+        return
+    # Any deeper path is applied conservatively at its top-level field.
+    key = path[0]
+    if key in source:
+        target[key] = source[key]
+
+
+def project_edit_scope(before, after, scope, defects, records=None):
+    """Keep only in-scope field changes and preserve protected answer data."""
+    old, new = _questions(before, scope), _questions(after, scope)
+    projected = {question["slot"]: question for question in after.get("questions", ())}
+    ignored_changes = []
+    for slot in sorted(scope):
+        if slot not in old or slot not in new:
+            continue
+        records_for_slot = [
+            row for row in defects
+            if row.get("slot_id") == slot and row["code"] not in {
+                "refinement_scope", "refinement_unchanged",
+            }
+        ]
+        allowed = _allowed_paths(records_for_slot)
+        candidate = new[slot]
+        if allowed is None:
+            result = dict(candidate)
+        else:
+            result = dict(old[slot])
+            for path in _changed_fields(old[slot], candidate):
+                if any(path[:len(prefix)] == prefix for prefix in allowed):
+                    _apply_changed_path(result, candidate, path)
+                else:
+                    ignored_changes.append({"slot": slot, "field": list(path)})
+        if any(pins_answer(row) for row in records_for_slot):
+            old_question, new_question = old[slot], result
+            for protected in (("answer",), ("normalization",), ("judgment", "answer")):
+                old_value = old_question
+                for part in protected:
+                    old_value = old_value.get(part) if isinstance(old_value, dict) else None
+                if protected == ("judgment", "answer"):
+                    if isinstance(old_question.get("judgment"), dict):
+                        if new_question.get("judgment", {}).get("answer") != old_value:
+                            ignored_changes.append({"slot": slot, "field": list(protected)})
+                            judgment = dict(new_question.get("judgment") or {})
+                            judgment["answer"] = old_value
+                            new_question["judgment"] = judgment
+                elif new_question.get(protected[0]) != old_value:
+                    ignored_changes.append({"slot": slot, "field": list(protected)})
+                    if protected[0] in old_question:
+                        new_question[protected[0]] = old_value
+                    else:
+                        new_question.pop(protected[0], None)
+        projected[slot] = result
+    if records is not None and ignored_changes:
+        records.append({"code": "refinement_ignored_fields",
+                        "changes": ignored_changes})
+    return {**after, "questions": [
+        projected.get(question.get("slot"), question) for question in after.get("questions", ())
+    ]}
+
+
 def enforce_edit_scope(before, after, scope, defects):
-    """Compare actual changes to the backend's field-level repair plan."""
+    """Compare actual changes to the repair plan; answer pins remain blocking."""
     old, new = _questions(before, scope), _questions(after, scope)
     for slot in sorted(scope):
         records = [
@@ -244,23 +343,13 @@ def enforce_edit_scope(before, after, scope, defects):
                 "refinement_scope", "refinement_unchanged",
             }
         ]
-        if any(pins_answer(row) for row in records):
-            for path in _changed_fields(old[slot], new[slot]):
-                if path in {("answer",), ("normalization",), ("judgment", "answer")}:
-                    raise DraftFailure(Defect(
-                        "refinement", "refinement_scope", slot, path=("questions", slot, *path),
-                        expected="Preserve the frozen private answer and normalization.",
-                    ))
-        rules = [row["editable_fields"] for row in records]
-        if not rules or None in rules:
+        if not any(pins_answer(row) for row in records):
             continue
-        allowed = [("justification",), *(tuple(path) for rule in rules for path in rule)]
         for path in _changed_fields(old[slot], new[slot]):
-            if not any(path[:len(prefix)] == prefix for prefix in allowed):
+            if path in {("answer",), ("normalization",), ("judgment", "answer")}:
                 raise DraftFailure(Defect(
                     "refinement", "refinement_scope", slot, path=("questions", slot, *path),
-                    observed={"field": list(path), "editable_fields": allowed},
-                    expected="Change only the question fields identified by the repair plan.",
+                    expected="Preserve the frozen private answer and normalization.",
                 ))
 
 

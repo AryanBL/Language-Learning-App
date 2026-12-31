@@ -9,7 +9,7 @@ import pytest
 from psycopg.rows import dict_row
 from pydantic import SecretStr
 
-from app.assessment.reading import bank, ledger, reliability, reviewer_benchmark, scope
+from app.assessment.reading import bank, ledger, refinement, reliability, reviewer_benchmark, scope
 from app.assessment.reading.fixtures import blind_draft
 from app.assessment.text_ai.configuration import ProviderError
 from app.config import CustomProvider, get_settings
@@ -102,11 +102,8 @@ def test_wire_modes_share_decoding_and_validation(mode, wire_format, invalid):
     assert entry["upstream_provider"] == "Recorded Upstream"
 
 
-@pytest.mark.parametrize(("budget", "extra_field", "nested"), [
-    (6, False, False), (7, False, False), (8, True, False), (7, False, True),
-])
-def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, extra_field,
-                                                         nested):
+@pytest.mark.parametrize("scenario", ["extra", "nested", "missing", "metadata"])
+def test_unallocated_question_key_is_normalized_or_retried(monkeypatch, scenario):
     from test_reading_attempt_logging import Content, journal_events, read_journal, root
     from test_reading_reviewer_refinement import RecordingBank
 
@@ -121,70 +118,60 @@ def test_unallocated_question_key_retries_with_frozen_plan(monkeypatch, budget, 
             packets.append(packet)
             questions = {row["slot"]: {**row} for row in payload["questions"]}
             if len(packets) == 1:
-                if nested:
+                if scenario == "nested":
                     q8, q9, q10 = (questions.pop(f"q-a-{i}") for i in (8, 9, 10))
                     q9["q-a-10"] = q10
                     q8["q-a-9"] = q9
                     questions["q-a-7"]["q-a-8"] = q8
-                else:
+                elif scenario == "extra":
                     questions["q-a-1-note"] = "placeholder"
-            if extra_field and len(packets) <= 2:
-                questions["q-a-1"]["note"] = "placeholder"
+                elif scenario == "metadata":
+                    for row in questions.values():
+                        if isinstance(row.get("options"), list):
+                            row["options"] = [
+                                {**option, "candidate_id": "extra"} for option in row["options"]
+                            ]
+                            break
+                else:
+                    questions.pop("q-a-10")
             passage, = payload["passages"]
-            answer = {
-                "questions": questions, "rationale": payload["rationale"],
-                "groups": {g["ref"]: g for g in passage["groups"]} or [],
-            }
+            groups = {g["ref"]: g for g in passage["groups"]} or []
+            if scenario == "metadata":
+                answer = {
+                    "questions": {
+                        **questions, "rationale": payload["rationale"], "groups": groups,
+                    },
+                }
+            else:
+                answer = {
+                    "questions": questions, "rationale": payload["rationale"],
+                    "groups": groups,
+                }
 
             async def exchange(config, body, metadata, max_bytes, deadline):
                 assert body["response_format"]["type"] == "json_object"
-                if len(packets) > 1:
-                    assert "make each slot a sibling directly in questions" in system
                 return 200, _reply(json.dumps(answer))
 
             return _content(mode="json_object", exchange=exchange).complete(
                 schema, operation, data, system,
             )
 
-    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", str(budget))
+    monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "8")
     content = QuestionContent()
     result = bank.generate(RecordingBank(), "en", "C1", content, fixture=True)
     assert "rejection_adjudication" not in content.calls
-    ((path, _),) = read_journal(root())
-    rejected = next(
-        event["data"] for event in journal_events(path) if event["code"] == "allocation"
-    )
-    assert rejected["retrying_stage"] == (budget > 6)
-    defect, = rejected["defects"]
-    expected = [q["slot"] for q in packets[0]["slots"][0]["questions"]]
-    if nested:
-        assert defect["observed"] == {
-            "expected_keys": expected, "missing_keys": ["q-a-8", "q-a-9", "q-a-10"],
-            "unexpected_keys": [], "nested_keys": [{"slot": "q-a-8", "inside": "q-a-7"}],
-        }
-        assert "directly under questions" in defect["required_correction"]
-    else:
-        assert defect["observed"] == {
-            "expected_keys": expected, "missing_keys": [], "unexpected_keys": ["q-a-1-note"],
-        }
-    if budget == 6:
-        assert not result.module_id and result.reasons == ("allocation",)
-        assert content.calls[-1:] == ["questions"]
-        return
     assert result.module_id, result.reasons
     assert content.calls.count("passage") == 1
-    assert content.calls == [
-        "passage", *bank.preflight.STAGES,
-        *(["questions"] * (3 if extra_field else 2)), "review",
-    ]
-    original, corrected, *followups = packets
-    for packet in (corrected, *followups):
-        for field in ("frozen_passages", "sentence_index", "slots", "question_blueprints"):
-            assert packet[field] == original[field]
-    assert corrected["defects"][0]["observed"] == defect["observed"]
-    if extra_field:
-        retry, = followups
-        assert retry["defects"][0]["observed"] == "extra_forbidden"
+    if scenario == "missing":
+        ((path, _),) = read_journal(root())
+        rejected = next(
+            event["data"] for event in journal_events(path) if event["code"] == "allocation"
+        )
+        defect, = rejected["defects"]
+        assert defect["observed"]["missing_keys"] == ["q-a-10"]
+        assert content.calls.count("questions") == 2
+    else:
+        assert content.calls.count("questions") == 1
 
 
 def test_reference_authoring_retry_names_forbidden_evidence():
@@ -614,6 +601,37 @@ def test_passage_repair_uses_best_measured_draft_and_stops(counts, expected_base
     assert bases == expected_bases
 
 
+def test_passage_no_progress_retries_until_configured_exhaustion():
+    data, raw = _passage()
+    plan = data["slots"][0]
+    original = raw["passages"][0]
+    counts = [458, 403, 403, 403]
+    responses = iter(counts[1:])
+    bases = []
+
+    def passage_with_count(count):
+        size, remainder = divmod(count, len(original["paragraphs"]))
+        paragraphs = [
+            {"ref": row["ref"], "text": " ".join(["word"] * (size + (index < remainder)))}
+            for index, row in enumerate(original["paragraphs"])
+        ]
+        return scope.PassageResponse.model_validate(
+            {"passages": [{**original, "paragraphs": paragraphs}]},
+        )
+
+    def ask(schema, operation, packet):
+        bases.append(packet["passage_repair"]["original_words"])
+        return passage_with_count(next(responses))
+
+    settings = get_settings().model_copy(update={"reading_length_repairs": 3})
+    with pytest.raises(bank.DraftFailure, match="passage_repair_no_progress"):
+        bank._repair_passage(
+            ask, lambda _: True, lambda *args, **kwargs: None, data, settings, plan,
+            passage_with_count(counts[0]),
+        )
+    assert bases == [458, 458, 458]
+
+
 @pytest.mark.parametrize(("initial", "expected"), [
     (592, 600), (599, 600), (600, None), (750, None),
     (800, None), (950, None), (951, 950),
@@ -781,6 +799,37 @@ def test_frozen_prose_is_immutable_even_for_a_group_scope():
         bank._check_frozen_prose(original, revised)
 
 
+def test_refinement_projects_away_out_of_scope_evidence_and_identity_changes():
+    _, _, _, raw = reviewer_benchmark._source()
+    previous = scope.GenerationResponse.model_validate(raw).model_dump()
+    scope_slot = "q-a-1"
+    question = next(q for q in previous["questions"] if q["slot"] == scope_slot)
+    proposed = deepcopy(question)
+    proposed["prompt"] += " Choose the best option."
+    proposed["evidence"] = {
+        "kind": "text", "anchors": [], "sentence_ids": ["a1"],
+    }
+    proposed["family"] = "SHORT_ANSWER"
+    records = []
+    defects = [{
+        "slot_id": scope_slot, "code": "review_clarity",
+        "editable_fields": [["prompt"]],
+    }]
+    successor = bank._merge_patch(
+        {"questions": {scope_slot: proposed}}, previous, {scope_slot},
+        records=records, defects=defects,
+    )
+    revised = next(q for q in successor["questions"] if q["slot"] == scope_slot)
+    assert revised["prompt"] == proposed["prompt"]
+    assert revised["evidence"] == question["evidence"]
+    assert revised["family"] == question["family"]
+    assert any(row.get("code") == "refinement_ignored_fields" for row in records)
+    refinement.enforce_edit_scope(previous, successor, {scope_slot}, defects)
+    assert next(
+        q for q in previous["questions"] if q["slot"] == scope_slot
+    ) == question
+
+
 def _review_case():
     ctx, allocations, slots, raw = reviewer_benchmark._source()
     assembly = reviewer_benchmark._assemble(raw, ctx, allocations, slots)
@@ -799,6 +848,22 @@ def _key_review(raw, *, embed=False):
 
 
 
+@pytest.mark.parametrize("damage", ["quality", "findings"])
+def test_review_metadata_nested_beside_units_is_relocated(damage):
+    _, _, data, raw = _review_case()
+    raw = _key_review(raw, embed=True)
+    if damage == "quality":
+        raw["units"]["quality"] = raw["quality"] | {"cefr_plausible": False}
+    else:
+        raw["units"]["findings"] = []
+    raw.pop("quality" if damage == "quality" else "findings", None)
+    draft = bank._validate_review_response(raw, data, [])
+    assert len(draft.units) == len(data["public"]["questions"])
+    assert {unit.question for unit in draft.units} == {
+        question["slot"] for question in data["public"]["questions"]
+    }
+
+
 @pytest.mark.parametrize(
     ("damage", "code", "path"),
     [
@@ -808,8 +873,6 @@ def _key_review(raw, *, embed=False):
         ("duplicate", "duplicate_review_identifier", ("units", 10, "question")),
         ("string", "invalid_review_unit_type", ("units", "q-a-1")),
         ("wrapper", "schema_validation", ("findings",)),
-        ("quality", "unexpected_review_unit", ("units", "<unexpected>")),
-        ("findings", "unexpected_review_unit", ("units", "<unexpected>")),
         ("alias", "schema_validation", ("findings", 0, "dimension")),
         ("no_answer", "schema_validation", ("units", 0, "SHORT_ANSWER", "answer")),
         ("no_evidence", "schema_validation", ("units", 0, "SHORT_ANSWER", "evidence")),
@@ -821,7 +884,7 @@ def _key_review(raw, *, embed=False):
 def test_incomplete_or_conflicting_reviews_remain_blocking(damage, code, path):
     _, _, data, raw = _review_case()
     unit = raw["units"][0]
-    if damage in {"identifier", "missing", "unexpected", "string", "quality", "findings"}:
+    if damage in {"identifier", "missing", "unexpected", "string"}:
         raw = _key_review(raw, embed=True)
     if damage == "identifier":
         raw["units"]["q-a-1"]["question"] = "q-a-2"
@@ -835,10 +898,6 @@ def test_incomplete_or_conflicting_reviews_remain_blocking(damage, code, path):
         raw["units"]["q-a-1"] = "King Street"
     elif damage == "wrapper":
         raw = {"review": raw, "quality": raw["quality"]}
-    elif damage == "quality":
-        raw["units"]["quality"] = raw["quality"] | {"cefr_plausible": False}
-    elif damage == "findings":
-        raw["units"]["findings"] = [{}]
     elif damage == "alias":
         raw["findings"] = [{"affected_ids": ["q-a-2"], "affected": ["q-a-1"]}]
     elif damage == "no_answer":
