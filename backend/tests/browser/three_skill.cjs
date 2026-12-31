@@ -222,7 +222,8 @@ async function assertCommunicationTrace() {
           const started = page.waitForResponse(response =>
             response.url().endsWith('/reading/v4/phases/1/start') && response.ok());
           await button(skillStep, fa ? 'شروع ارزیابی خواندن' : 'Start reading assessment');
-          const {reading} = await (await started).json();
+          const startedResponse = await started;
+          const {reading} = await startedResponse.json();
           const keys = JSON.parse(process.env.BROWSER_READING_FIXTURE_ANSWERS);
           assert.equal(reading.module.scoring_units.length, 10);
           await noOverflow();
@@ -232,10 +233,20 @@ async function assertCommunicationTrace() {
             await page.locator(`.reading-numbers button:nth-child(${index + 1})`).click();
             const field = `${skillStep} fieldset[data-number="${index + 1}"]`;
             await page.waitForSelector(field, {visible: true});
-            if (unit.response.max_words) await page.type(`${field} input[type="text"]`, answer);
+            if (unit.response.max_words) await page.locator(`${field} input[type="text"]`).fill(answer);
             else if (unit.response.options) {
               await page.click(`${field} input[value="${answer}"]`);
             } else await page.select(`${field} select`, answer);
+          }
+          await page.waitForFunction((sel, saved) =>
+            [...document.querySelectorAll(sel + ' [role="status"]')]
+              .some(element => element.textContent === saved),
+          {}, skillStep, fa ? 'ذخیره شد' : 'Saved');
+          const saved = await page.evaluate(async url => (await (await fetch(url,
+            {credentials: 'include'})).json()).reading.responses,
+          startedResponse.url().replace('/reading/v4/phases/1/start', ''));
+          for (const unit of reading.module.scoring_units) {
+            assert.equal(saved[unit.id], keys[unit.id], `Saved reading answer ${unit.id}`);
           }
           await button(skillStep, fa ? 'بازبینی و ثبت' : 'Review and submit');
           await button('dialog[open]', fa ? 'ثبت پاسخ‌ها' : 'Submit answers');
@@ -287,7 +298,12 @@ async function assertCommunicationTrace() {
         skill === 'reading' ? (fa ? 'نوشتن' : 'Writing') :
           skill === 'writing' ? (fa ? 'شنیدن' : 'Listening') : '');
       }
-      await page.waitForFunction(() => document.querySelector('.result-panel [aria-current]')?.textContent === 'C2');
+      await page.waitForFunction(() =>
+        document.querySelector('.result-panel > .cefr-scale [aria-current]')?.textContent.trim() === 'C2')
+        .catch(async error => {
+          const result = await page.$$eval('.result-panel', panels => panels.map(panel => panel.innerText));
+          throw new Error(`Expected C2 placement: ${JSON.stringify(result)}`, {cause: error});
+        });
       await page.click('.diagnostic-stepper li:nth-child(2) button');
       await ready();
       assert.equal(await page.$$eval(skillStep + ' details.evidence', rows => rows.length), 5);

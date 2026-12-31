@@ -34,7 +34,16 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def server():
+    from app.assessment import diagnostics, service
+    from app.assessment.reading import configuration, inventory
     from app.main import app
+
+    def reading_snapshot(rubric, language):
+        # Keep the two-passage compatibility journey explicit as new attempts
+        # now use the single-passage snapshot by default.
+        if os.getenv("BROWSER_READING_PAIR") == "1" and rubric == configuration.RUBRIC:
+            return inventory._snapshot(language)
+        return configuration.snapshot_for_start(rubric, language)
 
     trace_file = os.getenv("BROWSER_COMMUNICATION_TRACE_FILE")
     if trace_file:
@@ -76,6 +85,8 @@ def server():
         patch.object(provider, "request", request),
         patch.object(writing_evaluation, "evaluate", writing_evaluate),
         patch.object(auth, "send_verification", deliver),
+        patch.object(diagnostics, "snapshot_for_start", reading_snapshot),
+        patch.object(service, "snapshot_for_start", reading_snapshot),
     ):
         uvicorn.run(
             app,
@@ -133,6 +144,7 @@ def run(workdir, scripts, writing):
         "READING_REVIEW_TEMPERATURE": " ",
         "AUDIO_PROVIDER": "fixture",
         "READING_TIMED_SKILL": "2.6.0",
+        "BROWSER_READING_PAIR": "1" if "reading_weighted.cjs" in scripts.split(",") else "0",
         "RUN_LIVE_AI_TESTS": "0",
         "APP_ENVIRONMENT": "test",
         "COMMUNICATION_TRACE": "false",

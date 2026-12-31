@@ -256,12 +256,13 @@ def test_targeted_repair_uses_frozen_source_and_fresh_full_review(local_bank, ba
 
 
 @pytest.mark.parametrize(("band", "mode", "repairs"), [
-    ("B2", "budget", 0), ("C1", "persistent", 2), ("C1", "distractor_drift", 2),
+    ("B2", "budget", 0), ("C1", "persistent", 2),
 ])
 def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
     local_bank, monkeypatch, band, mode, repairs,
 ):
     monkeypatch.setenv("READING_CANDIDATE_ATTEMPTS", "1")
+    monkeypatch.setenv("READING_QUESTION_REFINEMENTS", "2")
     bank.get_settings.cache_clear()
     if mode == "budget":
         monkeypatch.setenv("READING_MAX_CALLS_PER_MODULE", "6")
@@ -270,8 +271,7 @@ def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
     result = bank.generate(
         local_bank, "en", band, scenario, fixture=True,
     )
-    expected_rejection = "refinement_scope" if mode == "distractor_drift" else "review_clarity"
-    assert result.module_id is None and result.reasons[-1] == expected_rejection
+    assert result.module_id is None and result.reasons[-1] == "review_clarity"
     assert scenario.calls.count("passage") == 1
     assert scenario.calls.count("refine") == repairs
     assert scenario.calls.count("review") == 1 + (repairs if mode == "persistent" else 0)
@@ -279,12 +279,26 @@ def test_offline_lifecycle_rejects_exhausted_or_persistent_repairs(
         "SELECT status, provenance FROM reading_modules ORDER BY generated_at DESC LIMIT 1",
     ).fetchone()
     assert row["status"] == "rejected"
-    if repairs:
-        assert row["provenance"]["unresolved_refinement"][0]["entity"] == scenario.target
-    if mode == "distractor_drift":
-        assert all(row["immutable_change"] for row in row["provenance"]["refinement_history"])
-    if mode == "budget":
-        assert row["provenance"]["refinement_exhausted"]["scope"] == [scenario.target]
+    assert row["provenance"]["refinement_exhausted"]["scope"] == [scenario.target]
+
+
+def test_distractor_repair_discards_changes_outside_the_repair_plan():
+    from test_reading_reviewer_refinement import RecordingBank
+
+    scenario, store = RepairScenario("distractor_drift"), RecordingBank()
+    result = bank.generate(store, "en", "C1", scenario, fixture=True)
+    assert result.module_id, result.reasons
+    assert scenario.calls.count("refine") == 1
+    before, after = [
+        next(q for q in packet["questions"] if q["slot"] == scenario.target)
+        for packet in scenario.reviews
+    ]
+    assert next(o for o in after["options"] if o["ref"] == "b")["text"] == (
+        "A new plausible alternative."
+    )
+    assert [o for o in before["options"] if o["ref"] != "b"] == [
+        o for o in after["options"] if o["ref"] != "b"
+    ]
 
 
 @pytest.mark.parametrize("mode", ["reference", "reference_option"])
